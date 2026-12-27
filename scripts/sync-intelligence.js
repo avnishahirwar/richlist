@@ -53,7 +53,7 @@ function collectSources(payload, recordType, recordKey) {
   walk(payload, "");
   return result;
 }
-function readSourceDatasets() {
+export function readSourceDatasets() {
   return {
     generatedAt: new Date().toISOString(),
     people: readJson("billionaires.json"),
