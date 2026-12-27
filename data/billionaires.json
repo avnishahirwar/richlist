@@ -1024,7 +1024,8 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 27
   },
   {
     "slug": "mukesh-ambani",
@@ -1333,7 +1334,8 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Antilia.JPG"
         }
       }
-    ]
+    ],
+    "rank_global_2026": 22
   },
   {
     "slug": "savitri-jindal",
@@ -1456,7 +1458,8 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 52
   },
   {
     "slug": "lakshmi-mittal",
@@ -1580,7 +1583,8 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 85
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -1824,7 +1828,8 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 77
   },
   {
     "slug": "shiv-nadar",
@@ -1949,7 +1954,8 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 80
   },
   {
     "slug": "dilip-shanghvi",
@@ -2044,7 +2050,8 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 82
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -3110,5 +3117,145 @@
         "accessed_date": "2026-12-27"
       }
     ]
+  },
+  {
+    "slug": "nitin-agrawal",
+    "name": "Nitin Agrawal",
+    "name_hi": "नितिन अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1139,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 6,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based infrastructure entrepreneur and Managing Director associated with Prakash Asphaltings & Toll Highways (India) Limited and PATH Group. Hurun India Rich List 2026 included him at national rank 1,139; the cited 2026 regional report does not publish a current individual net-worth figure for this profile.",
+    "summary_hi": "इंदौर के इंफ्रास्ट्रक्चर उद्यमी और Prakash Asphaltings & Toll Highways (India) Limited तथा PATH Group से जुड़े Managing Director। Hurun India Rich List 2026 की क्षेत्रीय रिपोर्ट में उनका राष्ट्रीय स्थान 1,139 बताया गया है; इस रिपोर्ट में उनकी वर्तमान व्यक्तिगत संपत्ति का आँकड़ा प्रकाशित नहीं है।",
+    "position": "Managing Director",
+    "position_hi": "मैनेजिंग डायरेक्टर",
+    "organization": "PATH Group / Prakash Asphaltings & Toll Highways (India) Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Infrastructure, road construction and toll highways",
+    "industry_hi": "इंफ्रास्ट्रक्चर, सड़क निर्माण एवं टोल हाईवे",
+    "companies": [
+      "Prakash Asphaltings & Toll Highways (India) Limited",
+      "PATH Group"
+    ],
+    "source_of_wealth": "Executive and business interests associated with infrastructure development and road construction; promoter percentages or beneficial ownership are not asserted.",
+    "wealth_scope": "The 2026 regional report publishes a national ranking but no current personal net-worth figure for this profile. A historical 2024 estimate is not carried forward as a current valuation.",
+    "currency": "INR",
+    "income_status": "Personal annual income is not independently disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Hurun India Rich List 2026 — Madhya Pradesh and Indore names",
+        "publisher": "Jagran",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "PATH Group — Leadership and group businesses",
+        "publisher": "PATH Group",
+        "url": "https://pathrecharge.com/path-group.html",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Nine Indore industrialists and families in Hurun India Rich List",
+        "publisher": "The Times of India",
+        "url": "https://timesofindia.indiatimes.com/city/indore/nine-indore-industrialists-families-in-hurun-india-rich-list/articleshow/112908652.cms",
+        "published_date": "2024-08-30",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Nitin Agrawal — Prakash Asphaltings & Toll Highways (India) Limited",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/nitin-agrawal-074482217",
+        "accessed_date": "2026-12-27"
+      }
+    ],
+    "compare_eligible": false
+  },
+  {
+    "slug": "sudhir-agarwal",
+    "name": "Sudhir Agarwal",
+    "name_hi": "सुधीर अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1607,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 11,
+      "bhopal_2026": 6
+    },
+    "summary": "Bhopal-based media executive and Managing Director of D.B. Corp Ltd, publisher of Dainik Bhaskar. Hurun India Rich List 2026 regional coverage listed Sudhir Agarwal among Bhopal's businesspeople at national rank 1,607. No current personal net-worth estimate is published in this profile; he is distinct from Sudhir Kumar Agrawal of Sagar Group.",
+    "summary_hi": "भोपाल के मीडिया कारोबारी और D.B. Corp Ltd के Managing Director, जो Dainik Bhaskar का प्रकाशन करती है। Hurun India Rich List 2026 की क्षेत्रीय रिपोर्ट में सुधीर अग्रवाल का राष्ट्रीय स्थान 1,607 बताया गया है। इस प्रोफ़ाइल में उनकी वर्तमान व्यक्तिगत संपत्ति का अनुमान प्रकाशित नहीं है; वे Sagar Group के सुधीर कुमार अग्रवाल से अलग व्यक्ति हैं।",
+    "position": "Managing Director",
+    "position_hi": "मैनेजिंग डायरेक्टर",
+    "organization": "D.B. Corp Ltd",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Media, newspaper publishing and broadcasting",
+    "industry_hi": "मीडिया, समाचार-पत्र प्रकाशन एवं प्रसारण",
+    "companies": [
+      "D.B. Corp Ltd",
+      "Dainik Bhaskar"
+    ],
+    "source_of_wealth": "Executive and business interests associated with D.B. Corp Ltd; company leadership or remuneration disclosures are not treated as personal net worth.",
+    "wealth_scope": "The 2026 regional report publishes a national ranking but does not state a personal net-worth figure. The profile is for D.B. Corp's Managing Director Sudhir Agarwal, not Sudhir Kumar Agrawal of Sagar Group.",
+    "currency": "INR",
+    "income_status": "Personal annual income is not independently disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Hurun India Rich List 2026 — Madhya Pradesh and Bhopal names",
+        "publisher": "Jagran",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Director Profiles — Sudhir Agarwal, Managing Director",
+        "publisher": "D.B. Corp Ltd",
+        "url": "https://dbcorpltd.com/director-profiles.php",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Re-appointment of Mr. Sudhir Agarwal as Managing Director",
+        "publisher": "D.B. Corp Ltd / NSE disclosure",
+        "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/Change_in_Directors_Sudhir_Agarwal_05_26.pdf",
+        "published_date": "2026-05-11",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "The Agarwal Family — ownership and leadership background",
+        "publisher": "Media Ownership Monitor India",
+        "url": "https://india.mom-gmr.org/en/owners/individual-owners/detail/owner/owner/show/the-agarwal-family/",
+        "accessed_date": "2026-12-27"
+      }
+    ],
+    "compare_eligible": false
   }
 ]
