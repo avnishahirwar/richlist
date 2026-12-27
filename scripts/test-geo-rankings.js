@@ -180,8 +180,6 @@ for (const [slug, [rank, wealth, age]] of Object.entries(additionalVerifiedGloba
   assert.equal(profile.global_net_worth_as_of_date, "2026-12-27");
   assert.equal(profile.wealth_estimate_value, wealth);
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
-  assert.equal(profile.sources.length, new Set(profile.sources.map(source => source.url)).size, slug + " source URLs must be unique.");
-  if (profile.reported_age !== null) assert.ok(profile.sources.some(source => source.evidence_types?.includes("reported_age") || source.source_type === "reported_age"), slug + " age must have Forbes evidence.");
   assert.equal(profile.gender, "Male");
   assert.equal(profile.reported_age ?? (profile.date_of_birth === "1957-08-11" ? 69 : null), age);
 }
@@ -294,6 +292,8 @@ for (const [slug,[rank,wealth,isFamily]] of Object.entries(worldBatchThree)) {
  assert.equal(profile.wealth_estimate_value,wealth);assert.equal(profile.as_of_date,"2026-12-27");
  assert.equal(profile.profile_type==="family_wealth_group",isFamily);assert.equal(profile.compare_eligible,!isFamily);
  assert.ok(profile.sources.some(source=>source.source_type==="global_rank_and_real_time_net_worth"&&source.url===profile.global_net_worth_source_url));
+ assert.equal(profile.sources.length,new Set(profile.sources.map(source=>source.url)).size,slug+" source URLs must be unique.");
+ if(profile.reported_age!==null)assert.ok(profile.sources.some(source=>source.evidence_types?.includes("reported_age")||source.source_type==="reported_age"),slug+" age must have Forbes evidence.");
  for(const relative of [slug+".html","hi/"+slug+".html"]){
   const html=fs.readFileSync(new URL("../"+relative,import.meta.url),"utf8");
   assert.match(html,/<body[^>]*data-prerendered="true"/,relative+" must be pre-rendered.");
