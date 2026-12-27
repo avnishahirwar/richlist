@@ -24,6 +24,52 @@ const $=id=>document.getElementById(id);
 const money=new Intl.NumberFormat(HINDI?"hi-IN":"en-US",{maximumFractionDigits:2});
 let dataset=null;
 let localizedNames=null;
+let portraitsByName=new Map();
+function personNameKey(value){
+ return String(value||"").toLocaleLowerCase().replace(/&\s*family$/i,"").replace(/[^a-z0-9]+/g,"");
+}
+function findPortrait(person){
+ const key=personNameKey(person?.name);
+ if(!key)return null;
+ return portraitsByName.get(key)||null;
+}
+function renderPersonPortrait(person){
+ const profile=findPortrait(person);
+ const image=profile?.image;
+ if(image&&/^https:\/\/\//i.test(image.url||"")){
+  const img=make("img","country-person-photo");
+  img.src=image.url;
+  img.alt=image.alt||profile.name+" portrait";
+  img.loading="lazy";
+  img.decoding="async";
+  img.referrerPolicy="no-referrer";
+  img.title=[image.credit,image.license].filter(Boolean).join(" · ");
+  if(image.license_url)img.dataset.licenseUrl=image.license_url;
+  if(image.source_url)img.dataset.sourceUrl=image.source_url;
+  return img;
+ }
+ const initials=String(person?.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+ const fallback=make("span","country-person-photo country-person-photo-placeholder",initials);
+ fallback.setAttribute("role","img");
+ fallback.setAttribute("aria-label",String(person?.name||"Person")+" — portrait not yet available from a verified reusable source");
+ return fallback;
+}
+async function loadPersonPortraits(){
+ try{
+  let profiles=null;
+  try{
+   const response=await fetch("/api/intelligence/people?limit=500",{cache:"force-cache",headers:{accept:"application/json"}});
+   if(response.ok){const payload=await response.json();profiles=payload.data;}
+  }catch{}
+  if(!Array.isArray(profiles)){
+   const response=await fetch("/data/billionaires.json",{cache:"force-cache",headers:{accept:"application/json"}});
+   if(response.ok)profiles=await response.json();
+  }
+  if(Array.isArray(profiles)){
+   portraitsByName=new Map(profiles.filter(profile=>profile?.image?.url).map(profile=>[personNameKey(profile.name),profile]));
+  }
+ }catch{}
+}
 function displayCountry(country){
  return HINDI&&localizedNames?(localizedNames.of(country.code)||country.name):country.name;
 }
@@ -94,7 +140,10 @@ function renderCard(country,extra=false){
   const people=make("div","country-people");
   (record.people||[]).forEach(person=>{
    const personRow=make("div","country-person");
-   personRow.append(make("strong","country-person-name",person.name));
+   const identity=make("div","country-person-identity");
+   identity.append(renderPersonPortrait(person));
+   identity.append(make("strong","country-person-name",person.name));
+   personRow.append(identity);
    if(Number.isFinite(person.age_as_of_2026_03_01))
     personRow.append(make("span","country-person-age",COPY.age+": "+person.age_as_of_2026_03_01+" ("+COPY.ageAsOf+")"));
    else if(Number.isFinite(person.age_as_of_source_date))
@@ -177,6 +226,7 @@ async function init(){
   }
   if(!Array.isArray(dataset.countries)||dataset.countries.length!==195)throw new Error("Country dataset must contain 195 countries");
   localizedNames=HINDI?new Intl.DisplayNames(["hi"],{type:"region"}):null;
+  await loadPersonPortraits();
   const covered=dataset.countries.filter(x=>x.record).length;
   const national=dataset.countries.filter(x=>x.record?.classification==="national_rich_list_report").length;
   const benchmark=dataset.countries.filter(x=>x.record?.classification==="richest_billionaire_in_2026_source").length;
