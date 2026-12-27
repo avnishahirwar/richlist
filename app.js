@@ -187,7 +187,7 @@
       image.decoding = "async";
       image.referrerPolicy = "no-referrer";
       image.onerror = () => { image.remove(); photo.textContent = portraitInitials; };
-      image.title=[profile.image.credit,profile.image.license].filter(Boolean).join(" · ");
+      image.title=[profile.image.credit,profile.image.license,profile.image.transformation_note].filter(Boolean).join(" · ");
       photo.append(image);
     } else {
       photo.textContent = portraitInitials;

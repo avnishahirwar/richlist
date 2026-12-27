@@ -43,7 +43,7 @@ function renderPersonPortrait(person){
   img.loading="lazy";
   img.decoding="async";
   img.referrerPolicy="no-referrer";
-  img.title=[image.credit,image.license].filter(Boolean).join(" · ");
+  img.title=[image.credit,image.license,image.transformation_note].filter(Boolean).join(" · ");
   if(image.license_url)img.dataset.licenseUrl=image.license_url;
   if(image.source_url)img.dataset.sourceUrl=image.source_url;
   return img;

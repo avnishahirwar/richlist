@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 const root=process.cwd();
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
@@ -16,6 +17,26 @@ for(const person of withPortraits){
   assert.ok(image.license,person.slug+" portrait must preserve its licence.");
   assert.match(image.license_url,/^https:\/\//i,person.slug+" portrait must link to its licence.");
   assert.match(image.source_url,/^https:\/\//i,person.slug+" portrait must link to its source.");
+  assert.ok(image.original_url && /^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url),
+    person.slug+" must retain the original image URL for provenance.");
+  assert.match(image.local_path,/^assets\/library\/people\/[a-z0-9-]+\/portrait\.webp$/,
+    person.slug+" portrait must be stored in the first-party asset library.");
+  assert.equal(image.url,"https://richlist.pages.dev/"+image.local_path,
+    person.slug+" portrait must be served from the RICHLIST production host.");
+  assert.equal(image.storage,"first_party_static_asset",
+    person.slug+" portrait must use first-party static storage.");
+  assert.equal(image.mime_type,"image/webp",person.slug+" portrait must be WebP.");
+  assert.equal(image.derivative_license,image.license,
+    person.slug+" must preserve the source licence for the resized derivative.");
+  assert.ok(image.transformation_note,person.slug+" must disclose the WebP/resize transformation.");
+  const assetPath=path.join(root,image.local_path);
+  assert.ok(fs.existsSync(assetPath),person.slug+" local portrait file must exist in the repository.");
+  const bytes=fs.readFileSync(assetPath);
+  assert.equal(bytes.subarray(0,4).toString("ascii"),"RIFF",person.slug+" asset must be a WebP file.");
+  assert.equal(bytes.subarray(8,12).toString("ascii"),"WEBP",person.slug+" asset must be a WebP file.");
+  assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
+    person.slug+" stored checksum must match the image bytes.");
 }
 
 const ranking=read("assets/ranking-directory.js");
@@ -57,6 +78,8 @@ assert.ok(research.includes("loadProfilesBySlug"),"Research portraits must be ma
 
 const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
+assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
+assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
 const homeJs=read("app.js");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
 

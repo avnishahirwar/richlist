@@ -682,6 +682,9 @@
         sourceLink.rel = "noopener noreferrer nofollow";
         attribution.append(sourceLink);
       }
+      if (profile.image.transformation_note) {
+        attribution.append(document.createTextNode(" · " + profile.image.transformation_note));
+      }
 
       photo.onerror = () => {
         photo.classList.add("hidden");

@@ -46,7 +46,8 @@ export function buildComparison(records, slugs) {
             credit: String(profile.image.credit || ""),
             license: String(profile.image.license || ""),
             licenseUrl: typeof profile.image.license_url === "string" && /^https:\/\//i.test(profile.image.license_url) ? profile.image.license_url : "",
-            sourceUrl: typeof profile.image.source_url === "string" && /^https:\/\//i.test(profile.image.source_url) ? profile.image.source_url : ""
+            sourceUrl: typeof profile.image.source_url === "string" && /^https:\/\//i.test(profile.image.source_url) ? profile.image.source_url : "",
+            transformationNote: String(profile.image.transformation_note || "")
           }
         : null,
       position: String(profile.position || ""),

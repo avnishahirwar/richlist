@@ -206,7 +206,7 @@
     const cards = report.comparisons.map(item => {
       const photo=item.image&&safeHttpsUrl(item.image.url)
         ? '<img class="person-photo" src="' + escapeHtml(item.image.url) + '" alt="' + escapeHtml(item.image.alt||item.name) + '" loading="lazy" decoding="async">' +
-          '<p class="meta">' + escapeHtml([item.image.credit,item.image.license].filter(Boolean).join(" · ")) + '</p>'
+          '<p class="meta">' + escapeHtml([item.image.credit,item.image.license,item.image.transformationNote].filter(Boolean).join(" · ")) + '</p>'
         : '';
       return '<section class="card">' + photo + '<h2>' + escapeHtml(item.name) + '</h2>' +
         '<p><b>' + escapeHtml(copy.estimate) + ':</b> ' + escapeHtml(item.formatted) + '</p>' +
@@ -274,7 +274,8 @@
           credit: profile.image.credit || "",
           license: profile.image.license || "",
           licenseUrl: safeHttpsUrl(profile.image.license_url),
-          sourceUrl: safeHttpsUrl(profile.image.source_url)
+          sourceUrl: safeHttpsUrl(profile.image.source_url),
+          transformationNote: profile.image.transformation_note || ""
         } : null,
         formatted: formatAmount(wealth.value, currency),
         gapText: gapText,
@@ -322,7 +323,7 @@
         portrait.loading="lazy";
         portrait.decoding="async";
         portrait.referrerPolicy="no-referrer";
-        portrait.title=[item.image.credit,item.image.license].filter(Boolean).join(" · ");
+        portrait.title=[item.image.credit,item.image.license,item.image.transformationNote].filter(Boolean).join(" · ");
         if(item.image.licenseUrl)portrait.dataset.licenseUrl=item.image.licenseUrl;
         if(item.image.sourceUrl)portrait.dataset.sourceUrl=item.image.sourceUrl;
         identity.append(portrait);

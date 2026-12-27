@@ -47,12 +47,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Elon_Musk_%2833377877458%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp",
       "alt": "Elon Musk at a public event in 2019",
       "credit": "Daniel Oberhaus / Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Elon_Musk_%2833377877458%29.jpg",
+      "local_path": "assets/library/people/elon-musk/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 13112,
+      "sha256": "16c478b019acfee68a8bde5c09ee480c81377e0b4aa15e6ced20de751f993512",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:14.005Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to equity and business interests in Tesla, SpaceX and other ventures.",
@@ -158,12 +167,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Jeff_Bezos-171025-F-PP655-236_%2839479699761%29_%28cropped%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp",
       "alt": "Jeff Bezos at a public event in October 2017",
       "credit": "Los Angeles Air Force Base Space and Missile System Center / Wikimedia Commons",
       "license": "Public domain — U.S. Air Force work",
       "license_url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Jeff_Bezos-171025-F-PP655-236_%2839479699761%29_%28cropped%29.jpg",
+      "local_path": "assets/library/people/jeff-bezos/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 38334,
+      "sha256": "550fb9acd31e1c8abd69d690e08d600636be9219b5896b5b8c7abca2b44a0835",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Public domain — U.S. Air Force work",
+      "materialized_at": "2026-12-27T16:21:14.382Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Amazon equity and business interests, alongside other private investments.",
@@ -266,12 +284,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Mark_Zuckerberg_%282025%29_%28cropped%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp",
       "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
       "credit": "Jeff Sainlar / Meta / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Mark_Zuckerberg_%282025%29_%28cropped%29.jpg",
+      "local_path": "assets/library/people/mark-zuckerberg/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 23432,
+      "sha256": "737fb3b3877b950fd9d6c98c216f8746a17017b77f744436e1dedc08fcb556f8",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:14.785Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Meta Platforms equity and related business interests.",
@@ -378,12 +405,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Larry_Page.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp",
       "alt": "Larry Page in a 2003 photograph",
       "credit": "Ehud Kenan / Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Larry_Page.jpg",
+      "local_path": "assets/library/people/larry-page/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 20112,
+      "sha256": "36429619936df3a748333e47d6bfb5a0bdaf7118a8e64e02eadf7712e972724c",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:14.901Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
@@ -497,12 +533,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sergey_Brin_2008.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp",
       "alt": "Sergey Brin at the 2008 BBC World Debate",
       "credit": "Steve Jurvetson / Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sergey_Brin_2008.jpg",
+      "local_path": "assets/library/people/sergey-brin/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 21654,
+      "sha256": "6ca7c349498d9d1a518ab8ef1ec4ffcfcd27970d4036c15ac62d20f342bfa6da",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:15.008Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
@@ -613,12 +658,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Gautam_Adani.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp",
       "alt": "Portrait of Gautam Adani",
       "credit": "Gautam Adani / Wikimedia Commons",
       "license": "Creative Commons Attribution 3.0 Unported",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Gautam_Adani.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gautam_Adani.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Gautam_Adani.jpg",
+      "local_path": "assets/library/people/gautam-adani/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 14356,
+      "sha256": "59c3e728df9817a2e59ee1b12428fa9df1a66d1f519a4bfdbf63abbd3281107b",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 3.0 Unported",
+      "materialized_at": "2026-12-27T16:21:15.060Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
@@ -753,12 +807,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp",
       "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
       "credit": "World Economic Forum via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mukesh_Ambani.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mukesh_Ambani.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg",
+      "local_path": "assets/library/people/mukesh-ambani/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 7288,
+      "sha256": "18e9bd8aa0e2b59ae501494a1ddf4727fd97a60ecf2080712bfb690f60ae15f7",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:15.103Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Reliance Industries businesses across energy, petrochemicals, retail, telecom and digital services.",
@@ -878,12 +941,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Savitri_Jindal%2C_2026.png",
+      "url": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp",
       "alt": "Portrait of Savitri Jindal in 2026",
       "credit": "Ah507 / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Savitri_Jindal,_2026.png"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Savitri_Jindal,_2026.png",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Savitri_Jindal%2C_2026.png",
+      "local_path": "assets/library/people/savitri-jindal/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 21018,
+      "sha256": "a7b9af30dd2af59423eb0977ff7745a125d5cf4ccc954ce69631dfb3e06f4314",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:15.624Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to business and family holding interests associated with the O.P. Jindal Group.",
@@ -976,12 +1048,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Lakshmi_Mittal_LM.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp",
       "alt": "Lakshmi N. Mittal portrait",
       "credit": "Financial Times / Lionel Barber / Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Lakshmi_Mittal_LM.jpg",
+      "local_path": "assets/library/people/lakshmi-mittal/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 12994,
+      "sha256": "984bf38b850b992d9ed7a5ec3d5d516d003661c5a6e3f243bac01e0d9a62f980",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:15.676Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Steelmaking and mining business interests, including his holdings associated with ArcelorMittal.",
@@ -1083,12 +1164,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Mittal.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp",
       "alt": "Sunil Bharti Mittal at a public event",
       "credit": "World Economic Forum / Remy Steinegger / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Mittal.jpg",
+      "local_path": "assets/library/people/sunil-bharti-mittal/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 21710,
+      "sha256": "31762b7f35d2c052a8faa609642e3acb00500faf110b42537e22593b6b52a07e",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "materialized_at": "2026-12-27T16:21:15.755Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Telecommunications and diversified business interests associated with Bharti Enterprises and its investments.",
@@ -1186,12 +1276,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Cyrus_Poonawalla.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp",
       "alt": "Cyrus Poonawalla portrait",
       "credit": "Amarjeetkumarcompaniespride1 / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Cyrus_Poonawalla.jpg",
+      "local_path": "assets/library/people/cyrus-poonawalla/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 30252,
+      "sha256": "f1b58d6d656023d218ad10ce486458f53a8ded3870fae893d35d67dedb705000",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:15.858Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Vaccine manufacturing and biotechnology businesses, principally Serum Institute of India and associated Poonawalla business interests.",
@@ -1293,12 +1392,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Shiv_Nadar.png",
+      "url": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp",
       "alt": "Shiv Nadar portrait",
       "credit": "Wikimedia Commons file contributor / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Shiv_Nadar.png",
+      "local_path": "assets/library/people/shiv-nadar/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 29214,
+      "sha256": "7e1f3d9e4d5105a1469fa7cb3d5e1c0a50dde5e1fa13d37be6fc5970bf42f4e1",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:15.988Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Equity and business interests associated with HCL Group and technology services.",
@@ -1501,12 +1609,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Kumar_Mangalam_Birla.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp",
       "alt": "Kumar Mangalam Birla portrait",
       "credit": "Aashutoshgavane / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg"
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Kumar_Mangalam_Birla.jpg",
+      "local_path": "assets/library/people/kumar-mangalam-birla/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 35068,
+      "sha256": "9060c2520f0d2e19b45737abefc6fd275b549dd6e4e7e4cb70754a45e95b3f31",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:16.087Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Diversified business and investment interests associated with Aditya Birla Group and its listed companies.",
@@ -1795,12 +1912,21 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
+      "url": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp",
       "alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
       "credit": "Universitätsarchiv St. Gallen / HSGN 028/01850 / Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG"
+      "source_url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
+      "local_path": "assets/library/people/kiran-mazumdar-shaw/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 16854,
+      "sha256": "9ac46e60a020857ebdbb447e84f76d1f700a95ac27aa9086a64f23db06919b41",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-27T16:21:16.394Z"
     },
     "social_profiles": [],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
