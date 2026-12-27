@@ -264,7 +264,7 @@ for (const slug of jointAndFamilyProfiles) {
       relative + " must expose the sourced wealth estimate in static HTML.");
     assert.ok(html.includes(person.as_of_date),
       relative + " must expose the valuation date in static HTML.");
-    assert.ok(html.includes(person.wealth_scope),
+    assert.ok(decode(html).includes(person.wealth_scope),
       relative + " must expose the joint/family wealth limitation in static HTML.");
     assert.ok(html.includes("profile-sources") && person.sources.every(source => html.includes(source.url)),
       relative + " must expose every reviewed source link in static HTML.");
@@ -272,7 +272,7 @@ for (const slug of jointAndFamilyProfiles) {
       relative + " must disclose that combined wealth is not eligible for an individual comparison.");
     const groupSchema = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
       .map(match => JSON.parse(match[1]))
-      .find(schema => schema["@type"] === "Thing" && schema.url === "https://richlist.pages.dev/" + relative.replace(/^hi\//, "").replace(/\.html$/, ""));
+      .find(schema => schema["@type"] === "Thing" && schema.url === "https://richlist.pages.dev/" + relative.replace(/\.html$/, ""));
     assert.ok(groupSchema, relative + " must use neutral Thing structured data for a joint/family wealth group.");
     assert.doesNotMatch(JSON.stringify(groupSchema), /"@type":"Person"|"@type":"Organization"/,
       relative + " must not misclassify a combined fortune as one person or a legal entity.");
