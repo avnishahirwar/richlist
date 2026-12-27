@@ -34,7 +34,7 @@ for file in html_files:
         path = parsed.path
         if not path:
             continue
-        target = (file.parent / path).resolve()
+        target = ((ROOT / path.lstrip("/")) if path.startswith("/") else (file.parent / path)).resolve()
         if target.is_dir():
             target = target / "index.html"
         if not target.exists() and not target.suffix:
