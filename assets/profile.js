@@ -888,6 +888,18 @@
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
     addField(facts, "Date of birth", profile.date_of_birth);
     addField(facts, "Country", profile.country);
+    addField(facts, isHindiProfile ? "वैश्विक रैंक (2026)" : "Global rank (2026)",
+      Number.isInteger(Number(profile.rank_global_2026)) && Number(profile.rank_global_2026) > 0 ? "#" + Number(profile.rank_global_2026) : "",
+      isHindiProfile ? "प्रकाशित नहीं" : "Not ranked");
+    addField(facts, isHindiProfile ? "भारत रैंक (2026)" : "India rank (2026)",
+      Number.isInteger(Number(profile.rank_india_2026)) && Number(profile.rank_india_2026) > 0 ? "#" + Number(profile.rank_india_2026) : "",
+      isHindiProfile ? "प्रकाशित नहीं" : "Not ranked");
+    addField(facts, isHindiProfile ? "मध्य प्रदेश रैंक (2026)" : "Madhya Pradesh rank (2026)",
+      Number.isInteger(Number(profile.regional_rankings?.madhya_pradesh_2026)) && Number(profile.regional_rankings.madhya_pradesh_2026) > 0 ? "#" + Number(profile.regional_rankings.madhya_pradesh_2026) : "",
+      isHindiProfile ? "प्रकाशित नहीं" : "Not ranked");
+    addField(facts, isHindiProfile ? "भोपाल रैंक (2026)" : "Bhopal rank (2026)",
+      Number.isInteger(Number(profile.regional_rankings?.bhopal_2026)) && Number(profile.regional_rankings.bhopal_2026) > 0 ? "#" + Number(profile.regional_rankings.bhopal_2026) : "",
+      isHindiProfile ? "प्रकाशित नहीं" : "Not ranked");
     addField(facts, "Religion", profile.religion, "Not publicly disclosed / not confirmed");
     addField(facts, "Public business address", profile.public_business_address, "No public business address listed");
     addField(facts, "Source of wealth", profile.source_of_wealth);
