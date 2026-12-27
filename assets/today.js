@@ -59,29 +59,58 @@ function formatWealth(profile) {
   const value = profile.estimated_net_worth || "Not publicly disclosed";
   return profile.currency ? profile.currency + " " + value : value;
 }
-function renderEmpty(host, isGain) {
+function renderEmpty(host, isGain, emptyNote = "") {
   host.replaceChildren();
   const state = make("div", "today-empty-state");
   state.append(make("span", "today-empty-mark", "—"));
   state.append(make("p", "today-empty-title", isGain ? COPY.gainsEmpty : COPY.lossesEmpty));
-  state.append(make("small", "today-empty-note", COPY.noHistory));
+  state.append(make("small", "today-empty-note", emptyNote || COPY.noHistory));
   host.append(state);
 }
-function renderMovers(host, movers, isGain) {
+function renderMovers(host, movers, isGain, regionSnapshot = {}) {
   host.replaceChildren();
-  if (!movers.length) { renderEmpty(host, isGain); return; }
+  if (!Array.isArray(movers) || !movers.length) {
+    renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses);
+    return;
+  }
+
   const list = make("ol", "today-mover-items");
   movers.forEach(move => {
     const item = make("li", "today-mover-item");
-    const person = make("a", "today-mover-name", HINDI ? move.name_hi : move.name);
-    person.href = "./" + encodeURIComponent(move.slug);
+    const displayName = HINDI ? (move.name_hi || move.name) : move.name;
+    const person = move.slug
+      ? make("a", "today-mover-name", displayName)
+      : make("strong", "today-mover-name", displayName);
+    if (move.slug) person.href = "./" + encodeURIComponent(move.slug);
+
     const line = make("div", "today-mover-change");
-    line.append(make("strong", isGain ? "is-gain" : "is-loss",
-      (move.change > 0 ? "+" : "") + formatNumber(move.changePercent) + "%"));
-    line.append(make("span", "", (move.change > 0 ? "+" : "") +
-      formatNumber(move.change) + " " + move.currency + " " + move.unit));
-    item.append(person, line, make("small", "today-mover-date",
-      formatDate(move.asOf) + " · " + COPY.historyFoot));
+    const pct = Number(move.change_percent ?? move.changePercent);
+    if (Number.isFinite(pct)) {
+      line.append(make("strong", isGain ? "is-gain" : "is-loss",
+        (pct > 0 ? "+" : "") + formatNumber(pct) + "%"));
+    }
+    const amount = move.display_value ||
+      ((move.change > 0 ? "+" : "") + formatNumber(move.change) + " " + move.currency + " " + move.unit);
+    if (amount && amount !== "undefined undefined") line.append(make("span", "", amount));
+
+    item.append(person, line);
+    const asOf = move.as_of_date || move.asOf || regionSnapshot.as_of_date;
+    const time = regionSnapshot.as_of_time ? " · " + regionSnapshot.as_of_time : "";
+    const measure = move.measure_label || regionSnapshot.metric_label || COPY.historyFoot;
+    item.append(make("small", "today-mover-date", formatDate(asOf) + time + " · " + measure));
+    if (move.note) item.append(make("small", "today-mover-note", move.note));
+
+    const links = Array.isArray(move.source_links) && move.source_links.length
+      ? move.source_links
+      : (Array.isArray(regionSnapshot.source_links) ? regionSnapshot.source_links : []);
+    links.forEach(source => {
+      if (!source || !/^https:\/\//i.test(source.url || "")) return;
+      const link = make("a", "today-mover-source", source.label || "Source details ↗");
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      item.append(link);
+    });
     list.append(item);
   });
   host.append(list);
@@ -156,38 +185,55 @@ function refreshTimeText() {
       timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short"
     }).format(now);
 }
-function renderDashboard(profiles) {
+function renderDashboard(profiles, snapshot) {
   const todayKey = dateKeyInTimeZone(new Date(), TIME_ZONE);
   Object.keys(REGIONS).forEach(regionKey => {
-    const movers = getDailyMovers(profiles, regionKey, todayKey, 5, TIME_ZONE);
-    renderMovers($(regionKey + "-gains"), movers.gainers, true);
-    renderMovers($(regionKey + "-losses"), movers.losers, false);
+    const regionSnapshot = snapshot?.regions?.[regionKey];
+    if (regionSnapshot) {
+      renderMovers($(regionKey + "-gains"), regionSnapshot.gainers, true, regionSnapshot);
+      renderMovers($(regionKey + "-losses"), regionSnapshot.losers, false, regionSnapshot);
+    } else {
+      const movers = getDailyMovers(profiles, regionKey, todayKey, 5, TIME_ZONE);
+      renderMovers($(regionKey + "-gains"), movers.gainers, true);
+      renderMovers($(regionKey + "-losses"), movers.losers, false);
+    }
     renderLeader($("leader-" + regionKey), getRegionalLeader(profiles, regionKey), regionKey);
   });
-  const currentSnapshots = profiles.filter(profile =>
-    profile.status === "published" &&
-    Array.isArray(profile.net_worth_history) &&
-    profile.net_worth_history.some(point =>
-      dateKeyInTimeZone(point.as_of, TIME_ZONE) === todayKey)
-  ).length;
-  $("today-method-note").textContent = COPY.status + " " +
-    (currentSnapshots ? currentSnapshots + (HINDI
-      ? " प्रोफ़ाइलों में आज की तारीख वाला इतिहास मिला है।"
-      : " profiles have at least one history point dated today.")
-      : COPY.noCurrent);
+
+  if (snapshot?.overview) {
+    $("today-method-note").textContent = snapshot.overview;
+  } else {
+    const currentSnapshots = profiles.filter(profile =>
+      profile.status === "published" &&
+      Array.isArray(profile.net_worth_history) &&
+      profile.net_worth_history.some(point =>
+        dateKeyInTimeZone(point.as_of, TIME_ZONE) === todayKey)
+    ).length;
+    $("today-method-note").textContent = COPY.status + " " +
+      (currentSnapshots ? currentSnapshots + (HINDI
+        ? " प्रोफ़ाइलों में आज की तारीख वाला इतिहास मिला है।"
+        : " profiles have at least one history point dated today.")
+        : COPY.noCurrent);
+  }
 }
 async function loadDashboard() {
   const button = $("today-refresh");
   if (button) { button.disabled = true; button.textContent = HINDI ? "लोड हो रहा है…" : "Loading…"; }
   refreshTimeText();
   try {
-    const response = await fetch("/data/billionaires.json", {
-      cache: "no-store", headers: { accept: "application/json" }
-    });
-    if (!response.ok) throw new Error("Dataset request failed: " + response.status);
-    const profiles = await response.json();
-    if (!Array.isArray(profiles)) throw new Error("Invalid profile dataset.");
-    renderDashboard(profiles);
+    const [profileResponse, snapshotResponse] = await Promise.all([
+      fetch("/data/billionaires.json", {
+        cache: "no-store", headers: { accept: "application/json" }
+      }),
+      fetch("/data/today-movers.json", {
+        cache: "no-store", headers: { accept: "application/json" }
+      })
+    ]);
+    if (!profileResponse.ok) throw new Error("Profile dataset request failed: " + profileResponse.status);
+    if (!snapshotResponse.ok) throw new Error("Daily snapshot request failed: " + snapshotResponse.status);
+    const [profiles, snapshot] = await Promise.all([profileResponse.json(), snapshotResponse.json()]);
+    if (!Array.isArray(profiles) || !snapshot?.regions) throw new Error("Invalid dashboard data.");
+    renderDashboard(profiles, snapshot);
   } catch {
     $("today-method-note").textContent = COPY.error;
     Object.keys(REGIONS).forEach(regionKey => {
