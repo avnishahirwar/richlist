@@ -164,6 +164,7 @@ for required in (
     "functions/api/premium/watchlists/[watchlistId]/items.js",
     "assets/research-modules.js", "scripts/test-watchlists.js",
     "scripts/update-sec-filings.js", "scripts/test-sec-filings.js",
+    "workers/richlist-sec-filings.js", "scripts/test-cloudflare-sec-filings.js",
     ".github/workflows/sec-filings-refresh.yml"
 ):
     if not (ROOT / required).exists():
