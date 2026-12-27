@@ -51,7 +51,7 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 27, "The World Top 100 currently includes 20 leading global ranks and seven India-ranked people who are also in the global top 100.");
-assert.equal(indiaTop100.length, 20, "The India Top 100 currently includes twenty source-reviewed profiles.");
+assert.equal(indiaTop100.length, 24, "The India Top 100 currently includes twenty-four source-reviewed profiles.");
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
@@ -130,13 +130,38 @@ for (const [slug, expectedRank] of Object.entries(globalProfileRanks)) {
 const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
+
+const additionalIndiaGroups = {
+  "sudhir-samir-mehta": 13,
+  "vikram-lal-family": 18,
+  "kapil-rahul-bhatia": 23,
+  "inder-jaisinghani-family": 28
+};
+for (const [slug, expectedRank] of Object.entries(additionalIndiaGroups)) {
+  const profile = published.find(item => item.slug === slug);
+  assert.ok(profile, slug + " is required in the source-reviewed India directory.");
+  assert.equal(profile.rank_scope, "India");
+  assert.equal(profile.rank_india_2026, expectedRank);
+  assert.equal(profile.profile_type, "family_wealth_group");
+  assert.equal(profile.compare_eligible, false, "Combined family or joint wealth must not be compared as one person's fortune.");
+  assert.ok(profile.estimated_net_worth && profile.as_of_date === "2026-09-11");
+  assert.ok(profile.sources.some(source => source.publisher === "Forbes" && source.url.includes("forbes.com/profile/")),
+    slug + " needs its individual Forbes profile source.");
+}
+const vikramLal = published.find(item => item.slug === "vikram-lal-family");
+assert.equal(vikramLal.reported_age, 84);
+assert.equal(vikramLal.reported_age_as_of, "2026-09-30");
+const inderJaisinghani = published.find(item => item.slug === "inder-jaisinghani-family");
+assert.equal(inderJaisinghani.reported_age, 73);
+assert.equal(inderJaisinghani.reported_age_as_of, "2026-09-30");
+
 const regionalPages = [
   ["global-top-100.html", 27, "Age"],
-  ["india-top-100.html", 20, "Age"],
+  ["india-top-100.html", 24, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 27, "आयु"],
-  ["hi/india-top-100.html", 20, "आयु"],
+  ["hi/india-top-100.html", 24, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
