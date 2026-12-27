@@ -753,36 +753,44 @@
     if (profileEyebrow) profileEyebrow.textContent = profile.profile_type === "family_wealth_group"
       ? (isHindiProfile ? "परिवार की संयुक्त संपत्ति प्रोफ़ाइल" : "FAMILY WEALTH PROFILE")
       : (isHindiProfile ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
-    document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = canonicalProfileUrl;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = (displaySummary).slice(0, 300);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = displayName + " — RICHLIST";
-    const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = (displaySummary).slice(0, 300);
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = canonicalProfileUrl;
-    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = displayName + " — RICHLIST";
-    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) twitterDescription.content = (displaySummary).slice(0, 300);
+    if (!isPrerendered) {
+      document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = canonicalProfileUrl;
+      const description = document.querySelector('meta[name="description"]');
+      if (description) description.content = (displaySummary).slice(0, 300);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.content = displayName + " — RICHLIST";
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogDescription) ogDescription.content = (displaySummary).slice(0, 300);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.content = canonicalProfileUrl;
+      const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+      if (twitterTitle) twitterTitle.content = displayName + " — RICHLIST";
+      const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+      if (twitterDescription) twitterDescription.content = (displaySummary).slice(0, 300);
+    }
 
     const oldJsonLd = document.getElementById("richlist-person-jsonld");
     if (oldJsonLd) oldJsonLd.remove();
+    const isGroupProfile = profile.profile_type === "family_wealth_group";
     const personJsonLd = {
       "@context": "https://schema.org",
-      "@type": profile.profile_type === "family_wealth_group" ? "Organization" : "Person",
+      "@type": isGroupProfile ? "Thing" : "Person",
       "name": displayName,
       "url": canonicalProfileUrl,
       "description": displaySummary,
-      ...(displayPosition ? { "jobTitle": displayPosition } : {}),
-      ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
-      ...(profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
-      ...(profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
-      ...(profile.gender ? { "gender": profile.gender } : {}),
+      ...(!isGroupProfile && displayPosition ? { "jobTitle": displayPosition } : {}),
+      ...(!isGroupProfile && profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
+      ...(!isGroupProfile && profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
+      ...(!isGroupProfile && profile.country ? { "nationality": { "@type": "Country", "name": "India" } } : {}),
+      ...(!isGroupProfile && profile.gender ? { "gender": profile.gender } : {}),
       ...(profile.image && safeHttps(profile.image.url) ? { "image": safeHttps(profile.image.url) } : {}),
+      ...(isGroupProfile ? { "additionalProperty": [
+        ...(profile.rank_india_2026 ? [{ "@type": "PropertyValue", "name": "India rank 2026", "value": profile.rank_india_2026 }] : []),
+        ...(profile.estimated_net_worth ? [{ "@type": "PropertyValue", "name": "Reported joint/family wealth estimate", "value": (profile.currency || "USD") + " " + profile.estimated_net_worth, "description": "Third-party estimate; valuation date " + (profile.as_of_date || "not stated") + "; not an individual fortune." }] : []),
+        ...(profile.wealth_scope ? [{ "@type": "PropertyValue", "name": "Wealth scope", "value": profile.wealth_scope }] : [])
+      ] } : {}),
       ...(Array.isArray(profile.social_profiles) ? {
         "sameAs": profile.social_profiles.filter(item => item.official === true && safeHttps(item.url)).map(item => safeHttps(item.url))
       } : {})
