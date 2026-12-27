@@ -4,7 +4,7 @@
   "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
   "source_published_on": "2026-03-11",
   "wealth_valuation_date": "2026-03-01",
-  "coverage_note": "The benchmark lists the richest billionaire for 80 countries and territories. Of those, 77 match this 195-country directory; three additional areas are displayed separately. A country without a match is not a claim that no wealthy individual lives there. It means no billionaire entry for that country was identified in this dated benchmark; the broader richest-person ranking remains unverified.",
+  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The 2026 annual billionaire benchmark identifies records for 77 countries. Seven additional country-specific rich-list reports (published 2025–2026) provide a named person for Namibia, Cameroon, Ethiopia, Uganda, Serbia, Slovenia and Lithuania. These records use their own dated scope and methods; they are not part of the 2026 billionaire benchmark. The remaining 111 countries have no source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
   "countries": [
     {
       "name": "Afghanistan",
@@ -377,7 +377,26 @@
       "name": "Cameroon",
       "code": "CM",
       "iso3": "CMR",
-      "record": null
+      "record": {
+        "country": "Cameroon",
+        "classification": "national_rich_list_report",
+        "source_title": "How Baba Ahmadou Danpullo became Cameroon's richest man",
+        "source_date": "2025-03-25",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/03/25/how-baba-ahmadou-danpullo-became-cameroons-richest-man/",
+        "source_basis": "The report explicitly identifies Baba Ahmadou Danpullo as Cameroon's richest man.",
+        "people": [
+          {
+            "name": "Baba Ahmadou Danpullo",
+            "net_worth_display": ">$900M",
+            "net_worth_usd_billion": 0.9,
+            "wealth_source": "Telecommunications, real estate, agriculture and logistics"
+          }
+        ],
+        "wealth_note": "The source reports an estimated fortune exceeding USD 900 million; the estimate is source-specific and dated 2025.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Canada",
@@ -704,7 +723,24 @@
       "name": "Ethiopia",
       "code": "ET",
       "iso3": "ETH",
-      "record": null
+      "record": {
+        "country": "Ethiopia",
+        "classification": "national_rich_list_report",
+        "source_title": "Ethiopia's 10 richest businessmen",
+        "source_date": "2025-02-24",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/02/24/ethiopias-10-richest-businessmen/",
+        "source_basis": "The country-specific list identifies Mohammed Al-Amoudi as Ethiopia's wealthiest entrepreneur and sole billionaire.",
+        "people": [
+          {
+            "name": "Mohammed Al-Amoudi",
+            "wealth_source": "Energy, construction, mining and agriculture"
+          }
+        ],
+        "wealth_note": "The article cites different estimates from Forbes (USD 8.1B) and Bloomberg (USD 9.56B); no single comparable figure is displayed.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Fiji",
@@ -1204,7 +1240,27 @@
       "name": "Lithuania",
       "code": "LT",
       "iso3": "LTU",
-      "record": null
+      "record": {
+        "country": "Lithuania",
+        "classification": "national_rich_list_report",
+        "source_title": "Richest people in Lithuania — 2026 ranking",
+        "source_date": "2026-11-25",
+        "valuation_date": "2026 ranking",
+        "source_url": "https://www.delfi.lt/verslas/naujienos/turtingiausi-lietuvos-verslininkai-milijardieriu-skaicius-isaugo-iki-septyniu-120338857",
+        "source_basis": "The 2026 Top magazine ranking reported by Delfi names Nerius Numa as Lithuania's richest businessperson.",
+        "people": [
+          {
+            "name": "Nerius Numa",
+            "net_worth_display": "€2.5B",
+            "net_worth_amount": 2500000000,
+            "net_worth_currency": "EUR",
+            "wealth_source": "Vilniaus prekyba retail group"
+          }
+        ],
+        "wealth_note": "2026 Top magazine estimate reported by Delfi; ranking is a publisher's estimate, not an audited personal balance sheet.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Luxembourg",
@@ -1399,7 +1455,26 @@
       "name": "Namibia",
       "code": "NA",
       "iso3": "NAM",
-      "record": null
+      "record": {
+        "country": "Namibia",
+        "classification": "national_rich_list_report",
+        "source_title": "Namibia's top 7 richest people in 2025",
+        "source_date": "2025-04-11",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/04/11/namibias-top-7-richest-people-in-2025/",
+        "source_basis": "The country-specific 2025 list names Fransisco Aupa Indongo as its leading wealth holder.",
+        "people": [
+          {
+            "name": "Fransisco Aupa Indongo",
+            "net_worth_display": "$150M",
+            "net_worth_usd_billion": 0.15,
+            "wealth_source": "Retail, real estate, automotive and agriculture"
+          }
+        ],
+        "wealth_note": "The source estimates his net worth at USD 150 million in its 2025 country list; not a live estimate.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Nauru",
@@ -1850,7 +1925,27 @@
       "name": "Serbia",
       "code": "RS",
       "iso3": "SRB",
-      "record": null
+      "record": {
+        "country": "Serbia",
+        "classification": "national_rich_list_report",
+        "source_title": "The 100 richest in the region — 2025 list",
+        "source_date": "2025-12-31",
+        "valuation_date": "2025 regional ranking",
+        "source_url": "https://www.nedeljnik.rs/ovo-su-10-najbogatijih-ljudi-u-regionu-tradicionalna-lista-100-najbogatijih-samo-u-praznicnom-dvobroju-nedeljnika/",
+        "source_basis": "The 2025 regional ranking places Miroslav Mišković first overall and identifies him with Serbia.",
+        "people": [
+          {
+            "name": "Miroslav Mišković",
+            "net_worth_display": "€3.01B",
+            "net_worth_amount": 3011403812,
+            "net_worth_currency": "EUR",
+            "wealth_source": "Delta Holding and diversified investments"
+          }
+        ],
+        "wealth_note": "The regional list models company/business wealth and assigns the top entry to Serbia; it is not an audited personal balance sheet.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Seychelles",
@@ -1910,7 +2005,28 @@
       "name": "Slovenia",
       "code": "SI",
       "iso3": "SVN",
-      "record": null
+      "record": {
+        "country": "Slovenia",
+        "classification": "national_rich_list_report",
+        "source_title": "Slovenia's richest people — 2025 ranking",
+        "source_date": "2025-11-19",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://forbes.n1info.si/posel/najbogatejsi-slovenci-kdo-se-je-zavihtel-na-vrh-lestvice-z-vec-kot-pol-milijarde/",
+        "source_basis": "The 2025 Finance Manager ranking places Vesna and Dari Južna first jointly.",
+        "joint_estimate": true,
+        "people": [
+          {
+            "name": "Vesna and Dari Južna",
+            "net_worth_display": "€511M (joint)",
+            "net_worth_amount": 511000000,
+            "net_worth_currency": "EUR",
+            "wealth_source": "Perspektiva Group and disclosed investments"
+          }
+        ],
+        "wealth_note": "The reported EUR 511M is a joint household/couple estimate, not an individually allocated net worth.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Solomon Islands",
@@ -2181,7 +2297,24 @@
       "name": "Uganda",
       "code": "UG",
       "iso3": "UGA",
-      "record": null
+      "record": {
+        "country": "Uganda",
+        "classification": "national_rich_list_report",
+        "source_title": "15 richest people in Uganda",
+        "source_date": "2025-05-06",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/05/06/15-richest-people-in-uganda/",
+        "source_basis": "The country-specific 2025 list ranks Sudhir Ruparelia first.",
+        "people": [
+          {
+            "name": "Sudhir Ruparelia",
+            "wealth_source": "Real estate, finance, education, hospitality and agriculture"
+          }
+        ],
+        "wealth_note": "The source's 2025 estimate is USD 250M, while another local publication reported a materially different figure. A single net-worth figure is withheld pending reconciliation.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking"
+      }
     },
     {
       "name": "Ukraine",
@@ -2431,5 +2564,8 @@
       },
       "scope": "Additional economy or territory; outside the 195-country count"
     }
-  ]
+  ],
+  "national_rich_list_count": 7,
+  "billionaire_benchmark_count": 77,
+  "unverified_count": 111
 }
