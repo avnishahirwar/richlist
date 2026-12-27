@@ -1,7 +1,12 @@
-const ALLOWED_TYPES = new Set(["private_jet","business_aircraft","helicopter","yacht","cruise_ship","other_vessel"]);
-const ALLOWED_RELATIONSHIPS = new Set(["personal_ownership","beneficial_ownership","company_owned","leased","chartered","associated_use_only"]);
-const ALLOWED_STATUSES = new Set(["active","sold","destroyed","written_off","scrapped","unknown"]);
+const ALLOWED_TYPES = new Set(["private_jet","business_aircraft","helicopter","yacht","cruise_ship","other_vessel","property"]);
+const PROPERTY_TYPES = new Set(["mansion","estate","villa","penthouse","ranch","castle","luxury_residence","residential_compound"]);
+const ALLOWED_RELATIONSHIPS = new Set(["personal_ownership","beneficial_ownership","family_owned","family_residence","company_owned","leased","chartered","associated_use_only"]);
+const ALLOWED_STATUSES = new Set(["active","sold","transferred","destroyed","demolished","written_off","scrapped","unknown"]);
 const ALLOWED_VERIFICATION = new Set(["verified","reported","unverified"]);
+
+export function isPropertyAsset(asset) {
+  return Boolean(asset && asset.asset_type === "property");
+}
 
 function isHttps(value) {
   try { return new URL(value).protocol === "https:"; } catch { return false; }
@@ -19,8 +24,19 @@ export function validatePersonalAsset(asset) {
   if (!asset || typeof asset !== "object" || Array.isArray(asset)) return ["Asset must be an object."];
   if (!/^[a-z0-9][a-z0-9._-]{0,119}$/.test(String(asset.asset_id || ""))) errors.push("A valid asset_id is required.");
   if (!ALLOWED_TYPES.has(asset.asset_type)) errors.push("Unsupported asset_type.");
-  if (!String(asset.manufacturer || "").trim()) errors.push("Manufacturer is required.");
-  if (!String(asset.model || "").trim()) errors.push("Model is required.");
+  if (isPropertyAsset(asset)) {
+    if (!String(asset.property_name || asset.public_name || "").trim()) errors.push("A public property name is required.");
+    if (!PROPERTY_TYPES.has(asset.property_type)) errors.push("Unsupported property_type.");
+    if (!String(asset.location_region || "").trim()) errors.push("A public city/region is required.");
+    if (asset.land_area_value !== undefined && (!Number.isFinite(asset.land_area_value) || asset.land_area_value <= 0)) errors.push("land_area_value must be a positive number.");
+    if (asset.built_up_area_value !== undefined && (!Number.isFinite(asset.built_up_area_value) || asset.built_up_area_value <= 0)) errors.push("built_up_area_value must be a positive number.");
+    if (asset.floor_count !== undefined && (!Number.isInteger(asset.floor_count) || asset.floor_count < 1)) errors.push("floor_count must be a positive integer.");
+    const forbidden = ["address","street_address","exact_address","postal_code","coordinates","latitude","longitude","live_location","tracking_url","security_details","floor_plan","entrance_details","access_code"];
+    for (const key of forbidden) if (Object.hasOwn(asset,key)) errors.push("Sensitive location/security field is not allowed: " + key + ".");
+  } else {
+    if (!String(asset.manufacturer || "").trim()) errors.push("Manufacturer is required.");
+    if (!String(asset.model || "").trim()) errors.push("Model is required.");
+  }
   if (!ALLOWED_RELATIONSHIPS.has(asset.relationship)) errors.push("A documented ownership/use relationship is required.");
   if (!ALLOWED_STATUSES.has(asset.lifecycle_status)) errors.push("Unsupported lifecycle_status.");
   if (!ALLOWED_VERIFICATION.has(asset.verification_status)) errors.push("Unsupported verification_status.");
@@ -46,7 +62,17 @@ export function getArchivedPersonalAssets(assets) {
   return assets.filter(asset =>
     validatePersonalAsset(asset).length === 0 &&
     asset.verification_status === "verified" &&
-    ["sold","destroyed","written_off","scrapped"].includes(asset.lifecycle_status)
+    ["sold","transferred","destroyed","demolished","written_off","scrapped"].includes(asset.lifecycle_status)
+  );
+}
+
+
+export function getReportedCurrentPersonalAssets(assets) {
+  if (!Array.isArray(assets)) return [];
+  return assets.filter(asset =>
+    validatePersonalAsset(asset).length === 0 &&
+    asset.verification_status === "reported" &&
+    asset.lifecycle_status === "active"
   );
 }
 
