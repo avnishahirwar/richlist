@@ -49,7 +49,7 @@
         "string",
         "null"
       ],
-      "description": "ISO date or source-attributed public date. Omit where unverified or conflicting."
+      "description": "ISO date supported by a reliable public source. Calculate current age from this date; omit where unverified or conflicting."
     },
     "country": {
       "type": "string"
@@ -362,6 +362,96 @@
         },
         "additionalProperties": false
       }
+    },
+    "date_of_birth_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "age_reported_only",
+        "conflicting",
+        "not_verified"
+      ],
+      "description": "Evidence state for the public birth date. Use conflicting when sources disagree; do not display a calculated age in that case."
+    },
+    "date_of_birth_source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Source that explicitly supports the exact date_of_birth.",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "title",
+        "publisher",
+        "url"
+      ]
+    },
+    "date_of_birth_note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Explain why age is withheld or only reported as a source snapshot."
+    },
+    "reported_age": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 124,
+      "description": "A source-reported age used only if no exact birth date is publicly verified."
+    },
+    "reported_age_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Date the reported age was checked."
+    },
+    "reported_age_source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Source that explicitly states the reported age.",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "title",
+        "publisher",
+        "url"
+      ]
     }
   }
 }

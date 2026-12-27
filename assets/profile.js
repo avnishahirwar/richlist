@@ -621,7 +621,12 @@
     addField(facts, "Post / position", profile.position);
     addField(facts, "Organization", profile.organization);
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
-    addField(facts, "Date of birth", profile.date_of_birth);
+    const ageValue = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
+    const ageText = ageValue === null
+      ? (profile.date_of_birth_status === "conflicting" ? "Not disclosed — conflicting public dates" : "Not publicly disclosed")
+      : profile.date_of_birth ? ageValue + " years" : ageValue + " years (reported as of " + profile.reported_age_as_of + ")";
+    addField(facts, "Age", ageText);
+    addField(facts, "Date of birth", profile.date_of_birth, profile.date_of_birth_status === "conflicting" ? "Not published — sources conflict" : "Not publicly disclosed");
     addField(facts, "Country", profile.country);
     addField(facts, "Religion", profile.religion, "Not publicly disclosed / not confirmed");
     addField(facts, "Public business address", profile.public_business_address, "No public business address listed");
