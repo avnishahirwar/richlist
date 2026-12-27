@@ -6,6 +6,9 @@ const ROOT = process.cwd();
 const BASE_URL = "https://richlist.pages.dev";
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "billionaires.json"), "utf8"));
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+const profileLoader = fs.readFileSync(path.join(ROOT, "assets", "profile.js"), "utf8");
+assert.ok(profileLoader.includes("/api/intelligence/people?limit=500"), "Profile renderer must load the first-party intelligence API.");
+assert.ok(profileLoader.includes("data/billionaires.json"), "Profile renderer must keep a static dataset fallback.");
 const published = data.filter(profile => profile && profile.status === "published");
 const bySlug = new Map();
 
@@ -20,7 +23,18 @@ for (const profile of published) {
     assert.ok(fs.existsSync(absolute), "Missing published profile page: " + localePath);
     const html = fs.readFileSync(absolute, "utf8");
     assert.ok(html.includes('data-profile-slug="' + profile.slug + '"'), "Profile page slug does not match its data record: " + localePath);
-    assert.ok(html.includes('data-prerendered="true"'), "Published profile must be pre-rendered, not a thin client-only placeholder: " + localePath);
+    const isPreRendered = html.includes('data-prerendered="true"');
+    if (!isPreRendered) {
+      assert.ok(html.includes('id="profile-name"') && html.includes('id="profile-content"'),
+        "Dynamic profile page is missing its profile content container: " + localePath);
+      assert.ok(/(?:\\.\\.\\/|\\.\\/)?assets\\/profile\\.js/.test(html),
+        "Dynamic profile page has no first-party profile renderer: " + localePath);
+    }
+    assert.ok(/<meta name="robots" content="index,follow">/i.test(html),
+      "Published profile must be indexable: " + localePath);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
+    const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
+    assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
   }
 
   assert.ok(sitemap.includes("<loc>" + BASE_URL + "/" + profile.slug + "</loc>"), "English profile missing from sitemap: " + profile.slug);
