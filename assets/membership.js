@@ -8,7 +8,6 @@
   const logoutButton = byId("logout-button");
 
   const providers = [
-    ["google", "Google", "G"],
     ["facebook", "Facebook", "f"],
     ["azure", "Microsoft", "M"],
     ["linkedin_oidc", "LinkedIn", "in"],
@@ -36,6 +35,8 @@
   let lastExchangedToken = "";
   let authBusy = false;
   let exchangePromise = null;
+  let googleIdentityReady = false;
+  let googleScriptPromise = null;
 
   const say = (text, isError = false) => {
     if (!message) return;
@@ -102,6 +103,7 @@
     const magicLink = byId("email-magic-link");
     if (magicLink) magicLink.disabled = disabled || config?.emailOtpDelivery !== "custom_smtp_configured";
     renderProviderButtons();
+    renderGoogleButton();
   }
 
   function renderProviderButtons() {
@@ -131,6 +133,102 @@
       }
       host.append(button);
     });
+  }
+
+  function loadGoogleIdentityScript() {
+    if (window.google?.accounts?.id) return Promise.resolve();
+    if (googleScriptPromise) return googleScriptPromise;
+
+    googleScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Google sign-in could not be loaded."));
+      document.head.append(script);
+    });
+    return googleScriptPromise;
+  }
+
+  function renderGoogleButton() {
+    const host = byId("google-signin-button");
+    if (!host) return;
+    host.replaceChildren();
+
+    if (!config?.googleClientId) {
+      const note = document.createElement("p");
+      note.className = "auth-footnote";
+      note.textContent = "Google sign-in setup is pending. No account or payment action is available yet.";
+      host.append(note);
+      return;
+    }
+    if (authBusy) return;
+    if (!googleIdentityReady || !window.google?.accounts?.id) {
+      const note = document.createElement("p");
+      note.className = "auth-footnote";
+      note.textContent = "Google sign-in is loading…";
+      host.append(note);
+      return;
+    }
+
+    const target = document.createElement("div");
+    host.append(target);
+    window.google.accounts.id.renderButton(target, {
+      type: "standard",
+      theme: "outline",
+      size: "large",
+      text: "continue_with",
+      shape: "rectangular",
+      logo_alignment: "left",
+      width: Math.min(320, Math.max(220, host.clientWidth || 320))
+    });
+  }
+
+  async function handleGoogleCredential(response) {
+    const credential = typeof response?.credential === "string" ? response.credential : "";
+    if (!credential) return say("Google did not return a valid sign-in credential.", true);
+    if (authBusy) return;
+
+    setAuthControlsDisabled(true);
+    say("Verifying your Google account securely…");
+    try {
+      await api("/api/auth/google", {
+        method: "POST",
+        body: JSON.stringify({ credential })
+      });
+      await loadStatus();
+      say("You are signed in to RICHLIST with Google.");
+      afterLogin();
+    } catch (error) {
+      say(error.message || "Google sign-in could not be completed.", true);
+    } finally {
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function setupGoogleSignIn() {
+    if (!byId("google-signin-button")) return;
+    if (!config?.googleClientId) {
+      renderGoogleButton();
+      return;
+    }
+
+    try {
+      await loadGoogleIdentityScript();
+      if (!window.google?.accounts?.id) throw new Error("Google Identity Services did not initialise.");
+      window.google.accounts.id.initialize({
+        client_id: config.googleClientId,
+        callback: handleGoogleCredential,
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      googleIdentityReady = true;
+      renderGoogleButton();
+    } catch (error) {
+      const host = byId("google-signin-button");
+      if (host) host.textContent = error.message || "Google sign-in is temporarily unavailable.";
+    }
   }
 
   function renderAccount(data) {
@@ -428,6 +526,7 @@
 
     try {
       config = await api("/api/config");
+      await setupGoogleSignIn();
 
       if (config.supabaseConfigured && window.supabase?.createClient) {
         authClient = window.supabase.createClient(
