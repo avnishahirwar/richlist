@@ -1,9 +1,9 @@
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function validateWatchlistName(value) {
-  if (typeof value !== "string") return null;
+  if (typeof value !== "string" || /[\u0000-\u001f\u007f]/.test(value)) return null;
   const name = value.trim().replace(/\s+/g, " ");
-  if (name.length < 2 || name.length > 60 || /[\u0000-\u001f\u007f]/.test(name)) return null;
+  if (name.length < 2 || name.length > 60) return null;
   return name;
 }
 
