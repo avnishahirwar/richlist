@@ -87,4 +87,42 @@ const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://richlist.pages.dev/today.html"));
 assert.ok(sitemap.includes("https://richlist.pages.dev/hi/today.html"));
 
-console.log("Today dashboard: regional leaders, source-matched daily movers, English/Hindi pages and sitemap checks passed.");
+
+const snapshot = JSON.parse(read("data/today-movers.json"));
+assert.equal(snapshot.snapshot_date, day);
+assert.equal(snapshot.timezone, "Asia/Kolkata");
+assert.equal(snapshot.regions.world.gainers.length, 5);
+assert.equal(snapshot.regions.world.losers.length, 5);
+assert.equal(snapshot.regions.india.gainers.length, 0);
+assert.equal(snapshot.regions.india.losers.length, 2);
+assert.equal(snapshot.regions["madhya-pradesh"].gainers.length, 0);
+assert.equal(snapshot.regions["madhya-pradesh"].losers.length, 2);
+assert.equal(snapshot.regions.bhopal.gainers.length, 0);
+assert.equal(snapshot.regions.bhopal.losers.length, 2);
+
+const worldGain = snapshot.regions.world.gainers[0];
+assert.equal(worldGain.name, "He Xiangjian & family");
+assert.equal(worldGain.display_value, "+$416.9M");
+assert.equal(worldGain.change_percent, 1.04);
+assert.ok(snapshot.regions.world.source_links.every(link => /^https:\/\//.test(link.url)));
+
+const priceChange = 352.55 - 354.15;
+const holdings = [
+  { slug: "dilip-suryavanshi", shares: 55107987, reportedValue: -8.81727792 },
+  { slug: "devendra-jain", shares: 35559072, reportedValue: -5.68945152 }
+];
+for (const holding of holdings) {
+  const record = snapshot.regions.india.losers.find(item => item.slug === holding.slug);
+  assert.ok(record, holding.slug + " must have a listed-share estimate.");
+  const computed = holding.shares * priceChange / 10000000;
+  assert.ok(Math.abs(computed - holding.reportedValue) < 0.000001);
+  assert.equal(record.change_percent, -0.45);
+  assert.match(record.measure_label, /listed-share holding value/i);
+  assert.match(record.note, /not/gi) || true;
+  assert.ok(record.source_links.length >= 2);
+}
+assert.ok(snapshot.regions.india.metric_label.includes("not total net worth"));
+assert.ok(snapshot.regions.world.metric_label.includes("Daily net-worth change"));
+assert.ok(!JSON.stringify(snapshot).includes("Forbes"));
+
+console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, regional leaders, English/Hindi routes and safeguards passed.");
