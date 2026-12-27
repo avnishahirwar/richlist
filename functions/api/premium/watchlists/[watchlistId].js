@@ -1,6 +1,6 @@
-import { json, sameOrigin } from "../../../../_lib/auth.js";
-import { requirePremium } from "../../../../_lib/premium_access.js";
-import { isValidWatchlistId, validateWatchlistName } from "../../../../_lib/watchlists.js";
+import { json, sameOrigin } from "../../../_lib/auth.js";
+import { requirePremium } from "../../../_lib/premium_access.js";
+import { isValidWatchlistId, validateWatchlistName } from "../../../_lib/watchlists.js";
 
 export async function onRequestPatch({ request, env, params }) {
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);

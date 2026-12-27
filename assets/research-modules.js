@@ -87,10 +87,12 @@
       "<h2>Sources and evidence</h2><ul>" + sourceHtml + "</ul><footer>Research is based on public information and dated disclosures. Reported ownership is not the same as personal net worth, liquid cash or annual income. This document is informational, not investment, legal, tax or financial advice. Values and relationships may change after the stated review date.</footer></body></html>";
   }
 
-  function renderDossiers() {
+  function renderDossiers(showDossiers, showReports) {
     dossierHost.replaceChildren();
     reportHost.replaceChildren();
     (research.dossiers || []).forEach(dossier => {
+      if (!showDossiers && !showReports) return;
+      if (showDossiers) {
       const card = el("article", null, "research-card");
       card.append(el("div", "RESEARCH DOSSIER", "eyebrow"));
       card.append(el("h3", dossier.name));
@@ -109,7 +111,9 @@
       }
       card.append(linkList(dossier.sources));
       dossierHost.append(card);
+      }
 
+      if (showReports) {
       const report = el("article", null, "report-card");
       report.append(el("h3", dossier.name + " — Research Brief"));
       report.append(el("p", "Reviewed " + dossier.reviewed_at + " · " + (dossier.sources || []).length + " sources"));
@@ -121,6 +125,7 @@
       ));
       report.append(button);
       reportHost.append(report);
+      }
     });
   }
 
@@ -295,9 +300,8 @@
         if (ready.has("dossiers")) $("dossier-section").classList.remove("hidden");
         if (ready.has("ownership")) $("ownership-section").classList.remove("hidden");
         if (ready.has("reports")) $("reports-section").classList.remove("hidden");
-        if (ready.has("dossiers")) renderDossiers();
+        if (ready.has("dossiers") || ready.has("reports")) renderDossiers(ready.has("dossiers"), ready.has("reports"));
         if (ready.has("ownership")) renderOwnership();
-        if (ready.has("reports")) renderDossiers();
       }
 
       if (ready.has("watchlists")) {

@@ -1,6 +1,6 @@
-import { json, sameOrigin } from "../../../../_lib/auth.js";
-import { requirePremium } from "../../../../_lib/premium_access.js";
-import { validateWatchlistName } from "../../../../_lib/watchlists.js";
+import { json, sameOrigin } from "../../../_lib/auth.js";
+import { requirePremium } from "../../../_lib/premium_access.js";
+import { validateWatchlistName } from "../../../_lib/watchlists.js";
 
 export async function onRequestGet({ request, env }) {
   const access = await requirePremium(request, env, "PREMIUM_WATCHLISTS_LIVE");

@@ -1,6 +1,6 @@
-import { json, sameOrigin } from "../../../../../_lib/auth.js";
-import { requirePremium } from "../../../../../_lib/premium_access.js";
-import { isValidWatchlistId, validateWatchlistItem } from "../../../../../_lib/watchlists.js";
+import { json, sameOrigin } from "../../../../_lib/auth.js";
+import { requirePremium } from "../../../../_lib/premium_access.js";
+import { isValidWatchlistId, validateWatchlistItem } from "../../../../_lib/watchlists.js";
 
 async function ownsWatchlist(db, userId, watchlistId) {
   if (!isValidWatchlistId(watchlistId)) return false;
