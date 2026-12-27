@@ -176,7 +176,7 @@
     link.href = "./" + encodeURIComponent(profile.slug);
     const photo = document.createElement("span");
     photo.className = "market-avatar";
-    const portraitInitials=String(profile.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+    const portraitInitials=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
     photo.setAttribute("role","img");
     photo.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
     if (profile.image && /^https:\/\//i.test(profile.image.url || "")) {
