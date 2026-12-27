@@ -37,103 +37,105 @@
 <div class="ranking-filters">
 <input id="ranking-search" type="search" placeholder="Search a name, company or industry" aria-label="Search">
 <select id="ranking-gender" aria-label="Gender filter"><option value="">All genders</option><option>Male</option><option>Female</option><option>Not publicly disclosed</option></select>
+<select id="ranking-age" aria-label="Age filter"><option value="">All ages</option><option value="under-30">Under 30</option><option value="30-39">30–39</option><option value="40-49">40–49</option><option value="50-59">50–59</option><option value="60-69">60–69</option><option value="70-plus">70 and above</option><option value="undisclosed">Age not disclosed</option></select>
+<select id="ranking-sort" aria-label="Sort profiles"><option value="rank">Sort: Rank</option><option value="name">Name: A to Z</option><option value="age-asc">Age: youngest first</option><option value="age-desc">Age: oldest first</option></select>
 <span class="section-note" id="ranking-result-count">12 profiles</span>
 </div>
 <div class="ranking-table-scroll"><table class="ranking-table">
-<thead><tr><th scope="col">Rank</th><th scope="col">Person</th><th scope="col">Estimated net worth</th><th scope="col">Gender</th><th scope="col">Location</th><th scope="col">Industry</th></tr></thead>
-<tbody id="ranking-table-body"><tr class="ranking-row" data-name="gautam adani adani group infrastructure and diversified businesses" data-gender="Male" data-city="" data-currency="USD">
+<thead><tr><th scope="col">Rank</th><th scope="col">Person</th><th scope="col">Estimated net worth</th><th scope="col">Gender</th><th scope="col">Age</th><th scope="col">Location</th><th scope="col">Industry</th></tr></thead>
+<tbody id="ranking-table-body"><tr class="ranking-row" data-age="64" data-age-band="60-69" data-name="gautam adani adani group infrastructure and diversified businesses" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#1</td>
 <td><a class="person-link" href="./gautam-adani">Gautam Adani</a><span class="person-sub">Founder and Chairman · Adani Group</span></td>
 <td>USD 112.7 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">64 years</td>
 <td>India</td>
 <td>Infrastructure and diversified businesses</td>
 </tr>
-<tr class="ranking-row" data-name="mukesh ambani reliance industries limited diversified conglomerate" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="69" data-age-band="60-69" data-name="mukesh ambani reliance industries limited diversified conglomerate" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#2</td>
 <td><a class="person-link" href="./mukesh-ambani">Mukesh Ambani</a><span class="person-sub">Chairman and Managing Director · Reliance Industries Limited</span></td>
 <td>USD 86.3 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">69 years</td>
 <td>India</td>
 <td>Diversified conglomerate</td>
 </tr>
-<tr class="ranking-row" data-name="savitri jindal jsw group / o.p. jindal group steel, energy and industrial businesses" data-gender="Female" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="" data-age-band="undisclosed" data-name="savitri jindal jsw group / o.p. jindal group steel, energy and industrial businesses" data-gender="Female" data-city="" data-currency="USD">
 <td class="rank-number">#3</td>
 <td><a class="person-link" href="./savitri-jindal">Savitri Jindal</a><span class="person-sub">Chairperson Emeritus · JSW Group / O.P. Jindal Group</span></td>
 <td>USD 39.8 billion</td>
-<td>Female</td>
+<td>Female</td><td class="ranking-age" title="">Not publicly disclosed — conflicting public dates</td>
 <td>India</td>
 <td>Steel, energy and industrial businesses</td>
 </tr>
-<tr class="ranking-row" data-name="lakshmi n. mittal arcelormittal steel and mining" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="76" data-age-band="70-plus" data-name="lakshmi n. mittal arcelormittal steel and mining" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#4</td>
 <td><a class="person-link" href="./lakshmi-mittal">Lakshmi N. Mittal</a><span class="person-sub">Executive Chairman · ArcelorMittal</span></td>
 <td>USD 34.7 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">76 years</td>
 <td>India</td>
 <td>Steel and mining</td>
 </tr>
-<tr class="ranking-row" data-name="sunil bharti mittal bharti enterprises telecommunications and digital infrastructure" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="69" data-age-band="60-69" data-name="sunil bharti mittal bharti enterprises telecommunications and digital infrastructure" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#5</td>
 <td><a class="person-link" href="./sunil-bharti-mittal">Sunil Bharti Mittal</a><span class="person-sub">Founder and Chairman · Bharti Enterprises</span></td>
 <td>USD 32.9 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">69 years</td>
 <td>India</td>
 <td>Telecommunications and digital infrastructure</td>
 </tr>
-<tr class="ranking-row" data-name="cyrus s. poonawalla serum institute of india biotechnology and vaccines" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="85" data-age-band="70-plus" data-name="cyrus s. poonawalla serum institute of india biotechnology and vaccines" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#6</td>
 <td><a class="person-link" href="./cyrus-poonawalla">Cyrus S. Poonawalla</a><span class="person-sub">Chairman and Managing Director · Serum Institute of India</span></td>
 <td>USD 28.4 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">85 years</td>
 <td>India</td>
 <td>Biotechnology and vaccines</td>
 </tr>
-<tr class="ranking-row" data-name="shiv nadar hcl group and shiv nadar foundation information technology and software services" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="81" data-age-band="70-plus" data-name="shiv nadar hcl group and shiv nadar foundation information technology and software services" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#7</td>
 <td><a class="person-link" href="./shiv-nadar">Shiv Nadar</a><span class="person-sub">Founder, HCL Group; Chairman Emeritus and Strategic Advisor · HCL Group and Shiv Nadar Foundation</span></td>
 <td>USD 27.4 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">81 years</td>
 <td>India</td>
 <td>Information technology and software services</td>
 </tr>
-<tr class="ranking-row" data-name="dilip shanghvi sun pharmaceutical industries pharmaceuticals" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="71" data-age-band="70-plus" data-name="dilip shanghvi sun pharmaceutical industries pharmaceuticals" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#8</td>
 <td><a class="person-link" href="./dilip-shanghvi">Dilip Shanghvi</a><span class="person-sub">Founder and Executive Chairman · Sun Pharmaceutical Industries</span></td>
 <td>USD 26.3 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">71 years</td>
 <td>India</td>
 <td>Pharmaceuticals</td>
 </tr>
-<tr class="ranking-row" data-name="kumar mangalam birla aditya birla group metals, cement, chemicals, textiles and financial services" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="59" data-age-band="50-59" data-name="kumar mangalam birla aditya birla group metals, cement, chemicals, textiles and financial services" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#9</td>
 <td><a class="person-link" href="./kumar-mangalam-birla">Kumar Mangalam Birla</a><span class="person-sub">Chairman · Aditya Birla Group</span></td>
 <td>USD 23.2 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="Calculated from public date of birth">59 years</td>
 <td>India</td>
 <td>Metals, cement, chemicals, textiles and financial services</td>
 </tr>
-<tr class="ranking-row" data-name="falguni nayar nykaa / fsn e-commerce ventures beauty, fashion and lifestyle retail" data-gender="Female" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="63" data-age-band="60-69" data-name="falguni nayar nykaa / fsn e-commerce ventures beauty, fashion and lifestyle retail" data-gender="Female" data-city="" data-currency="USD">
 <td class="rank-number">#51</td>
 <td><a class="person-link" href="./falguni-nayar">Falguni Nayar</a><span class="person-sub">Founder, Executive Chairperson, Managing Director and CEO · Nykaa / FSN E-Commerce Ventures</span></td>
 <td>USD 5.45 billion</td>
-<td>Female</td>
+<td>Female</td><td class="ranking-age" title="Calculated from public date of birth">63 years</td>
 <td>India</td>
 <td>Beauty, fashion and lifestyle retail</td>
 </tr>
-<tr class="ranking-row" data-name="leena gandhi tewari usv private limited pharmaceuticals" data-gender="Female" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="69" data-age-band="60-69" data-name="leena gandhi tewari usv private limited pharmaceuticals" data-gender="Female" data-city="" data-currency="USD">
 <td class="rank-number">#89</td>
 <td><a class="person-link" href="./leena-tewari">Leena Gandhi Tewari</a><span class="person-sub">Chairperson · USV Private Limited</span></td>
 <td>USD 3.5 billion</td>
-<td>Female</td>
+<td>Female</td><td class="ranking-age" title="Reported age as of 2026-12-26">69 years</td>
 <td>India</td>
 <td>Pharmaceuticals</td>
 </tr>
-<tr class="ranking-row" data-name="kiran mazumdar-shaw biocon and syngene international biotechnology and biopharmaceuticals" data-gender="Female" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="73" data-age-band="70-plus" data-name="kiran mazumdar-shaw biocon and syngene international biotechnology and biopharmaceuticals" data-gender="Female" data-city="" data-currency="USD">
 <td class="rank-number">#94</td>
 <td><a class="person-link" href="./kiran-mazumdar-shaw">Kiran Mazumdar-Shaw</a><span class="person-sub">Executive Chairperson · Biocon and Syngene International</span></td>
 <td>USD 3.28 billion</td>
-<td>Female</td>
+<td>Female</td><td class="ranking-age" title="Calculated from public date of birth">73 years</td>
 <td>India</td>
 <td>Biotechnology and biopharmaceuticals</td>
 </tr></tbody>
@@ -145,7 +147,97 @@
 </div>
 </main>
 <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a><div class="footer-links"><a href="./compare.html">Free comparison</a><a href="./methodology.html">Methodology</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div><p>RICHLIST rankings are based on dated public evidence. Missing records remain unpublished until reviewed.</p></footer>
+<script src="./assets/age.js"></script>
 <script>
-(()=>{const search=document.getElementById("ranking-search"),gender=document.getElementById("ranking-gender"),rows=[...document.querySelectorAll(".ranking-row")],count=document.getElementById("ranking-result-count");function filter(){const q=(search.value||"").trim().toLowerCase(),g=gender.value;let n=0;rows.forEach(row=>{const ok=(!q||row.dataset.name.includes(q))&&(!g||row.dataset.gender===g);row.hidden=!ok;if(ok)n++;});count.textContent=n+" profiles";}search.addEventListener("input",filter);gender.addEventListener("change",filter);const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");if(toggle&&nav)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);});})();
+(()=> {
+  const search=document.getElementById("ranking-search");
+  const gender=document.getElementById("ranking-gender");
+  const ageFilter=document.getElementById("ranking-age");
+  const sort=document.getElementById("ranking-sort");
+  const rows=[...document.querySelectorAll(".ranking-row")];
+  const body=document.getElementById("ranking-table-body");
+  const count=document.getElementById("ranking-result-count");
+  const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
+  const root=hindi?"../":"./";
+  const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
+  function getBand(value) {
+    const age=Number(value);
+    if(!Number.isInteger(age)||age<0||age>=125)return "undisclosed";
+    if(age<30)return "under-30";
+    if(age<40)return "30-39";
+    if(age<50)return "40-49";
+    if(age<60)return "50-59";
+    if(age<70)return "60-69";
+    return "70-plus";
+  }
+  function compareRows(a,b) {
+    const mode=sort.value;
+    const aa=Number(a.dataset.age),bb=Number(b.dataset.age);
+    const hasA=Number.isFinite(aa),hasB=Number.isFinite(bb);
+    if(mode==="age-asc"||mode==="age-desc") {
+      if(hasA!==hasB)return hasA?-1:1;
+      if(hasA&&aa!==bb)return mode==="age-asc"?aa-bb:bb-aa;
+    } else if(mode==="name") {
+      return (a.dataset.name||"").localeCompare(b.dataset.name||"",hindi?"hi":"en");
+    }
+    const rankA=Number(a.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    const rankB=Number(b.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    return rankA-rankB;
+  }
+  function filter() {
+    const q=(search.value||"").trim().toLowerCase(),g=gender.value,a=ageFilter.value;
+    let visible=0;
+    rows.forEach(row=>{
+      const band=getBand(row.dataset.age);
+      row.dataset.ageBand=band;
+      const ok=(!q||(row.dataset.name||"").includes(q))&&
+        (!g||row.dataset.gender===g)&&(!a||band===a);
+      row.hidden=!ok;
+      if(ok)visible++;
+    });
+    rows.sort(compareRows).forEach(row=>body.append(row));
+    count.textContent=visible+(hindi?" प्रोफ़ाइल":" profiles");
+  }
+  async function updateAges() {
+    try {
+      const [response]=await Promise.all([fetch(root+"data/billionaires.json",{cache:"force-cache"})]);
+      if(!response.ok)throw new Error("Profile data unavailable");
+      const records=await response.json();
+      const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
+      rows.forEach(row=>{
+        const link=row.querySelector(".person-link");
+        const href=link?.getAttribute("href")||"";
+        const slug=decodeURIComponent(href.split("/").pop().replace(/\.html?$/i,""));
+        const profile=bySlug.get(slug);
+        const cell=row.querySelector(".ranking-age");
+        if(!profile||!cell)return;
+        const value=window.RICHLIST_AGE?.getAge(profile);
+        if(Number.isInteger(value)) {
+          row.dataset.age=String(value);
+          cell.textContent=value+(hindi?" वर्ष":" years");
+          cell.title=profile.date_of_birth
+            ? (hindi?"जन्मतिथि से गणना":"Calculated from public date of birth")
+            : (hindi?"रिपोर्टेड आयु: ":"Reported age as of ")+(profile.reported_age_as_of||"");
+        } else {
+          row.dataset.age="";
+          cell.textContent=profile.date_of_birth_status==="conflicting"
+            ? (hindi?"सार्वजनिक तिथियों में मतभेद":"Conflicting public dates")
+            : undisclosed;
+        }
+      });
+    } catch {}
+    filter();
+  }
+  [search,gender,ageFilter].forEach(control=>control.addEventListener("input",filter));
+  [gender,ageFilter,sort].forEach(control=>control.addEventListener("change",filter));
+  sort.addEventListener("change",filter);
+  const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
+  if(toggle&&nav)toggle.addEventListener("click",()=>{
+    const open=toggle.getAttribute("aria-expanded")!=="true";
+    toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);
+  });
+  updateAges();
+})();
 </script>
+
 </body></html>
