@@ -89,7 +89,7 @@ assert.ok(sitemap.includes("https://richlist.pages.dev/hi/today.html"));
 
 
 const moverSnapshot = JSON.parse(read("data/today-movers.json"));
-assert.equal(moverSnapshot.moverSnapshot_date, day);
+assert.equal(moverSnapshot.snapshot_date, day);
 assert.equal(moverSnapshot.timezone, "Asia/Kolkata");
 assert.equal(moverSnapshot.regions.world.gainers.length, 5);
 assert.ok(moverSnapshot.overview_hi.includes("कुल नेट-वर्थ"));
