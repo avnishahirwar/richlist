@@ -544,21 +544,28 @@
 
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
-    document.title = profile.name + " — RICHLIST";
+    const isHindiProfile = locale === "hi";
+    const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
+    const displaySummary = isHindiProfile
+      ? (profile.summary_hi || (profile.name + " की सार्वजनिक प्रोफ़ाइल, व्यवसाय और उपलब्ध संपत्ति अनुमान।"))
+      : (displaySummary);
+    const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
+    const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
+    document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = window.location.href.split("#")[0];
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = (profile.summary || (profile.name + " — RICHLIST billionaire profile")).slice(0, 300);
+    if (description) description.content = (displaySummary).slice(0, 300);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = profile.name + " — RICHLIST";
+    if (ogTitle) ogTitle.content = displayName + " — RICHLIST";
     const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = (profile.summary || "").slice(0, 300);
+    if (ogDescription) ogDescription.content = (displaySummary).slice(0, 300);
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = window.location.href.split("#")[0];
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = profile.name + " — RICHLIST";
+    if (twitterTitle) twitterTitle.content = displayName + " — RICHLIST";
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) twitterDescription.content = (profile.summary || "").slice(0, 300);
+    if (twitterDescription) twitterDescription.content = (displaySummary).slice(0, 300);
 
     const oldJsonLd = document.getElementById("richlist-person-jsonld");
     if (oldJsonLd) oldJsonLd.remove();
@@ -567,7 +574,7 @@
       "@type": "Person",
       "name": profile.name,
       "url": window.location.href.split("#")[0],
-      "description": profile.summary || "",
+      "description": displaySummary,
       ...(profile.position ? { "jobTitle": profile.position } : {}),
       ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
       ...(profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
@@ -584,10 +591,10 @@
     jsonLdScript.textContent = JSON.stringify(personJsonLd);
     document.head.append(jsonLdScript);
 
-    setText("profile-name", profile.name, "Profile");
-    setText("profile-position", profile.position);
+    setText("profile-name", displayName, "Profile");
+    setText("profile-position", displayPosition);
     setText("profile-organization", profile.organization);
-    setText("profile-summary", profile.summary, "This profile contains public information reviewed by the RICHLIST editorial team.");
+    setText("profile-summary", displaySummary, isHindiProfile ? "यह स्रोत-समीक्षित सार्वजनिक प्रोफ़ाइल है।" : "This profile contains public information reviewed by the RICHLIST editorial team.");
     setText("profile-networth",
       profile.estimated_net_worth
         ? (profile.currency || "USD") + " " + profile.estimated_net_worth
@@ -728,7 +735,7 @@
     addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
     }
-    setupShare(profile.name);
+    setupShare(displayName);
     loadFollowState();
   }
 
