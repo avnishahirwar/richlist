@@ -37,12 +37,14 @@ for (const name of ["Botswana","Cameroon","Ethiopia","Lithuania","Malawi","Namib
 assert.equal(data.countries.find(c=>c.name==="Malawi").record.people[0].reported_metric_type,"listed_shareholding_value");
 assert.equal(data.countries.find(c=>c.name==="Slovenia").record.gender_as_reported,"joint");
 assert.equal(data.countries.find(c=>c.name==="Sri Lanka").record.people[0].net_worth_display,"Approx. $1.6B");
-assert.ok(data.coverage_note.includes("not a claim that no wealthy individual lives there"));
+assert.ok(data.coverage_note.toLowerCase().includes("not a claim that no wealthy individual lives there"));
 for(const path of ["countries.html","hi/countries.html"]){
  const html=read(path);
  assert.ok(html.includes("assets/countries.js"));
  assert.ok(html.includes("id=\"country-grid\""));
  assert.ok(html.includes("id=\"country-age\""));
+ assert.ok(html.includes("id=\"country-source-type\""));
+ assert.ok(html.includes("id=\"country-gender\""));
  assert.equal(html.split('class="country-card ').length-1,198,path+" must server-render all 195 countries and three separate areas.");
  assert.ok(html.includes('data-coverage="listed"'));
  assert.ok(html.includes('data-coverage="unverified"'));
