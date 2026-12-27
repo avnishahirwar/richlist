@@ -81,7 +81,7 @@
           } else {
             portrait=document.createElement("span");
             portrait.className="ranking-person-portrait ranking-person-placeholder";
-            portrait.textContent=String(profile.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+            portrait.textContent=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
             portrait.setAttribute("role","img");
             portrait.setAttribute("aria-label",(profile.name||"Person")+" — portrait not yet available from a verified reusable source");
           }
