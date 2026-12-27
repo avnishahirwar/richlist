@@ -10,7 +10,7 @@ export function normaliseIdentity(value) {
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("en")
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
     .replace(/\s+/g, " ");
 }
@@ -43,6 +43,25 @@ export function validateDraftPayload(recordType, recordKey, payload) {
       errors.push("ownership_percent must be between 0 and 100.");
     }
   }
+  const verifyUrls = (node, trail = "") => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach((item, index) => verifyUrls(item, trail + "[" + index + "]"));
+      return;
+    }
+    for (const [key, value] of Object.entries(node)) {
+      const field = trail ? trail + "." + key : key;
+      if (typeof value === "string" && (key === "url" || key.endsWith("_url"))) {
+        if (!isHttps(value)) errors.push(field + " must be a valid HTTPS URL.");
+      } else if (value && typeof value === "object") verifyUrls(value, field);
+    }
+  };
+  verifyUrls(payload);
+  if (recordType === "ownership" && !(
+    payload.source_url || payload.source_id ||
+    (Array.isArray(payload.sources) && payload.sources.some(item => item && (item.url || item.source_url)))
+  )) errors.push("Ownership records require an evidence URL or source reference.");
+
   return errors;
 }
 
@@ -72,11 +91,25 @@ export function validateAssetInput(input) {
     errors.push("Asset path must be a safe repository path inside assets/library/.");
   }
   if (!MIME_TYPES.has(mimeType)) errors.push("File type is not in the allowed public-asset list.");
+  const extension = assetPath.split("/").pop()?.split(".").pop()?.toLowerCase() || "";
+  const expectedExtensions = {
+    "image/jpeg": ["jpg", "jpeg"],
+    "image/png": ["png"],
+    "image/webp": ["webp"],
+    "application/pdf": ["pdf"],
+    "text/plain": ["txt", "md"],
+    "text/csv": ["csv"],
+    "application/json": ["json"]
+  };
+  if (expectedExtensions[mimeType] && !expectedExtensions[mimeType].includes(extension)) {
+    errors.push("Asset file extension must match the selected MIME type.");
+  }
   if (!Number.isInteger(byteSize) || byteSize < 1 || byteSize > 20 * 1024 * 1024) errors.push("Asset size must be between 1 byte and 20 MiB.");
   if (!/^[a-f0-9]{64}$/.test(hash)) errors.push("A SHA-256 checksum is required.");
   if (!RIGHTS_STATES.has(permissionStatus)) errors.push("A reviewed rights status is required.");
   if (!licenseName) errors.push("Licence or public-domain basis is required.");
   if (!attributionText) errors.push("Attribution text is required.");
+  if (!sourceUrl && !permissionEvidenceUrl) errors.push("A source URL or written-permission evidence URL is required.");
   if (!isHttps(licenseUrl) || !isHttps(permissionEvidenceUrl) || !isHttps(sourceUrl)) errors.push("Rights, evidence and source URLs must use HTTPS.");
   if (!redistributionAllowed) errors.push("Only assets cleared for public redistribution may be registered in the public asset library.");
   if (!["verified", "public_domain"].includes(permissionStatus)) errors.push("Asset rights must be verified or public-domain before registration.");
