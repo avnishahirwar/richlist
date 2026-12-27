@@ -21,8 +21,8 @@ const bhopal = published.filter(profile =>
 
 assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
-assert.equal(madhyaPradesh.length, 10, "The source-reviewed Madhya Pradesh inventory currently contains ten names.");
-assert.equal(bhopal.length, 5, "The source-reviewed Bhopal inventory currently contains five names.");
+assert.equal(madhyaPradesh.length, 11, "The source-reviewed Madhya Pradesh inventory currently contains eleven names.");
+assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
 for (const profile of published) {
   assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
@@ -46,16 +46,27 @@ assert.equal(vinod.regional_rankings.madhya_pradesh_2026, 1);
 const dilip = published.find(profile => profile.slug === "dilip-suryavanshi");
 assert.equal(dilip.regional_rankings.bhopal_2026, 1);
 
+const sudhirAgarwal = published.find(profile => profile.slug === "sudhir-agarwal");
+assert.ok(sudhirAgarwal, "The separately identified D.B. Corp Managing Director profile must exist.");
+assert.equal(sudhirAgarwal.rank_india_2026, 1607);
+assert.equal(sudhirAgarwal.regional_rankings.madhya_pradesh_2026, 11);
+assert.equal(sudhirAgarwal.regional_rankings.bhopal_2026, 6);
+assert.equal(sudhirAgarwal.estimated_net_worth, null, "Do not infer individual wealth from family or company holdings.");
+assert.equal(sudhirAgarwal.compare_eligible, false);
+assert.ok(sudhirAgarwal.sources.some(source => source.url === "https://dbcorpltd.com/director-profiles.php"));
+assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
+
+
 
 const regionalPages = [
   ["global-top-100.html", 5, "Age"],
   ["india-top-100.html", 12, "Age"],
-  ["madhya-pradesh-top-100.html", 10, "Age"],
-  ["bhopal-top-100.html", 5, "Age"],
+  ["madhya-pradesh-top-100.html", 11, "Age"],
+  ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 5, "आयु"],
   ["hi/india-top-100.html", 12, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 10, "आयु"],
-  ["hi/bhopal-top-100.html", 5, "आयु"]
+  ["hi/madhya-pradesh-top-100.html", 11, "आयु"],
+  ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
