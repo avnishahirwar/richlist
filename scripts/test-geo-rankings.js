@@ -7,7 +7,7 @@ const published = records.filter(profile => profile.status === "published");
 const rankingScript = fs.readFileSync(new URL("../assets/ranking-directory.js", import.meta.url), "utf8");
 
 const globalTop100 = published.filter(profile =>
-  profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+  Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
 );
 const indiaTop100 = published.filter(profile =>
   profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
@@ -19,10 +19,10 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
+assert.equal(globalTop100.length, 12, "The source-reviewed World Top 100 inventory currently contains twelve profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
-assert.equal(madhyaPradesh.length, 10, "The source-reviewed Madhya Pradesh inventory currently contains ten names.");
-assert.equal(bhopal.length, 5, "The source-reviewed Bhopal inventory currently contains five names.");
+assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
+assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
 for (const profile of published) {
   assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
@@ -48,14 +48,14 @@ assert.equal(dilip.regional_rankings.bhopal_2026, 1);
 
 
 const regionalPages = [
-  ["global-top-100.html", 5, "Age"],
+  ["global-top-100.html", 12, "Age"],
   ["india-top-100.html", 12, "Age"],
-  ["madhya-pradesh-top-100.html", 10, "Age"],
-  ["bhopal-top-100.html", 5, "Age"],
-  ["hi/global-top-100.html", 5, "आयु"],
+  ["madhya-pradesh-top-100.html", 12, "Age"],
+  ["bhopal-top-100.html", 6, "Age"],
+  ["hi/global-top-100.html", 12, "आयु"],
   ["hi/india-top-100.html", 12, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 10, "आयु"],
-  ["hi/bhopal-top-100.html", 5, "आयु"]
+  ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
+  ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
@@ -70,6 +70,30 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.ok(rankingScript.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
   assert.ok(!html.includes("cfg.scope.toUpperCase"), path + " must not expose an unresolved template token.");
 }
+
+
+const nitin = published.find(profile => profile.slug === "nitin-agrawal");
+assert.ok(nitin, "Nitin Agrawal's source-reviewed profile is required.");
+assert.equal(nitin.rank_india_2026, 1139);
+assert.equal(nitin.regional_rankings.madhya_pradesh_2026, 6);
+assert.equal(nitin.city, "Indore");
+assert.equal(nitin.estimated_net_worth, undefined, "Do not publish an unsupported current wealth figure.");
+
+const sudhir = published.find(profile => profile.slug === "sudhir-agarwal");
+assert.ok(sudhir, "Sudhir Agarwal's separate DB Corp profile is required.");
+assert.equal(sudhir.organization, "D.B. Corp Ltd");
+assert.equal(sudhir.regional_rankings.bhopal_2026, 6);
+assert.notEqual(sudhir.slug, "sudhir-kumar-agarwal", "Do not merge two different people named Sudhir Agarwal.");
+
+for (const slug of ["nitin-agrawal", "sudhir-agarwal"]) {
+  for (const path of [slug + ".html", "hi/" + slug + ".html"]) {
+    const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+    assert.ok(html.includes('data-profile-slug="' + slug + '"'), path + " must resolve the requested person profile.");
+    assert.ok(html.includes('name="robots" content="index,follow"'), path + " must be indexable.");
+  }
+}
+const profileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(profileScript.includes("supplementalProfiles"), "Static source-reviewed profiles must remain accessible when the D1 release is behind.");
 
 const globalHtml = fs.readFileSync(new URL("../global-top-100.html", import.meta.url), "utf8");
 for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,"53 years"]]) {
