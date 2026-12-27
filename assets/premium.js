@@ -47,7 +47,37 @@
     const head = document.createElement("thead");
     const headRow = document.createElement("tr");
     headRow.append(textCell("th", "Research field"));
-    data.profiles.forEach(profile => headRow.append(textCell("th", profile.name)));
+    data.profiles.forEach(profile => {
+      const cell=document.createElement("th");
+      const identity=document.createElement("div");
+      identity.className="comparison-person-heading";
+      const image=profile.image;
+      if(image&&/^https:\/\//i.test(image.url||"")){
+        const portrait=document.createElement("img");
+        portrait.className="comparison-person-portrait";
+        portrait.src=image.url;
+        portrait.alt=image.alt||profile.name+" portrait";
+        portrait.loading="lazy";
+        portrait.decoding="async";
+        portrait.referrerPolicy="no-referrer";
+        portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+        if(image.licenseUrl)portrait.dataset.licenseUrl=image.licenseUrl;
+        if(image.sourceUrl)portrait.dataset.sourceUrl=image.sourceUrl;
+        identity.append(portrait);
+      }else{
+        const fallback=document.createElement("span");
+        fallback.className="comparison-person-portrait comparison-person-placeholder";
+        fallback.textContent=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+        fallback.setAttribute("role","img");
+        fallback.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
+        identity.append(fallback);
+      }
+      const name=document.createElement("strong");
+      name.textContent=profile.name;
+      identity.append(name);
+      cell.append(identity);
+      headRow.append(cell);
+    });
     head.append(headRow);
     table.append(head);
 

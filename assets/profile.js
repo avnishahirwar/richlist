@@ -641,6 +641,10 @@
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
     const attribution = byId("photo-attribution");
+    const portraitInitials=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+    placeholder.textContent=portraitInitials;
+    placeholder.setAttribute("role","img");
+    placeholder.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
 
     if (profile.image && safeHttps(profile.image.url)) {
       photo.src = profile.image.url;
@@ -684,6 +688,10 @@
         placeholder.classList.remove("hidden");
         attribution.textContent = "Photo unavailable. Licence and attribution details remain in the record.";
       };
+    } else {
+      photo.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+      attribution.textContent = "Portrait not yet available from a verified reusable source.";
     }
 
     if (!isPrerendered) {

@@ -67,7 +67,7 @@ function renderEmpty(host, isGain, emptyNote = "", emptyNoteHi = "") {
   state.append(make("small", "today-empty-note", (HINDI ? emptyNoteHi : emptyNote) || COPY.noHistory));
   host.append(state);
 }
-function renderMovers(host, movers, isGain, regionSnapshot = {}) {
+function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug = new Map()) {
   host.replaceChildren();
   if (!Array.isArray(movers) || !movers.length) {
     renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses, isGain ? regionSnapshot.empty_note_gains_hi : regionSnapshot.empty_note_losses_hi);
@@ -82,6 +82,26 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}) {
       ? make("a", "today-mover-name", displayName)
       : make("strong", "today-mover-name", displayName);
     if (move.slug) person.href = "./" + encodeURIComponent(move.slug);
+    const matchedProfile=move.slug?profilesBySlug.get(move.slug):null;
+    const image=matchedProfile?.image;
+    if(image&&/^https:\/\//i.test(image.url||"")){
+      const portrait=make("img","today-mover-photo");
+      portrait.src=image.url;
+      portrait.alt=image.alt||displayName+" portrait";
+      portrait.loading="lazy";
+      portrait.decoding="async";
+      portrait.referrerPolicy="no-referrer";
+      portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+      if(image.license_url)portrait.dataset.licenseUrl=image.license_url;
+      if(image.source_url)portrait.dataset.sourceUrl=image.source_url;
+      person.prepend(portrait);
+    }else{
+      const initials=String(displayName||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+      const fallback=make("span","today-mover-photo today-mover-photo-placeholder",initials);
+      fallback.setAttribute("role","img");
+      fallback.setAttribute("aria-label",displayName+" — portrait not yet available from a verified reusable source");
+      person.prepend(fallback);
+    }
 
     const line = make("div", "today-mover-change");
     const pct = Number(move.change_percent ?? move.changePercent);
@@ -187,16 +207,17 @@ function refreshTimeText() {
     }).format(now);
 }
 function renderDashboard(profiles, snapshot) {
+  const profilesBySlug=new Map(profiles.filter(profile=>profile?.slug).map(profile=>[profile.slug,profile]));
   const todayKey = dateKeyInTimeZone(new Date(), TIME_ZONE);
   Object.keys(REGIONS).forEach(regionKey => {
     const regionSnapshot = snapshot?.regions?.[regionKey];
     if (regionSnapshot) {
-      renderMovers($(regionKey + "-gains"), regionSnapshot.gainers, true, regionSnapshot);
-      renderMovers($(regionKey + "-losses"), regionSnapshot.losers, false, regionSnapshot);
+      renderMovers($(regionKey + "-gains"), regionSnapshot.gainers, true, regionSnapshot, profilesBySlug);
+      renderMovers($(regionKey + "-losses"), regionSnapshot.losers, false, regionSnapshot, profilesBySlug);
     } else {
       const movers = getDailyMovers(profiles, regionKey, todayKey, 5, TIME_ZONE);
-      renderMovers($(regionKey + "-gains"), movers.gainers, true);
-      renderMovers($(regionKey + "-losses"), movers.losers, false);
+      renderMovers($(regionKey + "-gains"), movers.gainers, true, {}, profilesBySlug);
+      renderMovers($(regionKey + "-losses"), movers.losers, false, {}, profilesBySlug);
     }
     renderLeader($("leader-" + regionKey), getRegionalLeader(profiles, regionKey), regionKey);
   });

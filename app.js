@@ -176,6 +176,9 @@
     link.href = "./" + encodeURIComponent(profile.slug);
     const photo = document.createElement("span");
     photo.className = "market-avatar";
+    const portraitInitials=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+    photo.setAttribute("role","img");
+    photo.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
     if (profile.image && /^https:\/\//i.test(profile.image.url || "")) {
       const image = document.createElement("img");
       image.src = profile.image.url;
@@ -183,10 +186,11 @@
       image.loading = "lazy";
       image.decoding = "async";
       image.referrerPolicy = "no-referrer";
-      image.onerror = () => { image.remove(); photo.textContent = "R"; };
+      image.onerror = () => { image.remove(); photo.textContent = portraitInitials; };
+      image.title=[profile.image.credit,profile.image.license].filter(Boolean).join(" · ");
       photo.append(image);
     } else {
-      photo.textContent = "R";
+      photo.textContent = portraitInitials;
     }
     const details = document.createElement("span");
     details.className = "market-person-details";

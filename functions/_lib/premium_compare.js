@@ -39,6 +39,16 @@ export function buildComparison(records, slugs) {
     return {
       slug: profile.slug,
       name: String(profile.name || ""),
+      image: profile.image && typeof profile.image.url === "string" && /^https:\/\//i.test(profile.image.url)
+        ? {
+            url: profile.image.url,
+            alt: String(profile.image.alt || profile.name || "Portrait"),
+            credit: String(profile.image.credit || ""),
+            license: String(profile.image.license || ""),
+            licenseUrl: typeof profile.image.license_url === "string" && /^https:\/\//i.test(profile.image.license_url) ? profile.image.license_url : "",
+            sourceUrl: typeof profile.image.source_url === "string" && /^https:\/\//i.test(profile.image.source_url) ? profile.image.source_url : ""
+          }
+        : null,
       position: String(profile.position || ""),
       organization: String(profile.organization || ""),
       gender: String(profile.gender || "Not publicly disclosed"),
