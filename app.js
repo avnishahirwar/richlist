@@ -20,6 +20,8 @@
   });
 
   if (!grid) return;
+  grid.classList.remove("profile-grid");
+  grid.classList.add("market-table-container");
 
   let profiles = [];
   const normalize = value => String(value || "").trim().toLowerCase();
