@@ -471,3 +471,30 @@ button:disabled{opacity:.48;cursor:not-allowed}
 /* First-party Google credential sign-in. The Google script loads only when a client ID is configured. */
 .google-signin-host{display:flex;justify-content:center;align-items:center;min-height:44px;margin:12px 0;}
 .google-signin-host p{margin:0;text-align:center;}
+
+
+/* RICHLIST verified personal aircraft and vessel history. */
+.personal-assets-section{margin-top:30px}
+.personal-assets-intro{max-width:900px;line-height:1.7}
+.personal-assets-group{margin-top:22px}
+.personal-assets-group-title{margin:0 0 12px;color:var(--text,#f4f1e8);font:20px/1.3 var(--serif,Georgia,serif);font-weight:400}
+.personal-assets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.personal-asset-card{min-width:0;overflow:hidden;padding:13px;border:1px solid var(--border,rgba(255,255,255,.13));border-radius:12px;background:rgba(255,255,255,.025)}
+.personal-asset-image-frame{height:155px;overflow:hidden;border-radius:8px;background:#202d3d}
+.personal-asset-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.personal-asset-image-placeholder{display:grid;min-height:110px;place-items:center;padding:16px;border:1px dashed var(--border,rgba(255,255,255,.16));border-radius:8px;color:var(--muted,#9aa6b5);background:rgba(255,255,255,.025);font-size:11px;text-align:center}
+.personal-asset-image-frame .personal-asset-image-placeholder{height:100%;border:0}
+.personal-asset-image-credit{margin:6px 0 11px;color:var(--muted,#9aa6b5);font-size:9px;line-height:1.5}
+.personal-asset-image-credit a{margin-left:3px}
+.personal-asset-type{display:inline-block;margin:3px 0 7px;color:var(--gold2,#d8b878);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.personal-asset-title{margin:0 0 8px;color:var(--text,#f4f1e8);font:19px/1.3 var(--serif,Georgia,serif);font-weight:400;overflow-wrap:anywhere}
+.personal-asset-status{display:inline-block;padding:4px 8px;border:1px solid var(--border,rgba(255,255,255,.16));border-radius:20px;color:var(--muted,#aab3bd);font-size:9px}
+.personal-asset-ownership{margin:9px 0;color:var(--muted,#aab3bd);font-size:11px;line-height:1.5}
+.personal-asset-facts{display:grid;grid-template-columns:minmax(80px,.7fr) minmax(0,1.3fr);gap:5px 10px;margin:12px 0}
+.personal-asset-facts dt{color:var(--muted,#8f9ba9);font-size:10px}
+.personal-asset-facts dd{margin:0;color:var(--text,#e9e6df);font-size:10px;overflow-wrap:anywhere}
+.personal-asset-notes{color:var(--muted,#aab3bd);font-size:10px;line-height:1.6}
+.personal-asset-sources{display:grid;gap:5px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border,rgba(255,255,255,.1))}
+.personal-asset-sources strong{color:var(--muted,#9aa6b5);font-size:9px;text-transform:uppercase;letter-spacing:.06em}
+.personal-asset-sources a{font-size:10px;overflow-wrap:anywhere}
+@media(max-width:560px){.personal-assets-grid{grid-template-columns:minmax(0,1fr)}.personal-asset-image-frame{height:180px}.personal-asset-card{padding:11px}}
