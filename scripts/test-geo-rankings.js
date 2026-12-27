@@ -4,6 +4,8 @@ import fs from "node:fs";
 const records = JSON.parse(fs.readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = records.filter(profile => profile.status === "published");
 
+const rankingScript = fs.readFileSync(new URL("../assets/ranking-directory.js", import.meta.url), "utf8");
+
 const globalTop100 = published.filter(profile =>
   profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
 );
@@ -64,8 +66,8 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.ok(html.includes('<th scope="col">' + ageHeading + '</th>'), path + " needs an age column.");
   assert.equal((html.match(/class="ranking-age"/g) || []).length, expectedRows, path + " must show an age value for every published row.");
   assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
-  assert.ok(html.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
-  assert.ok(html.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
+  assert.ok(rankingScript.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
+  assert.ok(rankingScript.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
   assert.ok(!html.includes("cfg.scope.toUpperCase"), path + " must not expose an unresolved template token.");
 }
 
