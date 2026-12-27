@@ -24,7 +24,7 @@ Use a **custom HTTPS domain that you own and can verify**, not the shared `richl
 3. In [Google Auth Platform Clients](https://console.cloud.google.com/auth/clients), create an OAuth client and choose **Web application**.
 4. Under **Authorized JavaScript origins**, add the exact production origin, including scheme and host only, for example `https://your-owned-domain.example`. Do not add a URL path. A redirect URI is not required by this GIS JavaScript callback flow.
 5. Configure the OAuth audience for the intended users. While testing, restrict access to named test users; before public production use, complete Google's required branding verification.
-6. Copy the OAuth **Client ID** (the value ending in `.apps.googleusercontent.com`). A client secret is not used for this Google Identity Services ID-token flow.
+6. Copy the OAuth **Client ID** (the value ending in `.apps.googleusercontent.com`). A client secret is not required or used for this Google Identity Services ID-token flow.
 7. In Cloudflare Dashboard, open Pages project `richlist` → Settings → Variables and Secrets → Production. Add the plain-text variable:
    `GOOGLE_CLIENT_ID` = your Google Web application client ID.
 8. Save/redeploy the Pages project. The account and membership pages show the Google button only when `/api/config` returns a configured public client ID.
