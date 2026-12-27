@@ -1,7 +1,65 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premium research workspace — RICHLIST</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="./styles.css"></head>
-<body class="premium-body"><header class="site-header"><a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>PREMIUM INTELLIGENCE</small></span></a><a class="text-link" href="./account.html">My account →</a></header>
-<main class="directory-section membership-page"><div class="eyebrow">SUBSCRIBER WORKSPACE</div><h1 class="membership-title">Advanced <span class="gold">intelligence.</span></h1><div id="premium-message" class="membership-message" role="status">Checking your subscription…</div><div id="premium-content" class="premium-grid hidden"></div><p class="profile-meta premium-footnote">This private workspace is not part of public search indexing and does not display AdSense advertising.</p></main>
-<script>
-(async()=>{const message=document.getElementById("premium-message"),grid=document.getElementById("premium-content");try{const response=await fetch("/api/premium/overview",{credentials:"same-origin",cache:"no-store"});const data=await response.json();if(!response.ok){message.textContent=data.error||"Premium access is required.";const link=document.createElement("a");link.className="button button-gold";link.href="./membership.html";link.textContent="View Premium plan";message.append(document.createElement("br"),link);return;}message.textContent="Premium subscription verified by RICHLIST.";data.modules.forEach(item=>{const card=document.createElement("article");card.className="profile-card";const title=document.createElement("h3");title.textContent=item.title;const status=document.createElement("p");status.className="profile-meta";status.textContent=item.status==="building"?"Research module is being prepared and source-reviewed.":"Available to active members.";card.append(title,status);grid.append(card);});grid.classList.remove("hidden");}catch(error){message.textContent="Could not verify access. Please refresh or contact support.";}})();
-</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium research workspace — RICHLIST</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="./styles.css">
+<style>
+.comparison-panel{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#101720}
+.comparison-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:18px}
+.comparison-controls label{display:grid;gap:8px;color:var(--muted);font-size:13px}
+.comparison-controls select{min-height:180px;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#080e16;color:#e7edf5}
+.comparison-table-wrap{overflow-x:auto;margin-top:22px}
+.comparison-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
+.comparison-table th,.comparison-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table th{color:var(--gold2);font-weight:600}
+.comparison-citations{display:grid;gap:6px}
+.comparison-citations a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.comparison-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.comparison-note{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:700px){.comparison-controls{grid-template-columns:1fr}.comparison-controls select{min-height:220px}}
+</style>
+</head>
+<body class="premium-body">
+<header class="site-header">
+  <a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>PREMIUM INTELLIGENCE</small></span></a>
+  <a class="text-link" href="./account.html">My account →</a>
+</header>
+<main class="directory-section membership-page">
+  <div class="eyebrow">SUBSCRIBER WORKSPACE</div>
+  <h1 class="membership-title">Advanced <span class="gold">intelligence.</span></h1>
+  <div id="premium-message" class="membership-message" role="status">Checking your subscription…</div>
+  <div id="premium-content" class="premium-grid hidden"></div>
+  <section id="comparison-panel" class="comparison-panel hidden" aria-labelledby="comparison-title">
+    <div class="eyebrow">PREMIUM TOOL · RESEARCH COMPARISON</div>
+    <h2 id="comparison-title" class="membership-title">Billionaire Comparison Lab</h2>
+    <p class="profile-meta">Compare two to four published profiles using their attributed wealth estimates, valuation dates, ranking scopes, industries and source records.</p>
+    <div class="comparison-controls">
+      <label for="comparison-profiles">Select 2–4 billionaires (choose multiple profiles)
+        <select id="comparison-profiles" multiple size="8" disabled></select>
+      </label>
+      <button id="run-comparison" class="button button-gold" type="button" disabled>Build comparison</button>
+    </div>
+    <div id="comparison-message" class="membership-message" role="status"></div>
+    <div id="comparison-results" class="comparison-table-wrap" aria-live="polite"></div>
+    <div class="comparison-actions">
+      <button id="comparison-csv" class="button button-outline" type="button" disabled>Export CSV</button>
+    </div>
+    <p class="comparison-note">Global and India rank scopes are not directly comparable. Estimates may have different valuation dates and are not audited financial statements, annual income or liquid cash.</p>
+  </section>
+  <section id="building-modules" class="profile-detail-section hidden">
+    <h2 class="detail-heading">Additional Premium modules</h2>
+    <p class="profile-meta">These features are still being researched and source-reviewed. They will not be described as available until their content, data sources and member workflows are complete.</p>
+    <div id="building-module-list" class="detail-list"></div>
+  </section>
+  <p class="profile-meta premium-footnote">This private workspace is not part of public search indexing and does not display AdSense advertising.</p>
+</main>
+<footer class="site-footer">
+  <a href="./">RICHLIST home</a>
+  <div class="footer-links"><a href="./methodology.html">Methodology</a><a href="./editorial-policy.html">Editorial policy</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div>
+</footer>
+<script src="./assets/premium.js" defer></script>
+</body>
+</html>

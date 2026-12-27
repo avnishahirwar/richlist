@@ -17,6 +17,9 @@ Social OAuth providers are read from the connected Supabase Auth settings and on
 
 Supabase email OTP/magic links require a verified custom SMTP sender. SMS sign-in is not enabled because third-party SMS can be chargeable. See [AUTH_SETUP.md](./AUTH_SETUP.md).
 
+## Premium research tools
+The source-linked Billionaire Comparison Lab (2–4 profiles) and CSV export are implemented behind server-side Premium entitlement checks. The deployment flags `PREMIUM_FEATURES_LIVE` and `PREMIUM_COMPARE_LIVE` remain OFF. Extended dossiers, company ownership intelligence, downloadable research reports and personal research watchlists remain in development and are not being sold as available features.
+
 ## One paid membership
 - Single plan only: ₹999 INR/month.
 - Razorpay recurring subscription, cancellation requested at the end of the paid cycle.

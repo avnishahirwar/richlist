@@ -89,7 +89,9 @@ for required in (
     "membership.html", "account.html", "profile.html",
     "functions/api/auth/register.js", "functions/api/auth/password.js",
     "functions/_lib/local_auth.js", "migrations/0003_local_password_auth.sql",
-    "scripts/test-password-auth.js"
+    "scripts/test-password-auth.js",
+    "functions/_lib/premium_compare.js", "functions/api/premium/compare.js",
+    "scripts/test-premium-compare.js", "assets/premium.js"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")
