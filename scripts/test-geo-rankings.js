@@ -94,9 +94,11 @@ for (const slug of ["nitin-agrawal", "sudhir-agarwal"]) {
 }
 const mpHtml = fs.readFileSync(new URL("../madhya-pradesh-top-100.html", import.meta.url), "utf8");
 const bhopalHtml = fs.readFileSync(new URL("../bhopal-top-100.html", import.meta.url), "utf8");
-assert.match(mpHtml, /nitin-agrawal[\s\S]*?<td class="rank-number">#—<\/td>/);
-assert.match(mpHtml, /sudhir-agarwal[\s\S]*?<td class="rank-number">#—<\/td>/);
-assert.match(bhopalHtml, /sudhir-agarwal[\s\S]*?<td class="rank-number">#—<\/td>/);
+const findPersonRow = (html, slug) => (html.match(/<tr class="ranking-row"[\\s\\S]*?<\\/tr>/g) || [])
+  .find(row => row.includes('href="./' + slug + '"') || row.includes('href="./' + slug + '.html"'));
+assert.match(findPersonRow(mpHtml, "nitin-agrawal") || "", /<td class="rank-number">#—<\\/td>/);
+assert.match(findPersonRow(mpHtml, "sudhir-agarwal") || "", /<td class="rank-number">#—<\\/td>/);
+assert.match(findPersonRow(bhopalHtml, "sudhir-agarwal") || "", /<td class="rank-number">#—<\\/td>/);
 
 const profileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
 assert.ok(profileScript.includes("supplementalProfiles"), "Static source-reviewed profiles must remain accessible when the D1 release is behind.");
