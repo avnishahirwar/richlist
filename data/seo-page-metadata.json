@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:00:00.000Z",
+  "generated_at": "2026-12-27T18:22:51.468Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -87,6 +87,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "aditya-khemka-family.html": {
+      "language": "en",
+      "title": "Aditya Khemka & family Profile & Business | RICHLIST",
+      "description": "Aditya Khemka is the managing director of Aditya Infotech. Forbes India ranked him eighty-third in 2026 with a family fortune estimated at USD 3.6…",
+      "canonical": "https://richlist.pages.dev/aditya-khemka-family",
+      "robots": "index,follow",
+      "focus_keyword": "Aditya Khemka & family profile",
+      "secondary_keywords": [
+        "Aditya Khemka & family business profile",
+        "Aditya Infotech",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Aditya Khemka & family profile",
+        "Aditya Khemka & family business profile",
+        "Aditya Infotech",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "admin.html": {
       "language": "en",
       "title": "RICHLIST Editorial Admin",
@@ -104,6 +126,72 @@
         "Research editorial desk. RICHLIST",
         "billionaire intelligence",
         "business research"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "alice-walton.html": {
+      "language": "en",
+      "title": "Alice Walton Net Worth, Business & Profile | RICHLIST",
+      "description": "Alice Walton is a philanthropist and arts patron who founded Crystal Bridges Museum of American Art. Forbes ranked this profile #12 on its 27 December…",
+      "canonical": "https://richlist.pages.dev/alice-walton",
+      "robots": "index,follow",
+      "focus_keyword": "Alice Walton net worth",
+      "secondary_keywords": [
+        "Alice Walton business profile",
+        "Walmart family interests; Crystal Bridges Museum of American Art",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Alice Walton net worth",
+        "Alice Walton business profile",
+        "Walmart family interests; Crystal Bridges Museum of American Art",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "amancio-ortega.html": {
+      "language": "en",
+      "title": "Amancio Ortega Net Worth, Business & Profile | RICHLIST",
+      "description": "Amancio Ortega founded Inditex, the global fashion retail group behind Zara and other brands. Forbes ranked this profile #10 on its 27 December 2026…",
+      "canonical": "https://richlist.pages.dev/amancio-ortega",
+      "robots": "index,follow",
+      "focus_keyword": "Amancio Ortega net worth",
+      "secondary_keywords": [
+        "Amancio Ortega business profile",
+        "Inditex / Zara",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Amancio Ortega net worth",
+        "Amancio Ortega business profile",
+        "Inditex / Zara",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "anil-agarwal.html": {
+      "language": "en",
+      "title": "Anil Agarwal Net Worth, Business & Profile | RICHLIST",
+      "description": "Anil Agarwal is the founder and chairman of Vedanta Resources. Forbes India ranked him forty-first in 2026 with estimated wealth of USD 6.4 billion.…",
+      "canonical": "https://richlist.pages.dev/anil-agarwal",
+      "robots": "index,follow",
+      "focus_keyword": "Anil Agarwal net worth",
+      "secondary_keywords": [
+        "Anil Agarwal business profile",
+        "Vedanta Resources",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Anil Agarwal net worth",
+        "Anil Agarwal business profile",
+        "Vedanta Resources",
+        "dated wealth estimate"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -153,6 +241,50 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "azim-premji.html": {
+      "language": "en",
+      "title": "Azim Premji Net Worth, Business & Profile | RICHLIST",
+      "description": "Azim H. Premji is Wipro's Founder Chairman and a non-executive director. Forbes India ranked him thirty-second in 2026 with estimated wealth of USD 7.87…",
+      "canonical": "https://richlist.pages.dev/azim-premji",
+      "robots": "index,follow",
+      "focus_keyword": "Azim Premji net worth",
+      "secondary_keywords": [
+        "Azim Premji business profile",
+        "Wipro",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Azim Premji net worth",
+        "Azim Premji business profile",
+        "Wipro",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "bernard-arnault-family.html": {
+      "language": "en",
+      "title": "Bernard Arnault & family Profile & Business | RICHLIST",
+      "description": "Forbes lists Bernard Arnault and family with a combined estimate. LVMH identifies Bernard Arnault as its chairman and chief executive officer. Forbes…",
+      "canonical": "https://richlist.pages.dev/bernard-arnault-family",
+      "robots": "index,follow",
+      "focus_keyword": "Bernard Arnault & family profile",
+      "secondary_keywords": [
+        "Bernard Arnault & family business profile",
+        "LVMH",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Bernard Arnault & family profile",
+        "Bernard Arnault & family business profile",
+        "LVMH",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "bhopal-top-100.html": {
       "language": "en",
       "title": "Top 100 Richest People in Bhopal | RICHLIST",
@@ -170,6 +302,72 @@
         "Bhopal business leaders",
         "Bhopal wealth rankings",
         "Bhopal industrialists"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "bill-gates.html": {
+      "language": "en",
+      "title": "Bill Gates Net Worth, Business & Profile | RICHLIST",
+      "description": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation. Forbes ranked this profile #15 on its 27 December…",
+      "canonical": "https://richlist.pages.dev/bill-gates",
+      "robots": "index,follow",
+      "focus_keyword": "Bill Gates net worth",
+      "secondary_keywords": [
+        "Bill Gates business profile",
+        "Gates Foundation; Microsoft",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Bill Gates net worth",
+        "Bill Gates business profile",
+        "Gates Foundation; Microsoft",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "carlos-slim-helu-family.html": {
+      "language": "en",
+      "title": "Carlos Slim Helu & family Profile & Business | RICHLIST",
+      "description": "Forbes lists Carlos Slim Helu and family with a combined estimate; the published amount is family-linked wealth, not a separate personal valuation.…",
+      "canonical": "https://richlist.pages.dev/carlos-slim-helu-family",
+      "robots": "index,follow",
+      "focus_keyword": "Carlos Slim Helu & family profile",
+      "secondary_keywords": [
+        "Carlos Slim Helu & family business profile",
+        "Grupo Carso; América Móvil",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Carlos Slim Helu & family profile",
+        "Carlos Slim Helu & family business profile",
+        "Grupo Carso; América Móvil",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "changpeng-zhao.html": {
+      "language": "en",
+      "title": "Changpeng Zhao Net Worth, Business & Profile | RICHLIST",
+      "description": "Changpeng Zhao, widely known as CZ, co-founded Binance and formerly served as its chief executive officer. Forbes ranked this profile #16 on its 27…",
+      "canonical": "https://richlist.pages.dev/changpeng-zhao",
+      "robots": "index,follow",
+      "focus_keyword": "Changpeng Zhao net worth",
+      "secondary_keywords": [
+        "Changpeng Zhao business profile",
+        "Binance",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Changpeng Zhao net worth",
+        "Changpeng Zhao business profile",
+        "Binance",
+        "dated wealth estimate"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -441,6 +639,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "francoise-bettencourt-meyers-family.html": {
+      "language": "en",
+      "title": "Françoise Bettencourt Meyers & family Profile & Business | RICHLIST",
+      "description": "Forbes lists Françoise Bettencourt Meyers and family with combined wealth; L'Oréal's ownership disclosure identifies the family's shareholding. Forbes…",
+      "canonical": "https://richlist.pages.dev/francoise-bettencourt-meyers-family",
+      "robots": "index,follow",
+      "focus_keyword": "Françoise Bettencourt Meyers & family profile",
+      "secondary_keywords": [
+        "Françoise Bettencourt Meyers & family business profile",
+        "L'Oréal family holding interests",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Françoise Bettencourt Meyers & family profile",
+        "Françoise Bettencourt Meyers & family business profile",
+        "L'Oréal family holding interests",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "gautam-adani.html": {
       "language": "en",
       "title": "Gautam Adani Net Worth, Business & Profile | RICHLIST",
@@ -497,6 +717,94 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/aditya-khemka-family.html": {
+      "language": "hi",
+      "title": "आदित्य खेमका एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "आदित्य खेमका Aditya Infotech के Managing Director हैं। Forbes India की 2026 सूची में उन्हें USD 3.6 बिलियन की पारिवारिक संपत्ति के साथ 83वाँ स्थान मिला;…",
+      "canonical": "https://richlist.pages.dev/hi/aditya-khemka-family",
+      "robots": "index,follow",
+      "focus_keyword": "आदित्य खेमका एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "आदित्य खेमका एवं परिवार का कारोबार",
+        "Aditya Infotech",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "आदित्य खेमका एवं परिवार की प्रोफ़ाइल",
+        "आदित्य खेमका एवं परिवार का कारोबार",
+        "Aditya Infotech",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/alice-walton.html": {
+      "language": "hi",
+      "title": "ऐलिस वॉल्टन की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "ऐलिस वॉल्टन परोपकारी और कला संरक्षक हैं तथा उन्होंने Crystal Bridges Museum of American Art की स्थापना की। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट…",
+      "canonical": "https://richlist.pages.dev/hi/alice-walton",
+      "robots": "index,follow",
+      "focus_keyword": "ऐलिस वॉल्टन की संपत्ति",
+      "secondary_keywords": [
+        "ऐलिस वॉल्टन का कारोबार",
+        "ऐलिस वॉल्टन की प्रोफ़ाइल",
+        "Walmart family interests; Crystal Bridges Museum of American Art"
+      ],
+      "meta_keywords": [
+        "ऐलिस वॉल्टन की संपत्ति",
+        "ऐलिस वॉल्टन का कारोबार",
+        "ऐलिस वॉल्टन की प्रोफ़ाइल",
+        "Walmart family interests; Crystal Bridges Museum of American Art"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/amancio-ortega.html": {
+      "language": "hi",
+      "title": "अमान्सियो ओर्टेगा की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "अमान्सियो ओर्टेगा ने Inditex की स्थापना की, जो Zara सहित वैश्विक फैशन रिटेल ब्रांडों का समूह है। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD…",
+      "canonical": "https://richlist.pages.dev/hi/amancio-ortega",
+      "robots": "index,follow",
+      "focus_keyword": "अमान्सियो ओर्टेगा की संपत्ति",
+      "secondary_keywords": [
+        "अमान्सियो ओर्टेगा का कारोबार",
+        "अमान्सियो ओर्टेगा की प्रोफ़ाइल",
+        "Inditex / Zara"
+      ],
+      "meta_keywords": [
+        "अमान्सियो ओर्टेगा की संपत्ति",
+        "अमान्सियो ओर्टेगा का कारोबार",
+        "अमान्सियो ओर्टेगा की प्रोफ़ाइल",
+        "Inditex / Zara"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/anil-agarwal.html": {
+      "language": "hi",
+      "title": "अनिल अग्रवाल की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "अनिल अग्रवाल Vedanta Resources के संस्थापक एवं चेयरमैन हैं। Forbes India की 2026 सूची में उन्हें USD 6.4 बिलियन के अनुमान के साथ 41वाँ स्थान मिला। Forbes…",
+      "canonical": "https://richlist.pages.dev/hi/anil-agarwal",
+      "robots": "index,follow",
+      "focus_keyword": "अनिल अग्रवाल की संपत्ति",
+      "secondary_keywords": [
+        "अनिल अग्रवाल का कारोबार",
+        "अनिल अग्रवाल की प्रोफ़ाइल",
+        "Vedanta Resources"
+      ],
+      "meta_keywords": [
+        "अनिल अग्रवाल की संपत्ति",
+        "अनिल अग्रवाल का कारोबार",
+        "अनिल अग्रवाल की प्रोफ़ाइल",
+        "Vedanta Resources"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/anil-bansal.html": {
       "language": "hi",
       "title": "अनिल बंसल की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
@@ -541,6 +849,50 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/azim-premji.html": {
+      "language": "hi",
+      "title": "अज़ीम प्रेमजी की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "Azim H. Premji Wipro के Founder Chairman और Non-Executive Director हैं। Forbes India की 2026 सूची में उन्हें USD 7.87 बिलियन के अनुमान के साथ 32वाँ स्थान…",
+      "canonical": "https://richlist.pages.dev/hi/azim-premji",
+      "robots": "index,follow",
+      "focus_keyword": "अज़ीम प्रेमजी की संपत्ति",
+      "secondary_keywords": [
+        "अज़ीम प्रेमजी का कारोबार",
+        "अज़ीम प्रेमजी की प्रोफ़ाइल",
+        "Wipro"
+      ],
+      "meta_keywords": [
+        "अज़ीम प्रेमजी की संपत्ति",
+        "अज़ीम प्रेमजी का कारोबार",
+        "अज़ीम प्रेमजी की प्रोफ़ाइल",
+        "Wipro"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/bernard-arnault-family.html": {
+      "language": "hi",
+      "title": "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Forbes ने Bernard Arnault एवं परिवार की संयुक्त संपत्ति दर्ज की है। LVMH के अनुसार Bernard Arnault इसके चेयरमैन एवं CEO हैं। Forbes के 27 दिसंबर 2026 के…",
+      "canonical": "https://richlist.pages.dev/hi/bernard-arnault-family",
+      "robots": "index,follow",
+      "focus_keyword": "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "बर्नार्ड अर्नो एवं परिवार का कारोबार",
+        "LVMH",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल",
+        "बर्नार्ड अर्नो एवं परिवार का कारोबार",
+        "LVMH",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/bhopal-top-100.html": {
       "language": "hi",
       "title": "भोपाल के 100 सबसे अमीर लोग | RICHLIST",
@@ -558,6 +910,72 @@
         "भोपाल के उद्योगपति",
         "भोपाल कारोबारी सूची",
         "भोपाल धन-संपत्ति"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/bill-gates.html": {
+      "language": "hi",
+      "title": "बिल गेट्स की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "बिल गेट्स ने Microsoft की सह-स्थापना की और Gates Foundation के Chair एवं Board Member हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 118.8…",
+      "canonical": "https://richlist.pages.dev/hi/bill-gates",
+      "robots": "index,follow",
+      "focus_keyword": "बिल गेट्स की संपत्ति",
+      "secondary_keywords": [
+        "बिल गेट्स का कारोबार",
+        "बिल गेट्स की प्रोफ़ाइल",
+        "Gates Foundation; Microsoft"
+      ],
+      "meta_keywords": [
+        "बिल गेट्स की संपत्ति",
+        "बिल गेट्स का कारोबार",
+        "बिल गेट्स की प्रोफ़ाइल",
+        "Gates Foundation; Microsoft"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/carlos-slim-helu-family.html": {
+      "language": "hi",
+      "title": "कार्लोस स्लिम हेलू एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Forbes ने Carlos Slim Helu एवं परिवार की संयुक्त अनुमानित संपत्ति दर्ज की है; इसे किसी एक व्यक्ति की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27…",
+      "canonical": "https://richlist.pages.dev/hi/carlos-slim-helu-family",
+      "robots": "index,follow",
+      "focus_keyword": "कार्लोस स्लिम हेलू एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "कार्लोस स्लिम हेलू एवं परिवार का कारोबार",
+        "Grupo Carso; América Móvil",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "कार्लोस स्लिम हेलू एवं परिवार की प्रोफ़ाइल",
+        "कार्लोस स्लिम हेलू एवं परिवार का कारोबार",
+        "Grupo Carso; América Móvil",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/changpeng-zhao.html": {
+      "language": "hi",
+      "title": "चांगपेंग झाओ की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "Changpeng Zhao, जिन्हें CZ के नाम से जाना जाता है, Binance के सह-संस्थापक और पूर्व CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 114.6…",
+      "canonical": "https://richlist.pages.dev/hi/changpeng-zhao",
+      "robots": "index,follow",
+      "focus_keyword": "चांगपेंग झाओ की संपत्ति",
+      "secondary_keywords": [
+        "चांगपेंग झाओ का कारोबार",
+        "चांगपेंग झाओ की प्रोफ़ाइल",
+        "Binance"
+      ],
+      "meta_keywords": [
+        "चांगपेंग झाओ की संपत्ति",
+        "चांगपेंग झाओ का कारोबार",
+        "चांगपेंग झाओ की प्रोफ़ाइल",
+        "Binance"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -785,6 +1203,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/francoise-bettencourt-meyers-family.html": {
+      "language": "hi",
+      "title": "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Forbes ने Françoise Bettencourt Meyers एवं परिवार की संयुक्त संपत्ति दर्ज की है; L'Oréal के स्वामित्व दस्तावेज़ परिवार की हिस्सेदारी बताते हैं। Forbes के…",
+      "canonical": "https://richlist.pages.dev/hi/francoise-bettencourt-meyers-family",
+      "robots": "index,follow",
+      "focus_keyword": "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार का कारोबार",
+        "L'Oréal family holding interests",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार की प्रोफ़ाइल",
+        "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार का कारोबार",
+        "L'Oréal family holding interests",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/gautam-adani.html": {
       "language": "hi",
       "title": "गौतम अडानी की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -836,6 +1276,28 @@
         "विश्व के अरबपति",
         "दुनिया की संपत्ति रैंकिंग",
         "सबसे अमीर कारोबारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/hinduja-family.html": {
+      "language": "hi",
+      "title": "हिंदुजा परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Hinduja परिवार को Forbes India की 2026 सूची में USD 21.2 बिलियन की संयुक्त अनुमानित संपत्ति के साथ दसवाँ स्थान मिला। यह परिवार की संपत्ति है, किसी एक…",
+      "canonical": "https://richlist.pages.dev/hi/hinduja-family",
+      "robots": "index,follow",
+      "focus_keyword": "हिंदुजा परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "हिंदुजा परिवार का कारोबार",
+        "Hinduja Group",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "हिंदुजा परिवार की प्रोफ़ाइल",
+        "हिंदुजा परिवार का कारोबार",
+        "Hinduja Group",
+        "उम्र और सार्वजनिक जानकारी"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -919,6 +1381,50 @@
         }
       ]
     },
+    "hi/jensen-huang.html": {
+      "language": "hi",
+      "title": "जेंसन हुआंग की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "जेंसन हुआंग NVIDIA के सह-संस्थापक तथा President और CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 124 बिलियन के अनुमान के साथ 13वाँ…",
+      "canonical": "https://richlist.pages.dev/hi/jensen-huang",
+      "robots": "index,follow",
+      "focus_keyword": "जेंसन हुआंग की संपत्ति",
+      "secondary_keywords": [
+        "जेंसन हुआंग का कारोबार",
+        "जेंसन हुआंग की प्रोफ़ाइल",
+        "NVIDIA"
+      ],
+      "meta_keywords": [
+        "जेंसन हुआंग की संपत्ति",
+        "जेंसन हुआंग का कारोबार",
+        "जेंसन हुआंग की प्रोफ़ाइल",
+        "NVIDIA"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/jim-walton-family.html": {
+      "language": "hi",
+      "title": "जिम वॉल्टन एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Forbes ने Jim Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; यह परिवार की संपत्ति है, केवल Jim Walton की व्यक्तिगत संपत्ति नहीं। Forbes के 27 दिसंबर…",
+      "canonical": "https://richlist.pages.dev/hi/jim-walton-family",
+      "robots": "index,follow",
+      "focus_keyword": "जिम वॉल्टन एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "जिम वॉल्टन एवं परिवार का कारोबार",
+        "Walmart family interests",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "जिम वॉल्टन एवं परिवार की प्रोफ़ाइल",
+        "जिम वॉल्टन एवं परिवार का कारोबार",
+        "Walmart family interests",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/kiran-mazumdar-shaw.html": {
       "language": "hi",
       "title": "किरण मजूमदार-शॉ की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -952,6 +1458,28 @@
           ]
         }
       ]
+    },
+    "hi/krishna-chivukula.html": {
+      "language": "hi",
+      "title": "कृष्णा चिवुकुला की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "कृष्णा चिवुकुला Indo-MIM से जुड़े संस्थापक हैं, जिसका कारोबार प्रिसिजन इंजीनियरिंग और मेटल इंजेक्शन मोल्डिंग में है। Forbes India की 2026 सूची में उन्हें…",
+      "canonical": "https://richlist.pages.dev/hi/krishna-chivukula",
+      "robots": "index,follow",
+      "focus_keyword": "कृष्णा चिवुकुला की संपत्ति",
+      "secondary_keywords": [
+        "कृष्णा चिवुकुला का कारोबार",
+        "कृष्णा चिवुकुला की प्रोफ़ाइल",
+        "Indo-MIM"
+      ],
+      "meta_keywords": [
+        "कृष्णा चिवुकुला की संपत्ति",
+        "कृष्णा चिवुकुला का कारोबार",
+        "कृष्णा चिवुकुला की प्रोफ़ाइल",
+        "Indo-MIM"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "hi/kumar-mangalam-birla.html": {
       "language": "hi",
@@ -987,6 +1515,28 @@
         }
       ]
     },
+    "hi/kushal-chaitanya-desai.html": {
+      "language": "hi",
+      "title": "कुशल एवं चैतन्य देसाई की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "भाई कुशल और चैतन्य देसाई को Forbes India की 2026 सूची में USD 4.25 बिलियन की संयुक्त अनुमानित संपत्ति के साथ 69वाँ स्थान मिला। यह राशि किसी एक व्यक्ति की…",
+      "canonical": "https://richlist.pages.dev/hi/kushal-chaitanya-desai",
+      "robots": "index,follow",
+      "focus_keyword": "कुशल एवं चैतन्य देसाई की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "कुशल एवं चैतन्य देसाई का कारोबार",
+        "APAR Industries",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "कुशल एवं चैतन्य देसाई की प्रोफ़ाइल",
+        "कुशल एवं चैतन्य देसाई का कारोबार",
+        "APAR Industries",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/lakshmi-mittal.html": {
       "language": "hi",
       "title": "लक्ष्मी मित्तल की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -1020,6 +1570,28 @@
           ]
         }
       ]
+    },
+    "hi/larry-ellison.html": {
+      "language": "hi",
+      "title": "लैरी एलिसन की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "लैरी एलिसन Oracle के सह-संस्थापक और इसके Executive Chairman एवं CTO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 161 बिलियन के अनुमान के…",
+      "canonical": "https://richlist.pages.dev/hi/larry-ellison",
+      "robots": "index,follow",
+      "focus_keyword": "लैरी एलिसन की संपत्ति",
+      "secondary_keywords": [
+        "लैरी एलिसन का कारोबार",
+        "लैरी एलिसन की प्रोफ़ाइल",
+        "Oracle Corporation"
+      ],
+      "meta_keywords": [
+        "लैरी एलिसन की संपत्ति",
+        "लैरी एलिसन का कारोबार",
+        "लैरी एलिसन की प्रोफ़ाइल",
+        "Oracle Corporation"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "hi/larry-page.html": {
       "language": "hi",
@@ -1133,6 +1705,50 @@
         }
       ]
     },
+    "hi/michael-bloomberg.html": {
+      "language": "hi",
+      "title": "माइकल ब्लूमबर्ग की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "माइकल ब्लूमबर्ग ने Bloomberg L.P. और Bloomberg Philanthropies की स्थापना की तथा वे न्यूयॉर्क के तीन कार्यकाल तक मेयर रहे। Forbes के 27 दिसंबर 2026 के…",
+      "canonical": "https://richlist.pages.dev/hi/michael-bloomberg",
+      "robots": "index,follow",
+      "focus_keyword": "माइकल ब्लूमबर्ग की संपत्ति",
+      "secondary_keywords": [
+        "माइकल ब्लूमबर्ग का कारोबार",
+        "माइकल ब्लूमबर्ग की प्रोफ़ाइल",
+        "Bloomberg L.P.; Bloomberg Philanthropies"
+      ],
+      "meta_keywords": [
+        "माइकल ब्लूमबर्ग की संपत्ति",
+        "माइकल ब्लूमबर्ग का कारोबार",
+        "माइकल ब्लूमबर्ग की प्रोफ़ाइल",
+        "Bloomberg L.P.; Bloomberg Philanthropies"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/michael-dell.html": {
+      "language": "hi",
+      "title": "माइकल डेल की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "माइकल डेल ने Dell Technologies की स्थापना की और इसके चेयरमैन एवं CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 218.1 बिलियन के अनुमान…",
+      "canonical": "https://richlist.pages.dev/hi/michael-dell",
+      "robots": "index,follow",
+      "focus_keyword": "माइकल डेल की संपत्ति",
+      "secondary_keywords": [
+        "माइकल डेल का कारोबार",
+        "माइकल डेल की प्रोफ़ाइल",
+        "Dell Technologies"
+      ],
+      "meta_keywords": [
+        "माइकल डेल की संपत्ति",
+        "माइकल डेल का कारोबार",
+        "माइकल डेल की प्रोफ़ाइल",
+        "Dell Technologies"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/mukesh-ambani.html": {
       "language": "hi",
       "title": "मुकेश अंबानी की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -1167,6 +1783,28 @@
         }
       ]
     },
+    "hi/narayana-murthy.html": {
+      "language": "hi",
+      "title": "एन. आर. नारायण मूर्ति की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "एन. आर. नारायण मूर्ति ने 1981 में Infosys की स्थापना की। Forbes India की 2026 सूची में उन्हें USD 3.95 बिलियन के अनुमान के साथ 78वाँ स्थान मिला। Forbes…",
+      "canonical": "https://richlist.pages.dev/hi/narayana-murthy",
+      "robots": "index,follow",
+      "focus_keyword": "एन. आर. नारायण मूर्ति की संपत्ति",
+      "secondary_keywords": [
+        "एन. आर. नारायण मूर्ति का कारोबार",
+        "एन. आर. नारायण मूर्ति की प्रोफ़ाइल",
+        "Infosys"
+      ],
+      "meta_keywords": [
+        "एन. आर. नारायण मूर्ति की संपत्ति",
+        "एन. आर. नारायण मूर्ति का कारोबार",
+        "एन. आर. नारायण मूर्ति की प्रोफ़ाइल",
+        "Infosys"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/nitin-agrawal.html": {
       "language": "hi",
       "title": "नितिन अग्रवाल की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
@@ -1183,6 +1821,28 @@
         "नितिन अग्रवाल की प्रोफ़ाइल",
         "नितिन अग्रवाल का कारोबार",
         "Prakash Asphaltings & Toll Highways (India) Ltd.",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/rob-walton-family.html": {
+      "language": "hi",
+      "title": "रॉब वॉल्टन एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Forbes ने Rob Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; इसे केवल Rob Walton की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27 दिसंबर 2026 के…",
+      "canonical": "https://richlist.pages.dev/hi/rob-walton-family",
+      "robots": "index,follow",
+      "focus_keyword": "रॉब वॉल्टन एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "रॉब वॉल्टन एवं परिवार का कारोबार",
+        "Walmart family interests",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "रॉब वॉल्टन एवं परिवार की प्रोफ़ाइल",
+        "रॉब वॉल्टन एवं परिवार का कारोबार",
+        "Walmart family interests",
         "उम्र और सार्वजनिक जानकारी"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
@@ -1290,6 +1950,28 @@
           ]
         }
       ]
+    },
+    "hi/steve-ballmer.html": {
+      "language": "hi",
+      "title": "स्टीव बाल्मर की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "स्टीव बाल्मर Microsoft के पूर्व CEO और LA Clippers के चेयरमैन हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 147.7 बिलियन के अनुमान के साथ…",
+      "canonical": "https://richlist.pages.dev/hi/steve-ballmer",
+      "robots": "index,follow",
+      "focus_keyword": "स्टीव बाल्मर की संपत्ति",
+      "secondary_keywords": [
+        "स्टीव बाल्मर का कारोबार",
+        "स्टीव बाल्मर की प्रोफ़ाइल",
+        "LA Clippers; Microsoft"
+      ],
+      "meta_keywords": [
+        "स्टीव बाल्मर की संपत्ति",
+        "स्टीव बाल्मर का कारोबार",
+        "स्टीव बाल्मर की प्रोफ़ाइल",
+        "LA Clippers; Microsoft"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "hi/sudhir-agarwal.html": {
       "language": "hi",
@@ -1435,6 +2117,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/thomas-peterffy.html": {
+      "language": "hi",
+      "title": "थॉमस पीटरफी की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "थॉमस पीटरफी ने Interactive Brokers की स्थापना की और इसके बोर्ड के चेयरमैन हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 96.4 बिलियन के…",
+      "canonical": "https://richlist.pages.dev/hi/thomas-peterffy",
+      "robots": "index,follow",
+      "focus_keyword": "थॉमस पीटरफी की संपत्ति",
+      "secondary_keywords": [
+        "थॉमस पीटरफी का कारोबार",
+        "थॉमस पीटरफी की प्रोफ़ाइल",
+        "Interactive Brokers"
+      ],
+      "meta_keywords": [
+        "थॉमस पीटरफी की संपत्ति",
+        "थॉमस पीटरफी का कारोबार",
+        "थॉमस पीटरफी की प्रोफ़ाइल",
+        "Interactive Brokers"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/today.html": {
       "language": "hi",
       "title": "आज का धन-संपत्ति डैशबोर्ड — RICHLIST",
@@ -1496,6 +2200,50 @@
         "विनोद कुमार अग्रवाल का कारोबार",
         "विनोद कुमार अग्रवाल की प्रोफ़ाइल",
         "Agarwal Coal Corporation"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/virani-brothers-family.html": {
+      "language": "hi",
+      "title": "विरानी बंधु परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "Balaji Wafers से जुड़े भाई भिखाभाई, चंदुभाई और कंजिभाई विरानी को Forbes India की 2026 सूची में USD 3.45 बिलियन की संयुक्त अनुमानित संपत्ति के साथ 90वाँ…",
+      "canonical": "https://richlist.pages.dev/hi/virani-brothers-family",
+      "robots": "index,follow",
+      "focus_keyword": "विरानी बंधु परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "विरानी बंधु परिवार का कारोबार",
+        "Balaji Wafers",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "विरानी बंधु परिवार की प्रोफ़ाइल",
+        "विरानी बंधु परिवार का कारोबार",
+        "Balaji Wafers",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hinduja-family.html": {
+      "language": "en",
+      "title": "Hinduja Family Profile & Business | RICHLIST",
+      "description": "The Hinduja Family is ranked tenth on the 2026 Forbes India list with a combined estimated fortune of USD 21.2 billion. This is family wealth, not an…",
+      "canonical": "https://richlist.pages.dev/hinduja-family",
+      "robots": "index,follow",
+      "focus_keyword": "Hinduja Family profile",
+      "secondary_keywords": [
+        "Hinduja Family business profile",
+        "Hinduja Group",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Hinduja Family profile",
+        "Hinduja Family business profile",
+        "Hinduja Group",
+        "age and public information"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -1734,6 +2482,50 @@
         }
       ]
     },
+    "jensen-huang.html": {
+      "language": "en",
+      "title": "Jensen Huang Net Worth, Business & Profile | RICHLIST",
+      "description": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer. Forbes ranked this profile #13 on its 27 December 2026 real-time…",
+      "canonical": "https://richlist.pages.dev/jensen-huang",
+      "robots": "index,follow",
+      "focus_keyword": "Jensen Huang net worth",
+      "secondary_keywords": [
+        "Jensen Huang business profile",
+        "NVIDIA",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Jensen Huang net worth",
+        "Jensen Huang business profile",
+        "NVIDIA",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "jim-walton-family.html": {
+      "language": "en",
+      "title": "Jim Walton & family Profile & Business | RICHLIST",
+      "description": "Forbes lists Jim Walton and family with combined wealth; the published value refers to family-linked holdings, not a standalone personal valuation.…",
+      "canonical": "https://richlist.pages.dev/jim-walton-family",
+      "robots": "index,follow",
+      "focus_keyword": "Jim Walton & family profile",
+      "secondary_keywords": [
+        "Jim Walton & family business profile",
+        "Walmart family interests",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Jim Walton & family profile",
+        "Jim Walton & family business profile",
+        "Walmart family interests",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "kiran-mazumdar-shaw.html": {
       "language": "en",
       "title": "Kiran Mazumdar-Shaw Net Worth, Business & Profile | RICHLIST",
@@ -1767,6 +2559,28 @@
           ]
         }
       ]
+    },
+    "krishna-chivukula.html": {
+      "language": "en",
+      "title": "Krishna Chivukula Net Worth, Business & Profile | RICHLIST",
+      "description": "Krishna Chivukula is associated with Indo-MIM, a precision-engineering and metal-injection-moulding business. Forbes India ranked him sixty-sixth in 2026…",
+      "canonical": "https://richlist.pages.dev/krishna-chivukula",
+      "robots": "index,follow",
+      "focus_keyword": "Krishna Chivukula net worth",
+      "secondary_keywords": [
+        "Krishna Chivukula business profile",
+        "Indo-MIM",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Krishna Chivukula net worth",
+        "Krishna Chivukula business profile",
+        "Indo-MIM",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "kumar-mangalam-birla.html": {
       "language": "en",
@@ -1802,6 +2616,28 @@
         }
       ]
     },
+    "kushal-chaitanya-desai.html": {
+      "language": "en",
+      "title": "Kushal & Chaitanya Desai Profile & Business | RICHLIST",
+      "description": "Brothers Kushal and Chaitanya Desai were jointly ranked sixty-ninth in Forbes India's 2026 list with combined estimated wealth of USD 4.25 billion. The…",
+      "canonical": "https://richlist.pages.dev/kushal-chaitanya-desai",
+      "robots": "index,follow",
+      "focus_keyword": "Kushal & Chaitanya Desai profile",
+      "secondary_keywords": [
+        "Kushal & Chaitanya Desai business profile",
+        "APAR Industries",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Kushal & Chaitanya Desai profile",
+        "Kushal & Chaitanya Desai business profile",
+        "APAR Industries",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "lakshmi-mittal.html": {
       "language": "en",
       "title": "Lakshmi N. Mittal Net Worth, Business & Profile | RICHLIST",
@@ -1835,6 +2671,28 @@
           ]
         }
       ]
+    },
+    "larry-ellison.html": {
+      "language": "en",
+      "title": "Larry Ellison Net Worth, Business & Profile | RICHLIST",
+      "description": "Larry Ellison co-founded Oracle and serves as its executive chairman and chief technology officer. Forbes ranked this profile #7 on its 27 December 2026…",
+      "canonical": "https://richlist.pages.dev/larry-ellison",
+      "robots": "index,follow",
+      "focus_keyword": "Larry Ellison net worth",
+      "secondary_keywords": [
+        "Larry Ellison business profile",
+        "Oracle Corporation",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Larry Ellison net worth",
+        "Larry Ellison business profile",
+        "Oracle Corporation",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "larry-page.html": {
       "language": "en",
@@ -1992,6 +2850,50 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "michael-bloomberg.html": {
+      "language": "en",
+      "title": "Michael Bloomberg Net Worth, Business & Profile | RICHLIST",
+      "description": "Michael Bloomberg founded Bloomberg L.P. and Bloomberg Philanthropies and served three terms as mayor of New York City. Forbes ranked this profile #20 on…",
+      "canonical": "https://richlist.pages.dev/michael-bloomberg",
+      "robots": "index,follow",
+      "focus_keyword": "Michael Bloomberg net worth",
+      "secondary_keywords": [
+        "Michael Bloomberg business profile",
+        "Bloomberg L.P.; Bloomberg Philanthropies",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Michael Bloomberg net worth",
+        "Michael Bloomberg business profile",
+        "Bloomberg L.P.; Bloomberg Philanthropies",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "michael-dell.html": {
+      "language": "en",
+      "title": "Michael Dell Net Worth, Business & Profile | RICHLIST",
+      "description": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer. Forbes ranked this profile #6 on its 27 December 2026…",
+      "canonical": "https://richlist.pages.dev/michael-dell",
+      "robots": "index,follow",
+      "focus_keyword": "Michael Dell net worth",
+      "secondary_keywords": [
+        "Michael Dell business profile",
+        "Dell Technologies",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Michael Dell net worth",
+        "Michael Dell business profile",
+        "Dell Technologies",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "mukesh-ambani.html": {
       "language": "en",
       "title": "Mukesh Ambani Net Worth, Business & Profile | RICHLIST",
@@ -2025,6 +2927,28 @@
           ]
         }
       ]
+    },
+    "narayana-murthy.html": {
+      "language": "en",
+      "title": "N.R. Narayana Murthy Net Worth, Business & Profile | RICHLIST",
+      "description": "N.R. Narayana Murthy founded Infosys in 1981. Forbes India placed him seventy-eighth in 2026 with estimated wealth of USD 3.95 billion. Forbes ranked…",
+      "canonical": "https://richlist.pages.dev/narayana-murthy",
+      "robots": "index,follow",
+      "focus_keyword": "N.R. Narayana Murthy net worth",
+      "secondary_keywords": [
+        "N.R. Narayana Murthy business profile",
+        "Infosys",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "N.R. Narayana Murthy net worth",
+        "N.R. Narayana Murthy business profile",
+        "Infosys",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "nitin-agrawal.html": {
       "language": "en",
@@ -2136,6 +3060,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "rob-walton-family.html": {
+      "language": "en",
+      "title": "Rob Walton & family Profile & Business | RICHLIST",
+      "description": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone. Forbes ranked this profile #9 on its 27…",
+      "canonical": "https://richlist.pages.dev/rob-walton-family",
+      "robots": "index,follow",
+      "focus_keyword": "Rob Walton & family profile",
+      "secondary_keywords": [
+        "Rob Walton & family business profile",
+        "Walmart family interests",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Rob Walton & family profile",
+        "Rob Walton & family business profile",
+        "Walmart family interests",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "savitri-jindal.html": {
       "language": "en",
       "title": "Savitri Jindal Net Worth, Business & Profile | RICHLIST",
@@ -2237,6 +3183,28 @@
           ]
         }
       ]
+    },
+    "steve-ballmer.html": {
+      "language": "en",
+      "title": "Steve Ballmer Net Worth, Business & Profile | RICHLIST",
+      "description": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers. Forbes ranked this profile #8 on its 27 December…",
+      "canonical": "https://richlist.pages.dev/steve-ballmer",
+      "robots": "index,follow",
+      "focus_keyword": "Steve Ballmer net worth",
+      "secondary_keywords": [
+        "Steve Ballmer business profile",
+        "LA Clippers; Microsoft",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Steve Ballmer net worth",
+        "Steve Ballmer business profile",
+        "LA Clippers; Microsoft",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "sudhir-agarwal.html": {
       "language": "en",
@@ -2404,6 +3372,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "thomas-peterffy.html": {
+      "language": "en",
+      "title": "Thomas Peterffy Net Worth, Business & Profile | RICHLIST",
+      "description": "Thomas Peterffy founded Interactive Brokers and serves as chairman of its board. Forbes ranked this profile #19 on its 27 December 2026 real-time…",
+      "canonical": "https://richlist.pages.dev/thomas-peterffy",
+      "robots": "index,follow",
+      "focus_keyword": "Thomas Peterffy net worth",
+      "secondary_keywords": [
+        "Thomas Peterffy business profile",
+        "Interactive Brokers",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Thomas Peterffy net worth",
+        "Thomas Peterffy business profile",
+        "Interactive Brokers",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "today.html": {
       "language": "en",
       "title": "Today Wealth Dashboard — Gains, Losses & Richest People | RICHLIST",
@@ -2470,1059 +3460,23 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
-    "michael-dell.html": {
-      "language": "en",
-      "title": "Michael Dell Net Worth, Business & Profile | RICHLIST",
-      "description": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer. Forbes ranked this profile #6 on its 27 December 2026…",
-      "canonical": "https://richlist.pages.dev/michael-dell",
-      "robots": "index,follow",
-      "focus_keyword": "Michael Dell net worth",
-      "secondary_keywords": [
-        "Michael Dell business profile",
-        "Dell Technologies wealth",
-        "RICHLIST Michael Dell"
-      ],
-      "meta_keywords": [
-        "Michael Dell net worth",
-        "Michael Dell business profile",
-        "Dell Technologies wealth",
-        "Technology and IT infrastructure billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/michael-dell.html": {
-      "language": "hi",
-      "title": "माइकल डेल — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "माइकल डेल ने Dell Technologies की स्थापना की और इसके चेयरमैन एवं CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 218.1 बिलियन के अनुमान…",
-      "canonical": "https://richlist.pages.dev/hi/michael-dell",
-      "robots": "index,follow",
-      "focus_keyword": "Michael Dell net worth",
-      "secondary_keywords": [
-        "Michael Dell business profile",
-        "Dell Technologies wealth",
-        "RICHLIST Michael Dell"
-      ],
-      "meta_keywords": [
-        "Michael Dell net worth",
-        "Michael Dell business profile",
-        "Dell Technologies wealth",
-        "Technology and IT infrastructure billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "larry-ellison.html": {
-      "language": "en",
-      "title": "Larry Ellison Net Worth, Business & Profile | RICHLIST",
-      "description": "Larry Ellison co-founded Oracle and serves as its executive chairman and chief technology officer. Forbes ranked this profile #7 on its 27 December 2026…",
-      "canonical": "https://richlist.pages.dev/larry-ellison",
-      "robots": "index,follow",
-      "focus_keyword": "Larry Ellison net worth",
-      "secondary_keywords": [
-        "Larry Ellison business profile",
-        "Oracle Corporation wealth",
-        "RICHLIST Larry Ellison"
-      ],
-      "meta_keywords": [
-        "Larry Ellison net worth",
-        "Larry Ellison business profile",
-        "Oracle Corporation wealth",
-        "Enterprise software and cloud technology billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/larry-ellison.html": {
-      "language": "hi",
-      "title": "लैरी एलिसन — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "लैरी एलिसन Oracle के सह-संस्थापक और इसके Executive Chairman एवं CTO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 161 बिलियन के अनुमान के…",
-      "canonical": "https://richlist.pages.dev/hi/larry-ellison",
-      "robots": "index,follow",
-      "focus_keyword": "Larry Ellison net worth",
-      "secondary_keywords": [
-        "Larry Ellison business profile",
-        "Oracle Corporation wealth",
-        "RICHLIST Larry Ellison"
-      ],
-      "meta_keywords": [
-        "Larry Ellison net worth",
-        "Larry Ellison business profile",
-        "Oracle Corporation wealth",
-        "Enterprise software and cloud technology billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "steve-ballmer.html": {
-      "language": "en",
-      "title": "Steve Ballmer Net Worth, Business & Profile | RICHLIST",
-      "description": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers. Forbes ranked this profile #8 on its 27 December…",
-      "canonical": "https://richlist.pages.dev/steve-ballmer",
-      "robots": "index,follow",
-      "focus_keyword": "Steve Ballmer net worth",
-      "secondary_keywords": [
-        "Steve Ballmer business profile",
-        "LA Clippers; Microsoft wealth",
-        "RICHLIST Steve Ballmer"
-      ],
-      "meta_keywords": [
-        "Steve Ballmer net worth",
-        "Steve Ballmer business profile",
-        "LA Clippers; Microsoft wealth",
-        "Technology, software and sports billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/steve-ballmer.html": {
-      "language": "hi",
-      "title": "स्टीव बाल्मर — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "स्टीव बाल्मर Microsoft के पूर्व CEO और LA Clippers के चेयरमैन हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 147.7 बिलियन के अनुमान के साथ…",
-      "canonical": "https://richlist.pages.dev/hi/steve-ballmer",
-      "robots": "index,follow",
-      "focus_keyword": "Steve Ballmer net worth",
-      "secondary_keywords": [
-        "Steve Ballmer business profile",
-        "LA Clippers; Microsoft wealth",
-        "RICHLIST Steve Ballmer"
-      ],
-      "meta_keywords": [
-        "Steve Ballmer net worth",
-        "Steve Ballmer business profile",
-        "LA Clippers; Microsoft wealth",
-        "Technology, software and sports billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "rob-walton-family.html": {
-      "language": "en",
-      "title": "Rob Walton & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone. Forbes ranked this profile #9 on its 27…",
-      "canonical": "https://richlist.pages.dev/rob-walton-family",
-      "robots": "index,follow",
-      "focus_keyword": "Rob Walton & family net worth",
-      "secondary_keywords": [
-        "Rob Walton & family business profile",
-        "Walmart family interests wealth",
-        "RICHLIST Rob Walton & family"
-      ],
-      "meta_keywords": [
-        "Rob Walton & family net worth",
-        "Rob Walton & family business profile",
-        "Walmart family interests wealth",
-        "Retail and family business holdings billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/rob-walton-family.html": {
-      "language": "hi",
-      "title": "रॉब वॉल्टन एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Forbes ने Rob Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; इसे केवल Rob Walton की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27 दिसंबर 2026 के…",
-      "canonical": "https://richlist.pages.dev/hi/rob-walton-family",
-      "robots": "index,follow",
-      "focus_keyword": "Rob Walton & family net worth",
-      "secondary_keywords": [
-        "Rob Walton & family business profile",
-        "Walmart family interests wealth",
-        "RICHLIST Rob Walton & family"
-      ],
-      "meta_keywords": [
-        "Rob Walton & family net worth",
-        "Rob Walton & family business profile",
-        "Walmart family interests wealth",
-        "Retail and family business holdings billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "amancio-ortega.html": {
-      "language": "en",
-      "title": "Amancio Ortega Net Worth, Business & Profile | RICHLIST",
-      "description": "Amancio Ortega founded Inditex, the global fashion retail group behind Zara and other brands. Forbes ranked this profile #10 on its 27 December 2026…",
-      "canonical": "https://richlist.pages.dev/amancio-ortega",
-      "robots": "index,follow",
-      "focus_keyword": "Amancio Ortega net worth",
-      "secondary_keywords": [
-        "Amancio Ortega business profile",
-        "Inditex / Zara wealth",
-        "RICHLIST Amancio Ortega"
-      ],
-      "meta_keywords": [
-        "Amancio Ortega net worth",
-        "Amancio Ortega business profile",
-        "Inditex / Zara wealth",
-        "Fashion retail and apparel billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/amancio-ortega.html": {
-      "language": "hi",
-      "title": "अमान्सियो ओर्टेगा — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "अमान्सियो ओर्टेगा ने Inditex की स्थापना की, जो Zara सहित वैश्विक फैशन रिटेल ब्रांडों का समूह है। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD…",
-      "canonical": "https://richlist.pages.dev/hi/amancio-ortega",
-      "robots": "index,follow",
-      "focus_keyword": "Amancio Ortega net worth",
-      "secondary_keywords": [
-        "Amancio Ortega business profile",
-        "Inditex / Zara wealth",
-        "RICHLIST Amancio Ortega"
-      ],
-      "meta_keywords": [
-        "Amancio Ortega net worth",
-        "Amancio Ortega business profile",
-        "Inditex / Zara wealth",
-        "Fashion retail and apparel billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "jim-walton-family.html": {
-      "language": "en",
-      "title": "Jim Walton & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Forbes lists Jim Walton and family with combined wealth; the published value refers to family-linked holdings, not a standalone personal valuation.…",
-      "canonical": "https://richlist.pages.dev/jim-walton-family",
-      "robots": "index,follow",
-      "focus_keyword": "Jim Walton & family net worth",
-      "secondary_keywords": [
-        "Jim Walton & family business profile",
-        "Walmart family interests wealth",
-        "RICHLIST Jim Walton & family"
-      ],
-      "meta_keywords": [
-        "Jim Walton & family net worth",
-        "Jim Walton & family business profile",
-        "Walmart family interests wealth",
-        "Retail, banking and family business holdings billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/jim-walton-family.html": {
-      "language": "hi",
-      "title": "जिम वॉल्टन एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Forbes ने Jim Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; यह परिवार की संपत्ति है, केवल Jim Walton की व्यक्तिगत संपत्ति नहीं। Forbes के 27 दिसंबर…",
-      "canonical": "https://richlist.pages.dev/hi/jim-walton-family",
-      "robots": "index,follow",
-      "focus_keyword": "Jim Walton & family net worth",
-      "secondary_keywords": [
-        "Jim Walton & family business profile",
-        "Walmart family interests wealth",
-        "RICHLIST Jim Walton & family"
-      ],
-      "meta_keywords": [
-        "Jim Walton & family net worth",
-        "Jim Walton & family business profile",
-        "Walmart family interests wealth",
-        "Retail, banking and family business holdings billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "alice-walton.html": {
-      "language": "en",
-      "title": "Alice Walton Net Worth, Business & Profile | RICHLIST",
-      "description": "Alice Walton is a philanthropist and arts patron who founded Crystal Bridges Museum of American Art. Forbes ranked this profile #12 on its 27 December…",
-      "canonical": "https://richlist.pages.dev/alice-walton",
-      "robots": "index,follow",
-      "focus_keyword": "Alice Walton net worth",
-      "secondary_keywords": [
-        "Alice Walton business profile",
-        "Walmart family interests; Crystal Bridges Museum of American Art wealth",
-        "RICHLIST Alice Walton"
-      ],
-      "meta_keywords": [
-        "Alice Walton net worth",
-        "Alice Walton business profile",
-        "Walmart family interests; Crystal Bridges Museum of American Art wealth",
-        "Retail investments, philanthropy and arts billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/alice-walton.html": {
-      "language": "hi",
-      "title": "ऐलिस वॉल्टन — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "ऐलिस वॉल्टन परोपकारी और कला संरक्षक हैं तथा उन्होंने Crystal Bridges Museum of American Art की स्थापना की। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट…",
-      "canonical": "https://richlist.pages.dev/hi/alice-walton",
-      "robots": "index,follow",
-      "focus_keyword": "Alice Walton net worth",
-      "secondary_keywords": [
-        "Alice Walton business profile",
-        "Walmart family interests; Crystal Bridges Museum of American Art wealth",
-        "RICHLIST Alice Walton"
-      ],
-      "meta_keywords": [
-        "Alice Walton net worth",
-        "Alice Walton business profile",
-        "Walmart family interests; Crystal Bridges Museum of American Art wealth",
-        "Retail investments, philanthropy and arts billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "jensen-huang.html": {
-      "language": "en",
-      "title": "Jensen Huang Net Worth, Business & Profile | RICHLIST",
-      "description": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer. Forbes ranked this profile #13 on its 27 December 2026 real-time…",
-      "canonical": "https://richlist.pages.dev/jensen-huang",
-      "robots": "index,follow",
-      "focus_keyword": "Jensen Huang net worth",
-      "secondary_keywords": [
-        "Jensen Huang business profile",
-        "NVIDIA wealth",
-        "RICHLIST Jensen Huang"
-      ],
-      "meta_keywords": [
-        "Jensen Huang net worth",
-        "Jensen Huang business profile",
-        "NVIDIA wealth",
-        "Semiconductors, accelerated computing and AI billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/jensen-huang.html": {
-      "language": "hi",
-      "title": "जेंसन हुआंग — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "जेंसन हुआंग NVIDIA के सह-संस्थापक तथा President और CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 124 बिलियन के अनुमान के साथ 13वाँ…",
-      "canonical": "https://richlist.pages.dev/hi/jensen-huang",
-      "robots": "index,follow",
-      "focus_keyword": "Jensen Huang net worth",
-      "secondary_keywords": [
-        "Jensen Huang business profile",
-        "NVIDIA wealth",
-        "RICHLIST Jensen Huang"
-      ],
-      "meta_keywords": [
-        "Jensen Huang net worth",
-        "Jensen Huang business profile",
-        "NVIDIA wealth",
-        "Semiconductors, accelerated computing and AI billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "carlos-slim-helu-family.html": {
-      "language": "en",
-      "title": "Carlos Slim Helu & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Forbes lists Carlos Slim Helu and family with a combined estimate; the published amount is family-linked wealth, not a separate personal valuation.…",
-      "canonical": "https://richlist.pages.dev/carlos-slim-helu-family",
-      "robots": "index,follow",
-      "focus_keyword": "Carlos Slim Helu & family net worth",
-      "secondary_keywords": [
-        "Carlos Slim Helu & family business profile",
-        "Grupo Carso; América Móvil wealth",
-        "RICHLIST Carlos Slim Helu & family"
-      ],
-      "meta_keywords": [
-        "Carlos Slim Helu & family net worth",
-        "Carlos Slim Helu & family business profile",
-        "Grupo Carso; América Móvil wealth",
-        "Telecommunications, retail and diversified investments billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/carlos-slim-helu-family.html": {
-      "language": "hi",
-      "title": "कार्लोस स्लिम हेलू एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Forbes ने Carlos Slim Helu एवं परिवार की संयुक्त अनुमानित संपत्ति दर्ज की है; इसे किसी एक व्यक्ति की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27…",
-      "canonical": "https://richlist.pages.dev/hi/carlos-slim-helu-family",
-      "robots": "index,follow",
-      "focus_keyword": "Carlos Slim Helu & family net worth",
-      "secondary_keywords": [
-        "Carlos Slim Helu & family business profile",
-        "Grupo Carso; América Móvil wealth",
-        "RICHLIST Carlos Slim Helu & family"
-      ],
-      "meta_keywords": [
-        "Carlos Slim Helu & family net worth",
-        "Carlos Slim Helu & family business profile",
-        "Grupo Carso; América Móvil wealth",
-        "Telecommunications, retail and diversified investments billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "bill-gates.html": {
-      "language": "en",
-      "title": "Bill Gates Net Worth, Business & Profile | RICHLIST",
-      "description": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation. Forbes ranked this profile #15 on its 27 December…",
-      "canonical": "https://richlist.pages.dev/bill-gates",
-      "robots": "index,follow",
-      "focus_keyword": "Bill Gates net worth",
-      "secondary_keywords": [
-        "Bill Gates business profile",
-        "Gates Foundation; Microsoft wealth",
-        "RICHLIST Bill Gates"
-      ],
-      "meta_keywords": [
-        "Bill Gates net worth",
-        "Bill Gates business profile",
-        "Gates Foundation; Microsoft wealth",
-        "Software, technology and philanthropy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/bill-gates.html": {
-      "language": "hi",
-      "title": "बिल गेट्स — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "बिल गेट्स ने Microsoft की सह-स्थापना की और Gates Foundation के Chair एवं Board Member हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 118.8…",
-      "canonical": "https://richlist.pages.dev/hi/bill-gates",
-      "robots": "index,follow",
-      "focus_keyword": "Bill Gates net worth",
-      "secondary_keywords": [
-        "Bill Gates business profile",
-        "Gates Foundation; Microsoft wealth",
-        "RICHLIST Bill Gates"
-      ],
-      "meta_keywords": [
-        "Bill Gates net worth",
-        "Bill Gates business profile",
-        "Gates Foundation; Microsoft wealth",
-        "Software, technology and philanthropy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "changpeng-zhao.html": {
-      "language": "en",
-      "title": "Changpeng Zhao Net Worth, Business & Profile | RICHLIST",
-      "description": "Changpeng Zhao, widely known as CZ, co-founded Binance and formerly served as its chief executive officer. Forbes ranked this profile #16 on its 27…",
-      "canonical": "https://richlist.pages.dev/changpeng-zhao",
-      "robots": "index,follow",
-      "focus_keyword": "Changpeng Zhao net worth",
-      "secondary_keywords": [
-        "Changpeng Zhao business profile",
-        "Binance wealth",
-        "RICHLIST Changpeng Zhao"
-      ],
-      "meta_keywords": [
-        "Changpeng Zhao net worth",
-        "Changpeng Zhao business profile",
-        "Binance wealth",
-        "Digital asset exchange and blockchain billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/changpeng-zhao.html": {
-      "language": "hi",
-      "title": "चांगपेंग झाओ — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Changpeng Zhao, जिन्हें CZ के नाम से जाना जाता है, Binance के सह-संस्थापक और पूर्व CEO हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 114.6…",
-      "canonical": "https://richlist.pages.dev/hi/changpeng-zhao",
-      "robots": "index,follow",
-      "focus_keyword": "Changpeng Zhao net worth",
-      "secondary_keywords": [
-        "Changpeng Zhao business profile",
-        "Binance wealth",
-        "RICHLIST Changpeng Zhao"
-      ],
-      "meta_keywords": [
-        "Changpeng Zhao net worth",
-        "Changpeng Zhao business profile",
-        "Binance wealth",
-        "Digital asset exchange and blockchain billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "bernard-arnault-family.html": {
-      "language": "en",
-      "title": "Bernard Arnault & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Forbes lists Bernard Arnault and family with a combined estimate. LVMH identifies Bernard Arnault as its chairman and chief executive officer. Forbes…",
-      "canonical": "https://richlist.pages.dev/bernard-arnault-family",
-      "robots": "index,follow",
-      "focus_keyword": "Bernard Arnault & family net worth",
-      "secondary_keywords": [
-        "Bernard Arnault & family business profile",
-        "LVMH wealth",
-        "RICHLIST Bernard Arnault & family"
-      ],
-      "meta_keywords": [
-        "Bernard Arnault & family net worth",
-        "Bernard Arnault & family business profile",
-        "LVMH wealth",
-        "Luxury goods, fashion and retail billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/bernard-arnault-family.html": {
-      "language": "hi",
-      "title": "बर्नार्ड अर्नो एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Forbes ने Bernard Arnault एवं परिवार की संयुक्त संपत्ति दर्ज की है। LVMH के अनुसार Bernard Arnault इसके चेयरमैन एवं CEO हैं। Forbes के 27 दिसंबर 2026 के…",
-      "canonical": "https://richlist.pages.dev/hi/bernard-arnault-family",
-      "robots": "index,follow",
-      "focus_keyword": "Bernard Arnault & family net worth",
-      "secondary_keywords": [
-        "Bernard Arnault & family business profile",
-        "LVMH wealth",
-        "RICHLIST Bernard Arnault & family"
-      ],
-      "meta_keywords": [
-        "Bernard Arnault & family net worth",
-        "Bernard Arnault & family business profile",
-        "LVMH wealth",
-        "Luxury goods, fashion and retail billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "francoise-bettencourt-meyers-family.html": {
-      "language": "en",
-      "title": "Françoise Bettencourt Meyers & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Forbes lists Françoise Bettencourt Meyers and family with combined wealth; L'Oréal's ownership disclosure identifies the family's shareholding. Forbes…",
-      "canonical": "https://richlist.pages.dev/francoise-bettencourt-meyers-family",
-      "robots": "index,follow",
-      "focus_keyword": "Françoise Bettencourt Meyers & family net worth",
-      "secondary_keywords": [
-        "Françoise Bettencourt Meyers & family business profile",
-        "L'Oréal family holding interests wealth",
-        "RICHLIST Françoise Bettencourt Meyers & family"
-      ],
-      "meta_keywords": [
-        "Françoise Bettencourt Meyers & family net worth",
-        "Françoise Bettencourt Meyers & family business profile",
-        "L'Oréal family holding interests wealth",
-        "Beauty, cosmetics and family investments billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/francoise-bettencourt-meyers-family.html": {
-      "language": "hi",
-      "title": "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Forbes ने Françoise Bettencourt Meyers एवं परिवार की संयुक्त संपत्ति दर्ज की है; L'Oréal के स्वामित्व दस्तावेज़ परिवार की हिस्सेदारी बताते हैं। Forbes के…",
-      "canonical": "https://richlist.pages.dev/hi/francoise-bettencourt-meyers-family",
-      "robots": "index,follow",
-      "focus_keyword": "Françoise Bettencourt Meyers & family net worth",
-      "secondary_keywords": [
-        "Françoise Bettencourt Meyers & family business profile",
-        "L'Oréal family holding interests wealth",
-        "RICHLIST Françoise Bettencourt Meyers & family"
-      ],
-      "meta_keywords": [
-        "Françoise Bettencourt Meyers & family net worth",
-        "Françoise Bettencourt Meyers & family business profile",
-        "L'Oréal family holding interests wealth",
-        "Beauty, cosmetics and family investments billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "thomas-peterffy.html": {
-      "language": "en",
-      "title": "Thomas Peterffy Net Worth, Business & Profile | RICHLIST",
-      "description": "Thomas Peterffy founded Interactive Brokers and serves as chairman of its board. Forbes ranked this profile #19 on its 27 December 2026 real-time…",
-      "canonical": "https://richlist.pages.dev/thomas-peterffy",
-      "robots": "index,follow",
-      "focus_keyword": "Thomas Peterffy net worth",
-      "secondary_keywords": [
-        "Thomas Peterffy business profile",
-        "Interactive Brokers wealth",
-        "RICHLIST Thomas Peterffy"
-      ],
-      "meta_keywords": [
-        "Thomas Peterffy net worth",
-        "Thomas Peterffy business profile",
-        "Interactive Brokers wealth",
-        "Financial technology and brokerage billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/thomas-peterffy.html": {
-      "language": "hi",
-      "title": "थॉमस पीटरफी — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "थॉमस पीटरफी ने Interactive Brokers की स्थापना की और इसके बोर्ड के चेयरमैन हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 96.4 बिलियन के…",
-      "canonical": "https://richlist.pages.dev/hi/thomas-peterffy",
-      "robots": "index,follow",
-      "focus_keyword": "Thomas Peterffy net worth",
-      "secondary_keywords": [
-        "Thomas Peterffy business profile",
-        "Interactive Brokers wealth",
-        "RICHLIST Thomas Peterffy"
-      ],
-      "meta_keywords": [
-        "Thomas Peterffy net worth",
-        "Thomas Peterffy business profile",
-        "Interactive Brokers wealth",
-        "Financial technology and brokerage billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "michael-bloomberg.html": {
-      "language": "en",
-      "title": "Michael Bloomberg Net Worth, Business & Profile | RICHLIST",
-      "description": "Michael Bloomberg founded Bloomberg L.P. and Bloomberg Philanthropies and served three terms as mayor of New York City. Forbes ranked this profile #20 on…",
-      "canonical": "https://richlist.pages.dev/michael-bloomberg",
-      "robots": "index,follow",
-      "focus_keyword": "Michael Bloomberg net worth",
-      "secondary_keywords": [
-        "Michael Bloomberg business profile",
-        "Bloomberg L.P.; Bloomberg Philanthropies wealth",
-        "RICHLIST Michael Bloomberg"
-      ],
-      "meta_keywords": [
-        "Michael Bloomberg net worth",
-        "Michael Bloomberg business profile",
-        "Bloomberg L.P.; Bloomberg Philanthropies wealth",
-        "Financial technology, media and philanthropy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/michael-bloomberg.html": {
-      "language": "hi",
-      "title": "माइकल ब्लूमबर्ग — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "माइकल ब्लूमबर्ग ने Bloomberg L.P. और Bloomberg Philanthropies की स्थापना की तथा वे न्यूयॉर्क के तीन कार्यकाल तक मेयर रहे। Forbes के 27 दिसंबर 2026 के…",
-      "canonical": "https://richlist.pages.dev/hi/michael-bloomberg",
-      "robots": "index,follow",
-      "focus_keyword": "Michael Bloomberg net worth",
-      "secondary_keywords": [
-        "Michael Bloomberg business profile",
-        "Bloomberg L.P.; Bloomberg Philanthropies wealth",
-        "RICHLIST Michael Bloomberg"
-      ],
-      "meta_keywords": [
-        "Michael Bloomberg net worth",
-        "Michael Bloomberg business profile",
-        "Bloomberg L.P.; Bloomberg Philanthropies wealth",
-        "Financial technology, media and philanthropy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hinduja-family.html": {
-      "language": "en",
-      "title": "Hinduja Family Net Worth, Business & Profile | RICHLIST",
-      "description": "The Hinduja Family is ranked tenth on the 2026 Forbes India list with a combined estimated fortune of USD 21.2 billion. This is family wealth, not an…",
-      "canonical": "https://richlist.pages.dev/hinduja-family",
-      "robots": "index,follow",
-      "focus_keyword": "Hinduja Family net worth",
-      "secondary_keywords": [
-        "Hinduja Family business profile",
-        "Hinduja Group wealth",
-        "RICHLIST Hinduja Family"
-      ],
-      "meta_keywords": [
-        "Hinduja Family net worth",
-        "Hinduja Family business profile",
-        "Hinduja Group wealth",
-        "Diversified conglomerate, finance, automotive and energy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/hinduja-family.html": {
-      "language": "hi",
-      "title": "हिंदुजा परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Hinduja परिवार को Forbes India की 2026 सूची में USD 21.2 बिलियन की संयुक्त अनुमानित संपत्ति के साथ दसवाँ स्थान मिला। यह परिवार की संपत्ति है, किसी एक…",
-      "canonical": "https://richlist.pages.dev/hi/hinduja-family",
-      "robots": "index,follow",
-      "focus_keyword": "Hinduja Family net worth",
-      "secondary_keywords": [
-        "Hinduja Family business profile",
-        "Hinduja Group wealth",
-        "RICHLIST Hinduja Family"
-      ],
-      "meta_keywords": [
-        "Hinduja Family net worth",
-        "Hinduja Family business profile",
-        "Hinduja Group wealth",
-        "Diversified conglomerate, finance, automotive and energy billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "azim-premji.html": {
-      "language": "en",
-      "title": "Azim Premji Net Worth, Business & Profile | RICHLIST",
-      "description": "Azim H. Premji is Wipro's Founder Chairman and a non-executive director. Forbes India ranked him thirty-second in 2026 with estimated wealth of USD 7.87…",
-      "canonical": "https://richlist.pages.dev/azim-premji",
-      "robots": "index,follow",
-      "focus_keyword": "Azim Premji net worth",
-      "secondary_keywords": [
-        "Azim Premji business profile",
-        "Wipro wealth",
-        "RICHLIST Azim Premji"
-      ],
-      "meta_keywords": [
-        "Azim Premji net worth",
-        "Azim Premji business profile",
-        "Wipro wealth",
-        "Information technology and business services billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/azim-premji.html": {
-      "language": "hi",
-      "title": "अज़ीम प्रेमजी — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Azim H. Premji Wipro के Founder Chairman और Non-Executive Director हैं। Forbes India की 2026 सूची में उन्हें USD 7.87 बिलियन के अनुमान के साथ 32वाँ स्थान…",
-      "canonical": "https://richlist.pages.dev/hi/azim-premji",
-      "robots": "index,follow",
-      "focus_keyword": "Azim Premji net worth",
-      "secondary_keywords": [
-        "Azim Premji business profile",
-        "Wipro wealth",
-        "RICHLIST Azim Premji"
-      ],
-      "meta_keywords": [
-        "Azim Premji net worth",
-        "Azim Premji business profile",
-        "Wipro wealth",
-        "Information technology and business services billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "anil-agarwal.html": {
-      "language": "en",
-      "title": "Anil Agarwal Net Worth, Business & Profile | RICHLIST",
-      "description": "Anil Agarwal is the founder and chairman of Vedanta Resources. Forbes India ranked him forty-first in 2026 with estimated wealth of USD 6.4 billion.…",
-      "canonical": "https://richlist.pages.dev/anil-agarwal",
-      "robots": "index,follow",
-      "focus_keyword": "Anil Agarwal net worth",
-      "secondary_keywords": [
-        "Anil Agarwal business profile",
-        "Vedanta Resources wealth",
-        "RICHLIST Anil Agarwal"
-      ],
-      "meta_keywords": [
-        "Anil Agarwal net worth",
-        "Anil Agarwal business profile",
-        "Vedanta Resources wealth",
-        "Metals, mining, oil and gas billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/anil-agarwal.html": {
-      "language": "hi",
-      "title": "अनिल अग्रवाल — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "अनिल अग्रवाल Vedanta Resources के संस्थापक एवं चेयरमैन हैं। Forbes India की 2026 सूची में उन्हें USD 6.4 बिलियन के अनुमान के साथ 41वाँ स्थान मिला। Forbes…",
-      "canonical": "https://richlist.pages.dev/hi/anil-agarwal",
-      "robots": "index,follow",
-      "focus_keyword": "Anil Agarwal net worth",
-      "secondary_keywords": [
-        "Anil Agarwal business profile",
-        "Vedanta Resources wealth",
-        "RICHLIST Anil Agarwal"
-      ],
-      "meta_keywords": [
-        "Anil Agarwal net worth",
-        "Anil Agarwal business profile",
-        "Vedanta Resources wealth",
-        "Metals, mining, oil and gas billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "krishna-chivukula.html": {
-      "language": "en",
-      "title": "Krishna Chivukula Net Worth, Business & Profile | RICHLIST",
-      "description": "Krishna Chivukula is associated with Indo-MIM, a precision-engineering and metal-injection-moulding business. Forbes India ranked him sixty-sixth in 2026…",
-      "canonical": "https://richlist.pages.dev/krishna-chivukula",
-      "robots": "index,follow",
-      "focus_keyword": "Krishna Chivukula net worth",
-      "secondary_keywords": [
-        "Krishna Chivukula business profile",
-        "Indo-MIM wealth",
-        "RICHLIST Krishna Chivukula"
-      ],
-      "meta_keywords": [
-        "Krishna Chivukula net worth",
-        "Krishna Chivukula business profile",
-        "Indo-MIM wealth",
-        "Precision engineering and metal injection moulding billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/krishna-chivukula.html": {
-      "language": "hi",
-      "title": "कृष्णा चिवुकुला — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "कृष्णा चिवुकुला Indo-MIM से जुड़े संस्थापक हैं, जिसका कारोबार प्रिसिजन इंजीनियरिंग और मेटल इंजेक्शन मोल्डिंग में है। Forbes India की 2026 सूची में उन्हें…",
-      "canonical": "https://richlist.pages.dev/hi/krishna-chivukula",
-      "robots": "index,follow",
-      "focus_keyword": "Krishna Chivukula net worth",
-      "secondary_keywords": [
-        "Krishna Chivukula business profile",
-        "Indo-MIM wealth",
-        "RICHLIST Krishna Chivukula"
-      ],
-      "meta_keywords": [
-        "Krishna Chivukula net worth",
-        "Krishna Chivukula business profile",
-        "Indo-MIM wealth",
-        "Precision engineering and metal injection moulding billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "kushal-chaitanya-desai.html": {
-      "language": "en",
-      "title": "Kushal & Chaitanya Desai Net Worth, Business & Profile | RICHLIST",
-      "description": "Brothers Kushal and Chaitanya Desai were jointly ranked sixty-ninth in Forbes India's 2026 list with combined estimated wealth of USD 4.25 billion. The…",
-      "canonical": "https://richlist.pages.dev/kushal-chaitanya-desai",
-      "robots": "index,follow",
-      "focus_keyword": "Kushal & Chaitanya Desai net worth",
-      "secondary_keywords": [
-        "Kushal & Chaitanya Desai business profile",
-        "APAR Industries wealth",
-        "RICHLIST Kushal & Chaitanya Desai"
-      ],
-      "meta_keywords": [
-        "Kushal & Chaitanya Desai net worth",
-        "Kushal & Chaitanya Desai business profile",
-        "APAR Industries wealth",
-        "Electrical conductors, cables and polymers billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/kushal-chaitanya-desai.html": {
-      "language": "hi",
-      "title": "कुशल एवं चैतन्य देसाई — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "भाई कुशल और चैतन्य देसाई को Forbes India की 2026 सूची में USD 4.25 बिलियन की संयुक्त अनुमानित संपत्ति के साथ 69वाँ स्थान मिला। यह राशि किसी एक व्यक्ति की…",
-      "canonical": "https://richlist.pages.dev/hi/kushal-chaitanya-desai",
-      "robots": "index,follow",
-      "focus_keyword": "Kushal & Chaitanya Desai net worth",
-      "secondary_keywords": [
-        "Kushal & Chaitanya Desai business profile",
-        "APAR Industries wealth",
-        "RICHLIST Kushal & Chaitanya Desai"
-      ],
-      "meta_keywords": [
-        "Kushal & Chaitanya Desai net worth",
-        "Kushal & Chaitanya Desai business profile",
-        "APAR Industries wealth",
-        "Electrical conductors, cables and polymers billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "narayana-murthy.html": {
-      "language": "en",
-      "title": "N.R. Narayana Murthy Net Worth, Business & Profile | RICHLIST",
-      "description": "N.R. Narayana Murthy founded Infosys in 1981. Forbes India placed him seventy-eighth in 2026 with estimated wealth of USD 3.95 billion. Forbes ranked…",
-      "canonical": "https://richlist.pages.dev/narayana-murthy",
-      "robots": "index,follow",
-      "focus_keyword": "N.R. Narayana Murthy net worth",
-      "secondary_keywords": [
-        "N.R. Narayana Murthy business profile",
-        "Infosys wealth",
-        "RICHLIST N.R. Narayana Murthy"
-      ],
-      "meta_keywords": [
-        "N.R. Narayana Murthy net worth",
-        "N.R. Narayana Murthy business profile",
-        "Infosys wealth",
-        "Information technology and software services billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/narayana-murthy.html": {
-      "language": "hi",
-      "title": "एन. आर. नारायण मूर्ति — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "एन. आर. नारायण मूर्ति ने 1981 में Infosys की स्थापना की। Forbes India की 2026 सूची में उन्हें USD 3.95 बिलियन के अनुमान के साथ 78वाँ स्थान मिला। Forbes…",
-      "canonical": "https://richlist.pages.dev/hi/narayana-murthy",
-      "robots": "index,follow",
-      "focus_keyword": "N.R. Narayana Murthy net worth",
-      "secondary_keywords": [
-        "N.R. Narayana Murthy business profile",
-        "Infosys wealth",
-        "RICHLIST N.R. Narayana Murthy"
-      ],
-      "meta_keywords": [
-        "N.R. Narayana Murthy net worth",
-        "N.R. Narayana Murthy business profile",
-        "Infosys wealth",
-        "Information technology and software services billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "aditya-khemka-family.html": {
-      "language": "en",
-      "title": "Aditya Khemka & family Net Worth, Business & Profile | RICHLIST",
-      "description": "Aditya Khemka is the managing director of Aditya Infotech. Forbes India ranked him eighty-third in 2026 with a family fortune estimated at USD 3.6…",
-      "canonical": "https://richlist.pages.dev/aditya-khemka-family",
-      "robots": "index,follow",
-      "focus_keyword": "Aditya Khemka & family net worth",
-      "secondary_keywords": [
-        "Aditya Khemka & family business profile",
-        "Aditya Infotech wealth",
-        "RICHLIST Aditya Khemka & family"
-      ],
-      "meta_keywords": [
-        "Aditya Khemka & family net worth",
-        "Aditya Khemka & family business profile",
-        "Aditya Infotech wealth",
-        "Security and video-surveillance technology billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/aditya-khemka-family.html": {
-      "language": "hi",
-      "title": "आदित्य खेमका एवं परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "आदित्य खेमका Aditya Infotech के Managing Director हैं। Forbes India की 2026 सूची में उन्हें USD 3.6 बिलियन की पारिवारिक संपत्ति के साथ 83वाँ स्थान मिला;…",
-      "canonical": "https://richlist.pages.dev/hi/aditya-khemka-family",
-      "robots": "index,follow",
-      "focus_keyword": "Aditya Khemka & family net worth",
-      "secondary_keywords": [
-        "Aditya Khemka & family business profile",
-        "Aditya Infotech wealth",
-        "RICHLIST Aditya Khemka & family"
-      ],
-      "meta_keywords": [
-        "Aditya Khemka & family net worth",
-        "Aditya Khemka & family business profile",
-        "Aditya Infotech wealth",
-        "Security and video-surveillance technology billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
     "virani-brothers-family.html": {
       "language": "en",
-      "title": "Virani Brothers Family Net Worth, Business & Profile | RICHLIST",
+      "title": "Virani Brothers Family Profile & Business | RICHLIST",
       "description": "The Virani brothers behind Balaji Wafers—Bhikhabhai, Chandubhai and Kanjibhai—were jointly ranked number ninety in Forbes India's 2026 list with combined…",
       "canonical": "https://richlist.pages.dev/virani-brothers-family",
       "robots": "index,follow",
-      "focus_keyword": "Virani Brothers Family net worth",
+      "focus_keyword": "Virani Brothers Family profile",
       "secondary_keywords": [
         "Virani Brothers Family business profile",
-        "Balaji Wafers wealth",
-        "RICHLIST Virani Brothers Family"
+        "Balaji Wafers",
+        "age and public information"
       ],
       "meta_keywords": [
-        "Virani Brothers Family net worth",
+        "Virani Brothers Family profile",
         "Virani Brothers Family business profile",
-        "Balaji Wafers wealth",
-        "Packaged snacks and food manufacturing billionaire",
-        "RICHLIST"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/virani-brothers-family.html": {
-      "language": "hi",
-      "title": "विरानी बंधु परिवार — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST",
-      "description": "Balaji Wafers से जुड़े भाई भिखाभाई, चंदुभाई और कंजिभाई विरानी को Forbes India की 2026 सूची में USD 3.45 बिलियन की संयुक्त अनुमानित संपत्ति के साथ 90वाँ…",
-      "canonical": "https://richlist.pages.dev/hi/virani-brothers-family",
-      "robots": "index,follow",
-      "focus_keyword": "Virani Brothers Family net worth",
-      "secondary_keywords": [
-        "Virani Brothers Family business profile",
-        "Balaji Wafers wealth",
-        "RICHLIST Virani Brothers Family"
-      ],
-      "meta_keywords": [
-        "Virani Brothers Family net worth",
-        "Virani Brothers Family business profile",
-        "Balaji Wafers wealth",
-        "Packaged snacks and food manufacturing billionaire",
-        "RICHLIST"
+        "Balaji Wafers",
+        "age and public information"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
