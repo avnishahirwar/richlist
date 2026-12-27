@@ -129,6 +129,7 @@ async function main() {
 
   fs.writeFileSync(DATA_PATH, JSON.stringify(profiles, null, 2) + "\n");
   console.log("Materialized " + processed + " licensed portrait assets; already-local assets skipped: " + skipped + ".");
+  console.log("RICHLIST first-party portrait import workflow completed.");
 }
 
 main().catch(error => {
