@@ -27,7 +27,7 @@ for (const profile of published) {
     if (!isPreRendered) {
       assert.ok(html.includes('id="profile-name"') && html.includes('id="profile-content"'),
         "Dynamic profile page is missing its profile content container: " + localePath);
-      assert.ok(/(?:\\.\\.\\/|\\.\\/)?assets\\/profile\\.js/.test(html),
+      assert.ok(html.includes("assets/profile.js"),
         "Dynamic profile page has no first-party profile renderer: " + localePath);
     }
     assert.ok(/<meta name="robots" content="index,follow">/i.test(html),
