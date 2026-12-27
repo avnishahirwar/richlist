@@ -86,7 +86,10 @@ except Exception as exc:
 
 for required in (
     "privacy.html", "terms.html", "refund-cancellation.html", "contact.html",
-    "membership.html", "account.html", "profile.html"
+    "membership.html", "account.html", "profile.html",
+    "functions/api/auth/register.js", "functions/api/auth/password.js",
+    "functions/_lib/local_auth.js", "migrations/0003_local_password_auth.sql",
+    "scripts/test-password-auth.js"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")

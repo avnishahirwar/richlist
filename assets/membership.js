@@ -94,16 +94,13 @@
 
   function setAuthControlsDisabled(disabled) {
     authBusy = disabled;
-    [
-      "auth-email",
-      "auth-password",
-      "email-password-signin",
-      "email-signup",
-      "email-magic-link"
-    ].forEach(id => {
+    const localEmailEnabled = config?.localEmailAuthEnabled === true;
+    ["auth-name", "auth-email", "auth-password", "email-password-signin", "email-signup"].forEach(id => {
       const control = byId(id);
-      if (control) control.disabled = disabled;
+      if (control) control.disabled = disabled || !localEmailEnabled;
     });
+    const magicLink = byId("email-magic-link");
+    if (magicLink) magicLink.disabled = disabled || config?.emailOtpDelivery !== "custom_smtp_configured";
     renderProviderButtons();
   }
 
@@ -229,54 +226,37 @@
   }
 
   async function emailSignIn() {
-    if (!authClient || authBusy) return;
+    if (!config?.localEmailAuthEnabled || authBusy) return;
     const email = (byId("auth-email")?.value || "").trim();
     const password = byId("auth-password")?.value || "";
-    if (!email || !password) return say("Enter your email and password.", true);
-
+    if (!email || !password) return say("Enter your email login ID and password.", true);
     setAuthControlsDisabled(true);
+    say("Signing in securely…");
     try {
-      const { data, error } = await authClient.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      if (data.session?.access_token) {
-        await exchangeSupabaseSession(data.session.access_token);
-      } else {
-        say("Sign-in completed. Checking your account status…");
-      }
+      await api("/api/auth/password", { method: "POST", body: JSON.stringify({ email, password }) });
+      await loadStatus();
+      say("You are signed in to your free RICHLIST account.");
+      afterLogin();
     } catch (error) {
-      say(error.message || "Email sign-in failed.", true);
+      say(error.message || "Email/password sign-in failed.", true);
     } finally {
       setAuthControlsDisabled(false);
     }
   }
 
   async function emailSignUp() {
-    if (!authClient || authBusy) return;
+    if (!config?.localEmailAuthEnabled || authBusy) return say("Free email/password registration is not enabled yet.", true);
     const email = (byId("auth-email")?.value || "").trim();
     const password = byId("auth-password")?.value || "";
-
-    if (!config?.signupEnabled) return say("New account registration is currently disabled.", true);
-    if (!email || password.length < 8) {
-      return say("Enter your email and a password with at least 8 characters.", true);
-    }
-    if (config.emailOtpDelivery !== "custom_smtp_configured") {
-      return say("Public email sign-up needs a custom SMTP sender. Use an enabled social sign-in option for now.", true);
-    }
-
+    const fullName = (byId("auth-name")?.value || "").trim();
+    if (!email || password.length < 12) return say("Enter a valid email login ID and a password with at least 12 characters.", true);
     setAuthControlsDisabled(true);
+    say("Creating your free RICHLIST account…");
     try {
-      const { data, error } = await authClient.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: getRedirectUrl() }
-      });
-      if (error) throw error;
-
-      if (data.session?.access_token) {
-        await exchangeSupabaseSession(data.session.access_token);
-      } else {
-        say("A confirmation email has been requested. Confirm your address, then sign in.");
-      }
+      await api("/api/auth/register", { method: "POST", body: JSON.stringify({ email, password, fullName }) });
+      await loadStatus();
+      say("Your free account is ready. No email was sent; this address is only your login ID.");
+      afterLogin();
     } catch (error) {
       say(error.message || "Account registration failed.", true);
     } finally {
@@ -332,7 +312,7 @@
       entries.forEach(item => {
         const link = document.createElement("a");
         link.className = "followed-profile-link";
-        link.href = "./" + encodeURIComponent(item.slug) + ".html";
+        link.href = "./" + encodeURIComponent(item.slug);
         link.textContent = item.name;
         host.append(link);
       });
@@ -481,12 +461,12 @@
       await loadStatus();
 
       if (!currentUser) {
-        if (!config.supabaseConfigured) {
-          say("Free sign-in is being configured. No payment is needed for a basic RICHLIST account.", true);
-        } else if (!config.authProviders?.length && config.emailOtpDelivery !== "custom_smtp_configured") {
-          say("Sign-in providers need to be enabled in the authentication settings before public registration can start.");
+        if (config.localEmailAuthEnabled) {
+          say("Create a free account with email and password. No verification email is sent; password recovery is not yet available.");
+        } else if (config.authProviders?.length) {
+          say("Choose a social sign-in method to create your free RICHLIST account.");
         } else {
-          say("Choose a free sign-in method to create your account or sign in.");
+          say("Free account registration is being prepared. No payment is needed for a basic RICHLIST account.");
         }
       } else if (membership.active) {
         say("Your RICHLIST Premium membership is active.");
@@ -494,20 +474,18 @@
         say("You are signed in with a free RICHLIST account.");
       }
 
-      const emailSignup = byId("email-signup");
+      const localEmailEnabled = config.localEmailAuthEnabled === true;
+      ["auth-name", "auth-email", "auth-password", "email-password-signin", "email-signup"].forEach(id => {
+        const control = byId(id);
+        if (control) control.disabled = !localEmailEnabled;
+      });
       const emailMagic = byId("email-magic-link");
       const emailNote = byId("email-delivery-note");
-
-      if (emailSignup) {
-        emailSignup.disabled = !config.signupEnabled || config.emailOtpDelivery !== "custom_smtp_configured";
-      }
-      if (emailMagic) {
-        emailMagic.disabled = config.emailOtpDelivery !== "custom_smtp_configured";
-      }
+      if (emailMagic) emailMagic.disabled = config.emailOtpDelivery !== "custom_smtp_configured";
       if (emailNote) {
-        emailNote.textContent = config.emailOtpDelivery === "custom_smtp_configured"
-          ? "Email password and magic-link sign-in are available."
-          : "Public email registration and magic-link delivery need a custom SMTP sender; existing email/password users can still sign in.";
+        emailNote.textContent = localEmailEnabled
+          ? "Your email is only a login ID. No verification or password-reset email is sent. Forgotten passwords cannot currently be recovered."
+          : "Email/password registration is not yet active. Social login also needs an enabled provider with verified OAuth credentials.";
       }
 
       if (subscribeButton) {

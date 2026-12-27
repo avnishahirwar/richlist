@@ -74,6 +74,7 @@ export async function onRequestGet({ env }) {
 
   // Do not assume Supabase's default SMTP is suitable for public sign-ups.
   // Set this flag only after a production sender has been configured and tested.
+  const localEmailAuthEnabled = env.LOCAL_EMAIL_AUTH_ENABLED === "true";
   const emailOtpDelivery = env.PUBLIC_EMAIL_AUTH_ENABLED === "true"
     ? "custom_smtp_configured"
     : "not_configured";
@@ -85,6 +86,7 @@ export async function onRequestGet({ env }) {
     authProviders,
     emailEnabled,
     signupEnabled,
+    localEmailAuthEnabled,
     emailOtpDelivery,
     subscriptionEnabled: env.MEMBERSHIP_LAUNCH_ENABLED === "true" &&
       premiumReady &&

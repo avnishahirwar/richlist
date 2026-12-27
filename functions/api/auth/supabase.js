@@ -66,8 +66,13 @@ export async function onRequestPost({ request, env }) {
       // Supabase has verified the email. Reuse the existing RICHLIST account when a member
       // changes their login provider, without allowing unverified-email account takeover.
       user = await env.RICHDB.prepare(
-        "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+        "SELECT id, auth_provider FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
       ).bind(email).first();
+      if (user && user.auth_provider === "email_password") {
+        return json({
+          error: "This login ID already has a RICHLIST password account. Sign in with that password; account linking is not enabled yet."
+        }, 409);
+      }
     }
 
     if (user) {

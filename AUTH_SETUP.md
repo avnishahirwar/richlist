@@ -1,6 +1,15 @@
 # RICHLIST — Free Authentication Setup
 
-This guide configures the existing Supabase Auth integration. Never put OAuth client secrets, SMTP passwords, Supabase secret/service-role keys, session tokens or Razorpay credentials in GitHub.
+This guide covers RICHLIST's local email/password mode and optional Supabase social OAuth. Never put OAuth client secrets, SMTP passwords, Supabase secret/service-role keys, session tokens or Razorpay credentials in GitHub.
+
+## Local RICHLIST email/password mode
+
+A first-party account flow is implemented in Cloudflare Pages Functions and the dedicated RICHLIST D1 database. It uses PBKDF2-HMAC-SHA-256 (600,000 iterations with a random 16-byte salt per account), stores no plaintext password, creates HttpOnly/Secure/SameSite sessions, and rate-limits signup/sign-in attempts using one-way hashed email/IP keys.
+
+It is deliberately **not active in production yet**. After the Privacy Policy, operating entity, public support contact and grievance contact are completed and reviewed, set this Cloudflare Pages production variable:
+`LOCAL_EMAIL_AUTH_ENABLED=true`
+
+In this mode, the email address is only a login ID. No verification email or password-reset email is sent. Password recovery is unavailable until a verified mail sender and recovery workflow are set up. The account page discloses these limits.
 
 ## Supabase project
 
@@ -46,7 +55,7 @@ Apple sign-in is excluded from the no-cost baseline: Apple Developer Program mem
 
 ## Free public email signup and magic links
 
-Supabase's default SMTP is testing-only: it sends only to pre-authorised team email addresses and has a low hourly limit. It is not suitable for public registration.
+If you later choose Supabase email/password or magic-link sign-in instead of the local D1 mode, Supabase's default SMTP is testing-only: it sends only to pre-authorised team email addresses and has a low hourly limit. It is not suitable for public registration.
 
 A no-monthly-fee SMTP option to evaluate is Brevo Free, currently advertised at 300 sends/day. Verify your sender domain and complete the provider's account approval before using it. Free-plan limits and branding may apply.
 
