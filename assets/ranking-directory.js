@@ -75,7 +75,7 @@
             portrait.loading="lazy";
             portrait.decoding="async";
             portrait.referrerPolicy="no-referrer";
-            portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+            portrait.title=[image.credit,image.license,image.transformation_note].filter(Boolean).join(" · ");
             if(image.license_url) portrait.dataset.licenseUrl=image.license_url;
             if(image.source_url) portrait.dataset.sourceUrl=image.source_url;
           } else {
