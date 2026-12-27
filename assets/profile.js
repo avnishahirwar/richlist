@@ -685,6 +685,30 @@
     addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
     }
+
+    // Static, pre-rendered profile pages need the same live age display as the generic template.
+    const factsHost = byId("profile-facts");
+    if (factsHost) {
+      const currentAge = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
+      const currentAgeText = currentAge === null
+        ? (profile.date_of_birth_status === "conflicting" ? "Not disclosed — conflicting public dates" : "Not publicly disclosed")
+        : profile.date_of_birth ? currentAge + " years" : currentAge + " years (reported as of " + profile.reported_age_as_of + ")";
+      const rows = Array.from(factsHost.children);
+      let ageRow = rows.find(row => row.querySelector(".detail-label")?.textContent === "Age");
+      if (!ageRow) {
+        ageRow = make("div", "detail-row");
+        ageRow.append(
+          make("div", "detail-label", "Age"),
+          make("div", "detail-value", currentAgeText)
+        );
+        const dobRow = rows.find(row => row.querySelector(".detail-label")?.textContent === "Date of birth");
+        factsHost.insertBefore(ageRow, dobRow || null);
+      } else {
+        const valueNode = ageRow.querySelector(".detail-value");
+        if (valueNode) valueNode.textContent = currentAgeText;
+      }
+    }
+
     setupShare(profile.name);
     loadFollowState();
   }
