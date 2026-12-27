@@ -9,7 +9,6 @@
 
   const providers = [
     ["google", "Google", "G"],
-    ["apple", "Apple", "A"],
     ["facebook", "Facebook", "f"],
     ["azure", "Microsoft", "M"],
     ["linkedin_oidc", "LinkedIn", "in"],
@@ -18,14 +17,15 @@
     ["discord", "Discord", "D"],
     ["gitlab", "GitLab", "GL"],
     ["bitbucket", "Bitbucket", "B"],
-    ["slack", "Slack", "S"],
+    ["slack_oidc", "Slack", "S"],
     ["spotify", "Spotify", "SP"],
     ["notion", "Notion", "N"],
     ["zoom", "Zoom", "Z"],
     ["twitch", "Twitch", "T"],
     ["figma", "Figma", "F"],
     ["kakao", "Kakao", "K"],
-    ["keycloak", "Keycloak", "K"]
+    ["keycloak", "Keycloak", "K"],
+    ["workos", "WorkOS", "W"]
   ];
 
   let config = null;
@@ -331,7 +331,7 @@
       entries.forEach(item => {
         const link = document.createElement("a");
         link.className = "followed-profile-link";
-        link.href = "./profile.html?slug=" + encodeURIComponent(item.slug);
+        link.href = "./" + encodeURIComponent(item.slug) + ".html";
         link.textContent = item.name;
         host.append(link);
       });

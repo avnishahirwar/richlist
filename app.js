@@ -98,7 +98,7 @@
       article.setAttribute("aria-label", "Open profile for " + profile.name);
 
       const openProfile = () => {
-        window.location.href = "./profile.html?slug=" + encodeURIComponent(profile.slug);
+        window.location.href = "./" + encodeURIComponent(profile.slug) + ".html";
       };
 
       article.addEventListener("click", openProfile);

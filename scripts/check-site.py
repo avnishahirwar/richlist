@@ -53,6 +53,9 @@ try:
             if profile.get("status") == "published":
                 if not profile.get("name") or not profile.get("sources"):
                     report(f"Published profile {slug} needs a name and sources.")
+                route = ROOT / f"{slug}.html"
+                if not route.exists():
+                    report(f"Published profile {slug} is missing its static route: {route.name}")
                 if profile.get("image"):
                     image = profile["image"]
                     if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
@@ -67,7 +70,13 @@ for json_file in (ROOT / "data/profile-schema.json",):
         report(f"{json_file.relative_to(ROOT)} is invalid: {exc}")
 
 try:
-    ET.parse(ROOT / "sitemap.xml")
+    sitemap_root = ET.parse(ROOT / "sitemap.xml").getroot()
+    sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
+        if profile.get("status") == "published":
+            expected = f"https://richlist.pages.dev/{profile['slug']}.html"
+            if expected not in sitemap_locs:
+                report(f"Published profile {profile['slug']} is missing from sitemap.xml")
 except Exception as exc:
     report(f"sitemap.xml is invalid: {exc}")
 

@@ -1,6 +1,6 @@
 (() => {
   const byId = id => document.getElementById(id);
-  const slug = new URLSearchParams(window.location.search).get("slug");
+  const slug = document.body.dataset.profileSlug || new URLSearchParams(window.location.search).get("slug");
   const status = byId("profile-status");
 
   if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -264,6 +264,36 @@
     if (ogTitle) ogTitle.content = profile.name + " — RICHLIST";
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = (profile.summary || "").slice(0, 300);
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.content = window.location.href.split("#")[0];
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.content = profile.name + " — RICHLIST";
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) twitterDescription.content = (profile.summary || "").slice(0, 300);
+
+    const oldJsonLd = document.getElementById("richlist-person-jsonld");
+    if (oldJsonLd) oldJsonLd.remove();
+    const personJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": profile.name,
+      "url": window.location.href.split("#")[0],
+      "description": profile.summary || "",
+      ...(profile.position ? { "jobTitle": profile.position } : {}),
+      ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
+      ...(profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
+      ...(profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
+      ...(profile.gender ? { "gender": profile.gender } : {}),
+      ...(profile.image && safeHttps(profile.image.url) ? { "image": safeHttps(profile.image.url) } : {}),
+      ...(Array.isArray(profile.social_profiles) ? {
+        "sameAs": profile.social_profiles.filter(item => item.official === true && safeHttps(item.url)).map(item => safeHttps(item.url))
+      } : {})
+    };
+    const jsonLdScript = document.createElement("script");
+    jsonLdScript.type = "application/ld+json";
+    jsonLdScript.id = "richlist-person-jsonld";
+    jsonLdScript.textContent = JSON.stringify(personJsonLd);
+    document.head.append(jsonLdScript);
 
     setText("profile-name", profile.name, "Profile");
     setText("profile-position", profile.position);
@@ -297,6 +327,10 @@
       photo.referrerPolicy = "no-referrer";
       photo.classList.remove("hidden");
       placeholder.classList.add("hidden");
+      const ogImage = document.querySelector('meta[property="og:image"]');
+      if (ogImage) ogImage.content = safeHttps(profile.image.url);
+      const twitterImage = document.querySelector('meta[name="twitter:image"]');
+      if (twitterImage) twitterImage.content = safeHttps(profile.image.url);
 
       attribution.replaceChildren();
 

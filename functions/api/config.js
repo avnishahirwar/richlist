@@ -2,7 +2,6 @@ import { json } from "../_lib/auth.js";
 
 const SOCIAL_PROVIDERS = [
   { id: "google", label: "Google" },
-  { id: "apple", label: "Apple" },
   { id: "facebook", label: "Facebook" },
   { id: "azure", label: "Microsoft" },
   { id: "linkedin_oidc", label: "LinkedIn" },
@@ -11,14 +10,15 @@ const SOCIAL_PROVIDERS = [
   { id: "discord", label: "Discord" },
   { id: "gitlab", label: "GitLab" },
   { id: "bitbucket", label: "Bitbucket" },
-  { id: "slack", label: "Slack" },
+  { id: "slack_oidc", label: "Slack" },
   { id: "spotify", label: "Spotify" },
   { id: "notion", label: "Notion" },
   { id: "zoom", label: "Zoom" },
   { id: "twitch", label: "Twitch" },
   { id: "figma", label: "Figma" },
   { id: "kakao", label: "Kakao" },
-  { id: "keycloak", label: "Keycloak" }
+  { id: "keycloak", label: "Keycloak" },
+  { id: "workos", label: "WorkOS" }
 ];
 
 export async function onRequestGet({ env }) {

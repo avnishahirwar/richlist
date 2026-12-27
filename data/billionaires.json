@@ -11,14 +11,24 @@
     "country": "India",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
-    "education": [
+    "family_members": [
       {
-        "qualification": "College studies were not completed; no awarded degree is stated in the reviewed official biography.",
-        "institution": "No completed degree or institution confirmed",
-        "source_url": "https://connect.adani.com/gsa/"
+        "name": "Priti Adani",
+        "relationship": "Spouse",
+        "source_url": "https://www.adani.com/-/media/Project/Adani/downloads/Gautam-Adani-The-Growth-King-India-Today.pdf"
+      },
+      {
+        "name": "Karan Adani",
+        "relationship": "Son",
+        "source_url": "https://www.adani.com/-/media/Project/Adani/downloads/Gautam-Adani-The-Growth-King-India-Today.pdf"
+      },
+      {
+        "name": "Jeet Adani",
+        "relationship": "Son",
+        "source_url": "https://www.adani.com/-/media/Project/Adani/downloads/Gautam-Adani-The-Growth-King-India-Today.pdf"
       }
     ],
+    "education": [],
     "achievements": [
       {
         "title": "Founded Adani Exports, the beginning of the Adani Group",
@@ -103,7 +113,28 @@
     "country": "India",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
+    "family_members": [
+      {
+        "name": "Nita Ambani",
+        "relationship": "Spouse",
+        "source_url": "https://www.ril.com/about/corporate-social-responsibility/rf-founder-chairperson"
+      },
+      {
+        "name": "Isha M. Ambani",
+        "relationship": "Daughter",
+        "source_url": "https://www.msei.in/SX-Content/Listing/Annual-Reports/2025/RELIANCE-2025.pdf#page=54"
+      },
+      {
+        "name": "Akash M. Ambani",
+        "relationship": "Son",
+        "source_url": "https://www.msei.in/SX-Content/Listing/Annual-Reports/2025/RELIANCE-2025.pdf#page=54"
+      },
+      {
+        "name": "Anant M. Ambani",
+        "relationship": "Son",
+        "source_url": "https://www.ril.com/sites/default/files/reports/AGM_Notice_FY_2025-26.pdf#page=35"
+      }
+    ],
     "education": [
       {
         "qualification": "Chemical Engineering",
@@ -201,7 +232,23 @@
     "country": "India",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
+    "family_members": [
+      {
+        "name": "Om Prakash Jindal",
+        "relationship": "Late spouse",
+        "source_url": "https://tollbit.forbes.com/profile/savitri-jindal/"
+      },
+      {
+        "name": "Sajjan Jindal",
+        "relationship": "Son",
+        "source_url": "https://tollbit.forbes.com/profile/savitri-jindal/"
+      },
+      {
+        "name": "Naveen Jindal",
+        "relationship": "Son",
+        "source_url": "https://tollbit.forbes.com/profile/savitri-jindal/"
+      }
+    ],
     "education": [],
     "achievements": [
       {
