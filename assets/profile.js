@@ -568,7 +568,7 @@
     if (!anchor || !Array.isArray(profile.personal_assets)) return;
 
     try {
-      const { getCurrentPersonalAssets, isReusableAssetImage } = await import(rootPrefix + "assets/personal-assets.js");
+      const { getCurrentPersonalAssets, isReusableAssetImage } = await import("/assets/personal-assets.js");
       const assets = getCurrentPersonalAssets(profile.personal_assets);
       if (!assets.length) return;
 
@@ -893,7 +893,7 @@
     if (apiResult.status === "fulfilled") {
       if (!localRecords) return apiResult.value;
       try {
-        const { mergePersonalAssetsFromLocal } = await import(rootPrefix + "assets/personal-assets.js");
+        const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js");
         return mergePersonalAssetsFromLocal(apiResult.value, localRecords);
       } catch {
         // The main profile data remains available even if optional asset enrichment fails.
