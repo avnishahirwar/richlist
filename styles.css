@@ -390,3 +390,5 @@ button:disabled{opacity:.48;cursor:not-allowed}
 @media(max-width:1050px){.today-leader-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:760px){.today-page{padding-top:35px}.today-region-grid{grid-template-columns:1fr}.today-leader-grid{grid-template-columns:1fr}.today-mover-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.today-region-card{padding:13px}.today-leader-content{gap:10px}}
 @media(max-width:390px){.today-mover-columns{grid-template-columns:1fr}.today-empty-state{min-height:72px}}
+
+.today-leader-scope { color:#a4aebc; font-size:8px; line-height:1.45; }
