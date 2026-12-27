@@ -13,16 +13,21 @@ In this mode, the email address is only a login ID. No verification email or pas
 
 ## RICHLIST first-party Google sign-in
 
-Google sign-in for RICHLIST uses Google Identity Services and the first-party Cloudflare Pages endpoint `/api/auth/google`. It does **not** require enabling Google's provider in the shared Supabase Auth project, changing the Supabase Site URL, or adding a Supabase callback URL.
+Google sign-in for RICHLIST uses Google Identity Services and the first-party Cloudflare Pages endpoint `/api/auth/google`. It deliberately avoids enabling Google's provider in the shared Supabase Auth project, changing the Supabase Site URL, or adding a Supabase callback URL.
 
-1. In the [Google Auth Platform Clients console](https://console.cloud.google.com/auth/clients), create an OAuth client ID and choose **Web application**.
-2. Under **Authorized JavaScript origins**, add:
-   - `https://richlist.pages.dev`
-   - Add the final custom production origin only after that domain is configured.
-3. Copy the OAuth **Client ID** (the value ending in `.apps.googleusercontent.com`). A client secret is not required for this Google Identity Services ID-token flow.
-4. In Cloudflare Dashboard, open Pages project `richlist` → Settings → Variables and Secrets → Production. Add the plain-text variable:
+### Production domain prerequisite
+
+Use a **custom HTTPS domain that you own and can verify**, not the shared `richlist.pages.dev` hostname, for a production Google app. Google requires domains associated with the OAuth app's homepage, privacy policy, terms, authorised JavaScript origins and redirect URIs to be domains the app owner is authorised to use and can verify. Verify the top private domain in Google Search Console with an Owner or Editor account associated with the Google Cloud project.
+
+1. In Cloudflare Pages project `richlist`, connect your chosen custom domain under **Settings → Custom domains** and complete its DNS/SSL setup.
+2. In the [Google Auth Platform Branding page](https://console.cloud.google.com/auth/branding), set the app name to **RICHLIST**, add a support email, and set the homepage, Privacy Policy and Terms URLs to pages on that verified custom domain. Add the top private domain in **Authorized domains** and complete domain ownership verification in Search Console.
+3. In [Google Auth Platform Clients](https://console.cloud.google.com/auth/clients), create an OAuth client and choose **Web application**.
+4. Under **Authorized JavaScript origins**, add the exact production origin, including scheme and host only, for example `https://your-owned-domain.example`. Do not add a URL path. A redirect URI is not required by this GIS JavaScript callback flow.
+5. Configure the OAuth audience for the intended users. While testing, restrict access to named test users; before public production use, complete Google's required branding verification.
+6. Copy the OAuth **Client ID** (the value ending in `.apps.googleusercontent.com`). A client secret is not required or used for this Google Identity Services ID-token flow.
+7. In Cloudflare Dashboard, open Pages project `richlist` → Settings → Variables and Secrets → Production. Add the plain-text variable:
    `GOOGLE_CLIENT_ID` = your Google Web application client ID.
-5. Save/redeploy the Pages project. The account and membership pages will show the Google button when `/api/config` reports a configured public client ID.
+8. Save/redeploy the Pages project. The account and membership pages show the Google button only when `/api/config` returns a configured public client ID.
 
 The client ID is a public application identifier, not a secret. The browser obtains a Google-signed ID token; `/api/auth/google` verifies its signature against Google's published certificates, checks the exact audience, issuer, expiry and verified email, then creates a RICHLIST-only HttpOnly session in the `RICHDB` database. Sign-in attempts are rate-limited using a one-way hash of the edge client IP. Do not paste credentials or secrets into chat, Notion or GitHub.
 
