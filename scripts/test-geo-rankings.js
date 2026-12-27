@@ -148,6 +148,11 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.ok(html.includes("assets/age.js"), path + " must use the shared source-aware age helper.");
   assert.ok(html.includes('<th scope="col">' + ageHeading + '</th>'), path + " needs an age column.");
   assert.equal((html.match(/class="ranking-age"/g) || []).length, expectedRows, path + " must show an age value for every published row.");
+  const statValues = [...html.matchAll(/<div class="ranking-stat"><strong>(.*?)<\/strong>/g)]
+    .map(match => match[1]);
+  assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
+  assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
+  assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
   assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
   assert.ok(rankingScript.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
   assert.ok(rankingScript.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
