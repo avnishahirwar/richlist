@@ -4,7 +4,7 @@
   "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
   "source_published_on": "2026-03-11",
   "wealth_valuation_date": "2026-03-01",
-  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Ten additional country-specific rich-list reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Cameroon, Ethiopia, Lithuania, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These are reported national lists with differing dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 108 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
+  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Eleven additional country-specific rich-list reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Cameroon, Ethiopia, Kenya, Lithuania, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These are reported national lists with differing dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 107 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
   "countries": [
     {
       "name": "Afghanistan",
@@ -1160,7 +1160,28 @@
       "name": "Kenya",
       "code": "KE",
       "iso3": "KEN",
-      "record": null
+      "record": {
+        "country": "Kenya",
+        "classification": "national_rich_list_report",
+        "source_title": "Kenya’s 30 richest people",
+        "source_date": "2025-03-15",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://www.billionaires.africa/2025/03/15/kenyas-30-richest-people/",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list",
+        "source_basis": "The 2025 national list ranks Bhimji Depar Shah first. The publisher describes a 30% country-risk discount for private assets and an additional 20% liability discount where liabilities are not publicly disclosed.",
+        "people": [
+          {
+            "name": "Bhimji Depar Shah",
+            "net_worth_display": "Approx. $420M",
+            "net_worth_usd_billion": 0.42,
+            "wealth_source": "Manufacturing and consumer goods"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The article describes Bhimji Depar Shah as the founder of Bidco Industries and uses male pronouns when describing his family and business role.",
+        "wealth_note": "The USD 420M figure is the publisher's 2025 estimate after its stated discounts for country risk and undisclosed liabilities; it is not an audited personal balance sheet."
+      }
     },
     {
       "name": "Kiribati",
@@ -2648,8 +2669,8 @@
       "scope": "Additional economy or territory; outside the 195-country count"
     }
   ],
-  "national_rich_list_count": 10,
+  "national_rich_list_count": 11,
   "billionaire_benchmark_count": 77,
-  "unverified_count": 108,
-  "country_sourced_record_count": 87
+  "unverified_count": 107,
+  "country_sourced_record_count": 88
 }
