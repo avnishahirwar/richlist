@@ -69,6 +69,14 @@ for (const directory of directories) {
   assert.equal(actual.length, expected.length, directory.label + " directory row count does not match reviewed Top 100 data.");
   assert.deepEqual([...actual].sort(), [...expected].sort(), directory.label + " directory does not match the reviewed Top 100 profile set.");
 
+  const itemListBlock = html.match(/<script type="application\/ld\+json">([\\s\\S]*?)<\\/script>/i);
+  assert.ok(itemListBlock, "Directory is missing its structured ItemList: " + directory.file);
+  const itemList = JSON.parse(itemListBlock[1]);
+  assert.equal(itemList.numberOfItems, actual.length, "Structured ItemList count is stale in " + directory.file);
+  assert.equal(itemList.itemListElement.length, actual.length, "Structured ItemList entries are stale in " + directory.file);
+  assert.deepEqual(itemList.itemListElement.map(item => item.url.split("/").pop()).sort(), [...actual].sort(),
+    "Structured ItemList profile links differ from visible rows in " + directory.file);
+
   const coverageMatch = html.match(/(\d+)\s*\/\s*100/);
   assert.ok(coverageMatch, "Directory does not visibly disclose source-reviewed coverage: " + directory.file);
   assert.equal(Number(coverageMatch[1]), actual.length, "Visible coverage counter is stale in " + directory.file);
