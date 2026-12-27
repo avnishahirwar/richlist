@@ -44,4 +44,35 @@ assert.equal(vinod.regional_rankings.madhya_pradesh_2026, 1);
 const dilip = published.find(profile => profile.slug === "dilip-suryavanshi");
 assert.equal(dilip.regional_rankings.bhopal_2026, 1);
 
+
+const regionalPages = [
+  ["global-top-100.html", 5, "Age"],
+  ["india-top-100.html", 12, "Age"],
+  ["madhya-pradesh-top-100.html", 10, "Age"],
+  ["bhopal-top-100.html", 5, "Age"],
+  ["hi/global-top-100.html", 5, "आयु"],
+  ["hi/india-top-100.html", 12, "आयु"],
+  ["hi/madhya-pradesh-top-100.html", 10, "आयु"],
+  ["hi/bhopal-top-100.html", 5, "आयु"]
+];
+
+for (const [path, expectedRows, ageHeading] of regionalPages) {
+  const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  assert.ok(html.includes('id="ranking-age"'), path + " needs an age-range filter.");
+  assert.ok(html.includes('id="ranking-sort"'), path + " needs age sorting.");
+  assert.ok(html.includes("assets/age.js"), path + " must use the shared source-aware age helper.");
+  assert.ok(html.includes('<th scope="col">' + ageHeading + '</th>'), path + " needs an age column.");
+  assert.equal((html.match(/class="ranking-age"/g) || []).length, expectedRows, path + " must show an age value for every published row.");
+  assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
+  assert.ok(html.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
+  assert.ok(html.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
+  assert.ok(!html.includes("cfg.scope.toUpperCase"), path + " must not expose an unresolved template token.");
+}
+
+const globalHtml = fs.readFileSync(new URL("../global-top-100.html", import.meta.url), "utf8");
+for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,"53 years"]]) {
+  assert.ok(globalHtml.includes('data-age="' + age + '"'), "Global list must include source-derived age " + age + ".");
+  assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
+}
+
 console.log("Geographic rankings, Hindi metadata and personal-comparison eligibility tests passed.");
