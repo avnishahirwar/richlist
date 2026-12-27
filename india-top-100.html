@@ -161,6 +161,7 @@
   const root=hindi?"../":"./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
   function getBand(value) {
+    if(value===null||value===undefined||String(value).trim()==="")return "undisclosed";
     const age=Number(value);
     if(!Number.isInteger(age)||age<0||age>=125)return "undisclosed";
     if(age<30)return "under-30";
@@ -172,8 +173,10 @@
   }
   function compareRows(a,b) {
     const mode=sort.value;
-    const aa=Number(a.dataset.age),bb=Number(b.dataset.age);
-    const hasA=Number.isFinite(aa),hasB=Number.isFinite(bb);
+    const hasA=a.dataset.age!==""&&Number.isFinite(Number(a.dataset.age));
+    const hasB=b.dataset.age!==""&&Number.isFinite(Number(b.dataset.age));
+    const aa=hasA?Number(a.dataset.age):null;
+    const bb=hasB?Number(b.dataset.age):null;
     if(mode==="age-asc"||mode==="age-desc") {
       if(hasA!==hasB)return hasA?-1:1;
       if(hasA&&aa!==bb)return mode==="age-asc"?aa-bb:bb-aa;
