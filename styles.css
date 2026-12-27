@@ -396,3 +396,43 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .today-mover-note { display:block; margin-top:5px; color:#9aa6b5; font-size:8px; line-height:1.55; }
 .today-mover-source { display:inline-block; margin:6px 7px 0 0; color:#a9c0d7; font-size:8px; line-height:1.4; text-decoration:underline; text-underline-offset:2px; }
 .today-mover-source:hover { color:var(--gold2); }
+
+/* 195-country richest-person directory */
+.country-directory-page{padding-bottom:42px}
+.country-hero{margin-bottom:22px}
+.country-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.country-method-note{margin:18px 0 30px;padding:16px 18px;border:1px solid rgba(201,164,92,.22);border-radius:14px;background:rgba(201,164,92,.055);color:var(--muted,#aab3bd);font-size:13px;line-height:1.7}
+.country-directory-content,.country-extra-section{margin-top:28px}
+.country-heading{align-items:end}
+.country-filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(150px,1fr));gap:10px;margin:16px 0 20px}
+.country-filters input,.country-filters select{width:100%;min-width:0;min-height:46px;padding:11px 13px;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:10px;background:var(--panel,#101820);color:var(--text,#f4f1e8);font:inherit}
+.country-filters input::placeholder{color:var(--muted,#97a0aa)}
+.country-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.country-card{min-width:0;padding:16px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;background:var(--panel,#101820)}
+.country-card-head{display:flex;align-items:center;gap:9px;min-width:0;flex-wrap:wrap}
+.country-code{display:grid;place-items:center;width:34px;height:28px;flex:0 0 auto;border-radius:7px;background:rgba(201,164,92,.12);color:var(--gold2,#d5b46e);font-size:10px;font-weight:800;letter-spacing:.08em}
+.country-name{min-width:0;margin:0;flex:1 1 100px;color:var(--text,#f4f1e8);font-size:15px;line-height:1.3}
+.country-status{flex:0 0 auto;padding:4px 7px;border-radius:20px;font-size:9px;line-height:1.3}
+.country-status.is-listed{background:rgba(69,158,114,.12);color:#8dd2ad}
+.country-status.is-unverified{background:rgba(143,150,160,.11);color:#aeb8c3}
+.country-people{display:grid;gap:8px;margin-top:16px}
+.country-person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.country-person:last-child{padding-bottom:0;border-bottom:0}
+.country-person-name{grid-column:1/-1;color:var(--text,#f7f4ed);font-size:14px;font-weight:700;line-height:1.45}
+.country-person-age{color:var(--muted,#9aa6b5);font-size:10px}
+.country-person-wealth{color:var(--gold2,#d8b878);font-size:15px;font-variant-numeric:tabular-nums;text-align:right}
+.country-tie-note{grid-column:1/-1;color:var(--muted,#98a2ae);font-size:9px}
+.country-card-details{display:grid;gap:5px;margin-top:12px}
+.country-meta-item{color:var(--muted,#9aa6b5);font-size:10px;line-height:1.5}
+.country-family-note,.country-unverified-note{margin:13px 0 0;color:var(--muted,#9aa6b5);font-size:11px;line-height:1.6}
+.country-source-link{display:inline-block;margin-top:12px;color:var(--gold2,#d8b878);font-size:10px;text-decoration:underline;text-underline-offset:2px}
+.country-extra-label{display:block;margin-top:10px;color:var(--muted,#96a2af);font-size:9px}
+.country-extra-section>p{color:var(--muted,#aab3bd);font-size:12px;line-height:1.6}
+.country-no-results,.country-loading{grid-column:1/-1;padding:30px;border:1px dashed var(--border,rgba(255,255,255,.15));border-radius:12px;color:var(--muted,#aab3bd);text-align:center}
+.country-disclosure{margin-top:34px;padding-top:23px;border-top:1px solid var(--border,rgba(255,255,255,.12))}
+.country-disclosure h2{color:var(--text,#f4f1e8);font-size:18px}
+.country-disclosure p{max-width:950px;color:var(--muted,#aab3bd);font-size:12px;line-height:1.7}
+.country-source-line{margin-top:12px}
+.country-source-line a{color:var(--gold2,#d8b878);font-size:11px;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.country-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.country-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.country-grid,.country-filters{grid-template-columns:minmax(0,1fr)}.country-card{padding:14px}.country-status{font-size:8px}}
