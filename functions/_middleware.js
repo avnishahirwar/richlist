@@ -25,7 +25,8 @@ function applyCachePolicy(response, pathname, method) {
 }
 
 async function recordMetric(env, minuteStart, route, method, status, duration) {
-  if (!env.INTELDB) return;
+  // Keep telemetry dormant until migration 0006 has been applied and the owner opts in.
+  if (env.API_METRICS_ENABLED !== "true" || !env.INTELDB) return;
   await env.INTELDB.prepare(
     "INSERT INTO intel_api_metrics (minute_start,route_key,method,status_code,request_count,total_duration_ms,max_duration_ms) " +
     "VALUES (?,?,?, ?,1,?,?) " +
