@@ -105,7 +105,6 @@ async function refreshFromSec(env) {
       message: "SEC requests are paused until a private SEC_CONTACT_EMAIL Worker secret is configured.",
       scope_note: "Issuer disclosure monitor only; not live stock or net-worth data."
     };
-    await env.SEC_FILINGS_KV.put(STORAGE_KEY, JSON.stringify(paused));
     return paused;
   }
 
@@ -166,6 +165,17 @@ export default {
       return jsonResponse({ error: "Not found" }, 404, origin);
     }
 
+    if (!env.SEC_CONTACT_EMAIL) {
+      return jsonResponse({
+        status: "awaiting_contact_secret",
+        source_name: "U.S. Securities and Exchange Commission EDGAR submissions API",
+        source_url: SOURCE_URL,
+        generated_at: null,
+        companies: [],
+        scope_note: "Issuer filing monitor only; not live stock or net-worth data."
+      }, 200, origin);
+    }
+
     const data = await env.SEC_FILINGS_KV.get(STORAGE_KEY, { type: "json" });
     if (!data) {
       return jsonResponse({
@@ -181,6 +191,10 @@ export default {
   },
 
   async scheduled(_controller, env, context) {
+    if (!env.SEC_CONTACT_EMAIL) {
+      console.log("SEC issuer refresh paused: private SEC_CONTACT_EMAIL secret is not configured.");
+      return;
+    }
     context.waitUntil(
       refreshFromSec(env).catch(error => {
         console.error("SEC issuer refresh failed:", error.message);
