@@ -329,7 +329,7 @@
       }else{
         const fallback=document.createElement("span");
         fallback.className="compare-result-person-photo compare-result-person-placeholder";
-        fallback.textContent=String(item.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+        fallback.textContent=String(item.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
         fallback.setAttribute("role","img");
         fallback.setAttribute("aria-label",item.name+" — portrait not yet available from a verified reusable source");
         identity.append(fallback);
