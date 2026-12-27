@@ -49,7 +49,7 @@ function copyText(locale, key) {
       browserAlerts: "Browser notifications",
       browserNote: "Browser alerts are delivered only while this profile page is open. Background push alerts are not enabled yet.",
       followPrompt: "Follow this person to save your alert preferences and receive updates while you are browsing RICHLIST.",
-      signInPrompt: "Sign in with a free account, then Follow this person to configure alerts.",
+      signInPrompt: "Sign in to an existing RICHLIST account, then Follow this person to configure alerts.",
       saved: "Alert preferences saved.",
       saveFailed: "Could not save alert preferences. Please try again.",
       permissionDenied: "Browser notification permission was not granted.",
@@ -84,7 +84,7 @@ function copyText(locale, key) {
       browserAlerts: "ब्राउज़र नोटिफिकेशन",
       browserNote: "ब्राउज़र अलर्ट तभी मिलेंगे जब यह प्रोफ़ाइल पेज खुला रहेगा। पेज बंद होने पर पुश अलर्ट अभी उपलब्ध नहीं हैं।",
       followPrompt: "अलर्ट सेटिंग्स सेव करने और RICHLIST ब्राउज़ करते समय अपडेट पाने के लिए इस व्यक्ति को Follow करें।",
-      signInPrompt: "मुफ़्त अकाउंट से साइन इन करें और फिर इस व्यक्ति को Follow करके अलर्ट सेट करें।",
+      signInPrompt: "अलर्ट सेट करने के लिए अपने मौजूदा RICHLIST अकाउंट में साइन इन करके इस व्यक्ति को Follow करें।",
       saved: "अलर्ट सेटिंग्स सेव हो गईं।",
       saveFailed: "अलर्ट सेटिंग्स सेव नहीं हो सकीं। दोबारा कोशिश करें।",
       permissionDenied: "ब्राउज़र नोटिफिकेशन की अनुमति नहीं मिली।",
@@ -154,6 +154,9 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   gdeltLink.target = "_blank";
   gdeltLink.rel = "noopener noreferrer nofollow";
   feedCredit.append(document.createTextNode(copyText(locale, "newsPowered") + ": "), gdeltLink);
+  feedCredit.append(document.createTextNode(locale === "hi"
+    ? " · लेख सार्वजनिक समाचार सूचकांक से खोजे गए हैं; दावों की पुष्टि मूल प्रकाशक के पेज पर करें।"
+    : " · Articles are discovery results from a public news index; verify claims on the linked publisher's page."));
 
   const settings = make("div", "person-alert-settings");
   settings.id = "person-alert-settings";
