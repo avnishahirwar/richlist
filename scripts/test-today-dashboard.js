@@ -10,7 +10,9 @@ const data = JSON.parse(read("data/billionaires.json"));
 const published = data.filter(profile => profile.status === "published");
 const day = "2026-12-27";
 
-assert.equal(dateKeyInTimeZone("2026-12-27T18:30:00Z", "Asia/Kolkata"), day);
+assert.equal(dateKeyInTimeZone("2026-12-27T18:29:00Z", "Asia/Kolkata"), day);
+assert.equal(dateKeyInTimeZone("2026-12-27T18:30:00Z", "Asia/Kolkata"), "2026-12-28",
+  "The test must cover the India midnight boundary.");
 const expected = {
   world: "elon-musk",
   india: "gautam-adani",
