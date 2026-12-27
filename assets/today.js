@@ -96,7 +96,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
       if(image.source_url)portrait.dataset.sourceUrl=image.source_url;
       person.prepend(portrait);
     }else{
-      const initials=String(displayName||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+      const initials=String(displayName||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
       const fallback=make("span","today-mover-photo today-mover-photo-placeholder",initials);
       fallback.setAttribute("role","img");
       fallback.setAttribute("aria-label",displayName+" — portrait not yet available from a verified reusable source");
