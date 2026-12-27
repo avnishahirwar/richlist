@@ -55,6 +55,8 @@ function copyText(locale, key) {
       permissionDenied: "Browser notification permission was not granted.",
       permissionUnsupported: "This browser does not support notifications.",
       refreshed: "Updates checked",
+      indexed: "GDELT indexed",
+      settingsUnavailable: "Alert settings are temporarily unavailable. Please try again later.",
       newNews: "New news update",
       newEvent: "New event announcement",
       source: "Source",
@@ -88,6 +90,8 @@ function copyText(locale, key) {
       permissionDenied: "ब्राउज़र नोटिफिकेशन की अनुमति नहीं मिली।",
       permissionUnsupported: "यह ब्राउज़र नोटिफिकेशन सपोर्ट नहीं करता।",
       refreshed: "अपडेट जाँचे गए",
+      indexed: "GDELT में दर्ज",
+      settingsUnavailable: "अलर्ट सेटिंग्स अभी उपलब्ध नहीं हैं। कृपया बाद में कोशिश करें।",
       newNews: "नई खबर",
       newEvent: "नए कार्यक्रम की घोषणा",
       source: "स्रोत",
@@ -204,7 +208,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   let eventsInput;
   let browserInput;
   let isFollowing = false;
-  let isSignedIn = false;
+  let accessMessage = null;
   let lastNewsIds = null;
   let lastEventIds = null;
   let pollHandle = null;
@@ -214,6 +218,31 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   function showAlert(message) {
     alertBanner.textContent = message;
     alertBanner.classList.remove("hidden");
+  }
+
+  function setAccessMessage(message) {
+    if (!accessMessage) {
+      accessMessage = make("p", "person-updates-meta");
+      settings.append(accessMessage);
+    }
+    accessMessage.textContent = message;
+  }
+
+  function clearAccessMessage() {
+    if (accessMessage) accessMessage.remove();
+    accessMessage = null;
+  }
+
+  function setControlsEnabled(enabled) {
+    newsInput.disabled = !enabled;
+    eventsInput.disabled = !enabled;
+    browserInput.disabled = !enabled;
+  }
+
+  function stopPolling() {
+    if (pollHandle !== null) window.clearInterval(pollHandle);
+    pollHandle = null;
+    document.removeEventListener("visibilitychange", onVisibilityChange);
   }
 
   function renderNews(data) {
@@ -235,7 +264,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
       title.target = "_blank";
       title.rel = "noopener noreferrer nofollow";
       item.append(title);
-      const meta = [article.domain, article.publishedAt ? dateLabel(article.publishedAt, locale) : ""].filter(Boolean).join(" · ");
+      const meta = [article.domain, article.indexedAt ? copyText(locale, "indexed") + " " + dateLabel(article.indexedAt, locale) : ""].filter(Boolean).join(" · ");
       if (meta) item.append(make("p", "person-updates-meta", meta));
       newsList.append(item);
     });
@@ -383,18 +412,21 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   }
 
   async function setupFollowingPreferences() {
+    setControlsEnabled(false);
     try {
       const followsResponse = await fetch("/api/follows", { credentials: "same-origin", cache: "no-store" });
       if (followsResponse.status === 401) {
-        settings.append(make("p", "person-updates-meta", copyText(locale, "signInPrompt")));
+        isFollowing = false;
+        stopPolling();
+        setAccessMessage(copyText(locale, "signInPrompt"));
         return;
       }
       if (!followsResponse.ok) throw new Error("Follow status could not be read.");
-      isSignedIn = true;
       const followData = await followsResponse.json();
       isFollowing = (followData.follows || []).some(item => item.slug === slug);
       if (!isFollowing) {
-        settings.append(make("p", "person-updates-meta", copyText(locale, "followPrompt")));
+        stopPolling();
+        setAccessMessage(copyText(locale, "followPrompt"));
         return;
       }
 
@@ -402,14 +434,10 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
         credentials: "same-origin",
         cache: "no-store"
       });
-      if (response.ok) {
-        const data = await response.json();
-        Object.assign(preferences, data.preferences || {});
-      }
+      if (!response.ok) throw new Error("Alert preferences are unavailable.");
+      const data = await response.json();
+      Object.assign(preferences, data.preferences || {});
 
-      newsInput.disabled = false;
-      eventsInput.disabled = false;
-      browserInput.disabled = false;
       newsInput.checked = preferences.newsEnabled;
       eventsInput.checked = preferences.eventsEnabled;
       browserInput.checked = preferences.browserEnabled;
@@ -417,15 +445,21 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
         preferences.browserEnabled = false;
         browserInput.checked = false;
       }
+      setControlsEnabled(true);
+      clearAccessMessage();
       startPolling();
     } catch {
-      settings.append(make("p", "person-updates-meta", copyText(locale, "signInPrompt")));
+      setControlsEnabled(false);
+      setAccessMessage(copyText(locale, "settingsUnavailable"));
     }
   }
 
   newsInput = addPreference("newsEnabled", copyText(locale, "newsAlerts"));
   eventsInput = addPreference("eventsEnabled", copyText(locale, "eventAlerts"));
   browserInput = addPreference("browserEnabled", copyText(locale, "browserAlerts"));
+  window.addEventListener("richlist:follow-change", event => {
+    if (event.detail?.slug === slug) setupFollowingPreferences();
+  });
   refreshUpdates();
   setupFollowingPreferences();
 }
