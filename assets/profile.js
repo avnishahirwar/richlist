@@ -562,6 +562,108 @@
     if (overview) overview.insertAdjacentElement("afterend",section);
   }
 
+
+  async function renderPersonalAssets(profile) {
+    const anchor = byId("profile-education");
+    if (!anchor || !Array.isArray(profile.personal_assets)) return;
+
+    try {
+      const { getCurrentPersonalAssets, isReusableAssetImage } = await import(rootPrefix + "assets/personal-assets.js");
+      const assets = getCurrentPersonalAssets(profile.personal_assets);
+      if (!assets.length) return;
+
+      const section = make("section", "profile-detail-section personal-assets-section");
+      section.append(make("h2", "detail-heading",
+        locale === "hi" ? "निजी विमान एवं लग्ज़री वेसल" : "Private aircraft & luxury vessels"));
+      section.append(make("p", "profile-meta",
+        locale === "hi"
+          ? "केवल सार्वजनिक स्रोतों से पुष्ट वर्तमान स्वामित्व या उपयोग-संबंध दिखाए जाते हैं।"
+          : "Only current asset relationships confirmed by public evidence are shown."));
+      const grid = make("div", "personal-assets-grid");
+
+      const labels = {
+        private_jet: locale === "hi" ? "प्राइवेट जेट" : "Private jet",
+        business_aircraft: locale === "hi" ? "बिज़नेस एयरक्राफ्ट" : "Business aircraft",
+        helicopter: locale === "hi" ? "हेलीकॉप्टर" : "Helicopter",
+        yacht: locale === "hi" ? "यॉट" : "Yacht",
+        cruise_ship: locale === "hi" ? "क्रूज़ वेसल" : "Cruise vessel",
+        other_vessel: locale === "hi" ? "अन्य वेसल" : "Other vessel"
+      };
+      const relationships = {
+        personal_ownership: locale === "hi" ? "व्यक्तिगत स्वामित्व" : "Personally owned",
+        beneficial_ownership: locale === "hi" ? "लाभकारी स्वामित्व पुष्ट" : "Beneficial ownership confirmed",
+        company_owned: locale === "hi" ? "संबद्ध कंपनी के स्वामित्व में" : "Owned by an associated company",
+        leased: locale === "hi" ? "लीज़ पर" : "Leased",
+        chartered: locale === "hi" ? "चार्टर पर" : "Chartered",
+        associated_use_only: locale === "hi" ? "उपयोग-संबंध पुष्ट; स्वामित्व नहीं" : "Use confirmed; ownership not established"
+      };
+
+      assets.forEach(asset => {
+        const card = make("article", "personal-asset-card");
+        if (isReusableAssetImage(asset.image)) {
+          const image = document.createElement("img");
+          image.className = "personal-asset-image";
+          image.src = safeHttps(asset.image.url);
+          image.alt = asset.image.alt || [asset.manufacturer, asset.model].filter(Boolean).join(" ");
+          image.loading = "lazy";
+          image.decoding = "async";
+          image.referrerPolicy = "no-referrer";
+          card.append(image);
+          const credit = make("p", "personal-asset-credit",
+            (asset.image.credit || "") + " · " + (asset.image.license || ""));
+          const source = safeHttps(asset.image.source_url);
+          if (source) {
+            const link = make("a", "text-link", locale === "hi" ? "इमेज स्रोत" : "Image source");
+            link.href = source;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer nofollow";
+            credit.append(document.createTextNode(" · "), link);
+          }
+          card.append(credit);
+        }
+
+        const heading = make("h3", "personal-asset-title",
+          [asset.public_name, asset.manufacturer, asset.model].filter(Boolean).join(" · "));
+        card.append(heading);
+        card.append(make("p", "personal-asset-type", labels[asset.asset_type] || (locale === "hi" ? "वेसल / एयरक्राफ्ट" : "Aircraft / vessel")));
+        card.append(make("p", "personal-asset-relation",
+          relationships[asset.relationship] || (locale === "hi" ? "सार्वजनिक स्रोतों से संबंध पुष्ट" : "Publicly documented relationship")));
+        if (asset.ownership_entity) {
+          card.append(make("p", "profile-meta",
+            (locale === "hi" ? "स्वामित्व इकाई: " : "Ownership entity: ") + asset.ownership_entity));
+        }
+        if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
+        if (asset.acquired_date) {
+          card.append(make("p", "profile-meta",
+            (locale === "hi" ? "पुष्ट तारीख: " : "Confirmed from: ") + asset.acquired_date));
+        }
+        const evidenceList = make("ul", "personal-asset-sources");
+        asset.sources.forEach(source => {
+          const href = safeHttps(source.url);
+          if (!href) return;
+          const item = make("li", "");
+          const link = make("a", "text-link", source.title || source.publisher || (locale === "hi" ? "स्रोत" : "Source"));
+          link.href = href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer nofollow";
+          item.append(link);
+          const meta = [source.publisher, source.published_date, source.accessed_date].filter(Boolean).join(" · ");
+          if (meta) item.append(document.createTextNode(" · " + meta));
+          evidenceList.append(item);
+        });
+        if (evidenceList.childElementCount) card.append(evidenceList);
+        grid.append(card);
+      });
+
+      if (grid.childElementCount) {
+        section.append(grid);
+        anchor.parentNode.insertBefore(section, anchor);
+      }
+    } catch {
+      // Keep the rest of the public profile available if the optional asset module fails.
+    }
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     const isHindiProfile = locale === "hi";
@@ -637,6 +739,7 @@
     renderWealthPanel(profile);
     renderSecFilingMonitor(profile);
     renderCompareCta(profile);
+    renderPersonalAssets(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
