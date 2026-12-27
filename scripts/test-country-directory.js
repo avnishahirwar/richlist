@@ -11,6 +11,7 @@ assert.equal(published.length,77,"77 source entries must map to the 195-country 
 assert.equal(pending.length,118,"Countries without a source match must remain explicitly unverified.");
 assert.equal(data.additional_areas.length,3,"Territories/economies must be separated from the 195-country count.");
 assert.ok(data.additional_areas.every(area=>area.name&&area.code&&area.record?.people?.length));
+assert.ok(read("assets/countries.js").includes('if(filter==="undisclosed")return !!record&&!ages.length;'));
 assert.equal(data.wealth_valuation_date,"2026-03-01");
 assert.equal(data.source_published_on,"2026-03-11");
 assert.ok(published.some(country=>country.name==="United States"&&country.record.people[0].name==="Elon Musk"));
