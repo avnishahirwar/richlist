@@ -246,7 +246,13 @@ const jointAndFamilyProfiles = [
   "sudhir-samir-mehta",
   "vikram-lal-family",
   "kapil-rahul-bhatia",
-  "inder-jaisinghani-family"
+  "inder-jaisinghani-family",
+  "radhakishan-damani-family",
+  "bajaj-family",
+  "murali-divi-family",
+  "madhukar-parekh-family",
+  "jamshyd-godrej-smita-godrej-crishna",
+  "shapoor-mistry-family"
 ];
 for (const slug of jointAndFamilyProfiles) {
   const person = people.find(item => item.slug === slug);

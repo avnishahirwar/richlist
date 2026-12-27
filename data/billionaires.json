@@ -5884,5 +5884,807 @@
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
     "global_wealth_scope_note": "Family-linked estimate for Tadashi Yanai & family; not an individual balance sheet or liquid-cash figure."
+  },
+  {
+    "slug": "radhakishan-damani-family",
+    "name": "Radhakishan Damani & family",
+    "name_hi": "राधाकिशन दमानी एवं परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 11,
+    "rank_global_2026": null,
+    "summary": "Radhakishan Damani is a Mumbai-based investor and the founder of Avenue Supermarts, the company that owns and operates DMart. Forbes lists his fortune jointly with his family at USD 20.4 billion in its 2026 India rich list; that figure is a family-linked estimate, not an individually attributable balance sheet.",
+    "summary_hi": "राधाकिशन दमानी मुंबई के निवेशक और Avenue Supermarts के संस्थापक हैं। Avenue Supermarts, DMart सुपरमार्केट श्रृंखला का संचालन करती है। Forbes की 2026 India rich list में उनका और परिवार का संयुक्त अनुमान USD 20.4 billion है; यह किसी एक व्यक्ति की अलग संपत्ति नहीं है।",
+    "position": "Founder of Avenue Supermarts; investor",
+    "organization": "Avenue Supermarts Limited / DMart",
+    "gender": "Male",
+    "country": "India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Radhakishan Damani & family — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/radhakishan-damani/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Retail and investments",
+    "industry_hi": "खुदरा व्यापार और निवेश",
+    "companies": [
+      "Avenue Supermarts Limited",
+      "DMart",
+      "VST Industries"
+    ],
+    "source_of_wealth": "Retail and investments, including Avenue Supermarts and other reported investments.",
+    "estimated_net_worth": "20.4 billion",
+    "wealth_estimate_value": 20.4,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Radhakishan Damani & family together. USD 20.4 billion is a family-linked estimate, not an individual-only fortune or liquid cash. The 2026 list's valuation basis is market values at close on 11 September 2026; the list was published on 30 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Founded Avenue Supermarts, the company behind DMart",
+        "date": "2002",
+        "description": "DMart's official overview says the first store opened in Powai in 2002 and confirms that Avenue Supermarts owns and operates the chain.",
+        "source_url": "https://www.dmartindia.com/about-us"
+      },
+      {
+        "title": "Built a nationwide value-retail business",
+        "date": "2026 profile",
+        "description": "Forbes describes the expansion of DMart and Damani's wider retail and investment interests; the family estimate remains combined.",
+        "source_url": "https://www.forbes.com/profile/radhakishan-damani/?list=india-billionaires"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Radhakishan Damani & family — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/radhakishan-damani/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "DMart overview and founders",
+        "publisher": "Avenue Supermarts / DMart",
+        "url": "https://www.dmartindia.com/about-us",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "bajaj-family",
+    "name": "Bajaj Family",
+    "name_hi": "बजाज परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 12,
+    "rank_global_2026": null,
+    "summary": "The Bajaj Family entry represents a jointly ranked business family associated with the century-old Bajaj Group. Forbes attributes the family's USD 19.8 billion 2026 India rich-list estimate to a diversified group with major automotive and financial-services businesses. The published figure is not allocated to individual family members.",
+    "summary_hi": "बजाज परिवार की यह प्रविष्टि एक संयुक्त कारोबारी परिवार को दर्शाती है, जिसका संबंध पुराने Bajaj Group से है। Forbes की 2026 India rich list में परिवार की संयुक्त अनुमानित संपत्ति USD 19.8 billion है, जो ऑटोमोबाइल और वित्तीय सेवाओं सहित विविध व्यवसायों से जुड़ी है। यह राशि अलग-अलग सदस्यों में विभाजित नहीं की गई है।",
+    "position": "Jointly ranked family business group",
+    "organization": "Bajaj Group",
+    "gender": "Not publicly disclosed",
+    "country": "India",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "not_verified",
+    "industry": "Diversified businesses, automotive and financial services",
+    "industry_hi": "विविध कारोबार, ऑटोमोबाइल और वित्तीय सेवाएँ",
+    "companies": [
+      "Bajaj Auto",
+      "Bajaj Finserv",
+      "Bajaj Holdings & Investment"
+    ],
+    "source_of_wealth": "Diversified family business interests, including automotive and financial services.",
+    "estimated_net_worth": "19.8 billion",
+    "wealth_estimate_value": 19.8,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes ranks the Bajaj Family as a combined family fortune. USD 19.8 billion is not attributable to one family member. The 2026 list's valuation basis is market values at close on 11 September 2026; publication date 30 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Individual family members' annual incomes are not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Built a diversified business group spanning automotive and financial services",
+        "date": "2026 profile",
+        "description": "Forbes describes the family's control of the Bajaj Group, including Bajaj Auto and Bajaj Finserv. The family wealth figure is kept as one combined entry.",
+        "source_url": "https://www.forbes.com/profile/bajaj-family/?list=india-billionaires"
+      },
+      {
+        "title": "Maintains family leadership across major group businesses",
+        "date": "2026",
+        "description": "Bajaj Auto's official leadership information identifies the business and its leadership context; it does not allocate the Forbes family fortune among individuals.",
+        "source_url": "https://www.bajajauto.com/leadership"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bajaj Family — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/bajaj-family/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bajaj Auto leadership",
+        "publisher": "Bajaj Auto",
+        "url": "https://www.bajajauto.com/leadership",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed."
+  },
+  {
+    "slug": "uday-kotak",
+    "name": "Uday Kotak",
+    "name_hi": "उदय कोटक",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 14,
+    "rank_global_2026": null,
+    "summary": "Uday Kotak founded a finance firm in 1985 and developed it into Kotak Mahindra Bank, which became a major private-sector bank in India. Forbes ranks him No. 14 in its 2026 India rich list with an estimated USD 14.0 billion. The list estimate is separate from Forbes' changing real-time wealth snapshot.",
+    "summary_hi": "उदय कोटक ने 1985 में वित्तीय सेवा फर्म शुरू की और उसे Kotak Mahindra Bank के रूप में विकसित किया। Forbes की 2026 India rich list में वे #14 पर हैं और उनकी अनुमानित संपत्ति USD 14.0 billion है। यह वार्षिक सूची का अनुमान है, Forbes के बदलते real-time wealth आँकड़े से अलग।",
+    "position": "Founder and Non-Executive Director",
+    "organization": "Kotak Mahindra Bank / Kotak Mahindra Group",
+    "gender": "Male",
+    "country": "India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 67,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Uday Kotak — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/uday-kotak/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Banking and financial services",
+    "industry_hi": "बैंकिंग और वित्तीय सेवाएँ",
+    "companies": [
+      "Kotak Mahindra Bank",
+      "Kotak Mahindra Group"
+    ],
+    "source_of_wealth": "Banking and financial services; founder of Kotak Mahindra Bank.",
+    "estimated_net_worth": "14.0 billion",
+    "wealth_estimate_value": 14,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes' 2026 India rich-list estimate for Uday Kotak is USD 14.0 billion, valued on the list's 11 September 2026 market basis. This is a third-party estimate, not audited personal assets or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "achievements": [
+      {
+        "title": "Founded a finance firm that became Kotak Mahindra Bank",
+        "date": "1985–2003",
+        "description": "Forbes records that Kotak started a finance firm in 1985 and converted it into a bank in 2003.",
+        "source_url": "https://www.forbes.com/profile/uday-kotak/?list=india-billionaires"
+      },
+      {
+        "title": "Transitioned from executive leadership to a non-executive board role",
+        "date": "2023",
+        "description": "Kotak Mahindra Bank's official board page identifies Uday Kotak as Founder and Non-Executive Director and records his transition from MD & CEO in September 2023.",
+        "source_url": "https://www.kotak.bank.in/en/investor-relations/governance/board-of-directors.html"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Uday Kotak — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/uday-kotak/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Board of Directors — Kotak Mahindra Bank",
+        "publisher": "Kotak Mahindra Bank",
+        "url": "https://www.kotak.bank.in/en/investor-relations/governance/board-of-directors.html",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "murali-divi-family",
+    "name": "Murali Divi & family",
+    "name_hi": "मुरली दिवी एवं परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 15,
+    "rank_global_2026": null,
+    "summary": "Dr. Murali K. Divi founded Divi's Laboratories in 1990 and serves as its Managing Director. The company is known for active pharmaceutical ingredients, custom manufacturing and nutraceutical ingredients. Forbes lists Murali Divi & family jointly at USD 13.8 billion in the 2026 India rich list; this is a family-linked estimate.",
+    "summary_hi": "डॉ. मुरली के. दिवी ने 1990 में Divi's Laboratories की स्थापना की और इसके Managing Director हैं। कंपनी active pharmaceutical ingredients, custom manufacturing और nutraceutical ingredients के लिए जानी जाती है। Forbes की 2026 India rich list में मुरली दिवी एवं परिवार की संयुक्त अनुमानित संपत्ति USD 13.8 billion है।",
+    "position": "Founder and Managing Director",
+    "organization": "Divi's Laboratories Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 75,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Murali Divi & family — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/murali-divi/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Pharmaceuticals and active pharmaceutical ingredients",
+    "industry_hi": "फार्मास्यूटिकल्स और सक्रिय औषधीय सामग्री",
+    "companies": [
+      "Divi's Laboratories Limited"
+    ],
+    "source_of_wealth": "Pharmaceuticals, including Divi's Laboratories.",
+    "estimated_net_worth": "13.8 billion",
+    "wealth_estimate_value": 13.8,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Murali Divi & family together. USD 13.8 billion is a combined family-linked estimate, not an individually attributable fortune. Valuation basis: 11 September 2026 market close; published 30 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Individual annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Founded Divi's Laboratories",
+        "date": "1990",
+        "description": "Forbes identifies Divi as the founder of the generics and active pharmaceutical ingredients business; the company's official leadership page confirms his Founder and Managing Director roles.",
+        "source_url": "https://www.forbes.com/profile/murali-divi/?list=india-billionaires"
+      },
+      {
+        "title": "Led pharmaceutical research and manufacturing operations",
+        "date": "Current leadership",
+        "description": "Divi's official biography records his oversight of major technical and financial operations and his pharmaceutical sciences background.",
+        "source_url": "https://www.divislabs.com/api-manufacturing-company/leadership/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Murali Divi & family — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/murali-divi/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Leadership — Divi's Laboratories",
+        "publisher": "Divi's Laboratories",
+        "url": "https://www.divislabs.com/api-manufacturing-company/leadership/",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "kushal-pal-singh",
+    "name": "Kushal Pal Singh",
+    "name_hi": "कुशल पाल सिंह",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 16,
+    "rank_global_2026": null,
+    "summary": "Kushal Pal Singh joined DLF in 1961 and became central to the development of the company's real-estate business. Forbes identifies him as Chairman Emeritus and ranks him No. 16 in the 2026 India rich list with USD 13.0 billion. Forbes lists his residence as London and his citizenship as India.",
+    "summary_hi": "कुशल पाल सिंह 1961 में DLF से जुड़े और कंपनी के रियल एस्टेट कारोबार के विकास में प्रमुख भूमिका निभाई। Forbes उन्हें Chairman Emeritus बताता है और 2026 India rich list में #16 पर USD 13.0 billion अनुमानित संपत्ति के साथ रखता है। Forbes में उनका निवास London और नागरिकता India दी गई है।",
+    "position": "Chairman Emeritus",
+    "organization": "DLF Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "London",
+    "state": "United Kingdom",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 95,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Kushal Pal Singh — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/kushal-pal-singh/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Real estate",
+    "industry_hi": "रियल एस्टेट",
+    "companies": [
+      "DLF Limited"
+    ],
+    "source_of_wealth": "Real estate, including long-standing business interests associated with DLF.",
+    "estimated_net_worth": "13.0 billion",
+    "wealth_estimate_value": 13,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes' 2026 India rich-list estimate for Kushal Pal Singh is USD 13.0 billion, valued on the 11 September 2026 market basis. This is a third-party estimate and not an audited personal financial statement.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "achievements": [
+      {
+        "title": "Joined DLF and led its expansion into Gurugram",
+        "date": "1961 onward",
+        "description": "Forbes records that Singh joined DLF in 1961 and led major real-estate development, including DLF City. DLF's official site identifies him as Chairman Emeritus.",
+        "source_url": "https://www.forbes.com/profile/kushal-pal-singh/?list=india-billionaires"
+      },
+      {
+        "title": "Served as Chairman Emeritus after stepping down as Chairman",
+        "date": "2020",
+        "description": "DLF's official company overview includes Dr. Kushal Pal Singh as Chairman Emeritus.",
+        "source_url": "https://www.dlf.in/about-us"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kushal Pal Singh — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/kushal-pal-singh/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "About DLF — company history and leadership",
+        "publisher": "DLF Limited",
+        "url": "https://www.dlf.in/about-us",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "madhukar-parekh-family",
+    "name": "Madhukar Parekh & family",
+    "name_hi": "मधुकर पारेख एवं परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 17,
+    "rank_global_2026": null,
+    "summary": "Madhukar B. Parekh is Executive Chairman of Pidilite Industries, the company associated with Fevicol, adhesives and sealants. Forbes ranks Madhukar Parekh & family at No. 17 in its 2026 India rich list with a combined USD 12.0 billion estimate. The estimate is family-linked and not allocated to individual members.",
+    "summary_hi": "मधुकर बी. पारेख, Pidilite Industries के Executive Chairman हैं, जो Fevicol, adhesives और sealants जैसे उत्पादों से जुड़ी कंपनी है। Forbes की 2026 India rich list में मधुकर पारेख एवं परिवार #17 पर संयुक्त USD 12.0 billion अनुमान के साथ हैं। यह परिवार की संयुक्त संपत्ति है, अलग-अलग सदस्यों की नहीं।",
+    "position": "Executive Chairman",
+    "organization": "Pidilite Industries Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 80,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Madhukar Parekh & family — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/madhukar-parekh/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Adhesives, sealants and manufacturing",
+    "industry_hi": "चिपकाने वाले उत्पाद, सीलेंट और विनिर्माण",
+    "companies": [
+      "Pidilite Industries Limited",
+      "Fevicol"
+    ],
+    "source_of_wealth": "Adhesives and sealants, principally through Pidilite Industries.",
+    "estimated_net_worth": "12.0 billion",
+    "wealth_estimate_value": 12,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Madhukar Parekh & family together. USD 12.0 billion is a combined family estimate, not an individual-only fortune. The 2026 list's valuation basis is market values at close on 11 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Individual annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Joined Pidilite and advanced its adhesives business",
+        "date": "1972 onward",
+        "description": "Pidilite's official leadership biography records Parekh's career with the company beginning in 1972 and his senior leadership experience.",
+        "source_url": "https://www.pidilite.com/about/leadership-team"
+      },
+      {
+        "title": "Led a family-controlled manufacturer of adhesives and sealants",
+        "date": "2026 profile",
+        "description": "Forbes identifies Pidilite's adhesives and sealants businesses as the principal source of the family's wealth estimate.",
+        "source_url": "https://www.forbes.com/profile/madhukar-parekh/?list=india-billionaires"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Madhukar Parekh & family — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/madhukar-parekh/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Pidilite leadership team",
+        "publisher": "Pidilite Industries",
+        "url": "https://www.pidilite.com/about/leadership-team",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "jamshyd-godrej-smita-godrej-crishna",
+    "name": "Jamshyd Godrej & Smita Godrej Crishna",
+    "name_hi": "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 19,
+    "rank_global_2026": null,
+    "summary": "Jamshyd Godrej and Smita Godrej Crishna are jointly listed in Forbes India's 2026 rich list at No. 19 with a combined USD 10.9 billion estimate. Forbes associates the family fortune with Godrej Enterprises Group, including the privately held Godrej & Boyce business. The 2024 family realignment separated the Godrej Enterprises and Godrej Industries groups; this page does not treat the combined estimate as an individual fortune.",
+    "summary_hi": "जमशेद गोदरेज और स्मिता गोदरेज कृष्णा Forbes India की 2026 rich list में #19 पर संयुक्त USD 10.9 billion अनुमान के साथ सूचीबद्ध हैं। Forbes इस पारिवारिक संपत्ति को Godrej Enterprises Group और Godrej & Boyce जैसे व्यवसायों से जोड़ता है। 2024 में परिवार के कारोबारी समूहों का पुनर्गठन हुआ; यह संयुक्त अनुमान किसी एक व्यक्ति की संपत्ति नहीं है।",
+    "position": "Jointly ranked family members; Jamshyd Godrej is Chairman & Managing Director",
+    "organization": "Godrej Enterprises Group / Godrej & Boyce",
+    "gender": "Not publicly disclosed",
+    "country": "India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "not_verified",
+    "industry": "Consumer durables and diversified industrial businesses",
+    "industry_hi": "उपभोक्ता टिकाऊ वस्तुएँ और विविध औद्योगिक कारोबार",
+    "companies": [
+      "Godrej & Boyce",
+      "Godrej Enterprises Group"
+    ],
+    "source_of_wealth": "Consumer durables and diversified industrial interests associated with Godrej Enterprises Group.",
+    "estimated_net_worth": "10.9 billion",
+    "wealth_estimate_value": 10.9,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Jamshyd Godrej & Smita Godrej Crishna jointly. USD 10.9 billion is a combined family-linked estimate, not an individually attributable fortune. Valuation basis: 11 September 2026 market close; published 30 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Individual annual incomes are not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Led Godrej & Boyce through a distinct family business group",
+        "date": "2024",
+        "description": "The official family realignment statement says Godrej Enterprises Group, comprising Godrej & Boyce and affiliates, would be controlled by Jamshyd Godrej, Nyrika Holkar and their immediate families.",
+        "source_url": "https://www.godrejenterprises.com/newsroom/press-releases/press-release-godrej-shareholding-realignment"
+      },
+      {
+        "title": "Served as Chairman and Managing Director of Godrej & Boyce",
+        "date": "2000 onward",
+        "description": "Godrej Enterprises Group's official directors page records Jamshyd Godrej's appointments as Director in 1974, Managing Director in 1990 and Chairman in 2000.",
+        "source_url": "https://www.godrejenterprises.com/about-us/our-directors"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Jamshyd Godrej & Smita Godrej Crishna — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/jamshyd-godrej-smita-godrej-crishna/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Our Directors — Godrej Enterprises Group",
+        "publisher": "Godrej Enterprises Group",
+        "url": "https://www.godrejenterprises.com/about-us/our-directors",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Godrej Family announces shareholding realignment",
+        "publisher": "Godrej Enterprises Group",
+        "url": "https://www.godrejenterprises.com/newsroom/press-releases/press-release-godrej-shareholding-realignment",
+        "published_date": "2024-04-30",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed."
+  },
+  {
+    "slug": "ravi-jaipuria",
+    "name": "Ravi Jaipuria",
+    "name_hi": "रवि जयपुरिया",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 20,
+    "rank_global_2026": null,
+    "summary": "Ravi Jaipuria leads RJ Corp and is the promoter and founding Chairman of Varun Beverages. Forbes ranks him No. 20 in its 2026 India rich list with USD 10.7 billion. His published age is withheld because Forbes' reported age conflicts with the birth date in Varun Beverages' official 30 September 2026 governance filing.",
+    "summary_hi": "रवि जयपुरिया, RJ Corp के प्रमुख और Varun Beverages के promoter एवं founding Chairman हैं। Forbes की 2026 India rich list में वे #20 पर USD 10.7 billion अनुमान के साथ हैं। उनकी आयु फिलहाल नहीं दिखाई गई है, क्योंकि Forbes की रिपोर्टेड आयु और Varun Beverages की आधिकारिक 30 सितंबर 2026 governance filing में दी गई जन्मतिथि मेल नहीं खाती।",
+    "position": "Promoter and Chairman, Varun Beverages; Chairman, RJ Corp",
+    "organization": "RJ Corp / Varun Beverages / Devyani International",
+    "gender": "Male",
+    "country": "India",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "date_of_birth": null,
+    "date_of_birth_status": "conflicting",
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "industry": "Food, beverages and hospitality",
+    "industry_hi": "खाद्य, पेय पदार्थ और आतिथ्य",
+    "companies": [
+      "RJ Corp",
+      "Varun Beverages Limited",
+      "Devyani International Limited",
+      "Global Health Limited"
+    ],
+    "source_of_wealth": "Soft drinks, food service and related business interests.",
+    "estimated_net_worth": "10.7 billion",
+    "wealth_estimate_value": 10.7,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes' 2026 India rich-list estimate for Ravi Jaipuria is USD 10.7 billion, based on the list's 11 September 2026 valuation basis. It is a third-party estimate, not an audited personal financial statement.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "achievements": [
+      {
+        "title": "Built Varun Beverages into a major PepsiCo bottling partner",
+        "date": "Business leadership",
+        "description": "Varun Beverages' official board profile identifies Jaipuria as promoter and founding Chairman and describes his work expanding food, beverages and dairy businesses in South Asia and Africa.",
+        "source_url": "https://www.varunbeverages.com/board-of-directors/"
+      },
+      {
+        "title": "Received PepsiCo's International Bottler of the Year award",
+        "date": "1997",
+        "description": "The company's official board biography records the award as a milestone in Jaipuria's bottling business career.",
+        "source_url": "https://www.varunbeverages.com/board-of-directors/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ravi Jaipuria — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/ravi-jaipuria/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Board of Directors — Varun Beverages",
+        "publisher": "Varun Beverages",
+        "url": "https://www.varunbeverages.com/board-of-directors/",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Quarterly Corporate Governance Report — director birth-date disclosure",
+        "publisher": "Varun Beverages Limited",
+        "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Forbes lists age 72, while Varun Beverages' 30 September 2026 governance filing reports date of birth 28 November 1954, which implies age 71 on that date. RICHLIST withholds the age until the conflict is reconciled.",
+    "date_of_birth_source": {
+      "title": "Quarterly Corporate Governance Report — director birth-date disclosure",
+      "publisher": "Varun Beverages Limited",
+      "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
+      "accessed_date": "2026-12-28"
+    }
+  },
+  {
+    "slug": "shapoor-mistry-family",
+    "name": "Shapoor Mistry & family",
+    "name_hi": "शापूर मिस्त्री एवं परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "India",
+    "rank_india_2026": 21,
+    "rank_global_2026": null,
+    "summary": "Shapoor Mistry leads the Shapoorji Pallonji Group and shares the Forbes-listed family fortune with the family of his late brother Cyrus Mistry. Forbes places the group at No. 21 in its 2026 India rich list with a combined USD 10.4 billion estimate. The group's reported holding in Tata Sons forms an important part of the public wealth context; the family estimate is not attributable to one individual.",
+    "summary_hi": "शापूर मिस्त्री, Shapoorji Pallonji Group के प्रमुख हैं और Forbes में सूचीबद्ध पारिवारिक संपत्ति अपने दिवंगत भाई साइरस मिस्त्री के परिवार के साथ साझा करते हैं। Forbes की 2026 India rich list में परिवार #21 पर संयुक्त USD 10.4 billion अनुमान के साथ है। यह संपत्ति किसी एक व्यक्ति की अलग संपत्ति नहीं मानी जानी चाहिए।",
+    "position": "Chairman, Shapoorji Pallonji Group",
+    "organization": "Shapoorji Pallonji Group",
+    "gender": "Male",
+    "country": "India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 62,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Shapoor Mistry & family — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/shapoor-mistry/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    },
+    "industry": "Engineering, construction and diversified businesses",
+    "industry_hi": "इंजीनियरिंग, निर्माण और विविध कारोबार",
+    "companies": [
+      "Shapoorji Pallonji Group",
+      "Tata Sons"
+    ],
+    "source_of_wealth": "Diversified family business interests, including engineering, construction and reported holdings in Tata Sons.",
+    "estimated_net_worth": "10.4 billion",
+    "wealth_estimate_value": 10.4,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Shapoor Mistry & family as a combined fortune, including the family of his late brother Cyrus Mistry. USD 10.4 billion is not an individual-only estimate. Valuation basis: 11 September 2026 market close; published 30 September 2026.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Individual family members' annual incomes are not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "achievements": [
+      {
+        "title": "Leads the Shapoorji Pallonji Group",
+        "date": "Current leadership",
+        "description": "The group's official leadership page identifies Shapoor Mistry as Chairman of Shapoorji Pallonji Company Private Limited.",
+        "source_url": "https://shapoorji.in/company/leadership/"
+      },
+      {
+        "title": "Maintains a family-linked stake in the Tata Group holding company",
+        "date": "2026 profile",
+        "description": "Forbes identifies an 18.4% family stake in Tata Sons as a major asset in the family's reported fortune; the figure belongs to the combined family entry.",
+        "source_url": "https://www.forbes.com/profile/shapoor-mistry/?list=india-billionaires"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Shapoor Mistry & family — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/shapoor-mistry/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Leadership — Shapoorji Pallonji",
+        "publisher": "Shapoorji Pallonji",
+        "url": "https://shapoorji.in/company/leadership/",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "education": [],
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+  },
+  {
+    "slug": "pankaj-patel",
+    "name": "Pankaj Patel",
+    "name_hi": "पंकज पटेल",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 22,
+    "rank_global_2026": null,
+    "summary": "Pankaj Patel chairs Zydus Lifesciences, the pharmaceutical company formerly known as Cadila Healthcare. Forbes ranks him No. 22 in its 2026 India rich list with an estimated USD 9.4 billion. He joined the family-founded business in 1976 and assumed its leadership in 1995, according to Forbes.",
+    "summary_hi": "पंकज पटेल, Zydus Lifesciences के Chairman हैं, जिसे पहले Cadila Healthcare के नाम से जाना जाता था। Forbes की 2026 India rich list में वे #22 पर USD 9.4 billion अनुमानित संपत्ति के साथ हैं। Forbes के अनुसार वे 1976 में परिवार द्वारा स्थापित कंपनी से जुड़े और 1995 में नेतृत्व संभाला।",
+    "position": "Chairman",
+    "organization": "Zydus Lifesciences Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_source": null,
+    "industry": "Pharmaceuticals and life sciences",
+    "industry_hi": "फार्मास्यूटिकल्स और जीवन विज्ञान",
+    "companies": [
+      "Zydus Lifesciences Limited",
+      "Zydus Wellness"
+    ],
+    "source_of_wealth": "Pharmaceuticals, principally through Zydus Lifesciences.",
+    "estimated_net_worth": "9.4 billion",
+    "wealth_estimate_value": 9.4,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes' 2026 India rich-list estimate for Pankaj Patel is USD 9.4 billion, valued on the list's 11 September 2026 market basis. It is a third-party estimate, not audited personal assets or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "reviewed_at": "2026-12-28",
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "achievements": [
+      {
+        "title": "Joined the family-founded pharmaceutical business",
+        "date": "1976",
+        "description": "Forbes records Patel joining the pharmaceutical company in 1976 and assuming leadership in 1995.",
+        "source_url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires"
+      },
+      {
+        "title": "Led Zydus Lifesciences through its pharmaceutical expansion",
+        "date": "1995 onward",
+        "description": "The official Zydus leadership biography records Patel's role in the group's development; the Reserve Bank of India biography supports his educational background and birth date.",
+        "source_url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf"
+      }
+    ],
+    "education": [],
+    "sources": [
+      {
+        "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Pankaj Patel — Board of Director profile",
+        "publisher": "Zydus Lifesciences",
+        "url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "status": "published",
+    "family_members": [],
+    "social_profiles": [],
+    "image": null,
+    "net_worth_history": [],
+    "date_of_birth_note": "Forbes reports age 73 in its 30 September 2026 profile; an exact birth date has not been independently confirmed.",
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    }
   }
 ]
