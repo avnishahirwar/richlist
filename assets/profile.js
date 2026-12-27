@@ -3,6 +3,7 @@
   const isPrerendered = document.body.dataset.prerendered === "true";
   const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
   const rootPrefix = locale === "hi" ? "../" : "./";
+  const canonicalProfileUrl = new URL((locale === "hi" ? "/hi/" : "/") + slug, window.location.origin).href;
   const translations = {
     hi: {
       "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
@@ -553,7 +554,7 @@
     const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
     document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = window.location.href.split("#")[0];
+    if (canonical) canonical.href = canonicalProfileUrl;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = (displaySummary).slice(0, 300);
     const ogTitle = document.querySelector('meta[property="og:title"]');
@@ -561,7 +562,7 @@
     const ogDescription = document.querySelector('meta[property="og:description"]');
     if (ogDescription) ogDescription.content = (displaySummary).slice(0, 300);
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = window.location.href.split("#")[0];
+    if (ogUrl) ogUrl.content = canonicalProfileUrl;
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
     if (twitterTitle) twitterTitle.content = displayName + " — RICHLIST";
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
@@ -573,7 +574,7 @@
       "@context": "https://schema.org",
       "@type": "Person",
       "name": displayName,
-      "url": window.location.href.split("#")[0],
+      "url": canonicalProfileUrl,
       "description": displaySummary,
       ...(displayPosition ? { "jobTitle": displayPosition } : {}),
       ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
