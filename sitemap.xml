@@ -1,81 +1,521 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://richlist.pages.dev/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/about.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/anil-bansal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/anurag-mundhra</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/bhopal-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/compare.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/contact.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/cyrus-poonawalla</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/devendra-jain</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/dilip-shanghvi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/dilip-suryavanshi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/dinesh-patidar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/editorial-policy.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/elon-musk</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/falguni-nayar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/gautam-adani</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/global-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/anil-bansal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/anurag-mundhra</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/bhopal-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/compare.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/cyrus-poonawalla</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/devendra-jain</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/dilip-shanghvi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/dilip-suryavanshi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/dinesh-patidar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/elon-musk</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/falguni-nayar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/gautam-adani</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/global-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/india-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/jeff-bezos</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/kiran-mazumdar-shaw</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/kumar-mangalam-birla</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/lakshmi-mittal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/larry-page</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/leena-tewari</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/madhya-pradesh-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/mark-zuckerberg</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/mukesh-ambani</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/savitri-jindal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/sergey-brin</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/shiv-nadar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/sudhir-kumar-agarwal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/sunil-bansal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/sunil-bharti-mittal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/sunil-chordia</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/today.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/vimal-todi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/vinod-kumar-agarwal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/india-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/jeff-bezos</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/kiran-mazumdar-shaw</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/kumar-mangalam-birla</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/lakshmi-mittal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/larry-page</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/leena-tewari</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/madhya-pradesh-top-100.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/mark-zuckerberg</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/membership.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/methodology.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/mukesh-ambani</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/privacy.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/refund-cancellation.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/savitri-jindal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/sergey-brin</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/shiv-nadar</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/sudhir-kumar-agarwal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/sunil-bansal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/sunil-bharti-mittal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/sunil-chordia</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/today.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/terms.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/vimal-todi</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/vinod-kumar-agarwal</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/countries.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://richlist.pages.dev/hi/countries.html</loc><lastmod>2026-12-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://richlist.pages.dev/about.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/anil-bansal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/anurag-mundhra</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/bhopal-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/compare.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/countries.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/cyrus-poonawalla</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp</image:loc>
+      <image:title>Cyrus Poonawalla portrait</image:title>
+      <image:caption>Cyrus Poonawalla portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/devendra-jain</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/dilip-shanghvi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/dilip-suryavanshi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/dinesh-patidar</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/editorial-policy.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/elon-musk</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp</image:loc>
+      <image:title>Elon Musk at a public event in 2019</image:title>
+      <image:caption>Elon Musk at a public event in 2019</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/falguni-nayar</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/gautam-adani</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp</image:loc>
+      <image:title>Portrait of Gautam Adani</image:title>
+      <image:caption>Portrait of Gautam Adani</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/global-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/anil-bansal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/anurag-mundhra</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/bhopal-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/compare.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/countries.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/cyrus-poonawalla</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp</image:loc>
+      <image:title>Cyrus Poonawalla portrait</image:title>
+      <image:caption>Cyrus Poonawalla portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/devendra-jain</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/dilip-shanghvi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/dilip-suryavanshi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/dinesh-patidar</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/elon-musk</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp</image:loc>
+      <image:title>Elon Musk at a public event in 2019</image:title>
+      <image:caption>Elon Musk at a public event in 2019</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/falguni-nayar</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/gautam-adani</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp</image:loc>
+      <image:title>Portrait of Gautam Adani</image:title>
+      <image:caption>Portrait of Gautam Adani</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/global-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/india-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/jeff-bezos</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp</image:loc>
+      <image:title>Jeff Bezos at a public event in October 2017</image:title>
+      <image:caption>Jeff Bezos at a public event in October 2017</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/kiran-mazumdar-shaw</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp</image:loc>
+      <image:title>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:title>
+      <image:caption>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/kumar-mangalam-birla</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp</image:loc>
+      <image:title>Kumar Mangalam Birla portrait</image:title>
+      <image:caption>Kumar Mangalam Birla portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/lakshmi-mittal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp</image:loc>
+      <image:title>Lakshmi N. Mittal portrait</image:title>
+      <image:caption>Lakshmi N. Mittal portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/larry-page</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp</image:loc>
+      <image:title>Larry Page in a 2003 photograph</image:title>
+      <image:caption>Larry Page in a 2003 photograph</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/leena-tewari</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/madhya-pradesh-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/mark-zuckerberg</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp</image:loc>
+      <image:title>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:title>
+      <image:caption>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/mukesh-ambani</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp</image:loc>
+      <image:title>Portrait of Mukesh Ambani at the India Economic Summit</image:title>
+      <image:caption>Portrait of Mukesh Ambani at the India Economic Summit</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/savitri-jindal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp</image:loc>
+      <image:title>Portrait of Savitri Jindal in 2026</image:title>
+      <image:caption>Portrait of Savitri Jindal in 2026</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/sergey-brin</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp</image:loc>
+      <image:title>Sergey Brin at the 2008 BBC World Debate</image:title>
+      <image:caption>Sergey Brin at the 2008 BBC World Debate</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/shiv-nadar</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp</image:loc>
+      <image:title>Shiv Nadar portrait</image:title>
+      <image:caption>Shiv Nadar portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/sudhir-kumar-agarwal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/sunil-bansal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/sunil-bharti-mittal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp</image:loc>
+      <image:title>Sunil Bharti Mittal at a public event</image:title>
+      <image:caption>Sunil Bharti Mittal at a public event</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/sunil-chordia</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/today.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/vimal-todi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/vinod-kumar-agarwal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp</image:loc>
+      <image:title>Elon Musk at a public event in 2019</image:title>
+      <image:caption>Elon Musk at a public event in 2019</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp</image:loc>
+      <image:title>Jeff Bezos at a public event in October 2017</image:title>
+      <image:caption>Jeff Bezos at a public event in October 2017</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp</image:loc>
+      <image:title>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:title>
+      <image:caption>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp</image:loc>
+      <image:title>Larry Page in a 2003 photograph</image:title>
+      <image:caption>Larry Page in a 2003 photograph</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp</image:loc>
+      <image:title>Sergey Brin at the 2008 BBC World Debate</image:title>
+      <image:caption>Sergey Brin at the 2008 BBC World Debate</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp</image:loc>
+      <image:title>Portrait of Gautam Adani</image:title>
+      <image:caption>Portrait of Gautam Adani</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp</image:loc>
+      <image:title>Portrait of Mukesh Ambani at the India Economic Summit</image:title>
+      <image:caption>Portrait of Mukesh Ambani at the India Economic Summit</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp</image:loc>
+      <image:title>Portrait of Savitri Jindal in 2026</image:title>
+      <image:caption>Portrait of Savitri Jindal in 2026</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp</image:loc>
+      <image:title>Lakshmi N. Mittal portrait</image:title>
+      <image:caption>Lakshmi N. Mittal portrait</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp</image:loc>
+      <image:title>Sunil Bharti Mittal at a public event</image:title>
+      <image:caption>Sunil Bharti Mittal at a public event</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp</image:loc>
+      <image:title>Cyrus Poonawalla portrait</image:title>
+      <image:caption>Cyrus Poonawalla portrait</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp</image:loc>
+      <image:title>Shiv Nadar portrait</image:title>
+      <image:caption>Shiv Nadar portrait</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp</image:loc>
+      <image:title>Kumar Mangalam Birla portrait</image:title>
+      <image:caption>Kumar Mangalam Birla portrait</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp</image:loc>
+      <image:title>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:title>
+      <image:caption>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/india-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/jeff-bezos</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp</image:loc>
+      <image:title>Jeff Bezos at a public event in October 2017</image:title>
+      <image:caption>Jeff Bezos at a public event in October 2017</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/kiran-mazumdar-shaw</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp</image:loc>
+      <image:title>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:title>
+      <image:caption>Kiran Mazumdar-Shaw at the St. Gallen Symposium</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/kumar-mangalam-birla</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp</image:loc>
+      <image:title>Kumar Mangalam Birla portrait</image:title>
+      <image:caption>Kumar Mangalam Birla portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/lakshmi-mittal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp</image:loc>
+      <image:title>Lakshmi N. Mittal portrait</image:title>
+      <image:caption>Lakshmi N. Mittal portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/larry-page</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp</image:loc>
+      <image:title>Larry Page in a 2003 photograph</image:title>
+      <image:caption>Larry Page in a 2003 photograph</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/leena-tewari</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/madhya-pradesh-top-100.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/mark-zuckerberg</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp</image:loc>
+      <image:title>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:title>
+      <image:caption>Mark Zuckerberg in a 2025 portrait supplied by Meta</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/membership.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/methodology.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/mukesh-ambani</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp</image:loc>
+      <image:title>Portrait of Mukesh Ambani at the India Economic Summit</image:title>
+      <image:caption>Portrait of Mukesh Ambani at the India Economic Summit</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/privacy.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/refund-cancellation.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/savitri-jindal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp</image:loc>
+      <image:title>Portrait of Savitri Jindal in 2026</image:title>
+      <image:caption>Portrait of Savitri Jindal in 2026</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/sergey-brin</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp</image:loc>
+      <image:title>Sergey Brin at the 2008 BBC World Debate</image:title>
+      <image:caption>Sergey Brin at the 2008 BBC World Debate</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/shiv-nadar</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp</image:loc>
+      <image:title>Shiv Nadar portrait</image:title>
+      <image:caption>Shiv Nadar portrait</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/sudhir-kumar-agarwal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/sunil-bansal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/sunil-bharti-mittal</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp</image:loc>
+      <image:title>Sunil Bharti Mittal at a public event</image:title>
+      <image:caption>Sunil Bharti Mittal at a public event</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/sunil-chordia</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/terms.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/today.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/vimal-todi</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/vinod-kumar-agarwal</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
 </urlset>
