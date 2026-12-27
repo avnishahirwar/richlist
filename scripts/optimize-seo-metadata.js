@@ -209,12 +209,12 @@ function extractBodyDescription(html) {
 }
 
 function canonicalFor(relative, current, noindex, person) {
-  if (current) return current;
-  if (noindex) return "";
+  if (noindex) return current || "";
   if (person) return ORIGIN + (relative.startsWith("hi/") ? "/hi/" : "/") + person.slug;
   if (relative === "index.html") return ORIGIN + "/";
   if (relative === "hi/index.html") return ORIGIN + "/hi/";
-  return ORIGIN + "/" + relative.replace(/\\/g, "/");
+  const cleanRoute = relative.replace(/\\/g, "/").replace(/\.html$/i, "");
+  return ORIGIN + "/" + cleanRoute;
 }
 
 let imageRecordsByPath = new Map();
@@ -246,7 +246,7 @@ function escapeXml(value) {
 }
 
 function addWebPageSchema(html, title, description, canonical, language, image, relative) {
-  if (/"@type"\s*:\s*"(WebPage|AboutPage|ContactPage)"/.test(html)) return html;
+  if (/"@type"\s*:\s*"(WebPage|AboutPage|ContactPage|CollectionPage)"/.test(html)) return html;
   const type = relative === "about.html" ? "AboutPage" :
     relative === "contact.html" ? "ContactPage" :
     (relative.includes("top-100") || relative.includes("countries.html") ? "CollectionPage" : "WebPage");
@@ -341,7 +341,7 @@ for (const file of htmlFiles) {
   const focusKeyword = keywords[0];
   const image = person && person.image && person.image.url ? person.image.url : DEFAULT_IMAGE;
   const imageAlt = person && person.image ? person.image.alt : "RICHLIST — Global Billionaire Intelligence";
-  const urlValue = canonical || ORIGIN + "/" + relative;
+  const urlValue = canonical || canonicalFor(relative, "", false, person);
   const descriptionValue = description || pageDescriptions[relative] || "Source-led billionaire wealth and business research from RICHLIST.";
 
   html = updateImageTags(html);
@@ -369,12 +369,12 @@ for (const file of htmlFiles) {
 
   const pairs = pairPaths(relative, fileSet);
   if (pairs && !noindex) {
-    const enHtml = fs.readFileSync(path.join(ROOT, pairs.english), "utf8");
-    const hiHtml = fs.readFileSync(path.join(ROOT, pairs.hindi), "utf8");
-    const enTag = enHtml.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
-    const hiTag = hiHtml.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
-    const enCanon = enTag ? getAttr(enTag[0], "href") : canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
-    const hiCanon = hiTag ? getAttr(hiTag[0], "href") : canonicalFor(pairs.hindi, "", false, peopleBySlug.get(pairs.hindi.replace(/^hi\//, "").replace(/\.html$/i, "")));
+    const enCanon = canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
+    const hiCanon = canonicalFor(pairs.hindi, "", false, peopleBySlug.get(pairs.hindi.replace(/^hi\//, "").replace(/\.html$/i, "")));
+
+
+
+
     html = upsertLink(html, { rel: "alternate", hreflang: "en-IN" }, { href: enCanon });
     html = upsertLink(html, { rel: "alternate", hreflang: "hi-IN" }, { href: hiCanon });
     html = upsertLink(html, { rel: "alternate", hreflang: "x-default" }, { href: enCanon });
@@ -444,10 +444,24 @@ const sitemap = [
   ""
 ].join("\n");
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap);
+const socialCardPath = path.join(ROOT, "assets/seo/richlist-social-card.png");
+const socialCard = {
+  path: "assets/seo/richlist-social-card.png",
+  url: DEFAULT_IMAGE,
+  title: "RICHLIST — Global Billionaire Intelligence",
+  alt: "RICHLIST — Global Billionaire Intelligence. Know the wealth. Discover the business. Understand the empire.",
+  caption: "RICHLIST is a source-led billionaire intelligence platform covering public wealth estimates, business histories and ownership research.",
+  keywords: ["RICHLIST", "global billionaire intelligence", "billionaire wealth research", "Indian billionaires", "business ownership intelligence"],
+  mime_type: "image/png",
+  width: 1200,
+  height: 630,
+  byte_size: fs.existsSync(socialCardPath) ? fs.statSync(socialCardPath).size : null
+};
 fs.writeFileSync(path.join(ROOT, "data/seo-page-metadata.json"), JSON.stringify({
   generated_at: new Date().toISOString(),
   source: "RICHLIST HTML and first-party billionaire profile records",
   note: "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
+  social_card: socialCard,
   pages: manifest
 }, null, 2) + "\n");
 
