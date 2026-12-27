@@ -60,7 +60,18 @@
     }
   }
 
-  function ensureAgeHelper() {\n    if (window.RICHLIST_AGE) return Promise.resolve();\n    return new Promise(resolve => {\n      const script = document.createElement("script");\n      script.src = rootPrefix + "assets/age.js";\n      script.onload = resolve;\n      script.onerror = resolve;\n      document.head.append(script);\n    });\n  }\n\n  function addField(container, label, value, fallback = "Not publicly disclosed") {
+  function ensureAgeHelper() {
+    if (window.RICHLIST_AGE) return Promise.resolve();
+    return new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = rootPrefix + "assets/age.js";
+      script.onload = resolve;
+      script.onerror = resolve;
+      document.head.append(script);
+    });
+  }
+
+  function addField(container, label, value, fallback = "Not publicly disclosed") {
     if (!container) return;
     const row = make("div", "detail-row");
     row.append(
