@@ -401,7 +401,8 @@
 
     const chartFrame = make("div","wealth-chart-frame");
     if (history.length >= 2) {
-      renderRange(365*86400000);
+      const hasYearRange = history.filter(point=>Date.parse(point.as_of)>=Date.parse(history[history.length-1].as_of)-365*86400000).length >= 2;
+      renderRange(hasYearRange ? 365*86400000 : null);
       chartFrame.append(chart);
       const first = history[0], latest = history[history.length-1];
       const sourceLink = make("a","wealth-source-link","Data source: "+latest.source_name);
