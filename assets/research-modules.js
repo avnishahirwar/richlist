@@ -127,7 +127,11 @@
     window.setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  function reportTemplate(title, intro, sections, sources, date) {
+  function reportTemplate(title, intro, sections, sources, date, portrait = null) {
+    const portraitHtml = portrait && /^https:\/\//i.test(portrait.url || "")
+      ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
+      : "";
+    const portraitCredit = portrait ? [portrait.credit,portrait.license].filter(Boolean).join(" · ") : "";
     const sectionHtml = sections.map(section =>
       "<section><h2>" + escapeHtml(section.title) + "</h2><p>" + escapeHtml(section.body) + "</p></section>"
     ).join("");
@@ -135,8 +139,8 @@
       '<li><a href="' + escapeHtml(source.url) + '">' + escapeHtml(source.title || source.publisher || "Source") + "</a> — " + escapeHtml(source.publisher || "") + "</li>"
     ).join("");
     return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" +
-      escapeHtml(title) + " — RICHLIST Research</title><style>body{font:16px/1.65 Georgia,serif;max-width:850px;margin:40px auto;padding:0 22px;color:#1c2630}h1,h2{font-family:Arial,sans-serif}h1{font-size:30px}h2{font-size:20px;margin-top:30px}a{color:#785a20;overflow-wrap:anywhere}.meta{color:#65717c;font:13px Arial,sans-serif;border-bottom:1px solid #ddd;padding-bottom:15px}footer{margin-top:36px;border-top:1px solid #ddd;padding-top:15px;font:13px Arial,sans-serif;color:#65717c}</style></head><body><div class=\"meta\">RICHLIST · PRIVATE RESEARCH REPORT · Reviewed " +
-      escapeHtml(date) + "</div><h1>" + escapeHtml(title) + "</h1><p>" + escapeHtml(intro) + "</p>" + sectionHtml +
+      escapeHtml(title) + " — RICHLIST Research</title><style>body{font:16px/1.65 Georgia,serif;max-width:850px;margin:40px auto;padding:0 22px;color:#1c2630}h1,h2{font-family:Arial,sans-serif}h1{font-size:30px}h2{font-size:20px;margin-top:30px}a{color:#785a20;overflow-wrap:anywhere}.report-person-portrait{display:block;width:120px;height:120px;object-fit:cover;border-radius:8px;margin:18px 0 8px}.meta{color:#65717c;font:13px Arial,sans-serif;border-bottom:1px solid #ddd;padding-bottom:15px}footer{margin-top:36px;border-top:1px solid #ddd;padding-top:15px;font:13px Arial,sans-serif;color:#65717c}</style></head><body><div class=\"meta\">RICHLIST · PRIVATE RESEARCH REPORT · Reviewed " +
+      escapeHtml(date) + "</div>" + portraitHtml + (portraitCredit ? '<p class="meta">' + escapeHtml(portraitCredit) + "</p>" : "") + "<h1>" + escapeHtml(title) + "</h1><p>" + escapeHtml(intro) + "</p>" + sectionHtml +
       "<h2>Sources and evidence</h2><ul>" + sourceHtml + "</ul><footer>Research is based on public information and dated disclosures. Reported ownership is not the same as personal net worth, liquid cash or annual income. This document is informational, not investment, legal, tax or financial advice. Values and relationships may change after the stated review date.</footer></body></html>";
   }
 
@@ -173,13 +177,15 @@
 
       if (showReports) {
       const report = el("article", null, "report-card");
-      report.append(el("h3", dossier.name + " — Research Brief"));
-      report.append(el("p", "Reviewed " + dossier.reviewed_at + " · " + (dossier.sources || []).length + " sources"));
+      const reportIdentity=personIdentity(dossier.slug,dossier.name,"research-person-identity research-report-person");
+      reportIdentity.querySelector("strong").className="research-person-name";
+      report.append(reportIdentity);
+      report.append(el("p", "Research Brief · Reviewed " + dossier.reviewed_at + " · " + (dossier.sources || []).length + " sources"));
       const button = el("button", "Download HTML report", "button button-outline");
       button.type = "button";
       button.addEventListener("click", () => downloadHtml(
         "richlist-" + dossier.slug + "-research-report.html",
-        reportTemplate(dossier.name + " — Research Dossier", dossier.executive_snapshot, dossier.research_sections || [], dossier.sources || [], dossier.reviewed_at)
+        reportTemplate(dossier.name + " — Research Dossier", dossier.executive_snapshot, dossier.research_sections || [], dossier.sources || [], dossier.reviewed_at, profilesBySlug.get(dossier.slug)?.image || null)
       ));
       report.append(button);
       reportHost.append(report);
