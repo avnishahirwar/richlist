@@ -217,15 +217,25 @@ function canonicalFor(relative, current, noindex, person) {
   return ORIGIN + "/" + relative.replace(/\\/g, "/");
 }
 
-function updateImageTags(html, person) {
+let imageRecordsByPath = new Map();
+
+function updateImageTags(html) {
   return html.replace(/<img\b[^>]*>/gi, tag => {
     let updated = tag;
+    const src = getAttr(tag, "src") || "";
+    let localPath = src;
+    try {
+      if (/^https?:\/\//i.test(src)) localPath = new URL(src).pathname;
+    } catch {}
+    localPath = decode(localPath.split("?")[0]).replace(/^\/+/, "");
+    const record = imageRecordsByPath.get(localPath);
     const alt = getAttr(tag, "alt");
-    if (person && person.image && alt !== null && (!alt.trim() || /portrait|profile photo/i.test(alt))) {
-      updated = setAttr(updated, "alt", person.image.alt || person.name + " portrait");
+    if (record && (alt === null || !alt.trim())) {
+      updated = setAttr(updated, "alt", record.alt || record.title);
     }
     const nextAlt = getAttr(updated, "alt");
-    if (nextAlt && nextAlt.trim() && !getAttr(updated, "title")) updated = setAttr(updated, "title", nextAlt.trim());
+    const titleValue = record ? record.title : nextAlt;
+    if (titleValue && titleValue.trim()) updated = setAttr(updated, "title", titleValue.trim());
     return updated;
   });
 }
@@ -261,8 +271,28 @@ function pairPaths(relative, files) {
   return { english, hindi };
 }
 
-const people = JSON.parse(fs.readFileSync(path.join(ROOT, "data/billionaires.json"), "utf8"));
+const peoplePath = path.join(ROOT, "data/billionaires.json");
+const people = JSON.parse(fs.readFileSync(peoplePath, "utf8"));
 const peopleBySlug = new Map(people.map(person => [person.slug, person]));
+imageRecordsByPath = new Map();
+for (const person of people) {
+  if (!person.image || !person.image.local_path) continue;
+  person.image.title = person.image.title || person.image.alt || (person.name + " portrait");
+  person.image.caption = person.image.caption || person.image.alt || person.image.title;
+  person.image.keywords = [
+    person.name,
+    person.name + " portrait",
+    person.name + " RICHLIST profile",
+    person.industry ? person.industry + " portrait" : "billionaire portrait"
+  ].filter(Boolean);
+  imageRecordsByPath.set(person.image.local_path.replace(/^\\/+/, ""), {
+    title: person.image.title,
+    alt: person.image.alt || person.image.title,
+    caption: person.image.caption,
+    keywords: person.image.keywords
+  });
+}
+fs.writeFileSync(peoplePath, JSON.stringify(people, null, 2) + "\\n");
 const htmlFiles = walk(ROOT).filter(file => file.toLowerCase().endsWith(".html"));
 const relativeFiles = htmlFiles.map(file => path.relative(ROOT, file).replace(/\\/g, "/"));
 const fileSet = new Set(relativeFiles);
@@ -314,7 +344,7 @@ for (const file of htmlFiles) {
   const urlValue = canonical || ORIGIN + "/" + relative;
   const descriptionValue = description || pageDescriptions[relative] || "Source-led billionaire wealth and business research from RICHLIST.";
 
-  html = updateImageTags(html, person);
+  html = updateImageTags(html);
   html = upsertMeta(html, "name", "description", descriptionValue);
   html = upsertMeta(html, "name", "keywords", keywords.join(", "));
   html = upsertMeta(html, "name", "robots", noindex ? (extractMeta(html, "robots") || "noindex,follow") : (extractMeta(html, "robots") || "index,follow"));
@@ -354,7 +384,17 @@ for (const file of htmlFiles) {
 
   const imageList = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => {
     const tag = match[0];
-    return { src: getAttr(tag, "src") || "", alt: getAttr(tag, "alt") || "", title: getAttr(tag, "title") || getAttr(tag, "alt") || "" };
+    const src = getAttr(tag, "src") || "";
+    let localPath = src;
+    try { if (/^https?:\/\//i.test(src)) localPath = new URL(src).pathname; } catch {}
+    localPath = decode(localPath.split("?")[0]).replace(/^\/+/, "");
+    const record = imageRecordsByPath.get(localPath);
+    return {
+      src,
+      alt: getAttr(tag, "alt") || "",
+      title: getAttr(tag, "title") || getAttr(tag, "alt") || "",
+      keywords: record ? record.keywords : []
+    };
   }).filter(item => item.src);
 
   manifest[relative] = {
@@ -383,6 +423,16 @@ for (const file of htmlFiles) {
     }
     xml.push("  </url>");
     sitemapRows.push(xml.join("\n"));
+  }
+}
+
+const faviconPath = path.join(ROOT, "assets/favicon.svg");
+if (fs.existsSync(faviconPath)) {
+  let favicon = fs.readFileSync(faviconPath, "utf8");
+  if (!/<title\b/i.test(favicon)) {
+    favicon = favicon.replace(/<svg\b([^>]*)>/i,
+      '<svg role="img" aria-labelledby="richlist-favicon-title richlist-favicon-desc"$1><title id="richlist-favicon-title">RICHLIST logo</title><desc id="richlist-favicon-desc">Gold R monogram on a dark background.</desc>');
+    fs.writeFileSync(faviconPath, favicon);
   }
 }
 
