@@ -97,7 +97,7 @@
       if (image.source_url) portrait.dataset.sourceUrl = image.source_url;
       host.append(portrait);
     } else {
-      const initials = String(name || "R").split(/\\s+/).slice(0, 2)
+      const initials = String(name || "R").split(/\s+/).slice(0, 2)
         .map(part => part[0] || "").join("").toUpperCase();
       const fallback = el("span", initials, "research-person-photo research-person-photo-placeholder");
       fallback.setAttribute("role", "img");
