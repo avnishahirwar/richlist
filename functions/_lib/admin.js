@@ -44,6 +44,17 @@ export function parseStoredJson(value, fallback = {}) {
   try { return JSON.parse(value); } catch { return fallback; }
 }
 
+export async function readJsonLimited(request, maxBytes) {
+  let raw;
+  try { raw = await request.text(); }
+  catch { return { error: "Request body could not be read.", status: 400 }; }
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
+    return { error: "Request body is too large.", status: 413 };
+  }
+  try { return { body: JSON.parse(raw) }; }
+  catch { return { error: "Request body must be valid JSON.", status: 400 }; }
+}
+
 export function adminResponse(data, status = 200) {
   return json(data, status, { "cache-control": "no-store" });
 }
