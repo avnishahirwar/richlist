@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// One-time repository-wide metadata generation; runtime site code remains unchanged.
 const ROOT = process.cwd();
 const ORIGIN = "https://richlist.pages.dev";
 const DEFAULT_IMAGE = ORIGIN + "/assets/seo/richlist-social-card.png";
