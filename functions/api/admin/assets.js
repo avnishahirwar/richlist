@@ -1,5 +1,6 @@
 import { adminGuard, adminResponse } from "../../_lib/admin.js";
 import { validateAssetInput } from "../../_lib/editor-validation.js";
+import { readJsonLimited } from "../../_lib/admin.js";
 
 export async function onRequestGet({ request, env }) {
   const access = await adminGuard(request, env);
@@ -16,10 +17,8 @@ export async function onRequestGet({ request, env }) {
 }
 
 async function parseAssetRequest(request) {
-  const size = Number(request.headers.get("Content-Length") || 0);
-  if (size > 20000) return { error: "Asset metadata request is too large." };
-  try { return { body: await request.json() }; }
-  catch { return { error: "Invalid JSON request." }; }
+  const result = await readJsonLimited(request, 20000);
+  return result;
 }
 
 export async function onRequestPost({ request, env }) {
