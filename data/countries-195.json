@@ -4,7 +4,7 @@
   "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
   "source_published_on": "2026-03-11",
   "wealth_valuation_date": "2026-03-01",
-  "coverage_note": "The benchmark lists the richest billionaire for 80 countries and territories. Of those, 77 match this 195-country directory; three additional areas are displayed separately. A country without a match is not a claim that no wealthy individual lives there. It means no billionaire entry for that country was identified in this dated benchmark; the broader richest-person ranking remains unverified.",
+  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Fourteen additional country-specific rich-list and richest-person reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Burkina Faso, Cameroon, Ethiopia, Gabon, Kenya, Lithuania, Madagascar, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These reported national lists use different dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 104 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
   "countries": [
     {
       "name": "Afghanistan",
@@ -292,7 +292,26 @@
       "name": "Botswana",
       "code": "BW",
       "iso3": "BWA",
-      "record": null
+      "record": {
+        "country": "Botswana",
+        "classification": "national_rich_list_report",
+        "source_title": "10 richest businessmen in Botswana in 2025",
+        "source_date": "2025-02-13",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://www.billionaires.africa/2025/02/13/10-richest-businessmen-in-botswana-in-2025/",
+        "source_basis": "The country-specific 2025 list names Abdul Satar Dada first.",
+        "people": [
+          {
+            "name": "Abdul Satar Dada",
+            "wealth_source": "Automotive, real estate, poultry, steel, media and telecommunications"
+          }
+        ],
+        "wealth_note": "The report identifies the leading businessperson but does not provide a comparable personal net-worth estimate in the retrieved record.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Brazil",
@@ -353,7 +372,29 @@
       "name": "Burkina Faso",
       "code": "BF",
       "iso3": "BFA",
-      "record": null
+      "record": {
+        "country": "Burkina Faso",
+        "classification": "national_rich_list_report",
+        "source_title": "Burkina Faso’s richest man tasked with Gabon helicopter procurement",
+        "source_date": "2026-01-15",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://www.billionaires.africa/2026/01/15/burkina-fasos-richest-man-tasked-with-gabon-helicopter-procurement/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2025/02/20/burkina-fasos-richest-man-secures-5-2-million-to-support-togos-farmers/"
+        ],
+        "source_basis": "The January 2026 report explicitly describes Mahamadou Bonkoungou as Burkina Faso's richest man; earlier reporting repeats this country attribution. The 2026 article does not provide a comparable personal net-worth estimate.",
+        "people": [
+          {
+            "name": "Mahamadou Bonkoungou",
+            "wealth_source": "Construction, real estate, banking and regional infrastructure"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Burkina Faso's richest man.",
+        "wealth_note": "No current comparable personal net-worth amount is published in the 2026 source used for this country attribution.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Burundi",
@@ -377,7 +418,28 @@
       "name": "Cameroon",
       "code": "CM",
       "iso3": "CMR",
-      "record": null
+      "record": {
+        "country": "Cameroon",
+        "classification": "national_rich_list_report",
+        "source_title": "How Baba Ahmadou Danpullo became Cameroon's richest man",
+        "source_date": "2025-03-25",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/03/25/how-baba-ahmadou-danpullo-became-cameroons-richest-man/",
+        "source_basis": "The report explicitly identifies Baba Ahmadou Danpullo as Cameroon's richest man.",
+        "people": [
+          {
+            "name": "Baba Ahmadou Danpullo",
+            "net_worth_display": ">$900M",
+            "net_worth_usd_billion": 0.9,
+            "wealth_source": "Telecommunications, real estate, agriculture and logistics"
+          }
+        ],
+        "wealth_note": "The source reports an estimated fortune exceeding USD 900 million; the estimate is source-specific and dated 2025.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Canada",
@@ -704,7 +766,26 @@
       "name": "Ethiopia",
       "code": "ET",
       "iso3": "ETH",
-      "record": null
+      "record": {
+        "country": "Ethiopia",
+        "classification": "national_rich_list_report",
+        "source_title": "Ethiopia's 10 richest businessmen",
+        "source_date": "2025-02-24",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/02/24/ethiopias-10-richest-businessmen/",
+        "source_basis": "The country-specific list identifies Mohammed Al-Amoudi as Ethiopia's wealthiest entrepreneur and sole billionaire.",
+        "people": [
+          {
+            "name": "Mohammed Al-Amoudi",
+            "wealth_source": "Energy, construction, mining and agriculture"
+          }
+        ],
+        "wealth_note": "The article cites different estimates from Forbes (USD 8.1B) and Bloomberg (USD 9.56B); no single comparable figure is displayed.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Fiji",
@@ -758,7 +839,31 @@
       "name": "Gabon",
       "code": "GA",
       "iso3": "GAB",
-      "record": null
+      "record": {
+        "country": "Gabon",
+        "classification": "national_rich_list_report",
+        "source_title": "Class/Forbes: Christian Kerangall is Gabon's richest man in 2026",
+        "source_date": "2026-04-02",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://gabonmediatime.com/class-forbes-christian-kerangall-gabonais-le-plus-riche-en-2026/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2026/05/11/meet-christian-kerangall-the-quiet-franco-gabonese-tycoon-ranked-gabons-richest-man/"
+        ],
+        "source_basis": "The 2026 Gabonese business report says the annual Forbes Afrique ranking confirms Christian Kerangall as Gabon's wealthiest individual; a 2026 business profile also calls him the country's richest man.",
+        "people": [
+          {
+            "name": "Christian Kerangall",
+            "net_worth_display": "Approx. $600M",
+            "net_worth_usd_billion": 0.6,
+            "wealth_source": "Banking, industrial holdings, distribution, infrastructure and real estate"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Gabon's richest man.",
+        "wealth_note": "The approximately USD 600M figure is a local-media-reported estimate in April 2026, not an audited personal balance sheet. Other reports discuss older 2015 estimates; do not treat them as current.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Gambia",
@@ -1101,7 +1206,28 @@
       "name": "Kenya",
       "code": "KE",
       "iso3": "KEN",
-      "record": null
+      "record": {
+        "country": "Kenya",
+        "classification": "national_rich_list_report",
+        "source_title": "Kenya’s 30 richest people",
+        "source_date": "2025-03-15",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://www.billionaires.africa/2025/03/15/kenyas-30-richest-people/",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list",
+        "source_basis": "The 2025 national list ranks Bhimji Depar Shah first. The publisher describes a 30% country-risk discount for private assets and an additional 20% liability discount where liabilities are not publicly disclosed.",
+        "people": [
+          {
+            "name": "Bhimji Depar Shah",
+            "net_worth_display": "Approx. $420M",
+            "net_worth_usd_billion": 0.42,
+            "wealth_source": "Manufacturing and consumer goods"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The article describes Bhimji Depar Shah as the founder of Bidco Industries and uses male pronouns when describing his family and business role.",
+        "wealth_note": "The USD 420M figure is the publisher's 2025 estimate after its stated discounts for country risk and undisclosed liabilities; it is not an audited personal balance sheet."
+      }
     },
     {
       "name": "Kiribati",
@@ -1204,7 +1330,29 @@
       "name": "Lithuania",
       "code": "LT",
       "iso3": "LTU",
-      "record": null
+      "record": {
+        "country": "Lithuania",
+        "classification": "national_rich_list_report",
+        "source_title": "Top magazine's 2026 richest people ranking",
+        "source_date": "2026-11-25",
+        "valuation_date": "2026 ranking",
+        "source_url": "https://www.15min.lt/verslas/naujiena/finansai/paskelbtas-turtingiausiu-lietuvos-zmoniu-sarasas-kas-siemet-pateko-i-pirmaji-desimtuka-662-2814010",
+        "source_basis": "The 15min report says the Top magazine's annual 500-richest list placed Nerius Numa first in Lithuania. The family-office profile independently confirms his role and ownership connection to Vilniaus prekyba.",
+        "people": [
+          {
+            "name": "Nerius Numa",
+            "wealth_source": "Vilniaus prekyba retail group"
+          }
+        ],
+        "wealth_note": "The 15min report confirms the first-place country ranking but the accessed article does not publish a comparable wealth value; no amount is displayed.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name.",
+        "corroborating_sources": [
+          "https://metodika.nl/nerius-numa/"
+        ]
+      }
     },
     {
       "name": "Luxembourg",
@@ -1231,13 +1379,59 @@
       "name": "Madagascar",
       "code": "MG",
       "iso3": "MDG",
-      "record": null
+      "record": {
+        "country": "Madagascar",
+        "classification": "national_rich_list_report",
+        "source_title": "Ylias Akbaraly: Madagascar's richest man eyes a major Nigerian broadcasting deal",
+        "source_date": "2026-10-24",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://nairametrics.com/2026/10/24/ylias-akbaraly-meet-madagascars-richest-man-eyeing-450-million-nigerian-broadcasting-deal/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2026/10/22/madagascars-richest-man-ylias-akbaraly-eyes-450-million-nigeria-tv-deal/",
+          "https://www.billionaires.africa/2026/05/11/madagascars-richest-man-ylias-akbaraly-says-the-countrys-political-crisis-is-scaring-everyone-away-from-investment/"
+        ],
+        "source_basis": "Multiple 2026 business reports describe Ylias Akbaraly as Madagascar's richest businessman. The reporting identifies him but expressly notes that a publicly verified current personal net-worth valuation is not available.",
+        "people": [
+          {
+            "name": "Ylias Akbaraly",
+            "wealth_source": "Sipromad Group, manufacturing, finance, aviation, broadcasting and real estate"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Madagascar's richest man.",
+        "wealth_note": "No publicly verified current personal net-worth figure is available. Older historical estimates are intentionally not presented as current wealth.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Malawi",
       "code": "MW",
       "iso3": "MWI",
-      "record": null
+      "record": {
+        "country": "Malawi",
+        "classification": "national_rich_list_report",
+        "source_title": "Malawi’s richest man Hitesh Anadkat gains $1.69 billion from FMB Capital in 2025",
+        "source_date": "2026-01-08",
+        "valuation_date": "2025 year-end shareholding valuation",
+        "source_url": "https://www.billionaires.africa/2026/01/08/malawis-richest-man-hitesh-anadkat-gains-1-69-billion-from-fmb-capital-in-2025/",
+        "source_basis": "The 2026 report identifies Hitesh Anadkat as Malawi's richest man and reports the year-end value of his FMB Capital holding.",
+        "people": [
+          {
+            "name": "Hitesh Anadkat",
+            "wealth_source": "FMB Capital Holdings and financial services",
+            "reported_metric_amount": 2.05,
+            "reported_metric_currency": "USD",
+            "reported_metric_label": "Listed holding value (USD billions)",
+            "reported_metric_type": "listed_shareholding_value"
+          }
+        ],
+        "wealth_note": "The reported USD 2.05B is the article's stated value of a listed shareholding at 2025 year-end, not a complete personal net-worth estimate. It is therefore shown separately and not included in total-net-worth sorting.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Malaysia",
@@ -1399,7 +1593,30 @@
       "name": "Namibia",
       "code": "NA",
       "iso3": "NAM",
-      "record": null
+      "record": {
+        "country": "Namibia",
+        "classification": "national_rich_list_report",
+        "source_title": "Namibia's top 7 richest people in 2025",
+        "source_date": "2025-04-11",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/04/11/namibias-top-7-richest-people-in-2025/",
+        "source_basis": "The country-specific 2025 list names Fransisco Aupa Indongo as its leading wealth holder.",
+        "people": [
+          {
+            "name": "Fransisco Aupa Indongo",
+            "net_worth_display": "$150M",
+            "net_worth_usd_billion": 0.15,
+            "wealth_source": "Retail, real estate, automotive and agriculture",
+            "age_as_of_source_date": 89,
+            "age_source_date": "2025-04-11"
+          }
+        ],
+        "wealth_note": "The source estimates his net worth at USD 150 million in its 2025 country list; not a live estimate.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Nauru",
@@ -1850,7 +2067,29 @@
       "name": "Serbia",
       "code": "RS",
       "iso3": "SRB",
-      "record": null
+      "record": {
+        "country": "Serbia",
+        "classification": "national_rich_list_report",
+        "source_title": "The 100 richest in the region — 2025 list",
+        "source_date": "2025-12-31",
+        "valuation_date": "2025 regional ranking",
+        "source_url": "https://www.nedeljnik.rs/ovo-su-10-najbogatijih-ljudi-u-regionu-tradicionalna-lista-100-najbogatijih-samo-u-praznicnom-dvobroju-nedeljnika/",
+        "source_basis": "The 2025 regional ranking places Miroslav Mišković first overall and identifies him with Serbia.",
+        "people": [
+          {
+            "name": "Miroslav Mišković",
+            "net_worth_display": "€3.01B",
+            "net_worth_amount": 3011403812,
+            "net_worth_currency": "EUR",
+            "wealth_source": "Delta Holding and diversified investments"
+          }
+        ],
+        "wealth_note": "The regional list models company/business wealth and assigns the top entry to Serbia; it is not an audited personal balance sheet.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Seychelles",
@@ -1910,7 +2149,30 @@
       "name": "Slovenia",
       "code": "SI",
       "iso3": "SVN",
-      "record": null
+      "record": {
+        "country": "Slovenia",
+        "classification": "national_rich_list_report",
+        "source_title": "Slovenia's richest people — 2025 ranking",
+        "source_date": "2025-11-19",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://forbes.n1info.si/posel/najbogatejsi-slovenci-kdo-se-je-zavihtel-na-vrh-lestvice-z-vec-kot-pol-milijarde/",
+        "source_basis": "The 2025 Finance Manager ranking places Vesna and Dari Južna first jointly.",
+        "joint_estimate": true,
+        "people": [
+          {
+            "name": "Vesna and Dari Južna",
+            "net_worth_display": "€511M (joint)",
+            "net_worth_amount": 511000000,
+            "net_worth_currency": "EUR",
+            "wealth_source": "Perspektiva Group and disclosed investments"
+          }
+        ],
+        "wealth_note": "The reported EUR 511M is a joint household/couple estimate, not an individually allocated net worth.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "joint",
+        "gender_basis": "The ranking reports a jointly ranked married couple; individual gender is not used to allocate joint wealth."
+      }
     },
     {
       "name": "Solomon Islands",
@@ -1997,7 +2259,32 @@
       "name": "Sri Lanka",
       "code": "LK",
       "iso3": "LKA",
-      "record": null
+      "record": {
+        "country": "Sri Lanka",
+        "classification": "national_rich_list_report",
+        "source_title": "Ishara Nanayakkara named Sri Lanka's richest person",
+        "source_date": "2025-08-11",
+        "valuation_date": "2025 report",
+        "source_url": "https://economynext.com/ishara-nanayakkara-named-sri-lanka-richest-person-by-gulf-news-235476/",
+        "corroborating_sources": [
+          "https://www.ft.lk/Front-Page/Ishara-Nanayakkara-richest-person-in-Sri-Lanka-Gulf-News-report/44-780159",
+          "https://www.dailymirror.lk/breaking-news/sri-lankan-tycoon-joins-south-asias-richest-persons/108-316386"
+        ],
+        "source_basis": "EconomyNext and Daily FT separately report the 2025 Gulf News ranking naming LOLC's Ishara Nanayakkara as Sri Lanka's wealthiest person.",
+        "people": [
+          {
+            "name": "Ishara Nanayakkara",
+            "net_worth_display": "Approx. $1.6B",
+            "net_worth_usd_billion": 1.6,
+            "wealth_source": "LOLC Holdings, financial services and investments"
+          }
+        ],
+        "wealth_note": "USD 1.6B is an estimate attributed to Gulf News and repeated by Sri Lankan business media in August 2025; not an independently audited personal balance sheet.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Sudan",
@@ -2181,7 +2468,26 @@
       "name": "Uganda",
       "code": "UG",
       "iso3": "UGA",
-      "record": null
+      "record": {
+        "country": "Uganda",
+        "classification": "national_rich_list_report",
+        "source_title": "15 richest people in Uganda",
+        "source_date": "2025-05-06",
+        "valuation_date": "2025 report",
+        "source_url": "https://www.billionaires.africa/2025/05/06/15-richest-people-in-uganda/",
+        "source_basis": "The country-specific 2025 list ranks Sudhir Ruparelia first.",
+        "people": [
+          {
+            "name": "Sudhir Ruparelia",
+            "wealth_source": "Real estate, finance, education, hospitality and agriculture"
+          }
+        ],
+        "wealth_note": "The source's 2025 estimate is USD 250M, while another local publication reported a materially different figure. A single net-worth figure is withheld pending reconciliation.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+      }
     },
     {
       "name": "Ukraine",
@@ -2431,5 +2737,9 @@
       },
       "scope": "Additional economy or territory; outside the 195-country count"
     }
-  ]
+  ],
+  "national_rich_list_count": 14,
+  "billionaire_benchmark_count": 77,
+  "unverified_count": 104,
+  "country_sourced_record_count": 91
 }

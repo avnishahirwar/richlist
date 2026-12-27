@@ -68,3 +68,18 @@ Run `npm run check` to validate JavaScript, password-crypto helpers, local refer
 - The 2026 exchange holiday schedule lists 25 December as a market holiday; 26–27 December are the weekend. Therefore 24 December was the latest Indian trading session for this snapshot.
 - Each panel carries its own valuation date and generic source links. Do not mix the World daily net-worth metric with the Indian listed-position metric. Do not infer gains or losses for anyone whose holdings and comparable price series are not disclosed.
 - The snapshot is manually updated from lawful public sources. No paid market-data API or scheduled scraper is used. Any recurring update needs a genuinely free permitted source and explicit approval before scheduling.
+
+
+## 195-country wealth directory data standard
+
+The country directory at `/countries.html` and `/hi/countries.html` combines distinct evidence classes and keeps them visibly separate:
+
+- The 2026 annual billionaire benchmark contributes 77 country records. Its USD estimates are dated 1 March 2026.
+- Fourteen additional national rich-list records are dated 2025–2026 and use their own publisher methods and currencies. They are not relabelled as 2026 billionaire benchmark entries.
+- The national-list countries currently included are Botswana, Burkina Faso, Cameroon, Ethiopia, Gabon, Kenya, Lithuania, Madagascar, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda.
+- 104 of the 195 baseline countries remain without enough country-specific evidence in the sources currently used. An empty entry is not evidence that a country has no wealthy people.
+- Age is shown only where a source states it. Gender is shown only where the cited source explicitly describes the person or a joint listing; it is never inferred from a name.
+- Net-worth amounts in USD are sortable against USD estimates only. EUR and other currency estimates are displayed in their source currency, not mixed into a cross-currency ranking without a dated exchange-rate methodology.
+- Joint/family wealth and listed-shareholding values are labelled separately and must not be described as an individual's complete net worth.
+
+All country-page source links use generic labels. Researchers must record the source URL, publication date, valuation date, wealth metric, country basis and any known limitations before adding a country entry.
