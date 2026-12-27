@@ -91,9 +91,11 @@ try:
 except Exception as exc:
     report(f"data/billionaires.json is invalid: {exc}")
 
-for json_file in (ROOT / "data/profile-schema.json",):
+for json_file in (ROOT / "data/profile-schema.json", ROOT / "data/dossiers.json", ROOT / "data/companies.json"):
     try:
         json.loads(json_file.read_text(encoding="utf-8"))
+        if json_file.name in ("dossiers.json", "companies.json") and not isinstance(json.loads(json_file.read_text(encoding="utf-8")), list):
+            report(f"{json_file.relative_to(ROOT)} must contain an array.")
     except Exception as exc:
         report(f"{json_file.relative_to(ROOT)} is invalid: {exc}")
 
@@ -115,7 +117,13 @@ for required in (
     "functions/_lib/local_auth.js", "migrations/0003_local_password_auth.sql",
     "scripts/test-password-auth.js",
     "functions/_lib/premium_compare.js", "functions/api/premium/compare.js",
-    "scripts/test-premium-compare.js", "assets/premium.js"
+    "scripts/test-premium-compare.js", "assets/premium.js",
+    "data/dossiers.json", "data/companies.json", "migrations/0004_personal_watchlists.sql",
+    "functions/_lib/premium_access.js", "functions/_lib/watchlists.js",
+    "functions/api/premium/research.js", "functions/api/premium/watchlists/index.js",
+    "functions/api/premium/watchlists/[watchlistId].js",
+    "functions/api/premium/watchlists/[watchlistId]/items.js",
+    "assets/research-modules.js", "scripts/test-watchlists.js"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")

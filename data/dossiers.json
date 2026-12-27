@@ -1,0 +1,1078 @@
+[
+  {
+    "slug": "elon-musk",
+    "name": "Elon Musk",
+    "region": "Global",
+    "reviewed_at": "2026-12-27",
+    "headline": "A founder-led portfolio with a measurable public-company stake and several private-business interests.",
+    "executive_snapshot": "Musk's public-company leadership and his ownership in Tesla are documented in company filings. His broader business footprint includes private companies, but the public disclosures cited here do not provide a complete consolidated personal ownership schedule.",
+    "wealth_creation": "The publicly documented wealth narrative is closely linked to founder equity and leadership roles across Tesla and other technology and industrial ventures. The site keeps company roles, equity interests and third-party net-worth estimates separate.",
+    "ownership_findings": [
+      {
+        "company_slug": "tesla",
+        "finding": "Tesla's 2026 proxy reports 699,580,882 Tesla shares beneficially owned by Elon Musk, or 19.8%, using the proxy's stated September 30, 2026 calculation basis.",
+        "as_of": "2026-09-30",
+        "scope": "Tesla common stock beneficial ownership",
+        "interpretation": "This is a company-filing ownership measure, not a measure of liquid wealth or annual income."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Public-company exposure",
+        "body": "Tesla is the clearest quantified public-company holding in the filings reviewed for this dossier. The ownership percentage is based on Tesla's proxy methodology and should be read with its footnotes; beneficial ownership and economic exposure are not always identical to simple registered share count."
+      },
+      {
+        "title": "Private-business interests",
+        "body": "Musk is publicly associated with multiple private businesses. Their precise capitalisation tables, personal percentage interests, debt arrangements and transfer restrictions are not fully disclosed in the cited public-company proxy. RICHLIST does not infer a precise private-company stake."
+      },
+      {
+        "title": "Income versus net worth",
+        "body": "A market-capitalisation increase in a company stake is not salary, cash income or a realised gain. Personal salary, dividends and realised proceeds are not quantified in this dossier unless a source explicitly discloses them."
+      }
+    ],
+    "limitations": [
+      "Tesla proxy beneficial ownership is as of September 30, 2026, not a live share register.",
+      "Private-company ownership and related debt may be incomplete in public records.",
+      "No personal annual-income figure is inferred from net worth."
+    ],
+    "sources": [
+      {
+        "title": "Tesla 2026 Proxy Statement — Ownership of Securities",
+        "publisher": "Tesla / U.S. SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm",
+        "published_date": "2026-11",
+        "source_type": "SEC proxy filing"
+      },
+      {
+        "title": "Tesla investor relations",
+        "publisher": "Tesla",
+        "url": "https://ir.tesla.com/",
+        "source_type": "Company investor relations"
+      }
+    ],
+    "estimated_net_worth": "969 billion",
+    "currency": "USD",
+    "valuation_date": "2026-12-27",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure."
+  },
+  {
+    "slug": "jeff-bezos",
+    "name": "Jeff Bezos",
+    "region": "Global",
+    "reviewed_at": "2026-12-27",
+    "headline": "Amazon founder and Executive Chair with a substantial disclosed beneficial stake.",
+    "executive_snapshot": "Amazon's 2026 proxy statement identifies Jeffrey P. Bezos as beneficial owner of 950,434,581 Amazon shares, equal to 8.8% of the common stock as of February 24, 2026. The filing distinguishes ownership from his current executive role.",
+    "wealth_creation": "The core public evidence links Bezos's fortune to the founding and long-term equity ownership of Amazon. His later private ventures and other investments should be separately sourced and must not be conflated with the Amazon shareholding percentage.",
+    "ownership_findings": [
+      {
+        "company_slug": "amazon",
+        "finding": "Amazon's 2026 proxy reports 950,434,581 shares beneficially owned by Jeffrey P. Bezos, representing 8.8% of outstanding common stock.",
+        "as_of": "2026-02-24",
+        "scope": "Amazon common stock beneficial ownership",
+        "interpretation": "The stake is a filing-date snapshot. It is not the same as current market value or cash available to the owner."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Amazon ownership",
+        "body": "The proxy statement provides a clear, date-stamped beneficial-ownership entry. The reported share count should be revisited whenever a later proxy, Form 4 or other material filing supersedes it."
+      },
+      {
+        "title": "Other ventures",
+        "body": "Bezos is publicly associated with Blue Origin and other investment and media interests. The sources in this starter dossier do not establish a complete current percentage ownership or valuation for each private venture."
+      },
+      {
+        "title": "Capital versus income",
+        "body": "The Amazon holding is an asset position. It does not establish annual personal income; realised sale proceeds, tax outcomes and dividends require separate evidence."
+      }
+    ],
+    "limitations": [
+      "Amazon shareholding is dated February 24, 2026.",
+      "Private-company ownership percentages are not estimated without a filing or reliable disclosure.",
+      "Net-worth rankings are third-party estimates, not a substitute for company filings."
+    ],
+    "sources": [
+      {
+        "title": "Amazon 2026 Proxy Statement — Beneficial Ownership",
+        "publisher": "Amazon / U.S. SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+        "published_date": "2026-04",
+        "source_type": "SEC proxy filing"
+      },
+      {
+        "title": "Amazon leadership",
+        "publisher": "Amazon",
+        "url": "https://www.aboutamazon.com/about-us/leadership",
+        "source_type": "Company leadership"
+      }
+    ],
+    "estimated_net_worth": "391 billion",
+    "currency": "USD",
+    "valuation_date": "2026-12-27",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure."
+  },
+  {
+    "slug": "mark-zuckerberg",
+    "name": "Mark Zuckerberg",
+    "region": "Global",
+    "reviewed_at": "2026-12-27",
+    "headline": "A dual-class share structure creates a major gap between economic ownership and voting control.",
+    "executive_snapshot": "A Meta SEC filing states that as of October 1, 2026 Zuckerberg beneficially owned 1,220,703 Class A shares and 341,215,148 Class B shares, representing approximately 13.4% of economic interests and 60.6% of total voting power.",
+    "wealth_creation": "The publicly documented wealth engine is Meta equity ownership, built around the Facebook founder position and the company's advertising, apps and technology businesses. The dual-class capital structure is essential to understanding control.",
+    "ownership_findings": [
+      {
+        "company_slug": "meta",
+        "finding": "Meta's SEC filing reports approximately 13.4% of economic interests and 60.6% of total voting power for Zuckerberg.",
+        "as_of": "2026-10-01",
+        "scope": "Meta economic interest and voting power",
+        "interpretation": "Voting control is materially greater than economic ownership because Class B shares carry enhanced voting rights."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Two measures, not one",
+        "body": "A single 'ownership percentage' would conceal the central governance fact. The filing separately reports economic interest and voting power. RICHLIST displays both metrics and their record date."
+      },
+      {
+        "title": "Operating exposure",
+        "body": "Zuckerberg is identified in the filing as Meta's founder, Chief Executive Officer and Board Chair. Leadership and voting power are distinct from the proportion of economic value represented by the shareholding."
+      },
+      {
+        "title": "Research implication",
+        "body": "For control analysis, voting rights, share classes, conversion rules, board appointment rights and shareholder agreements should be reviewed alongside ordinary share percentages."
+      }
+    ],
+    "limitations": [
+      "The percentages are based on October 1, 2026 SEC-filed disclosures.",
+      "Class A and Class B share voting rights differ; percentages are not interchangeable.",
+      "No personal annual-income value is inferred."
+    ],
+    "sources": [
+      {
+        "title": "Meta SEC filing — beneficial ownership and voting power",
+        "publisher": "Meta / U.S. SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm",
+        "published_date": "2026-10-21",
+        "source_type": "SEC filing"
+      },
+      {
+        "title": "Meta Investor Relations",
+        "publisher": "Meta",
+        "url": "https://investor.fb.com/",
+        "source_type": "Company investor relations"
+      }
+    ],
+    "estimated_net_worth": "252.6 billion",
+    "currency": "USD",
+    "valuation_date": "2026-12-27",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure."
+  },
+  {
+    "slug": "larry-page",
+    "name": "Larry Page",
+    "region": "Global",
+    "reviewed_at": "2026-12-27",
+    "headline": "Alphabet's dual-class structure makes voting power a more informative control metric than ordinary share count alone.",
+    "executive_snapshot": "Alphabet's 2026 proxy reports that as of April 6, 2026 Larry Page beneficially owned 389,051,160 Class B shares, equal to 46.5% of that class and 27.4% of total voting power.",
+    "wealth_creation": "The public wealth connection is founder equity in Google and its parent Alphabet. The share class and voting-power disclosures are central to any assessment of Page's continuing influence.",
+    "ownership_findings": [
+      {
+        "company_slug": "alphabet",
+        "finding": "Alphabet's 2026 proxy reports 389,051,160 Class B shares beneficially owned by Larry Page, representing 46.5% of Class B and 27.4% of total voting power.",
+        "as_of": "2026-04-06",
+        "scope": "Alphabet Class B beneficial ownership and voting power",
+        "interpretation": "Class B shares carry ten votes each; the voting-power figure is not an economic ownership percentage."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Voting control",
+        "body": "Alphabet reports one vote per Class A share and ten votes per Class B share. Page's disclosed Class B position therefore translates into a larger proportion of voting power than an equivalent number of ordinary one-vote shares."
+      },
+      {
+        "title": "Current operating role",
+        "body": "Page is a co-founder and major shareholder. The proxy is the relevant source for the quantified stake; a founder relationship should not be described as a current day-to-day executive position without current evidence."
+      },
+      {
+        "title": "Portfolio distinction",
+        "body": "The Alphabet holding is not a complete personal balance sheet. Other assets, liabilities, trusts and private investments are outside the scope of this company filing."
+      }
+    ],
+    "limitations": [
+      "Alphabet ownership snapshot is dated April 6, 2026.",
+      "Share class and voting power should be reported separately.",
+      "No private asset valuation or annual income is inferred."
+    ],
+    "sources": [
+      {
+        "title": "Alphabet 2026 Proxy Statement — Beneficial Ownership",
+        "publisher": "Alphabet / U.S. SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+        "published_date": "2026-04-24",
+        "source_type": "SEC proxy filing"
+      },
+      {
+        "title": "Alphabet 2026 Annual Meeting and Proxy",
+        "publisher": "Alphabet Investor Relations",
+        "url": "https://abc.xyz/investor/annual-meeting/default.aspx",
+        "published_date": "2026-06-05",
+        "source_type": "Company investor relations"
+      }
+    ],
+    "estimated_net_worth": "242.1 billion",
+    "currency": "USD",
+    "valuation_date": "2026-12-27",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure."
+  },
+  {
+    "slug": "sergey-brin",
+    "name": "Sergey Brin",
+    "region": "Global",
+    "reviewed_at": "2026-12-27",
+    "headline": "A large Alphabet Class B position with significant voting power under the company's dual-class structure.",
+    "executive_snapshot": "Alphabet's 2026 proxy reports that as of April 6, 2026 Sergey Brin beneficially owned 358,939,978 Class B shares, equal to 42.9% of that class and 25.3% of total voting power.",
+    "wealth_creation": "Brin's publicly documented wealth is primarily linked to co-founding Google and retaining substantial Alphabet equity. His Class B ownership is a control indicator, not a direct measure of liquid wealth.",
+    "ownership_findings": [
+      {
+        "company_slug": "alphabet",
+        "finding": "Alphabet's 2026 proxy reports 358,939,978 Class B shares beneficially owned by Sergey Brin, representing 42.9% of Class B and 25.3% of total voting power.",
+        "as_of": "2026-04-06",
+        "scope": "Alphabet Class B beneficial ownership and voting power",
+        "interpretation": "Class B shares carry ten votes each; economic ownership and voting control must not be conflated."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Voting rights",
+        "body": "Brin's disclosed Class B interest carries enhanced voting rights. Together, Page and Brin beneficially owned approximately 89.4% of Alphabet's Class B stock and about 52.7% of total voting power on the proxy record date."
+      },
+      {
+        "title": "Founder relationship",
+        "body": "The company's proxy and annual-meeting materials provide a more reliable basis for ownership and governance analysis than generic billionaire biographies."
+      },
+      {
+        "title": "What remains unknown",
+        "body": "The filing does not give a complete consolidated picture of personal assets, liabilities, private holdings, realised income or family trusts."
+      }
+    ],
+    "limitations": [
+      "Alphabet ownership snapshot is dated April 6, 2026.",
+      "Voting-power and economic-interest percentages answer different questions.",
+      "No annual personal-income figure is inferred."
+    ],
+    "sources": [
+      {
+        "title": "Alphabet 2026 Proxy Statement — Beneficial Ownership",
+        "publisher": "Alphabet / U.S. SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+        "published_date": "2026-04-24",
+        "source_type": "SEC proxy filing"
+      },
+      {
+        "title": "Alphabet 2026 Annual Meeting and Proxy",
+        "publisher": "Alphabet Investor Relations",
+        "url": "https://abc.xyz/investor/annual-meeting/default.aspx",
+        "published_date": "2026-06-05",
+        "source_type": "Company investor relations"
+      }
+    ],
+    "estimated_net_worth": "222.9 billion",
+    "currency": "USD",
+    "valuation_date": "2026-12-27",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure."
+  },
+  {
+    "slug": "gautam-adani",
+    "name": "Gautam Adani",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Group-level and trust-linked stakes must be separated from the founder's personal shareholding.",
+    "executive_snapshot": "Adani Group describes Gautam Adani as its Founder and Chairman. A December 2, 2026 Adani Enterprises draft prospectus records a 47.44% Adani Enterprises holding for Gautam S. Adani and Rajesh S. Adani on behalf of the S.B. Adani Family Trust as at September 30, 2026.",
+    "wealth_creation": "The group's activities span infrastructure, transport and logistics, energy, airports, cement and other sectors. Its multi-company structure means an interest in one listed Adani entity should not be presented as the personal ownership percentage of the entire Adani Group.",
+    "ownership_findings": [
+      {
+        "company_slug": "adani-enterprises",
+        "finding": "The Adani Enterprises draft prospectus identifies Gautam S. Adani and Rajesh S. Adani on behalf of S.B. Adani Family Trust as the holder of 47.44% of Adani Enterprises shares.",
+        "as_of": "2026-09-30",
+        "scope": "Adani Enterprises shareholding through a family trust",
+        "interpretation": "This is a trust-linked registered holding in one listed company. It is not evidence that Gautam Adani personally owns 47.44% of every Adani Group business."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Group structure",
+        "body": "The Adani Group is a portfolio of separate businesses and listed companies. Each subsidiary and affiliate can have a different shareholding pattern, debt profile, minority investors and related-party arrangements."
+      },
+      {
+        "title": "Trust versus personal ownership",
+        "body": "The prospectus names the family trust in the ownership chain. The filing should be represented as a trust-linked stake, not silently converted to direct personal ownership or to a group-wide percentage."
+      },
+      {
+        "title": "Due-diligence focus",
+        "body": "A fuller analysis should trace promoter entities, family trusts, listed subsidiaries, pledged shares, related-party exposures and changes across each company's stock-exchange filings."
+      }
+    ],
+    "limitations": [
+      "The cited percentage refers only to Adani Enterprises and is dated September 30, 2026.",
+      "The source identifies a family-trust holding, not a simple direct personal stake.",
+      "Group-wide ownership cannot be inferred from one issuer's shareholding table."
+    ],
+    "sources": [
+      {
+        "title": "Adani Enterprises Draft Prospectus dated December 2, 2026",
+        "publisher": "Adani Enterprises / Nuvama filing copy",
+        "url": "https://www.nuvama.com/wp-content/uploads/2026/12/Adani-Enterprises-Limited_Draft-Prospectus-dated-December-2-2026.pdf",
+        "published_date": "2026-12-02",
+        "source_type": "Issuer draft prospectus"
+      },
+      {
+        "title": "Gautam Adani — Founder and Chairman",
+        "publisher": "Adani Group",
+        "url": "https://www.adani.com/about-us/leadership/gautam-adani",
+        "source_type": "Company leadership"
+      }
+    ],
+    "estimated_net_worth": "112.7 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Family-linked estimate reported for Gautam Adani & family; not an individual-only or liquid-cash figure."
+  },
+  {
+    "slug": "mukesh-ambani",
+    "name": "Mukesh Ambani",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "A distinction between the promoter's individual RIL shareholding and wider family-level control.",
+    "executive_snapshot": "Reliance Industries' FY2025–26 annual report lists Mukesh D. Ambani with 16,104,040 equity shares, or 0.12% of Reliance Industries, as at March 31, 2026. This individual line does not describe the family's broader combined interests or control arrangements.",
+    "wealth_creation": "The official RIL biography identifies Ambani as Chairman and Managing Director and links his leadership to the company's expansion from textiles into petrochemicals, refining, oil and gas, telecom and consumer-facing businesses.",
+    "ownership_findings": [
+      {
+        "company_slug": "reliance-industries",
+        "finding": "RIL's FY2025–26 annual report lists Mukesh D. Ambani as holding 16,104,040 shares, representing 0.12% of the company.",
+        "as_of": "2026-03-31",
+        "scope": "Individual named promoter shareholding in Reliance Industries",
+        "interpretation": "This is his individual reported holding in RIL, not the combined family stake and not a measure of control across every Reliance-related entity."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Individual holding",
+        "body": "The annual report's promoter shareholding table gives a date-specific individual position. A separate analysis of family members, promoter entities, trusts and subsidiaries is required to understand the wider ownership and control architecture."
+      },
+      {
+        "title": "Business platform",
+        "body": "Reliance operates through a broad set of businesses. Refining and petrochemicals, oil and gas, retail, digital services and new-energy initiatives have distinct operating economics and capital requirements."
+      },
+      {
+        "title": "Governance lens",
+        "body": "A robust ownership map should distinguish personal shareholding, family holdings, promoter group entities, board roles and voting arrangements rather than presenting one percentage as a complete ownership description."
+      }
+    ],
+    "limitations": [
+      "Individual shareholding is reported as at March 31, 2026.",
+      "Do not combine family ownership and personal direct holdings without a transparent consolidation method.",
+      "No annual personal-income figure is inferred."
+    ],
+    "sources": [
+      {
+        "title": "Reliance Industries Integrated Annual Report 2025–26",
+        "publisher": "Reliance Industries",
+        "url": "https://www.ril.com/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+        "published_date": "2026-05-28",
+        "source_type": "Company annual report"
+      },
+      {
+        "title": "Mukesh D. Ambani — Chairman and Managing Director",
+        "publisher": "Reliance Industries",
+        "url": "https://www.ril.com/about/chairman-managing-director",
+        "source_type": "Company leadership"
+      }
+    ],
+    "estimated_net_worth": "86.3 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Individual entry in the 2026 Indian rich-list release; this remains a third-party estimate, not a personal financial statement."
+  },
+  {
+    "slug": "savitri-jindal",
+    "name": "Savitri Jindal",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "A senior O.P. Jindal Group figure whose public governance roles should not be mistaken for a quantified current equity stake.",
+    "executive_snapshot": "JSW Steel identifies Savitri Devi Jindal as Chairperson Emeritus and says she previously served on the company's Board from May 2005 to October 2011. The cited company biography describes her as a senior figure in the O.P. Jindal Group.",
+    "wealth_creation": "The Jindal business legacy is spread across multiple companies and business groups. A family-linked wealth estimate should not be represented as direct equity in one listed issuer unless a current filing supports that specific claim.",
+    "ownership_findings": [
+      {
+        "company_slug": "jsw-steel",
+        "finding": "JSW Steel lists Savitri Devi Jindal as Chairperson Emeritus and records her prior board tenure from May 2005 to October 2011.",
+        "as_of": "2026-12-27",
+        "scope": "Public company governance role",
+        "interpretation": "The source establishes a public role and historical board tenure; it does not establish a current direct shareholding percentage in JSW Steel."
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Group relationships",
+        "body": "The O.P. Jindal business family has interests spread across distinct operating companies. Public biographies and board titles can document relationships, but they are not substitutes for shareholding disclosures."
+      },
+      {
+        "title": "Governance role",
+        "body": "The current JSW Steel leadership page identifies Jindal as Chairperson Emeritus. It also separately identifies Sajjan Jindal as Chairman, JSW Group. These titles should not be merged."
+      },
+      {
+        "title": "Ownership standard",
+        "body": "A company-by-company ownership map should use each issuer's latest shareholding pattern and clearly label direct, promoter-group, trust and HUF holdings. Where no current personal holding is verified, the dossier leaves the percentage undisclosed."
+      }
+    ],
+    "limitations": [
+      "The public role cited is not proof of current direct shareholding.",
+      "A group-linked/family-linked net-worth estimate is not a personal holding statement.",
+      "A current shareholding percentage is not displayed without a source-backed filing."
+    ],
+    "sources": [
+      {
+        "title": "JSW Steel — Board of Directors / Leadership",
+        "publisher": "JSW Steel",
+        "url": "https://www.jswsteel.in/our-leadership",
+        "source_type": "Company leadership"
+      },
+      {
+        "title": "O.P. Jindal Group — Corporate Overview",
+        "publisher": "Jindal SAW",
+        "url": "https://jindalsaw.com/corporate-overview/",
+        "source_type": "Company group overview"
+      }
+    ],
+    "estimated_net_worth": "39.8 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Published estimate for Savitri Jindal in the 2026 Indian rich-list release; the underlying holdings are linked to a family business group."
+  },
+  {
+    "slug": "lakshmi-mittal",
+    "name": "Lakshmi N. Mittal",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Executive Chairman at ArcelorMittal; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Lakshmi N. Mittal is included in the India rank #4. Indian industrialist and Executive Chairman of ArcelorMittal. He began his career in his family's steel business in India and established a steel venture in Indonesia before building an international steel group. The listed wealth estimate is 34.7 billion USD, dated 2026-09-11; Individual estimate reported in the 2026 India rich-list. It is a dated valuation estimate, not a statement of cash or annual income.",
+    "wealth_creation": "Steelmaking and mining business interests, including his holdings associated with ArcelorMittal.",
+    "estimated_net_worth": "34.7 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Individual estimate reported in the 2026 India rich-list. It is a dated valuation estimate, not a statement of cash or annual income.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Lakshmi N. Mittal's role as Executive Chairman. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Indian industrialist and Executive Chairman of ArcelorMittal. He began his career in his family's steel business in India and established a steel venture in Indonesia before building an international steel group."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Executive Chairman separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in ArcelorMittal; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "ArcelorMittal",
+        "url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "sunil-bharti-mittal",
+    "name": "Sunil Bharti Mittal",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Founder and Chairman at Bharti Enterprises; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Sunil Bharti Mittal is included in the India rank #5. Founder and Chairman of Bharti Enterprises, an Indian business group with interests in telecommunications, digital infrastructure, space communications and financial services. The listed wealth estimate is 32.9 billion USD, dated 2026-09-11; Family-linked estimate reported for Sunil Mittal and family in the 2026 India rich-list; not an individual-only or liquid-cash figure.",
+    "wealth_creation": "Telecommunications and diversified business interests associated with Bharti Enterprises and its investments.",
+    "estimated_net_worth": "32.9 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Family-linked estimate reported for Sunil Mittal and family in the 2026 India rich-list; not an individual-only or liquid-cash figure.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Sunil Bharti Mittal's role as Founder and Chairman. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.bharti.com/leadership.html"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder and Chairman of Bharti Enterprises, an Indian business group with interests in telecommunications, digital infrastructure, space communications and financial services."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Founder and Chairman separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Bharti Enterprises; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Bharti Enterprises",
+        "url": "https://www.bharti.com/leadership.html",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "cyrus-poonawalla",
+    "name": "Cyrus S. Poonawalla",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Chairman and Managing Director at Serum Institute of India; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Cyrus S. Poonawalla is included in the India rank #6. Founder of Serum Institute of India, a vaccine and immunobiologicals manufacturer established in Pune in 1966. The company states that it was founded to make life-saving biological products more widely available. The listed wealth estimate is 28.4 billion USD, dated 2026-09-11; Estimate reported for Cyrus Poonawalla in the 2026 India rich-list; a third-party valuation rather than audited personal financial disclosure.",
+    "wealth_creation": "Vaccine manufacturing and biotechnology businesses, principally Serum Institute of India and associated Poonawalla business interests.",
+    "estimated_net_worth": "28.4 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Cyrus Poonawalla in the 2026 India rich-list; a third-party valuation rather than audited personal financial disclosure.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Cyrus S. Poonawalla's role as Chairman and Managing Director. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.seruminstitute.com/about_us.php"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder of Serum Institute of India, a vaccine and immunobiologicals manufacturer established in Pune in 1966. The company states that it was founded to make life-saving biological products more widely available."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Chairman and Managing Director separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Serum Institute of India; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Serum Institute of India",
+        "url": "https://www.seruminstitute.com/about_us.php",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "shiv-nadar",
+    "name": "Shiv Nadar",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Founder, HCL Group; Chairman Emeritus and Strategic Advisor at HCL Group and Shiv Nadar Foundation; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Shiv Nadar is included in the India rank #7. Founder of HCL Group and Shiv Nadar Foundation. HCL's official leadership profile describes him as a pioneer of India's computing and information-technology industry. The listed wealth estimate is 27.4 billion USD, dated 2026-09-11; Estimate reported for Shiv Nadar in the 2026 India rich-list; the underlying holdings may include family and related investment structures.",
+    "wealth_creation": "Equity and business interests associated with HCL Group and technology services.",
+    "estimated_net_worth": "27.4 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Shiv Nadar in the 2026 India rich-list; the underlying holdings may include family and related investment structures.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Shiv Nadar's role as Founder, HCL Group; Chairman Emeritus and Strategic Advisor. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.hcl.com/leadership/"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder of HCL Group and Shiv Nadar Foundation. HCL's official leadership profile describes him as a pioneer of India's computing and information-technology industry."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Founder, HCL Group; Chairman Emeritus and Strategic Advisor separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in HCL Group and Shiv Nadar Foundation; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "HCL Group",
+        "url": "https://www.hcl.com/leadership/",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "dilip-shanghvi",
+    "name": "Dilip Shanghvi",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Founder and Executive Chairman at Sun Pharmaceutical Industries; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Dilip Shanghvi is included in the India rank #8. Founder and Executive Chairman of Sun Pharmaceutical Industries. The company biography documents his leadership in building a pharmaceutical business with a global presence. The listed wealth estimate is 26.3 billion USD, dated 2026-09-11; Estimate reported for Dilip Shanghvi in the 2026 India rich-list; it is a dated third-party estimate, not disclosed personal income.",
+    "wealth_creation": "Pharmaceuticals and equity interests associated with Sun Pharmaceutical Industries and related businesses.",
+    "estimated_net_worth": "26.3 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Dilip Shanghvi in the 2026 India rich-list; it is a dated third-party estimate, not disclosed personal income.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Dilip Shanghvi's role as Founder and Executive Chairman. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://sunpharma.com/board-of-directors/"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder and Executive Chairman of Sun Pharmaceutical Industries. The company biography documents his leadership in building a pharmaceutical business with a global presence."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Founder and Executive Chairman separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Sun Pharmaceutical Industries; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Sun Pharmaceutical Industries",
+        "url": "https://sunpharma.com/board-of-directors/",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "kumar-mangalam-birla",
+    "name": "Kumar Mangalam Birla",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Chairman at Aditya Birla Group; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Kumar Mangalam Birla is included in the India rank #9. Chairman of Aditya Birla Group. The group's official biography describes his leadership across a multinational business with interests spanning metals, cement, chemicals, textiles, fashion and financial services. The listed wealth estimate is 23.2 billion USD, dated 2026-09-11; Estimate reported for Kumar Mangalam Birla in the 2026 India rich-list; a dated third-party valuation, not a personal financial statement.",
+    "wealth_creation": "Diversified business and investment interests associated with Aditya Birla Group and its listed companies.",
+    "estimated_net_worth": "23.2 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Kumar Mangalam Birla in the 2026 India rich-list; a dated third-party valuation, not a personal financial statement.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Kumar Mangalam Birla's role as Chairman. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.hindalco.com/about-us/leadership/board-of-directors/mr-kumar-mangalam-birla"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Chairman of Aditya Birla Group. The group's official biography describes his leadership across a multinational business with interests spanning metals, cement, chemicals, textiles, fashion and financial services."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Chairman separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Aditya Birla Group; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Hindalco / Aditya Birla Group",
+        "url": "https://www.hindalco.com/about-us/leadership/board-of-directors/mr-kumar-mangalam-birla",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "falguni-nayar",
+    "name": "Falguni Nayar",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Founder, Executive Chairperson, Managing Director and CEO at Nykaa / FSN E-Commerce Ventures; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Falguni Nayar is included in the India rank #51. Founder and Executive Chairperson of Nykaa. The company's public disclosures describe her earlier investment-banking career and the creation of Nykaa as a beauty and lifestyle retail business. The listed wealth estimate is 5.45 billion USD, dated 2026-09-11; Estimate reported for Falguni Nayar in the 2026 India rich-list; it is a dated third-party estimate and not liquid cash or annual income.",
+    "wealth_creation": "Equity ownership and business interests associated with Nykaa and FSN E-Commerce Ventures.",
+    "estimated_net_worth": "5.45 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Falguni Nayar in the 2026 India rich-list; it is a dated third-party estimate and not liquid cash or annual income.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Falguni Nayar's role as Founder, Executive Chairperson, Managing Director and CEO. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.nykaa.com/board-of-director-falguni-nayar"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder and Executive Chairperson of Nykaa. The company's public disclosures describe her earlier investment-banking career and the creation of Nykaa as a beauty and lifestyle retail business."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Founder, Executive Chairperson, Managing Director and CEO separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Nykaa / FSN E-Commerce Ventures; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/falguni-nayar/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Nykaa",
+        "url": "https://www.nykaa.com/board-of-director-falguni-nayar",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "leena-tewari",
+    "name": "Leena Gandhi Tewari",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Chairperson at USV Private Limited; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Leena Gandhi Tewari is included in the India rank #89. Chairperson of USV, an Indian pharmaceutical company. USV's official leadership page lists her as Chairperson and records her commerce education and MBA. The listed wealth estimate is 3.5 billion USD, dated 2026-09-11; Estimate reported for Leena Tewari in the 2026 India rich-list; private-company valuations are estimates, not audited personal financial statements.",
+    "wealth_creation": "Privately held pharmaceutical business interests associated with USV.",
+    "estimated_net_worth": "3.5 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Leena Tewari in the 2026 India rich-list; private-company valuations are estimates, not audited personal financial statements.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Leena Gandhi Tewari's role as Chairperson. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.usvindia.com/leadership"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Chairperson of USV, an Indian pharmaceutical company. USV's official leadership page lists her as Chairperson and records her commerce education and MBA."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Chairperson separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in USV Private Limited; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/leena-tewari/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "USV",
+        "url": "https://www.usvindia.com/leadership",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  },
+  {
+    "slug": "kiran-mazumdar-shaw",
+    "name": "Kiran Mazumdar-Shaw",
+    "region": "India",
+    "reviewed_at": "2026-12-27",
+    "headline": "Executive Chairperson at Biocon and Syngene International; ownership is assessed separately from public role and estimated wealth.",
+    "executive_snapshot": "Kiran Mazumdar-Shaw is included in the India rank #94. Founder of Biocon and Executive Chairperson of Biocon and Syngene International. Biocon's official profile describes her as a first-generation entrepreneur who began her biotechnology venture in 1978. The listed wealth estimate is 3.28 billion USD, dated 2026-09-11; Estimate reported for Kiran Mazumdar-Shaw in the 2026 India rich-list; it is a dated third-party estimate, not a verified statement of liquid wealth.",
+    "wealth_creation": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
+    "estimated_net_worth": "3.28 billion",
+    "currency": "USD",
+    "valuation_date": "2026-09-11",
+    "wealth_scope": "Estimate reported for Kiran Mazumdar-Shaw in the 2026 India rich-list; it is a dated third-party estimate, not a verified statement of liquid wealth.",
+    "ownership_findings": [
+      {
+        "company_slug": null,
+        "finding": "Public company biography identifies Kiran Mazumdar-Shaw's role as Executive Chairperson. The source set does not establish a current, quantified personal equity percentage.",
+        "as_of": "2026-12-27",
+        "scope": "Publicly documented position / relationship",
+        "interpretation": "A leadership role or family association is not evidence of a direct or beneficial shareholding. Equity percentage remains unverified until a dated issuer filing supports it.",
+        "source_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/"
+      }
+    ],
+    "research_sections": [
+      {
+        "title": "Business and wealth context",
+        "body": "Founder of Biocon and Executive Chairperson of Biocon and Syngene International. Biocon's official profile describes her as a first-generation entrepreneur who began her biotechnology venture in 1978."
+      },
+      {
+        "title": "Ownership and control",
+        "body": "RICHLIST records Executive Chairperson separately from equity ownership. The current source set does not establish a quantified direct or beneficial holding in Biocon and Syngene International; no stake percentage is inferred from a wealth estimate or title."
+      },
+      {
+        "title": "Verification priority",
+        "body": "A complete ownership map requires the latest annual report, promoter shareholding pattern, beneficial ownership disclosures and any relevant trust, HUF or holding-company records. Refresh this entry when newer issuer disclosures become available."
+      }
+    ],
+    "limitations": [
+      "The 2026-09-11 wealth value is a third-party estimate, not cash or annual income.",
+      "No personal equity percentage is inferred from title, family relationship or wealth estimate.",
+      "This dossier covers public source-linked information only; private holdings and liabilities may not be fully disclosed."
+    ],
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/kiran-mazumdar-shaw/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "India's 100 Richest 2026 — valuation methodology and ranking reference",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/",
+        "published_date": "2026-09-30",
+        "source_type": "wealth estimate source"
+      },
+      {
+        "title": "Official leadership / company biography",
+        "publisher": "Biocon",
+        "url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      },
+      {
+        "title": "Portrait image and licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
+        "published_date": null,
+        "source_type": "company / public profile source"
+      }
+    ]
+  }
+]
