@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ISSUERS_FILE = path.join(ROOT, "data", "sec-issuers.json");
@@ -169,7 +169,12 @@ async function main() {
   writeStepSummary("### SEC issuer monitor\n\n" + message);
 }
 
-main().catch(error => {
-  console.error("SEC filing refresh failed:", error.message);
-  process.exitCode = 1;
-});
+const isDirectRun = process.argv[1] &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isDirectRun) {
+  main().catch(error => {
+    console.error("SEC filing refresh failed:", error.message);
+    process.exitCode = 1;
+  });
+}
