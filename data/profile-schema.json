@@ -312,6 +312,57 @@
     "as_of_time": {
       "type": "string",
       "description": "Optional timezone-labelled wealth valuation snapshot time, e.g. 05:20 EST."
+    },
+    "wealth_history": {
+      "type": "array",
+      "description": "Source-attributed dated net-worth observations. Values are stored in billions of the named currency; comparable snapshots are required before change metrics are displayed.",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "value",
+          "currency",
+          "unit",
+          "source_name",
+          "source_url"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "time": {
+            "type": "string",
+            "description": "Optional source-provided snapshot time with timezone."
+          },
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 3
+          },
+          "unit": {
+            "const": "billions"
+          },
+          "source_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "estimate_type": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }
