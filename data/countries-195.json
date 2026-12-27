@@ -308,7 +308,9 @@
         ],
         "wealth_note": "The report identifies the leading businessperson but does not provide a comparable personal net-worth estimate in the retrieved record.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national ranking"
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -412,7 +414,9 @@
         ],
         "wealth_note": "The source reports an estimated fortune exceeding USD 900 million; the estimate is source-specific and dated 2025.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -756,7 +760,9 @@
         ],
         "wealth_note": "The article cites different estimates from Forbes (USD 8.1B) and Bloomberg (USD 9.56B); no single comparable figure is displayed.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -1276,7 +1282,9 @@
         ],
         "wealth_note": "2026 Top magazine estimate reported by Delfi; ranking is a publisher's estimate, not an audited personal balance sheet.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -1330,7 +1338,9 @@
         ],
         "wealth_note": "The reported USD 2.05B is the article's stated value of a listed shareholding at 2025 year-end, not a complete personal net-worth estimate. It is therefore shown separately and not included in total-net-worth sorting.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national ranking"
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -1511,7 +1521,9 @@
         ],
         "wealth_note": "The source estimates his net worth at USD 150 million in its 2025 country list; not a live estimate.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -1982,7 +1994,9 @@
         ],
         "wealth_note": "The regional list models company/business wealth and assigns the top entry to Serbia; it is not an audited personal balance sheet.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -2063,7 +2077,9 @@
         ],
         "wealth_note": "The reported EUR 511M is a joint household/couple estimate, not an individually allocated net worth.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "joint",
+        "gender_basis": "The ranking reports a jointly ranked married couple; individual gender is not used to allocate joint wealth."
       }
     },
     {
@@ -2173,7 +2189,9 @@
         ],
         "wealth_note": "USD 1.6B is an estimate attributed to Gulf News and repeated by Sri Lankan business media in August 2025; not an independently audited personal balance sheet.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national ranking"
+        "report_scope": "Country-specific rich list or national ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
@@ -2374,7 +2392,9 @@
         ],
         "wealth_note": "The source's 2025 estimate is USD 250M, while another local publication reported a materially different figure. A single net-worth figure is withheld pending reconciliation.",
         "source_label": "National ranking report",
-        "report_scope": "Country-specific rich list or national/regional ranking"
+        "report_scope": "Country-specific rich list or national/regional ranking",
+        "gender_as_reported": "male",
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
       }
     },
     {
