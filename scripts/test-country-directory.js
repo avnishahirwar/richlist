@@ -26,7 +26,7 @@ for(const path of ["countries.html","hi/countries.html"]){
  assert.ok(html.includes("assets/countries.js"));
  assert.ok(html.includes("id=\"country-grid\""));
  assert.ok(html.includes("id=\"country-age\""));
- assert.equal((html.match(/class="country-card(?:\\s|")/g)||[]).length,198,path+" must server-render all 195 countries and three separate areas.");
+ assert.equal(html.split('class="country-card ').length-1,198,path+" must server-render all 195 countries and three separate areas.");
  assert.ok(html.includes('data-coverage="listed"'));
  assert.ok(html.includes('data-coverage="unverified"'));
  assert.ok(html.includes('numberOfItems\":195'));
