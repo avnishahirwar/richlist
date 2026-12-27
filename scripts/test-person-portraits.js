@@ -33,6 +33,7 @@ for(const page of [
 
 const countries=read("assets/countries.js");
 assert.ok(countries.includes("loadPersonPortraits"),"Country directory must map profile portraits.");
+assert.ok(countries.includes('if(image&&/^https:\\/\\//i.test(image.url||"")){'),"Country directory must accept standard HTTPS portrait URLs.");
 assert.ok(countries.includes("country-person-photo"),"Country person rows must render portrait or explicit placeholder.");
 assert.ok(countries.includes("/api/intelligence/people?limit=500"),"Portrait mapping must use first-party profiles.");
 
