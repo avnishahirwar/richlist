@@ -18,6 +18,7 @@
       "compare":"अपनी संपत्ति की तुलना करें",
       "compareCopy":"इस प्रोफ़ाइल से निःशुल्क तुलना करें और अपना रिपोर्ट कार्ड डाउनलोड करें।",
       "compareButton":"मुफ़्त रिपोर्ट कार्ड बनाएँ",
+      "notComparable":"इस व्यक्ति की अनुमानित संपत्ति संयुक्त पारिवारिक है; व्यक्तिगत हिस्सा प्रकाशित नहीं है, इसलिए व्यक्तिगत तुलना उपलब्ध नहीं है।",
       "technical":"तकनीकी विश्लेषण (Premium)",
       "technicalCopy":"गहन कंपनी एवं बाज़ार तकनीकी विश्लेषण सक्रिय Premium सदस्यता के लिए उपलब्ध होगा।"
     }
@@ -528,15 +529,21 @@
     if (document.getElementById("profile-compare-cta")) return;
     const section = make("section","profile-detail-section compare-cta");
     section.id = "profile-compare-cta";
+    const displayName = locale === "hi" ? (profile.name_hi || profile.name) : profile.name;
     section.append(make("div","eyebrow",tr("compare")));
-    section.append(make("h2","detail-heading",profile.name + " · " + tr("compare")));
-    section.append(make("p","profile-meta",tr("compareCopy")));
+    section.append(make("h2","detail-heading",displayName + " · " + tr("compare")));
     const actions = make("div","profile-action-row");
-    const compareLink = make("a","button button-gold",tr("compareButton"));
-    compareLink.href = (locale==="hi" ? "../hi/compare.html" : "./compare.html") + "?profile=" + encodeURIComponent(profile.slug);
+    if (profile.compare_eligible !== false) {
+      section.append(make("p","profile-meta",tr("compareCopy")));
+      const compareLink = make("a","button button-gold",tr("compareButton"));
+      compareLink.href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
+      actions.append(compareLink);
+    } else {
+      section.append(make("p","profile-meta",tr("notComparable")));
+    }
     const techLink = make("a","button button-outline",tr("technical"));
-    techLink.href = (locale==="hi" ? "../technical-analysis.html" : "./technical-analysis.html") + "?profile=" + encodeURIComponent(profile.slug);
-    actions.append(compareLink,techLink);
+    techLink.href = "./technical-analysis.html?profile=" + encodeURIComponent(profile.slug);
+    actions.append(techLink);
     section.append(actions);
     section.append(make("p","profile-meta",tr("technicalCopy")));
     const overview = document.querySelector(".profile-overview");
