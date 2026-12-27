@@ -21,7 +21,7 @@ const bhopal = published.filter(profile =>
 
 assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
-assert.equal(madhyaPradesh.length, 11, "The source-reviewed Madhya Pradesh inventory currently contains eleven names.");
+assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
 for (const profile of published) {
@@ -60,6 +60,17 @@ for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madh
   assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
 }
 assert.equal(sudhirAgarwal.compare_eligible, false);
+
+const nitinAgrawal = published.find(profile => profile.slug === "nitin-agrawal");
+assert.ok(nitinAgrawal, "The PATH Managing Director profile must exist.");
+assert.equal(nitinAgrawal.rank_india_2026, 1139);
+assert.equal(nitinAgrawal.regional_rankings.madhya_pradesh_2026, 6);
+assert.equal(nitinAgrawal.regional_rankings.bhopal_2026, null);
+assert.equal(nitinAgrawal.estimated_net_worth, null);
+assert.equal(nitinAgrawal.compare_eligible, false);
+assert.equal(nitinAgrawal.date_of_birth_status, "not_verified");
+assert.ok(nitinAgrawal.sources.some(source => source.url === "https://www.pathltd.com/about-us/management/"));
+assert.ok(nitinAgrawal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
 assert.ok(sudhirAgarwal.sources.some(source => source.url === "https://dbcorpltd.com/director-profiles.php"));
 assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
 
@@ -68,11 +79,11 @@ assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/m
 const regionalPages = [
   ["global-top-100.html", 5, "Age"],
   ["india-top-100.html", 12, "Age"],
-  ["madhya-pradesh-top-100.html", 11, "Age"],
+  ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 5, "आयु"],
   ["hi/india-top-100.html", 12, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 11, "आयु"],
+  ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
 
