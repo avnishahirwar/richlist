@@ -392,3 +392,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
 @media(max-width:390px){.today-mover-columns{grid-template-columns:1fr}.today-empty-state{min-height:72px}}
 
 .today-leader-scope { color:#a4aebc; font-size:8px; line-height:1.45; }
+
+.today-mover-note { display:block; margin-top:5px; color:#9aa6b5; font-size:8px; line-height:1.55; }
+.today-mover-source { display:inline-block; margin:6px 7px 0 0; color:#a9c0d7; font-size:8px; line-height:1.4; text-decoration:underline; text-underline-offset:2px; }
+.today-mover-source:hover { color:var(--gold2); }
