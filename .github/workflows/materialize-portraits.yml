@@ -12,6 +12,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: richlist-portrait-materialization
+  cancel-in-progress: false
+
 jobs:
   materialize:
     runs-on: ubuntu-latest
