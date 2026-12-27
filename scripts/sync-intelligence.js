@@ -264,8 +264,11 @@ async function sync() {
   }
   const data = readSourceDatasets();
   const snapshot = buildSnapshot(data);
-  const migration = fs.readFileSync(path.join(ROOT, "migrations", "0005_intelligence_store.sql"), "utf8");
-  await cfQuery(config, { sql: migration });
+  for (const migrationName of ["0005_intelligence_store.sql", "0006_editor_assets_metrics.sql"]) {
+    const migration = fs.readFileSync(path.join(ROOT, "migrations", migrationName), "utf8");
+    await cfQuery(config, { sql: migration });
+    console.log("Applied additive schema migration: " + migrationName);
+  }
   const now = new Date().toISOString();
   await cfQuery(config, {
     sql: "INSERT INTO intel_releases (release_id,source_commit,content_sha256,status,imported_at,manifest_json) VALUES (?,?,?,'importing',?,?) ON CONFLICT(release_id) DO UPDATE SET source_commit=excluded.source_commit,content_sha256=excluded.content_sha256,imported_at=excluded.imported_at,manifest_json=excluded.manifest_json",

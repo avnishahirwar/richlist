@@ -1,0 +1,40 @@
+name: RICHLIST data quality and source-link review
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "functions/_lib/editor-validation.js"
+      - "scripts/audit-intelligence-quality.js"
+      - "scripts/test-editor-system.js"
+      - ".github/workflows/intelligence-quality.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test editorial validation rules
+        run: node scripts/test-editor-system.js
+      - name: Run deterministic data-quality audit
+        run: node scripts/audit-intelligence-quality.js --strict
+      - name: Verify public source URL availability (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/audit-intelligence-quality.js --verify-sources
+      - name: Upload quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: richlist-data-quality-report
+          path: .artifacts/richlist-quality-report.json
+          if-no-files-found: warn
