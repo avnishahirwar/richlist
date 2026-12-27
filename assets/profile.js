@@ -254,6 +254,178 @@
     });
   }
 
+  function profileWealthPoints(profile) {
+    const currency = profile.currency || "USD";
+    return (Array.isArray(profile.wealth_history) ? profile.wealth_history : [])
+      .filter(point => point && /^\d{4}-\d{2}-\d{2}$/.test(point.date || "") &&
+        Number.isFinite(Number(point.value)) && Number(point.value) > 0 &&
+        point.currency === currency && safeHttps(point.source_url))
+      .slice()
+      .sort((a,b) => Date.parse(a.date) - Date.parse(b.date));
+  }
+
+  function marketCurrencySymbol(currency) {
+    return ({USD:"$",INR:"₹",EUR:"€",GBP:"£",JPY:"¥",CNY:"¥",CHF:"CHF ",CAD:"CA$",AUD:"A$"})[currency] || (currency + " ");
+  }
+
+  function marketBillions(value, currency, signed) {
+    if (!Number.isFinite(value)) return "—";
+    const sign = signed ? (value > 0 ? "+" : value < 0 ? "−" : "") : "";
+    const digits = Math.abs(value) >= 100 ? 1 : 2;
+    return sign + marketCurrencySymbol(currency) + Math.abs(value).toFixed(digits) + "B";
+  }
+
+  function marketPercentage(value) {
+    if (!Number.isFinite(value)) return "";
+    return (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(2) + "%";
+  }
+
+  function profileMarketChange(points, yearly) {
+    if (points.length < 2) return null;
+    const current = points[points.length - 1];
+    let baseline = points[points.length - 2];
+    if (yearly) {
+      const target = Date.parse(current.date) - 365 * 24 * 60 * 60 * 1000;
+      baseline = points.slice(0, -1)
+        .map(point => ({point,distance:Math.abs(Date.parse(point.date) - target)}))
+        .filter(item => item.distance <= 45 * 24 * 60 * 60 * 1000)
+        .sort((a,b) => a.distance - b.distance)[0]?.point || null;
+    }
+    if (!baseline) return null;
+    const amount = Number(current.value) - Number(baseline.value);
+    return {amount,percent:baseline.value ? amount / baseline.value * 100 : null,from:baseline.date,to:current.date};
+  }
+
+  function profileMarketMetric(label, value, note, delta) {
+    const box = make("article", "market-board-metric");
+    box.append(make("span", "market-metric-label", label));
+    const main = make("strong", "market-board-value", value);
+    if (delta !== null) main.classList.add(delta > 0 ? "market-positive" : delta < 0 ? "market-negative" : "market-neutral");
+    else main.classList.add("market-neutral");
+    box.append(main, make("small", "market-metric-note", note));
+    return box;
+  }
+
+  function createMarketSvgNode(tag, attributes, value) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attributes || {}).forEach(([key, item]) => node.setAttribute(key, String(item)));
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+
+  function profileWealthChart(points, currency) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = createMarketSvgNode("svg", {
+      viewBox:"0 0 760 270",
+      role:"img",
+      "aria-label":points.length > 1 ? "Dated net worth estimates over time" : points.length === 1 ? "One dated net worth estimate; no trend established" : "No dated net worth history available",
+      preserveAspectRatio:"xMidYMid meet"
+    });
+    const left = 64, right = 730, top = 24, bottom = 218;
+    [0,1,2,3].forEach(index => {
+      const y = top + index * (bottom - top) / 3;
+      svg.append(createMarketSvgNode("line",{x1:left,y1:y,x2:right,y2:y,class:"market-gridline"}));
+    });
+    if (!points.length) return svg;
+
+    const values = points.map(point => Number(point.value));
+    let min = Math.min(...values), max = Math.max(...values);
+    if (max === min) { min = min * 0.94; max = max * 1.06; }
+    else { const pad = (max - min) * 0.12; min -= pad; max += pad; }
+    const firstTime = Date.parse(points[0].date);
+    const lastTime = Date.parse(points[points.length - 1].date);
+    const timeSpan = lastTime - firstTime;
+    const coordinates = points.map((point,index) => {
+      const x = points.length === 1 ? right - 18 : left + ((Date.parse(point.date) - firstTime) / timeSpan) * (right - left);
+      const y = bottom - ((Number(point.value) - min) / (max - min)) * (bottom - top);
+      return {x,y,point};
+    });
+
+    const axisTop = marketBillions(max,currency,false);
+    const axisBottom = marketBillions(min,currency,false);
+    svg.append(createMarketSvgNode("text",{x:8,y:top+4,class:"market-axis-label"},axisTop));
+    svg.append(createMarketSvgNode("text",{x:8,y:bottom,class:"market-axis-label"},axisBottom));
+
+    if (coordinates.length > 1) {
+      const positive = values[values.length - 1] >= values[0];
+      const path = coordinates.map((point,index) => (index ? "L" : "M") + point.x.toFixed(2) + " " + point.y.toFixed(2)).join(" ");
+      svg.append(createMarketSvgNode("path",{d:path,class:"market-chart-line " + (positive ? "market-positive-line" : "market-negative-line")}));
+    }
+    coordinates.forEach((point,index) => {
+      const dot = createMarketSvgNode("circle",{cx:point.x,cy:point.y,r:index===coordinates.length-1?5:3.5,class:"market-chart-dot"});
+      dot.append(createMarketSvgNode("title",{},point.point.date + ": " + marketBillions(Number(point.point.value),currency,false)));
+      svg.append(dot);
+    });
+    svg.append(createMarketSvgNode("text",{x:left,y:252,class:"market-axis-date","text-anchor":"start"},points[0].date));
+    svg.append(createMarketSvgNode("text",{x:right,y:252,class:"market-axis-date","text-anchor":"end"},points[points.length-1].date));
+    return svg;
+  }
+
+  function renderWealthMarketBoard(profile) {
+    const overview = document.querySelector(".profile-overview");
+    if (!overview) return;
+    let board = byId("wealth-market-board");
+    if (!board) board = document.createElement("section");
+    board.id = "wealth-market-board";
+    board.className = "wealth-market-board";
+    board.setAttribute("aria-labelledby","wealth-performance-title");
+    board.replaceChildren();
+
+    const points = profileWealthPoints(profile);
+    const current = points[points.length - 1];
+    const currency = profile.currency || current?.currency || "USD";
+    const last = profileMarketChange(points,false);
+    const yearly = profileMarketChange(points,true);
+    const currentValue = current ? marketBillions(Number(current.value),currency,false) : "Not published";
+
+    const heading = make("div","market-board-heading");
+    heading.append(make("div","eyebrow","WEALTH PERFORMANCE"));
+    heading.append(make("h2","detail-heading","Net Worth Movement"));
+    heading.append(make("p","market-board-intro","A market-style view of dated wealth estimates. These are estimated fortunes, not stock prices or tradable quotes."));
+    board.append(heading);
+
+    const metrics = make("div","market-board-metrics");
+    metrics.append(profileMarketMetric("Net Worth",currentValue,current ? "Valuation as of " + current.date + (current.time ? " · " + current.time : "") : "No dated estimate available",null));
+    metrics.append(profileMarketMetric(
+      "Last Change",
+      last ? marketBillions(last.amount,currency,true) + (last.percent === null ? "" : " (" + marketPercentage(last.percent) + ")") : "—",
+      last ? "Since previous snapshot · " + last.from : "Previous comparable snapshot unavailable",
+      last ? last.amount : null
+    ));
+    metrics.append(profileMarketMetric(
+      "Year-over-Year",
+      yearly ? marketBillions(yearly.amount,currency,true) + (yearly.percent === null ? "" : " (" + marketPercentage(yearly.percent) + ")") : "—",
+      yearly ? "Compared with " + yearly.from : "12-month baseline unavailable",
+      yearly ? yearly.amount : null
+    ));
+    board.append(metrics);
+
+    const chartPanel = make("div","market-chart-panel");
+    const chartHeader = make("div","market-chart-header");
+    const chartHeading = make("div");
+    chartHeading.append(make("h3","","Historical wealth estimate"));
+    chartHeading.append(make("p","profile-meta",points.length + (points.length === 1 ? " verified observation" : " verified observations")));
+    chartHeader.append(chartHeading,make("span","market-chart-tag",points.length > 1 ? "HISTORY" : points.length === 1 ? "SNAPSHOT ONLY" : "NO HISTORY"));
+    chartPanel.append(chartHeader,profileWealthChart(points,currency));
+
+    const explanation = points.length === 1
+      ? "Only one source-linked valuation is currently available. A trend line, Last Change and Year-over-Year movement will appear after additional comparable dated estimates are verified."
+      : points.length > 1
+        ? "Changes are calculated only between comparable observations in the same currency. They are estimated wealth movements, not investment returns."
+        : "No source-linked time-series observations are available for this profile yet.";
+    chartPanel.append(make("p","market-chart-explanation",explanation));
+
+    if (current && safeHttps(current.source_url)) {
+      const source = make("a","text-link","Valuation source ↗");
+      source.href = safeHttps(current.source_url);
+      source.target = "_blank";
+      source.rel = "noopener noreferrer nofollow";
+      chartPanel.append(source);
+    }
+    board.append(chartPanel);
+    overview.after(board);
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     document.title = profile.name + " — RICHLIST";
@@ -319,6 +491,7 @@
       profile.reviewed_at ? "Reviewed " + profile.reviewed_at : "",
       "Review date pending"
     );
+    renderWealthMarketBoard(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
