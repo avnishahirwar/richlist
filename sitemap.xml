@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://richlist.pages.dev/abigail-johnson</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/about</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -86,6 +90,10 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/dieter-schwarz</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/dilip-shanghvi</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -136,7 +144,15 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/giovanni-ferrero</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/global-top-100</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/abigail-johnson</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -221,6 +237,10 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/hi/dieter-schwarz</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/hi/dilip-shanghvi</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -264,6 +284,10 @@
   </url>
   <url>
     <loc>https://richlist.pages.dev/hi/giancarlo-devasini</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/giovanni-ferrero</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -384,6 +408,10 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/hi/liang-wenfeng</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/hi/madhukar-parekh-family</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -479,6 +507,10 @@
       <image:title>Shiv Nadar portrait</image:title>
       <image:caption>Shiv Nadar portrait</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://richlist.pages.dev/hi/stephen-schwarzman</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://richlist.pages.dev/hi/steve-ballmer</loc>
@@ -737,6 +769,10 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/liang-wenfeng</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/madhukar-parekh-family</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -850,6 +886,10 @@
     </image:image>
   </url>
   <url>
+    <loc>https://richlist.pages.dev/stephen-schwarzman</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
     <loc>https://richlist.pages.dev/steve-ballmer</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
@@ -925,45 +965,5 @@
   <url>
     <loc>https://richlist.pages.dev/zhong-shanshan</loc>
     <lastmod>2026-12-27</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/liang-wenfeng</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/hi/liang-wenfeng</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/dieter-schwarz</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/hi/dieter-schwarz</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/giovanni-ferrero</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/hi/giovanni-ferrero</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/abigail-johnson</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/hi/abigail-johnson</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/stephen-schwarzman</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://richlist.pages.dev/hi/stephen-schwarzman</loc>
-    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
