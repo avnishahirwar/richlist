@@ -335,8 +335,19 @@
         profile && profile.status === "published"
       ) : [];
 
-      renderOptions();
       const initialSlug = new URLSearchParams(window.location.search).get("profile");
+      if (initialSlug) {
+        const initialProfile = profiles.find(profile => profile.slug === initialSlug);
+        if (initialProfile) {
+          const initialWealth = wealthValue(initialProfile);
+          if (initialWealth) currencyInput.value = initialWealth.currency;
+          if (rankInfo(initialProfile, "global")) scopeInput.value = "global";
+          else if (rankInfo(initialProfile, "india")) scopeInput.value = "india";
+          else if (rankInfo(initialProfile, "mp")) scopeInput.value = "mp";
+          else if (rankInfo(initialProfile, "bhopal")) scopeInput.value = "bhopal";
+        }
+      }
+      renderOptions();
       if (initialSlug) {
         const option = Array.from(profilesInput.options).find(item => item.value === initialSlug);
         if (option) option.selected = true;
