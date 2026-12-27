@@ -121,7 +121,7 @@ export function buildSnapshot(data) {
   }
 
   function addValuation(subjectType, subjectKey, subjectName, amount, unit, currency, date, url, scope, payload) {
-    if (!Number.isFinite(Number(amount)) || !unit || !date) return;
+    if (amount === null || amount === undefined || amount === "" || !Number.isFinite(Number(amount)) || !unit || !date) return;
     const value = {
       subject_type: subjectType, subject_key: subjectKey, subject_name: subjectName || "",
       amount: Number(amount), unit, currency: currency || "", as_of_date: date,
