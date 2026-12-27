@@ -117,6 +117,7 @@ function renderLeader(host, profile, regionKey) {
   const role = [profile.position, profile.organization].filter(Boolean).join(" · ");
   if (role) identity.append(make("p", "today-leader-role", role));
   identity.append(make("strong", "today-leader-wealth", formatWealth(profile)));
+  if (profile.wealth_scope) identity.append(make("small", "today-leader-scope", profile.wealth_scope));
 
   const config = REGIONS[regionKey];
   const rank = config.rankField ? profile[config.rankField] :
@@ -126,13 +127,17 @@ function renderLeader(host, profile, regionKey) {
     COPY.asOf + ": " + formatDate(profile.as_of_date) +
     (profile.as_of_time ? " · " + profile.as_of_time : "")));
 
-  const source = getSource(profile);
-  if (source) {
-    const link = make("a", "today-leader-source", source.title || "Source");
-    link.href = source.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    identity.append(link);
+  const sources = (Array.isArray(profile.sources) ? profile.sources : [])
+    .filter(source => source && typeof source.url === "string" && source.url.startsWith("https://"))
+    .slice(0, 3);
+  if (sources.length) {
+    sources.forEach((source, index) => {
+      const link = make("a", "today-leader-source", (HINDI ? "सार्वजनिक स्रोत " : "Public source ") + (index + 1) + " ↗");
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      identity.append(link);
+    });
   } else {
     identity.append(make("small", "today-leader-date", COPY.sourceUnavailable));
   }
