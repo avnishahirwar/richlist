@@ -1266,25 +1266,25 @@
       "record": {
         "country": "Lithuania",
         "classification": "national_rich_list_report",
-        "source_title": "Richest people in Lithuania — 2026 ranking",
+        "source_title": "Top magazine's 2026 richest people ranking",
         "source_date": "2026-11-25",
         "valuation_date": "2026 ranking",
-        "source_url": "https://www.delfi.lt/verslas/naujienos/turtingiausi-lietuvos-verslininkai-milijardieriu-skaicius-isaugo-iki-septyniu-120338857",
-        "source_basis": "The 2026 Top magazine ranking reported by Delfi names Nerius Numa as Lithuania's richest businessperson.",
+        "source_url": "https://www.15min.lt/verslas/naujiena/finansai/paskelbtas-turtingiausiu-lietuvos-zmoniu-sarasas-kas-siemet-pateko-i-pirmaji-desimtuka-662-2814010",
+        "source_basis": "The 15min report says the Top magazine's annual 500-richest list placed Nerius Numa first in Lithuania. The family-office profile independently confirms his role and ownership connection to Vilniaus prekyba.",
         "people": [
           {
             "name": "Nerius Numa",
-            "net_worth_display": "€2.5B",
-            "net_worth_amount": 2500000000,
-            "net_worth_currency": "EUR",
             "wealth_source": "Vilniaus prekyba retail group"
           }
         ],
-        "wealth_note": "2026 Top magazine estimate reported by Delfi; ranking is a publisher's estimate, not an audited personal balance sheet.",
+        "wealth_note": "The 15min report confirms the first-place country ranking but the accessed article does not publish a comparable wealth value; no amount is displayed.",
         "source_label": "National ranking report",
         "report_scope": "Country-specific rich list or national/regional ranking",
         "gender_as_reported": "male",
-        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name."
+        "gender_basis": "The cited country-specific report explicitly describes the listed person as a man/businessman or uses male pronouns; this is an editorial source description, not a guess from the person's name.",
+        "corroborating_sources": [
+          "https://metodika.nl/nerius-numa/"
+        ]
       }
     },
     {
@@ -1516,7 +1516,9 @@
             "name": "Fransisco Aupa Indongo",
             "net_worth_display": "$150M",
             "net_worth_usd_billion": 0.15,
-            "wealth_source": "Retail, real estate, automotive and agriculture"
+            "wealth_source": "Retail, real estate, automotive and agriculture",
+            "age_as_of_source_date": 89,
+            "age_source_date": "2025-04-11"
           }
         ],
         "wealth_note": "The source estimates his net worth at USD 150 million in its 2025 country list; not a live estimate.",
