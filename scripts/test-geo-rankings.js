@@ -7,7 +7,7 @@ const published = records.filter(profile => profile.status === "published");
 const rankingScript = fs.readFileSync(new URL("../assets/ranking-directory.js", import.meta.url), "utf8");
 
 const globalTop100 = published.filter(profile =>
-  profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+  Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
 );
 const indiaTop100 = published.filter(profile =>
   profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
@@ -19,7 +19,7 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
+assert.equal(globalTop100.length, 12, "The source-reviewed World Top 100 inventory currently contains twelve profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
@@ -76,12 +76,35 @@ assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/m
 
 
 
+
+const globalProfileRanks = {
+  "mukesh-ambani": 22,
+  "gautam-adani": 27,
+  "savitri-jindal": 52,
+  "cyrus-poonawalla": 77,
+  "shiv-nadar": 80,
+  "dilip-shanghvi": 82,
+  "lakshmi-mittal": 85
+};
+for (const [slug, expectedRank] of Object.entries(globalProfileRanks)) {
+  const profile = published.find(item => item.slug === slug);
+  assert.ok(profile, slug + " profile is required for the World Top 100.");
+  assert.equal(profile.rank_global_2026, expectedRank);
+  assert.equal(profile.rank_global_as_of_date, "2026-12-27");
+  assert.equal(profile.global_net_worth_as_of_date, "2026-12-27");
+  assert.ok(profile.global_estimated_net_worth, slug + " needs a dated real-time estimate.");
+  assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url),
+    slug + " needs a Forbes source for the real-time global rank and estimate.");
+}
+const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
+
 const regionalPages = [
-  ["global-top-100.html", 5, "Age"],
+  ["global-top-100.html", 12, "Age"],
   ["india-top-100.html", 12, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 5, "आयु"],
+  ["hi/global-top-100.html", 12, "आयु"],
   ["hi/india-top-100.html", 12, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]

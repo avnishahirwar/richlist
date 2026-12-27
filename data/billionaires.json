@@ -1008,6 +1008,14 @@
         "url": "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor-Downloads/Others-2/QIP_PPD_091024.pdf",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "rank_scope": "India",
@@ -1024,7 +1032,14 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 27,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "74 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "mukesh-ambani",
@@ -1166,6 +1181,14 @@
         "url": "https://rilstaticasset.akamaized.net/sites/default/files/2024-07/CG_June2024.pdf",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/mukesh-ambani/",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "rank_scope": "India",
@@ -1333,7 +1356,14 @@
           "source_url": "https://commons.wikimedia.org/wiki/File:Antilia.JPG"
         }
       }
-    ]
+    ],
+    "rank_global_2026": 22,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "86 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/mukesh-ambani/",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "savitri-jindal",
@@ -1445,18 +1475,39 @@
         "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "rank_scope": "India",
     "regional_rankings": {},
     "name_hi": "सावित्री जिंदल",
     "summary_hi": "सावित्री जिंदल JSW Group / O.P. Jindal Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson Emeritus के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "date_of_birth_status": "conflicting",
+    "date_of_birth_status": "age_reported_only",
     "date_of_birth_note": "Public records and biographical references give conflicting birth dates. RICHLIST withholds an age until the discrepancy can be reconciled against an authoritative current source.",
     "date_of_birth_source": null,
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age": 76,
+    "reported_age_as_of": "2026-12-27",
+    "reported_age_source": {
+      "title": "Forbes Real-Time Billionaires — personal statistics",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
+      "published_date": "2026-12-27",
+      "accessed_date": "2026-12-27"
+    },
+    "rank_global_2026": 52,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "39.6 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
+    "global_wealth_scope_note": "Forbes labels this estimate as Savitri Jindal & family; it is family-linked, not a separately isolated personal fortune."
   },
   {
     "slug": "lakshmi-mittal",
@@ -1564,6 +1615,14 @@
         "url": "https://entities.oclc.org/worldcat/entity/E39PBJdcy3HmGVYwbRjmfcvfv3.html",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/lakshmi-mittal/?list=india-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1580,7 +1639,14 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 85,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "29.7 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/lakshmi-mittal/?list=india-billionaires",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -1809,6 +1875,14 @@
         "url": "https://www.financialexpress.com/business/news/how-a-pune-horse-breeder-built-a-20-bn-global-vaccine-empire/4249554/",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/nft-profile/cyrus-poonawalla/",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1824,7 +1898,14 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 77,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "32.6 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/nft-profile/cyrus-poonawalla/",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "shiv-nadar",
@@ -1934,6 +2015,14 @@
         "url": "https://indianexpress.com/about/shiv-nadar/",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/shiv-nadar/?ctpv=rtb&list=rtb",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1949,7 +2038,14 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 80,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "31.3 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/shiv-nadar/?ctpv=rtb&list=rtb",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "dilip-shanghvi",
@@ -2028,6 +2124,14 @@
         "url": "https://economictimes.indiatimes.com/panache/panache-people-101/dilip-shanghvi/profileshow/79679876.cms",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/dilip-shanghvi/?list=billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -2044,7 +2148,14 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "rank_global_2026": 82,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "30.6 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/dilip-shanghvi/?list=billionaires",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
   },
   {
     "slug": "kumar-mangalam-birla",
