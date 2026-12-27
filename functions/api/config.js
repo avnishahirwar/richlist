@@ -83,6 +83,8 @@ export async function onRequestGet({ env }) {
     supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY),
     supabaseUrl: env.SUPABASE_URL || "",
     supabasePublishableKey: env.SUPABASE_PUBLISHABLE_KEY || "",
+    // Public OAuth client identifier only; never expose any provider secret here.
+    googleClientId: env.GOOGLE_CLIENT_ID || "",
     authProviders,
     emailEnabled,
     signupEnabled,
