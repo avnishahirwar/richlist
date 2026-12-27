@@ -460,7 +460,7 @@
         "person",
         "family_wealth_group"
       ],
-      "description": "Person profile or clearly labelled family-linked fortune profile."
+      "description": "Use family_wealth_group for fortunes reported jointly for a family or several named people. Do not attribute group wealth to an individual."
     },
     "name_hi": {
       "type": "string"

@@ -106,4 +106,25 @@ for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
 }
 
-console.log("Geographic rankings, Hindi metadata and personal-comparison eligibility tests passed.");
+
+const profileRoutePages = [
+  "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html",
+  "hi/global-top-100.html","hi/india-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"
+];
+for (const directoryPage of profileRoutePages) {
+  const html = fs.readFileSync(new URL("../" + directoryPage, import.meta.url), "utf8");
+  const rows = [...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/gi)].map(match => match[0]);
+  for (const row of rows) {
+    const link = row.match(/<a class="person-link" href="([^"]+)">/i);
+    assert.ok(link, directoryPage + " must give every profile a link.");
+    const slug = decodeURIComponent(link[1].split("/").pop().replace(/\.html?$/i, ""));
+    assert.ok(published.some(profile => profile.slug === slug), directoryPage + " links to a published profile: " + slug);
+    assert.ok(fs.existsSync(new URL("../" + slug + ".html", import.meta.url)), slug + " must have an English profile page.");
+    assert.ok(fs.existsSync(new URL("../hi/" + slug + ".html", import.meta.url)), slug + " must have a Hindi profile page.");
+  }
+}
+for (const profile of published.filter(item => item.profile_type === "family_wealth_group")) {
+  assert.equal(profile.compare_eligible, false, profile.slug + " family wealth must not be compared as one individual's assets.");
+}
+
+console.log("Geographic rankings, profile routes, Hindi metadata and family-wealth safeguards passed.");
