@@ -36,7 +36,7 @@ function findPortrait(person){
 function renderPersonPortrait(person){
  const profile=findPortrait(person);
  const image=profile?.image;
- if(image&&/^https:\/\/\//i.test(image.url||"")){
+ if(image&&/^https:\/\//i.test(image.url||"")){
   const img=make("img","country-person-photo");
   img.src=image.url;
   img.alt=image.alt||profile.name+" portrait";
