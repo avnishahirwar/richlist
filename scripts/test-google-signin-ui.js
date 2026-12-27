@@ -21,7 +21,7 @@ assert.ok(!membership.includes('["google", "Google", "G"]'), "Google must not be
 assert.ok(googleRoute.includes("consumeAuthRateLimit"), "Google login attempts must be rate limited.");
 assert.ok(googleRoute.includes("google_signin_ip"), "Google rate limiting must use the one-way hashed IP key.");
 assert.ok(googleRoute.includes("Content-Length"), "Google credential request bodies must have a size bound.");
-assert.ok(googleRoute.includes('"auth_provider = ?"'), "Google login must label the account provider.");
+assert.ok(googleRoute.includes("auth_provider = ? WHERE google_sub"), "Google login must label the account provider.");
 assert.ok(authLib.includes("claims.email_verified !== true"), "Google email must be provider-verified.");
 assert.ok(authLib.includes("audiences.includes(clientId)"), "Google token audience must match the configured client ID.");
 assert.ok(authLib.includes('["accounts.google.com", "https://accounts.google.com"]'), "Google token issuer must be checked.");
