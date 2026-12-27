@@ -84,5 +84,30 @@ for (const directory of [...directories, ...hindiDirectories]) {
   coverage[directory.label] = actual.length + "/100";
 }
 
+
+const indiaProfilesWithBilingualShell = [
+  "radhakishan-damani-family",
+  "bajaj-family",
+  "uday-kotak",
+  "murali-divi-family",
+  "kushal-pal-singh",
+  "madhukar-parekh-family",
+  "jamshyd-godrej-smita-godrej-crishna",
+  "ravi-jaipuria",
+  "shapoor-mistry-family",
+  "pankaj-patel"
+];
+for (const slug of indiaProfilesWithBilingualShell) {
+  const english = fs.readFileSync(path.join(ROOT, slug + ".html"), "utf8");
+  const hindi = fs.readFileSync(path.join(ROOT, "hi", slug + ".html"), "utf8");
+  for (const [relative, html] of [[slug + ".html", english], ["hi/" + slug + ".html", hindi]]) {
+    assert.match(html, /<header\b[\s\S]*?<\/header>/i, relative + " must preserve the site header.");
+    assert.match(html, /<footer\b[\s\S]*?<\/footer>/i, relative + " must preserve the site footer.");
+    assert.match(html, /data-prerendered="true"/, relative + " must expose pre-rendered content.");
+  }
+  assert.ok(english.includes('href="./hi/' + slug + '.html"'), slug + " English page must link to its Hindi counterpart.");
+  assert.ok(hindi.includes('href="../' + slug + '"'), slug + " Hindi page must link to its English counterpart.");
+}
+
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
