@@ -130,10 +130,10 @@ try:
 except Exception as exc:
     report(f"data/billionaires.json is invalid: {exc}")
 
-for json_file in (ROOT / "data/profile-schema.json", ROOT / "data/dossiers.json", ROOT / "data/companies.json"):
+for json_file in (ROOT / "data/profile-schema.json", ROOT / "data/dossiers.json", ROOT / "data/companies.json", ROOT / "data/sec-issuers.json", ROOT / "data/sec-filings.json"):
     try:
         json.loads(json_file.read_text(encoding="utf-8"))
-        if json_file.name in ("dossiers.json", "companies.json") and not isinstance(json.loads(json_file.read_text(encoding="utf-8")), list):
+        if json_file.name in ("dossiers.json", "companies.json", "sec-issuers.json") and not isinstance(json.loads(json_file.read_text(encoding="utf-8")), list):
             report(f"{json_file.relative_to(ROOT)} must contain an array.")
     except Exception as exc:
         report(f"{json_file.relative_to(ROOT)} is invalid: {exc}")
@@ -162,7 +162,9 @@ for required in (
     "functions/api/premium/research.js", "functions/api/premium/watchlists/index.js",
     "functions/api/premium/watchlists/[watchlistId].js",
     "functions/api/premium/watchlists/[watchlistId]/items.js",
-    "assets/research-modules.js", "scripts/test-watchlists.js"
+    "assets/research-modules.js", "scripts/test-watchlists.js",
+    "scripts/update-sec-filings.js", "scripts/test-sec-filings.js",
+    ".github/workflows/sec-filings-refresh.yml"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")
