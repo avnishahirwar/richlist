@@ -1,0 +1,2423 @@
+{
+  "schema_version": 1,
+  "country_count": 195,
+  "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
+  "source_published_on": "2026-03-11",
+  "wealth_valuation_date": "2026-03-01",
+  "coverage_note": "The benchmark lists the richest billionaire for 80 countries and territories. Of those, 77 match this 195-country directory; three additional areas are displayed separately. A country without a match is not a claim that no wealthy individual lives there. It means no billionaire entry for that country was identified in this dated benchmark; the broader richest-person ranking remains unverified.",
+  "countries": [
+    {
+      "name": "Afghanistan",
+      "code": "AF",
+      "iso3": "AFG",
+      "record": {
+        "country": "Afghanistan",
+        "people": [
+          {
+            "name": "Mirwais Azizi",
+            "age_as_of_2026_03_01": 63,
+            "net_worth_usd_billion": 1.4,
+            "global_rank": 2712,
+            "wealth_source": "Real estate"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Albania",
+      "code": "AL",
+      "iso3": "ALB",
+      "record": {
+        "country": "Albania",
+        "people": [
+          {
+            "name": "Samir Mane",
+            "age_as_of_2026_03_01": 58,
+            "net_worth_usd_billion": 1.9,
+            "global_rank": 2177,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Algeria",
+      "code": "DZ",
+      "iso3": "DZA",
+      "record": {
+        "country": "Algeria",
+        "people": [
+          {
+            "name": "Issad Rebrab & family",
+            "age_as_of_2026_03_01": 82,
+            "net_worth_usd_billion": 3.6,
+            "global_rank": 1189,
+            "wealth_source": "Food"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Andorra",
+      "code": "AD",
+      "iso3": "AND",
+      "record": null
+    },
+    {
+      "name": "Angola",
+      "code": "AO",
+      "iso3": "AGO",
+      "record": null
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "code": "AG",
+      "iso3": "ATG",
+      "record": null
+    },
+    {
+      "name": "Argentina",
+      "code": "AR",
+      "iso3": "ARG",
+      "record": {
+        "country": "Argentina",
+        "people": [
+          {
+            "name": "Marcos Galperin",
+            "age_as_of_2026_03_01": 54,
+            "net_worth_usd_billion": 7.2,
+            "global_rank": 542,
+            "wealth_source": "E-commerce"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Armenia",
+      "code": "AM",
+      "iso3": "ARM",
+      "record": {
+        "country": "Armenia",
+        "people": [
+          {
+            "name": "Ruben Vardanyan & family",
+            "age_as_of_2026_03_01": 57,
+            "net_worth_usd_billion": 1.3,
+            "global_rank": 2858,
+            "wealth_source": "Investment banking"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Australia",
+      "code": "AU",
+      "iso3": "AUS",
+      "record": {
+        "country": "Australia",
+        "people": [
+          {
+            "name": "Gina Rinehart",
+            "age_as_of_2026_03_01": 72,
+            "net_worth_usd_billion": 25.5,
+            "global_rank": 101,
+            "wealth_source": "Mining"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Austria",
+      "code": "AT",
+      "iso3": "AUT",
+      "record": {
+        "country": "Austria",
+        "people": [
+          {
+            "name": "Mark Mateschitz",
+            "age_as_of_2026_03_01": 33,
+            "net_worth_usd_billion": 45.8,
+            "global_rank": 43,
+            "wealth_source": "Red Bull"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Azerbaijan",
+      "code": "AZ",
+      "iso3": "AZE",
+      "record": null
+    },
+    {
+      "name": "Bahamas",
+      "code": "BS",
+      "iso3": "BHS",
+      "record": null
+    },
+    {
+      "name": "Bahrain",
+      "code": "BH",
+      "iso3": "BHR",
+      "record": null
+    },
+    {
+      "name": "Bangladesh",
+      "code": "BD",
+      "iso3": "BGD",
+      "record": null
+    },
+    {
+      "name": "Barbados",
+      "code": "BB",
+      "iso3": "BRB",
+      "record": {
+        "country": "Barbados",
+        "people": [
+          {
+            "name": "Rihanna",
+            "age_as_of_2026_03_01": 38,
+            "net_worth_usd_billion": 1,
+            "global_rank": 3332,
+            "wealth_source": "Music and cosmetics"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Belarus",
+      "code": "BY",
+      "iso3": "BLR",
+      "record": null
+    },
+    {
+      "name": "Belgium",
+      "code": "BE",
+      "iso3": "BEL",
+      "record": {
+        "country": "Belgium",
+        "people": [
+          {
+            "name": "Eric Wittouck",
+            "age_as_of_2026_03_01": 79,
+            "net_worth_usd_billion": 9,
+            "global_rank": 392,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Belize",
+      "code": "BZ",
+      "iso3": "BLZ",
+      "record": {
+        "country": "Belize",
+        "people": [
+          {
+            "name": "Kenneth Dart",
+            "age_as_of_2026_03_01": 70,
+            "net_worth_usd_billion": 4,
+            "global_rank": 1074,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Benin",
+      "code": "BJ",
+      "iso3": "BEN",
+      "record": null
+    },
+    {
+      "name": "Bhutan",
+      "code": "BT",
+      "iso3": "BTN",
+      "record": null
+    },
+    {
+      "name": "Bolivia",
+      "code": "BO",
+      "iso3": "BOL",
+      "record": null
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "code": "BA",
+      "iso3": "BIH",
+      "record": null
+    },
+    {
+      "name": "Botswana",
+      "code": "BW",
+      "iso3": "BWA",
+      "record": null
+    },
+    {
+      "name": "Brazil",
+      "code": "BR",
+      "iso3": "BRA",
+      "record": {
+        "country": "Brazil",
+        "people": [
+          {
+            "name": "Eduardo Saverin",
+            "age_as_of_2026_03_01": 43,
+            "net_worth_usd_billion": 35.9,
+            "global_rank": 59,
+            "wealth_source": "Social networks"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Brunei",
+      "code": "BN",
+      "iso3": "BRN",
+      "record": null
+    },
+    {
+      "name": "Bulgaria",
+      "code": "BG",
+      "iso3": "BGR",
+      "record": {
+        "country": "Bulgaria",
+        "people": [
+          {
+            "name": "Georgi Domuschiev",
+            "age_as_of_2026_03_01": 53,
+            "net_worth_usd_billion": 2.9,
+            "global_rank": 1440,
+            "wealth_source": "Animal health and investments"
+          },
+          {
+            "name": "Kiril Domuschiev",
+            "age_as_of_2026_03_01": 56,
+            "net_worth_usd_billion": 2.9,
+            "global_rank": 1440,
+            "wealth_source": "Animal health and investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Burkina Faso",
+      "code": "BF",
+      "iso3": "BFA",
+      "record": null
+    },
+    {
+      "name": "Burundi",
+      "code": "BI",
+      "iso3": "BDI",
+      "record": null
+    },
+    {
+      "name": "Cabo Verde",
+      "code": "CV",
+      "iso3": "CPV",
+      "record": null
+    },
+    {
+      "name": "Cambodia",
+      "code": "KH",
+      "iso3": "KHM",
+      "record": null
+    },
+    {
+      "name": "Cameroon",
+      "code": "CM",
+      "iso3": "CMR",
+      "record": null
+    },
+    {
+      "name": "Canada",
+      "code": "CA",
+      "iso3": "CAN",
+      "record": {
+        "country": "Canada",
+        "people": [
+          {
+            "name": "Changpeng Zhao",
+            "age_as_of_2026_03_01": 49,
+            "net_worth_usd_billion": 110,
+            "global_rank": 17,
+            "wealth_source": "Cryptocurrency exchange"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Central African Republic",
+      "code": "CF",
+      "iso3": "CAF",
+      "record": null
+    },
+    {
+      "name": "Chad",
+      "code": "TD",
+      "iso3": "TCD",
+      "record": null
+    },
+    {
+      "name": "Chile",
+      "code": "CL",
+      "iso3": "CHL",
+      "record": {
+        "country": "Chile",
+        "people": [
+          {
+            "name": "Iris Fontbona & family",
+            "age_as_of_2026_03_01": 83,
+            "net_worth_usd_billion": 52.6,
+            "global_rank": 35,
+            "wealth_source": "Mining"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "China",
+      "code": "CN",
+      "iso3": "CHN",
+      "record": {
+        "country": "China",
+        "people": [
+          {
+            "name": "Zhang Yiming",
+            "age_as_of_2026_03_01": 41,
+            "net_worth_usd_billion": 69.3,
+            "global_rank": 26,
+            "wealth_source": "Technology"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Colombia",
+      "code": "CO",
+      "iso3": "COL",
+      "record": {
+        "country": "Colombia",
+        "people": [
+          {
+            "name": "Jaime Gilinski Bacal",
+            "age_as_of_2026_03_01": 68,
+            "net_worth_usd_billion": 14.7,
+            "global_rank": 196,
+            "wealth_source": "Banking"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Comoros",
+      "code": "KM",
+      "iso3": "COM",
+      "record": null
+    },
+    {
+      "name": "Congo",
+      "code": "CG",
+      "iso3": "COG",
+      "record": null
+    },
+    {
+      "name": "Costa Rica",
+      "code": "CR",
+      "iso3": "CRI",
+      "record": null
+    },
+    {
+      "name": "Côte d'Ivoire",
+      "code": "CI",
+      "iso3": "CIV",
+      "record": null
+    },
+    {
+      "name": "Croatia",
+      "code": "HR",
+      "iso3": "HRV",
+      "record": {
+        "country": "Croatia",
+        "people": [
+          {
+            "name": "Vasily Anisimov",
+            "age_as_of_2026_03_01": 74,
+            "net_worth_usd_billion": 2.1,
+            "global_rank": 1982,
+            "wealth_source": "Real estate"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Cuba",
+      "code": "CU",
+      "iso3": "CUB",
+      "record": null
+    },
+    {
+      "name": "Cyprus",
+      "code": "CY",
+      "iso3": "CYP",
+      "record": {
+        "country": "Cyprus",
+        "people": [
+          {
+            "name": "John Fredriksen",
+            "age_as_of_2026_03_01": 81,
+            "net_worth_usd_billion": 21.2,
+            "global_rank": 118,
+            "wealth_source": "Shipping"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Czechia",
+      "code": "CZ",
+      "iso3": "CZE",
+      "record": {
+        "country": "Czechia",
+        "people": [
+          {
+            "name": "Michal Strnad",
+            "age_as_of_2026_03_01": 33,
+            "net_worth_usd_billion": 31.1,
+            "global_rank": 68,
+            "wealth_source": "Defence contracting"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Denmark",
+      "code": "DK",
+      "iso3": "DNK",
+      "record": {
+        "country": "Denmark",
+        "people": [
+          {
+            "name": "Anders Holch Povlsen",
+            "age_as_of_2026_03_01": 53,
+            "net_worth_usd_billion": 16.9,
+            "global_rank": 171,
+            "wealth_source": "Fashion retail"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Djibouti",
+      "code": "DJ",
+      "iso3": "DJI",
+      "record": null
+    },
+    {
+      "name": "Dominica",
+      "code": "DM",
+      "iso3": "DMA",
+      "record": null
+    },
+    {
+      "name": "Dominican Republic",
+      "code": "DO",
+      "iso3": "DOM",
+      "record": null
+    },
+    {
+      "name": "DR Congo",
+      "code": "CD",
+      "iso3": "COD",
+      "record": null
+    },
+    {
+      "name": "Ecuador",
+      "code": "EC",
+      "iso3": "ECU",
+      "record": null
+    },
+    {
+      "name": "Egypt",
+      "code": "EG",
+      "iso3": "EGY",
+      "record": {
+        "country": "Egypt",
+        "people": [
+          {
+            "name": "Nassef Sawiris",
+            "age_as_of_2026_03_01": 65,
+            "net_worth_usd_billion": 9.6,
+            "global_rank": 362,
+            "wealth_source": "Construction and investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "El Salvador",
+      "code": "SV",
+      "iso3": "SLV",
+      "record": null
+    },
+    {
+      "name": "Equatorial Guinea",
+      "code": "GQ",
+      "iso3": "GNQ",
+      "record": null
+    },
+    {
+      "name": "Eritrea",
+      "code": "ER",
+      "iso3": "ERI",
+      "record": null
+    },
+    {
+      "name": "Estonia",
+      "code": "EE",
+      "iso3": "EST",
+      "record": {
+        "country": "Estonia",
+        "people": [
+          {
+            "name": "Kristo Käärmann",
+            "age_as_of_2026_03_01": 45,
+            "net_worth_usd_billion": 2.2,
+            "global_rank": 1913,
+            "wealth_source": "Payments and banking"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Eswatini",
+      "code": "SZ",
+      "iso3": "SWZ",
+      "record": {
+        "country": "Eswatini",
+        "people": [
+          {
+            "name": "Nathan Kirsh",
+            "age_as_of_2026_03_01": 94,
+            "net_worth_usd_billion": 9.1,
+            "global_rank": 383,
+            "wealth_source": "Retail and real estate"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Ethiopia",
+      "code": "ET",
+      "iso3": "ETH",
+      "record": null
+    },
+    {
+      "name": "Fiji",
+      "code": "FJ",
+      "iso3": "FJI",
+      "record": null
+    },
+    {
+      "name": "Finland",
+      "code": "FI",
+      "iso3": "FIN",
+      "record": {
+        "country": "Finland",
+        "people": [
+          {
+            "name": "Antti Herlin",
+            "age_as_of_2026_03_01": 69,
+            "net_worth_usd_billion": 4.8,
+            "global_rank": 891,
+            "wealth_source": "Elevators and escalators"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "France",
+      "code": "FR",
+      "iso3": "FRA",
+      "record": {
+        "country": "France",
+        "people": [
+          {
+            "name": "Bernard Arnault & family",
+            "age_as_of_2026_03_01": 77,
+            "net_worth_usd_billion": 171,
+            "global_rank": 7,
+            "wealth_source": "Luxury goods"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Gabon",
+      "code": "GA",
+      "iso3": "GAB",
+      "record": null
+    },
+    {
+      "name": "Gambia",
+      "code": "GM",
+      "iso3": "GMB",
+      "record": null
+    },
+    {
+      "name": "Georgia",
+      "code": "GE",
+      "iso3": "GEO",
+      "record": {
+        "country": "Georgia",
+        "people": [
+          {
+            "name": "Mikhail Lomtadze",
+            "age_as_of_2026_03_01": 50,
+            "net_worth_usd_billion": 6,
+            "global_rank": 694,
+            "wealth_source": "Fintech"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Germany",
+      "code": "DE",
+      "iso3": "DEU",
+      "record": {
+        "country": "Germany",
+        "people": [
+          {
+            "name": "Dieter Schwarz",
+            "age_as_of_2026_03_01": 86,
+            "net_worth_usd_billion": 67.2,
+            "global_rank": 29,
+            "wealth_source": "Retail"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Ghana",
+      "code": "GH",
+      "iso3": "GHA",
+      "record": null
+    },
+    {
+      "name": "Greece",
+      "code": "GR",
+      "iso3": "GRC",
+      "record": {
+        "country": "Greece",
+        "people": [
+          {
+            "name": "Vicky Safra & family",
+            "age_as_of_2026_03_01": 73,
+            "net_worth_usd_billion": 27.1,
+            "global_rank": 94,
+            "wealth_source": "Banking"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Grenada",
+      "code": "GD",
+      "iso3": "GRD",
+      "record": null
+    },
+    {
+      "name": "Guatemala",
+      "code": "GT",
+      "iso3": "GTM",
+      "record": null
+    },
+    {
+      "name": "Guinea",
+      "code": "GN",
+      "iso3": "GIN",
+      "record": null
+    },
+    {
+      "name": "Guinea-Bissau",
+      "code": "GW",
+      "iso3": "GNB",
+      "record": null
+    },
+    {
+      "name": "Guyana",
+      "code": "GY",
+      "iso3": "GUY",
+      "record": null
+    },
+    {
+      "name": "Haiti",
+      "code": "HT",
+      "iso3": "HTI",
+      "record": null
+    },
+    {
+      "name": "Honduras",
+      "code": "HN",
+      "iso3": "HND",
+      "record": null
+    },
+    {
+      "name": "Hungary",
+      "code": "HU",
+      "iso3": "HUN",
+      "record": {
+        "country": "Hungary",
+        "people": [
+          {
+            "name": "Lorinc Meszaros",
+            "age_as_of_2026_03_01": 60,
+            "net_worth_usd_billion": 5.2,
+            "global_rank": 823,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Iceland",
+      "code": "IS",
+      "iso3": "ISL",
+      "record": {
+        "country": "Iceland",
+        "people": [
+          {
+            "name": "Thor Bjorgolfsson",
+            "age_as_of_2026_03_01": 58,
+            "net_worth_usd_billion": 1,
+            "global_rank": 3332,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "India",
+      "code": "IN",
+      "iso3": "IND",
+      "record": {
+        "country": "India",
+        "people": [
+          {
+            "name": "Mukesh Ambani",
+            "age_as_of_2026_03_01": 68,
+            "net_worth_usd_billion": 99.7,
+            "global_rank": 21,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Indonesia",
+      "code": "ID",
+      "iso3": "IDN",
+      "record": {
+        "country": "Indonesia",
+        "people": [
+          {
+            "name": "Prajogo Pangestu",
+            "age_as_of_2026_03_01": 81,
+            "net_worth_usd_billion": 28.6,
+            "global_rank": 84,
+            "wealth_source": "Petrochemicals and energy"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Iran",
+      "code": "IR",
+      "iso3": "IRN",
+      "record": null
+    },
+    {
+      "name": "Iraq",
+      "code": "IQ",
+      "iso3": "IRQ",
+      "record": null
+    },
+    {
+      "name": "Ireland",
+      "code": "IE",
+      "iso3": "IRL",
+      "record": {
+        "country": "Ireland",
+        "people": [
+          {
+            "name": "John Collison",
+            "age_as_of_2026_03_01": 35,
+            "net_worth_usd_billion": 17.5,
+            "global_rank": 162,
+            "wealth_source": "Payment software"
+          },
+          {
+            "name": "Patrick Collison",
+            "age_as_of_2026_03_01": 37,
+            "net_worth_usd_billion": 17.5,
+            "global_rank": 162,
+            "wealth_source": "Payment software"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Israel",
+      "code": "IL",
+      "iso3": "ISR",
+      "record": {
+        "country": "Israel",
+        "people": [
+          {
+            "name": "Idan Ofer",
+            "age_as_of_2026_03_01": 70,
+            "net_worth_usd_billion": 34.6,
+            "global_rank": 61,
+            "wealth_source": "Shipping"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Italy",
+      "code": "IT",
+      "iso3": "ITA",
+      "record": {
+        "country": "Italy",
+        "people": [
+          {
+            "name": "Giancarlo Devasini",
+            "age_as_of_2026_03_01": 61,
+            "net_worth_usd_billion": 89.3,
+            "global_rank": 22,
+            "wealth_source": "Cryptocurrency"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Jamaica",
+      "code": "JM",
+      "iso3": "JAM",
+      "record": null
+    },
+    {
+      "name": "Japan",
+      "code": "JP",
+      "iso3": "JPN",
+      "record": {
+        "country": "Japan",
+        "people": [
+          {
+            "name": "Tadashi Yanai & family",
+            "age_as_of_2026_03_01": 77,
+            "net_worth_usd_billion": 61.8,
+            "global_rank": 32,
+            "wealth_source": "Fashion retail"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Jordan",
+      "code": "JO",
+      "iso3": "JOR",
+      "record": null
+    },
+    {
+      "name": "Kazakhstan",
+      "code": "KZ",
+      "iso3": "KAZ",
+      "record": {
+        "country": "Kazakhstan",
+        "people": [
+          {
+            "name": "Vyacheslav Kim",
+            "age_as_of_2026_03_01": 56,
+            "net_worth_usd_billion": 7.8,
+            "global_rank": 477,
+            "wealth_source": "Fintech"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Kenya",
+      "code": "KE",
+      "iso3": "KEN",
+      "record": null
+    },
+    {
+      "name": "Kiribati",
+      "code": "KI",
+      "iso3": "KIR",
+      "record": null
+    },
+    {
+      "name": "Kuwait",
+      "code": "KW",
+      "iso3": "KWT",
+      "record": null
+    },
+    {
+      "name": "Kyrgyzstan",
+      "code": "KG",
+      "iso3": "KGZ",
+      "record": null
+    },
+    {
+      "name": "Laos",
+      "code": "LA",
+      "iso3": "LAO",
+      "record": null
+    },
+    {
+      "name": "Latvia",
+      "code": "LV",
+      "iso3": "LVA",
+      "record": null
+    },
+    {
+      "name": "Lebanon",
+      "code": "LB",
+      "iso3": "LBN",
+      "record": {
+        "country": "Lebanon",
+        "people": [
+          {
+            "name": "Najib Mikati",
+            "age_as_of_2026_03_01": 70,
+            "net_worth_usd_billion": 3.8,
+            "global_rank": 1137,
+            "wealth_source": "Telecommunications"
+          },
+          {
+            "name": "Taha Mikati",
+            "age_as_of_2026_03_01": 81,
+            "net_worth_usd_billion": 3.8,
+            "global_rank": 1137,
+            "wealth_source": "Telecommunications"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Lesotho",
+      "code": "LS",
+      "iso3": "LSO",
+      "record": null
+    },
+    {
+      "name": "Liberia",
+      "code": "LR",
+      "iso3": "LBR",
+      "record": null
+    },
+    {
+      "name": "Libya",
+      "code": "LY",
+      "iso3": "LBY",
+      "record": null
+    },
+    {
+      "name": "Liechtenstein",
+      "code": "LI",
+      "iso3": "LIE",
+      "record": {
+        "country": "Liechtenstein",
+        "people": [
+          {
+            "name": "Christoph Zeller",
+            "age_as_of_2026_03_01": 68,
+            "net_worth_usd_billion": 1.3,
+            "global_rank": 2858,
+            "wealth_source": "Dental materials"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Lithuania",
+      "code": "LT",
+      "iso3": "LTU",
+      "record": null
+    },
+    {
+      "name": "Luxembourg",
+      "code": "LU",
+      "iso3": "LUX",
+      "record": {
+        "country": "Luxembourg",
+        "people": [
+          {
+            "name": "Michael Gans & family",
+            "age_as_of_2026_03_01": 62,
+            "net_worth_usd_billion": 1.2,
+            "global_rank": 3017,
+            "wealth_source": "Supply-chain services"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Madagascar",
+      "code": "MG",
+      "iso3": "MDG",
+      "record": null
+    },
+    {
+      "name": "Malawi",
+      "code": "MW",
+      "iso3": "MWI",
+      "record": null
+    },
+    {
+      "name": "Malaysia",
+      "code": "MY",
+      "iso3": "MYS",
+      "record": {
+        "country": "Malaysia",
+        "people": [
+          {
+            "name": "Robert Kuok",
+            "age_as_of_2026_03_01": 102,
+            "net_worth_usd_billion": 14.2,
+            "global_rank": 204,
+            "wealth_source": "Palm oil, shipping and property"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Maldives",
+      "code": "MV",
+      "iso3": "MDV",
+      "record": null
+    },
+    {
+      "name": "Mali",
+      "code": "ML",
+      "iso3": "MLI",
+      "record": null
+    },
+    {
+      "name": "Malta",
+      "code": "MT",
+      "iso3": "MLT",
+      "record": null
+    },
+    {
+      "name": "Marshall Islands",
+      "code": "MH",
+      "iso3": "MHL",
+      "record": null
+    },
+    {
+      "name": "Mauritania",
+      "code": "MR",
+      "iso3": "MRT",
+      "record": null
+    },
+    {
+      "name": "Mauritius",
+      "code": "MU",
+      "iso3": "MUS",
+      "record": null
+    },
+    {
+      "name": "Mexico",
+      "code": "MX",
+      "iso3": "MEX",
+      "record": {
+        "country": "Mexico",
+        "people": [
+          {
+            "name": "Carlos Slim Helu & family",
+            "age_as_of_2026_03_01": 86,
+            "net_worth_usd_billion": 125,
+            "global_rank": 16,
+            "wealth_source": "Telecommunications"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Micronesia",
+      "code": "FM",
+      "iso3": "FSM",
+      "record": null
+    },
+    {
+      "name": "Moldova",
+      "code": "MD",
+      "iso3": "MDA",
+      "record": null
+    },
+    {
+      "name": "Monaco",
+      "code": "MC",
+      "iso3": "MCO",
+      "record": {
+        "country": "Monaco",
+        "people": [
+          {
+            "name": "Stefano Pessina",
+            "age_as_of_2026_03_01": 84,
+            "net_worth_usd_billion": 6.3,
+            "global_rank": 664,
+            "wealth_source": "Drugstores"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Mongolia",
+      "code": "MN",
+      "iso3": "MNG",
+      "record": null
+    },
+    {
+      "name": "Montenegro",
+      "code": "ME",
+      "iso3": "MNE",
+      "record": null
+    },
+    {
+      "name": "Morocco",
+      "code": "MA",
+      "iso3": "MAR",
+      "record": {
+        "country": "Morocco",
+        "people": [
+          {
+            "name": "Othman Benjelloun & family",
+            "age_as_of_2026_03_01": 93,
+            "net_worth_usd_billion": 1.7,
+            "global_rank": 2386,
+            "wealth_source": "Banking and insurance"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Mozambique",
+      "code": "MZ",
+      "iso3": "MOZ",
+      "record": null
+    },
+    {
+      "name": "Myanmar",
+      "code": "MM",
+      "iso3": "MMR",
+      "record": null
+    },
+    {
+      "name": "Namibia",
+      "code": "NA",
+      "iso3": "NAM",
+      "record": null
+    },
+    {
+      "name": "Nauru",
+      "code": "NR",
+      "iso3": "NRU",
+      "record": null
+    },
+    {
+      "name": "Nepal",
+      "code": "NP",
+      "iso3": "NPL",
+      "record": {
+        "country": "Nepal",
+        "people": [
+          {
+            "name": "Binod Chaudhary",
+            "age_as_of_2026_03_01": 70,
+            "net_worth_usd_billion": 2.1,
+            "global_rank": 1982,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Netherlands",
+      "code": "NL",
+      "iso3": "NLD",
+      "record": {
+        "country": "Netherlands",
+        "people": [
+          {
+            "name": "Jean-Louis van der Velde",
+            "age_as_of_2026_03_01": 62,
+            "net_worth_usd_billion": 38,
+            "global_rank": 53,
+            "wealth_source": "Cryptocurrency"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "New Zealand",
+      "code": "NZ",
+      "iso3": "NZL",
+      "record": {
+        "country": "New Zealand",
+        "people": [
+          {
+            "name": "Graeme Hart",
+            "age_as_of_2026_03_01": 70,
+            "net_worth_usd_billion": 10.2,
+            "global_rank": 323,
+            "wealth_source": "Packaging"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Nicaragua",
+      "code": "NI",
+      "iso3": "NIC",
+      "record": null
+    },
+    {
+      "name": "Niger",
+      "code": "NE",
+      "iso3": "NER",
+      "record": null
+    },
+    {
+      "name": "Nigeria",
+      "code": "NG",
+      "iso3": "NGA",
+      "record": {
+        "country": "Nigeria",
+        "people": [
+          {
+            "name": "Aliko Dangote",
+            "age_as_of_2026_03_01": 68,
+            "net_worth_usd_billion": 28.5,
+            "global_rank": 86,
+            "wealth_source": "Cement and sugar"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "North Korea",
+      "code": "KP",
+      "iso3": "PRK",
+      "record": null
+    },
+    {
+      "name": "North Macedonia",
+      "code": "MK",
+      "iso3": "MKD",
+      "record": null
+    },
+    {
+      "name": "Norway",
+      "code": "NO",
+      "iso3": "NOR",
+      "record": {
+        "country": "Norway",
+        "people": [
+          {
+            "name": "Torstein Hagen",
+            "age_as_of_2026_03_01": 83,
+            "net_worth_usd_billion": 18.4,
+            "global_rank": 153,
+            "wealth_source": "Cruises"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Oman",
+      "code": "OM",
+      "iso3": "OMN",
+      "record": {
+        "country": "Oman",
+        "people": [
+          {
+            "name": "P.N.C. Menon",
+            "age_as_of_2026_03_01": 77,
+            "net_worth_usd_billion": 3.9,
+            "global_rank": 1108,
+            "wealth_source": "Real estate"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Pakistan",
+      "code": "PK",
+      "iso3": "PAK",
+      "record": {
+        "country": "Pakistan",
+        "people": [
+          {
+            "name": "Sualeh Asif",
+            "age_as_of_2026_03_01": 26,
+            "net_worth_usd_billion": 1.3,
+            "global_rank": 2858,
+            "wealth_source": "AI software"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Palau",
+      "code": "PW",
+      "iso3": "PLW",
+      "record": null
+    },
+    {
+      "name": "Palestine",
+      "code": "PS",
+      "iso3": "PSE",
+      "record": null
+    },
+    {
+      "name": "Panama",
+      "code": "PA",
+      "iso3": "PAN",
+      "record": null
+    },
+    {
+      "name": "Papua New Guinea",
+      "code": "PG",
+      "iso3": "PNG",
+      "record": null
+    },
+    {
+      "name": "Paraguay",
+      "code": "PY",
+      "iso3": "PRY",
+      "record": null
+    },
+    {
+      "name": "Peru",
+      "code": "PE",
+      "iso3": "PER",
+      "record": {
+        "country": "Peru",
+        "people": [
+          {
+            "name": "Eduardo Hochschild",
+            "age_as_of_2026_03_01": 62,
+            "net_worth_usd_billion": 5.2,
+            "global_rank": 823,
+            "wealth_source": "Mining"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Philippines",
+      "code": "PH",
+      "iso3": "PHL",
+      "record": {
+        "country": "Philippines",
+        "people": [
+          {
+            "name": "Enrique Razon Jr.",
+            "age_as_of_2026_03_01": 66,
+            "net_worth_usd_billion": 16.5,
+            "global_rank": 175,
+            "wealth_source": "Ports"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Poland",
+      "code": "PL",
+      "iso3": "POL",
+      "record": {
+        "country": "Poland",
+        "people": [
+          {
+            "name": "Michal Solowow",
+            "age_as_of_2026_03_01": 63,
+            "net_worth_usd_billion": 5.9,
+            "global_rank": 712,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Portugal",
+      "code": "PT",
+      "iso3": "PRT",
+      "record": {
+        "country": "Portugal",
+        "people": [
+          {
+            "name": "Maria Fernanda Amorim & family",
+            "age_as_of_2026_03_01": 91,
+            "net_worth_usd_billion": 7.6,
+            "global_rank": 498,
+            "wealth_source": "Energy and investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Qatar",
+      "code": "QA",
+      "iso3": "QAT",
+      "record": {
+        "country": "Qatar",
+        "people": [
+          {
+            "name": "Hamad bin Jassim bin Jaber Al Thani",
+            "age_as_of_2026_03_01": 66,
+            "net_worth_usd_billion": 5.2,
+            "global_rank": 823,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Romania",
+      "code": "RO",
+      "iso3": "ROU",
+      "record": {
+        "country": "Romania",
+        "people": [
+          {
+            "name": "Matei Zaharia",
+            "age_as_of_2026_03_01": 40,
+            "net_worth_usd_billion": 5,
+            "global_rank": 852,
+            "wealth_source": "Data analytics"
+          },
+          {
+            "name": "Ion Stoica",
+            "age_as_of_2026_03_01": 61,
+            "net_worth_usd_billion": 5,
+            "global_rank": 852,
+            "wealth_source": "Data analytics"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Russia",
+      "code": "RU",
+      "iso3": "RUS",
+      "record": {
+        "country": "Russia",
+        "people": [
+          {
+            "name": "Alexey Mordashov & family",
+            "age_as_of_2026_03_01": 60,
+            "net_worth_usd_billion": 37,
+            "global_rank": 57,
+            "wealth_source": "Steel and investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Rwanda",
+      "code": "RW",
+      "iso3": "RWA",
+      "record": null
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "code": "KN",
+      "iso3": "KNA",
+      "record": {
+        "country": "Saint Kitts and Nevis",
+        "people": [
+          {
+            "name": "Justin Sun",
+            "age_as_of_2026_03_01": 35,
+            "net_worth_usd_billion": 8.5,
+            "global_rank": 415,
+            "wealth_source": "Cryptocurrency"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Saint Lucia",
+      "code": "LC",
+      "iso3": "LCA",
+      "record": null
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "code": "VC",
+      "iso3": "VCT",
+      "record": null
+    },
+    {
+      "name": "Samoa",
+      "code": "WS",
+      "iso3": "WSM",
+      "record": null
+    },
+    {
+      "name": "San Marino",
+      "code": "SM",
+      "iso3": "SMR",
+      "record": null
+    },
+    {
+      "name": "Sao Tome and Principe",
+      "code": "ST",
+      "iso3": "STP",
+      "record": null
+    },
+    {
+      "name": "Saudi Arabia",
+      "code": "SA",
+      "iso3": "SAU",
+      "record": {
+        "country": "Saudi Arabia",
+        "people": [
+          {
+            "name": "Prince Alwaleed Bin Talal Alsaud",
+            "age_as_of_2026_03_01": 71,
+            "net_worth_usd_billion": 19.9,
+            "global_rank": 135,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Senegal",
+      "code": "SN",
+      "iso3": "SEN",
+      "record": null
+    },
+    {
+      "name": "Serbia",
+      "code": "RS",
+      "iso3": "SRB",
+      "record": null
+    },
+    {
+      "name": "Seychelles",
+      "code": "SC",
+      "iso3": "SYC",
+      "record": null
+    },
+    {
+      "name": "Sierra Leone",
+      "code": "SL",
+      "iso3": "SLE",
+      "record": null
+    },
+    {
+      "name": "Singapore",
+      "code": "SG",
+      "iso3": "SGP",
+      "record": {
+        "country": "Singapore",
+        "people": [
+          {
+            "name": "Jason Chang",
+            "age_as_of_2026_03_01": 81,
+            "net_worth_usd_billion": 14.2,
+            "global_rank": 204,
+            "wealth_source": "Semiconductors"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Slovakia",
+      "code": "SK",
+      "iso3": "SVK",
+      "record": {
+        "country": "Slovakia",
+        "people": [
+          {
+            "name": "Jaroslav Hascak & family",
+            "age_as_of_2026_03_01": 56,
+            "net_worth_usd_billion": 2.2,
+            "global_rank": 1913,
+            "wealth_source": "Investments"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "Slovenia",
+      "code": "SI",
+      "iso3": "SVN",
+      "record": null
+    },
+    {
+      "name": "Solomon Islands",
+      "code": "SB",
+      "iso3": "SLB",
+      "record": null
+    },
+    {
+      "name": "Somalia",
+      "code": "SO",
+      "iso3": "SOM",
+      "record": null
+    },
+    {
+      "name": "South Africa",
+      "code": "ZA",
+      "iso3": "ZAF",
+      "record": {
+        "country": "South Africa",
+        "people": [
+          {
+            "name": "Johann Rupert & family",
+            "age_as_of_2026_03_01": 75,
+            "net_worth_usd_billion": 16.1,
+            "global_rank": 178,
+            "wealth_source": "Luxury goods"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": true
+      }
+    },
+    {
+      "name": "South Korea",
+      "code": "KR",
+      "iso3": "KOR",
+      "record": {
+        "country": "South Korea",
+        "people": [
+          {
+            "name": "Jay Y. Lee",
+            "age_as_of_2026_03_01": 57,
+            "net_worth_usd_billion": 27,
+            "global_rank": 95,
+            "wealth_source": "Electronics"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "South Sudan",
+      "code": "SS",
+      "iso3": "SSD",
+      "record": null
+    },
+    {
+      "name": "Spain",
+      "code": "ES",
+      "iso3": "ESP",
+      "record": {
+        "country": "Spain",
+        "people": [
+          {
+            "name": "Amancio Ortega",
+            "age_as_of_2026_03_01": 89,
+            "net_worth_usd_billion": 148,
+            "global_rank": 10,
+            "wealth_source": "Fashion retail"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Sri Lanka",
+      "code": "LK",
+      "iso3": "LKA",
+      "record": null
+    },
+    {
+      "name": "Sudan",
+      "code": "SD",
+      "iso3": "SDN",
+      "record": null
+    },
+    {
+      "name": "Suriname",
+      "code": "SR",
+      "iso3": "SUR",
+      "record": null
+    },
+    {
+      "name": "Sweden",
+      "code": "SE",
+      "iso3": "SWE",
+      "record": {
+        "country": "Sweden",
+        "people": [
+          {
+            "name": "Stefan Persson",
+            "age_as_of_2026_03_01": 78,
+            "net_worth_usd_billion": 24.2,
+            "global_rank": 107,
+            "wealth_source": "Fashion retail"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Switzerland",
+      "code": "CH",
+      "iso3": "CHE",
+      "record": {
+        "country": "Switzerland",
+        "people": [
+          {
+            "name": "Rafaela Aponte-Diamant",
+            "age_as_of_2026_03_01": 80,
+            "net_worth_usd_billion": 44.5,
+            "global_rank": 44,
+            "wealth_source": "Shipping"
+          },
+          {
+            "name": "Gianluigi Aponte",
+            "age_as_of_2026_03_01": 85,
+            "net_worth_usd_billion": 44.5,
+            "global_rank": 44,
+            "wealth_source": "Shipping"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Syria",
+      "code": "SY",
+      "iso3": "SYR",
+      "record": null
+    },
+    {
+      "name": "Tajikistan",
+      "code": "TJ",
+      "iso3": "TJK",
+      "record": null
+    },
+    {
+      "name": "Tanzania",
+      "code": "TZ",
+      "iso3": "TZA",
+      "record": {
+        "country": "Tanzania",
+        "people": [
+          {
+            "name": "Mohammed Dewji",
+            "age_as_of_2026_03_01": 50,
+            "net_worth_usd_billion": 2.1,
+            "global_rank": 1982,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Thailand",
+      "code": "TH",
+      "iso3": "THA",
+      "record": {
+        "country": "Thailand",
+        "people": [
+          {
+            "name": "Dhanin Chearavanont",
+            "age_as_of_2026_03_01": 86,
+            "net_worth_usd_billion": 19.9,
+            "global_rank": 135,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Timor-Leste",
+      "code": "TL",
+      "iso3": "TLS",
+      "record": null
+    },
+    {
+      "name": "Togo",
+      "code": "TG",
+      "iso3": "TGO",
+      "record": null
+    },
+    {
+      "name": "Tonga",
+      "code": "TO",
+      "iso3": "TON",
+      "record": null
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "code": "TT",
+      "iso3": "TTO",
+      "record": null
+    },
+    {
+      "name": "Tunisia",
+      "code": "TN",
+      "iso3": "TUN",
+      "record": null
+    },
+    {
+      "name": "Turkey",
+      "code": "TR",
+      "iso3": "TUR",
+      "record": {
+        "country": "Turkey",
+        "people": [
+          {
+            "name": "Hamdi Ulukaya",
+            "age_as_of_2026_03_01": 53,
+            "net_worth_usd_billion": 13.5,
+            "global_rank": 219,
+            "wealth_source": "Food"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Turkmenistan",
+      "code": "TM",
+      "iso3": "TKM",
+      "record": null
+    },
+    {
+      "name": "Tuvalu",
+      "code": "TV",
+      "iso3": "TUV",
+      "record": null
+    },
+    {
+      "name": "Uganda",
+      "code": "UG",
+      "iso3": "UGA",
+      "record": null
+    },
+    {
+      "name": "Ukraine",
+      "code": "UA",
+      "iso3": "UKR",
+      "record": {
+        "country": "Ukraine",
+        "people": [
+          {
+            "name": "Rinat Akhmetov",
+            "age_as_of_2026_03_01": 59,
+            "net_worth_usd_billion": 7.8,
+            "global_rank": 477,
+            "wealth_source": "Steel and coal"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "United Arab Emirates",
+      "code": "AE",
+      "iso3": "ARE",
+      "record": {
+        "country": "United Arab Emirates",
+        "people": [
+          {
+            "name": "Hussain Sajwani",
+            "age_as_of_2026_03_01": 73,
+            "net_worth_usd_billion": 15.3,
+            "global_rank": 190,
+            "wealth_source": "Real estate"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "United Kingdom",
+      "code": "GB",
+      "iso3": "GBR",
+      "record": {
+        "country": "United Kingdom",
+        "people": [
+          {
+            "name": "Michael Platt",
+            "age_as_of_2026_03_01": 57,
+            "net_worth_usd_billion": 20.9,
+            "global_rank": 120,
+            "wealth_source": "Hedge funds"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "United States",
+      "code": "US",
+      "iso3": "USA",
+      "record": {
+        "country": "United States",
+        "people": [
+          {
+            "name": "Elon Musk",
+            "age_as_of_2026_03_01": 54,
+            "net_worth_usd_billion": 839,
+            "global_rank": 1,
+            "wealth_source": "Technology and automotive"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Uruguay",
+      "code": "UY",
+      "iso3": "URY",
+      "record": null
+    },
+    {
+      "name": "Uzbekistan",
+      "code": "UZ",
+      "iso3": "UZB",
+      "record": null
+    },
+    {
+      "name": "Vanuatu",
+      "code": "VU",
+      "iso3": "VUT",
+      "record": null
+    },
+    {
+      "name": "Vatican City",
+      "code": "VA",
+      "iso3": "VAT",
+      "record": null
+    },
+    {
+      "name": "Venezuela",
+      "code": "VE",
+      "iso3": "VEN",
+      "record": {
+        "country": "Venezuela",
+        "people": [
+          {
+            "name": "Juan Carlos Escotet",
+            "age_as_of_2026_03_01": 66,
+            "net_worth_usd_billion": 11.3,
+            "global_rank": 281,
+            "wealth_source": "Banking"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Vietnam",
+      "code": "VN",
+      "iso3": "VNM",
+      "record": {
+        "country": "Vietnam",
+        "people": [
+          {
+            "name": "Pham Nhat Vuong",
+            "age_as_of_2026_03_01": 57,
+            "net_worth_usd_billion": 27.7,
+            "global_rank": 93,
+            "wealth_source": "Diversified"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    },
+    {
+      "name": "Yemen",
+      "code": "YE",
+      "iso3": "YEM",
+      "record": null
+    },
+    {
+      "name": "Zambia",
+      "code": "ZM",
+      "iso3": "ZMB",
+      "record": null
+    },
+    {
+      "name": "Zimbabwe",
+      "code": "ZW",
+      "iso3": "ZWE",
+      "record": {
+        "country": "Zimbabwe",
+        "people": [
+          {
+            "name": "Strive Masiyiwa",
+            "age_as_of_2026_03_01": 65,
+            "net_worth_usd_billion": 2.1,
+            "global_rank": 1982,
+            "wealth_source": "Telecommunications"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      }
+    }
+  ],
+  "additional_areas": [
+    {
+      "country": "Guernsey",
+      "people": [
+        {
+          "name": "Stephen Lansdown",
+          "age_as_of_2026_03_01": 73,
+          "net_worth_usd_billion": 3.2,
+          "global_rank": 1325,
+          "wealth_source": "Financial services"
+        }
+      ],
+      "valuation_date": "2026-03-01",
+      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+      "classification": "richest_billionaire_in_2026_source",
+      "joint_estimate": false,
+      "scope": "Additional economy or territory; outside the 195-country count"
+    },
+    {
+      "country": "Hong Kong",
+      "people": [
+        {
+          "name": "Robin Zeng",
+          "age_as_of_2026_03_01": 57,
+          "net_worth_usd_billion": 53.2,
+          "global_rank": 34,
+          "wealth_source": "Batteries"
+        }
+      ],
+      "valuation_date": "2026-03-01",
+      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+      "classification": "richest_billionaire_in_2026_source",
+      "joint_estimate": false,
+      "scope": "Additional economy or territory; outside the 195-country count"
+    },
+    {
+      "country": "Taiwan",
+      "people": [
+        {
+          "name": "Terry Gou",
+          "age_as_of_2026_03_01": 75,
+          "net_worth_usd_billion": 15.3,
+          "global_rank": 190,
+          "wealth_source": "Electronics"
+        }
+      ],
+      "valuation_date": "2026-03-01",
+      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+      "classification": "richest_billionaire_in_2026_source",
+      "joint_estimate": false,
+      "scope": "Additional economy or territory; outside the 195-country count"
+    }
+  ]
+}
