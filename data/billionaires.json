@@ -5306,5 +5306,583 @@
       "published_date": "2026-09-30",
       "accessed_date": "2026-12-28"
     }
+  },
+  {
+    "slug": "giancarlo-devasini",
+    "name": "Giancarlo Devasini",
+    "name_hi": "जियानकार्लो देवासिनी",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "Global",
+    "rank_global_2026": 21,
+    "rank_india_2026": null,
+    "summary": "Italian entrepreneur and Chairman of Tether. Tether's official leadership page identifies Devasini as Chairman. Forbes attributes his wealth to cryptocurrency and estimates a significant interest in Tether; the published figure remains a third-party estimate rather than a disclosed personal balance sheet.",
+    "summary_hi": "इतालवी उद्यमी और Tether के चेयरमैन। Tether की आधिकारिक नेतृत्व सूची में Devasini को Chairman बताया गया है। Forbes उनकी संपत्ति का स्रोत क्रिप्टोकरेंसी और Tether में हिस्सेदारी बताता है; प्रकाशित आंकड़ा तृतीय-पक्ष अनुमान है, व्यक्तिगत वित्तीय विवरण नहीं।",
+    "position": "Chairman",
+    "position_hi": "चेयरमैन",
+    "organization": "Tether",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "Italy",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Listed as Chairman of Tether",
+        "date": "Current public leadership listing",
+        "description": "Tether's official About Us page identifies Giancarlo Devasini as Chairman.",
+        "source_url": "https://tether.to/en/about-us/"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Cryptocurrency and business interests associated with Tether and digital-asset infrastructure.",
+    "estimated_net_worth": "89.3 billion",
+    "wealth_estimate_value": 89.3,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes Real-Time estimate of Giancarlo Devasini as an individual, dated 27 December 2026; not an audited personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Digital assets, stablecoins and financial technology",
+    "companies": [
+      "Tether"
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Giancarlo Devasini — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "About Tether — leadership team",
+        "publisher": "Tether",
+        "url": "https://tether.to/en/about-us/",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date was not independently verified.",
+    "date_of_birth_source": null,
+    "reported_age": 62,
+    "reported_age_as_of": "2026-12-27",
+    "reported_age_source": {
+      "title": "Giancarlo Devasini — Forbes profile personal statistics",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
+      "published_date": "2026-12-27",
+      "accessed_date": "2026-12-28"
+    },
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 89.3 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+  },
+  {
+    "slug": "julia-koch-family",
+    "name": "Julia Koch & family",
+    "name_hi": "जूलिया कोच एवं परिवार",
+    "status": "published",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "Global",
+    "rank_global_2026": 23,
+    "rank_india_2026": null,
+    "summary": "Forbes lists Julia Koch & family as a combined fortune. Forbes reports that Julia Koch and her three children inherited a 42% stake in Koch, Inc. from David Koch. The estimate is family-linked and is not attributed to Julia Koch alone.",
+    "summary_hi": "Forbes Julia Koch एवं परिवार की संयुक्त संपत्ति को सूचीबद्ध करता है। Forbes के अनुसार Julia Koch और उनके तीन बच्चों को David Koch से Koch, Inc. में 42% हिस्सेदारी विरासत में मिली। यह अनुमान परिवार से जुड़ा है, केवल Julia Koch की व्यक्तिगत संपत्ति नहीं।",
+    "position": "Family-linked inherited ownership interests",
+    "position_hi": "परिवार से जुड़ी विरासत में मिली स्वामित्व हिस्सेदारी",
+    "organization": "Koch, Inc.",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Inherited a 42% stake in Koch, Inc. with her three children",
+        "date": "2019",
+        "description": "Forbes reports that Julia Koch and her three children inherited David Koch's 42% stake in Koch, Inc.",
+        "source_url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Family-linked inherited equity and investments associated with Koch, Inc. and related interests.",
+    "estimated_net_worth": "84.6 billion",
+    "wealth_estimate_value": 84.6,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Julia Koch & family. USD 84.6 billion is a family-linked estimate that includes interests held with her children; it is not an individual-only valuation.",
+    "currency": "USD",
+    "as_of_date": "2026-12-26",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Diversified industrials and investments",
+    "companies": [
+      "Koch, Inc."
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Julia Koch & family — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400",
+        "published_date": "2026-12-26",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "The 25 Most Valuable Private Family Businesses in America, Ranked",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/sites/andreamurphy/2026/05/14/americas-most-valuable-private-family-businesses-2026/",
+        "published_date": "2026-05-14",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": null,
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 84.6 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-26",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400",
+    "global_wealth_scope_note": "Family-linked estimate for Julia Koch & family; not an individual balance sheet or liquid-cash figure."
+  },
+  {
+    "slug": "zhang-yiming",
+    "name": "Zhang Yiming",
+    "name_hi": "झांग यिमिंग",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "Global",
+    "rank_global_2026": 24,
+    "rank_india_2026": null,
+    "summary": "Chinese technology entrepreneur and founder of ByteDance, whose products include Toutiao, Douyin and TikTok. ByteDance says Zhang served as CEO from 2012 to 2021 and later focused on long-term strategy and organisational culture.",
+    "summary_hi": "चीनी प्रौद्योगिकी उद्यमी और ByteDance के संस्थापक, जिसके उत्पादों में Toutiao, Douyin और TikTok शामिल हैं। ByteDance के अनुसार Zhang 2012 से 2021 तक CEO रहे और इसके बाद दीर्घकालीन रणनीति एवं संगठनात्मक संस्कृति पर केंद्रित हुए।",
+    "position": "Founder of ByteDance; former Chief Executive Officer",
+    "position_hi": "ByteDance के संस्थापक; पूर्व मुख्य कार्यकारी अधिकारी",
+    "organization": "ByteDance",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "China",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Co-founded ByteDance",
+        "date": "2012",
+        "description": "ByteDance identifies Yiming Zhang as a founder and says the company began in March 2012.",
+        "source_url": "https://www.bytedance.com/about"
+      },
+      {
+        "title": "Served as ByteDance CEO",
+        "date": "2012–2021",
+        "description": "ByteDance's official founder biography records his tenure as CEO from 2012 to 2021.",
+        "source_url": "https://www.bytedance.com/about"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Founder equity and business interests associated with ByteDance and its technology platforms.",
+    "estimated_net_worth": "84.0 billion",
+    "wealth_estimate_value": 84,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026; a third-party estimate, not an audited personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Technology, social media and digital platforms",
+    "companies": [
+      "ByteDance"
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Zhang Yiming — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/zhang-yiming/?naturalID=&source=applenews",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "About Us — Our Founders",
+        "publisher": "ByteDance",
+        "url": "https://www.bytedance.com/about",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date was not independently verified.",
+    "date_of_birth_source": null,
+    "reported_age": 42,
+    "reported_age_as_of": "2026-12-27",
+    "reported_age_source": {
+      "title": "Zhang Yiming — Forbes profile personal statistics",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/zhang-yiming/?list=china-billionaires",
+      "published_date": "2026-12-26",
+      "accessed_date": "2026-12-28"
+    },
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 84.0 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/zhang-yiming/?naturalID=&source=applenews",
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+  },
+  {
+    "slug": "jeff-yass",
+    "name": "Jeff Yass",
+    "name_hi": "जेफ यास",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "Global",
+    "rank_global_2026": 25,
+    "rank_india_2026": null,
+    "summary": "American investor and co-founder of Susquehanna International Group (SIG). Forbes describes Yass as a co-founder of the trading firm and attributes his wealth to trading and investments. SIG's company history says its founders began the firm in 1987.",
+    "summary_hi": "अमेरिकी निवेशक और Susquehanna International Group (SIG) के सह-संस्थापक। Forbes उन्हें ट्रेडिंग फर्म का सह-संस्थापक बताता है और उनकी संपत्ति का स्रोत ट्रेडिंग एवं निवेश बताता है। SIG की कंपनी-इतिहास जानकारी के अनुसार संस्थापकों ने 1987 में फर्म शुरू की।",
+    "position": "Co-founder and Managing Director",
+    "position_hi": "सह-संस्थापक एवं मैनेजिंग डायरेक्टर",
+    "organization": "Susquehanna International Group",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Co-founded Susquehanna International Group",
+        "date": "1987",
+        "description": "Forbes identifies Jeff Yass as a co-founder; SIG's official history says its founders started the firm in 1987.",
+        "source_url": "https://sig.com/who-we-are/"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Trading and investments through Susquehanna International Group and related investments.",
+    "estimated_net_worth": "77.8 billion",
+    "wealth_estimate_value": 77.8,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026; a third-party estimate, not an audited personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Trading, investments and financial markets",
+    "companies": [
+      "Susquehanna International Group"
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Jeff Yass — Forbes Real-Time wealth profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Susquehanna at a Glance",
+        "publisher": "Susquehanna International Group",
+        "url": "https://sig.com/at-a-glance/",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Who We Are",
+        "publisher": "Susquehanna International Group",
+        "url": "https://sig.com/who-we-are/",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date was not independently verified.",
+    "date_of_birth_source": null,
+    "reported_age": 68,
+    "reported_age_as_of": "2026-12-27",
+    "reported_age_source": {
+      "title": "Jeff Yass — Forbes profile personal statistics",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
+      "accessed_date": "2026-12-28"
+    },
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 77.8 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+  },
+  {
+    "slug": "charles-koch-family",
+    "name": "Charles Koch & family",
+    "name_hi": "चार्ल्स कोच एवं परिवार",
+    "status": "published",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "Global",
+    "rank_global_2026": 26,
+    "rank_india_2026": null,
+    "summary": "Forbes lists Charles Koch & family as a combined fortune. Koch, Inc. identifies Charles Koch as Chairman and Co-CEO and says he became chairman and CEO in 1967 before becoming co-CEO in 2023. The published wealth estimate is family-linked.",
+    "summary_hi": "Forbes Charles Koch एवं परिवार की संयुक्त संपत्ति को सूचीबद्ध करता है। Koch, Inc. Charles Koch को Chairman एवं Co-CEO बताती है और कहती है कि वे 1967 में Chairman एवं CEO बने तथा 2023 में Co-CEO बने। प्रकाशित संपत्ति अनुमान परिवार से जुड़ा है।",
+    "position": "Chairman and Co-CEO",
+    "position_hi": "चेयरमैन एवं Co-CEO",
+    "organization": "Koch, Inc.",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Became chairman and CEO of Koch",
+        "date": "1967",
+        "description": "Koch's official biography says Charles became chairman and CEO after his father's death in 1967.",
+        "source_url": "https://www.charleskoch.com/biography"
+      },
+      {
+        "title": "Became co-CEO",
+        "date": "2023",
+        "description": "Koch, Inc. says Charles became co-CEO in 2023.",
+        "source_url": "https://www.kochinc.com/leadership/charles-koch"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Family-linked equity and business interests associated with Koch, Inc. and diversified operating companies.",
+    "estimated_net_worth": "76.9 billion",
+    "wealth_estimate_value": 76.9,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Charles Koch & family. USD 76.9 billion is family-linked; it is not independently attributable to Charles Koch alone.",
+    "currency": "USD",
+    "as_of_date": "2026-12-26",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Diversified industrials, manufacturing and investments",
+    "companies": [
+      "Koch, Inc."
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Charles Koch & family — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/charles-koch/?list=forbes-400",
+        "published_date": "2026-12-26",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Charles Koch — Chairman and Co-CEO",
+        "publisher": "Koch, Inc.",
+        "url": "https://www.kochinc.com/leadership/charles-koch",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "A biography of Charles G. Koch",
+        "publisher": "Charles Koch",
+        "url": "https://www.charleskoch.com/biography",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": null,
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 76.9 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-26",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/charles-koch/?list=forbes-400",
+    "global_wealth_scope_note": "Family-linked estimate for Charles Koch & family; not an individual balance sheet or liquid-cash figure."
+  },
+  {
+    "slug": "zhong-shanshan",
+    "name": "Zhong Shanshan",
+    "name_hi": "झोंग शानशान",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "Global",
+    "rank_global_2026": 28,
+    "rank_india_2026": null,
+    "summary": "Chinese entrepreneur and founder, Chairman and General Manager of Nongfu Spring. The company's official management profile says he founded it in 1996 and is responsible for overall strategy and major operating decisions. Forbes also associates his wealth with Wantai Biological.",
+    "summary_hi": "चीनी उद्यमी और Nongfu Spring के संस्थापक, चेयरमैन एवं जनरल मैनेजर। कंपनी के आधिकारिक प्रबंधन विवरण के अनुसार उन्होंने 1996 में इसकी स्थापना की और समग्र रणनीति तथा प्रमुख संचालन निर्णयों की जिम्मेदारी संभालते हैं। Forbes उनकी संपत्ति को Wantai Biological से भी जोड़ता है।",
+    "position": "Founder, Chairman of the Board and General Manager",
+    "position_hi": "संस्थापक, बोर्ड चेयरमैन एवं जनरल मैनेजर",
+    "organization": "Nongfu Spring Co., Ltd.",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "China",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Founded Nongfu Spring",
+        "date": "1996",
+        "description": "Nongfu Spring's official management disclosure states that Zhong founded the company in September 1996.",
+        "source_url": "https://en.nongfuspring.com/aboutus/management.html"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Beverage and pharmaceutical business interests, including Nongfu Spring and Wantai Biological.",
+    "estimated_net_worth": "66.5 billion",
+    "wealth_estimate_value": 66.5,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes Real-Time estimate as of 26 December 2026; a third-party estimate, not an audited personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-26",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Beverages, bottled water and pharmaceuticals",
+    "companies": [
+      "Nongfu Spring Co., Ltd."
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Zhong Shanshan — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
+        "published_date": "2026-12-26",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Management — Nongfu Spring",
+        "publisher": "Nongfu Spring Co., Ltd.",
+        "url": "https://en.nongfuspring.com/aboutus/management.html",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": true,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-26; an exact birth date was not independently verified.",
+    "date_of_birth_source": null,
+    "reported_age": 71,
+    "reported_age_as_of": "2026-12-26",
+    "reported_age_source": {
+      "title": "Zhong Shanshan — Forbes profile personal statistics",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
+      "published_date": "2026-12-26",
+      "accessed_date": "2026-12-28"
+    },
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 66.5 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-26",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+  },
+  {
+    "slug": "tadashi-yanai-family",
+    "name": "Tadashi Yanai & family",
+    "name_hi": "तदाशी यानाई एवं परिवार",
+    "status": "published",
+    "profile_type": "family_wealth_group",
+    "rank_scope": "Global",
+    "rank_global_2026": 29,
+    "rank_india_2026": null,
+    "summary": "Forbes lists Tadashi Yanai & family as a combined fortune. Fast Retailing's official profile identifies Yanai as Chairman, President and CEO and dates his tenure leading the company. The published estimate is family-linked and should not be attributed solely to one individual.",
+    "summary_hi": "Forbes Tadashi Yanai एवं परिवार की संयुक्त संपत्ति को सूचीबद्ध करता है। Fast Retailing की आधिकारिक प्रोफ़ाइल Yanai को Chairman, President एवं CEO बताती है और कंपनी में उनके नेतृत्व का इतिहास देती है। प्रकाशित अनुमान परिवार से जुड़ा है, केवल एक व्यक्ति की संपत्ति नहीं।",
+    "position": "Chairman, President and CEO",
+    "position_hi": "चेयरमैन, प्रेसिडेंट एवं CEO",
+    "organization": "Fast Retailing Co., Ltd.",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "Japan",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Joined Fast Retailing",
+        "date": "1972",
+        "description": "Fast Retailing's official profile records Yanai joining the company in August 1972.",
+        "source_url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html"
+      },
+      {
+        "title": "Became President and CEO",
+        "date": "1984",
+        "description": "Fast Retailing's official profile records his appointment as President and CEO in September 1984.",
+        "source_url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html"
+      },
+      {
+        "title": "Became Chairman, President and CEO",
+        "date": "2005",
+        "description": "Fast Retailing's current profile identifies him as Chairman, President and CEO.",
+        "source_url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html"
+      }
+    ],
+    "social_profiles": [],
+    "source_of_wealth": "Family-linked interests in Fast Retailing, UNIQLO and related fashion retail brands.",
+    "estimated_net_worth": "64.2 billion",
+    "wealth_estimate_value": 64.2,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Forbes lists Tadashi Yanai & family. USD 64.2 billion is a family-linked estimate, not an individual-only valuation.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
+    "industry": "Fashion retail and apparel",
+    "companies": [
+      "Fast Retailing Co., Ltd."
+    ],
+    "reviewed_at": "2026-12-28",
+    "sources": [
+      {
+        "title": "Tadashi Yanai & family — Forbes Real-Time Billionaires profile",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-28",
+        "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Tadashi Yanai — Company Profile",
+        "publisher": "Fast Retailing Co., Ltd.",
+        "url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html",
+        "accessed_date": "2026-12-28"
+      }
+    ],
+    "regional_rankings": {},
+    "compare_eligible": false,
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": null,
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "rank_global_as_of_date": "2026-12-27",
+    "global_estimated_net_worth": "USD 64.2 billion",
+    "global_net_worth_currency": "USD",
+    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
+    "global_wealth_scope_note": "Family-linked estimate for Tadashi Yanai & family; not an individual balance sheet or liquid-cash figure."
   }
 ]
