@@ -76,6 +76,7 @@ The country directory at `/countries.html` and `/hi/countries.html` combines dis
 
 - The 2026 annual billionaire benchmark contributes 77 country records. Its USD estimates are dated 1 March 2026.
 - Fourteen additional national rich-list records are dated 2025–2026 and use their own publisher methods and currencies. They are not relabelled as 2026 billionaire benchmark entries.
+- The national-list countries currently included are Botswana, Burkina Faso, Cameroon, Ethiopia, Gabon, Kenya, Lithuania, Madagascar, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda.
 - 104 of the 195 baseline countries remain without enough country-specific evidence in the sources currently used. An empty entry is not evidence that a country has no wealthy people.
 - Age is shown only where a source states it. Gender is shown only where the cited source explicitly describes the person or a joint listing; it is never inferred from a name.
 - Net-worth amounts in USD are sortable against USD estimates only. EUR and other currency estimates are displayed in their source currency, not mixed into a cross-currency ranking without a dated exchange-rate methodology.
