@@ -54,3 +54,6 @@ for(const path of ["countries.html","hi/countries.html"]){
 assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries.html"));
 assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries.html"));
 console.log("195-country wealth directory data, source coverage, age filters, territory separation, and bilingual page checks passed.");
+
+assert.equal(data.countries.find(c=>c.name==="Namibia").record.people[0].age_as_of_source_date,89);
+assert.ok(read("assets/countries.js").includes("age_as_of_source_date"));
