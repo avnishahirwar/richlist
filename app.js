@@ -24,36 +24,210 @@
   let profiles = [];
   const normalize = value => String(value || "").trim().toLowerCase();
   const unique = key => [...new Set(profiles.map(item => item[key]).filter(Boolean))].sort();
+  const moneySymbol = currency => ({USD:"$",INR:"₹",EUR:"€",GBP:"£",JPY:"¥",CHF:"CHF "})[currency] || ((currency || "USD") + " ");
 
-  // Keep two independent directories. The cap is enforced before filters render.
-  function capProfiles(records) {
-    const eligible = records.filter(profile =>
-      profile &&
-      profile.status === "published" &&
-      profile.name &&
-      (profile.rank_scope === "India" || profile.rank_scope === "Global")
-    );
-    const rankOf = profile => {
-      const rank = profile.rank_scope === "India"
-        ? profile.rank_india_2026
-        : profile.rank_global_2026;
-      return Number.isFinite(Number(rank)) && Number(rank) > 0
-        ? Number(rank)
-        : Number.POSITIVE_INFINITY;
-    };
-    eligible.sort((a, b) =>
-      (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) ||
-      (rankOf(a) - rankOf(b)) ||
-      String(a.slug || "").localeCompare(String(b.slug || ""))
-    );
+  function formatNetWorth(profile) {
+    const raw = String(profile.estimated_net_worth || "").trim();
+    const match = raw.match(/([\d,.]+)\s*(trillion|billion|million)\b/i);
+    if (!match) return raw ? moneySymbol(profile.currency) + raw : "Not published";
+    const amount = Number(match[1].replace(/,/g, ""));
+    const unit = match[2].toLowerCase();
+    const suffix = unit === "trillion" ? "T" : unit === "billion" ? "B" : "M";
+    return moneySymbol(profile.currency) + amount.toLocaleString("en-US", {maximumFractionDigits:2}) + suffix;
+  }
 
-    const counts = { India: 0, Global: 0 };
-    return eligible.filter(profile => {
-      const scope = profile.rank_scope;
-      if (counts[scope] >= 100) return false;
-      counts[scope] += 1;
-      return true;
-    });
+  function verifiedHistory(profile) {
+    const records = Array.isArray(profile.net_worth_history) ? profile.net_worth_history : [];
+    const valid = records.filter(item =>
+      item &&
+      typeof item.as_of === "string" &&
+      Number.isFinite(Date.parse(item.as_of)) &&
+      typeof item.value === "number" &&
+      Number.isFinite(item.value) &&
+      item.value >= 0 &&
+      ["million","billion","trillion"].includes(item.unit) &&
+      item.currency &&
+      item.source_name &&
+      /^https:\/\//i.test(item.source_url || "")
+    ).sort((a,b) => Date.parse(a.as_of) - Date.parse(b.as_of));
+
+    if (!valid.length || !profile.as_of_date) return [];
+    const latest = valid[valid.length - 1];
+    if (latest.as_of.slice(0,10) !== profile.as_of_date) return [];
+    return valid.filter(item => item.currency === latest.currency && item.unit === latest.unit);
+  }
+
+  function compactDelta(value, unit, currency) {
+    const absolute = Math.abs(value);
+    let amount = absolute;
+    let suffix = "B";
+    if (unit === "trillion") amount = absolute * 1000;
+    else if (unit === "million") amount = absolute / 1000;
+    if (amount >= 1000) {
+      amount /= 1000;
+      suffix = "T";
+    } else if (amount < 1) {
+      amount *= 1000;
+      suffix = "M";
+    }
+    const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+    return sign + moneySymbol(currency) + amount.toLocaleString("en-US",{maximumFractionDigits:2}) + suffix;
+  }
+
+  function dateLabel(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  }
+
+  function analysis(profile) {
+    const history = verifiedHistory(profile);
+    if (history.length < 2) return {history, last:null, yoy:null};
+    const latest = history[history.length - 1];
+    const previous = history[history.length - 2];
+    const elapsed = Date.parse(latest.as_of) - Date.parse(previous.as_of);
+    const last = elapsed > 0 && elapsed <= 7 * 86400000
+      ? {value:latest.value-previous.value,unit:latest.unit,currency:latest.currency,reference:previous.as_of}
+      : null;
+
+    const target = Date.parse(latest.as_of) - 365 * 86400000;
+    const candidates = history.slice(0,-1).map(item => ({item, gap:Math.abs(Date.parse(item.as_of)-target)}));
+    candidates.sort((a,b)=>a.gap-b.gap);
+    const yoy = candidates.length && candidates[0].gap <= 45 * 86400000
+      ? {value:latest.value-candidates[0].item.value,unit:latest.unit,currency:latest.currency,reference:candidates[0].item.as_of}
+      : null;
+    return {history,last,yoy};
+  }
+
+  function makeSparkline(records) {
+    if (!records || records.length < 2) {
+      const empty = document.createElement("span");
+      empty.className = "market-no-history";
+      empty.textContent = "—";
+      empty.setAttribute("aria-label","Historical trend not available");
+      return empty;
+    }
+    const values = records.map(item=>item.value);
+    const min = Math.min(...values), max = Math.max(...values);
+    const span = max - min || Math.max(1,Math.abs(max) * .01);
+    const points = values.map((value,index) => {
+      const x = 2 + index * (116 / (values.length - 1));
+      const y = 28 - ((value - min) / span) * 24;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    }).join(" ");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 120 32");
+    svg.setAttribute("class","market-sparkline " + (values[values.length-1] >= values[0] ? "is-positive" : "is-negative"));
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","Verified net-worth history trend");
+    const line = document.createElementNS("http://www.w3.org/2000/svg","polyline");
+    line.setAttribute("points",points);
+    line.setAttribute("fill","none");
+    line.setAttribute("stroke","currentColor");
+    line.setAttribute("stroke-width","2");
+    line.setAttribute("stroke-linecap","round");
+    line.setAttribute("stroke-linejoin","round");
+    svg.append(line);
+    return svg;
+  }
+
+  function addChangeCell(row, result, fallback) {
+    const cell = document.createElement("td");
+    cell.className = "market-change-cell";
+    if (!result) {
+      const value = document.createElement("span");
+      value.className = "market-change-unavailable";
+      value.textContent = "—";
+      value.setAttribute("aria-label",fallback);
+      const note = document.createElement("small");
+      note.textContent = fallback;
+      cell.append(value,note);
+      row.append(cell);
+      return;
+    }
+    const value = document.createElement("strong");
+    value.className = "market-change " + (result.value > 0 ? "is-positive" : result.value < 0 ? "is-negative" : "is-neutral");
+    value.textContent = compactDelta(result.value,result.unit,result.currency);
+    const note = document.createElement("small");
+    note.textContent = "vs " + dateLabel(result.reference);
+    cell.append(value,note);
+    row.append(cell);
+  }
+
+  function ageFrom(dateString) {
+    if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return null;
+    const birth = new Date(dateString + "T00:00:00Z");
+    if (Number.isNaN(birth.getTime())) return null;
+    const now = new Date();
+    let age = now.getUTCFullYear() - birth.getUTCFullYear();
+    const monthDiff = now.getUTCMonth() - birth.getUTCMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && now.getUTCDate() < birth.getUTCDate())) age -= 1;
+    return age >= 0 && age < 125 ? age : null;
+  }
+
+  function makeRow(profile) {
+    const row = document.createElement("tr");
+    row.className = "market-row";
+
+    const rankCell = document.createElement("td");
+    rankCell.className = "market-rank-cell";
+    const rank = profile.rank_scope === "Global" ? profile.rank_global_2026 : profile.rank_india_2026;
+    const rankNumber = document.createElement("strong");
+    rankNumber.textContent = rank ? String(rank) : "—";
+    const rankScope = document.createElement("small");
+    rankScope.textContent = profile.rank_scope === "Global" ? "World" : "India";
+    rankCell.append(rankNumber,rankScope);
+
+    const personCell = document.createElement("td");
+    personCell.className = "market-person-cell";
+    const link = document.createElement("a");
+    link.className = "market-person-link";
+    link.href = "./" + encodeURIComponent(profile.slug);
+    const photo = document.createElement("span");
+    photo.className = "market-avatar";
+    if (profile.image && /^https:\/\//i.test(profile.image.url || "")) {
+      const image = document.createElement("img");
+      image.src = profile.image.url;
+      image.alt = profile.image.alt || profile.name + " portrait";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.referrerPolicy = "no-referrer";
+      image.onerror = () => { image.remove(); photo.textContent = "R"; };
+      photo.append(image);
+    } else {
+      photo.textContent = "R";
+    }
+    const details = document.createElement("span");
+    details.className = "market-person-details";
+    const name = document.createElement("strong");
+    name.textContent = profile.name;
+    const meta = document.createElement("small");
+    const parts = [profile.country,profile.industry];
+    const age = ageFrom(profile.date_of_birth);
+    if (age !== null) parts.push("Age: " + age);
+    meta.textContent = parts.filter(Boolean).join(" · ");
+    details.append(name,meta);
+    link.append(photo,details);
+    personCell.append(link);
+
+    const worthCell = document.createElement("td");
+    worthCell.className = "market-worth-cell";
+    const worth = document.createElement("strong");
+    worth.className = "market-net-worth";
+    worth.textContent = formatNetWorth(profile);
+    const worthDate = document.createElement("small");
+    worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
+    worthCell.append(worth,worthDate);
+
+    row.append(rankCell,personCell,worthCell);
+    const trend = analysis(profile);
+    addChangeCell(row,trend.last,"Awaiting verified history");
+    addChangeCell(row,trend.yoy,"One-year history unavailable");
+
+    const chartCell = document.createElement("td");
+    chartCell.className = "market-spark-cell";
+    chartCell.append(makeSparkline(trend.history));
+    row.append(chartCell);
+    return row;
   }
 
   function fill(select, values, label) {
@@ -64,86 +238,40 @@
     select.value = values.includes(previousValue) ? previousValue : "";
   }
 
-  function makeCard(profile) {
-    const article = document.createElement("article");
-    article.className = "profile-card directory-card";
-
-    const photoWrap = document.createElement("div");
-    photoWrap.className = "directory-photo-wrap";
-
-    if (profile.image && profile.image.url && /^https:\/\//i.test(profile.image.url)) {
-      const image = document.createElement("img");
-      image.className = "directory-photo" + (/share.?alike/i.test(profile.image.license || "") ? " directory-photo-sharealike" : "");
-      image.src = profile.image.url;
-      image.alt = profile.image.alt || profile.name + " portrait";
-      image.loading = "lazy";
-      image.decoding = "async";
-      image.referrerPolicy = "no-referrer";
-      image.onerror = () => {
-        image.remove();
-        photoWrap.textContent = "PHOTO UNAVAILABLE";
-        photoWrap.classList.add("photo-unavailable");
-      };
-      photoWrap.append(image);
-    } else {
-      const placeholder = document.createElement("span");
-      placeholder.className = "directory-photo-placeholder";
-      placeholder.textContent = "RICHLIST";
-      photoWrap.append(placeholder);
+  function renderTable(visible) {
+    grid.replaceChildren();
+    if (!visible.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state market-empty";
+      const heading = document.createElement("h3");
+      heading.textContent = profiles.length ? "No matching profiles." : "Research is underway.";
+      const paragraph = document.createElement("p");
+      paragraph.textContent = profiles.length
+        ? "Try another search or clear the filters."
+        : "Profiles appear after identity, photographs and public-source facts are reviewed.";
+      empty.append(heading,paragraph);
+      grid.append(empty);
+      return;
     }
 
-    const top = document.createElement("div");
-    top.className = "card-top";
-
-    const rank = document.createElement("span");
-    rank.textContent = profile.rank_global_2026
-      ? "GLOBAL RANK #" + profile.rank_global_2026
-      : profile.rank_india_2026
-        ? "INDIA RANK #" + profile.rank_india_2026
-        : "PROFILE";
-
-    const place = document.createElement("span");
-    place.textContent = profile.country || "Country under review";
-    top.append(rank, place);
-
-    const title = document.createElement("h3");
-    title.textContent = profile.name;
-
-    const meta = document.createElement("div");
-    meta.className = "profile-meta";
-    meta.textContent = [
-      profile.position,
-      profile.organization,
-      profile.gender
-    ].filter(Boolean).join(" · ") || "Research details under review";
-
-    const worth = document.createElement("div");
-    worth.className = "profile-worth";
-    worth.textContent = profile.estimated_net_worth && profile.as_of_date
-      ? (profile.currency || "USD") + " " + profile.estimated_net_worth + " · as of " + profile.as_of_date + (profile.as_of_time ? " " + profile.as_of_time : "")
-      : "Net-worth estimate not published";
-
-    article.append(photoWrap, top, title, meta, worth);
-
-    if (profile.slug) {
-      article.tabIndex = 0;
-      article.setAttribute("role", "link");
-      article.setAttribute("aria-label", "Open profile for " + profile.name);
-
-      const openProfile = () => {
-        window.location.href = "./" + encodeURIComponent(profile.slug);
-      };
-
-      article.addEventListener("click", openProfile);
-      article.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openProfile();
-        }
-      });
-    }
-
-    return article;
+    const scroll = document.createElement("div");
+    scroll.className = "market-table-scroll";
+    const table = document.createElement("table");
+    table.className = "market-table";
+    const head = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+    ["Rank","Person","Net worth","Last change","Year-over-year","Trend"].forEach(label => {
+      const th = document.createElement("th");
+      th.scope = "col";
+      th.textContent = label;
+      headerRow.append(th);
+    });
+    head.append(headerRow);
+    const body = document.createElement("tbody");
+    visible.forEach(profile=>body.append(makeRow(profile)));
+    table.append(head,body);
+    scroll.append(table);
+    grid.append(scroll);
   }
 
   function render() {
@@ -154,17 +282,10 @@
 
     let visible = profiles.filter(profile => {
       const searchable = [
-        profile.name,
-        profile.country,
-        profile.industry,
-        profile.source_of_wealth,
-        profile.organization,
-        profile.position,
-        ...(profile.companies || [])
+        profile.name,profile.country,profile.industry,profile.source_of_wealth,
+        profile.organization,profile.position,...(profile.companies || [])
       ].map(normalize).join(" ");
-
       const profileGender = profile.gender || "Not publicly disclosed";
-
       return (!term || searchable.includes(term)) &&
         (!selectedCountry || profile.country === selectedCountry) &&
         (!selectedIndustry || profile.industry === selectedIndustry) &&
@@ -172,64 +293,32 @@
     });
 
     if (sort?.value === "name") {
-      visible.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      visible.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
     } else if (sort?.value === "updated") {
-      visible.sort((a, b) => String(b.reviewed_at || "").localeCompare(String(a.reviewed_at || "")));
+      visible.sort((a,b)=>String(b.reviewed_at || "").localeCompare(String(a.reviewed_at || "")));
     } else {
-      visible.sort((a, b) =>
+      visible.sort((a,b)=>
         ((a.rank_scope === "Global" ? 0 : 1) - (b.rank_scope === "Global" ? 0 : 1)) ||
         ((Number(a.rank_global_2026 ?? a.rank_india_2026) || 999999) -
          (Number(b.rank_global_2026 ?? b.rank_india_2026) || 999999))
       );
     }
 
-    const indiaCount = profiles.filter(profile => profile.rank_scope === "India").length;
-    const worldCount = profiles.filter(profile => profile.rank_scope === "Global").length;
-    count.textContent = visible.length + " shown · " +
-      profiles.length + "/200 published (India " + indiaCount +
-      "/100 · World " + worldCount + "/100)";
-
-    const hasFilters = Boolean(
-      term || selectedCountry || selectedIndustry || selectedGender ||
-      (sort && sort.value !== "rank")
-    );
-
-    clear.classList.toggle("visible", hasFilters);
-    grid.replaceChildren();
-
-    if (!visible.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-
-      const icon = document.createElement("span");
-      icon.className = "empty-icon";
-      icon.textContent = "✦";
-
-      const heading = document.createElement("h3");
-      heading.textContent = profiles.length ? "No matching profiles." : "Research is underway.";
-
-      const paragraph = document.createElement("p");
-      paragraph.textContent = profiles.length
-        ? "Try another search or clear the filters."
-        : "Profiles will appear after their identity, photographs and public-source facts have been reviewed.";
-
-      const link = document.createElement("a");
-      link.className = "text-link";
-      link.href = "./methodology.html";
-      link.textContent = "How our research works →";
-
-      empty.append(icon, heading, paragraph, link);
-      grid.append(empty);
-    } else {
-      visible.forEach(profile => grid.append(makeCard(profile)));
-    }
+    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India").length;
+    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global").length;
+    count.textContent = visible.length + " shown · " + profiles.length +
+      "/200 published (India " + indiaCount + "/100 · World " + worldCount + "/100)";
+    const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender ||
+      (sort && sort.value !== "rank"));
+    clear.classList.toggle("visible",hasFilters);
+    renderTable(visible);
   }
 
-  [search, country, industry, gender, sort].forEach(control => {
-    if (control) control.addEventListener("input", render);
+  [search,country,industry,gender,sort].forEach(control=>{
+    if (control) control.addEventListener("input",render);
   });
 
-  if (clear) clear.addEventListener("click", () => {
+  if (clear) clear.addEventListener("click",()=>{
     if (search) search.value = "";
     if (country) country.value = "";
     if (industry) industry.value = "";
@@ -238,24 +327,32 @@
     render();
   });
 
-  fetch("./data/billionaires.json", { cache: "no-store" })
-    .then(response => {
+  fetch("./data/billionaires.json",{cache:"no-store"})
+    .then(response=>{
       if (!response.ok) throw new Error("Directory data unavailable");
       return response.json();
     })
-    .then(data => {
-      profiles = Array.isArray(data) ? capProfiles(data) : [];
-
-      fill(country, unique("country"), "All countries");
-      fill(industry, unique("industry"), "All industries");
-
+    .then(data=>{
+      profiles = Array.isArray(data) ? data.filter(profile=>
+        profile && profile.status === "published" && profile.name &&
+        (profile.rank_scope === "India" || profile.rank_scope === "Global")
+      ) : [];
+      profiles.sort((a,b)=>{
+        const rankA = Number(a.rank_scope === "Global" ? a.rank_global_2026 : a.rank_india_2026) || 999999;
+        const rankB = Number(b.rank_scope === "Global" ? b.rank_global_2026 : b.rank_india_2026) || 999999;
+        return (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) || rankA-rankB;
+      });
+      const india = profiles.filter(p=>p.rank_scope==="India").slice(0,100);
+      const world = profiles.filter(p=>p.rank_scope==="Global").slice(0,100);
+      profiles = [...world,...india];
+      fill(country,unique("country"),"All countries");
+      fill(industry,unique("industry"),"All industries");
       const genderOptions = unique("gender");
       genderOptions.push("Not publicly disclosed");
-      fill(gender, [...new Set(genderOptions)], "All genders");
-
+      fill(gender,[...new Set(genderOptions)],"All genders");
       render();
     })
-    .catch(() => {
+    .catch(()=>{
       count.textContent = "Directory unavailable";
       grid.textContent = "The directory could not be loaded. Please refresh and try again.";
     });
