@@ -424,11 +424,16 @@
   function renderSecFilingMonitor(profile) {
     if (document.getElementById("profile-sec-filings")) return;
 
-    fetch("./data/sec-filings.json", { cache: "no-store" })
+    const workerEndpoint = "https://richlist-sec-filings.avnishahirwar.workers.dev/v1/sec-filings";
+    const staticEndpoint = "./data/sec-filings.json";
+    const fetchJson = url => fetch(url, { cache: "no-store" })
       .then(response => {
-        if (!response.ok) throw new Error("SEC filing monitor unavailable");
+        if (!response.ok) throw new Error("Filing data unavailable");
         return response.json();
-      })
+      });
+
+    fetchJson(workerEndpoint)
+      .catch(() => fetchJson(staticEndpoint))
       .then(data => {
         if (data.status !== "active" || !Array.isArray(data.companies)) return;
         const matches = data.companies.filter(company =>
@@ -460,9 +465,8 @@
           const list = make("ol", "source-list sec-filing-list");
           company.filings.slice(0, 8).forEach(filing => {
             const item = make("li", "source-item");
-            const filed = filing.filed_at || "Date unavailable";
             const link = make("a", "source-link",
-              (filing.form || "SEC filing") + " · " + filed);
+              (filing.form || "SEC filing") + " · " + (filing.filed_at || "Date unavailable"));
             const href = safeHttps(filing.source_url);
             if (href) {
               link.href = href;
