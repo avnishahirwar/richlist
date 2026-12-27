@@ -111,9 +111,11 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   panel.setAttribute("aria-labelledby", "person-updates-title");
 
   const heading = make("div", "person-updates-heading");
+  const feedTitle = make("h2", "detail-heading", copyText(locale, "title"));
+  feedTitle.id = "person-updates-title";
   heading.append(
     make("div", "eyebrow", copyText(locale, "eyebrow")),
-    make("h2", "detail-heading", copyText(locale, "title")),
+    feedTitle,
     make("p", "profile-meta", copyText(locale, "subtitle"))
   );
 
@@ -164,7 +166,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
     browserEnabled: false
   };
 
-  function addPreference(key, label, disabled = false) {
+  function addPreference(key, label, disabled = true) {
     const row = make("label", "person-alert-option");
     const input = document.createElement("input");
     input.type = "checkbox";
@@ -187,7 +189,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
         }
       }
       preferences[key] = input.checked;
-      await savePreferences();
+      await persistOnChange();
     });
     const text = make("span", "", label);
     row.append(input, text);
@@ -405,6 +407,9 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
         Object.assign(preferences, data.preferences || {});
       }
 
+      newsInput.disabled = false;
+      eventsInput.disabled = false;
+      browserInput.disabled = false;
       newsInput.checked = preferences.newsEnabled;
       eventsInput.checked = preferences.eventsEnabled;
       browserInput.checked = preferences.browserEnabled;
@@ -421,10 +426,6 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   newsInput = addPreference("newsEnabled", copyText(locale, "newsAlerts"));
   eventsInput = addPreference("eventsEnabled", copyText(locale, "eventAlerts"));
   browserInput = addPreference("browserEnabled", copyText(locale, "browserAlerts"));
-  newsInput.addEventListener("change", persistOnChange);
-  eventsInput.addEventListener("change", persistOnChange);
-  browserInput.addEventListener("change", persistOnChange);
-
   refreshUpdates();
   setupFollowingPreferences();
 }
