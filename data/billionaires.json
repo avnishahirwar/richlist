@@ -7686,15 +7686,11 @@
         "url": "https://www.forbes.com/profile/jacqueline-mars/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "Jacqueline Mars — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/jacqueline-mars/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       },
       {
         "title": "Our History — Mars, Incorporated",
@@ -7786,15 +7782,11 @@
         "url": "https://www.forbes.com/profile/john-mars/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "John Mars — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/john-mars/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       },
       {
         "title": "Our History — Mars, Incorporated",
@@ -7889,15 +7881,11 @@
         "url": "https://www.forbes.com/profile/lukas-walton/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "Lukas Walton — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/lukas-walton/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       },
       {
         "title": "Lukas Walton — Executive Chairman & Founder",
@@ -8062,15 +8050,11 @@
         "url": "https://www.forbes.com/profile/mark-mateschitz/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "Mark Mateschitz — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/mark-mateschitz/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       }
     ],
     "regional_rankings": {},
@@ -8239,15 +8223,11 @@
         "url": "https://www.forbes.com/profile/eduardo-saverin/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "Eduardo Saverin — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/eduardo-saverin/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       },
       {
         "title": "Eduardo Saverin — B Capital Team",
@@ -8418,15 +8398,11 @@
         "url": "https://www.forbes.com/profile/ma-huateng/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
-      },
-      {
-        "title": "Ma Huateng — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://www.forbes.com/profile/ma-huateng/",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ]
       },
       {
         "title": "Our Team — Ma Huateng (Pony Ma)",
