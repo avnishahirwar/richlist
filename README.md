@@ -7,20 +7,20 @@ Global billionaire intelligence platform covering public profiles, wealth origin
 - Production hostname: `https://richlist.pages.dev` on Cloudflare Pages.
 - Membership and follow database: Cloudflare D1, binding `RICHDB`.
 - Server-side API: Cloudflare Pages Functions under `functions/api/`.
-- Authentication: Supabase Auth (email/password, passwordless email when custom SMTP is configured, and enabled social OAuth providers).
+- Authentication: Supabase Auth (email/password, passwordless email when custom SMTP is configured, and social OAuth providers enabled by the owner).
 - Payments: Razorpay Subscriptions. Card/UPI mandate credentials are not stored by RICHLIST.
 
 GitHub Pages deployment is disabled. This is a free-tier-friendly web application with server-side functions and paid membership, so Cloudflare Pages is the production host.
 
 ## Authentication
-Available providers are read from the Supabase project's enabled provider configuration. The UI shows only enabled providers as active buttons; the remaining supported options are marked as requiring setup. OAuth providers need their own developer application credentials and redirect configuration. Public email signup and magic links require a custom SMTP sender. SMS authentication is not enabled because third-party SMS delivery may be chargeable.
+Available providers are read from the Supabase project's enabled provider configuration. The UI shows only enabled providers as active buttons; the remaining supported options are marked as requiring setup. OAuth providers need their own developer application credentials and redirect configuration. Public email signup and magic links require a custom SMTP sender. Set the Cloudflare Pages variable `PUBLIC_EMAIL_AUTH_ENABLED=true` only after SMTP has been configured and tested. SMS authentication is not enabled because third-party SMS delivery may be chargeable.
 
 ## One paid membership
 - Single plan only: ₹999 INR per month.
 - Razorpay recurring subscription, cancellation requested at the end of the paid cycle.
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
 - No other paid plan, annual plan or discount is added without the owner's explicit decision.
-- Checkout remains disabled until Google/Supabase auth, Razorpay plan and secrets, legal disclosures and real Premium modules are complete and tested.
+- Checkout remains disabled until at least one Supabase OAuth provider is configured, the Razorpay plan and secrets are configured, legal disclosures are complete, and real Premium modules are built and tested.
 
 ## Follow / share
 - Users can follow and unfollow a public billionaire profile using a free RICHLIST account.
@@ -33,7 +33,7 @@ Profiles include role, organisation, gender, date of birth, country, public busi
 Only use portrait images with documented permission or a suitable licence. Record credit, licence and source in the data file. Do not use unlicensed editorial photography.
 
 ## Research source handling
-Public wealth rankings are research leads, not a licence to copy a publisher's compiled list or articles. RICHLIST independently verifies public business facts and estimates, records valuation dates and wealth scope, and avoids replicating third-party list design or proprietary editorial copy. A family-linked wealth estimate is never described as the personal liquid wealth of one family member. Source references are factual attribution, not sponsorship, endorsement or promotion.
+Public wealth rankings are research leads, not a licence to copy a publisher's compiled list or articles. RICHLIST independently verifies public business facts and estimates, records valuation dates and wealth scope, and avoids replicating third-party list design or proprietary editorial copy. A historical October 2025 wealth-list source was used as a limited cross-check; no source's full compilation, photos, layout or promotional material is reproduced. A family-linked wealth estimate is never described as the personal liquid wealth of one family member. Source references are factual attribution, not sponsorship, endorsement or promotion.
 
 ## AdSense strategy
 - Keep original, useful public profiles, company explainers, methodology and wealth stories accessible without membership.
