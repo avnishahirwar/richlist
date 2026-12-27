@@ -13,6 +13,7 @@
   const removeListButton = $("watchlist-delete");
   let research = null;
   let watchlists = [];
+  let profilesBySlug = new Map();
 
   async function api(url, options = {}) {
     const response = await fetch(url, {
@@ -56,6 +57,58 @@
     return links;
   }
 
+  async function loadProfilesBySlug() {
+    let profiles = null;
+    try {
+      const response = await fetch("/api/intelligence/people?limit=500", {
+        cache: "force-cache",
+        headers: { accept: "application/json" }
+      });
+      if (response.ok) profiles = (await response.json()).data;
+    } catch {}
+    if (!Array.isArray(profiles)) {
+      try {
+        const response = await fetch("./data/billionaires.json", {
+          cache: "force-cache",
+          headers: { accept: "application/json" }
+        });
+        if (response.ok) profiles = await response.json();
+      } catch {}
+    }
+    return new Map((Array.isArray(profiles) ? profiles : [])
+      .filter(profile => profile && profile.slug)
+      .map(profile => [profile.slug, profile]));
+  }
+
+  function personIdentity(slug, name, className = "research-person-identity") {
+    const host = el("div", null, className);
+    const profile = profilesBySlug.get(slug);
+    const image = profile?.image;
+    if (image && /^https:\/\//i.test(image.url || "")) {
+      const portrait = document.createElement("img");
+      portrait.className = "research-person-photo";
+      portrait.src = image.url;
+      portrait.alt = image.alt || name + " portrait";
+      portrait.loading = "lazy";
+      portrait.decoding = "async";
+      portrait.referrerPolicy = "no-referrer";
+      portrait.title = [image.credit, image.license].filter(Boolean).join(" · ");
+      if (image.license_url) portrait.dataset.licenseUrl = image.license_url;
+      if (image.source_url) portrait.dataset.sourceUrl = image.source_url;
+      host.append(portrait);
+    } else {
+      const initials = String(name || "R").split(/\\s+/).slice(0, 2)
+        .map(part => part[0] || "").join("").toUpperCase();
+      const fallback = el("span", initials, "research-person-photo research-person-photo-placeholder");
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", name + " — portrait not yet available from a verified reusable source");
+      host.append(fallback);
+    }
+    host.append(el("strong", name));
+    return host;
+  }
+
+
   function escapeHtml(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -95,7 +148,9 @@
       if (showDossiers) {
       const card = el("article", null, "research-card");
       card.append(el("div", "RESEARCH DOSSIER", "eyebrow"));
-      card.append(el("h3", dossier.name));
+      const dossierIdentity=personIdentity(dossier.slug,dossier.name,"research-person-identity research-dossier-identity");
+      dossierIdentity.querySelector("strong").className="research-person-name";
+      card.append(dossierIdentity);
       card.append(el("p", dossier.headline, "research-lede"));
       if (dossier.estimated_net_worth) {
         card.append(el("p", "Published estimate: " + (dossier.currency || "USD") + " " + dossier.estimated_net_worth + " · Valuation date: " + (dossier.valuation_date || "not stated") + ". Not liquid cash or annual income.", "profile-meta"));
@@ -144,7 +199,7 @@
       list.className = "ownership-relationship-list";
       (company.connections || []).forEach(connection => {
         const relation = el("section", null, "ownership-relationship");
-        relation.append(el("strong", connection.person_name));
+        relation.append(personIdentity(connection.person_slug,connection.person_name,"research-person-identity research-ownership-person"));
         relation.append(el("p", connection.relationship));
         relation.append(el("p", connection.reported_position + " · As of " + connection.as_of));
         relation.append(el("p", connection.interpretation));
@@ -196,7 +251,12 @@
       (research.companies || []).forEach(item => recordNames.set("company:" + item.slug, item.name));
       (data.items || []).forEach(item => {
         const row = el("div", null, "watchlist-item");
-        row.append(el("span", recordNames.get(item.item_type + ":" + item.item_slug) || item.item_slug));
+        const recordName=recordNames.get(item.item_type + ":" + item.item_slug) || item.item_slug;
+        if(item.item_type==="billionaire"){
+          row.append(personIdentity(item.item_slug,recordName,"research-person-identity research-watchlist-person"));
+        }else{
+          row.append(el("span",recordName));
+        }
         row.append(el("small", item.note || item.item_type));
         const remove = el("button", "Remove");
         remove.type = "button";
@@ -286,7 +346,12 @@
       const ready = new Set((access.modules || []).filter(item => item.status === "available").map(item => item.id));
 
       if (ready.has("dossiers") || ready.has("ownership") || ready.has("reports")) {
-        research = await api("/api/premium/research");
+        const [researchData,profileMap]=await Promise.all([
+          api("/api/premium/research"),
+          loadProfilesBySlug()
+        ]);
+        research = researchData;
+        profilesBySlug = profileMap;
         const records = $("watchlist-record");
         (research.dossiers || []).forEach(item => {
           const option = document.createElement("option");
