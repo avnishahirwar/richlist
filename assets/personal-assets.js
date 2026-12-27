@@ -49,3 +49,24 @@ export function getArchivedPersonalAssets(assets) {
     ["sold","destroyed","written_off","scrapped"].includes(asset.lifecycle_status)
   );
 }
+
+/**
+ * The public profile API is backed by immutable D1 releases. Personal asset
+ * lifecycle edits are also published in the Pages JSON dataset so they can
+ * be reflected without exposing or depending on a Cloudflare API secret in
+ * GitHub Actions. Only this dedicated field is overlaid; all other profile
+ * fields continue to come from the first-party API.
+ */
+export function mergePersonalAssetsFromLocal(apiRecords, localRecords) {
+  if (!Array.isArray(apiRecords)) return Array.isArray(localRecords) ? localRecords : [];
+  if (!Array.isArray(localRecords)) return apiRecords;
+  const localBySlug = new Map(
+    localRecords.filter(item => item && typeof item.slug === "string").map(item => [item.slug, item])
+  );
+  return apiRecords.map(record => {
+    if (!record || typeof record.slug !== "string") return record;
+    const local = localBySlug.get(record.slug);
+    if (!local || !Array.isArray(local.personal_assets)) return record;
+    return { ...record, personal_assets: local.personal_assets };
+  });
+}
