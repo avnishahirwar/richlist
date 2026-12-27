@@ -1,0 +1,51 @@
+name: Refresh RICHLIST SEO metadata
+
+on:
+  push:
+    branches:
+      - feature/site-wide-seo-metadata
+    paths:
+      - "scripts/optimize-seo-metadata.js"
+      - "scripts/create-seo-social-card.js"
+      - ".github/workflows/seo-metadata-refresh.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: richlist-seo-metadata
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SEO feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install free social image tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+      - name: Generate first-party social preview image
+        run: node scripts/create-seo-social-card.js
+      - name: Generate page-specific SEO metadata and image sitemap
+        run: node scripts/optimize-seo-metadata.js
+      - name: Commit SEO metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo
+          if git diff --cached --quiet; then
+            echo "No SEO metadata changes required." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Add page-specific SEO and image metadata"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

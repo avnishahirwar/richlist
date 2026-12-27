@@ -1,0 +1,408 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const ORIGIN = "https://richlist.pages.dev";
+const DEFAULT_IMAGE = ORIGIN + "/assets/seo/richlist-social-card.png";
+const TODAY = new Date().toISOString().slice(0, 10);
+
+function walk(dir) {
+  const files = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...walk(full));
+    else if (entry.isFile()) files.push(full);
+  }
+  return files;
+}
+
+function decode(value) {
+  return String(value || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function stripHtml(value) {
+  return decode(String(value || "").replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")).trim();
+}
+
+function cleanSnippet(value, max = 160) {
+  const valueText = stripHtml(value).replace(/\s+/g, " ").trim();
+  if (valueText.length <= max) return valueText;
+  const clipped = valueText.slice(0, max - 1);
+  const boundary = clipped.lastIndexOf(" ");
+  return (boundary > max * 0.62 ? clipped.slice(0, boundary) : clipped).trim() + "…";
+}
+
+function getAttr(tag, name) {
+  const re = new RegExp("\\b" + name + "\\s*=\\s*(['\"])([\\s\\S]*?)\\1", "i");
+  const match = tag.match(re);
+  return match ? decode(match[2]) : null;
+}
+
+function setAttr(tag, name, value) {
+  const escaped = escapeHtml(value);
+  const re = new RegExp("(\\b" + name + "\\s*=\\s*)(['\"])([\\s\\S]*?)\\2", "i");
+  if (re.test(tag)) return tag.replace(re, "$1\"" + escaped + "\"");
+  return tag.replace(/\/?>$/, end => " " + name + "=\"" + escaped + "\"" + end);
+}
+
+function upsertMeta(html, attribute, key, value) {
+  let kept = false;
+  const re = /<meta\b[^>]*>/gi;
+  const updated = html.replace(re, tag => {
+    const found = getAttr(tag, attribute);
+    if (!found || found.toLowerCase() !== key.toLowerCase()) return tag;
+    if (kept) return "";
+    kept = true;
+    return setAttr(tag, "content", value);
+  });
+  if (kept) return updated;
+  return insertHead(html, '<meta ' + attribute + '="' + escapeHtml(key) + '" content="' + escapeHtml(value) + '">');
+}
+
+function upsertLink(html, matchAttrs, setAttrs) {
+  let kept = false;
+  const re = /<link\b[^>]*>/gi;
+  const updated = html.replace(re, tag => {
+    const matches = Object.entries(matchAttrs).every(([name, value]) => {
+      const found = getAttr(tag, name);
+      return found && found.toLowerCase() === value.toLowerCase();
+    });
+    if (!matches) return tag;
+    if (kept) return "";
+    kept = true;
+    let next = tag;
+    for (const [name, value] of Object.entries(setAttrs)) next = setAttr(next, name, value);
+    return next;
+  });
+  if (kept) return updated;
+  const props = Object.entries({ ...matchAttrs, ...setAttrs })
+    .map(([key, value]) => key + '="' + escapeHtml(value) + '"').join(" ");
+  return insertHead(html, "<link " + props + ">");
+}
+
+function insertHead(html, tag) {
+  if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, tag + "</head>");
+  return tag + html;
+}
+
+function extractMeta(html, name) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)];
+  const tag = tags.find(match => {
+    const found = getAttr(match[0], "name");
+    return found && found.toLowerCase() === name.toLowerCase();
+  });
+  return tag ? getAttr(tag[0], "content") : "";
+}
+
+function extractProperty(html, property) {
+  const tags = [...html.matchAll(/<meta\b[^>]*>/gi)];
+  const tag = tags.find(match => {
+    const found = getAttr(match[0], "property");
+    return found && found.toLowerCase() === property.toLowerCase();
+  });
+  return tag ? getAttr(tag[0], "content") : "";
+}
+
+function extractTitle(html) {
+  const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return match ? stripHtml(match[1]) : "";
+}
+
+function extractH1(html) {
+  const match = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+  return match ? stripHtml(match[1]) : "";
+}
+
+function personForPath(relative) {
+  const slug = relative.replace(/^hi\//, "").replace(/\.html$/i, "");
+  return peopleBySlug.get(slug) || null;
+}
+
+const specialKeywords = {
+  "index.html": ["billionaire intelligence platform", "world billionaires", "Indian billionaires", "business ownership research"],
+  "hi/index.html": ["दुनिया के सबसे अमीर लोग", "भारत के अरबपति", "धनाढ्य कारोबारियों की सूची", "संपत्ति और कारोबार"],
+  "global-top-100.html": ["top 100 richest people in the world", "world billionaires list", "global wealth rankings", "richest people net worth"],
+  "hi/global-top-100.html": ["दुनिया के 100 सबसे अमीर लोग", "विश्व के अरबपति", "दुनिया की संपत्ति रैंकिंग", "सबसे अमीर कारोबारी"],
+  "india-top-100.html": ["top 100 richest people in India", "Indian billionaires list", "India wealth rankings", "richest Indian business people"],
+  "hi/india-top-100.html": ["भारत के 100 सबसे अमीर लोग", "भारतीय अरबपति सूची", "भारत की संपत्ति रैंकिंग", "भारतीय कारोबारी"],
+  "madhya-pradesh-top-100.html": ["richest people in Madhya Pradesh", "Madhya Pradesh business leaders", "MP wealth rankings", "Madhya Pradesh billionaires"],
+  "hi/madhya-pradesh-top-100.html": ["मध्य प्रदेश के सबसे अमीर लोग", "मध्य प्रदेश के उद्योगपति", "MP कारोबारी सूची", "मध्य प्रदेश धन-संपत्ति"],
+  "bhopal-top-100.html": ["richest people in Bhopal", "Bhopal business leaders", "Bhopal wealth rankings", "Bhopal industrialists"],
+  "hi/bhopal-top-100.html": ["भोपाल के सबसे अमीर लोग", "भोपाल के उद्योगपति", "भोपाल कारोबारी सूची", "भोपाल धन-संपत्ति"],
+  "countries.html": ["richest person in each country", "richest people by country", "195 country wealth directory", "country billionaire profiles"],
+  "hi/countries.html": ["195 देशों में सबसे अमीर व्यक्ति", "देशवार अमीर लोगों की सूची", "दुनिया की धन-संपत्ति निर्देशिका", "देशवार अरबपति"],
+  "today.html": ["daily billionaire wealth changes", "billionaire wealth gains and losses", "today richest people", "daily wealth dashboard"],
+  "hi/today.html": ["आज की धन-संपत्ति में बदलाव", "अमीर लोगों की दैनिक संपत्ति", "धन-संपत्ति लाभ और नुकसान", "आज के सबसे अमीर लोग"],
+  "compare.html": ["net worth comparison", "personal wealth comparison report", "compare net worth with billionaires", "wealth comparison tool"],
+  "hi/compare.html": ["संपत्ति तुलना रिपोर्ट", "नेट वर्थ तुलना", "अरबपतियों से संपत्ति की तुलना", "व्यक्तिगत संपत्ति रिपोर्ट"],
+  "about.html": ["about RICHLIST", "billionaire research platform", "wealth intelligence methodology", "business ownership research"],
+  "methodology.html": ["billionaire wealth methodology", "net worth estimate sources", "wealth valuation methodology", "RICHLIST research standards"],
+  "editorial-policy.html": ["RICHLIST editorial policy", "wealth research sources", "profile corrections policy", "billionaire data verification"],
+  "contact.html": ["contact RICHLIST", "billionaire profile corrections", "source submissions", "editorial enquiries"],
+  "privacy.html": ["RICHLIST privacy policy", "account data privacy", "personal information practices", "website privacy"],
+  "terms.html": ["RICHLIST terms of use", "public research terms", "website use policy", "Premium service terms"],
+  "refund-cancellation.html": ["RICHLIST refund policy", "Premium cancellation policy", "subscription refund information", "membership cancellation"],
+  "technical-analysis.html": ["company technical analysis", "market technical analysis", "RICHLIST Premium research", "stock market analysis"],
+  "hi/technical-analysis.html": ["कंपनी टेक्निकल एनालिसिस", "शेयर बाजार विश्लेषण", "RICHLIST Premium रिसर्च", "मार्केट एनालिसिस"]
+};
+
+const pageDescriptions = {
+  "404.html": "The requested RICHLIST page could not be found. Return to the homepage or browse the world, India and regional wealth directories.",
+  "index.html": "Explore global and Indian billionaires, dated wealth estimates, business profiles and ownership links in RICHLIST's source-led intelligence directory.",
+  "hi/index.html": "दुनिया और भारत के धनाढ्य लोगों की स्रोत-आधारित प्रोफ़ाइल, तारीख सहित संपत्ति अनुमान, कारोबार और कंपनी संबंध RICHLIST पर देखें।",
+  "about.html": "Learn how RICHLIST researches public billionaire profiles, dated wealth estimates, business histories, company ownership and source-backed claims.",
+  "contact.html": "Contact RICHLIST about public profile corrections, source submissions, image attribution, editorial questions and website-related enquiries.",
+  "methodology.html": "Read how RICHLIST distinguishes net-worth estimates, source of wealth and disclosed income, and how it dates, checks and cites public data.",
+  "editorial-policy.html": "Review RICHLIST's editorial standards for source selection, fact checking, image rights, corrections, estimates and publication decisions.",
+  "privacy.html": "Read how RICHLIST handles website visits, account information, sign-in data, privacy requests and personal information.",
+  "terms.html": "Review the terms that govern use of RICHLIST public research, profile content, comparison tools and any future Premium features.",
+  "refund-cancellation.html": "Read RICHLIST's published rules for Premium cancellations, refunds, billing questions and subscription-related requests.",
+  "today.html": "Track dated wealth gains and losses and the leading rich person across the World, India, Madhya Pradesh and Bhopal on RICHLIST.",
+  "hi/today.html": "RICHLIST पर दुनिया, भारत, मध्य प्रदेश और भोपाल के धनाढ्य लोगों के तारीख सहित संपत्ति बदलाव, लाभ, नुकसान और क्षेत्रीय नेतृत्व देखें।",
+  "membership.html": "Review RICHLIST membership information, account access and the current availability of free and planned Premium research features.",
+  "premium.html": "Explore the RICHLIST Premium research workspace and see which advanced billionaire, company and ownership intelligence features are currently available.",
+  "account.html": "Manage your RICHLIST account and view account-related sign-in and profile settings.",
+  "admin.html": "RICHLIST's private editorial administration workspace for authorised content review and publishing tasks.",
+  "profile.html": "View the RICHLIST public profile page for a selected account, where account access and public information are available.",
+  "technical-analysis.html": "Technical company and market analysis is a planned RICHLIST Premium feature. Public billionaire profiles and free comparison reports remain available.",
+  "hi/technical-analysis.html": "RICHLIST Premium में कंपनी और बाजार का टेक्निकल एनालिसिस प्रस्तावित सुविधा है। सार्वजनिक अरबपति प्रोफ़ाइल और निःशुल्क तुलना रिपोर्ट उपलब्ध हैं।"
+};
+
+function focusKeywords(relative, title, h1, person, isHindi) {
+  if (specialKeywords[relative]) return specialKeywords[relative];
+  if (person) {
+    const name = isHindi && person.name_hi ? person.name_hi : person.name;
+    const organization = person.organization || (person.companies || []).slice(0, 2).join(" ");
+    if (isHindi) return [name + " की संपत्ति", name + " का कारोबार", name + " की प्रोफ़ाइल", organization || "भारतीय धनाढ्य कारोबारी"];
+    return [name + " net worth", name + " business profile", organization || "billionaire business profile", "dated wealth estimate"];
+  }
+  const base = (h1 || title).replace(/[|—–•:]+/g, " ").replace(/\s+/g, " ").trim();
+  if (isHindi) return [base, base + " सूची", "धन-संपत्ति जानकारी", "RICHLIST हिन्दी"];
+  return [base || "RICHLIST wealth intelligence", (base || title) + " RICHLIST", "billionaire intelligence", "business research"];
+}
+
+function isGenericDescription(text) {
+  const t = String(text || "").toLowerCase().trim();
+  return !t || t === "today" || t === "profile" ||
+    /public profile, business, wealth source and available estimate/.test(t) ||
+    /public profile of .*wealth, business, and source of wealth/.test(t) || t.length < 82;
+}
+
+function extractBodyDescription(html) {
+  const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [])[1] || html;
+  const paragraphs = [...main.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map(match => stripHtml(match[1]))
+    .filter(text => text.length > 45 && !/followers|advertisement|ad placement|share profile|follow/i.test(text));
+  if (paragraphs.length) return paragraphs.slice(0, 2).join(" ");
+  return stripHtml((main.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i) || [])[1] || "");
+}
+
+function canonicalFor(relative, current, noindex, person) {
+  if (current) return current;
+  if (noindex) return "";
+  if (person) return ORIGIN + (relative.startsWith("hi/") ? "/hi/" : "/") + person.slug;
+  if (relative === "index.html") return ORIGIN + "/";
+  if (relative === "hi/index.html") return ORIGIN + "/hi/";
+  return ORIGIN + "/" + relative.replace(/\\/g, "/");
+}
+
+function updateImageTags(html, person) {
+  return html.replace(/<img\b[^>]*>/gi, tag => {
+    let updated = tag;
+    const alt = getAttr(tag, "alt");
+    if (person && person.image && alt !== null && (!alt.trim() || /portrait|profile photo/i.test(alt))) {
+      updated = setAttr(updated, "alt", person.image.alt || person.name + " portrait");
+    }
+    const nextAlt = getAttr(updated, "alt");
+    if (nextAlt && nextAlt.trim() && !getAttr(updated, "title")) updated = setAttr(updated, "title", nextAlt.trim());
+    return updated;
+  });
+}
+
+function escapeXml(value) {
+  return String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function addWebPageSchema(html, title, description, canonical, language, image, relative) {
+  if (/"@type"\s*:\s*"(WebPage|AboutPage|ContactPage)"/.test(html)) return html;
+  const type = relative === "about.html" ? "AboutPage" :
+    relative === "contact.html" ? "ContactPage" :
+    (relative.includes("top-100") || relative.includes("countries.html") ? "CollectionPage" : "WebPage");
+  const data = {
+    "@context": "https://schema.org",
+    "@type": type,
+    "name": title,
+    "description": description,
+    "url": canonical,
+    "inLanguage": language,
+    "isPartOf": { "@type": "WebSite", "name": "RICHLIST", "url": ORIGIN },
+    "publisher": { "@type": "Organization", "name": "RICHLIST", "url": ORIGIN },
+    "primaryImageOfPage": { "@type": "ImageObject", "url": image }
+  };
+  return insertHead(html, '<script type="application/ld+json" data-seo-webpage="true">' + JSON.stringify(data) + "</script>");
+}
+
+function pairPaths(relative, files) {
+  const english = relative.startsWith("hi/") ? relative.slice(3) : relative;
+  const hindi = relative.startsWith("hi/") ? relative : "hi/" + relative;
+  if (!files.has(english) || !files.has(hindi)) return null;
+  return { english, hindi };
+}
+
+const people = JSON.parse(fs.readFileSync(path.join(ROOT, "data/billionaires.json"), "utf8"));
+const peopleBySlug = new Map(people.map(person => [person.slug, person]));
+const htmlFiles = walk(ROOT).filter(file => file.toLowerCase().endsWith(".html"));
+const relativeFiles = htmlFiles.map(file => path.relative(ROOT, file).replace(/\\/g, "/"));
+const fileSet = new Set(relativeFiles);
+const processed = new Map();
+const manifest = {};
+const sitemapRows = [];
+let repairedDescriptions = 0;
+let repairedCanonicals = 0;
+
+for (const file of htmlFiles) {
+  const relative = path.relative(ROOT, file).replace(/\\/g, "/");
+  const isHindi = relative.startsWith("hi/");
+  const language = isHindi ? "hi-IN" : "en-IN";
+  const person = (() => {
+    const slug = relative.replace(/^hi\//, "").replace(/\.html$/i, "");
+    return peopleBySlug.get(slug) || null;
+  })();
+  let html = fs.readFileSync(file, "utf8");
+  const title = extractTitle(html) || extractH1(html) || "RICHLIST — Billionaire Intelligence";
+  const h1 = extractH1(html);
+  const noindex = relative === "404.html" || /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+  const oldDescription = extractMeta(html, "description");
+  let description = oldDescription;
+
+  if (person && (isGenericDescription(oldDescription) || (isHindi && oldDescription.length < 115))) {
+    description = (isHindi && person.summary_hi) ? person.summary_hi : person.summary;
+  }
+  if (!description || description.trim().length < 70 || description.trim().toLowerCase() === "today") {
+    description = pageDescriptions[relative] || extractBodyDescription(html) ||
+      title + " — public wealth intelligence, business context and source-linked research from RICHLIST.";
+  }
+  description = cleanSnippet(description, 160);
+  if (description !== oldDescription) repairedDescriptions++;
+
+  let finalTitle = title;
+  if (person && !isHindi) finalTitle = person.name + " Net Worth, Business & Profile | RICHLIST";
+  else if (person && isHindi) finalTitle = (person.name_hi || person.name) + " की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी";
+  if (finalTitle !== title) html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(finalTitle) + "</title>");
+
+  const existingCanonicalTag = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
+  const existingCanonical = existingCanonicalTag ? getAttr(existingCanonicalTag[0], "href") : "";
+  const canonical = canonicalFor(relative, existingCanonical, noindex, person);
+  if (canonical && canonical !== existingCanonical) repairedCanonicals++;
+
+  const keywords = focusKeywords(relative, finalTitle, h1, person, isHindi).filter(Boolean).slice(0, 5);
+  const focusKeyword = keywords[0];
+  const image = person && person.image && person.image.url ? person.image.url : DEFAULT_IMAGE;
+  const imageAlt = person && person.image ? person.image.alt : "RICHLIST — Global Billionaire Intelligence";
+  const urlValue = canonical || ORIGIN + "/" + relative;
+  const descriptionValue = description || pageDescriptions[relative] || "Source-led billionaire wealth and business research from RICHLIST.";
+
+  html = updateImageTags(html, person);
+  html = upsertMeta(html, "name", "description", descriptionValue);
+  html = upsertMeta(html, "name", "keywords", keywords.join(", "));
+  html = upsertMeta(html, "name", "robots", noindex ? (extractMeta(html, "robots") || "noindex,follow") : (extractMeta(html, "robots") || "index,follow"));
+  html = upsertMeta(html, "property", "og:title", finalTitle);
+  html = upsertMeta(html, "property", "og:description", descriptionValue);
+  html = upsertMeta(html, "property", "og:type", extractProperty(html, "og:type") || (person ? "profile" : "website"));
+  html = upsertMeta(html, "property", "og:site_name", "RICHLIST");
+  html = upsertMeta(html, "property", "og:locale", isHindi ? "hi_IN" : "en_IN");
+  html = upsertMeta(html, "property", "og:url", urlValue);
+  html = upsertMeta(html, "property", "og:image", image);
+  html = upsertMeta(html, "property", "og:image:alt", imageAlt);
+  html = upsertMeta(html, "property", "og:image:type", image.endsWith(".png") ? "image/png" : "image/webp");
+  html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
+  html = upsertMeta(html, "name", "twitter:title", finalTitle);
+  html = upsertMeta(html, "name", "twitter:description", descriptionValue);
+  html = upsertMeta(html, "name", "twitter:image", image);
+  html = upsertMeta(html, "name", "twitter:image:alt", imageAlt);
+  html = upsertMeta(html, "name", "author", "RICHLIST Editorial");
+  if (canonical) html = upsertLink(html, { rel: "canonical" }, { href: canonical });
+  html = upsertLink(html, { rel: "icon" }, { href: ORIGIN + "/assets/favicon.svg" });
+  html = addWebPageSchema(html, finalTitle, descriptionValue, urlValue, isHindi ? "hi" : "en", image, relative);
+
+  const pairs = pairPaths(relative, fileSet);
+  if (pairs && !noindex) {
+    const enHtml = fs.readFileSync(path.join(ROOT, pairs.english), "utf8");
+    const hiHtml = fs.readFileSync(path.join(ROOT, pairs.hindi), "utf8");
+    const enTag = enHtml.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
+    const hiTag = hiHtml.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
+    const enCanon = enTag ? getAttr(enTag[0], "href") : canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
+    const hiCanon = hiTag ? getAttr(hiTag[0], "href") : canonicalFor(pairs.hindi, "", false, peopleBySlug.get(pairs.hindi.replace(/^hi\//, "").replace(/\.html$/i, "")));
+    html = upsertLink(html, { rel: "alternate", hreflang: "en-IN" }, { href: enCanon });
+    html = upsertLink(html, { rel: "alternate", hreflang: "hi-IN" }, { href: hiCanon });
+    html = upsertLink(html, { rel: "alternate", hreflang: "x-default" }, { href: enCanon });
+  }
+
+  fs.writeFileSync(file, html);
+
+  const imageList = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => {
+    const tag = match[0];
+    return { src: getAttr(tag, "src") || "", alt: getAttr(tag, "alt") || "", title: getAttr(tag, "title") || getAttr(tag, "alt") || "" };
+  }).filter(item => item.src);
+
+  manifest[relative] = {
+    language: isHindi ? "hi" : "en",
+    title: finalTitle,
+    description: descriptionValue,
+    canonical: canonical || null,
+    robots: noindex ? (extractMeta(html, "robots") || "noindex,follow") : "index,follow",
+    focus_keyword: focusKeyword,
+    secondary_keywords: keywords.slice(1),
+    meta_keywords: keywords,
+    open_graph_image: image,
+    image_alt: imageAlt,
+    page_images: imageList
+  };
+
+  if (!noindex && canonical && relative !== "404.html") {
+    const xml = ["  <url>", "    <loc>" + escapeXml(canonical) + "</loc>", "    <lastmod>" + TODAY + "</lastmod>"];
+    for (const item of imageList) {
+      const imageUrl = item.src.startsWith("http") ? item.src : ORIGIN + (item.src.startsWith("/") ? item.src : "/" + item.src);
+      xml.push("    <image:image>");
+      xml.push("      <image:loc>" + escapeXml(imageUrl) + "</image:loc>");
+      if (item.title) xml.push("      <image:title>" + escapeXml(item.title) + "</image:title>");
+      if (item.alt) xml.push("      <image:caption>" + escapeXml(item.alt) + "</image:caption>");
+      xml.push("    </image:image>");
+    }
+    xml.push("  </url>");
+    sitemapRows.push(xml.join("\n"));
+  }
+}
+
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+  sitemapRows.join("\n"),
+  "</urlset>",
+  ""
+].join("\n");
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap);
+fs.writeFileSync(path.join(ROOT, "data/seo-page-metadata.json"), JSON.stringify({
+  generated_at: new Date().toISOString(),
+  source: "RICHLIST HTML and first-party billionaire profile records",
+  note: "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
+  pages: manifest
+}, null, 2) + "\n");
+
+console.log("RICHLIST SEO metadata refreshed.");
+console.log("HTML pages: " + htmlFiles.length);
+console.log("Description updates: " + repairedDescriptions);
+console.log("Canonical URLs added: " + repairedCanonicals);
+console.log("Indexable sitemap URLs: " + sitemapRows.length);
+console.log("Page keyword records: " + Object.keys(manifest).length);
