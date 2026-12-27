@@ -465,7 +465,7 @@
   function renderSecFilingMonitor(profile) {
     if (document.getElementById("profile-sec-filings")) return;
 
-    const workerEndpoint = "https://richlist-sec-filings.avnishahirwar.workers.dev/v1/sec-filings";
+    const firstPartyEndpoint = "/api/intelligence/sec-filings";
     const staticEndpoint = rootPrefix + "data/sec-filings.json";
     const fetchJson = url => fetch(url, { cache: "no-store" })
       .then(response => {
@@ -473,7 +473,8 @@
         return response.json();
       });
 
-    fetchJson(workerEndpoint)
+    fetchJson(firstPartyEndpoint)
+      .then(payload => payload.data || payload)
       .catch(() => fetchJson(staticEndpoint))
       .then(data => {
         if (data.status !== "active" || !Array.isArray(data.companies)) return;
@@ -758,11 +759,21 @@
     loadFollowState();
   }
 
-  ensureAgeHelper().then(() => fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }))
-    .then(response => {
+  async function loadProfileRecords() {
+    try {
+      const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
+      if (!response.ok) throw new Error("First-party profile API unavailable");
+      const payload = await response.json();
+      if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+      return payload.data;
+    } catch {
+      const response = await fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Profile data could not be loaded.");
       return response.json();
-    })
+    }
+  }
+
+  ensureAgeHelper().then(loadProfileRecords)
     .then(records => {
       const profile = records.find(item => item && item.slug === slug && item.status === "published");
       if (!profile) {

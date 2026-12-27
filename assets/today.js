@@ -222,17 +222,22 @@ async function loadDashboard() {
   if (button) { button.disabled = true; button.textContent = HINDI ? "लोड हो रहा है…" : "Loading…"; }
   refreshTimeText();
   try {
-    const [profileResponse, snapshotResponse] = await Promise.all([
-      fetch("/data/billionaires.json", {
-        cache: "no-store", headers: { accept: "application/json" }
-      }),
-      fetch("/data/today-movers.json", {
-        cache: "no-store", headers: { accept: "application/json" }
-      })
+    async function loadDataset(apiUrl, fallbackUrl) {
+      try {
+        const response = await fetch(apiUrl, { cache: "no-store", headers: { accept: "application/json" } });
+        if (!response.ok) throw new Error("First-party data API unavailable");
+        const payload = await response.json();
+        return payload.data ?? payload;
+      } catch {
+        const response = await fetch(fallbackUrl, { cache: "no-store", headers: { accept: "application/json" } });
+        if (!response.ok) throw new Error("Static data fallback unavailable");
+        return response.json();
+      }
+    }
+    const [profiles, snapshot] = await Promise.all([
+      loadDataset("/api/intelligence/people?limit=500", "/data/billionaires.json"),
+      loadDataset("/api/intelligence/today", "/data/today-movers.json")
     ]);
-    if (!profileResponse.ok) throw new Error("Profile dataset request failed: " + profileResponse.status);
-    if (!snapshotResponse.ok) throw new Error("Daily snapshot request failed: " + snapshotResponse.status);
-    const [profiles, snapshot] = await Promise.all([profileResponse.json(), snapshotResponse.json()]);
     if (!Array.isArray(profiles) || !snapshot?.regions) throw new Error("Invalid dashboard data.");
     renderDashboard(profiles, snapshot);
   } catch {

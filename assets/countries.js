@@ -166,9 +166,15 @@ function render(){
 }
 async function init(){
  try{
-  const response=await fetch("/data/countries-195.json",{cache:"no-store",headers:{accept:"application/json"}});
-  if(!response.ok)throw new Error("Country dataset HTTP "+response.status);
-  dataset=await response.json();
+  try {
+   const apiResponse=await fetch("/api/intelligence/countries?limit=500",{cache:"no-store",headers:{accept:"application/json"}});
+   if(apiResponse.ok) dataset=await apiResponse.json();
+  } catch {}
+  if(!dataset||!Array.isArray(dataset.countries)||dataset.countries.length!==195){
+   const response=await fetch("/data/countries-195.json",{cache:"no-store",headers:{accept:"application/json"}});
+   if(!response.ok)throw new Error("Country dataset HTTP "+response.status);
+   dataset=await response.json();
+  }
   if(!Array.isArray(dataset.countries)||dataset.countries.length!==195)throw new Error("Country dataset must contain 195 countries");
   localizedNames=HINDI?new Intl.DisplayNames(["hi"],{type:"region"}):null;
   const covered=dataset.countries.filter(x=>x.record).length;

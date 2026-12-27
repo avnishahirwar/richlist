@@ -346,11 +346,21 @@
     render();
   });
 
-  fetch("./data/billionaires.json",{cache:"no-store"})
-    .then(response=>{
+  async function loadPublishedProfiles() {
+    try {
+      const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
+      if (!response.ok) throw new Error("First-party profile API unavailable");
+      const payload = await response.json();
+      if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+      return payload.data;
+    } catch {
+      const response = await fetch("./data/billionaires.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Directory data unavailable");
       return response.json();
-    })
+    }
+  }
+
+  loadPublishedProfiles()
     .then(data=>{
       profiles = Array.isArray(data) ? data.filter(profile=>
         profile && profile.status === "published" && profile.name &&
