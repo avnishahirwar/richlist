@@ -183,6 +183,15 @@
     })[character]);
   }
 
+  function safeHttpsUrl(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
   function formatAmount(value, currency) {
     const prefix = currency === "INR" ? "₹" : "$";
     const unit = currency === "INR"
@@ -201,7 +210,11 @@
         '<p><b>' + escapeHtml(copy.ratio) + ':</b> ' + escapeHtml(item.ratioText) + '</p>' +
         '<p><b>' + escapeHtml(copy.rank) + ':</b> #' + escapeHtml(item.rank) + ' · ' + escapeHtml(item.rankScope) + '</p>' +
         '<p><b>' + escapeHtml(copy.date) + ':</b> ' + escapeHtml(item.date) + '</p>' +
-        '<p>' + escapeHtml(item.wealthScope) + '</p></section>';
+        '<p><b>' + escapeHtml(locale === "hi" ? "उद्योग" : "Industry") + ':</b> ' + escapeHtml(item.industry) + '</p>' +
+        '<p>' + escapeHtml(item.wealthScope) + '</p>' +
+        '<p><b>' + escapeHtml(locale === "hi" ? "स्रोत" : "Sources") + ':</b> ' +
+        item.sources.map(source => '<a href="' + escapeHtml(source.url) + '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>').join(" · ") +
+        '</p></section>';
     }).join("");
 
     return '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8">' +
@@ -256,7 +269,12 @@
         rank: rank.value,
         rankScope: rank.label,
         date: profile.as_of_date || copy.notDisclosed,
-        wealthScope: profile.wealth_scope || copy.notDisclosed
+        wealthScope: profile.wealth_scope || copy.notDisclosed,
+        industry: profile.industry || copy.notDisclosed,
+        sources: (Array.isArray(profile.sources) ? profile.sources : [])
+          .map(source => ({ title: source.title || source.publisher || "Source", url: safeHttpsUrl(source.url) }))
+          .filter(source => source.url)
+          .slice(0, 4)
       };
     });
 
@@ -292,10 +310,24 @@
       gap.textContent = copy.difference + ": " + item.gapText;
       const ratio = document.createElement("p");
       ratio.textContent = copy.ratio + ": " + item.ratioText;
+      const industry = document.createElement("p");
+      industry.textContent = (locale === "hi" ? "उद्योग: " : "Industry: ") + item.industry;
       const scope = document.createElement("p");
       scope.className = "report-disclaimer";
       scope.textContent = item.wealthScope;
-      card.append(name, worth, detail, gap, ratio, scope);
+      const sourceList = document.createElement("p");
+      sourceList.className = "report-disclaimer";
+      sourceList.append(document.createTextNode(locale === "hi" ? "स्रोत: " : "Sources: "));
+      item.sources.forEach((source, index) => {
+        if (index) sourceList.append(document.createTextNode(" · "));
+        const link = document.createElement("a");
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        link.textContent = source.title;
+        sourceList.append(link);
+      });
+      card.append(name, worth, detail, gap, ratio, industry, scope, sourceList);
       cards.append(card);
     });
     output.append(cards);
