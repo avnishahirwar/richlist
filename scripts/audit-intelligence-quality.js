@@ -92,7 +92,7 @@ export function auditDatasets(data) {
     if (!company.slug || !company.name) issue("error", "company_identity_missing", "Company record needs a stable slug and name.", { slug: company.slug || "" });
     const localConnections = new Set();
     for (const connection of company.connections || []) {
-      const key = [connection.person_slug, company.slug, connection.as_of || "", connection.relationship || ""].join("|");
+      const key = [connection.person_slug, company.slug, connection.as_of || "", connection.relationship || "", connection.reported_position || "", connection.basis || ""].join("|");
       if (localConnections.has(key)) {
         issue("error", "duplicate_ownership_connection", "Duplicate person-company relationship exists within one company record.", {
           company: company.slug, person: connection.person_slug, asOf: connection.as_of || ""
