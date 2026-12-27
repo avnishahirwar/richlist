@@ -239,7 +239,57 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "personal_assets": [
+      {
+        "asset_id": "koru-oceanco-sailing-yacht",
+        "asset_type": "yacht",
+        "public_name": "Koru",
+        "manufacturer": "Oceanco",
+        "model": "125.82m custom three-masted sailing yacht",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Jeff Bezos",
+        "ownership_basis": "1News reported in September 2026 that Koru is owned by Jeff Bezos; the report identifies Oceanco as builder and its 2023 handover. The licensed Commons photograph depicts Koru itself.",
+        "description": "Delivered in 2023. Public reporting in September 2026 confirms the yacht was still in service. This is the vessel itself, not a representative model image.",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Jeff Bezos' superyacht Koru docks in Auckland",
+            "publisher": "1News",
+            "url": "https://www.1news.co.nz/2026/09/29/jeff-bezos-800m-superyacht-koru-docks-in-auckland/",
+            "published_date": "2026-09-29",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Koru Superyacht.jpg — image, author and licence details",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Koru_Superyacht.jpg",
+            "published_date": "2024-01-15",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Koru (ship, 2023) — builder and ownership data",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/Category:Koru_(ship,_2023)",
+            "published_date": "2026-12-27",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Koru_Superyacht.jpg",
+          "alt": "Koru, Jeff Bezos's 125.82-metre sailing superyacht, photographed off St Lucia in January 2024.",
+          "credit": "Conmat13 / Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Koru_Superyacht.jpg"
+        }
+      }
+    ]
   },
   {
     "slug": "mark-zuckerberg",
@@ -929,7 +979,105 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "personal_assets": [
+      {
+        "asset_id": "reliance-global-7500-fleet",
+        "asset_type": "private_jet",
+        "public_name": "Reliance Global 7500 fleet",
+        "manufacturer": "Bombardier",
+        "model": "Global 7500 (2 aircraft)",
+        "relationship": "company_owned",
+        "ownership_entity": "Reliance Commercial Dealers Ltd.",
+        "ownership_basis": "DGCA-derived records published by VT Aircrafts on 31 October 2026 identify two Global 7500 aircraft as registered to and operated by Reliance Commercial Dealers Ltd. This is a corporate asset, not Mukesh Ambani's personal aircraft.",
+        "description": "Two Bombardier Global 7500 business jets are listed in the Reliance Commercial Dealers fleet. The image is a representative photograph of the model, not either specific aircraft.",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Global 7500 — registered owner, operator and latest DGCA list",
+            "publisher": "VT Aircrafts",
+            "url": "https://vtaircrafts.in/aircraft/VT-ASR",
+            "published_date": "2026-10-31",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Global 7500 — second aircraft in the Reliance Commercial Dealers fleet",
+            "publisher": "VT Aircrafts",
+            "url": "https://vtaircrafts.in/aircraft/VT-PRI",
+            "published_date": "2026-10-31",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Reliance Commercial Dealers — DGCA fleet listing",
+            "publisher": "AIR BITOLA",
+            "url": "https://www.airbitola.com/directory/charter-operators/reliance-commercial-dealers-ltd",
+            "published_date": "2026-08-31",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Global_7500.jpg",
+          "alt": "Representative photograph of a Bombardier Global 7500; not a photograph of either Reliance aircraft.",
+          "credit": "Marvin2404 / Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Global_7500.jpg"
+        }
+      },
+      {
+        "asset_id": "reliance-boeing-737-9-max-bbj",
+        "asset_type": "business_aircraft",
+        "public_name": "Reliance Boeing 737-9 MAX",
+        "manufacturer": "Boeing",
+        "model": "737-9 MAX Business Jet (BBJ)",
+        "relationship": "associated_use_only",
+        "ownership_entity": "Reliance Commercial Dealers Ltd. (DGCA-listed operator)",
+        "ownership_basis": "ch-aviation reported that Reliance Industries took delivery of a B737-9(BBJ) for corporate needs in August 2024. A DGCA-derived operator listing dated 31 August 2026 still lists a B737-9 with Reliance Commercial Dealers. The public sources reviewed support corporate use; they do not independently establish personal ownership by Mukesh Ambani.",
+        "description": "Corporate-use aircraft associated with Reliance Commercial Dealers. It is intentionally labelled as company use, not a personally owned aircraft. The image is a representative 737-9 MAX photograph, not the Reliance aircraft.",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "India's Adanis, Ambanis take B737 MAX BBJs",
+            "publisher": "ch-aviation",
+            "url": "https://www.ch-aviation.com/news/144365-indias-adanis-ambanis-take-b737-max-bbjs",
+            "published_date": "2024-09-05",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Reliance Commercial Dealers — DGCA fleet listing",
+            "publisher": "AIR BITOLA",
+            "url": "https://www.airbitola.com/directory/charter-operators/reliance-commercial-dealers-ltd",
+            "published_date": "2026-08-31",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Mukesh Ambani's conglomerate and Boeing 737-9 MAX corporate aircraft",
+            "publisher": "The Economic Times (Bloomberg)",
+            "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/mukesh-ambani-owns-same-boeing-jet-that-was-in-alaska-air-accident/articleshow/106631252.cms",
+            "published_date": "2024-01-08",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Boeing%2C_N7379E%2C_Boeing_737-9_MAX.jpg",
+          "alt": "Representative Boeing 737-9 MAX aircraft photograph; not the Reliance corporate aircraft.",
+          "credit": "Jeff Hitchcock / Wikimedia Commons",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Boeing,_N7379E,_Boeing_737-9_MAX.jpg"
+        }
+      }
+    ]
   },
   {
     "slug": "savitri-jindal",
