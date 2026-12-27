@@ -1,8 +1,6 @@
-name: Refresh RICHLIST SEC issuer filings
+name: Manually refresh RICHLIST SEC issuer filings
 
 on:
-  schedule:
-    - cron: "15,45 * * * 1-5"
   workflow_dispatch:
 
 permissions:
@@ -26,15 +24,15 @@ jobs:
           node-version: 24
       - name: Validate repository
         run: npm run check
-      - name: Explain why automated SEC refresh is paused
+      - name: Explain why manual SEC refresh is paused
         if: env.SEC_CONTACT_EMAIL == ''
         run: |
-          echo "SEC issuer refresh skipped: configure SEC_CONTACT_EMAIL as a private repository Actions secret." >> "$GITHUB_STEP_SUMMARY"
+          echo "SEC issuer refresh skipped: the Cloudflare Worker now owns the scheduled feed; configure its private SEC_CONTACT_EMAIL secret to activate it." >> "$GITHUB_STEP_SUMMARY"
           echo "No personal email is hard-coded into the public repository."
-      - name: Poll SEC issuer submissions
+      - name: Manual fallback: poll SEC issuer submissions
         if: env.SEC_CONTACT_EMAIL != ''
         run: node scripts/update-sec-filings.js
-      - name: Commit changed filing snapshots
+      - name: Manual fallback: commit changed filing snapshots
         if: env.SEC_CONTACT_EMAIL != ''
         run: |
           if git diff --quiet -- data/sec-filings.json; then
