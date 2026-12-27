@@ -260,7 +260,8 @@
         "integer",
         "null"
       ],
-      "minimum": 1
+      "minimum": 1,
+      "description": "Published national ranking; may be null for locally included profiles where a national rank was not confirmed."
     },
     "reviewed_at": {
       "type": "string",
@@ -362,6 +363,68 @@
         },
         "additionalProperties": false
       }
+    },
+    "profile_type": {
+      "type": "string",
+      "enum": [
+        "person",
+        "family_wealth_group"
+      ],
+      "description": "Person profile or clearly labelled family-linked fortune profile."
+    },
+    "name_hi": {
+      "type": "string"
+    },
+    "summary_hi": {
+      "type": "string"
+    },
+    "position_hi": {
+      "type": "string"
+    },
+    "industry_hi": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "wealth_estimate_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "wealth_estimate_unit": {
+      "type": "string",
+      "enum": [
+        "crore",
+        "million",
+        "billion",
+        "trillion"
+      ]
+    },
+    "regional_rankings": {
+      "type": "object",
+      "properties": {
+        "madhya_pradesh_2026": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "bhopal_2026": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
