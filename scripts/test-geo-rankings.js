@@ -214,11 +214,11 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 34, "Age"],
+  ["global-top-100.html", 39, "Age"],
   ["india-top-100.html", 34, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 34, "आयु"],
+  ["hi/global-top-100.html", 39, "आयु"],
   ["hi/india-top-100.html", 34, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
@@ -273,3 +273,13 @@ for (const profile of published.filter(item => item.profile_type === "family_wea
 }
 
 console.log("Geographic rankings, 8 bilingual directory routes, and family-fortune safeguards passed.");
+
+
+const expandedWorldAgeChecks = [[71, "71 years"], [58, "58 years"], [69, "69 years"], [98, "98 years"]];
+const globalHtmlHi = fs.readFileSync(new URL("../hi/global-top-100.html", import.meta.url), "utf8");
+for (const [age, label] of expandedWorldAgeChecks) {
+  assert.ok(globalHtml.includes('data-age="' + age + '"'), "English World list must expose age " + age + ".");
+  assert.ok(globalHtml.includes(label), "English World list must display " + label + ".");
+  assert.ok(globalHtmlHi.includes('data-age="' + age + '"'), "Hindi World list must expose age " + age + ".");
+  assert.ok(globalHtmlHi.includes(age + " वर्ष"), "Hindi World list must display " + age + " वर्ष.");
+}
