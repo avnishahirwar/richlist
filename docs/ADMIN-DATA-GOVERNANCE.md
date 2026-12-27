@@ -43,7 +43,7 @@ Status: feature-branch implementation. This document describes the new admin wor
 
 - A Pages middleware measures every `/api/*` response duration and records minute-bucketed aggregates by API route group, method and status code in `intel_api_metrics`.
 - Metrics contain counts, total/max response time, method and status only. No IP addresses, email addresses, query strings or user agents are stored.
-- Telemetry writes are best-effort and must not fail the underlying API request.
+- Telemetry is dormant by default until the schema is applied and the owner opts in. When enabled, writes are best-effort and must not fail the underlying API request.
 - Auth, admin, billing, follows, Premium and config API responses are marked `no-store`. First-party public intelligence reads retain their explicit short public cache policy.
 - The admin monitoring panel shows request counts, average duration, maximum duration and route/status breakdowns for 24 hours, 72 hours or 7 days.
 - Metrics are operational signals, not an SLA. Review D1 usage/limits and API status patterns before increasing collection detail or request volume.
@@ -52,5 +52,5 @@ Status: feature-branch implementation. This document describes the new admin wor
 
 - Migration `0006_editor_assets_metrics.sql` is additive and creates draft, revision, asset, admin audit and aggregate API metrics tables.
 - The migration is applied by the first-party intelligence sync workflow after it is updated to include migration 0006. Do not apply an alternate schema manually.
-- Deployment order: merge after CI passes; run the first-party intelligence sync to apply migrations and refresh the active release; configure the private admin allowlist in Cloudflare Pages; sign in with an existing verified RICHLIST provider; then test read-only admin access before making a draft.
+- Deployment order: merge after CI passes; run the first-party intelligence sync to apply migrations and refresh the active release; configure the private admin allowlist in Cloudflare Pages; sign in with an existing verified RICHLIST provider; test read-only admin access; then set `API_METRICS_ENABLED=true` only when the telemetry table is ready.
 - No production database migration, admin allowlist configuration, authentication toggle, R2 activation, paid service or billing change is part of the feature-branch work.
