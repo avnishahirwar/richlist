@@ -874,17 +874,34 @@
   }
 
   async function loadProfileRecords() {
-    try {
-      const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
-      if (!response.ok) throw new Error("First-party profile API unavailable");
-      const payload = await response.json();
-      if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-      return payload.data;
-    } catch {
-      const response = await fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Profile data could not be loaded.");
-      return response.json();
+    const [apiResult, localResult] = await Promise.allSettled([
+      fetch("/api/intelligence/people?limit=500", { cache: "no-store" }).then(async response => {
+        if (!response.ok) throw new Error("First-party profile API unavailable");
+        const payload = await response.json();
+        if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+        return payload.data;
+      }),
+      fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }).then(async response => {
+        if (!response.ok) throw new Error("Static profile dataset unavailable");
+        const records = await response.json();
+        if (!Array.isArray(records)) throw new Error("Invalid static profile dataset");
+        return records;
+      })
+    ]);
+
+    const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
+    if (apiResult.status === "fulfilled") {
+      if (!localRecords) return apiResult.value;
+      try {
+        const { mergePersonalAssetsFromLocal } = await import(rootPrefix + "assets/personal-assets.js");
+        return mergePersonalAssetsFromLocal(apiResult.value, localRecords);
+      } catch {
+        // The main profile data remains available even if optional asset enrichment fails.
+        return apiResult.value;
+      }
     }
+    if (localRecords) return localRecords;
+    throw new Error("Profile data could not be loaded.");
   }
 
   ensureAgeHelper().then(loadProfileRecords)
