@@ -1,0 +1,12 @@
+name = "richlist-sec-filings"
+main = "workers/richlist-sec-filings.js"
+compatibility_date = "2026-12-27"
+workers_dev = true
+usage_model = "bundled"
+
+[[kv_namespaces]]
+binding = "SEC_FILINGS_KV"
+id = "44eb451ec698470b905e5eb8f91aa64c"
+
+[triggers]
+crons = ["15,45 * * * 1-5"]
