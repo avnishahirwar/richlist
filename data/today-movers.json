@@ -115,8 +115,8 @@
         }
       ],
       "metric_label_hi": "दैनिक अनुमानित संपत्ति बदलाव · पिछले कारोबारी बंद भाव से तुलना",
-      "empty_note_gains_hi": "No other World gainers are included in this five-person published snapshot.",
-      "empty_note_losses_hi": "No other World losers are included in this five-person published snapshot."
+      "empty_note_gains_hi": "इस दैनिक प्रकाशित snapshot में इससे अधिक सत्यापित गेनर शामिल नहीं हैं।",
+      "empty_note_losses_hi": "इस दैनिक प्रकाशित snapshot में इससे अधिक सत्यापित लूज़र शामिल नहीं हैं।"
     },
     "india": {
       "metric_label": "Listed shareholding value change · estimate, not total net worth",
@@ -182,8 +182,8 @@
         }
       ],
       "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
-      "empty_note_gains_hi": "No positive daily change in a directly disclosed listed holding was verified for the published India profiles.",
-      "empty_note_losses_hi": "Only directly disclosed listed positions with a comparable closing price are included."
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
     },
     "madhya-pradesh": {
       "metric_label": "Listed shareholding value change · estimate, not total net worth",
@@ -249,8 +249,8 @@
         }
       ],
       "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
-      "empty_note_gains_hi": "No positive daily change in a directly disclosed listed holding was verified for the published Madhya Pradesh profiles.",
-      "empty_note_losses_hi": "Only directly disclosed listed positions with a comparable closing price are included."
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
     },
     "bhopal": {
       "metric_label": "Listed shareholding value change · estimate, not total net worth",
@@ -316,8 +316,8 @@
         }
       ],
       "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
-      "empty_note_gains_hi": "No positive daily change in a directly disclosed listed holding was verified for the published Bhopal profiles.",
-      "empty_note_losses_hi": "Only directly disclosed listed positions with a comparable closing price are included."
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
     }
   },
   "overview_hi": "विश्व के आँकड़े 27 दिसंबर 2026 को 18:50 IST तक प्रकाशित दैनिक अरबपति-संपत्ति बदलाव हैं और पिछले कारोबारी दिन के बंद भाव से तुलना करते हैं। भारत, मध्य प्रदेश और भोपाल के आँकड़े कुल नेट-वर्थ में बदलाव नहीं हैं: ये Dilip Buildcon के दो प्रत्यक्ष रूप से घोषित शेयरधारकों की सूचीबद्ध हिस्सेदारी के अनुमानित बदलाव हैं। गणना 31 मार्च 2026 को घोषित शेयरों की संख्या और 24 दिसंबर 2026 के आख़िरी भारतीय बाज़ार बंद भाव पर आधारित है। 25 दिसंबर को बाज़ार अवकाश था और 26–27 दिसंबर सप्ताहांत था।"
