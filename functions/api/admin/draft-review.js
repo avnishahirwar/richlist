@@ -1,4 +1,4 @@
-import { adminGuard, adminResponse, parseStoredJson } from "../../_lib/admin.js";
+import { adminGuard, adminResponse, getActiveRelease } from "../../_lib/admin.js";
 
 export async function onRequestPost({ request, env }) {
   const access = await adminGuard(request, env, { write: true });
@@ -15,9 +15,17 @@ export async function onRequestPost({ request, env }) {
 
   try {
     const draft = await access.db.prepare(
-      "SELECT draft_id,payload_json,status FROM intel_editor_drafts WHERE draft_id=? LIMIT 1"
+      "SELECT draft_id,record_type,record_key,base_release_id,payload_json,status FROM intel_editor_drafts WHERE draft_id=? LIMIT 1"
     ).bind(draftId).first();
     if (!draft || draft.status !== "draft") return adminResponse({ error: "Only an open draft can be reviewed." }, 409);
+    if (status === "ready_for_export") {
+      const active = await getActiveRelease(access.db);
+      if (!active || active.release_id !== draft.base_release_id) {
+        return adminResponse({
+          error: "The published dataset changed after this draft was created. Re-open the current record and prepare a fresh draft before export."
+        },409);
+      }
+    }
 
     const now = new Date().toISOString();
     await access.db.batch([
