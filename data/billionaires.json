@@ -9,7 +9,7 @@
     "position": "Chief Executive Officer, Tesla; Chief Executive Officer, SpaceX",
     "organization": "Tesla, SpaceX",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1971-06-28",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -89,12 +89,30 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Elon Musk — Biography",
+        "publisher": "Biography.com",
+        "url": "https://www.biography.com/business-leaders/elon-musk",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "एलन मस्क",
     "summary_hi": "एलन मस्क Tesla, SpaceX से जुड़े तकनीक, इलेक्ट्रिक वाहन एवं एयरोस्पेस क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chief Executive Officer, Tesla; Chief Executive Officer, SpaceX के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "industry_hi": "तकनीक, इलेक्ट्रिक वाहन एवं एयरोस्पेस"
+    "industry_hi": "तकनीक, इलेक्ट्रिक वाहन एवं एयरोस्पेस",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Elon Musk — Biography",
+      "publisher": "Biography.com",
+      "url": "https://www.biography.com/business-leaders/elon-musk",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "jeff-bezos",
@@ -106,7 +124,7 @@
     "position": "Executive Chair",
     "organization": "Amazon",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1964-01-12",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -181,11 +199,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Jeff Bezos — Biography",
+        "publisher": "Biography.com",
+        "url": "https://www.biography.com/business-leaders/jeff-bezos",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "जेफ बेज़ोस",
-    "summary_hi": "जेफ बेज़ोस Amazon से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Executive Chair के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "जेफ बेज़ोस Amazon से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Executive Chair के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Jeff Bezos — Biography",
+      "publisher": "Biography.com",
+      "url": "https://www.biography.com/business-leaders/jeff-bezos",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "mark-zuckerberg",
@@ -197,7 +233,7 @@
     "position": "Founder, Chairman and Chief Executive Officer",
     "organization": "Meta Platforms",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1984-05-14",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -270,11 +306,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Mark Zuckerberg — Biography",
+        "publisher": "Biography.com",
+        "url": "https://www.biography.com/business-leaders/mark-zuckerberg",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "मार्क ज़करबर्ग",
-    "summary_hi": "मार्क ज़करबर्ग Meta Platforms से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, Chairman and Chief Executive Officer के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "मार्क ज़करबर्ग Meta Platforms से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, Chairman and Chief Executive Officer के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Mark Zuckerberg — Biography",
+      "publisher": "Biography.com",
+      "url": "https://www.biography.com/business-leaders/mark-zuckerberg",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "larry-page",
@@ -286,7 +340,7 @@
     "position": "Co-Founder and Board Director",
     "organization": "Alphabet Inc.",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1973-03-26",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -371,11 +425,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Larry Page — Date of Birth",
+        "publisher": "Academy of Achievement",
+        "url": "https://achievement.org/achiever/larry-page/",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "लैरी पेज",
-    "summary_hi": "लैरी पेज Alphabet Inc. से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Co-Founder and Board Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "लैरी पेज Alphabet Inc. से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Co-Founder and Board Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Larry Page — Date of Birth",
+      "publisher": "Academy of Achievement",
+      "url": "https://achievement.org/achiever/larry-page/",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "sergey-brin",
@@ -387,7 +459,7 @@
     "position": "Co-Founder and Board Director",
     "organization": "Alphabet Inc.",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1973-08-21",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -472,11 +544,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Sergey Brin — Date of Birth",
+        "publisher": "Academy of Achievement",
+        "url": "https://achievement.org/achiever/sergey-brin/",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "सर्गेई ब्रिन",
-    "summary_hi": "सर्गेई ब्रिन Alphabet Inc. से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Co-Founder and Board Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "सर्गेई ब्रिन Alphabet Inc. से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Co-Founder and Board Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-12-27 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Sergey Brin — Date of Birth",
+      "publisher": "Academy of Achievement",
+      "url": "https://achievement.org/achiever/sergey-brin/",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "gautam-adani",
@@ -577,12 +667,30 @@
         "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Adani Enterprises — Board details, QIP Preliminary Placement Document",
+        "publisher": "Adani Enterprises",
+        "url": "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor-Downloads/Others-2/QIP_PPD_091024.pdf",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "rank_scope": "India",
     "regional_rankings": {},
     "name_hi": "गौतम अडानी",
-    "summary_hi": "गौतम अडानी Adani Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder and Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "गौतम अडानी Adani Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder and Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Adani Enterprises — Board details, QIP Preliminary Placement Document",
+      "publisher": "Adani Enterprises",
+      "url": "https://www.adanienterprises.com/-/media/Project/Enterprises/Investors/Investor-Downloads/Others-2/QIP_PPD_091024.pdf",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "mukesh-ambani",
@@ -700,12 +808,30 @@
         "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Reliance Industries — Corporate Governance Report, June 2024",
+        "publisher": "Reliance Industries",
+        "url": "https://rilstaticasset.akamaized.net/sites/default/files/2024-07/CG_June2024.pdf",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "rank_scope": "India",
     "regional_rankings": {},
     "name_hi": "मुकेश अंबानी",
-    "summary_hi": "मुकेश अंबानी Reliance Industries Limited से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman and Managing Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "मुकेश अंबानी Reliance Industries Limited से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman and Managing Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Reliance Industries — Corporate Governance Report, June 2024",
+      "publisher": "Reliance Industries",
+      "url": "https://rilstaticasset.akamaized.net/sites/default/files/2024-07/CG_June2024.pdf",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "savitri-jindal",
@@ -805,7 +931,13 @@
     "rank_scope": "India",
     "regional_rankings": {},
     "name_hi": "सावित्री जिंदल",
-    "summary_hi": "सावित्री जिंदल JSW Group / O.P. Jindal Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson Emeritus के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "सावित्री जिंदल JSW Group / O.P. Jindal Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson Emeritus के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "conflicting",
+    "date_of_birth_note": "Public records and biographical references give conflicting birth dates. RICHLIST withholds an age until the discrepancy can be reconciled against an authoritative current source.",
+    "date_of_birth_source": null,
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "lakshmi-mittal",
@@ -817,7 +949,7 @@
     "position": "Executive Chairman",
     "organization": "ArcelorMittal",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1950-06-15",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -889,12 +1021,30 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Lakshmi Mittal — Authoritative Entity Record",
+        "publisher": "OCLC WorldCat Entities",
+        "url": "https://entities.oclc.org/worldcat/entity/E39PBJdcy3HmGVYwbRjmfcvfv3.html",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "लक्ष्मी मित्तल",
     "summary_hi": "लक्ष्मी मित्तल ArcelorMittal से जुड़े स्टील एवं खनन क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Executive Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "industry_hi": "स्टील एवं खनन"
+    "industry_hi": "स्टील एवं खनन",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Lakshmi Mittal — Authoritative Entity Record",
+      "publisher": "OCLC WorldCat Entities",
+      "url": "https://entities.oclc.org/worldcat/entity/E39PBJdcy3HmGVYwbRjmfcvfv3.html",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -906,7 +1056,7 @@
     "position": "Founder and Chairman",
     "organization": "Bharti Enterprises",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1957-10-23",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -981,11 +1131,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Eutelsat UK Prospectus — Director Details",
+        "publisher": "Eutelsat Communications",
+        "url": "https://investir.eutelsat.com/pdf/UK_Prospectus.pdf#page=45",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "सुनील भारती मित्तल",
-    "summary_hi": "सुनील भारती मित्तल Bharti Enterprises से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder and Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "सुनील भारती मित्तल Bharti Enterprises से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder and Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Eutelsat UK Prospectus — Director Details",
+      "publisher": "Eutelsat Communications",
+      "url": "https://investir.eutelsat.com/pdf/UK_Prospectus.pdf#page=45",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "cyrus-poonawalla",
@@ -997,7 +1165,7 @@
     "position": "Chairman and Managing Director",
     "organization": "Serum Institute of India",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1941-05-11",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1064,11 +1232,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "How a Pune horse breeder built a $20 bn global vaccine empire",
+        "publisher": "The Financial Express",
+        "url": "https://www.financialexpress.com/business/news/how-a-pune-horse-breeder-built-a-20-bn-global-vaccine-empire/4249554/",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "साइरस पूनावाला",
-    "summary_hi": "साइरस पूनावाला Serum Institute of India से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman and Managing Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "साइरस पूनावाला Serum Institute of India से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman and Managing Director के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "How a Pune horse breeder built a $20 bn global vaccine empire",
+      "publisher": "The Financial Express",
+      "url": "https://www.financialexpress.com/business/news/how-a-pune-horse-breeder-built-a-20-bn-global-vaccine-empire/4249554/",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "shiv-nadar",
@@ -1080,7 +1266,7 @@
     "position": "Founder, HCL Group; Chairman Emeritus and Strategic Advisor",
     "organization": "HCL Group and Shiv Nadar Foundation",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1945-07-14",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1154,11 +1340,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Shiv Nadar — Biography",
+        "publisher": "The Indian Express",
+        "url": "https://indianexpress.com/about/shiv-nadar/",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "शिव नाडर",
-    "summary_hi": "शिव नाडर HCL Group and Shiv Nadar Foundation से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, HCL Group; Chairman Emeritus and Strategic Advisor के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "शिव नाडर HCL Group and Shiv Nadar Foundation से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, HCL Group; Chairman Emeritus and Strategic Advisor के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Shiv Nadar — Biography",
+      "publisher": "The Indian Express",
+      "url": "https://indianexpress.com/about/shiv-nadar/",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "dilip-shanghvi",
@@ -1170,7 +1374,7 @@
     "position": "Founder and Executive Chairman",
     "organization": "Sun Pharmaceutical Industries",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1955-10-01",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1230,12 +1434,30 @@
         "publisher": "Sun Pharmaceutical Industries",
         "url": "https://sunpharma.com/board-of-directors/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Dilip Shanghvi — Birth Details",
+        "publisher": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/panache/panache-people-101/dilip-shanghvi/profileshow/79679876.cms",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "दिलीप सांघवी",
     "summary_hi": "दिलीप सांघवी Sun Pharmaceutical Industries से जुड़े फार्मास्यूटिकल्स क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder and Executive Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "industry_hi": "फार्मास्यूटिकल्स"
+    "industry_hi": "फार्मास्यूटिकल्स",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Dilip Shanghvi — Birth Details",
+      "publisher": "The Economic Times",
+      "url": "https://economictimes.indiatimes.com/panache/panache-people-101/dilip-shanghvi/profileshow/79679876.cms",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -1247,7 +1469,7 @@
     "position": "Chairman",
     "organization": "Aditya Birla Group",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1967-06-14",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1327,11 +1549,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Government of India — Kumar Mangalam Birla",
+        "publisher": "Press Information Bureau",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1909685&lang=2&reg=3",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "कुमार मंगलम बिड़ला",
-    "summary_hi": "कुमार मंगलम बिड़ला Aditya Birla Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "कुमार मंगलम बिड़ला Aditya Birla Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairman के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Government of India — Kumar Mangalam Birla",
+      "publisher": "Press Information Bureau",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1909685&lang=2&reg=3",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "falguni-nayar",
@@ -1343,7 +1583,7 @@
     "position": "Founder, Executive Chairperson, Managing Director and CEO",
     "organization": "Nykaa / FSN E-Commerce Ventures",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1963-02-19",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1403,11 +1643,29 @@
         "publisher": "Nykaa",
         "url": "https://www.nykaa.com/board-of-director-falguni-nayar",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Ms. Falguni Sanjay Nayar — Founder & CEO of Nykaa",
+        "publisher": "Embassy of India, Bucharest",
+        "url": "https://www.eoibucharest.gov.in/docs/1750082843Ms.%20Falguni%20Sanjay%20Nayar%2C%20Founder%20%26%20CEO%20of%20Nykaa.pdf",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "फाल्गुनी नायर",
-    "summary_hi": "फाल्गुनी नायर Nykaa / FSN E-Commerce Ventures से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, Executive Chairperson, Managing Director and CEO के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "फाल्गुनी नायर Nykaa / FSN E-Commerce Ventures से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Founder, Executive Chairperson, Managing Director and CEO के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Ms. Falguni Sanjay Nayar — Founder & CEO of Nykaa",
+      "publisher": "Embassy of India, Bucharest",
+      "url": "https://www.eoibucharest.gov.in/docs/1750082843Ms.%20Falguni%20Sanjay%20Nayar%2C%20Founder%20%26%20CEO%20of%20Nykaa.pdf",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "leena-tewari",
@@ -1482,7 +1740,18 @@
     "regional_rankings": {},
     "name_hi": "लीना गांधी तिवारी",
     "summary_hi": "लीना गांधी तिवारी USV Private Limited से जुड़े फार्मास्यूटिकल्स क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "industry_hi": "फार्मास्यूटिकल्स"
+    "industry_hi": "फार्मास्यूटिकल्स",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes reports an age but does not publish a verified full date of birth in the referenced profile.",
+    "date_of_birth_source": null,
+    "reported_age": 69,
+    "reported_age_as_of": "2026-12-26",
+    "reported_age_source": {
+      "title": "Leena Tewari — Forbes Personal Stats",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/leena-tewari/?list=india-billionaires",
+      "accessed_date": "2026-12-27"
+    }
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -1494,7 +1763,7 @@
     "position": "Executive Chairperson",
     "organization": "Biocon and Syngene International",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1953-03-23",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1573,11 +1842,29 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Vigyan Vidushi — Kiran Mazumdar-Shaw biography",
+        "publisher": "Department of Science & Technology, Government of India",
+        "url": "https://www.indiascienceandtechnology.gov.in/sites/default/files/pdfs/vigyan-vidushi.pdf",
+        "accessed_date": "2026-12-27",
+        "source_type": "date_of_birth"
       }
     ],
     "regional_rankings": {},
     "name_hi": "किरण मजूमदार-शॉ",
-    "summary_hi": "किरण मजूमदार-शॉ Biocon and Syngene International से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Executive Chairperson के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।"
+    "summary_hi": "किरण मजूमदार-शॉ Biocon and Syngene International से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Executive Chairperson के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Vigyan Vidushi — Kiran Mazumdar-Shaw biography",
+      "publisher": "Department of Science & Technology, Government of India",
+      "url": "https://www.indiascienceandtechnology.gov.in/sites/default/files/pdfs/vigyan-vidushi.pdf",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "vinod-kumar-agarwal",
