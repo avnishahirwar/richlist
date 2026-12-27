@@ -1,6 +1,6 @@
 const HINDI=document.documentElement.lang.toLowerCase().startsWith("hi");
 const COPY=HINDI?{
- loading:"195 देशों का डेटा लोड हो रहा है…",results:"देश दिख रहे हैं",benchmark:"2026 अरबपति सूची",national:"देश की अमीर सूची",unverified:"अभी सत्यापन बाकी",
+ loading:"195 देशों का डेटा लोड हो रहा है…",ageAtSource:"स्रोत तारीख़ पर",results:"देश दिख रहे हैं",benchmark:"2026 अरबपति सूची",national:"देश की अमीर सूची",unverified:"अभी सत्यापन बाकी",
  listed:"स्रोत रिकॉर्ड",age:"आयु",ageAsOf:"1 मार्च 2026 के अनुसार",wealth:"अनुमानित संपत्ति",rank:"वैश्विक रैंक",industry:"संपत्ति का स्रोत",date:"स्रोत तारीख़",source:"स्रोत खोलें ↗",
  family:"इस अनुमान में परिवार की संपत्ति शामिल हो सकती है; इसे एक व्यक्ति की अलग संपत्ति न समझें।",
  notVerified:"हमारे उपयोग किए गए स्रोतों में अभी इस देश के सबसे अमीर व्यक्ति की पर्याप्त पुष्टि नहीं मिली। इसका अर्थ यह नहीं कि देश में कोई अमीर व्यक्ति नहीं है।",
@@ -10,7 +10,7 @@ const COPY=HINDI?{
  benchmarkFilter:"2026 अरबपति सूची",nationalFilter:"राष्ट्रीय अमीर सूची",allSources:"सभी स्रोत",allGenders:"सभी जेंडर",allCoverage:"सभी देश",hasRecord:"स्रोत रिकॉर्ड उपलब्ध",pending:"सत्यापन बाकी",
  allAges:"सभी आयु",undisclosedAge:"आयु उपलब्ध नहीं",sortCountry:"देश A–Z",sortWealth:"सबसे अधिक USD नेट-वर्थ अनुमान (USD रिकॉर्ड)"
 }:{
- loading:"Loading the 195-country directory…",results:"countries shown",benchmark:"2026 billionaire benchmark",national:"National rich list",unverified:"Awaiting verification",
+ loading:"Loading the 195-country directory…",ageAtSource:"at source date",results:"countries shown",benchmark:"2026 billionaire benchmark",national:"National rich list",unverified:"Awaiting verification",
  listed:"Sourced entry",age:"Age",ageAsOf:"as at 1 March 2026",wealth:"Estimated net worth",rank:"Global rank",industry:"Source of wealth",date:"Source date",source:"Open source ↗",
  family:"This estimate may include family wealth; do not treat it as a standalone personal balance sheet.",
  notVerified:"The sources currently used do not yet provide sufficient evidence to identify this country's richest person. This does not mean the country has no wealthy people.",
@@ -49,7 +49,7 @@ function genderText(record){
 }
 function ageMatch(record,filter){
  if(filter==="all")return true;
- const ages=(record?.people||[]).map(p=>p.age_as_of_2026_03_01).filter(Number.isFinite);
+ const ages=(record?.people||[]).map(p=>Number.isFinite(p.age_as_of_2026_03_01)?p.age_as_of_2026_03_01:p.age_as_of_source_date).filter(Number.isFinite);
  if(filter==="undisclosed")return !!record&&!ages.length;
  if(!ages.length)return false;
  return ages.some(age=>{
@@ -97,6 +97,8 @@ function renderCard(country,extra=false){
    personRow.append(make("strong","country-person-name",person.name));
    if(Number.isFinite(person.age_as_of_2026_03_01))
     personRow.append(make("span","country-person-age",COPY.age+": "+person.age_as_of_2026_03_01+" ("+COPY.ageAsOf+")"));
+   else if(Number.isFinite(person.age_as_of_source_date))
+    personRow.append(make("span","country-person-age",COPY.age+": "+person.age_as_of_source_date+" ("+COPY.ageAtSource+": "+(person.age_source_date||record.source_date)+")"));
    else if(kind==="national")
     personRow.append(make("span","country-person-age",COPY.age+": "+COPY.unknown));
    const wealth=personWealth(person);
