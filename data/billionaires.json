@@ -90,6 +90,19 @@
         "url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-12-27",
+        "time": "05:20 EST",
+        "value": 969,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/real-time-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -178,6 +191,19 @@
         "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-12-27",
+        "time": "05:20 EST",
+        "value": 391,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/real-time-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -263,6 +289,19 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-12-27",
+        "time": "05:20 EST",
+        "value": 252.6,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/real-time-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -362,6 +401,19 @@
         "url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-12-27",
+        "time": "05:20 EST",
+        "value": 242.1,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/real-time-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -459,6 +511,19 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-12-27",
+        "time": "05:20 EST",
+        "value": 222.9,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/real-time-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -563,7 +628,19 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 112.7,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
+    ]
   },
   {
     "slug": "mukesh-ambani",
@@ -683,7 +760,19 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 86.3,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
+    ]
   },
   {
     "slug": "savitri-jindal",
@@ -780,7 +869,19 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 39.8,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
+    ]
   },
   {
     "slug": "lakshmi-mittal",
@@ -864,6 +965,18 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 34.7,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -953,6 +1066,18 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 32.9,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -1032,6 +1157,18 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 28.4,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -1120,6 +1257,18 @@
         "url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 27.4,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -1192,6 +1341,18 @@
         "publisher": "Sun Pharmaceutical Industries",
         "url": "https://sunpharma.com/board-of-directors/",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 26.3,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -1286,6 +1447,18 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 23.2,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -1359,6 +1532,18 @@
         "url": "https://www.nykaa.com/board-of-director-falguni-nayar",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 5.45,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/profile/falguni-nayar/?list=india-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
+      }
     ]
   },
   {
@@ -1429,6 +1614,18 @@
         "publisher": "USV",
         "url": "https://www.usvindia.com/leadership",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 3.5,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/profile/leena-tewari/?list=india-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   },
@@ -1521,6 +1718,18 @@
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "wealth_history": [
+      {
+        "date": "2026-09-11",
+        "value": 3.28,
+        "currency": "USD",
+        "unit": "billions",
+        "source_name": "Forbes",
+        "source_url": "https://tollbit.forbes.com/profile/kiran-mazumdar-shaw/?list=india-billionaires",
+        "estimate_type": "dated third-party estimate",
+        "note": "One verified dated observation only. No daily or year-over-year movement is implied."
       }
     ]
   }
