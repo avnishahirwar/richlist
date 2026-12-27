@@ -285,14 +285,14 @@ for (const person of people) {
     person.name + " RICHLIST profile",
     person.industry ? person.industry + " portrait" : "billionaire portrait"
   ].filter(Boolean);
-  imageRecordsByPath.set(person.image.local_path.replace(/^\\/+/, ""), {
+  imageRecordsByPath.set(person.image.local_path.replace(/^[/]+/, ""), {
     title: person.image.title,
     alt: person.image.alt || person.image.title,
     caption: person.image.caption,
     keywords: person.image.keywords
   });
 }
-fs.writeFileSync(peoplePath, JSON.stringify(people, null, 2) + "\\n");
+fs.writeFileSync(peoplePath, JSON.stringify(people, null, 2) + "\n");
 const htmlFiles = walk(ROOT).filter(file => file.toLowerCase().endsWith(".html"));
 const relativeFiles = htmlFiles.map(file => path.relative(ROOT, file).replace(/\\/g, "/"));
 const fileSet = new Set(relativeFiles);
