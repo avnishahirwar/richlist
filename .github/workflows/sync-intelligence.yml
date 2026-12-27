@@ -2,19 +2,6 @@ name: Sync RICHLIST first-party intelligence database
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - "data/billionaires.json"
-      - "data/companies.json"
-      - "data/countries-195.json"
-      - "data/dossiers.json"
-      - "data/today-movers.json"
-      - "data/sec-issuers.json"
-      - "data/sec-filings.json"
-      - "scripts/sync-intelligence.js"
-      - "migrations/**"
 
 permissions:
   contents: read
