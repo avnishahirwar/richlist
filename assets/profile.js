@@ -977,6 +977,15 @@
     }
     setupShare(displayName);
     loadFollowState();
+    import("/assets/person-updates.js")
+      .then(({ mountPersonUpdates }) => mountPersonUpdates({
+        slug,
+        name: profile.name || displayName,
+        locale
+      }))
+      .catch(() => {
+        // Profile facts and follow controls remain usable if the optional updates module is unavailable.
+      });
   }
 
   async function loadProfileRecords() {
