@@ -91,7 +91,7 @@ export async function intelligenceList(request, env, dataset) {
 
     if (dataset === "sources") {
       const publisher=(params.get("publisher")||"").trim().slice(0,120);
-      const limit=Math.max(1,Math.min(500,Number(params.get("limit"))||100));
+      const limit=Math.max(1,Math.min(500,Number(params.get("limit"))||(dataset==="countries"?500:100)));
       const offset=Math.max(0,Number(params.get("offset"))||0);
       const result=await env.INTELDB.prepare(
         "SELECT source_id,url,title,publisher,source_type,published_at,accessed_at,license,rights_note " +
