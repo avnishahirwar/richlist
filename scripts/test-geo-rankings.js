@@ -51,7 +51,34 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 34, "The World Top 100 currently includes 27 earlier profiles plus seven newly source-reviewed profiles.");
-assert.equal(indiaTop100.length, 34, "The India Top 100 currently includes thirty-four source-reviewed profiles.");
+assert.equal(indiaTop100.length, 44, "The India Top 100 currently includes forty-four source-reviewed profiles.");
+
+const addedIndiaProfiles = {
+  "muthoot-family": 24,
+  "satyanarayan-nuwal": 25,
+  "rekha-jhunjhunwala": 26,
+  "hasmukh-chudgar-family": 29,
+  "shiv-kishan-agrawal-manohar-lal-madhusudan-agarwal": 30,
+  "vijay-chauhan-family": 31,
+  "nithin-nikhil-kamath-family": 33,
+  "ramesh-rajeev-juneja-family": 34,
+  "venu-srinivasan": 35,
+  "murugappa-family": 40
+};
+for (const [slug, rank] of Object.entries(addedIndiaProfiles)) {
+  const person = published.find(item => item.slug === slug);
+  assert.ok(person, slug + " must be present in the reviewed data.");
+  assert.equal(person.rank_scope, "India");
+  assert.equal(person.rank_india_2026, rank);
+  assert.equal(person.as_of_date, "2026-09-11");
+  assert.ok(person.sources.some(source => source.publisher === "Forbes" && source.url.includes("india-billionaires")),
+    slug + " must retain its Forbes India profile source.");
+  assert.ok(fs.existsSync(new URL("../" + slug + ".html", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../hi/" + slug + ".html", import.meta.url)));
+  assert.equal(person.compare_eligible, person.profile_type !== "family_wealth_group");
+}
+assert.equal(Object.keys(addedIndiaProfiles).length, 10);
+
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -197,11 +224,11 @@ assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages 
 
 const regionalPages = [
   ["global-top-100.html", 34, "Age"],
-  ["india-top-100.html", 34, "Age"],
+  ["india-top-100.html", 44, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 34, "आयु"],
-  ["hi/india-top-100.html", 34, "आयु"],
+  ["hi/india-top-100.html", 44, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
