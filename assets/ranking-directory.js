@@ -63,6 +63,32 @@
         const profile=bySlug.get(slug);
         const cell=row.querySelector(".ranking-age");
         if(!profile||!cell)return;
+
+        if(link && !link.querySelector(".ranking-person-portrait")) {
+          const image=profile.image;
+          let portrait;
+          if(image && /^https:\/\//i.test(image.url||"")) {
+            portrait=document.createElement("img");
+            portrait.className="ranking-person-portrait";
+            portrait.src=image.url;
+            portrait.alt=image.alt || profile.name + " portrait";
+            portrait.loading="lazy";
+            portrait.decoding="async";
+            portrait.referrerPolicy="no-referrer";
+            portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+            if(image.license_url) portrait.dataset.licenseUrl=image.license_url;
+            if(image.source_url) portrait.dataset.sourceUrl=image.source_url;
+          } else {
+            portrait=document.createElement("span");
+            portrait.className="ranking-person-portrait ranking-person-placeholder";
+            portrait.textContent=String(profile.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+            portrait.setAttribute("role","img");
+            portrait.setAttribute("aria-label",(profile.name||"Person")+" — portrait not yet available from a verified reusable source");
+          }
+          link.classList.add("person-link-with-portrait");
+          link.prepend(portrait);
+        }
+
         const value=window.RICHLIST_AGE?.getAge(profile);
         if(Number.isInteger(value)) {
           row.dataset.age=String(value);
