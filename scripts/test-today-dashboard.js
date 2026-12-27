@@ -92,6 +92,8 @@ const snapshot = JSON.parse(read("data/today-movers.json"));
 assert.equal(snapshot.snapshot_date, day);
 assert.equal(snapshot.timezone, "Asia/Kolkata");
 assert.equal(snapshot.regions.world.gainers.length, 5);
+assert.ok(snapshot.overview_hi.includes("कुल नेट-वर्थ"));
+assert.ok(snapshot.regions.india.metric_label_hi.includes("कुल नेट-वर्थ नहीं"));
 assert.equal(snapshot.regions.world.losers.length, 5);
 assert.equal(snapshot.regions.india.gainers.length, 0);
 assert.equal(snapshot.regions.india.losers.length, 2);
@@ -118,11 +120,13 @@ for (const holding of holdings) {
   assert.ok(Math.abs(computed - holding.reportedValue) < 0.000001);
   assert.equal(record.change_percent, -0.45);
   assert.match(record.measure_label, /listed-share holding value/i);
-  assert.match(record.note, /not/gi) || true;
+  assert.match(record.note, /assumes the quantity was unchanged/i);
   assert.ok(record.source_links.length >= 2);
 }
 assert.ok(snapshot.regions.india.metric_label.includes("not total net worth"));
 assert.ok(snapshot.regions.world.metric_label.includes("Daily net-worth change"));
 assert.ok(!JSON.stringify(snapshot).includes("Forbes"));
+assert.ok(snapshot.regions.india.losers.every(item => item.source_links.length >= 2));
+assert.ok(snapshot.regions.world.losers.every(item => item.display_value.startsWith("-$")));
 
 console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, regional leaders, English/Hindi routes and safeguards passed.");
