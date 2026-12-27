@@ -90,7 +90,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "jeff-bezos",
@@ -178,7 +179,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "mark-zuckerberg",
@@ -264,7 +266,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "larry-page",
@@ -362,7 +365,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "sergey-brin",
@@ -460,7 +464,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "gautam-adani",
@@ -563,7 +568,8 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "regional_rankings": {}
   },
   {
     "slug": "mukesh-ambani",
@@ -683,7 +689,8 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "regional_rankings": {}
   },
   {
     "slug": "savitri-jindal",
@@ -780,7 +787,8 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "rank_scope": "India"
+    "rank_scope": "India",
+    "regional_rankings": {}
   },
   {
     "slug": "lakshmi-mittal",
@@ -865,7 +873,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Lakshmi_Mittal_LM.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -953,7 +962,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Mittal.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "cyrus-poonawalla",
@@ -1033,7 +1043,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Cyrus_Poonawalla.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "shiv-nadar",
@@ -1120,7 +1131,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Shiv_Nadar.png",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "dilip-shanghvi",
@@ -1193,7 +1205,8 @@
         "url": "https://sunpharma.com/board-of-directors/",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -1286,7 +1299,8 @@
         "url": "https://commons.wikimedia.org/wiki/File:Kumar_Mangalam_Birla.jpg",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "falguni-nayar",
@@ -1359,7 +1373,8 @@
         "url": "https://www.nykaa.com/board-of-director-falguni-nayar",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "leena-tewari",
@@ -1430,7 +1445,8 @@
         "url": "https://www.usvindia.com/leadership",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "regional_rankings": {}
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -1520,6 +1536,629 @@
         "title": "Portrait image and licence",
         "publisher": "Wikimedia Commons",
         "url": "https://commons.wikimedia.org/wiki/File:36._St.Gallen_Symposium-Kiran_Mazumdar-Shaw-HSGN_028-01850.JPG",
+        "accessed_date": "2026-12-27"
+      }
+    ],
+    "regional_rankings": {}
+  },
+  {
+    "slug": "vinod-kumar-agarwal",
+    "name": "Vinod Kumar Agarwal",
+    "name_hi": "विनोद कुमार अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 365,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 1,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based industrialist and Chairman & Managing Director of Agarwal Coal Corporation, with business interests across coal trading, logistics and allied sectors. His 2026 wealth figure is a third-party estimate reported by regional coverage, not a personal financial statement.",
+    "summary_hi": "इंदौर के उद्योगपति और Agarwal Coal Corporation के Chairman एवं Managing Director। उनका कारोबार कोयला, लॉजिस्टिक्स और संबद्ध क्षेत्रों से जुड़ा है। 2026 की संपत्ति का आँकड़ा सार्वजनिक रिपोर्ट पर आधारित अनुमान है, निजी वित्तीय विवरण नहीं।",
+    "position": "Chairman & Managing Director",
+    "position_hi": "चेयरमैन एवं मैनेजिंग डायरेक्टर",
+    "organization": "Agarwal Coal Corporation",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Coal, logistics and energy trading",
+    "industry_hi": "कोयला, लॉजिस्टिक्स और ऊर्जा व्यापार",
+    "companies": [
+      "Agarwal Coal Corporation",
+      "Vinod Agarwal Group"
+    ],
+    "source_of_wealth": "Business interests associated with coal trading, logistics, finance and allied operations.",
+    "estimated_net_worth": "10,200 crore",
+    "wealth_estimate_value": 10200,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; family/group-linked interests may be included. Not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "CMD Corner — Vinod K. Agarwal",
+        "publisher": "Agarwal Coal Corporation",
+        "url": "https://agarwalcoal.com/cmd-corner",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun Rich List 2026 — Vinod Agarwal profile and estimate",
+        "publisher": "Jagran",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "anurag-mundhra",
+    "name": "Anurag Mundhra",
+    "name_hi": "अनुराग मूंदड़ा",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 665,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 2,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based business leader and Whole-Time Director, CFO and promoter of Ujaas Energy. The 2026 regional wealth estimate is attributed to published reporting; it is not a personal financial statement.",
+    "summary_hi": "इंदौर के कारोबारी और Ujaas Energy के Whole-Time Director, CFO एवं promoter। 2026 की संपत्ति का अनुमान प्रकाशित क्षेत्रीय रिपोर्ट पर आधारित है; यह निजी वित्तीय विवरण नहीं है।",
+    "position": "Whole-Time Director, CFO & Promoter",
+    "position_hi": "होल-टाइम डायरेक्टर, CFO एवं प्रमोटर",
+    "organization": "Ujaas Energy",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Renewable energy and solar power",
+    "industry_hi": "नवीकरणीय ऊर्जा एवं सौर ऊर्जा",
+    "companies": [
+      "Ujaas Energy"
+    ],
+    "source_of_wealth": "Promoter and business interests associated with Ujaas Energy.",
+    "estimated_net_worth": "4,800 crore",
+    "wealth_estimate_value": 4800,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Board of Directors — Ujaas Energy",
+        "publisher": "Ujaas Energy",
+        "url": "https://www.ujaas.com/board-of-directors/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "dinesh-patidar",
+    "name": "Dinesh Patidar",
+    "name_hi": "दिनेश पाटीदार",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 941,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 4,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based Chairman and Whole-Time Director of Shakti Pumps (India) Limited. He has led the company's expansion in energy-efficient pumping solutions and solar pumps. The published 2026 wealth estimate is third-party reporting.",
+    "summary_hi": "इंदौर के उद्योगपति और Shakti Pumps (India) Limited के Chairman एवं Whole-Time Director। उन्होंने ऊर्जा-कुशल पंप और सोलर पंप कारोबार के विस्तार का नेतृत्व किया है। 2026 की संपत्ति का अनुमान तीसरे पक्ष की रिपोर्ट पर आधारित है।",
+    "position": "Chairman and Whole-Time Director",
+    "position_hi": "चेयरमैन एवं होल-टाइम डायरेक्टर",
+    "organization": "Shakti Pumps (India) Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Pumps, manufacturing and renewable irrigation",
+    "industry_hi": "पंप, विनिर्माण एवं नवीकरणीय सिंचाई",
+    "companies": [
+      "Shakti Pumps"
+    ],
+    "source_of_wealth": "Business and promoter interests associated with Shakti Pumps.",
+    "estimated_net_worth": "3,100 crore",
+    "wealth_estimate_value": 3100,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Chairman & Managing Director — Dinesh Patidar",
+        "publisher": "Shakti Pumps",
+        "url": "https://shaktipumps.com/cmd/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "sunil-chordia",
+    "name": "Sunil Chordia",
+    "name_hi": "सुनील चोरड़िया",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1276,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 8,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based promoter, Chairman and Managing Director of Rajratan Global Wire. The business manufactures specialised steel wire products, including tyre bead wire. The 2026 wealth estimate is attributed to regional reporting.",
+    "summary_hi": "इंदौर स्थित Rajratan Global Wire के प्रमोटर, चेयरमैन एवं मैनेजिंग डायरेक्टर। कंपनी टायर बीड वायर सहित विशेष स्टील वायर उत्पाद बनाती है। 2026 की संपत्ति का अनुमान क्षेत्रीय रिपोर्ट पर आधारित है।",
+    "position": "Chairman and Managing Director",
+    "position_hi": "चेयरमैन एवं मैनेजिंग डायरेक्टर",
+    "organization": "Rajratan Global Wire Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Steel wire manufacturing",
+    "industry_hi": "स्टील वायर विनिर्माण",
+    "companies": [
+      "Rajratan Global Wire"
+    ],
+    "source_of_wealth": "Promoter and business interests associated with Rajratan Global Wire.",
+    "estimated_net_worth": "1,800 crore",
+    "wealth_estimate_value": 1800,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; may include family-linked interests. Not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Board of Directors — Sunil Chordia",
+        "publisher": "Rajratan Global Wire",
+        "url": "https://rajratan.co.in/investor-governance-section",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "vimal-todi",
+    "name": "Vimal Todi",
+    "name_hi": "विमल तोड़ी",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1425,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 10,
+      "bhopal_2026": null
+    },
+    "summary": "Indore-based industrialist and promoter associated with Jaideep Ispat and Alloys. Corporate records identify him as a promoter and director. The 2026 wealth figure is a third-party estimate reported in regional coverage.",
+    "summary_hi": "इंदौर के उद्योगपति और Jaideep Ispat and Alloys से जुड़े प्रमोटर। कॉर्पोरेट रिकॉर्ड उन्हें प्रमोटर एवं डायरेक्टर के रूप में दर्ज करते हैं। 2026 की संपत्ति का आँकड़ा क्षेत्रीय रिपोर्ट में प्रकाशित तीसरे पक्ष का अनुमान है।",
+    "position": "Director and Promoter",
+    "position_hi": "डायरेक्टर एवं प्रमोटर",
+    "organization": "Jaideep Ispat and Alloys Private Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Steel and alloys",
+    "industry_hi": "स्टील एवं अलॉय",
+    "companies": [
+      "Jaideep Ispat and Alloys",
+      "Moira"
+    ],
+    "source_of_wealth": "Promoter and business interests associated with steel and alloy manufacturing.",
+    "estimated_net_worth": "1,500 crore",
+    "wealth_estimate_value": 1500,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; family-linked interests may be included. Not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Corporate Information — Jaideep Ispat and Alloys",
+        "publisher": "Moira / Jaideep Ispat",
+        "url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "dilip-suryavanshi",
+    "name": "Dilip Suryavanshi",
+    "name_hi": "दिलीप सूर्यवंशी",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 852,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 3,
+      "bhopal_2026": 1
+    },
+    "summary": "Bhopal-based first-generation industrialist and Chairman & Managing Director of Dilip Buildcon. He has more than three decades of experience in construction and infrastructure development. The 2026 wealth estimate is a third-party published estimate.",
+    "summary_hi": "भोपाल के प्रथम-पीढ़ी के उद्योगपति और Dilip Buildcon के Chairman एवं Managing Director। उन्हें निर्माण और इंफ्रास्ट्रक्चर क्षेत्र में तीन दशकों से अधिक का अनुभव है। 2026 की संपत्ति का अनुमान तीसरे पक्ष की प्रकाशित रिपोर्ट पर आधारित है।",
+    "position": "Chairman and Managing Director",
+    "position_hi": "चेयरमैन एवं मैनेजिंग डायरेक्टर",
+    "organization": "Dilip Buildcon Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Infrastructure and construction",
+    "industry_hi": "इंफ्रास्ट्रक्चर एवं निर्माण",
+    "companies": [
+      "Dilip Buildcon"
+    ],
+    "source_of_wealth": "Promoter and business interests associated with infrastructure and construction.",
+    "estimated_net_worth": "3,500 crore",
+    "wealth_estimate_value": 3500,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Leadership — Dilip Suryavanshi",
+        "publisher": "Dilip Buildcon",
+        "url": "https://dilipbuildcon.com/company/leadership/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "devendra-jain",
+    "name": "Devendra Jain",
+    "name_hi": "देवेंद्र जैन",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1112,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 5,
+      "bhopal_2026": 2
+    },
+    "summary": "Bhopal-based Managing Director and Chief Executive Officer of Dilip Buildcon. He joined the business in 1995 and has worked across construction project execution and infrastructure development. The 2026 wealth estimate is a third-party published estimate.",
+    "summary_hi": "भोपाल स्थित Dilip Buildcon के Managing Director एवं Chief Executive Officer। वे 1995 में कंपनी से जुड़े और निर्माण परियोजनाओं तथा इंफ्रास्ट्रक्चर विकास में कार्य कर चुके हैं। 2026 की संपत्ति का अनुमान तीसरे पक्ष की प्रकाशित रिपोर्ट पर आधारित है।",
+    "position": "Managing Director and Chief Executive Officer",
+    "position_hi": "मैनेजिंग डायरेक्टर एवं CEO",
+    "organization": "Dilip Buildcon Limited",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Infrastructure and construction",
+    "industry_hi": "इंफ्रास्ट्रक्चर एवं निर्माण",
+    "companies": [
+      "Dilip Buildcon"
+    ],
+    "source_of_wealth": "Business and professional interests associated with Dilip Buildcon.",
+    "estimated_net_worth": "2,300 crore",
+    "wealth_estimate_value": 2300,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Third-party 2026 published estimate; not audited personal assets or liquid cash.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Leadership — Devendra Jain",
+        "publisher": "Dilip Buildcon",
+        "url": "https://dilipbuildcon.com/company/leadership/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "anil-bansal",
+    "name": "Anil Bansal",
+    "name_hi": "अनिल बंसल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1139,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 6,
+      "bhopal_2026": 3
+    },
+    "summary": "Bhopal-based entrepreneur and Chairman of Bansal Group. Public company and institutional biographies describe his work in civil engineering, infrastructure, education and healthcare. The published 2026 wealth figure is a combined family estimate shared with Sunil Bansal, not an individual valuation.",
+    "summary_hi": "भोपाल के उद्यमी और Bansal Group के Chairman। सार्वजनिक कंपनी एवं संस्थागत परिचय उनके सिविल इंजीनियरिंग, इंफ्रास्ट्रक्चर, शिक्षा और स्वास्थ्य क्षेत्र के कार्य का उल्लेख करते हैं। 2026 की प्रकाशित संपत्ति Anil और Sunil Bansal परिवार की संयुक्त राशि है, अलग-अलग निजी मूल्यांकन नहीं।",
+    "position": "Chairman",
+    "position_hi": "चेयरमैन",
+    "organization": "Bansal Group",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Infrastructure, construction, education and healthcare",
+    "industry_hi": "इंफ्रास्ट्रक्चर, निर्माण, शिक्षा एवं स्वास्थ्य",
+    "companies": [
+      "Bansal Group",
+      "Bansal Hospital",
+      "Bansal Construction Works"
+    ],
+    "source_of_wealth": "Family-linked business interests associated with Bansal Group. The reported wealth figure is joint with Sunil Bansal.",
+    "estimated_net_worth": "2,200 crore (combined family estimate)",
+    "wealth_estimate_value": 2200,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Joint family estimate for Anil and Sunil Bansal together; individual allocation is not publicly disclosed. Do not add the figure twice.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Leadership — Anil Bansal",
+        "publisher": "Bansal Group",
+        "url": "https://bansalgroup.in/Leadership.php",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Bansal Group leadership overview",
+        "publisher": "Bansal Group",
+        "url": "https://bansalgroup.in/aboutus",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "sunil-bansal",
+    "name": "Sunil Bansal",
+    "name_hi": "सुनील बंसल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 1139,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 6,
+      "bhopal_2026": 3
+    },
+    "summary": "Bhopal-based business leader and Managing Director of Bansal Group. Public company biographies describe his work across construction, manufacturing, marketing, finance and other group businesses. The published 2026 wealth figure is a combined family estimate shared with Anil Bansal, not an individual valuation.",
+    "summary_hi": "भोपाल के कारोबारी और Bansal Group के Managing Director। सार्वजनिक परिचय निर्माण, विनिर्माण, मार्केटिंग, वित्त तथा समूह के अन्य कारोबारों में उनके कार्य का उल्लेख करते हैं। 2026 की प्रकाशित संपत्ति Anil Bansal के साथ संयुक्त परिवार अनुमान है, अलग-अलग निजी मूल्यांकन नहीं।",
+    "position": "Managing Director",
+    "position_hi": "मैनेजिंग डायरेक्टर",
+    "organization": "Bansal Group",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Infrastructure, construction, education and healthcare",
+    "industry_hi": "इंफ्रास्ट्रक्चर, निर्माण, शिक्षा एवं स्वास्थ्य",
+    "companies": [
+      "Bansal Group",
+      "Bansal Hospital",
+      "Bansal Construction Works"
+    ],
+    "source_of_wealth": "Family-linked business interests associated with Bansal Group. The reported wealth figure is joint with Anil Bansal.",
+    "estimated_net_worth": "2,200 crore (combined family estimate)",
+    "wealth_estimate_value": 2200,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Joint family estimate for Anil and Sunil Bansal together; individual allocation is not publicly disclosed. Do not add the figure twice.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Leadership — Sunil Bansal",
+        "publisher": "Bansal Group",
+        "url": "https://bansalgroup.in/Leadership.php",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Bansal Group — company history and leadership",
+        "publisher": "Bansal Group",
+        "url": "https://bansalgroup.in/aboutus",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "sudhir-kumar-agarwal",
+    "name": "Sudhir Kumar Agrawal",
+    "name_hi": "सुधीर कुमार अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": null,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 8,
+      "bhopal_2026": 5
+    },
+    "summary": "Bhopal-based founder and Chairman of Sagar Group, whose businesses span housing, education, healthcare, textiles and food processing. The 2026 wealth figure is an approximate third-party estimate reported in regional coverage.",
+    "summary_hi": "भोपाल स्थित Sagar Group के Founder एवं Chairman। समूह का कारोबार आवास, शिक्षा, स्वास्थ्य, टेक्सटाइल और फूड प्रोसेसिंग क्षेत्रों में है। 2026 की संपत्ति का आँकड़ा क्षेत्रीय रिपोर्ट में प्रकाशित अनुमान है।",
+    "position": "Founder and Chairman",
+    "position_hi": "संस्थापक एवं चेयरमैन",
+    "organization": "Sagar Group",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "religion": null,
+    "date_of_birth": null,
+    "industry": "Real estate, education, healthcare and manufacturing",
+    "industry_hi": "रियल एस्टेट, शिक्षा, स्वास्थ्य एवं विनिर्माण",
+    "companies": [
+      "Sagar Group",
+      "Sagar Manufacturers"
+    ],
+    "source_of_wealth": "Business interests associated with Sagar Group and its operating companies.",
+    "estimated_net_worth": "1,800 crore",
+    "wealth_estimate_value": 1800,
+    "wealth_estimate_unit": "crore",
+    "wealth_scope": "Approximate third-party 2026 published estimate; not audited personal assets or liquid cash. Underlying valuation date not stated.",
+    "currency": "INR",
+    "as_of_date": "2026-09-24",
+    "income_status": "Personal annual income not publicly disclosed.",
+    "reviewed_at": "2026-12-27",
+    "net_worth_history": [],
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "sources": [
+      {
+        "title": "Our Team — Sudhir Kumar Agrawal",
+        "publisher": "Sagar Group",
+        "url": "https://www.thesagar.in/our-team",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Company history — Sagar Group",
+        "publisher": "Sagar Manufacturers",
+        "url": "https://www.sagarmanufacturers.com/about",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "publisher": "The Sootr",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
       }
     ]
