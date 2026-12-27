@@ -59,7 +59,7 @@ const normalized = normalizeGdeltArticles({
   ]
 });
 assert.equal(normalized.length, 1);
-assert.equal(normalized[0].publishedAt, "2026-12-28T04:15:00Z");
+assert.equal(normalized[0].indexedAt, "2026-12-28T04:15:00Z");
 assert.equal(normalized[0].domain, "news.example");
 
 const root = process.cwd();
