@@ -562,6 +562,143 @@
     if (overview) overview.insertAdjacentElement("afterend",section);
   }
 
+
+  function renderPersonalAssets(profile) {
+    const records = Array.isArray(profile.personal_assets) ? profile.personal_assets : [];
+    if (!records.length) return;
+
+    const labels = locale === "hi" ? {
+      heading:"विमान, प्राइवेट जेट और समुद्री जहाज़",
+      intro:"यहाँ केवल सार्वजनिक स्रोतों से सत्यापित संपत्तियाँ दिखाई जाती हैं। हर रिकॉर्ड में निजी, पारिवारिक, कंपनी-स्वामित्व, चार्टर्ड या केवल उपयोग की स्थिति अलग से बताई जाती है।",
+      current:"वर्तमान में दर्ज संपत्तियाँ",
+      former:"पूर्व / अब स्वामित्व में नहीं",
+      type:{private_jet:"प्राइवेट जेट",aircraft:"विमान",helicopter:"हेलीकॉप्टर",yacht:"यॉट",cruise_vessel:"क्रूज़ / समुद्री जहाज़"},
+      ownership:{personal:"व्यक्तिगत स्वामित्व",family:"पारिवारिक स्वामित्व",company:"कंपनी के स्वामित्व में",chartered_or_leased:"चार्टर्ड / लीज़ पर",reported_use_only:"उपयोग की रिपोर्ट; स्वामित्व सत्यापित नहीं",unknown:"स्वामित्व स्पष्ट नहीं"},
+      status:{active:"वर्तमान",sold:"बेचा गया",destroyed:"नष्ट / दुर्घटना में क्षतिग्रस्त",retired:"सेवा से हटाया गया"},
+      owner:"स्वामी / इकाई",operator:"ऑपरेटर",built:"निर्माण वर्ष",acquired:"प्राप्ति",statusDate:"स्थिति की पुष्टि",
+      notes:"टिप्पणी",sources:"स्रोत व पुष्टि",imageUnavailable:"लाइसेंसयुक्त तस्वीर उपलब्ध नहीं"
+    } : {
+      heading:"Aircraft, private jets & vessels",
+      intro:"Only publicly sourced, reviewed assets appear here. Personal, family, company-owned, chartered and reported-use relationships are labelled separately.",
+      current:"Current reported assets",
+      former:"Former / no longer held",
+      type:{private_jet:"Private jet",aircraft:"Aircraft",helicopter:"Helicopter",yacht:"Yacht",cruise_vessel:"Cruise / sea vessel"},
+      ownership:{personal:"Personally owned",family:"Family owned",company:"Company owned",chartered_or_leased:"Chartered / leased",reported_use_only:"Reported use; ownership not verified",unknown:"Ownership unclear"},
+      status:{active:"Current",sold:"Sold",destroyed:"Destroyed / damaged beyond use",retired:"Retired"},
+      owner:"Owner / entity",operator:"Operator",built:"Year built",acquired:"Acquired",statusDate:"Status verified",
+      notes:"Note",sources:"Sources & verification",imageUnavailable:"No reusable licensed image"
+    };
+
+    const allowedTypes = ["private_jet","aircraft","helicopter","yacht","cruise_vessel"];
+    const allowedStatuses = ["active","sold","destroyed","retired"];
+    const valid = records.filter(item => {
+      if (!item || typeof item.asset_id !== "string" || !/^[a-z0-9][a-z0-9-]{1,79}$/.test(item.asset_id)) return false;
+      if (!allowedTypes.includes(item.asset_type) || !allowedStatuses.includes(item.status)) return false;
+      if (!item.manufacturer || !item.model || !item.status_as_of || !Array.isArray(item.sources) || !item.sources.length) return false;
+      const sources = item.sources.filter(source => source && safeHttps(source.url) && Array.isArray(source.claims_supported));
+      const hasIdentity = sources.some(source => source.claims_supported.some(claim => ["identity","manufacturer_model"].includes(claim)));
+      const hasStatus = sources.some(source => source.claims_supported.includes("status"));
+      const hasRelationship = item.ownership_type === "unknown" ||
+        (item.ownership_type === "reported_use_only"
+          ? sources.some(source => source.claims_supported.includes("operation"))
+          : sources.some(source => source.claims_supported.includes("ownership")));
+      return hasIdentity && hasStatus && hasRelationship;
+    });
+
+    if (!valid.length) return;
+    const section = make("section","profile-detail-section personal-assets-section");
+    section.append(make("h2","detail-heading",labels.heading));
+    section.append(make("p","profile-meta personal-assets-intro",labels.intro));
+
+    const renderCard = item => {
+      const card = make("article","personal-asset-card");
+      const image = item.image;
+      if (image && safeHttps(image.url) && image.alt && image.credit && image.license &&
+          safeHttps(image.license_url) && safeHttps(image.source_url)) {
+        const frame = make("div","personal-asset-image-frame");
+        const photo = make("img","personal-asset-image");
+        photo.src = safeHttps(image.url);
+        photo.alt = image.alt;
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        photo.referrerPolicy = "no-referrer";
+        photo.onerror = () => {
+          photo.remove();
+          frame.append(make("div","personal-asset-image-placeholder",labels.imageUnavailable));
+        };
+        frame.append(photo);
+        card.append(frame);
+        const credit = make("p","personal-asset-image-credit",image.credit + " · " + image.license);
+        const licence = make("a","text-link","Licence");
+        licence.href = safeHttps(image.license_url);
+        licence.target = "_blank";
+        licence.rel = "noopener noreferrer nofollow";
+        const imageSource = make("a","text-link","Image source");
+        imageSource.href = safeHttps(image.source_url);
+        imageSource.target = "_blank";
+        imageSource.rel = "noopener noreferrer nofollow";
+        credit.append(document.createTextNode(" · "),licence,document.createTextNode(" · "),imageSource);
+        card.append(credit);
+      } else {
+        card.append(make("div","personal-asset-image-placeholder",labels.imageUnavailable));
+      }
+
+      card.append(make("span","personal-asset-type",labels.type[item.asset_type]));
+      card.append(make("h3","personal-asset-title",(item.display_name ? item.display_name + " — " : "") + item.manufacturer + " " + item.model));
+      card.append(make("span","personal-asset-status",labels.status[item.status]));
+      const relationship = labels.ownership[item.ownership_type] || labels.ownership.unknown;
+      card.append(make("p","personal-asset-ownership",relationship));
+
+      const facts = make("dl","personal-asset-facts");
+      const addFact = (label,value) => {
+        if (!value) return;
+        facts.append(make("dt","",label),make("dd","",value));
+      };
+      addFact(labels.owner,item.owner_entity);
+      addFact(labels.operator,item.operator);
+      addFact(labels.built,item.year_built ? String(item.year_built) : "");
+      addFact(labels.acquired,item.acquired_on);
+      addFact(labels.statusDate,item.status_as_of);
+      if (facts.childNodes.length) card.append(facts);
+      if (item.notes) card.append(make("p","personal-asset-notes",labels.notes + ": " + item.notes));
+
+      const sources = make("div","personal-asset-sources");
+      sources.append(make("strong","",labels.sources));
+      item.sources.forEach(source => {
+        const href = safeHttps(source.url);
+        if (!href) return;
+        const link = make("a","text-link",source.title || source.publisher || "Source");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        sources.append(link);
+      });
+      card.append(sources);
+      return card;
+    };
+
+    const addGroup = (title,items) => {
+      if (!items.length) return;
+      const group = make("div","personal-assets-group");
+      group.append(make("h3","personal-assets-group-title",title));
+      const grid = make("div","personal-assets-grid");
+      items.forEach(item => grid.append(renderCard(item)));
+      group.append(grid);
+      section.append(group);
+    };
+
+    const current = valid.filter(item => item.status === "active");
+    const former = valid
+      .filter(item => ["sold","destroyed","retired"].includes(item.status))
+      .sort((a,b)=>String(b.status_as_of).localeCompare(String(a.status_as_of)));
+    addGroup(labels.current,current);
+    addGroup(labels.former,former);
+
+    const factsSection = byId("profile-facts")?.closest(".profile-detail-section");
+    if (factsSection) factsSection.insertAdjacentElement("afterend",section);
+    else byId("profile-content")?.append(section);
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     const isHindiProfile = locale === "hi";
@@ -637,6 +774,7 @@
     renderWealthPanel(profile);
     renderSecFilingMonitor(profile);
     renderCompareCta(profile);
+    renderPersonalAssets(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
@@ -776,7 +914,19 @@
       if (!response.ok) throw new Error("First-party profile API unavailable");
       const payload = await response.json();
       if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-      return payload.data;
+      // Keep the curated fleet field readable from the static editorial source even
+      // before the next D1 intelligence release is synchronized.
+      const staticResponse = await fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }).catch(() => null);
+      const staticRecords = staticResponse && staticResponse.ok
+        ? await staticResponse.json().catch(() => [])
+        : [];
+      const staticBySlug = new Map((Array.isArray(staticRecords) ? staticRecords : []).map(item => [item.slug,item]));
+      return payload.data.map(record => {
+        const editorial = staticBySlug.get(record.slug);
+        return editorial && Array.isArray(editorial.personal_assets)
+          ? { ...record, personal_assets: editorial.personal_assets }
+          : record;
+      });
     } catch {
       const response = await fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Profile data could not be loaded.");
