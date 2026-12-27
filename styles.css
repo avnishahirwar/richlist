@@ -466,3 +466,8 @@ button:disabled{opacity:.48;cursor:not-allowed}
  .compare-result-person-photo{width:44px;height:44px;flex-basis:44px}
  .research-person-photo{width:46px;height:46px;flex-basis:46px}
 }
+
+
+/* First-party Google credential sign-in. The Google script loads only when a client ID is configured. */
+.google-signin-host{display:flex;justify-content:center;align-items:center;min-height:44px;margin:12px 0;}
+.google-signin-host p{margin:0;text-align:center;}
