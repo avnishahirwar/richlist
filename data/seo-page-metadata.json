@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T22:44:07.345Z",
+  "generated_at": "2026-12-27T22:56:21.026Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -258,6 +258,28 @@
         "Azim Premji business profile",
         "Wipro",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "bajaj-family.html": {
+      "language": "en",
+      "title": "Bajaj Family Profile & Business | RICHLIST",
+      "description": "The Bajaj Family entry represents a jointly ranked business family associated with the century-old Bajaj Group.",
+      "canonical": "https://richlist.pages.dev/bajaj-family",
+      "robots": "index,follow",
+      "focus_keyword": "Bajaj Family profile",
+      "secondary_keywords": [
+        "Bajaj Family business profile",
+        "Bajaj Group",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Bajaj Family profile",
+        "Bajaj Family business profile",
+        "Bajaj Group",
+        "age and public information"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -915,6 +937,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/bajaj-family.html": {
+      "language": "hi",
+      "title": "बजाज परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "बजाज परिवार की यह प्रविष्टि एक संयुक्त कारोबारी परिवार को दर्शाती है, जिसका संबंध पुराने Bajaj Group से है। Forbes की 2026 India rich list में परिवार की…",
+      "canonical": "https://richlist.pages.dev/hi/bajaj-family",
+      "robots": "index,follow",
+      "focus_keyword": "बजाज परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "बजाज परिवार का कारोबार",
+        "Bajaj Group",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "बजाज परिवार की प्रोफ़ाइल",
+        "बजाज परिवार का कारोबार",
+        "Bajaj Group",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/bernard-arnault-family.html": {
       "language": "hi",
       "title": "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
@@ -1457,6 +1501,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/jamshyd-godrej-smita-godrej-crishna.html": {
+      "language": "hi",
+      "title": "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "description": "जमशेद गोदरेज और स्मिता गोदरेज कृष्णा Forbes India की 2026 rich list में #19 पर संयुक्त USD 10.9 billion अनुमान के साथ सूचीबद्ध हैं। Forbes इस पारिवारिक…",
+      "canonical": "https://richlist.pages.dev/hi/jamshyd-godrej-smita-godrej-crishna",
+      "robots": "index,follow",
+      "focus_keyword": "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा का कारोबार",
+        "Godrej Enterprises Group / Godrej & Boyce",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा की प्रोफ़ाइल",
+        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा का कारोबार",
+        "Godrej Enterprises Group / Godrej & Boyce",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/jeff-bezos.html": {
       "language": "hi",
       "title": "जेफ बेज़ोस की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -1713,6 +1779,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/kushal-pal-singh.html": {
+      "language": "hi",
+      "title": "कुशल पाल सिंह की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "कुशल पाल सिंह 1961 में DLF से जुड़े और कंपनी के रियल एस्टेट कारोबार के विकास में प्रमुख भूमिका निभाई। Forbes उन्हें Chairman Emeritus बताता है और 2026 India…",
+      "canonical": "https://richlist.pages.dev/hi/kushal-pal-singh",
+      "robots": "index,follow",
+      "focus_keyword": "कुशल पाल सिंह की संपत्ति",
+      "secondary_keywords": [
+        "कुशल पाल सिंह का कारोबार",
+        "कुशल पाल सिंह की प्रोफ़ाइल",
+        "DLF Limited"
+      ],
+      "meta_keywords": [
+        "कुशल पाल सिंह की संपत्ति",
+        "कुशल पाल सिंह का कारोबार",
+        "कुशल पाल सिंह की प्रोफ़ाइल",
+        "DLF Limited"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/lakshmi-mittal.html": {
       "language": "hi",
       "title": "लक्ष्मी मित्तल की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -1820,6 +1908,28 @@
         "लीना गांधी तिवारी का कारोबार",
         "लीना गांधी तिवारी की प्रोफ़ाइल",
         "USV Private Limited"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/madhukar-parekh-family.html": {
+      "language": "hi",
+      "title": "मधुकर पारेख एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
+      "description": "मधुकर बी. पारेख, Pidilite Industries के Executive Chairman हैं, जो Fevicol, adhesives और sealants जैसे उत्पादों से जुड़ी कंपनी है।",
+      "canonical": "https://richlist.pages.dev/hi/madhukar-parekh-family",
+      "robots": "index,follow",
+      "focus_keyword": "मधुकर पारेख एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "मधुकर पारेख एवं परिवार का कारोबार",
+        "Pidilite Industries Limited",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "मधुकर पारेख एवं परिवार की प्रोफ़ाइल",
+        "मधुकर पारेख एवं परिवार का कारोबार",
+        "Pidilite Industries Limited",
+        "उम्र और सार्वजनिक जानकारी"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -1959,6 +2069,28 @@
         }
       ]
     },
+    "hi/murali-divi-family.html": {
+      "language": "hi",
+      "title": "मुरली दिवी एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
+      "description": "डॉ. मुरली के. दिवी ने 1990 में Divi's Laboratories की स्थापना की और इसके Managing Director हैं। कंपनी active pharmaceutical ingredients, custom manufacturing…",
+      "canonical": "https://richlist.pages.dev/hi/murali-divi-family",
+      "robots": "index,follow",
+      "focus_keyword": "मुरली दिवी एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "मुरली दिवी एवं परिवार का कारोबार",
+        "Divi's Laboratories Limited",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "मुरली दिवी एवं परिवार की प्रोफ़ाइल",
+        "मुरली दिवी एवं परिवार का कारोबार",
+        "Divi's Laboratories Limited",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/narayana-murthy.html": {
       "language": "hi",
       "title": "एन. आर. नारायण मूर्ति की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -1998,6 +2130,72 @@
         "नितिन अग्रवाल का कारोबार",
         "Prakash Asphaltings & Toll Highways (India) Ltd.",
         "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/pankaj-patel.html": {
+      "language": "hi",
+      "title": "पंकज पटेल की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "पंकज पटेल, Zydus Lifesciences के Chairman हैं, जिसे पहले Cadila Healthcare के नाम से जाना जाता था। Forbes की 2026 India rich list में वे #22 पर USD 9.4…",
+      "canonical": "https://richlist.pages.dev/hi/pankaj-patel",
+      "robots": "index,follow",
+      "focus_keyword": "पंकज पटेल की संपत्ति",
+      "secondary_keywords": [
+        "पंकज पटेल का कारोबार",
+        "पंकज पटेल की प्रोफ़ाइल",
+        "Zydus Lifesciences Limited"
+      ],
+      "meta_keywords": [
+        "पंकज पटेल की संपत्ति",
+        "पंकज पटेल का कारोबार",
+        "पंकज पटेल की प्रोफ़ाइल",
+        "Zydus Lifesciences Limited"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/radhakishan-damani-family.html": {
+      "language": "hi",
+      "title": "राधाकिशन दमानी एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
+      "description": "राधाकिशन दमानी मुंबई के निवेशक और Avenue Supermarts के संस्थापक हैं। Avenue Supermarts, DMart सुपरमार्केट श्रृंखला का संचालन करती है। Forbes की 2026.",
+      "canonical": "https://richlist.pages.dev/hi/radhakishan-damani-family",
+      "robots": "index,follow",
+      "focus_keyword": "राधाकिशन दमानी एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "राधाकिशन दमानी एवं परिवार का कारोबार",
+        "Avenue Supermarts Limited / DMart",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "राधाकिशन दमानी एवं परिवार की प्रोफ़ाइल",
+        "राधाकिशन दमानी एवं परिवार का कारोबार",
+        "Avenue Supermarts Limited / DMart",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/ravi-jaipuria.html": {
+      "language": "hi",
+      "title": "रवि जयपुरिया की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "रवि जयपुरिया, RJ Corp के प्रमुख और Varun Beverages के promoter एवं founding Chairman हैं। Forbes की 2026 India rich list में वे #20 पर USD 10.7 billion अनुमान…",
+      "canonical": "https://richlist.pages.dev/hi/ravi-jaipuria",
+      "robots": "index,follow",
+      "focus_keyword": "रवि जयपुरिया की संपत्ति",
+      "secondary_keywords": [
+        "रवि जयपुरिया का कारोबार",
+        "रवि जयपुरिया की प्रोफ़ाइल",
+        "RJ Corp / Varun Beverages / Devyani International"
+      ],
+      "meta_keywords": [
+        "रवि जयपुरिया की संपत्ति",
+        "रवि जयपुरिया का कारोबार",
+        "रवि जयपुरिया की प्रोफ़ाइल",
+        "RJ Corp / Varun Beverages / Devyani International"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -2092,6 +2290,28 @@
           ]
         }
       ]
+    },
+    "hi/shapoor-mistry-family.html": {
+      "language": "hi",
+      "title": "शापूर मिस्त्री एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
+      "description": "शापूर मिस्त्री, Shapoorji Pallonji Group के प्रमुख हैं और Forbes में सूचीबद्ध पारिवारिक संपत्ति अपने दिवंगत भाई साइरस मिस्त्री के परिवार के साथ साझा करते हैं।",
+      "canonical": "https://richlist.pages.dev/hi/shapoor-mistry-family",
+      "robots": "index,follow",
+      "focus_keyword": "शापूर मिस्त्री एवं परिवार की प्रोफ़ाइल",
+      "secondary_keywords": [
+        "शापूर मिस्त्री एवं परिवार का कारोबार",
+        "Shapoorji Pallonji Group",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "meta_keywords": [
+        "शापूर मिस्त्री एवं परिवार की प्रोफ़ाइल",
+        "शापूर मिस्त्री एवं परिवार का कारोबार",
+        "Shapoorji Pallonji Group",
+        "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "hi/shiv-nadar.html": {
       "language": "hi",
@@ -2376,6 +2596,28 @@
         "अमीर लोगों की दैनिक संपत्ति",
         "धन-संपत्ति लाभ और नुकसान",
         "आज के सबसे अमीर लोग"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/uday-kotak.html": {
+      "language": "hi",
+      "title": "उदय कोटक की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
+      "description": "उदय कोटक ने 1985 में वित्तीय सेवा फर्म शुरू की और उसे Kotak Mahindra Bank के रूप में विकसित किया। Forbes की 2026 India rich list में वे #14 पर हैं और उनकी…",
+      "canonical": "https://richlist.pages.dev/hi/uday-kotak",
+      "robots": "index,follow",
+      "focus_keyword": "उदय कोटक की संपत्ति",
+      "secondary_keywords": [
+        "उदय कोटक का कारोबार",
+        "उदय कोटक की प्रोफ़ाइल",
+        "Kotak Mahindra Bank / Kotak Mahindra Group"
+      ],
+      "meta_keywords": [
+        "उदय कोटक की संपत्ति",
+        "उदय कोटक का कारोबार",
+        "उदय कोटक की प्रोफ़ाइल",
+        "Kotak Mahindra Bank / Kotak Mahindra Group"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -2756,6 +2998,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "jamshyd-godrej-smita-godrej-crishna.html": {
+      "language": "en",
+      "title": "Jamshyd Godrej & Smita Godrej Crishna Profile & Business | RICHLIST",
+      "description": "Jamshyd Godrej and Smita Godrej Crishna are jointly listed in Forbes India's 2026 rich list at No.",
+      "canonical": "https://richlist.pages.dev/jamshyd-godrej-smita-godrej-crishna",
+      "robots": "index,follow",
+      "focus_keyword": "Jamshyd Godrej & Smita Godrej Crishna profile",
+      "secondary_keywords": [
+        "Jamshyd Godrej & Smita Godrej Crishna business profile",
+        "Godrej Enterprises Group / Godrej & Boyce",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Jamshyd Godrej & Smita Godrej Crishna profile",
+        "Jamshyd Godrej & Smita Godrej Crishna business profile",
+        "Godrej Enterprises Group / Godrej & Boyce",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "jeff-bezos.html": {
       "language": "en",
       "title": "Jeff Bezos Net Worth, Business & Profile | RICHLIST",
@@ -3012,6 +3276,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "kushal-pal-singh.html": {
+      "language": "en",
+      "title": "Kushal Pal Singh Net Worth, Business & Profile | RICHLIST",
+      "description": "Kushal Pal Singh joined DLF in 1961 and became central to the development of the company's real-estate business.",
+      "canonical": "https://richlist.pages.dev/kushal-pal-singh",
+      "robots": "index,follow",
+      "focus_keyword": "Kushal Pal Singh net worth",
+      "secondary_keywords": [
+        "Kushal Pal Singh business profile",
+        "DLF Limited",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Kushal Pal Singh net worth",
+        "Kushal Pal Singh business profile",
+        "DLF Limited",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "lakshmi-mittal.html": {
       "language": "en",
       "title": "Lakshmi N. Mittal Net Worth, Business & Profile | RICHLIST",
@@ -3119,6 +3405,28 @@
         "Leena Gandhi Tewari business profile",
         "USV Private Limited",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "madhukar-parekh-family.html": {
+      "language": "en",
+      "title": "Madhukar Parekh & family Profile, Age & Business | RICHLIST",
+      "description": "Madhukar B. Parekh is Executive Chairman of Pidilite Industries, the company associated with Fevicol, adhesives and sealants. Forbes ranks Madhukar.",
+      "canonical": "https://richlist.pages.dev/madhukar-parekh-family",
+      "robots": "index,follow",
+      "focus_keyword": "Madhukar Parekh & family profile",
+      "secondary_keywords": [
+        "Madhukar Parekh & family business profile",
+        "Pidilite Industries Limited",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Madhukar Parekh & family profile",
+        "Madhukar Parekh & family business profile",
+        "Pidilite Industries Limited",
+        "age and public information"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -3302,6 +3610,28 @@
         }
       ]
     },
+    "murali-divi-family.html": {
+      "language": "en",
+      "title": "Murali Divi & family Profile, Age & Business | RICHLIST",
+      "description": "Dr. Murali K. Divi founded Divi's Laboratories in 1990 and serves as its Managing Director. The company is known for active pharmaceutical.",
+      "canonical": "https://richlist.pages.dev/murali-divi-family",
+      "robots": "index,follow",
+      "focus_keyword": "Murali Divi & family profile",
+      "secondary_keywords": [
+        "Murali Divi & family business profile",
+        "Divi's Laboratories Limited",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Murali Divi & family profile",
+        "Murali Divi & family business profile",
+        "Divi's Laboratories Limited",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "narayana-murthy.html": {
       "language": "en",
       "title": "N.R. Narayana Murthy Net Worth, Business & Profile | RICHLIST",
@@ -3341,6 +3671,28 @@
         "Nitin Agrawal business profile",
         "Prakash Asphaltings & Toll Highways (India) Ltd.",
         "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "pankaj-patel.html": {
+      "language": "en",
+      "title": "Pankaj Patel Net Worth, Business & Profile | RICHLIST",
+      "description": "Pankaj Patel chairs Zydus Lifesciences, the pharmaceutical company formerly known as Cadila Healthcare.",
+      "canonical": "https://richlist.pages.dev/pankaj-patel",
+      "robots": "index,follow",
+      "focus_keyword": "Pankaj Patel net worth",
+      "secondary_keywords": [
+        "Pankaj Patel business profile",
+        "Zydus Lifesciences Limited",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Pankaj Patel net worth",
+        "Pankaj Patel business profile",
+        "Zydus Lifesciences Limited",
+        "dated wealth estimate"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -3407,6 +3759,50 @@
         "Profile RICHLIST",
         "billionaire intelligence",
         "business research"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "radhakishan-damani-family.html": {
+      "language": "en",
+      "title": "Radhakishan Damani & family Profile, Age & Business | RICHLIST",
+      "description": "Radhakishan Damani is a Mumbai-based investor and the founder of Avenue Supermarts, the company that owns and operates DMart.",
+      "canonical": "https://richlist.pages.dev/radhakishan-damani-family",
+      "robots": "index,follow",
+      "focus_keyword": "Radhakishan Damani & family profile",
+      "secondary_keywords": [
+        "Radhakishan Damani & family business profile",
+        "Avenue Supermarts Limited / DMart",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Radhakishan Damani & family profile",
+        "Radhakishan Damani & family business profile",
+        "Avenue Supermarts Limited / DMart",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "ravi-jaipuria.html": {
+      "language": "en",
+      "title": "Ravi Jaipuria Net Worth, Business & Profile | RICHLIST",
+      "description": "Ravi Jaipuria leads RJ Corp and is the promoter and founding Chairman of Varun Beverages.",
+      "canonical": "https://richlist.pages.dev/ravi-jaipuria",
+      "robots": "index,follow",
+      "focus_keyword": "Ravi Jaipuria net worth",
+      "secondary_keywords": [
+        "Ravi Jaipuria business profile",
+        "RJ Corp / Varun Beverages / Devyani International",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Ravi Jaipuria net worth",
+        "Ravi Jaipuria business profile",
+        "RJ Corp / Varun Beverages / Devyani International",
+        "dated wealth estimate"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -3523,6 +3919,28 @@
           ]
         }
       ]
+    },
+    "shapoor-mistry-family.html": {
+      "language": "en",
+      "title": "Shapoor Mistry & family Profile, Age & Business | RICHLIST",
+      "description": "Shapoor Mistry leads the Shapoorji Pallonji Group and shares the Forbes-listed family fortune with the family of his late brother Cyrus Mistry.",
+      "canonical": "https://richlist.pages.dev/shapoor-mistry-family",
+      "robots": "index,follow",
+      "focus_keyword": "Shapoor Mistry & family profile",
+      "secondary_keywords": [
+        "Shapoor Mistry & family business profile",
+        "Shapoorji Pallonji Group",
+        "age and public information"
+      ],
+      "meta_keywords": [
+        "Shapoor Mistry & family profile",
+        "Shapoor Mistry & family business profile",
+        "Shapoorji Pallonji Group",
+        "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "shiv-nadar.html": {
       "language": "en",
@@ -3834,6 +4252,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "uday-kotak.html": {
+      "language": "en",
+      "title": "Uday Kotak Net Worth, Business & Profile | RICHLIST",
+      "description": "Uday Kotak founded a finance firm in 1985 and developed it into Kotak Mahindra Bank, which became a major private-sector bank in India.",
+      "canonical": "https://richlist.pages.dev/uday-kotak",
+      "robots": "index,follow",
+      "focus_keyword": "Uday Kotak net worth",
+      "secondary_keywords": [
+        "Uday Kotak business profile",
+        "Kotak Mahindra Bank / Kotak Mahindra Group",
+        "dated wealth estimate"
+      ],
+      "meta_keywords": [
+        "Uday Kotak net worth",
+        "Uday Kotak business profile",
+        "Kotak Mahindra Bank / Kotak Mahindra Group",
+        "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "vikram-lal-family.html": {
       "language": "en",
       "title": "Vikram Lal & family Profile, Age & Business | RICHLIST",
@@ -3961,446 +4401,6 @@
         "Zhong Shanshan business profile",
         "Nongfu Spring Co., Ltd.",
         "dated wealth estimate"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "radhakishan-damani-family.html": {
-      "language": "en",
-      "title": "Radhakishan Damani & family — Family Wealth & Business | RICHLIST",
-      "description": "Radhakishan Damani is a Mumbai-based investor and the founder of Avenue Supermarts, the company that owns and operates DMart.",
-      "canonical": "https://richlist.pages.dev/radhakishan-damani-family",
-      "robots": "index,follow",
-      "focus_keyword": "Radhakishan Damani & family profile",
-      "secondary_keywords": [
-        "Radhakishan Damani & family business profile",
-        "Avenue Supermarts Limited / DMart",
-        "Retail and investments"
-      ],
-      "meta_keywords": [
-        "Radhakishan Damani & family profile",
-        "Radhakishan Damani & family business profile",
-        "Avenue Supermarts Limited / DMart",
-        "Retail and investments"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/radhakishan-damani-family.html": {
-      "language": "hi",
-      "title": "राधाकिशन दमानी एवं परिवार — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "राधाकिशन दमानी मुंबई के निवेशक और Avenue Supermarts के संस्थापक हैं। Avenue Supermarts, DMart सुपरमार्केट श्रृंखला का संचालन करती है। Forbes की 2026.",
-      "canonical": "https://richlist.pages.dev/hi/radhakishan-damani-family",
-      "robots": "index,follow",
-      "focus_keyword": "राधाकिशन दमानी एवं परिवार प्रोफ़ाइल",
-      "secondary_keywords": [
-        "राधाकिशन दमानी एवं परिवार कारोबार",
-        "Avenue Supermarts Limited / DMart",
-        "खुदरा व्यापार और निवेश"
-      ],
-      "meta_keywords": [
-        "राधाकिशन दमानी एवं परिवार प्रोफ़ाइल",
-        "राधाकिशन दमानी एवं परिवार कारोबार",
-        "Avenue Supermarts Limited / DMart",
-        "खुदरा व्यापार और निवेश"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "bajaj-family.html": {
-      "language": "en",
-      "title": "Bajaj Family — Family Wealth & Business | RICHLIST",
-      "description": "The Bajaj Family entry represents a jointly ranked business family associated with the century-old Bajaj Group.",
-      "canonical": "https://richlist.pages.dev/bajaj-family",
-      "robots": "index,follow",
-      "focus_keyword": "Bajaj Family profile",
-      "secondary_keywords": [
-        "Bajaj Family business profile",
-        "Bajaj Group",
-        "Diversified businesses, automotive and financial services"
-      ],
-      "meta_keywords": [
-        "Bajaj Family profile",
-        "Bajaj Family business profile",
-        "Bajaj Group",
-        "Diversified businesses, automotive and financial services"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/bajaj-family.html": {
-      "language": "hi",
-      "title": "बजाज परिवार — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "बजाज परिवार की यह प्रविष्टि एक संयुक्त कारोबारी परिवार को दर्शाती है, जिसका संबंध पुराने Bajaj Group से है।",
-      "canonical": "https://richlist.pages.dev/hi/bajaj-family",
-      "robots": "index,follow",
-      "focus_keyword": "बजाज परिवार प्रोफ़ाइल",
-      "secondary_keywords": [
-        "बजाज परिवार कारोबार",
-        "Bajaj Group",
-        "विविध कारोबार, ऑटोमोबाइल और वित्तीय सेवाएँ"
-      ],
-      "meta_keywords": [
-        "बजाज परिवार प्रोफ़ाइल",
-        "बजाज परिवार कारोबार",
-        "Bajaj Group",
-        "विविध कारोबार, ऑटोमोबाइल और वित्तीय सेवाएँ"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "uday-kotak.html": {
-      "language": "en",
-      "title": "Uday Kotak — Net Worth & Business | RICHLIST",
-      "description": "Uday Kotak founded a finance firm in 1985 and developed it into Kotak Mahindra Bank, which became a major private-sector bank in India.",
-      "canonical": "https://richlist.pages.dev/uday-kotak",
-      "robots": "index,follow",
-      "focus_keyword": "Uday Kotak profile",
-      "secondary_keywords": [
-        "Uday Kotak business profile",
-        "Kotak Mahindra Bank / Kotak Mahindra Group",
-        "Banking and financial services"
-      ],
-      "meta_keywords": [
-        "Uday Kotak profile",
-        "Uday Kotak business profile",
-        "Kotak Mahindra Bank / Kotak Mahindra Group",
-        "Banking and financial services"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/uday-kotak.html": {
-      "language": "hi",
-      "title": "उदय कोटक — संपत्ति, आयु एवं कारोबार | RICHLIST हिन्दी",
-      "description": "उदय कोटक ने 1985 में वित्तीय सेवा फर्म शुरू की और उसे Kotak Mahindra Bank के रूप में विकसित किया।",
-      "canonical": "https://richlist.pages.dev/hi/uday-kotak",
-      "robots": "index,follow",
-      "focus_keyword": "उदय कोटक प्रोफ़ाइल",
-      "secondary_keywords": [
-        "उदय कोटक कारोबार",
-        "Kotak Mahindra Bank / Kotak Mahindra Group",
-        "बैंकिंग और वित्तीय सेवाएँ"
-      ],
-      "meta_keywords": [
-        "उदय कोटक प्रोफ़ाइल",
-        "उदय कोटक कारोबार",
-        "Kotak Mahindra Bank / Kotak Mahindra Group",
-        "बैंकिंग और वित्तीय सेवाएँ"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "murali-divi-family.html": {
-      "language": "en",
-      "title": "Murali Divi & family — Family Wealth & Business | RICHLIST",
-      "description": "Dr. Murali K. Divi founded Divi's Laboratories in 1990 and serves as its Managing Director. The company is known for active pharmaceutical.",
-      "canonical": "https://richlist.pages.dev/murali-divi-family",
-      "robots": "index,follow",
-      "focus_keyword": "Murali Divi & family profile",
-      "secondary_keywords": [
-        "Murali Divi & family business profile",
-        "Divi's Laboratories Limited",
-        "Pharmaceuticals and active pharmaceutical ingredients"
-      ],
-      "meta_keywords": [
-        "Murali Divi & family profile",
-        "Murali Divi & family business profile",
-        "Divi's Laboratories Limited",
-        "Pharmaceuticals and active pharmaceutical ingredients"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/murali-divi-family.html": {
-      "language": "hi",
-      "title": "मुरली दिवी एवं परिवार — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "डॉ. मुरली के. दिवी ने 1990 में Divi's Laboratories की स्थापना की और इसके Managing Director हैं।",
-      "canonical": "https://richlist.pages.dev/hi/murali-divi-family",
-      "robots": "index,follow",
-      "focus_keyword": "मुरली दिवी एवं परिवार प्रोफ़ाइल",
-      "secondary_keywords": [
-        "मुरली दिवी एवं परिवार कारोबार",
-        "Divi's Laboratories Limited",
-        "फार्मास्यूटिकल्स और सक्रिय औषधीय सामग्री"
-      ],
-      "meta_keywords": [
-        "मुरली दिवी एवं परिवार प्रोफ़ाइल",
-        "मुरली दिवी एवं परिवार कारोबार",
-        "Divi's Laboratories Limited",
-        "फार्मास्यूटिकल्स और सक्रिय औषधीय सामग्री"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "kushal-pal-singh.html": {
-      "language": "en",
-      "title": "Kushal Pal Singh — Net Worth & Business | RICHLIST",
-      "description": "Kushal Pal Singh joined DLF in 1961 and became central to the development of the company's real-estate business.",
-      "canonical": "https://richlist.pages.dev/kushal-pal-singh",
-      "robots": "index,follow",
-      "focus_keyword": "Kushal Pal Singh profile",
-      "secondary_keywords": [
-        "Kushal Pal Singh business profile",
-        "DLF Limited",
-        "Real estate"
-      ],
-      "meta_keywords": [
-        "Kushal Pal Singh profile",
-        "Kushal Pal Singh business profile",
-        "DLF Limited",
-        "Real estate"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/kushal-pal-singh.html": {
-      "language": "hi",
-      "title": "कुशल पाल सिंह — संपत्ति, आयु एवं कारोबार | RICHLIST हिन्दी",
-      "description": "कुशल पाल सिंह 1961 में DLF से जुड़े और कंपनी के रियल एस्टेट कारोबार के विकास में प्रमुख भूमिका निभाई।",
-      "canonical": "https://richlist.pages.dev/hi/kushal-pal-singh",
-      "robots": "index,follow",
-      "focus_keyword": "कुशल पाल सिंह प्रोफ़ाइल",
-      "secondary_keywords": [
-        "कुशल पाल सिंह कारोबार",
-        "DLF Limited",
-        "रियल एस्टेट"
-      ],
-      "meta_keywords": [
-        "कुशल पाल सिंह प्रोफ़ाइल",
-        "कुशल पाल सिंह कारोबार",
-        "DLF Limited",
-        "रियल एस्टेट"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "madhukar-parekh-family.html": {
-      "language": "en",
-      "title": "Madhukar Parekh & family — Family Wealth & Business | RICHLIST",
-      "description": "Madhukar B. Parekh is Executive Chairman of Pidilite Industries, the company associated with Fevicol, adhesives and sealants. Forbes ranks Madhukar.",
-      "canonical": "https://richlist.pages.dev/madhukar-parekh-family",
-      "robots": "index,follow",
-      "focus_keyword": "Madhukar Parekh & family profile",
-      "secondary_keywords": [
-        "Madhukar Parekh & family business profile",
-        "Pidilite Industries Limited",
-        "Adhesives, sealants and manufacturing"
-      ],
-      "meta_keywords": [
-        "Madhukar Parekh & family profile",
-        "Madhukar Parekh & family business profile",
-        "Pidilite Industries Limited",
-        "Adhesives, sealants and manufacturing"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/madhukar-parekh-family.html": {
-      "language": "hi",
-      "title": "मधुकर पारेख एवं परिवार — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "मधुकर बी. पारेख, Pidilite Industries के Executive Chairman हैं, जो Fevicol, adhesives और sealants जैसे उत्पादों से जुड़ी कंपनी है।",
-      "canonical": "https://richlist.pages.dev/hi/madhukar-parekh-family",
-      "robots": "index,follow",
-      "focus_keyword": "मधुकर पारेख एवं परिवार प्रोफ़ाइल",
-      "secondary_keywords": [
-        "मधुकर पारेख एवं परिवार कारोबार",
-        "Pidilite Industries Limited",
-        "चिपकाने वाले उत्पाद, सीलेंट और विनिर्माण"
-      ],
-      "meta_keywords": [
-        "मधुकर पारेख एवं परिवार प्रोफ़ाइल",
-        "मधुकर पारेख एवं परिवार कारोबार",
-        "Pidilite Industries Limited",
-        "चिपकाने वाले उत्पाद, सीलेंट और विनिर्माण"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "jamshyd-godrej-smita-godrej-crishna.html": {
-      "language": "en",
-      "title": "Jamshyd Godrej & Smita Godrej Crishna — Family Wealth & Business | RICHLIST",
-      "description": "Jamshyd Godrej and Smita Godrej Crishna are jointly listed in Forbes India's 2026 rich list at No.",
-      "canonical": "https://richlist.pages.dev/jamshyd-godrej-smita-godrej-crishna",
-      "robots": "index,follow",
-      "focus_keyword": "Jamshyd Godrej & Smita Godrej Crishna profile",
-      "secondary_keywords": [
-        "Jamshyd Godrej & Smita Godrej Crishna business profile",
-        "Godrej Enterprises Group / Godrej & Boyce",
-        "Consumer durables and diversified industrial businesses"
-      ],
-      "meta_keywords": [
-        "Jamshyd Godrej & Smita Godrej Crishna profile",
-        "Jamshyd Godrej & Smita Godrej Crishna business profile",
-        "Godrej Enterprises Group / Godrej & Boyce",
-        "Consumer durables and diversified industrial businesses"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/jamshyd-godrej-smita-godrej-crishna.html": {
-      "language": "hi",
-      "title": "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "जमशेद गोदरेज और स्मिता गोदरेज कृष्णा Forbes India की 2026 rich list में #19 पर संयुक्त USD 10.",
-      "canonical": "https://richlist.pages.dev/hi/jamshyd-godrej-smita-godrej-crishna",
-      "robots": "index,follow",
-      "focus_keyword": "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा प्रोफ़ाइल",
-      "secondary_keywords": [
-        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा कारोबार",
-        "Godrej Enterprises Group / Godrej & Boyce",
-        "उपभोक्ता टिकाऊ वस्तुएँ और विविध औद्योगिक कारोबार"
-      ],
-      "meta_keywords": [
-        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा प्रोफ़ाइल",
-        "जमशेद गोदरेज एवं स्मिता गोदरेज कृष्णा कारोबार",
-        "Godrej Enterprises Group / Godrej & Boyce",
-        "उपभोक्ता टिकाऊ वस्तुएँ और विविध औद्योगिक कारोबार"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "ravi-jaipuria.html": {
-      "language": "en",
-      "title": "Ravi Jaipuria — Net Worth & Business | RICHLIST",
-      "description": "Ravi Jaipuria leads RJ Corp and is the promoter and founding Chairman of Varun Beverages.",
-      "canonical": "https://richlist.pages.dev/ravi-jaipuria",
-      "robots": "index,follow",
-      "focus_keyword": "Ravi Jaipuria profile",
-      "secondary_keywords": [
-        "Ravi Jaipuria business profile",
-        "RJ Corp / Varun Beverages / Devyani International",
-        "Food, beverages and hospitality"
-      ],
-      "meta_keywords": [
-        "Ravi Jaipuria profile",
-        "Ravi Jaipuria business profile",
-        "RJ Corp / Varun Beverages / Devyani International",
-        "Food, beverages and hospitality"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/ravi-jaipuria.html": {
-      "language": "hi",
-      "title": "रवि जयपुरिया — संपत्ति, आयु एवं कारोबार | RICHLIST हिन्दी",
-      "description": "रवि जयपुरिया, RJ Corp के प्रमुख और Varun Beverages के promoter एवं founding Chairman हैं।",
-      "canonical": "https://richlist.pages.dev/hi/ravi-jaipuria",
-      "robots": "index,follow",
-      "focus_keyword": "रवि जयपुरिया प्रोफ़ाइल",
-      "secondary_keywords": [
-        "रवि जयपुरिया कारोबार",
-        "RJ Corp / Varun Beverages / Devyani International",
-        "खाद्य, पेय पदार्थ और आतिथ्य"
-      ],
-      "meta_keywords": [
-        "रवि जयपुरिया प्रोफ़ाइल",
-        "रवि जयपुरिया कारोबार",
-        "RJ Corp / Varun Beverages / Devyani International",
-        "खाद्य, पेय पदार्थ और आतिथ्य"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "shapoor-mistry-family.html": {
-      "language": "en",
-      "title": "Shapoor Mistry & family — Family Wealth & Business | RICHLIST",
-      "description": "Shapoor Mistry leads the Shapoorji Pallonji Group and shares the Forbes-listed family fortune with the family of his late brother Cyrus Mistry.",
-      "canonical": "https://richlist.pages.dev/shapoor-mistry-family",
-      "robots": "index,follow",
-      "focus_keyword": "Shapoor Mistry & family profile",
-      "secondary_keywords": [
-        "Shapoor Mistry & family business profile",
-        "Shapoorji Pallonji Group",
-        "Engineering, construction and diversified businesses"
-      ],
-      "meta_keywords": [
-        "Shapoor Mistry & family profile",
-        "Shapoor Mistry & family business profile",
-        "Shapoorji Pallonji Group",
-        "Engineering, construction and diversified businesses"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/shapoor-mistry-family.html": {
-      "language": "hi",
-      "title": "शापूर मिस्त्री एवं परिवार — परिवार की संपत्ति एवं कारोबार | RICHLIST हिन्दी",
-      "description": "शापूर मिस्त्री, Shapoorji Pallonji Group के प्रमुख हैं और Forbes में सूचीबद्ध पारिवारिक संपत्ति अपने दिवंगत भाई साइरस मिस्त्री के परिवार के साथ साझा करते हैं।",
-      "canonical": "https://richlist.pages.dev/hi/shapoor-mistry-family",
-      "robots": "index,follow",
-      "focus_keyword": "शापूर मिस्त्री एवं परिवार प्रोफ़ाइल",
-      "secondary_keywords": [
-        "शापूर मिस्त्री एवं परिवार कारोबार",
-        "Shapoorji Pallonji Group",
-        "इंजीनियरिंग, निर्माण और विविध कारोबार"
-      ],
-      "meta_keywords": [
-        "शापूर मिस्त्री एवं परिवार प्रोफ़ाइल",
-        "शापूर मिस्त्री एवं परिवार कारोबार",
-        "Shapoorji Pallonji Group",
-        "इंजीनियरिंग, निर्माण और विविध कारोबार"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "pankaj-patel.html": {
-      "language": "en",
-      "title": "Pankaj Patel — Net Worth & Business | RICHLIST",
-      "description": "Pankaj Patel chairs Zydus Lifesciences, the pharmaceutical company formerly known as Cadila Healthcare.",
-      "canonical": "https://richlist.pages.dev/pankaj-patel",
-      "robots": "index,follow",
-      "focus_keyword": "Pankaj Patel profile",
-      "secondary_keywords": [
-        "Pankaj Patel business profile",
-        "Zydus Lifesciences Limited",
-        "Pharmaceuticals and life sciences"
-      ],
-      "meta_keywords": [
-        "Pankaj Patel profile",
-        "Pankaj Patel business profile",
-        "Zydus Lifesciences Limited",
-        "Pharmaceuticals and life sciences"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
-    "hi/pankaj-patel.html": {
-      "language": "hi",
-      "title": "पंकज पटेल — संपत्ति, आयु एवं कारोबार | RICHLIST हिन्दी",
-      "description": "पंकज पटेल, Zydus Lifesciences के Chairman हैं, जिसे पहले Cadila Healthcare के नाम से जाना जाता था।",
-      "canonical": "https://richlist.pages.dev/hi/pankaj-patel",
-      "robots": "index,follow",
-      "focus_keyword": "पंकज पटेल प्रोफ़ाइल",
-      "secondary_keywords": [
-        "पंकज पटेल कारोबार",
-        "Zydus Lifesciences Limited",
-        "फार्मास्यूटिकल्स और जीवन विज्ञान"
-      ],
-      "meta_keywords": [
-        "पंकज पटेल प्रोफ़ाइल",
-        "पंकज पटेल कारोबार",
-        "Zydus Lifesciences Limited",
-        "फार्मास्यूटिकल्स और जीवन विज्ञान"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
