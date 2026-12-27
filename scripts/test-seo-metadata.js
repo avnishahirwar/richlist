@@ -225,6 +225,20 @@ for (const person of portraits) {
     person.name + " image URL must be first-party.");
 }
 
+for (const slug of ["sudhir-agarwal", "nitin-agrawal"]) {
+  const person = people.find(item => item.slug === slug);
+  assert.ok(person, slug + " must remain in the published profile data.");
+  assert.equal(person.estimated_net_worth, null, slug + " must not carry an unsupported personal net-worth estimate.");
+  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+    const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+    const pageTitle = decode((html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || "");
+    assert.doesNotMatch(pageTitle, /net worth|की संपत्ति/i, relative + " must not imply a verified personal net-worth estimate.");
+    const pageMetadata = metadata.pages[relative];
+    assert.ok(pageMetadata, relative + " must have SEO metadata.");
+    assert.doesNotMatch(pageMetadata.focus_keyword, /net worth|संपत्ति/i, relative + " must use a profile keyword rather than a net-worth keyword.");
+  }
+}
+
 console.log("RICHLIST page and image SEO checks passed.");
 console.log("HTML pages: " + htmlFiles.length + "; indexable: " + indexableCount + "; noindex: " + (htmlFiles.length - indexableCount));
 console.log("Unique titles and descriptions, clean canonicals, reciprocal hreflang, OG/Twitter, schema, sitemap and image metadata verified.");
