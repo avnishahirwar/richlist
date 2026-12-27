@@ -51,8 +51,8 @@ for(const path of ["countries.html","hi/countries.html"]){
  assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,14,path+" must server-render 14 national rich-list cards.");
  assert.ok(html.includes('numberOfItems\":195'));
 }
-assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries.html"));
-assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries.html"));
+assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries"));
+assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries"));
 console.log("195-country wealth directory data, source coverage, age filters, territory separation, and bilingual page checks passed.");
 
 assert.equal(data.countries.find(c=>c.name==="Namibia").record.people[0].age_as_of_source_date,89);
