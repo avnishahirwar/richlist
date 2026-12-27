@@ -759,11 +759,21 @@
     loadFollowState();
   }
 
-  ensureAgeHelper().then(() => fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }))
-    .then(response => {
+  async function loadProfileRecords() {
+    try {
+      const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
+      if (!response.ok) throw new Error("First-party profile API unavailable");
+      const payload = await response.json();
+      if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+      return payload.data;
+    } catch {
+      const response = await fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" });
       if (!response.ok) throw new Error("Profile data could not be loaded.");
       return response.json();
-    })
+    }
+  }
+
+  ensureAgeHelper().then(loadProfileRecords)
     .then(records => {
       const profile = records.find(item => item && item.slug === slug && item.status === "published");
       if (!profile) {
