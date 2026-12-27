@@ -91,7 +91,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
       portrait.loading="lazy";
       portrait.decoding="async";
       portrait.referrerPolicy="no-referrer";
-      portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+      portrait.title=[image.credit,image.license,image.transformation_note].filter(Boolean).join(" · ");
       if(image.license_url)portrait.dataset.licenseUrl=image.license_url;
       if(image.source_url)portrait.dataset.sourceUrl=image.source_url;
       person.prepend(portrait);
@@ -153,6 +153,9 @@ function renderLeader(host, profile, regionKey) {
     image.loading = "lazy";
     image.decoding = "async";
     image.referrerPolicy = "no-referrer";
+    image.title=[profile.image.credit,profile.image.license,profile.image.transformation_note].filter(Boolean).join(" · ");
+    if(profile.image.license_url)image.dataset.licenseUrl=profile.image.license_url;
+    if(profile.image.source_url)image.dataset.sourceUrl=profile.image.source_url;
     host.append(image);
   } else {
     const initials = String(profile.name || "R").split(/\s+/).slice(0, 2)
