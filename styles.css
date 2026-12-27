@@ -334,3 +334,59 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .market-age-cell { min-width: 105px; white-space:nowrap; }
 .market-age-cell strong { display:block; color:#f0e7d5; font-size:14px; font-weight:700; }
 .market-age-cell small { display:block; margin-top:4px; color:#8995a4; font-size:9px; line-height:1.35; white-space:normal; max-width:110px; }
+
+/* Today wealth dashboard */
+.today-page { padding-top:48px; }
+.today-hero { padding-bottom:24px; }
+.today-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:22px; }
+.today-date-block { display:grid; gap:5px; }
+.today-date-block strong { color:var(--gold2); font:23px var(--serif); font-weight:400; }
+.today-date-block small { color:var(--muted); font-size:10px; }
+.today-refresh { min-height:40px; }
+.today-method-note { margin:0 0 28px; padding:14px 17px; border:1px solid rgba(217,182,110,.25); border-left:3px solid var(--gold); border-radius:8px; background:rgba(217,182,110,.055); color:#c7d0db; font-size:11px; line-height:1.7; }
+.today-section-heading { margin-top:34px; margin-bottom:16px; }
+.today-region-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.today-region-card { min-width:0; padding:17px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(150deg,#141d2b,#0f1722); }
+.today-region-heading { display:flex; align-items:center; gap:10px; padding-bottom:13px; border-bottom:1px solid var(--line); }
+.today-region-index { color:var(--gold); font:18px var(--serif); }
+.today-region-heading h3 { flex:1; margin:0; color:#f0e7d5; font:22px var(--serif); font-weight:400; }
+.today-region-heading a { color:var(--gold2); font-size:10px; white-space:nowrap; }
+.today-mover-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; padding-top:13px; }
+.today-mover-panel { min-width:0; padding:12px; border:1px solid rgba(144,157,174,.13); border-radius:9px; background:rgba(3,8,15,.26); }
+.today-mover-title { display:flex; align-items:center; gap:7px; margin-bottom:10px; font-size:11px; font-weight:700; }
+.today-mover-title.is-gain { color:#8fc9a2; }
+.today-mover-title.is-loss { color:#df9690; }
+.today-mover-title span { font-size:17px; }
+.today-empty-state { min-height:106px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:5px; }
+.today-empty-mark { color:#7f8b9a; font:24px var(--serif); }
+.today-empty-title { margin:0; color:#d6dde5; font-size:10px; line-height:1.5; }
+.today-empty-note { color:#8290a0; font-size:9px; line-height:1.5; }
+.today-mover-items { margin:0; padding:0; list-style:none; }
+.today-mover-item { padding:9px 0; border-top:1px solid rgba(144,157,174,.13); }
+.today-mover-item:first-child { padding-top:0; border-top:0; }
+.today-mover-name { color:#f0e7d5; font-size:11px; font-weight:700; }
+.today-mover-change { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; margin-top:4px; }
+.today-mover-change strong { font-size:13px; }
+.today-mover-change strong.is-gain { color:#8fc9a2; }
+.today-mover-change strong.is-loss { color:#df9690; }
+.today-mover-change span { color:#b8c2ce; font-size:9px; }
+.today-mover-date { display:block; margin-top:4px; color:#7e8b9b; font-size:8px; line-height:1.4; }
+.today-leaders-section { margin-top:42px; }
+.today-leader-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+.today-leader-card { min-width:0; border:1px solid var(--line); border-radius:11px; background:#111a27; padding:15px; }
+.today-leader-kicker { min-height:25px; color:var(--gold2); font-size:8px; letter-spacing:.11em; line-height:1.55; }
+.today-leader-content { display:flex; gap:12px; align-items:flex-start; margin-top:8px; }
+.today-leader-photo,.today-leader-initials { width:58px; height:58px; flex:0 0 58px; border-radius:9px; object-fit:cover; background:#202d3d; }
+.today-leader-initials { display:grid; place-items:center; color:var(--gold2); font:20px var(--serif); }
+.today-leader-identity { display:grid; min-width:0; gap:5px; }
+.today-leader-name { color:#f2eadb; font:18px/1.2 var(--serif); overflow-wrap:anywhere; }
+.today-leader-role { margin:0; color:#8f9bab; font-size:9px; line-height:1.5; }
+.today-leader-wealth { display:block; margin-top:3px; color:var(--gold2); font:16px var(--serif); font-weight:400; overflow-wrap:anywhere; }
+.today-leader-rank,.today-leader-date { color:#8b97a7; font-size:8px; line-height:1.5; }
+.today-leader-source { margin-top:3px; color:#a9c0d7; font-size:9px; line-height:1.45; }
+.today-leader-view { margin-top:4px; color:var(--gold2); font-size:9px; }
+.today-leader-empty { margin:8px 0; color:#9aa6b5; font-size:11px; }
+.today-disclaimer { margin-top:24px; padding:13px 15px; border:1px solid var(--line); border-radius:8px; color:#8996a6; font-size:9px; line-height:1.7; }
+@media(max-width:1050px){.today-leader-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:760px){.today-page{padding-top:35px}.today-region-grid{grid-template-columns:1fr}.today-leader-grid{grid-template-columns:1fr}.today-mover-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.today-region-card{padding:13px}.today-leader-content{gap:10px}}
+@media(max-width:390px){.today-mover-columns{grid-template-columns:1fr}.today-empty-state{min-height:72px}}
