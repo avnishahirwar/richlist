@@ -167,8 +167,12 @@
   }
 
   function makeCard(profile) {
-    const article = document.createElement("article");
+    const article = document.createElement("a");
     article.className = "profile-card directory-card market-row";
+    if (profile.slug) {
+      article.href = "./" + encodeURIComponent(profile.slug);
+      article.setAttribute("aria-label", "Open profile for " + profile.name);
+    }
 
     const rankCell = document.createElement("div");
     rankCell.className = "market-rank";
@@ -242,19 +246,6 @@
     const spark = makeDirectorySparkline(points, profile);
     article.append(rankCell, photoWrap, identity, netWorthMetric, lastChangeMetric, yearChangeMetric, spark);
 
-    if (profile.slug) {
-      article.tabIndex = 0;
-      article.setAttribute("role", "link");
-      article.setAttribute("aria-label", "Open profile for " + profile.name);
-      const openProfile = () => { window.location.href = "./" + encodeURIComponent(profile.slug); };
-      article.addEventListener("click", openProfile);
-      article.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openProfile();
-        }
-      });
-    }
     return article;
   }
 
