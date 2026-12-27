@@ -2369,54 +2369,66 @@
   ],
   "additional_areas": [
     {
-      "country": "Guernsey",
-      "people": [
-        {
-          "name": "Stephen Lansdown",
-          "age_as_of_2026_03_01": 73,
-          "net_worth_usd_billion": 3.2,
-          "global_rank": 1325,
-          "wealth_source": "Financial services"
-        }
-      ],
-      "valuation_date": "2026-03-01",
-      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
-      "classification": "richest_billionaire_in_2026_source",
-      "joint_estimate": false,
+      "name": "Guernsey",
+      "code": "GG",
+      "iso3": "GGY",
+      "record": {
+        "people": [
+          {
+            "name": "Stephen Lansdown",
+            "age_as_of_2026_03_01": 73,
+            "net_worth_usd_billion": 3.2,
+            "global_rank": 1325,
+            "wealth_source": "Financial services"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      },
       "scope": "Additional economy or territory; outside the 195-country count"
     },
     {
-      "country": "Hong Kong",
-      "people": [
-        {
-          "name": "Robin Zeng",
-          "age_as_of_2026_03_01": 57,
-          "net_worth_usd_billion": 53.2,
-          "global_rank": 34,
-          "wealth_source": "Batteries"
-        }
-      ],
-      "valuation_date": "2026-03-01",
-      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
-      "classification": "richest_billionaire_in_2026_source",
-      "joint_estimate": false,
+      "name": "Hong Kong",
+      "code": "HK",
+      "iso3": "HKG",
+      "record": {
+        "people": [
+          {
+            "name": "Robin Zeng",
+            "age_as_of_2026_03_01": 57,
+            "net_worth_usd_billion": 53.2,
+            "global_rank": 34,
+            "wealth_source": "Batteries"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      },
       "scope": "Additional economy or territory; outside the 195-country count"
     },
     {
-      "country": "Taiwan",
-      "people": [
-        {
-          "name": "Terry Gou",
-          "age_as_of_2026_03_01": 75,
-          "net_worth_usd_billion": 15.3,
-          "global_rank": 190,
-          "wealth_source": "Electronics"
-        }
-      ],
-      "valuation_date": "2026-03-01",
-      "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
-      "classification": "richest_billionaire_in_2026_source",
-      "joint_estimate": false,
+      "name": "Taiwan",
+      "code": "TW",
+      "iso3": "TWN",
+      "record": {
+        "people": [
+          {
+            "name": "Terry Gou",
+            "age_as_of_2026_03_01": 75,
+            "net_worth_usd_billion": 15.3,
+            "global_rank": 190,
+            "wealth_source": "Electronics"
+          }
+        ],
+        "valuation_date": "2026-03-01",
+        "source_url": "https://tollbit.forbes.com/sites/asia-alexander/2026/03/11/the-richest-billionaire-in-each-country/",
+        "classification": "richest_billionaire_in_2026_source",
+        "joint_estimate": false
+      },
       "scope": "Additional economy or territory; outside the 195-country count"
     }
   ]
