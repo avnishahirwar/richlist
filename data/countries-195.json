@@ -4,7 +4,7 @@
   "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
   "source_published_on": "2026-03-11",
   "wealth_valuation_date": "2026-03-01",
-  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Eleven additional country-specific rich-list reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Cameroon, Ethiopia, Kenya, Lithuania, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These are reported national lists with differing dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 107 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
+  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Fourteen additional country-specific rich-list and richest-person reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Burkina Faso, Cameroon, Ethiopia, Gabon, Kenya, Lithuania, Madagascar, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These reported national lists use different dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 104 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
   "countries": [
     {
       "name": "Afghanistan",
@@ -372,7 +372,29 @@
       "name": "Burkina Faso",
       "code": "BF",
       "iso3": "BFA",
-      "record": null
+      "record": {
+        "country": "Burkina Faso",
+        "classification": "national_rich_list_report",
+        "source_title": "Burkina Faso’s richest man tasked with Gabon helicopter procurement",
+        "source_date": "2026-01-15",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://www.billionaires.africa/2026/01/15/burkina-fasos-richest-man-tasked-with-gabon-helicopter-procurement/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2025/02/20/burkina-fasos-richest-man-secures-5-2-million-to-support-togos-farmers/"
+        ],
+        "source_basis": "The January 2026 report explicitly describes Mahamadou Bonkoungou as Burkina Faso's richest man; earlier reporting repeats this country attribution. The 2026 article does not provide a comparable personal net-worth estimate.",
+        "people": [
+          {
+            "name": "Mahamadou Bonkoungou",
+            "wealth_source": "Construction, real estate, banking and regional infrastructure"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Burkina Faso's richest man.",
+        "wealth_note": "No current comparable personal net-worth amount is published in the 2026 source used for this country attribution.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Burundi",
@@ -817,7 +839,31 @@
       "name": "Gabon",
       "code": "GA",
       "iso3": "GAB",
-      "record": null
+      "record": {
+        "country": "Gabon",
+        "classification": "national_rich_list_report",
+        "source_title": "Class/Forbes: Christian Kerangall is Gabon's richest man in 2026",
+        "source_date": "2026-04-02",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://gabonmediatime.com/class-forbes-christian-kerangall-gabonais-le-plus-riche-en-2026/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2026/05/11/meet-christian-kerangall-the-quiet-franco-gabonese-tycoon-ranked-gabons-richest-man/"
+        ],
+        "source_basis": "The 2026 Gabonese business report says the annual Forbes Afrique ranking confirms Christian Kerangall as Gabon's wealthiest individual; a 2026 business profile also calls him the country's richest man.",
+        "people": [
+          {
+            "name": "Christian Kerangall",
+            "net_worth_display": "Approx. $600M",
+            "net_worth_usd_billion": 0.6,
+            "wealth_source": "Banking, industrial holdings, distribution, infrastructure and real estate"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Gabon's richest man.",
+        "wealth_note": "The approximately USD 600M figure is a local-media-reported estimate in April 2026, not an audited personal balance sheet. Other reports discuss older 2015 estimates; do not treat them as current.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Gambia",
@@ -1333,7 +1379,30 @@
       "name": "Madagascar",
       "code": "MG",
       "iso3": "MDG",
-      "record": null
+      "record": {
+        "country": "Madagascar",
+        "classification": "national_rich_list_report",
+        "source_title": "Ylias Akbaraly: Madagascar's richest man eyes a major Nigerian broadcasting deal",
+        "source_date": "2026-10-24",
+        "valuation_date": "2026 reporting",
+        "source_url": "https://nairametrics.com/2026/10/24/ylias-akbaraly-meet-madagascars-richest-man-eyeing-450-million-nigerian-broadcasting-deal/",
+        "corroborating_sources": [
+          "https://www.billionaires.africa/2026/10/22/madagascars-richest-man-ylias-akbaraly-eyes-450-million-nigeria-tv-deal/",
+          "https://www.billionaires.africa/2026/05/11/madagascars-richest-man-ylias-akbaraly-says-the-countrys-political-crisis-is-scaring-everyone-away-from-investment/"
+        ],
+        "source_basis": "Multiple 2026 business reports describe Ylias Akbaraly as Madagascar's richest businessman. The reporting identifies him but expressly notes that a publicly verified current personal net-worth valuation is not available.",
+        "people": [
+          {
+            "name": "Ylias Akbaraly",
+            "wealth_source": "Sipromad Group, manufacturing, finance, aviation, broadcasting and real estate"
+          }
+        ],
+        "gender_as_reported": "male",
+        "gender_basis": "The cited reports explicitly describe him as Madagascar's richest man.",
+        "wealth_note": "No publicly verified current personal net-worth figure is available. Older historical estimates are intentionally not presented as current wealth.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific richest-person reporting"
+      }
     },
     {
       "name": "Malawi",
@@ -2669,8 +2738,8 @@
       "scope": "Additional economy or territory; outside the 195-country count"
     }
   ],
-  "national_rich_list_count": 11,
+  "national_rich_list_count": 14,
   "billionaire_benchmark_count": 77,
-  "unverified_count": 107,
-  "country_sourced_record_count": 88
+  "unverified_count": 104,
+  "country_sourced_record_count": 91
 }
