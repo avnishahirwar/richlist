@@ -241,6 +241,44 @@ for (const slug of ["sudhir-agarwal", "nitin-agrawal"]) {
   }
 }
 
+
+const jointAndFamilyProfiles = [
+  "sudhir-samir-mehta",
+  "vikram-lal-family",
+  "kapil-rahul-bhatia",
+  "inder-jaisinghani-family"
+];
+for (const slug of jointAndFamilyProfiles) {
+  const person = people.find(item => item.slug === slug);
+  assert.ok(person && person.status === "published", slug + " must remain published.");
+  assert.equal(person.profile_type, "family_wealth_group");
+  assert.equal(person.compare_eligible, false, slug + " must not be treated as an individual wealth comparison subject.");
+  assert.ok(person.estimated_net_worth && person.as_of_date, slug + " needs a dated combined estimate.");
+  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+    const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+    assert.match(html, /<body[^>]*data-prerendered="true"/,
+      relative + " must expose a pre-rendered profile without depending on client-side data fetches.");
+    assert.doesNotMatch(html, /Loading source-reviewed profile|<div id="profile-content" class="hidden">/,
+      relative + " must not ship an empty/loading profile shell.");
+    assert.ok(html.includes(person.estimated_net_worth + " billion"),
+      relative + " must expose the sourced wealth estimate in static HTML.");
+    assert.ok(html.includes(person.as_of_date),
+      relative + " must expose the valuation date in static HTML.");
+    assert.ok(decode(html).includes(person.wealth_scope),
+      relative + " must expose the joint/family wealth limitation in static HTML.");
+    assert.ok(html.includes("profile-sources") && person.sources.every(source => html.includes(source.url)),
+      relative + " must expose every reviewed source link in static HTML.");
+    assert.ok(html.includes("profile-compare-cta") && /individual comparison unavailable|व्यक्तिगत तुलना उपलब्ध नहीं/i.test(html),
+      relative + " must disclose that combined wealth is not eligible for an individual comparison.");
+    const groupSchema = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(match => JSON.parse(match[1]))
+      .find(schema => schema["@type"] === "Thing" && schema.url === "https://richlist.pages.dev/" + relative.replace(/\.html$/, ""));
+    assert.ok(groupSchema, relative + " must use neutral Thing structured data for a joint/family wealth group.");
+    assert.doesNotMatch(JSON.stringify(groupSchema), /"@type":"Person"|"@type":"Organization"/,
+      relative + " must not misclassify a combined fortune as one person or a legal entity.");
+  }
+}
+
 console.log("RICHLIST page and image SEO checks passed.");
 console.log("HTML pages: " + htmlFiles.length + "; indexable: " + indexableCount + "; noindex: " + (htmlFiles.length - indexableCount));
 console.log("Unique titles and descriptions, clean canonicals, reciprocal hreflang, OG/Twitter, schema, sitemap and image metadata verified.");
