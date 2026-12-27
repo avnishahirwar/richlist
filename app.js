@@ -306,10 +306,10 @@
       );
     }
 
-    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India").length;
-    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global").length;
+    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India" && Number(profile.rank_india_2026) <= 100).length;
+    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global" && Number(profile.rank_global_2026) <= 100).length;
     count.textContent = visible.length + " shown · " + profiles.length +
-      "/200 published (India " + indiaCount + "/100 · World " + worldCount + "/100)";
+      "/200 verified in Global + India lists (India " + indiaCount + "/100 · World " + worldCount + "/100)";
     const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender ||
       (sort && sort.value !== "rank"));
     clear.classList.toggle("visible",hasFilters);
@@ -337,15 +337,16 @@
     .then(data=>{
       profiles = Array.isArray(data) ? data.filter(profile=>
         profile && profile.status === "published" && profile.name &&
-        (profile.rank_scope === "India" || profile.rank_scope === "Global")
+        ((profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100) ||
+          (profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100))
       ) : [];
       profiles.sort((a,b)=>{
         const rankA = Number(a.rank_scope === "Global" ? a.rank_global_2026 : a.rank_india_2026) || 999999;
         const rankB = Number(b.rank_scope === "Global" ? b.rank_global_2026 : b.rank_india_2026) || 999999;
         return (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) || rankA-rankB;
       });
-      const india = profiles.filter(p=>p.rank_scope==="India").slice(0,100);
-      const world = profiles.filter(p=>p.rank_scope==="Global").slice(0,100);
+      const india = profiles.filter(p=>p.rank_scope==="India" && Number(p.rank_india_2026)<=100).slice(0,100);
+      const world = profiles.filter(p=>p.rank_scope==="Global" && Number(p.rank_global_2026)<=100).slice(0,100);
       profiles = [...world,...india];
       fill(country,unique("country"),"All countries");
       fill(industry,unique("industry"),"All industries");
