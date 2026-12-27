@@ -1,0 +1,38 @@
+[
+  {
+    "company_slug": "tesla",
+    "company_name": "Tesla, Inc.",
+    "cik": "0001318605",
+    "exchange": "NASDAQ",
+    "ticker": "TSLA",
+    "profile_slugs": ["elon-musk"],
+    "scope_note": "Issuer filings only; this is not a personal trading record or a live share-price feed."
+  },
+  {
+    "company_slug": "amazon",
+    "company_name": "Amazon.com, Inc.",
+    "cik": "0001018724",
+    "exchange": "NASDAQ",
+    "ticker": "AMZN",
+    "profile_slugs": ["jeff-bezos"],
+    "scope_note": "Issuer filings only; this is not a personal trading record or a live share-price feed."
+  },
+  {
+    "company_slug": "meta",
+    "company_name": "Meta Platforms, Inc.",
+    "cik": "0001326801",
+    "exchange": "NASDAQ",
+    "ticker": "META",
+    "profile_slugs": ["mark-zuckerberg"],
+    "scope_note": "Issuer filings only; this is not a personal trading record or a live share-price feed."
+  },
+  {
+    "company_slug": "alphabet",
+    "company_name": "Alphabet Inc.",
+    "cik": "0001652044",
+    "exchange": "NASDAQ",
+    "ticker": "GOOGL / GOOG",
+    "profile_slugs": ["larry-page", "sergey-brin"],
+    "scope_note": "Issuer filings only; this is not a personal trading record or a live share-price feed."
+  }
+]
