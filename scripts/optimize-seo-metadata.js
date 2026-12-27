@@ -285,7 +285,7 @@ for (const person of people) {
     person.name + " RICHLIST profile",
     person.industry ? person.industry + " portrait" : "billionaire portrait"
   ].filter(Boolean);
-  imageRecordsByPath.set(person.image.local_path.replace(/^[/]+/, ""), {
+  imageRecordsByPath.set(person.image.local_path.replace(/^\/+/, ""), {
     title: person.image.title,
     alt: person.image.alt || person.image.title,
     caption: person.image.caption,
