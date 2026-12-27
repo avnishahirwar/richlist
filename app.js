@@ -64,12 +64,123 @@
     select.value = values.includes(previousValue) ? previousValue : "";
   }
 
+  function wealthPoints(profile) {
+    const currency = profile.currency || "USD";
+    return (Array.isArray(profile.wealth_history) ? profile.wealth_history : [])
+      .filter(point => point && /^\d{4}-\d{2}-\d{2}$/.test(point.date || "") &&
+        Number.isFinite(Number(point.value)) && Number(point.value) > 0 &&
+        point.currency === currency && /^https:\/\//i.test(point.source_url || ""))
+      .slice()
+      .sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  }
+
+  function currencySymbol(currency) {
+    return ({USD:"$",INR:"₹",EUR:"€",GBP:"£",JPY:"¥",CNY:"¥",CHF:"CHF ",CAD:"CA$",AUD:"A$"})[currency] || (currency + " ");
+  }
+
+  function moneyInBillions(value, currency, signed) {
+    if (!Number.isFinite(value)) return "—";
+    const sign = signed ? (value > 0 ? "+" : value < 0 ? "−" : "") : "";
+    const digits = Math.abs(value) >= 100 ? 1 : 2;
+    return sign + currencySymbol(currency) + Math.abs(value).toFixed(digits) + "B";
+  }
+
+  function percentage(value) {
+    if (!Number.isFinite(value)) return "";
+    return (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(2) + "%";
+  }
+
+  function marketChange(points, period) {
+    if (points.length < 2) return null;
+    const current = points[points.length - 1];
+    if (period === "last") {
+      const previous = points[points.length - 2];
+      const amount = Number(current.value) - Number(previous.value);
+      return {amount, percent: previous.value ? amount / previous.value * 100 : null, from:previous.date, to:current.date};
+    }
+    const target = Date.parse(current.date) - 365 * 24 * 60 * 60 * 1000;
+    const baseline = points.slice(0, -1)
+      .map(point => ({point, distance:Math.abs(Date.parse(point.date) - target)}))
+      .filter(item => item.distance <= 45 * 24 * 60 * 60 * 1000)
+      .sort((a,b) => a.distance - b.distance)[0]?.point;
+    if (!baseline) return null;
+    const amount = Number(current.value) - Number(baseline.value);
+    return {amount, percent: baseline.value ? amount / baseline.value * 100 : null, from:baseline.date, to:current.date};
+  }
+
+  function makeMarketMetric(label, value, note, change) {
+    const box = document.createElement("div");
+    box.className = "market-metric";
+    const title = document.createElement("span");
+    title.className = "market-metric-label";
+    title.textContent = label;
+    const main = document.createElement("strong");
+    main.className = "market-metric-value" + (change === null ? " market-neutral" : change > 0 ? " market-positive" : change < 0 ? " market-negative" : " market-neutral");
+    main.textContent = value;
+    const detail = document.createElement("small");
+    detail.className = "market-metric-note";
+    detail.textContent = note;
+    box.append(title, main, detail);
+    return box;
+  }
+
+  function makeDirectorySparkline(points, profile) {
+    const wrap = document.createElement("div");
+    wrap.className = "market-spark";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 108 34");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", points.length > 1 ? "Historical net-worth trend" : "One dated net-worth observation; no trend established");
+    const ns = "http://www.w3.org/2000/svg";
+    if (points.length > 1) {
+      const values = points.map(point => Number(point.value));
+      const min = Math.min(...values);
+      const max = Math.max(...values);
+      const span = max - min || 1;
+      const coords = values.map((value,index) => ({
+        x: 5 + index * 98 / (values.length - 1),
+        y: 27 - ((value - min) / span) * 20
+      }));
+      const path = document.createElementNS(ns, "path");
+      path.setAttribute("d", coords.map((point,index) => (index ? "L" : "M") + point.x.toFixed(1) + " " + point.y.toFixed(1)).join(" "));
+      path.setAttribute("class", values[values.length - 1] >= values[0] ? "market-spark-line market-positive-line" : "market-spark-line market-negative-line");
+      svg.append(path);
+      const last = coords[coords.length - 1];
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", last.x);
+      dot.setAttribute("cy", last.y);
+      dot.setAttribute("r", "3");
+      dot.setAttribute("class", "market-spark-dot");
+      svg.append(dot);
+    } else if (points.length === 1) {
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", "94");
+      dot.setAttribute("cy", "17");
+      dot.setAttribute("r", "3.5");
+      dot.setAttribute("class", "market-spark-dot market-spark-dot-single");
+      svg.append(dot);
+    }
+    const label = document.createElement("small");
+    label.textContent = points.length > 1 ? points.length + " observations" : points.length === 1 ? "1 snapshot" : "No history";
+    wrap.append(svg, label);
+    return wrap;
+  }
+
   function makeCard(profile) {
     const article = document.createElement("article");
-    article.className = "profile-card directory-card";
+    article.className = "profile-card directory-card market-row";
+
+    const rankCell = document.createElement("div");
+    rankCell.className = "market-rank";
+    const rankNumber = document.createElement("strong");
+    const rankValue = profile.rank_scope === "India" ? profile.rank_india_2026 : profile.rank_global_2026;
+    rankNumber.textContent = rankValue ? String(rankValue) : "—";
+    const rankScope = document.createElement("small");
+    rankScope.textContent = profile.rank_scope === "India" ? "INDIA" : "WORLD";
+    rankCell.append(rankNumber, rankScope);
 
     const photoWrap = document.createElement("div");
-    photoWrap.className = "directory-photo-wrap";
+    photoWrap.className = "directory-photo-wrap market-photo";
 
     if (profile.image && profile.image.url && /^https:\/\//i.test(profile.image.url)) {
       const image = document.createElement("img");
@@ -92,48 +203,50 @@
       photoWrap.append(placeholder);
     }
 
-    const top = document.createElement("div");
-    top.className = "card-top";
-
-    const rank = document.createElement("span");
-    rank.textContent = profile.rank_global_2026
-      ? "GLOBAL RANK #" + profile.rank_global_2026
-      : profile.rank_india_2026
-        ? "INDIA RANK #" + profile.rank_india_2026
-        : "PROFILE";
-
-    const place = document.createElement("span");
-    place.textContent = profile.country || "Country under review";
-    top.append(rank, place);
-
+    const identity = document.createElement("div");
+    identity.className = "market-identity";
     const title = document.createElement("h3");
     title.textContent = profile.name;
-
     const meta = document.createElement("div");
     meta.className = "profile-meta";
-    meta.textContent = [
-      profile.position,
-      profile.organization,
-      profile.gender
-    ].filter(Boolean).join(" · ") || "Research details under review";
+    meta.textContent = [profile.country, profile.industry, profile.gender].filter(Boolean).join(" · ");
+    const organisation = document.createElement("small");
+    organisation.className = "market-organisation";
+    organisation.textContent = profile.organization || profile.position || "Business details under review";
+    identity.append(title, meta, organisation);
 
-    const worth = document.createElement("div");
-    worth.className = "profile-worth";
-    worth.textContent = profile.estimated_net_worth && profile.as_of_date
-      ? (profile.currency || "USD") + " " + profile.estimated_net_worth + " · as of " + profile.as_of_date + (profile.as_of_time ? " " + profile.as_of_time : "")
-      : "Net-worth estimate not published";
+    const points = wealthPoints(profile);
+    const current = points[points.length - 1];
+    const last = marketChange(points, "last");
+    const yearly = marketChange(points, "yearly");
+    const currency = profile.currency || current?.currency || "USD";
+    const currentValue = current
+      ? moneyInBillions(Number(current.value), currency, false)
+      : (profile.estimated_net_worth || "Not published");
+    const netDate = current ? "As of " + current.date + (current.time ? " · " + current.time : "") : "No dated snapshot";
 
-    article.append(photoWrap, top, title, meta, worth);
+    const netWorthMetric = makeMarketMetric("Net Worth", currentValue, netDate, null);
+    const lastChangeMetric = makeMarketMetric(
+      "Last Change",
+      last ? moneyInBillions(last.amount, currency, true) + (last.percent === null ? "" : " (" + percentage(last.percent) + ")") : "—",
+      last ? "Since " + last.from : "Previous comparable snapshot needed",
+      last ? last.amount : null
+    );
+    const yearChangeMetric = makeMarketMetric(
+      "Year-over-Year",
+      yearly ? moneyInBillions(yearly.amount, currency, true) + (yearly.percent === null ? "" : " (" + percentage(yearly.percent) + ")") : "—",
+      yearly ? "Compared with " + yearly.from : "12-month baseline unavailable",
+      yearly ? yearly.amount : null
+    );
+
+    const spark = makeDirectorySparkline(points, profile);
+    article.append(rankCell, photoWrap, identity, netWorthMetric, lastChangeMetric, yearChangeMetric, spark);
 
     if (profile.slug) {
       article.tabIndex = 0;
       article.setAttribute("role", "link");
       article.setAttribute("aria-label", "Open profile for " + profile.name);
-
-      const openProfile = () => {
-        window.location.href = "./" + encodeURIComponent(profile.slug);
-      };
-
+      const openProfile = () => { window.location.href = "./" + encodeURIComponent(profile.slug); };
       article.addEventListener("click", openProfile);
       article.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
@@ -142,7 +255,6 @@
         }
       });
     }
-
     return article;
   }
 
