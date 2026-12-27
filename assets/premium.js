@@ -60,7 +60,7 @@
         portrait.loading="lazy";
         portrait.decoding="async";
         portrait.referrerPolicy="no-referrer";
-        portrait.title=[image.credit,image.license].filter(Boolean).join(" · ");
+        portrait.title=[image.credit,image.license,image.transformation_note].filter(Boolean).join(" · ");
         if(image.licenseUrl)portrait.dataset.licenseUrl=image.licenseUrl;
         if(image.sourceUrl)portrait.dataset.sourceUrl=image.sourceUrl;
         identity.append(portrait);
