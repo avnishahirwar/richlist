@@ -210,7 +210,13 @@ for required in (
     "countries.html", "hi/countries.html", "assets/countries.js", "data/countries-195.json", "scripts/test-country-directory.js",
     "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
     "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html", "hi/compare.html", "hi/technical-analysis.html",
-    "functions/api/premium/technical-analysis.js"
+    "functions/api/premium/technical-analysis.js",
+    "admin.html", "assets/admin.js", "assets/admin.css", "assets/library/README.md",
+    "functions/_middleware.js", "functions/_lib/admin.js", "functions/_lib/editor-validation.js",
+    "functions/api/admin/records.js", "functions/api/admin/drafts.js", "functions/api/admin/draft-review.js",
+    "functions/api/admin/drafts-export.js", "functions/api/admin/assets.js", "functions/api/admin/metrics.js",
+    "migrations/0006_editor_assets_metrics.sql", "scripts/audit-intelligence-quality.js",
+    "scripts/test-editor-system.js", ".github/workflows/intelligence-quality.yml", "docs/ADMIN-DATA-GOVERNANCE.md"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")
