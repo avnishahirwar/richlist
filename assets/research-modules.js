@@ -92,7 +92,7 @@
       portrait.loading = "lazy";
       portrait.decoding = "async";
       portrait.referrerPolicy = "no-referrer";
-      portrait.title = [image.credit, image.license].filter(Boolean).join(" · ");
+      portrait.title = [image.credit, image.license, image.transformation_note].filter(Boolean).join(" · ");
       if (image.license_url) portrait.dataset.licenseUrl = image.license_url;
       if (image.source_url) portrait.dataset.sourceUrl = image.source_url;
       host.append(portrait);
@@ -131,7 +131,7 @@
     const portraitHtml = portrait && /^https:\/\//i.test(portrait.url || "")
       ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
       : "";
-    const portraitCredit = portrait ? [portrait.credit,portrait.license].filter(Boolean).join(" · ") : "";
+    const portraitCredit = portrait ? [portrait.credit,portrait.license,portrait.transformation_note].filter(Boolean).join(" · ") : "";
     const sectionHtml = sections.map(section =>
       "<section><h2>" + escapeHtml(section.title) + "</h2><p>" + escapeHtml(section.body) + "</p></section>"
     ).join("");
