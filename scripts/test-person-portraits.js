@@ -51,6 +51,14 @@ for(const person of withPortraits){
       page+" profile photo must use the first-party local asset.");
     assert.ok(!html.includes(image.original_url),
       page+" must not retain the upstream original image URL in static markup or social metadata.");
+    if(!page.startsWith("hi/")){
+      assert.ok(html.includes('"image":"'+image.url+'"'),
+        page+" Person JSON-LD image must use an absolute first-party URL.");
+      assert.ok(html.includes('property="og:image" content="'+image.url+'"'),
+        page+" Open Graph image must use an absolute first-party URL.");
+      assert.ok(html.includes('name="twitter:image" content="'+image.url+'"'),
+        page+" Twitter image must use an absolute first-party URL.");
+    }
     assert.ok(html.includes(image.license_url),
       page+" must preserve the visible source licence URL.");
     assert.ok(html.includes(image.source_url),
