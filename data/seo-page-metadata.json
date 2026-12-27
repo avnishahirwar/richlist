@@ -1,7 +1,25 @@
 {
-  "generated_at": "2026-12-27T16:56:10.769Z",
+  "generated_at": "2026-12-27T17:02:25.038Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
+  "social_card": {
+    "path": "assets/seo/richlist-social-card.png",
+    "url": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+    "title": "RICHLIST — Global Billionaire Intelligence",
+    "alt": "RICHLIST — Global Billionaire Intelligence. Know the wealth. Discover the business. Understand the empire.",
+    "caption": "RICHLIST is a source-led billionaire intelligence platform covering public wealth estimates, business histories and ownership research.",
+    "keywords": [
+      "RICHLIST",
+      "global billionaire intelligence",
+      "billionaire wealth research",
+      "Indian billionaires",
+      "business ownership intelligence"
+    ],
+    "mime_type": "image/png",
+    "width": 1200,
+    "height": 630,
+    "byte_size": 186022
+  },
   "pages": {
     "404.html": {
       "language": "en",
@@ -29,7 +47,7 @@
       "language": "en",
       "title": "About RICHLIST — Billionaire Intelligence",
       "description": "Learn how RICHLIST researches billionaire wealth, businesses and public information.",
-      "canonical": "https://richlist.pages.dev/about.html",
+      "canonical": "https://richlist.pages.dev/about",
       "robots": "index,follow",
       "focus_keyword": "about RICHLIST",
       "secondary_keywords": [
@@ -139,7 +157,7 @@
       "language": "en",
       "title": "Top 100 Richest People in Bhopal | RICHLIST",
       "description": "Bhopal's wealthiest business leaders, profiles, dated third-party wealth estimates and local business context.",
-      "canonical": "https://richlist.pages.dev/bhopal-top-100.html",
+      "canonical": "https://richlist.pages.dev/bhopal-top-100",
       "robots": "index,follow",
       "focus_keyword": "richest people in Bhopal",
       "secondary_keywords": [
@@ -161,7 +179,7 @@
       "language": "en",
       "title": "Free Net Worth Comparison & Personal Report Card | RICHLIST",
       "description": "Compare your estimated net worth with wealthy people in the world, India, Madhya Pradesh and Bhopal. Create and download a free personal report card.",
-      "canonical": "https://richlist.pages.dev/compare.html",
+      "canonical": "https://richlist.pages.dev/compare",
       "robots": "index,follow",
       "focus_keyword": "net worth comparison",
       "secondary_keywords": [
@@ -205,7 +223,7 @@
       "language": "en",
       "title": "Richest Person in Each of 195 Countries | RICHLIST",
       "description": "Explore the richest person identified by dated public sources across 195 countries, with age, source-described gender, estimated wealth and research notes.",
-      "canonical": "https://richlist.pages.dev/countries.html",
+      "canonical": "https://richlist.pages.dev/countries",
       "robots": "index,follow",
       "focus_keyword": "richest person in each country",
       "secondary_keywords": [
@@ -349,7 +367,7 @@
       "language": "en",
       "title": "Editorial Policy — RICHLIST",
       "description": "Review RICHLIST's editorial standards for source selection, fact checking, image rights, corrections, estimates and publication decisions.",
-      "canonical": "https://richlist.pages.dev/editorial-policy.html",
+      "canonical": "https://richlist.pages.dev/editorial-policy",
       "robots": "index,follow",
       "focus_keyword": "RICHLIST editorial policy",
       "secondary_keywords": [
@@ -461,7 +479,7 @@
       "language": "en",
       "title": "Top 100 Richest People in the World | RICHLIST",
       "description": "Explore the world's richest people with source-reviewed profiles, dated net-worth estimates, business information and gender filters.",
-      "canonical": "https://richlist.pages.dev/global-top-100.html",
+      "canonical": "https://richlist.pages.dev/global-top-100",
       "robots": "index,follow",
       "focus_keyword": "top 100 richest people in the world",
       "secondary_keywords": [
@@ -527,7 +545,7 @@
       "language": "hi",
       "title": "भोपाल के 100 सबसे अमीर लोग | RICHLIST",
       "description": "भोपाल के प्रमुख धनाढ्य कारोबारी, उनकी प्रोफ़ाइल, तारीख सहित संपत्ति अनुमान और स्थानीय कारोबार की जानकारी।",
-      "canonical": "https://richlist.pages.dev/hi/bhopal-top-100.html",
+      "canonical": "https://richlist.pages.dev/hi/bhopal-top-100",
       "robots": "index,follow",
       "focus_keyword": "भोपाल के सबसे अमीर लोग",
       "secondary_keywords": [
@@ -549,7 +567,7 @@
       "language": "hi",
       "title": "निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST",
       "description": "अपनी अनुमानित संपत्ति की तुलना दुनिया, भारत, मध्य प्रदेश और भोपाल के अमीर लोगों से करें। निःशुल्क रिपोर्ट कार्ड डाउनलोड करें।",
-      "canonical": "https://richlist.pages.dev/hi/compare.html",
+      "canonical": "https://richlist.pages.dev/hi/compare",
       "robots": "index,follow",
       "focus_keyword": "संपत्ति तुलना रिपोर्ट",
       "secondary_keywords": [
@@ -571,7 +589,7 @@
       "language": "hi",
       "title": "195 देशों में सबसे अमीर व्यक्ति | RICHLIST",
       "description": "195 देशों की देशवार निर्देशिका: दिनांकित अरबपति और राष्ट्रीय अमीर सूचियों से नाम, आयु, स्रोत में बताया गया जेंडर और उपलब्ध संपत्ति अनुमान देखें।",
-      "canonical": "https://richlist.pages.dev/hi/countries.html",
+      "canonical": "https://richlist.pages.dev/hi/countries",
       "robots": "index,follow",
       "focus_keyword": "195 देशों में सबसे अमीर व्यक्ति",
       "secondary_keywords": [
@@ -805,7 +823,7 @@
       "language": "hi",
       "title": "दुनिया के 100 सबसे अमीर लोग | RICHLIST",
       "description": "दुनिया के सबसे अमीर लोगों की सूची, स्रोत-समीक्षित प्रोफ़ाइल, अनुमानित संपत्ति, कारोबार और जेंडर फ़िल्टर के साथ।",
-      "canonical": "https://richlist.pages.dev/hi/global-top-100.html",
+      "canonical": "https://richlist.pages.dev/hi/global-top-100",
       "robots": "index,follow",
       "focus_keyword": "दुनिया के 100 सबसे अमीर लोग",
       "secondary_keywords": [
@@ -849,7 +867,7 @@
       "language": "hi",
       "title": "भारत के 100 सबसे अमीर लोग | RICHLIST",
       "description": "भारत के सबसे अमीर लोगों की सूची, स्रोत-समीक्षित प्रोफ़ाइल, संपत्ति अनुमान, कारोबार की जानकारी और जेंडर फ़िल्टर के साथ।",
-      "canonical": "https://richlist.pages.dev/hi/india-top-100.html",
+      "canonical": "https://richlist.pages.dev/hi/india-top-100",
       "robots": "index,follow",
       "focus_keyword": "भारत के 100 सबसे अमीर लोग",
       "secondary_keywords": [
@@ -1063,7 +1081,7 @@
       "language": "hi",
       "title": "मध्य प्रदेश के 100 सबसे अमीर लोग | RICHLIST",
       "description": "मध्य प्रदेश के प्रमुख धनाढ्य कारोबारी, उनकी प्रोफ़ाइल, अनुमानित संपत्ति, उद्योग और स्रोतों सहित।",
-      "canonical": "https://richlist.pages.dev/hi/madhya-pradesh-top-100.html",
+      "canonical": "https://richlist.pages.dev/hi/madhya-pradesh-top-100",
       "robots": "index,follow",
       "focus_keyword": "मध्य प्रदेश के सबसे अमीर लोग",
       "secondary_keywords": [
@@ -1355,7 +1373,7 @@
       "language": "hi",
       "title": "टेक्निकल एनालिसिस — RICHLIST Premium",
       "description": "RICHLIST Premium का टेक्निकल एनालिसिस अनुभाग। अभी डेटा लाइसेंस और सदस्य access तैयार किया जा रहा है।",
-      "canonical": "https://richlist.pages.dev/hi/technical-analysis.html",
+      "canonical": "https://richlist.pages.dev/hi/technical-analysis",
       "robots": "noindex,nofollow",
       "focus_keyword": "कंपनी टेक्निकल एनालिसिस",
       "secondary_keywords": [
@@ -1377,7 +1395,7 @@
       "language": "hi",
       "title": "आज का धन-संपत्ति डैशबोर्ड — RICHLIST",
       "description": "दुनिया, भारत, मध्य प्रदेश और भोपाल के धनाढ्य लोगों के सत्यापित दैनिक Gains, Losses और सबसे अमीर व्यक्ति।",
-      "canonical": "https://richlist.pages.dev/hi/today.html",
+      "canonical": "https://richlist.pages.dev/hi/today",
       "robots": "index,follow",
       "focus_keyword": "आज की धन-संपत्ति में बदलाव",
       "secondary_keywords": [
@@ -1620,7 +1638,7 @@
       "language": "en",
       "title": "Top 100 Richest People in India | RICHLIST",
       "description": "India's richest people ranked with source-reviewed profiles, dated wealth estimates, business context and gender filters.",
-      "canonical": "https://richlist.pages.dev/india-top-100.html",
+      "canonical": "https://richlist.pages.dev/india-top-100",
       "robots": "index,follow",
       "focus_keyword": "top 100 richest people in India",
       "secondary_keywords": [
@@ -1834,7 +1852,7 @@
       "language": "en",
       "title": "Top 100 Richest People in Madhya Pradesh | RICHLIST",
       "description": "Madhya Pradesh's wealthiest business leaders, with individual profiles, estimated fortunes, industries and source-linked evidence.",
-      "canonical": "https://richlist.pages.dev/madhya-pradesh-top-100.html",
+      "canonical": "https://richlist.pages.dev/madhya-pradesh-top-100",
       "robots": "index,follow",
       "focus_keyword": "richest people in Madhya Pradesh",
       "secondary_keywords": [
@@ -1890,7 +1908,7 @@
       "language": "en",
       "title": "RICHLIST Premium — ₹999/month",
       "description": "One RICHLIST Premium membership for advanced billionaire intelligence, company research and curated wealth analysis.",
-      "canonical": "https://richlist.pages.dev/membership.html",
+      "canonical": "https://richlist.pages.dev/membership",
       "robots": "index,follow",
       "focus_keyword": "Go deeper into the business behind wealth.",
       "secondary_keywords": [
@@ -1912,7 +1930,7 @@
       "language": "en",
       "title": "Methodology — RICHLIST",
       "description": "Read how RICHLIST distinguishes net-worth estimates, source of wealth and disclosed income, and how it dates, checks and cites public data.",
-      "canonical": "https://richlist.pages.dev/methodology.html",
+      "canonical": "https://richlist.pages.dev/methodology",
       "robots": "index,follow",
       "focus_keyword": "billionaire wealth methodology",
       "secondary_keywords": [
@@ -1990,7 +2008,7 @@
       "language": "en",
       "title": "Privacy Policy — RICHLIST",
       "description": "Read how RICHLIST handles website visits, account information, sign-in data, privacy requests and personal information.",
-      "canonical": "https://richlist.pages.dev/privacy.html",
+      "canonical": "https://richlist.pages.dev/privacy",
       "robots": "index,follow",
       "focus_keyword": "RICHLIST privacy policy",
       "secondary_keywords": [
@@ -2012,7 +2030,7 @@
       "language": "en",
       "title": "Billionaire profile — RICHLIST",
       "description": "View the RICHLIST public profile page for a selected account, where account access and public information are available.",
-      "canonical": "https://richlist.pages.dev/profile.html",
+      "canonical": "https://richlist.pages.dev/profile",
       "robots": "noindex,follow",
       "focus_keyword": "Profile",
       "secondary_keywords": [
@@ -2034,7 +2052,7 @@
       "language": "en",
       "title": "Refund & Cancellation Policy — RICHLIST",
       "description": "Read RICHLIST's published rules for Premium cancellations, refunds, billing questions and subscription-related requests.",
-      "canonical": "https://richlist.pages.dev/refund-cancellation.html",
+      "canonical": "https://richlist.pages.dev/refund-cancellation",
       "robots": "index,follow",
       "focus_keyword": "RICHLIST refund policy",
       "secondary_keywords": [
@@ -2258,7 +2276,7 @@
       "language": "en",
       "title": "Technical Analysis — RICHLIST Premium",
       "description": "Technical company and market analysis is a planned RICHLIST Premium feature. Public billionaire profiles and free comparison reports remain available.",
-      "canonical": "https://richlist.pages.dev/technical-analysis.html",
+      "canonical": "https://richlist.pages.dev/technical-analysis",
       "robots": "noindex,nofollow",
       "focus_keyword": "company technical analysis",
       "secondary_keywords": [
@@ -2280,7 +2298,7 @@
       "language": "en",
       "title": "Terms of Use — RICHLIST",
       "description": "Review the terms that govern use of RICHLIST public research, profile content, comparison tools and any future Premium features.",
-      "canonical": "https://richlist.pages.dev/terms.html",
+      "canonical": "https://richlist.pages.dev/terms",
       "robots": "index,follow",
       "focus_keyword": "RICHLIST terms of use",
       "secondary_keywords": [
@@ -2302,7 +2320,7 @@
       "language": "en",
       "title": "Today Wealth Dashboard — Gains, Losses & Richest People | RICHLIST",
       "description": "Today's source-verified billionaire wealth movers and the richest person across the world, India, Madhya Pradesh and Bhopal.",
-      "canonical": "https://richlist.pages.dev/today.html",
+      "canonical": "https://richlist.pages.dev/today",
       "robots": "index,follow",
       "focus_keyword": "daily billionaire wealth changes",
       "secondary_keywords": [

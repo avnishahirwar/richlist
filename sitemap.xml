@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://richlist.pages.dev/about.html</loc>
+    <loc>https://richlist.pages.dev/about</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -13,15 +13,15 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/bhopal-top-100.html</loc>
+    <loc>https://richlist.pages.dev/bhopal-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/compare.html</loc>
+    <loc>https://richlist.pages.dev/compare</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/countries.html</loc>
+    <loc>https://richlist.pages.dev/countries</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -50,7 +50,7 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/editorial-policy.html</loc>
+    <loc>https://richlist.pages.dev/editorial-policy</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -76,7 +76,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/global-top-100.html</loc>
+    <loc>https://richlist.pages.dev/global-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -88,15 +88,15 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/bhopal-top-100.html</loc>
+    <loc>https://richlist.pages.dev/hi/bhopal-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/compare.html</loc>
+    <loc>https://richlist.pages.dev/hi/compare</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/countries.html</loc>
+    <loc>https://richlist.pages.dev/hi/countries</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -147,7 +147,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/global-top-100.html</loc>
+    <loc>https://richlist.pages.dev/hi/global-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -155,7 +155,7 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/india-top-100.html</loc>
+    <loc>https://richlist.pages.dev/hi/india-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -208,7 +208,7 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/madhya-pradesh-top-100.html</loc>
+    <loc>https://richlist.pages.dev/hi/madhya-pradesh-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -278,7 +278,7 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/hi/today.html</loc>
+    <loc>https://richlist.pages.dev/hi/today</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -364,7 +364,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/india-top-100.html</loc>
+    <loc>https://richlist.pages.dev/india-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -417,7 +417,7 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/madhya-pradesh-top-100.html</loc>
+    <loc>https://richlist.pages.dev/madhya-pradesh-top-100</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -430,11 +430,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/membership.html</loc>
+    <loc>https://richlist.pages.dev/membership</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/methodology.html</loc>
+    <loc>https://richlist.pages.dev/methodology</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -447,11 +447,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/privacy.html</loc>
+    <loc>https://richlist.pages.dev/privacy</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/refund-cancellation.html</loc>
+    <loc>https://richlist.pages.dev/refund-cancellation</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
@@ -503,11 +503,11 @@
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/terms.html</loc>
+    <loc>https://richlist.pages.dev/terms</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://richlist.pages.dev/today.html</loc>
+    <loc>https://richlist.pages.dev/today</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
   <url>
