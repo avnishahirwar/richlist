@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-27",
+  "timezone": "Asia/Kolkata",
+  "generated_at": "2026-12-27T18:50:00+05:30",
+  "overview": "World figures are published daily billionaire net-worth changes as of 27 Dec 2026, 18:50 IST, compared with the prior trading-day close. India, Madhya Pradesh and Bhopal figures are not total-net-worth changes: they are estimated changes in two directly disclosed Dilip Buildcon shareholdings, using the latest disclosed share quantities (31 Mar 2026) and the latest Indian market close (24 Dec 2026). The Indian market's next trading session was not held on 25 Dec (holiday) or 26–27 Dec (weekend).",
+  "regions": {
+    "world": {
+      "metric_label": "Daily net-worth change · previous trading close",
+      "as_of_date": "2026-12-27",
+      "as_of_time": "18:50 IST",
+      "empty_note_gains": "No other World gainers are included in this five-person published snapshot.",
+      "empty_note_losses": "No other World losers are included in this five-person published snapshot.",
+      "source_links": [
+        {
+          "label": "Daily snapshot details ↗",
+          "url": "https://tollbit.forbes.com/real-time-billionaires"
+        }
+      ],
+      "gainers": [
+        {
+          "name": "He Xiangjian & family",
+          "display_value": "+$416.9M",
+          "change_percent": 1.04,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate."
+        },
+        {
+          "name": "Tadashi Yanai & family",
+          "display_value": "+$255.7M",
+          "change_percent": 0.4,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate."
+        },
+        {
+          "name": "Huang Li",
+          "display_value": "+$233.9M",
+          "change_percent": 5.3,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        },
+        {
+          "name": "Zhang Congyuan",
+          "display_value": "+$209.5M",
+          "change_percent": 2.66,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        },
+        {
+          "name": "Sandro Veronesi & family",
+          "display_value": "+$207.8M",
+          "change_percent": 13.16,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate."
+        }
+      ],
+      "losers": [
+        {
+          "name": "Chen Tianshi",
+          "display_value": "-$933.5M",
+          "change_percent": -3.91,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        },
+        {
+          "name": "Masayoshi Son",
+          "display_value": "-$847.1M",
+          "change_percent": -1.56,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        },
+        {
+          "name": "Wang Liping & family",
+          "display_value": "-$673.3M",
+          "change_percent": -4.02,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate."
+        },
+        {
+          "name": "Wang Xingxing",
+          "display_value": "-$642.5M",
+          "change_percent": -4.88,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        },
+        {
+          "name": "Li Min",
+          "display_value": "-$606.9M",
+          "change_percent": -9.63,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change"
+        }
+      ]
+    },
+    "india": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published India profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        }
+      ]
+    },
+    "madhya-pradesh": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published Madhya Pradesh profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        }
+      ]
+    },
+    "bhopal": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published Bhopal profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
