@@ -59,18 +59,18 @@ function formatWealth(profile) {
   const value = profile.estimated_net_worth || "Not publicly disclosed";
   return profile.currency ? profile.currency + " " + value : value;
 }
-function renderEmpty(host, isGain, emptyNote = "") {
+function renderEmpty(host, isGain, emptyNote = "", emptyNoteHi = "") {
   host.replaceChildren();
   const state = make("div", "today-empty-state");
   state.append(make("span", "today-empty-mark", "—"));
   state.append(make("p", "today-empty-title", isGain ? COPY.gainsEmpty : COPY.lossesEmpty));
-  state.append(make("small", "today-empty-note", emptyNote || COPY.noHistory));
+  state.append(make("small", "today-empty-note", (HINDI ? emptyNoteHi : emptyNote) || COPY.noHistory));
   host.append(state);
 }
 function renderMovers(host, movers, isGain, regionSnapshot = {}) {
   host.replaceChildren();
   if (!Array.isArray(movers) || !movers.length) {
-    renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses);
+    renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses, isGain ? regionSnapshot.empty_note_gains_hi : regionSnapshot.empty_note_losses_hi);
     return;
   }
 
