@@ -204,7 +204,11 @@
 
   function createReportHtml(report) {
     const cards = report.comparisons.map(item => {
-      return '<section class="card"><h2>' + escapeHtml(item.name) + '</h2>' +
+      const photo=item.image&&safeHttpsUrl(item.image.url)
+        ? '<img class="person-photo" src="' + escapeHtml(item.image.url) + '" alt="' + escapeHtml(item.image.alt||item.name) + '" loading="lazy" decoding="async">' +
+          '<p class="meta">' + escapeHtml([item.image.credit,item.image.license].filter(Boolean).join(" · ")) + '</p>'
+        : '';
+      return '<section class="card">' + photo + '<h2>' + escapeHtml(item.name) + '</h2>' +
         '<p><b>' + escapeHtml(copy.estimate) + ':</b> ' + escapeHtml(item.formatted) + '</p>' +
         '<p><b>' + escapeHtml(copy.difference) + ':</b> ' + escapeHtml(item.gapText) + '</p>' +
         '<p><b>' + escapeHtml(copy.ratio) + ':</b> ' + escapeHtml(item.ratioText) + '</p>' +
@@ -223,6 +227,7 @@
       '<style>body{font:16px/1.6 Arial,sans-serif;max-width:860px;margin:32px auto;padding:0 20px;color:#17202b}' +
       'h1,h2{font-family:Georgia,serif;font-weight:500}.meta{color:#65717e;font-size:12px}' +
       '.card{border:1px solid #d7dee7;border-radius:10px;padding:18px;margin:16px 0;break-inside:avoid}' +
+      '.person-photo{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px}' +
       '.hero{border-bottom:1px solid #d7dee7;padding-bottom:16px}footer{border-top:1px solid #d7dee7;padding-top:14px;color:#65717e;font-size:12px}</style>' +
       '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
       ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
@@ -263,6 +268,14 @@
       const gapText = sign + formatAmount(Math.abs(gap), currency);
       return {
         name: name,
+        image: profile.image && safeHttpsUrl(profile.image.url) ? {
+          url: safeHttpsUrl(profile.image.url),
+          alt: profile.image.alt || name,
+          credit: profile.image.credit || "",
+          license: profile.image.license || "",
+          licenseUrl: safeHttpsUrl(profile.image.license_url),
+          sourceUrl: safeHttpsUrl(profile.image.source_url)
+        } : null,
         formatted: formatAmount(wealth.value, currency),
         gapText: gapText,
         ratioText: ratio.toLocaleString(undefined, { maximumFractionDigits: 2 }) + "×",
@@ -299,8 +312,31 @@
     comparisons.forEach(item => {
       const card = document.createElement("article");
       card.className = "compare-result-card";
+      const identity=document.createElement("div");
+      identity.className="compare-result-person";
+      if(item.image&&safeHttpsUrl(item.image.url)){
+        const portrait=document.createElement("img");
+        portrait.className="compare-result-person-photo";
+        portrait.src=item.image.url;
+        portrait.alt=item.image.alt||item.name+" portrait";
+        portrait.loading="lazy";
+        portrait.decoding="async";
+        portrait.referrerPolicy="no-referrer";
+        portrait.title=[item.image.credit,item.image.license].filter(Boolean).join(" · ");
+        if(item.image.licenseUrl)portrait.dataset.licenseUrl=item.image.licenseUrl;
+        if(item.image.sourceUrl)portrait.dataset.sourceUrl=item.image.sourceUrl;
+        identity.append(portrait);
+      }else{
+        const fallback=document.createElement("span");
+        fallback.className="compare-result-person-photo compare-result-person-placeholder";
+        fallback.textContent=String(item.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+        fallback.setAttribute("role","img");
+        fallback.setAttribute("aria-label",item.name+" — portrait not yet available from a verified reusable source");
+        identity.append(fallback);
+      }
       const name = document.createElement("h3");
       name.textContent = item.name;
+      identity.append(name);
       const worth = document.createElement("strong");
       worth.textContent = item.formatted;
       const detail = document.createElement("small");
@@ -327,7 +363,7 @@
         link.textContent = source.title;
         sourceList.append(link);
       });
-      card.append(name, worth, detail, gap, ratio, industry, scope, sourceList);
+      card.append(identity, worth, detail, gap, ratio, industry, scope, sourceList);
       cards.append(card);
     });
     output.append(cards);
