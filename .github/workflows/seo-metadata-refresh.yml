@@ -7,6 +7,7 @@ on:
     paths:
       - "scripts/optimize-seo-metadata.js"
       - "scripts/create-seo-social-card.js"
+      - "scripts/test-seo-metadata.js"
       - ".github/workflows/seo-metadata-refresh.yml"
   workflow_dispatch:
 
