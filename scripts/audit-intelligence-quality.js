@@ -1,0 +1,220 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { readSourceDatasets } from "./sync-intelligence.js";
+import { normaliseIdentity } from "../functions/_lib/editor-validation.js";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const VERIFY_SOURCES = process.argv.includes("--verify-sources");
+const STRICT = process.argv.includes("--strict");
+const issues = [];
+const sourceUrls = new Set();
+
+function issue(severity, code, message, details = {}) {
+  issues.push({ severity, code, message, ...details });
+}
+
+function checkUnique(items, label, keyOf, code) {
+  const seen = new Map();
+  for (const item of items || []) {
+    const raw = keyOf(item);
+    const key = normaliseIdentity(raw);
+    if (!key) continue;
+    if (seen.has(key)) {
+      issue("error", code, "Duplicate " + label + " detected.", {
+        value: String(raw),
+        first: seen.get(key),
+        duplicate: item.slug || item.iso3 || item.code || item.name || ""
+      });
+    } else {
+      seen.set(key, item.slug || item.iso3 || item.code || item.name || String(raw));
+    }
+  }
+}
+
+function collectUrls(node, field = "") {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    node.forEach((item, index) => collectUrls(item, field + "[" + index + "]"));
+    return;
+  }
+  for (const [key, value] of Object.entries(node)) {
+    const nextField = field ? field + "." + key : key;
+    if (typeof value === "string" && /^https?:\/\//i.test(value)) {
+      let parsed;
+      try { parsed = new URL(value); }
+      catch {
+        issue("error", "invalid_source_url", "Malformed evidence URL.", { field: nextField, url: value });
+        continue;
+      }
+      if (parsed.protocol !== "https:") {
+        issue("warning", "non_https_source", "Evidence URL should use HTTPS.", { field: nextField, url: value });
+      }
+      sourceUrls.add(value);
+    } else if (value && typeof value === "object") {
+      collectUrls(value, nextField);
+    }
+  }
+}
+
+export function auditDatasets(data) {
+  issues.length = 0;
+  sourceUrls.clear();
+
+  const people = Array.isArray(data.people) ? data.people : [];
+  const companies = Array.isArray(data.companies) ? data.companies : [];
+  const dossiers = Array.isArray(data.dossiers) ? data.dossiers : [];
+  const countries = Array.isArray(data.countryDirectory?.countries) ? data.countryDirectory.countries : [];
+  const areas = Array.isArray(data.countryDirectory?.additional_areas) ? data.countryDirectory.additional_areas : [];
+
+  checkUnique(people, "person slug", item => item.slug, "duplicate_person_slug");
+  checkUnique(people.filter(item => item.status === "published"), "published person name", item => item.name, "duplicate_person_name");
+  checkUnique(companies, "company slug", item => item.slug, "duplicate_company_slug");
+  checkUnique(companies, "company name", item => item.name, "duplicate_company_name");
+  checkUnique(countries, "country ISO code", item => item.iso3 || item.code, "duplicate_country_code");
+  checkUnique(areas, "additional geography code", item => item.iso3 || item.code, "duplicate_area_code");
+  checkUnique(dossiers, "dossier slug", item => item.slug, "duplicate_dossier_slug");
+
+  for (const person of people) {
+    if (!person.slug || !person.name) issue("error", "person_identity_missing", "Person record needs a stable slug and name.", { slug: person.slug || "" });
+    if (person.status === "published" && (!Array.isArray(person.sources) || !person.sources.length)) {
+      issue("error", "published_person_without_sources", "Published person record needs at least one source.", { slug: person.slug });
+    }
+    if (person.image) {
+      const image = person.image;
+      const required = ["url", "credit", "license", "license_url", "source_url"];
+      const missing = required.filter(key => !image[key]);
+      if (missing.length) issue("warning", "image_rights_incomplete", "Image attribution or rights metadata is incomplete.", { slug: person.slug, missing });
+    }
+  }
+
+  for (const company of companies) {
+    if (!company.slug || !company.name) issue("error", "company_identity_missing", "Company record needs a stable slug and name.", { slug: company.slug || "" });
+    const localConnections = new Set();
+    for (const connection of company.connections || []) {
+      const key = [connection.person_slug, company.slug, connection.as_of || "", connection.relationship || ""].join("|");
+      if (localConnections.has(key)) {
+        issue("error", "duplicate_ownership_connection", "Duplicate person-company relationship exists within one company record.", {
+          company: company.slug, person: connection.person_slug, asOf: connection.as_of || ""
+        });
+      }
+      localConnections.add(key);
+      if (connection.ownership_percent !== undefined &&
+          (!Number.isFinite(Number(connection.ownership_percent)) || Number(connection.ownership_percent) < 0 || Number(connection.ownership_percent) > 100)) {
+        issue("error", "invalid_ownership_percentage", "Ownership percentage must be between 0 and 100.", { company: company.slug, person: connection.person_slug });
+      }
+    }
+  }
+
+  for (const country of countries) {
+    if (!country.name || !/^[A-Z]{3}$/.test(String(country.iso3 || country.code || "").toUpperCase())) {
+      issue("error", "invalid_country_identity", "Country needs a name and a three-letter ISO-style key.", { country: country.name || "" });
+    }
+  }
+
+  collectUrls({
+    people,
+    companies,
+    countryDirectory: data.countryDirectory,
+    dossiers,
+    today: data.today,
+    secIssuers: data.secIssuers,
+    secFilings: data.secFilings
+  });
+
+  return {
+    generatedAt: new Date().toISOString(),
+    sourceVerification: "not_run",
+    counts: {
+      people: people.length,
+      companies: companies.length,
+      countries: countries.length,
+      additionalAreas: areas.length,
+      dossiers: dossiers.length,
+      distinctHttpsSourceUrls: sourceUrls.size
+    },
+    issues: [...issues]
+  };
+}
+
+async function verifyOne(url) {
+  try {
+    let response = await fetch(url, {
+      method: "HEAD",
+      redirect: "follow",
+      signal: AbortSignal.timeout(10000),
+      headers: { "user-agent": "RICHLIST source-link availability check" }
+    });
+    if ([405, 501].includes(response.status)) {
+      response = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+        signal: AbortSignal.timeout(10000),
+        headers: { range: "bytes=0-0", "user-agent": "RICHLIST source-link availability check" }
+      });
+      if (response.body) await response.body.cancel().catch(() => {});
+    }
+    return {
+      url,
+      status: response.status,
+      ok: response.status >= 200 && response.status < 400,
+      finalHost: new URL(response.url || url).hostname
+    };
+  } catch (error) {
+    return { url, status: 0, ok: false, error: String(error?.message || error).slice(0, 180) };
+  }
+}
+
+async function verifyAll(urls, concurrency = 5) {
+  const queue = [...urls];
+  const results = [];
+  async function worker() {
+    while (queue.length) {
+      const url = queue.shift();
+      if (!url) return;
+      results.push(await verifyOne(url));
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, queue.length || 1) }, () => worker()));
+  return results.sort((a, b) => a.url.localeCompare(b.url));
+}
+
+async function main() {
+  const data = readSourceDatasets();
+  const report = auditDatasets(data);
+  if (VERIFY_SOURCES) {
+    const results = await verifyAll([...sourceUrls]);
+    report.sourceVerification = "completed";
+    report.sourceChecks = results;
+    const inaccessible = results.filter(item => !item.ok);
+    for (const item of inaccessible) {
+      report.issues.push({
+        severity: "warning",
+        code: "source_unreachable",
+        message: "The source URL did not return a normal successful response. This is an availability signal, not a factual-verification verdict.",
+        url: item.url,
+        status: item.status,
+        error: item.error || ""
+      });
+    }
+  }
+
+  const reportPath = path.join(ROOT, ".artifacts", "richlist-quality-report.json");
+  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
+  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  console.log(JSON.stringify(report, null, 2));
+
+  const errors = report.issues.filter(item => item.severity === "error");
+  if (STRICT && errors.length) {
+    console.error("RICHLIST data-quality audit failed with " + errors.length + " blocking issue(s).");
+    process.exitCode = 1;
+  }
+}
+
+const isDirectRun = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (isDirectRun) {
+  main().catch(error => {
+    console.error("RICHLIST quality audit failed:", error.message);
+    process.exitCode = 1;
+  });
+}
