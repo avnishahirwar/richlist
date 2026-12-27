@@ -96,16 +96,17 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}) {
     item.append(person, line);
     const asOf = move.as_of_date || move.asOf || regionSnapshot.as_of_date;
     const time = regionSnapshot.as_of_time ? " · " + regionSnapshot.as_of_time : "";
-    const measure = move.measure_label || regionSnapshot.metric_label || COPY.historyFoot;
+    const measure = HINDI ? (move.measure_label_hi || regionSnapshot.metric_label_hi || move.measure_label || regionSnapshot.metric_label || COPY.historyFoot) : (move.measure_label || regionSnapshot.metric_label || COPY.historyFoot);
     item.append(make("small", "today-mover-date", formatDate(asOf) + time + " · " + measure));
-    if (move.note) item.append(make("small", "today-mover-note", move.note));
+    const note = HINDI ? (move.note_hi || move.note) : move.note;
+    if (note) item.append(make("small", "today-mover-note", note));
 
     const links = Array.isArray(move.source_links) && move.source_links.length
       ? move.source_links
       : (Array.isArray(regionSnapshot.source_links) ? regionSnapshot.source_links : []);
     links.forEach(source => {
       if (!source || !/^https:\/\//i.test(source.url || "")) return;
-      const link = make("a", "today-mover-source", source.label || "Source details ↗");
+      const link = make("a", "today-mover-source", (HINDI ? (source.label_hi || source.label) : source.label) || (HINDI ? "स्रोत विवरण ↗" : "Source details ↗"));
       link.href = source.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -201,7 +202,7 @@ function renderDashboard(profiles, snapshot) {
   });
 
   if (snapshot?.overview) {
-    $("today-method-note").textContent = snapshot.overview;
+    $("today-method-note").textContent = HINDI ? (snapshot.overview_hi || snapshot.overview) : snapshot.overview;
   } else {
     const currentSnapshots = profiles.filter(profile =>
       profile.status === "published" &&
