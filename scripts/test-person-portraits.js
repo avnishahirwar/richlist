@@ -78,6 +78,8 @@ assert.ok(research.includes("loadProfilesBySlug"),"Research portraits must be ma
 
 const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
+assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
+assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
 const homeJs=read("app.js");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
 
