@@ -39,47 +39,49 @@
 <div class="ranking-filters">
 <input id="ranking-search" type="search" placeholder="नाम, कंपनी या उद्योग खोजें" aria-label="खोजें">
 <select id="ranking-gender" aria-label="जेंडर फ़िल्टर"><option value="">सभी जेंडर</option><option>Male</option><option>Female</option><option>Not publicly disclosed</option></select>
+<select id="ranking-age" aria-label="आयु फ़िल्टर"><option value="">सभी आयु</option><option value="under-30">30 वर्ष से कम</option><option value="30-39">30–39 वर्ष</option><option value="40-49">40–49 वर्ष</option><option value="50-59">50–59 वर्ष</option><option value="60-69">60–69 वर्ष</option><option value="70-plus">70 वर्ष और अधिक</option><option value="undisclosed">आयु उपलब्ध नहीं</option></select>
+<select id="ranking-sort" aria-label="सूची क्रम"><option value="rank">रैंक के अनुसार</option><option value="name">नाम A से Z</option><option value="age-asc">कम आयु पहले</option><option value="age-desc">अधिक आयु पहले</option></select>
 <span class="section-note" id="ranking-result-count">5 प्रोफ़ाइल</span>
 </div>
 <div class="ranking-table-scroll"><table class="ranking-table">
-<thead><tr><th scope="col">रैंक</th><th scope="col">व्यक्ति</th><th scope="col">अनुमानित संपत्ति</th><th scope="col">जेंडर</th><th scope="col">स्थान</th><th scope="col">उद्योग</th></tr></thead>
-<tbody id="ranking-table-body"><tr class="ranking-row" data-name="elon musk tesla, spacex technology, electric vehicles and aerospace" data-gender="Male" data-city="" data-currency="USD">
+<thead><tr><th scope="col">रैंक</th><th scope="col">व्यक्ति</th><th scope="col">अनुमानित संपत्ति</th><th scope="col">जेंडर</th><th scope="col">आयु</th><th scope="col">स्थान</th><th scope="col">उद्योग</th></tr></thead>
+<tbody id="ranking-table-body"><tr class="ranking-row" data-age="55" data-age-band="50-59" data-name="elon musk tesla, spacex technology, electric vehicles and aerospace" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#1</td>
 <td><a class="person-link" href="./elon-musk.html">Elon Musk</a><span class="person-sub">Chief Executive Officer, Tesla; Chief Executive Officer, SpaceX · Tesla, SpaceX</span></td>
 <td>USD 969 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="जन्मतिथि से गणना">55 वर्ष</td>
 <td>United States</td>
 <td>Technology, electric vehicles and aerospace</td>
 </tr>
-<tr class="ranking-row" data-name="jeff bezos amazon e-commerce, cloud computing and aerospace" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="62" data-age-band="60-69" data-name="jeff bezos amazon e-commerce, cloud computing and aerospace" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#2</td>
 <td><a class="person-link" href="./jeff-bezos.html">Jeff Bezos</a><span class="person-sub">Executive Chair · Amazon</span></td>
 <td>USD 391 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="जन्मतिथि से गणना">62 वर्ष</td>
 <td>United States</td>
 <td>E-commerce, cloud computing and aerospace</td>
 </tr>
-<tr class="ranking-row" data-name="mark zuckerberg meta platforms social media and technology" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="42" data-age-band="40-49" data-name="mark zuckerberg meta platforms social media and technology" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#3</td>
 <td><a class="person-link" href="./mark-zuckerberg.html">Mark Zuckerberg</a><span class="person-sub">Founder, Chairman and Chief Executive Officer · Meta Platforms</span></td>
 <td>USD 252.6 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="जन्मतिथि से गणना">42 वर्ष</td>
 <td>United States</td>
 <td>Social media and technology</td>
 </tr>
-<tr class="ranking-row" data-name="larry page alphabet inc. internet search and technology" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="53" data-age-band="50-59" data-name="larry page alphabet inc. internet search and technology" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#4</td>
 <td><a class="person-link" href="./larry-page.html">Larry Page</a><span class="person-sub">Co-Founder and Board Director · Alphabet Inc.</span></td>
 <td>USD 242.1 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="जन्मतिथि से गणना">53 वर्ष</td>
 <td>United States</td>
 <td>Internet search and technology</td>
 </tr>
-<tr class="ranking-row" data-name="sergey brin alphabet inc. internet search and technology" data-gender="Male" data-city="" data-currency="USD">
+<tr class="ranking-row" data-age="53" data-age-band="50-59" data-name="sergey brin alphabet inc. internet search and technology" data-gender="Male" data-city="" data-currency="USD">
 <td class="rank-number">#5</td>
 <td><a class="person-link" href="./sergey-brin.html">Sergey Brin</a><span class="person-sub">Co-Founder and Board Director · Alphabet Inc.</span></td>
 <td>USD 222.9 billion</td>
-<td>Male</td>
+<td>Male</td><td class="ranking-age" title="जन्मतिथि से गणना">53 वर्ष</td>
 <td>United States</td>
 <td>Internet search and technology</td>
 </tr></tbody>
@@ -91,7 +93,97 @@
 </div>
 </main>
 <footer class="site-footer"><a class="brand" href="./index.html"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a><div class="footer-links"><a href="./compare.html">निःशुल्क तुलना</a><a href="../methodology.html">कार्यप्रणाली</a><a href="../privacy.html">गोपनीयता</a><a href="../terms.html">Terms</a></div><p>RICHLIST पर हर सूची स्रोत, तारीख और उपलब्धता के अनुसार अपडेट होती है।</p></footer>
+<script src="../assets/age.js"></script>
 <script>
-(()=>{const search=document.getElementById("ranking-search"),gender=document.getElementById("ranking-gender"),rows=[...document.querySelectorAll(".ranking-row")],count=document.getElementById("ranking-result-count");function filter(){const q=(search.value||"").trim().toLowerCase(),g=gender.value;let n=0;rows.forEach(row=>{const ok=(!q||row.dataset.name.includes(q))&&(!g||row.dataset.gender===g);row.hidden=!ok;if(ok)n++;});count.textContent=n+" प्रोफ़ाइल";}search.addEventListener("input",filter);gender.addEventListener("change",filter);const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");if(toggle&&nav)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")!=="true";toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);});})();
+(()=> {
+  const search=document.getElementById("ranking-search");
+  const gender=document.getElementById("ranking-gender");
+  const ageFilter=document.getElementById("ranking-age");
+  const sort=document.getElementById("ranking-sort");
+  const rows=[...document.querySelectorAll(".ranking-row")];
+  const body=document.getElementById("ranking-table-body");
+  const count=document.getElementById("ranking-result-count");
+  const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
+  const root=hindi?"../":"./";
+  const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
+  function getBand(value) {
+    const age=Number(value);
+    if(!Number.isInteger(age)||age<0||age>=125)return "undisclosed";
+    if(age<30)return "under-30";
+    if(age<40)return "30-39";
+    if(age<50)return "40-49";
+    if(age<60)return "50-59";
+    if(age<70)return "60-69";
+    return "70-plus";
+  }
+  function compareRows(a,b) {
+    const mode=sort.value;
+    const aa=Number(a.dataset.age),bb=Number(b.dataset.age);
+    const hasA=Number.isFinite(aa),hasB=Number.isFinite(bb);
+    if(mode==="age-asc"||mode==="age-desc") {
+      if(hasA!==hasB)return hasA?-1:1;
+      if(hasA&&aa!==bb)return mode==="age-asc"?aa-bb:bb-aa;
+    } else if(mode==="name") {
+      return (a.dataset.name||"").localeCompare(b.dataset.name||"",hindi?"hi":"en");
+    }
+    const rankA=Number(a.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    const rankB=Number(b.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    return rankA-rankB;
+  }
+  function filter() {
+    const q=(search.value||"").trim().toLowerCase(),g=gender.value,a=ageFilter.value;
+    let visible=0;
+    rows.forEach(row=>{
+      const band=getBand(row.dataset.age);
+      row.dataset.ageBand=band;
+      const ok=(!q||(row.dataset.name||"").includes(q))&&
+        (!g||row.dataset.gender===g)&&(!a||band===a);
+      row.hidden=!ok;
+      if(ok)visible++;
+    });
+    rows.sort(compareRows).forEach(row=>body.append(row));
+    count.textContent=visible+(hindi?" प्रोफ़ाइल":" profiles");
+  }
+  async function updateAges() {
+    try {
+      const [response]=await Promise.all([fetch(root+"data/billionaires.json",{cache:"force-cache"})]);
+      if(!response.ok)throw new Error("Profile data unavailable");
+      const records=await response.json();
+      const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
+      rows.forEach(row=>{
+        const link=row.querySelector(".person-link");
+        const href=link?.getAttribute("href")||"";
+        const slug=decodeURIComponent(href.split("/").pop().replace(/\.html?$/i,""));
+        const profile=bySlug.get(slug);
+        const cell=row.querySelector(".ranking-age");
+        if(!profile||!cell)return;
+        const value=window.RICHLIST_AGE?.getAge(profile);
+        if(Number.isInteger(value)) {
+          row.dataset.age=String(value);
+          cell.textContent=value+(hindi?" वर्ष":" years");
+          cell.title=profile.date_of_birth
+            ? (hindi?"जन्मतिथि से गणना":"Calculated from public date of birth")
+            : (hindi?"रिपोर्टेड आयु: ":"Reported age as of ")+(profile.reported_age_as_of||"");
+        } else {
+          row.dataset.age="";
+          cell.textContent=profile.date_of_birth_status==="conflicting"
+            ? (hindi?"सार्वजनिक तिथियों में मतभेद":"Conflicting public dates")
+            : undisclosed;
+        }
+      });
+    } catch {}
+    filter();
+  }
+  [search,gender,ageFilter].forEach(control=>control.addEventListener("input",filter));
+  [gender,ageFilter,sort].forEach(control=>control.addEventListener("change",filter));
+  sort.addEventListener("change",filter);
+  const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
+  if(toggle&&nav)toggle.addEventListener("click",()=>{
+    const open=toggle.getAttribute("aria-expanded")!=="true";
+    toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);
+  });
+  updateAges();
+})();
 </script>
+
 </body></html>
