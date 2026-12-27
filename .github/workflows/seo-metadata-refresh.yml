@@ -38,11 +38,16 @@ jobs:
         run: node scripts/create-seo-social-card.js
       - name: Generate page-specific SEO metadata and image sitemap
         run: node scripts/optimize-seo-metadata.js
+      - name: Validate generated page and image SEO
+        run: |
+          node --check scripts/optimize-seo-metadata.js
+          node --check scripts/test-seo-metadata.js
+          node scripts/test-seo-metadata.js
       - name: Commit SEO metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json data/billionaires.json assets/seo
+          git add '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json data/billionaires.json assets/seo assets/favicon.svg
           if git diff --cached --quiet; then
             echo "No SEO metadata changes required." >> "$GITHUB_STEP_SUMMARY"
             exit 0
