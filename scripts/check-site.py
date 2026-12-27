@@ -49,6 +49,8 @@ try:
         report("data/billionaires.json must contain an array.")
     else:
         slugs = set()
+        published_counts = {"India": 0, "Global": 0}
+        published_names = set()
         for profile in profiles:
             slug = profile.get("slug")
             if not slug or slug in slugs:
@@ -57,6 +59,28 @@ try:
             if profile.get("status") == "published":
                 if not profile.get("name") or not profile.get("sources"):
                     report(f"Published profile {slug} needs a name and sources.")
+
+                scope = profile.get("rank_scope")
+                if scope not in published_counts:
+                    report(f"Published profile {slug} must have rank_scope India or Global.")
+                else:
+                    published_counts[scope] += 1
+                    if published_counts[scope] > 100:
+                        report(f"{scope} directory exceeds its 100-profile limit.")
+
+                normalized_name = " ".join(str(profile.get("name") or "").casefold().split())
+                if normalized_name in published_names:
+                    report(f"Duplicate published profile name: {profile.get('name')}")
+                published_names.add(normalized_name)
+
+                gender = profile.get("gender")
+                if gender not in (None, "", "Male", "Female", "Not publicly disclosed"):
+                    report(f"Published profile {slug} has an unsupported gender value: {gender}")
+
+                rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
+                rank = profile.get(rank_key)
+                if rank is not None and (not isinstance(rank, int) or rank < 1):
+                    report(f"Published profile {slug} has an invalid {rank_key}.")
                 route = ROOT / f"{slug}.html"
                 if not route.exists():
                     report(f"Published profile {slug} is missing its static route: {route.name}")
