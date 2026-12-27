@@ -1,4 +1,5 @@
 from html.parser import HTMLParser
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -76,6 +77,44 @@ try:
                 gender = profile.get("gender")
                 if gender not in (None, "", "Male", "Female", "Not publicly disclosed"):
                     report(f"Published profile {slug} has an unsupported gender value: {gender}")
+
+                history = profile.get("net_worth_history") or []
+                if not isinstance(history, list):
+                    report(f"Published profile {slug} net_worth_history must be an array.")
+                else:
+                    previous_timestamp = None
+                    history_currency = None
+                    history_unit = None
+                    for point in history:
+                        if not isinstance(point, dict):
+                            report(f"Published profile {slug} has a non-object net-worth history point.")
+                            continue
+                        required_history_fields = ("as_of", "value", "unit", "currency", "source_name", "source_url")
+                        if any(not point.get(field) for field in required_history_fields):
+                            report(f"Published profile {slug} has an incomplete net-worth history point.")
+                            continue
+                        try:
+                            timestamp = datetime.fromisoformat(str(point["as_of"]).replace("Z", "+00:00"))
+                            if timestamp.tzinfo is None:
+                                report(f"Published profile {slug} history timestamps must include a timezone.")
+                            if previous_timestamp is not None and timestamp <= previous_timestamp:
+                                report(f"Published profile {slug} history points must be strictly chronological.")
+                            previous_timestamp = timestamp
+                        except (TypeError, ValueError):
+                            report(f"Published profile {slug} has an invalid ISO 8601 history timestamp.")
+                        if not isinstance(point.get("value"), (int, float)) or point.get("value") < 0:
+                            report(f"Published profile {slug} has an invalid net-worth history value.")
+                        if point.get("unit") not in ("million", "billion", "trillion"):
+                            report(f"Published profile {slug} has an unsupported net-worth history unit.")
+                        if not str(point.get("source_url", "")).startswith("https://"):
+                            report(f"Published profile {slug} history source_url must use HTTPS.")
+                        if history_currency is None:
+                            history_currency = point.get("currency")
+                            history_unit = point.get("unit")
+                        elif point.get("currency") != history_currency or point.get("unit") != history_unit:
+                            report(f"Published profile {slug} history points must use one currency and unit.")
+                    if history and history[-1].get("as_of", "")[:10] != profile.get("as_of_date"):
+                        report(f"Published profile {slug} latest history date must match as_of_date.")
 
                 rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
                 rank = profile.get(rank_key)
