@@ -80,9 +80,8 @@
     } catch {}
     filter();
   }
-  [search,gender,ageFilter].forEach(control=>control.addEventListener("input",filter));
+  search.addEventListener("input",filter);
   [gender,ageFilter,sort].forEach(control=>control.addEventListener("change",filter));
-  sort.addEventListener("change",filter);
   const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
   if(toggle&&nav)toggle.addEventListener("click",()=>{
     const open=toggle.getAttribute("aria-expanded")!=="true";
