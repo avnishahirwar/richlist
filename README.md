@@ -28,7 +28,7 @@ The source-linked Billionaire Comparison Lab (2–4 profiles), extended research
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
-- Each reviewed person has an individual profile in English and Hindi. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld.
+- Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 27 December 2026, 16 of 27 published profiles have either a reliable date of birth or a dated age disclosure; the other 11 are undisclosed.
 - Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
 - The list target is 100 per directory. Show actual reviewed coverage clearly and do not invent profiles or rank positions to fill gaps.
 - Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass.
