@@ -1,0 +1,9 @@
+{
+  "status": "awaiting_contact_secret",
+  "source_name": "U.S. Securities and Exchange Commission EDGAR submissions API",
+  "source_url": "https://data.sec.gov/submissions/",
+  "generated_at": null,
+  "refresh_schedule": "Every 30 minutes on weekdays, subject to GitHub Actions scheduling",
+  "companies": [],
+  "scope_note": "Company issuer filing activity only for four U.S.-listed issuers. This is not a live stock quote, a personal trade feed, or a complete billionaire net-worth valuation."
+}

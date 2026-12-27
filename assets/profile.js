@@ -421,6 +421,76 @@
     overview.insertAdjacentElement("afterend",panel);
   }
 
+  function renderSecFilingMonitor(profile) {
+    if (document.getElementById("profile-sec-filings")) return;
+
+    fetch("./data/sec-filings.json", { cache: "no-store" })
+      .then(response => {
+        if (!response.ok) throw new Error("SEC filing monitor unavailable");
+        return response.json();
+      })
+      .then(data => {
+        if (data.status !== "active" || !Array.isArray(data.companies)) return;
+        const matches = data.companies.filter(company =>
+          Array.isArray(company.profile_slugs) &&
+          company.profile_slugs.includes(profile.slug) &&
+          Array.isArray(company.filings) &&
+          company.filings.length > 0
+        );
+        if (!matches.length) return;
+
+        const panel = make("section", "wealth-panel profile-detail-section sec-filings-panel");
+        panel.id = "profile-sec-filings";
+        panel.append(
+          make("div", "eyebrow", "AUTOMATIC PUBLIC-FILING MONITOR"),
+          make("h2", "detail-heading", "Latest company disclosures")
+        );
+
+        const generated = data.generated_at ? new Date(data.generated_at) : null;
+        const generatedLabel = generated && !Number.isNaN(generated.getTime())
+          ? generated.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC"
+          : "Date unavailable";
+        panel.append(make("p", "wealth-chart-footnote",
+          "SEC issuer filings · dataset updated " + generatedLabel));
+
+        matches.forEach(company => {
+          const block = make("div", "sec-issuer-block");
+          block.append(make("h3", "sec-issuer-title",
+            company.company_name + " · " + company.ticker));
+          const list = make("ol", "source-list sec-filing-list");
+          company.filings.slice(0, 8).forEach(filing => {
+            const item = make("li", "source-item");
+            const filed = filing.filed_at || "Date unavailable";
+            const link = make("a", "source-link",
+              (filing.form || "SEC filing") + " · " + filed);
+            const href = safeHttps(filing.source_url);
+            if (href) {
+              link.href = href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer nofollow";
+            }
+            item.append(link);
+            if (filing.description) {
+              item.append(make("p", "profile-meta", filing.description));
+            }
+            list.append(item);
+          });
+          block.append(list);
+          panel.append(block);
+        });
+
+        panel.append(make("p", "wealth-chart-footnote",
+          "Issuer filings are disclosure events, not live stock quotes, personal trades or real-time billionaire net-worth valuations. Some beneficial-owner filings are submitted under an individual's SEC identifier and may not appear in the issuer's filing feed."));
+        const wealthPanel = byId("profile-wealth-history");
+        const overview = document.querySelector(".profile-overview");
+        const anchor = wealthPanel || overview;
+        if (anchor) anchor.insertAdjacentElement("afterend", panel);
+      })
+      .catch(() => {
+        // A temporary filing-feed failure must not break the public profile.
+      });
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     document.title = profile.name + " — RICHLIST";
@@ -487,6 +557,7 @@
       "Review date pending"
     );
     renderWealthPanel(profile);
+    renderSecFilingMonitor(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
