@@ -184,8 +184,15 @@ function focusKeywords(relative, title, h1, person, isHindi) {
   if (person) {
     const name = isHindi && person.name_hi ? person.name_hi : person.name;
     const organization = person.organization || (person.companies || []).slice(0, 2).join(" ");
-    if (isHindi) return [name + " की संपत्ति", name + " का कारोबार", name + " की प्रोफ़ाइल", organization || "भारतीय धनाढ्य कारोबारी"];
-    return [name + " net worth", name + " business profile", organization || "billionaire business profile", "dated wealth estimate"];
+    const hasPersonalEstimate = Boolean(person.estimated_net_worth) && person.compare_eligible !== false;
+    if (isHindi) {
+      return hasPersonalEstimate
+        ? [name + " की संपत्ति", name + " का कारोबार", name + " की प्रोफ़ाइल", organization || "भारतीय धनाढ्य कारोबारी"]
+        : [name + " की प्रोफ़ाइल", name + " का कारोबार", organization || "भारतीय कारोबारी प्रोफ़ाइल", "उम्र और सार्वजनिक जानकारी"];
+    }
+    return hasPersonalEstimate
+      ? [name + " net worth", name + " business profile", organization || "billionaire business profile", "dated wealth estimate"]
+      : [name + " profile", name + " business profile", organization || "business leadership profile", "age and public information"];
   }
   const base = (h1 || title).replace(/[|—–•:]+/g, " ").replace(/\s+/g, " ").trim();
   if (isHindi) return [base, base + " सूची", "धन-संपत्ति जानकारी", "RICHLIST हिन्दी"];
@@ -337,8 +344,20 @@ for (const file of htmlFiles) {
   if (description !== oldDescription) repairedDescriptions++;
 
   let finalTitle = title;
-  if (person && !isHindi) finalTitle = person.name + " Net Worth, Business & Profile | RICHLIST";
-  else if (person && isHindi) finalTitle = (person.name_hi || person.name) + " की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी";
+  if (person) {
+    const displayName = isHindi ? (person.name_hi || person.name) : person.name;
+    const hasPersonalEstimate = Boolean(person.estimated_net_worth) && person.compare_eligible !== false;
+    const hasAge = Boolean(person.date_of_birth || person.reported_age);
+    if (isHindi) {
+      finalTitle = hasPersonalEstimate
+        ? displayName + " की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी"
+        : displayName + (hasAge ? " की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी" : " की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी");
+    } else {
+      finalTitle = hasPersonalEstimate
+        ? displayName + " Net Worth, Business & Profile | RICHLIST"
+        : displayName + (hasAge ? " Profile, Age & Business | RICHLIST" : " Profile & Business | RICHLIST");
+    }
+  }
   if (finalTitle !== title) html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(finalTitle) + "</title>");
 
   const existingCanonicalTag = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/i);
