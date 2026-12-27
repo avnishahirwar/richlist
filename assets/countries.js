@@ -26,7 +26,7 @@ let dataset=null;
 let localizedNames=null;
 let portraitsByName=new Map();
 function personNameKey(value){
- return String(value||"").toLocaleLowerCase().replace(/&\\s*family$/i,"").replace(/[^a-z0-9]+/g,"");
+ return String(value||"").toLocaleLowerCase().replace(/&\s*family$/i,"").replace(/[^a-z0-9]+/g,"");
 }
 function findPortrait(person){
  const key=personNameKey(person?.name);
@@ -36,7 +36,7 @@ function findPortrait(person){
 function renderPersonPortrait(person){
  const profile=findPortrait(person);
  const image=profile?.image;
- if(image&&/^https:\\/\\//i.test(image.url||"")){
+ if(image&&/^https:\/\/\//i.test(image.url||"")){
   const img=make("img","country-person-photo");
   img.src=image.url;
   img.alt=image.alt||profile.name+" portrait";
@@ -48,7 +48,7 @@ function renderPersonPortrait(person){
   if(image.source_url)img.dataset.sourceUrl=image.source_url;
   return img;
  }
- const initials=String(person?.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+ const initials=String(person?.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
  const fallback=make("span","country-person-photo country-person-photo-placeholder",initials);
  fallback.setAttribute("role","img");
  fallback.setAttribute("aria-label",String(person?.name||"Person")+" — portrait not yet available from a verified reusable source");
