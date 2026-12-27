@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const read = file => fs.readFileSync(path.join(root, file), "utf8");
+
+const config = read("functions/api/config.js");
+const googleRoute = read("functions/api/auth/google.js");
+const authLib = read("functions/_lib/auth.js");
+const membership = read("assets/membership.js");
+const setup = read("AUTH_SETUP.md");
+
+assert.ok(config.includes('googleClientId: env.GOOGLE_CLIENT_ID || ""'), "Only the public Google OAuth client ID may be exposed to the browser.");
+assert.ok(membership.includes("google.accounts.id.initialize"), "The account UI must initialise Google Identity Services.");
+assert.ok(membership.includes("google.accounts.id.renderButton"), "The account UI must render the Google button.");
+assert.ok(membership.includes('api("/api/auth/google"'), "Google credentials must be sent to the first-party verifier.");
+assert.ok(membership.includes("config.googleClientId"), "The public client ID must come from the runtime config.");
+assert.ok(membership.includes("https://accounts.google.com/gsi/client"), "Google Identity Services must load only when configured.");
+assert.ok(!membership.includes('["google", "Google", "G"]'), "Google must not be rendered twice through Supabase OAuth.");
+assert.ok(googleRoute.includes("consumeAuthRateLimit"), "Google login attempts must be rate limited.");
+assert.ok(googleRoute.includes("google_signin_ip"), "Google rate limiting must use the one-way hashed IP key.");
+assert.ok(googleRoute.includes("Content-Length"), "Google credential request bodies must have a size bound.");
+assert.ok(googleRoute.includes('"auth_provider = ?"'), "Google login must label the account provider.");
+assert.ok(authLib.includes("claims.email_verified !== true"), "Google email must be provider-verified.");
+assert.ok(authLib.includes("audiences.includes(clientId)"), "Google token audience must match the configured client ID.");
+assert.ok(authLib.includes('["accounts.google.com", "https://accounts.google.com"]'), "Google token issuer must be checked.");
+
+for (const page of ["account.html", "membership.html"]) {
+  const html = read(page);
+  assert.ok(html.includes('id="google-signin-button"'), page + " must provide a Google sign-in mount point.");
+  assert.ok(html.includes('id="auth-provider-buttons"'), page + " must preserve the other social provider mount point.");
+}
+
+assert.ok(setup.includes("GOOGLE_CLIENT_ID"), "The owner setup instructions must explain the Cloudflare variable.");
+assert.ok(setup.includes("do not change global defaults"), "The shared Supabase project must remain isolated.");
+assert.ok(setup.includes("no Google client secret is required") || setup.includes("A client secret is not required"), "The direct Google ID-token flow must not ask for a client secret.");
+
+console.log("RICHLIST first-party Google sign-in checks passed.");
