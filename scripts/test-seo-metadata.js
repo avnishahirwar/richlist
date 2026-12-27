@@ -262,6 +262,8 @@ for (const slug of jointAndFamilyProfiles) {
       relative + " must not ship an empty/loading profile shell.");
     assert.ok(html.includes(person.estimated_net_worth + " billion"),
       relative + " must expose the sourced wealth estimate in static HTML.");
+    assert.doesNotMatch(html, /USD [0-9.]+ billion billion/,
+      relative + " must not duplicate the wealth unit.");
     assert.ok(html.includes(person.as_of_date),
       relative + " must expose the valuation date in static HTML.");
     assert.ok(decode(html).includes(person.wealth_scope),
