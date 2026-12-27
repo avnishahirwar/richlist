@@ -83,7 +83,7 @@ export function normalizeGdeltArticles(payload, limit = 15) {
     let publishedAt = null;
     const rawDate = cleanText(item?.seendate, 24);
     if (/^\d{8}T\d{6}Z$/.test(rawDate)) {
-      publishedAt = rawDate.slice(0, 4) + "-" + rawDate.slice(4, 6) + "-" +
+      indexedAt = rawDate.slice(0, 4) + "-" + rawDate.slice(4, 6) + "-" +
         rawDate.slice(6, 8) + "T" + rawDate.slice(9, 11) + ":" +
         rawDate.slice(11, 13) + ":" + rawDate.slice(13, 15) + "Z";
     }
@@ -97,7 +97,7 @@ export function normalizeGdeltArticles(payload, limit = 15) {
       id: url,
       title,
       url,
-      publishedAt,
+      indexedAt,
       domain,
       language: cleanText(item?.language, 20),
       sourceCountry: cleanText(item?.sourcecountry, 60)
