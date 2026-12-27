@@ -19,7 +19,7 @@ assert.ok(published.some(country=>country.name==="Pakistan"&&country.record.peop
 assert.ok(published.some(country=>country.name==="Bulgaria"&&country.record.people.length===2));
 assert.ok(published.some(country=>country.name==="Switzerland"&&country.record.people.length===2));
 assert.ok(pending.every(country=>country.record===null));
-assert.ok(data.coverage_note.includes("not a claim that the other countries have no wealthy people"));
+assert.ok(data.coverage_note.includes("not a claim that no wealthy individual lives there"));
 for(const path of ["countries.html","hi/countries.html"]){
  const html=read(path);
  assert.ok(html.includes("assets/countries.js"));
