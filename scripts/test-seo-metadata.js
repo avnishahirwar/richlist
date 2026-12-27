@@ -260,8 +260,10 @@ for (const slug of jointAndFamilyProfiles) {
       relative + " must expose a pre-rendered profile without depending on client-side data fetches.");
     assert.doesNotMatch(html, /Loading source-reviewed profile|<div id="profile-content" class="hidden">/,
       relative + " must not ship an empty/loading profile shell.");
-    assert.ok(html.includes(person.estimated_net_worth + " billion"),
+    assert.ok(html.includes((person.currency || "USD") + " " + person.estimated_net_worth),
       relative + " must expose the sourced wealth estimate in static HTML.");
+    assert.doesNotMatch(html, /USD [0-9.]+ billion billion/,
+      relative + " must not duplicate the wealth unit.");
     assert.ok(html.includes(person.as_of_date),
       relative + " must expose the valuation date in static HTML.");
     assert.ok(decode(html).includes(person.wealth_scope),
