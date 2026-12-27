@@ -3,6 +3,7 @@ import {
   getCurrentPersonalAssets,
   getArchivedPersonalAssets,
   isReusableAssetImage,
+  mergePersonalAssetsFromLocal,
   validatePersonalAsset
 } from "../assets/personal-assets.js";
 
@@ -28,6 +29,19 @@ assert.deepEqual(getCurrentPersonalAssets([verifiedActive,sold,destroyed,reporte
 assert.deepEqual(getArchivedPersonalAssets([verifiedActive,sold,destroyed,reported]).map(x=>x.asset_id), ["jet-02","jet-03"]);
 assert.ok(validatePersonalAsset(missingEvidence).length > 0);
 assert.equal(getCurrentPersonalAssets("not-an-array").length, 0);
+
+const apiProfile = {slug:"mark-zuckerberg",name:"Mark Zuckerberg",rank_global_2026:3};
+const localProfile = {slug:"mark-zuckerberg",personal_assets:[verifiedActive]};
+const untouchedLocalProfile = {slug:"elon-musk",personal_assets:[]};
+const merged = mergePersonalAssetsFromLocal(
+  [apiProfile,{slug:"elon-musk",name:"Elon Musk"}],
+  [localProfile,untouchedLocalProfile]
+);
+assert.equal(merged[0].name,"Mark Zuckerberg");
+assert.equal(merged[0].personal_assets[0].asset_id,"jet-01");
+assert.deepEqual(merged[1].personal_assets,[]);
+assert.equal(mergePersonalAssetsFromLocal(null,[localProfile])[0].slug,"mark-zuckerberg");
+assert.deepEqual(mergePersonalAssetsFromLocal([apiProfile],null),[apiProfile]);
 
 const reusable = {
   url:"https://images.example.com/asset.webp",
