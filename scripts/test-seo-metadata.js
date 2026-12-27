@@ -157,7 +157,8 @@ for (const relative of htmlPaths) {
     }
   }
 
-  const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(x => x[0]);
+  // Runtime-filled placeholders (for example profile-photo before sign-in) have no src yet and are not sitemap images.
+  const imgTags = [...html.matchAll(/<img\b[^>]*>/gi)].map(x => x[0]).filter(tag => attr(tag, "src"));
   assert.equal(imgTags.length, record.page_images.length,
     relative + " image SEO inventory must match the HTML image tags.");
   for (const tag of imgTags) {
