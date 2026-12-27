@@ -23,7 +23,7 @@ function formatMoney(value){
 function ageMatch(record,filter){
   if(filter==="all")return true;
   const ages=(record?.people||[]).map(p=>p.age_as_of_2026_03_01).filter(Number.isFinite);
-  if(filter==="undisclosed")return !ages.length;
+  if(filter==="undisclosed")return !!record&&!ages.length;
   if(!ages.length)return false;
   return ages.some(age=>{
     if(filter==="under-30")return age<30;
