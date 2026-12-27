@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-27",
+  "timezone": "Asia/Kolkata",
+  "generated_at": "2026-12-27T18:50:00+05:30",
+  "overview": "World figures are published daily billionaire net-worth changes as of 27 Dec 2026, 18:50 IST, compared with the prior trading-day close. India, Madhya Pradesh and Bhopal figures are not total-net-worth changes: they are estimated changes in two directly disclosed Dilip Buildcon shareholdings, using the latest disclosed share quantities (31 Mar 2026) and the latest Indian market close (24 Dec 2026). The Indian market's next trading session was not held on 25 Dec (holiday) or 26–27 Dec (weekend).",
+  "regions": {
+    "world": {
+      "metric_label": "Daily net-worth change · previous trading close",
+      "as_of_date": "2026-12-27",
+      "as_of_time": "18:50 IST",
+      "empty_note_gains": "No other World gainers are included in this five-person published snapshot.",
+      "empty_note_losses": "No other World losers are included in this five-person published snapshot.",
+      "source_links": [
+        {
+          "label": "Daily snapshot details ↗",
+          "url": "https://tollbit.forbes.com/real-time-billionaires",
+          "label_hi": "दैनिक snapshot विवरण ↗"
+        }
+      ],
+      "gainers": [
+        {
+          "name": "He Xiangjian & family",
+          "display_value": "+$416.9M",
+          "change_percent": 1.04,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate.",
+          "measure_label_hi": "दैनिक अनुमानित संपत्ति बदलाव",
+          "note_hi": "पारिवारिक संयुक्त अनुमान।"
+        },
+        {
+          "name": "Tadashi Yanai & family",
+          "display_value": "+$255.7M",
+          "change_percent": 0.4,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate.",
+          "measure_label_hi": "दैनिक अनुमानित संपत्ति बदलाव",
+          "note_hi": "पारिवारिक संयुक्त अनुमान।"
+        },
+        {
+          "name": "Huang Li",
+          "display_value": "+$233.9M",
+          "change_percent": 5.3,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "दैनिक अनुमानित संपत्ति बदलाव"
+        },
+        {
+          "name": "Zhang Congyuan",
+          "display_value": "+$209.5M",
+          "change_percent": 2.66,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "दैनिक अनुमानित संपत्ति बदलाव"
+        },
+        {
+          "name": "Sandro Veronesi & family",
+          "display_value": "+$207.8M",
+          "change_percent": 13.16,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate.",
+          "measure_label_hi": "दैनिक अनुमानित संपत्ति बदलाव",
+          "note_hi": "पारिवारिक संयुक्त अनुमान।"
+        }
+      ],
+      "losers": [
+        {
+          "name": "Chen Tianshi",
+          "display_value": "-$933.5M",
+          "change_percent": -3.91,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "name": "Masayoshi Son",
+          "display_value": "-$847.1M",
+          "change_percent": -1.56,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "name": "Wang Liping & family",
+          "display_value": "-$673.3M",
+          "change_percent": -4.02,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "note": "Family-linked estimate.",
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "name": "Wang Xingxing",
+          "display_value": "-$642.5M",
+          "change_percent": -4.88,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "name": "Li Min",
+          "display_value": "-$606.9M",
+          "change_percent": -9.63,
+          "as_of_date": "2026-12-27",
+          "measure_label": "Daily net-worth change",
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        }
+      ],
+      "metric_label_hi": "दैनिक अनुमानित संपत्ति बदलाव · पिछले कारोबारी बंद भाव से तुलना",
+      "empty_note_gains_hi": "इस दैनिक प्रकाशित snapshot में इससे अधिक सत्यापित गेनर शामिल नहीं हैं।",
+      "empty_note_losses_hi": "इस दैनिक प्रकाशित snapshot में इससे अधिक सत्यापित लूज़र शामिल नहीं हैं।"
+    },
+    "india": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published India profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited",
+          "label_hi": "आधिकारिक बाज़ार भाव ↗"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175",
+          "label_hi": "शेयरधारिता खुलासा ↗"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 5,51,07,987 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        }
+      ],
+      "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
+    },
+    "madhya-pradesh": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published Madhya Pradesh profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited",
+          "label_hi": "आधिकारिक बाज़ार भाव ↗"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175",
+          "label_hi": "शेयरधारिता खुलासा ↗"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 5,51,07,987 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        }
+      ],
+      "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
+    },
+    "bhopal": {
+      "metric_label": "Listed shareholding value change · estimate, not total net worth",
+      "as_of_date": "2026-12-24",
+      "as_of_time": "16:00 IST · latest trading session",
+      "empty_note_gains": "No positive daily change in a directly disclosed listed holding was verified for the published Bhopal profiles.",
+      "empty_note_losses": "Only directly disclosed listed positions with a comparable closing price are included.",
+      "source_links": [
+        {
+          "label": "Official market quote ↗",
+          "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited",
+          "label_hi": "आधिकारिक बाज़ार भाव ↗"
+        },
+        {
+          "label": "Shareholding disclosure ↗",
+          "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175",
+          "label_hi": "शेयरधारिता खुलासा ↗"
+        }
+      ],
+      "gainers": [],
+      "losers": [
+        {
+          "slug": "dilip-suryavanshi",
+          "name": "Dilip Suryavanshi",
+          "display_value": "-₹8.82 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "55,107,987 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 5,51,07,987 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        },
+        {
+          "slug": "devendra-jain",
+          "name": "Devendra Jain",
+          "display_value": "-₹5.69 Cr",
+          "change_percent": -0.45,
+          "as_of_date": "2026-12-24",
+          "measure_label": "DBL listed-share holding value · estimate",
+          "note": "35,559,072 shares disclosed as at 31 Mar 2026; assumes the quantity was unchanged through the 24 Dec 2026 close.",
+          "source_links": [
+            {
+              "label": "Market price ↗",
+              "url": "https://www.nse.in/get-quote/equity/DBL/Dilip-Buildcon-Limited"
+            },
+            {
+              "label": "Share quantity ↗",
+              "url": "https://nsearchives.nseindia.com/annual_reports/AR_30831_DBL_2025_2026_A_13429300_29082026174236.pdf#page=175"
+            }
+          ],
+          "measure_label_hi": "सूचीबद्ध शेयर होल्डिंग मूल्य में अनुमानित बदलाव",
+          "note_hi": "31 मार्च 2026 को 3,55,59,072 शेयर घोषित; 24 दिसंबर 2026 के बंद भाव तक शेयरों की संख्या अपरिवर्तित मानी गई।"
+        }
+      ],
+      "metric_label_hi": "सूचीबद्ध शेयर होल्डिंग के मूल्य में अनुमानित बदलाव · कुल नेट-वर्थ नहीं",
+      "empty_note_gains_hi": "प्रकाशित सूची की प्रोफ़ाइलों के लिए किसी सीधे घोषित सूचीबद्ध हिस्सेदारी में सत्यापित दैनिक बढ़त नहीं मिली।",
+      "empty_note_losses_hi": "केवल सीधे घोषित सूचीबद्ध हिस्सेदारी और तुलनीय बंद भाव शामिल हैं।"
+    }
+  },
+  "overview_hi": "विश्व के आँकड़े 27 दिसंबर 2026 को 18:50 IST तक प्रकाशित दैनिक अरबपति-संपत्ति बदलाव हैं और पिछले कारोबारी दिन के बंद भाव से तुलना करते हैं। भारत, मध्य प्रदेश और भोपाल के आँकड़े कुल नेट-वर्थ में बदलाव नहीं हैं: ये Dilip Buildcon के दो प्रत्यक्ष रूप से घोषित शेयरधारकों की सूचीबद्ध हिस्सेदारी के अनुमानित बदलाव हैं। गणना 31 मार्च 2026 को घोषित शेयरों की संख्या और 24 दिसंबर 2026 के आख़िरी भारतीय बाज़ार बंद भाव पर आधारित है। 25 दिसंबर को बाज़ार अवकाश था और 26–27 दिसंबर सप्ताहांत था।"
+}
