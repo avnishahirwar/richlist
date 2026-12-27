@@ -52,6 +52,13 @@ assert.equal(sudhirAgarwal.rank_india_2026, 1607);
 assert.equal(sudhirAgarwal.regional_rankings.madhya_pradesh_2026, 11);
 assert.equal(sudhirAgarwal.regional_rankings.bhopal_2026, 6);
 assert.equal(sudhirAgarwal.estimated_net_worth, null, "Do not infer individual wealth from family or company holdings.");
+assert.equal(sudhirAgarwal.date_of_birth, "1967-07-20");
+assert.equal(sudhirAgarwal.date_of_birth_source.publisher, "D.B. Corp Ltd.");
+for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"]) {
+  const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  assert.ok(html.includes('data-age="59" data-age-band="50-59"'), path + " must show the officially disclosed age.");
+  assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
+}
 assert.equal(sudhirAgarwal.compare_eligible, false);
 assert.ok(sudhirAgarwal.sources.some(source => source.url === "https://dbcorpltd.com/director-profiles.php"));
 assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
