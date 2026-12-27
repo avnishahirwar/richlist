@@ -48,11 +48,13 @@ const home = scripts(read("index.html"));
 assert.ok(hasScriptTag(home, "./assets/age.js"), "Homepage age helper must remain deferred.");
 assert.ok(hasScriptTag(home, "./app.js"), "Homepage application must remain deferred.");
 
-const membership = scripts(read("membership.html"));
-assert.ok(hasScriptTag(membership, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"),
-  "Required membership SDK must be deferred rather than render-blocking.");
-assert.ok(hasScriptTag(membership, "./assets/membership.js"),
-  "Membership application must remain deferred and execute after the SDK.");
+for (const page of ["membership.html", "account.html"]) {
+  const pageScripts = scripts(read(page));
+  assert.ok(hasScriptTag(pageScripts, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"),
+    page + ": required auth SDK must be deferred rather than render-blocking.");
+  assert.ok(hasScriptTag(pageScripts, "./assets/membership.js"),
+    page + ": membership application must remain deferred and execute after the SDK.");
+}
 
 console.log("RICHLIST lightweight-delivery checks passed.");
 console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts and membership SDK order.");
