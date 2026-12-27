@@ -425,6 +425,10 @@
         }
       },
       "additionalProperties": false
+    },
+    "compare_eligible": {
+      "type": "boolean",
+      "description": "False when wealth estimate is joint-family/group linked and is not attributable to this individual. Excluded from personal net-worth comparisons."
     }
   }
 }
