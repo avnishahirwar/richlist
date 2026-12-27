@@ -113,7 +113,7 @@ try:
                             history_unit = point.get("unit")
                         elif point.get("currency") != history_currency or point.get("unit") != history_unit:
                             report(f"Published profile {slug} history points must use one currency and unit.")
-                    if history and history[-1].get("as_of", "")[:10] != profile.get("as_of_date"):
+                    if history and isinstance(history[-1], dict) and history[-1].get("as_of", "")[:10] != profile.get("as_of_date"):
                         report(f"Published profile {slug} latest history date must match as_of_date.")
 
                 rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
