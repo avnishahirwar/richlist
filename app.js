@@ -351,17 +351,42 @@
   });
 
   async function loadPublishedProfiles() {
-    try {
-      const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
-      if (!response.ok) throw new Error("First-party profile API unavailable");
-      const payload = await response.json();
-      if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-      return payload.data;
-    } catch {
-      const response = await fetch("./data/billionaires.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Directory data unavailable");
-      return response.json();
+    const [apiResult, localResult] = await Promise.allSettled([
+      fetch("/api/intelligence/people?limit=500", { cache: "no-store" }).then(async response => {
+        if (!response.ok) throw new Error("First-party profile API unavailable");
+        const payload = await response.json();
+        if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+        return payload.data;
+      }),
+      fetch("./data/billionaires.json", { cache: "no-store" }).then(async response => {
+        if (!response.ok) throw new Error("Static profile dataset unavailable");
+        const records = await response.json();
+        if (!Array.isArray(records)) throw new Error("Invalid static profile dataset");
+        return records;
+      })
+    ]);
+
+    const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
+    if (apiResult.status === "fulfilled") {
+      if (!localRecords) return apiResult.value;
+      try {
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
+        return mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
+      } catch {
+        // Keep the directory resilient: preserve API records and append only new, reviewed profiles.
+        const merged = [...apiResult.value];
+        const knownSlugs = new Set(merged.map(profile => profile && profile.slug).filter(Boolean));
+        for (const profile of localRecords) {
+          if (profile && profile.status === "published" && profile.slug && !knownSlugs.has(profile.slug)) {
+            merged.push(profile);
+            knownSlugs.add(profile.slug);
+          }
+        }
+        return merged;
+      }
     }
+    if (localRecords) return localRecords;
+    throw new Error("Directory data unavailable");
   }
 
   loadPublishedProfiles()
