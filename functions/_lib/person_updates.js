@@ -80,7 +80,7 @@ export function normalizeGdeltArticles(payload, limit = 15) {
     if (!url || title.length < 8 || seen.has(url)) continue;
     seen.add(url);
 
-    let publishedAt = null;
+    let indexedAt = null;
     const rawDate = cleanText(item?.seendate, 24);
     if (/^\d{8}T\d{6}Z$/.test(rawDate)) {
       indexedAt = rawDate.slice(0, 4) + "-" + rawDate.slice(4, 6) + "-" +
