@@ -84,8 +84,8 @@ for (const [file, lang] of [["today.html", "en-IN"], ["hi/today.html", "hi-IN"]]
 assert.ok(read("index.html").includes("./today.html"));
 assert.ok(read("hi/index.html").includes("./today.html"));
 const sitemap = read("sitemap.xml");
-assert.ok(sitemap.includes("https://richlist.pages.dev/today.html"));
-assert.ok(sitemap.includes("https://richlist.pages.dev/hi/today.html"));
+assert.ok(sitemap.includes("https://richlist.pages.dev/today"));
+assert.ok(sitemap.includes("https://richlist.pages.dev/hi/today"));
 
 
 const moverSnapshot = JSON.parse(read("data/today-movers.json"));

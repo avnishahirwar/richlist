@@ -183,8 +183,12 @@ try:
         "https://richlist.pages.dev/countries.html",
         "https://richlist.pages.dev/hi/countries.html"
     ):
-        if expected_page not in sitemap_locs:
-            report(f"Important landing page is missing from sitemap.xml: {expected_page}")
+        # .html source files redirect to clean routes; sitemaps must list only final canonical URLs.
+        clean_page = expected_page[:-5] if expected_page.endswith(".html") else expected_page
+        if clean_page not in sitemap_locs:
+            report(f"Important canonical landing page is missing from sitemap.xml: {clean_page}")
+        if expected_page.endswith(".html") and expected_page in sitemap_locs:
+            report(f"Redirecting .html URL must not appear in sitemap.xml: {expected_page}")
 except Exception as exc:
     report(f"sitemap.xml is invalid: {exc}")
 
