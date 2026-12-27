@@ -109,5 +109,22 @@ for (const slug of indiaProfilesWithBilingualShell) {
   assert.ok(hindi.includes('href="../' + slug + '"'), slug + " Hindi page must link to its English counterpart.");
 }
 
+
+const worldProfilesWithBilingualShell=[
+ "german-larrea-mota-velasco-family","jacqueline-mars","john-mars","lukas-walton",
+ "andreas-von-bechtolsheim-family","mark-mateschitz","thomas-frist-jr-family","eduardo-saverin","he-xiangjian-family","ma-huateng"
+];
+for(const slug of worldProfilesWithBilingualShell){
+ const english=fs.readFileSync(path.join(ROOT,slug+".html"),"utf8");
+ const hindi=fs.readFileSync(path.join(ROOT,"hi",slug+".html"),"utf8");
+ for(const [relative,html] of [[slug+".html",english],["hi/"+slug+".html",hindi]]){
+  assert.match(html,/<header\b[\s\S]*?<\/header>/i,relative+" must preserve site header.");
+  assert.match(html,/<footer\b[\s\S]*?<\/footer>/i,relative+" must preserve site footer.");
+  assert.match(html,/data-prerendered="true"/,relative+" must be pre-rendered.");
+ }
+ assert.ok(english.includes('href="./hi/'+slug+'.html"'),slug+" English page must link to Hindi counterpart.");
+ assert.ok(hindi.includes('href="../'+slug+'"'),slug+" Hindi page must link to English counterpart.");
+}
+
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));

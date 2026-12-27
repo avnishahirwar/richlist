@@ -50,7 +50,7 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 44, "The World Top 100 includes forty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
+assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
 assert.equal(indiaTop100.length, 34, "The India Top 100 currently includes thirty-four source-reviewed profiles.");
 
 const newIndiaProfiles = {
@@ -270,6 +270,44 @@ for (const directoryPath of directoryRouteChecks) {
 }
 for (const profile of published.filter(item => item.profile_type === "family_wealth_group")) {
   assert.equal(profile.compare_eligible, false, profile.slug + " family or joint wealth must not be compared as an individual fortune.");
+}
+
+
+const worldBatchThree = {
+ "german-larrea-mota-velasco-family":[33,56.7,true],
+ "jacqueline-mars":[37,50.3,false],
+ "john-mars":[37,50.3,false],
+ "lukas-walton":[39,49.4,false],
+ "andreas-von-bechtolsheim-family":[41,45.8,true],
+ "mark-mateschitz":[46,41.5,false],
+ "thomas-frist-jr-family":[48,41.4,true],
+ "eduardo-saverin":[49,40.7,false],
+ "he-xiangjian-family":[50,40.6,true],
+ "ma-huateng":[51,40.1,false]
+};
+for (const [slug,[rank,wealth,isFamily]] of Object.entries(worldBatchThree)) {
+ const profile=published.find(item=>item.slug===slug);
+ assert.ok(profile,slug+" must be published.");
+ assert.equal(profile.rank_scope,"Global");assert.equal(profile.rank_global_2026,rank);
+ assert.equal(profile.wealth_estimate_value,wealth);assert.equal(profile.as_of_date,"2026-12-27");
+ assert.equal(profile.profile_type==="family_wealth_group",isFamily);assert.equal(profile.compare_eligible,!isFamily);
+ assert.ok(profile.sources.some(source=>source.source_type==="global_rank_and_real_time_net_worth"&&source.url===profile.global_net_worth_source_url));
+ for(const relative of [slug+".html","hi/"+slug+".html"]){
+  const html=fs.readFileSync(new URL("../"+relative,import.meta.url),"utf8");
+  assert.match(html,/<body[^>]*data-prerendered="true"/,relative+" must be pre-rendered.");
+  assert.match(html,/<header\b[\s\S]*?<\/header>/i,relative+" must preserve header.");
+  assert.match(html,/<footer\b[\s\S]*?<\/footer>/i,relative+" must preserve footer.");
+  assert.ok(profile.sources.every(source=>html.includes(source.url)),relative+" must include every reviewed source link.");
+  assert.ok(isFamily?html.includes("Individual comparison unavailable")||html.includes("व्यक्तिगत तुलना उपलब्ध नहीं"):html.includes("Individual wealth comparison")||html.includes("व्यक्तिगत संपत्ति तुलना"),relative+" must disclose comparison eligibility.");
+ }
+}
+const newWorldAges=[[87,"87 years"],[91,"91 years"],[40,"40 years"],[34,"34 years"],[44,"44 years"],[55,"55 years"]];
+const worldHtmlHiBatchThree=fs.readFileSync(new URL("../hi/global-top-100.html",import.meta.url),"utf8");
+for(const [age,label] of newWorldAges){
+ assert.ok(globalHtml.includes('data-age="'+age+'"'),"English World directory must expose age "+age+".");
+ assert.ok(globalHtml.includes(label),"English World directory must display "+label+".");
+ assert.ok(worldHtmlHiBatchThree.includes('data-age="'+age+'"'),"Hindi World directory must expose age "+age+".");
+ assert.ok(worldHtmlHiBatchThree.includes(age+" वर्ष"),"Hindi World directory must display "+age+" वर्ष.");
 }
 
 console.log("Geographic rankings, 8 bilingual directory routes, and family-fortune safeguards passed.");

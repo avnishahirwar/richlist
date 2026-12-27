@@ -252,7 +252,11 @@ const jointAndFamilyProfiles = [
   "murali-divi-family",
   "madhukar-parekh-family",
   "jamshyd-godrej-smita-godrej-crishna",
-  "shapoor-mistry-family"
+  "shapoor-mistry-family",
+  "german-larrea-mota-velasco-family",
+  "andreas-von-bechtolsheim-family",
+  "thomas-frist-jr-family",
+  "he-xiangjian-family"
 ];
 for (const slug of jointAndFamilyProfiles) {
   const person = people.find(item => item.slug === slug);

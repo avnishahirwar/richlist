@@ -783,7 +783,7 @@
       ...(!isGroupProfile && displayPosition ? { "jobTitle": displayPosition } : {}),
       ...(!isGroupProfile && profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
       ...(!isGroupProfile && profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
-      ...(!isGroupProfile && profile.country ? { "nationality": { "@type": "Country", "name": "India" } } : {}),
+      ...(!isGroupProfile && profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
       ...(!isGroupProfile && profile.gender ? { "gender": profile.gender } : {}),
       ...(profile.image && safeHttps(profile.image.url) ? { "image": safeHttps(profile.image.url) } : {}),
       ...(isGroupProfile ? { "additionalProperty": [
