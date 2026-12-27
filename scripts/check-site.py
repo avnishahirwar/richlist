@@ -64,10 +64,6 @@ try:
                 scope = profile.get("rank_scope")
                 if scope not in published_counts:
                     report(f"Published profile {slug} must have rank_scope India or Global.")
-                else:
-                    published_counts[scope] += 1
-                    if published_counts[scope] > 100:
-                        report(f"{scope} directory exceeds its 100-profile limit.")
 
                 normalized_name = " ".join(str(profile.get("name") or "").casefold().split())
                 if normalized_name in published_names:
@@ -118,11 +114,31 @@ try:
 
                 rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
                 rank = profile.get(rank_key)
-                if rank is not None and (not isinstance(rank, int) or rank < 1):
+                if rank is not None and (type(rank) is not int or rank < 1):
                     report(f"Published profile {slug} has an invalid {rank_key}.")
+                if scope in published_counts and type(rank) is int and 1 <= rank <= 100:
+                    published_counts[scope] += 1
+                    if published_counts[scope] > 100:
+                        report(f"{scope} Top 100 directory exceeds its 100-profile limit.")
+
+                regional = profile.get("regional_rankings") or {}
+                if not isinstance(regional, dict):
+                    report(f"Published profile {slug} regional_rankings must be an object.")
+                else:
+                    for regional_key in ("madhya_pradesh_2026", "bhopal_2026"):
+                        regional_rank = regional.get(regional_key)
+                        if regional_rank is not None and (type(regional_rank) is not int or regional_rank < 1):
+                            report(f"Published profile {slug} has an invalid regional rank: {regional_key}.")
+
+                if "compare_eligible" in profile and type(profile["compare_eligible"]) is not bool:
+                    report(f"Published profile {slug} compare_eligible must be a boolean.")
+
                 route = ROOT / f"{slug}.html"
                 if not route.exists():
-                    report(f"Published profile {slug} is missing its static route: {route.name}")
+                    report(f"Published profile {slug} is missing its English static route: {route.name}")
+                hindi_route = ROOT / "hi" / f"{slug}.html"
+                if not hindi_route.exists():
+                    report(f"Published profile {slug} is missing its Hindi static route: hi/{slug}.html")
                 if profile.get("image"):
                     image = profile["image"]
                     if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
@@ -144,8 +160,26 @@ try:
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":
             expected = f"https://richlist.pages.dev/{profile['slug']}"
+            expected_hi = f"https://richlist.pages.dev/hi/{profile['slug']}"
             if expected not in sitemap_locs:
                 report(f"Published profile {profile['slug']} is missing from sitemap.xml")
+            if expected_hi not in sitemap_locs:
+                report(f"Published Hindi profile {profile['slug']} is missing from sitemap.xml")
+    for expected_page in (
+        "https://richlist.pages.dev/global-top-100.html",
+        "https://richlist.pages.dev/india-top-100.html",
+        "https://richlist.pages.dev/madhya-pradesh-top-100.html",
+        "https://richlist.pages.dev/bhopal-top-100.html",
+        "https://richlist.pages.dev/compare.html",
+        "https://richlist.pages.dev/hi/",
+        "https://richlist.pages.dev/hi/global-top-100.html",
+        "https://richlist.pages.dev/hi/india-top-100.html",
+        "https://richlist.pages.dev/hi/madhya-pradesh-top-100.html",
+        "https://richlist.pages.dev/hi/bhopal-top-100.html",
+        "https://richlist.pages.dev/hi/compare.html"
+    ):
+        if expected_page not in sitemap_locs:
+            report(f"Important landing page is missing from sitemap.xml: {expected_page}")
 except Exception as exc:
     report(f"sitemap.xml is invalid: {exc}")
 
@@ -165,7 +199,12 @@ for required in (
     "assets/research-modules.js", "scripts/test-watchlists.js",
     "scripts/update-sec-filings.js", "scripts/test-sec-filings.js",
     "workers/richlist-sec-filings.js", "scripts/test-cloudflare-sec-filings.js",
-    ".github/workflows/sec-filings-refresh.yml"
+    ".github/workflows/sec-filings-refresh.yml",
+    "global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html",
+    "compare.html", "assets/compare.js", "technical-analysis.html",
+    "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
+    "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html", "hi/compare.html", "hi/technical-analysis.html",
+    "functions/api/premium/technical-analysis.js"
 ):
     if not (ROOT / required).exists():
         report(f"Required page is missing: {required}")
