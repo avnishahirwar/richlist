@@ -968,13 +968,21 @@
     const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
     if (apiResult.status === "fulfilled") {
       if (!localRecords) return apiResult.value;
+      let mergedRecords = apiResult.value;
       try {
         const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js");
-        return mergePersonalAssetsFromLocal(apiResult.value, localRecords);
+        mergedRecords = mergePersonalAssetsFromLocal(apiResult.value, localRecords);
       } catch {
-        // The main profile data remains available even if optional asset enrichment fails.
-        return apiResult.value;
+        // The first-party profile data remains available if optional asset enrichment fails.
       }
+      // The public static dataset may contain newly reviewed profile pages before the
+      // next first-party database release. Add only missing published slugs; never
+      // overwrite a profile already supplied by the first-party API.
+      const apiSlugs = new Set(mergedRecords.map(item => item && item.slug).filter(Boolean));
+      const supplementalProfiles = localRecords.filter(item =>
+        item && item.status === "published" && item.slug && !apiSlugs.has(item.slug)
+      );
+      return mergedRecords.concat(supplementalProfiles);
     }
     if (localRecords) return localRecords;
     throw new Error("Profile data could not be loaded.");
