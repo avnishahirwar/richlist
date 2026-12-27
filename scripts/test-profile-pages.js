@@ -47,9 +47,10 @@ const directories = [
   { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
   { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
 ];
+const hindiDirectories = directories.map(directory => ({ ...directory, file: "hi/" + directory.file }));
 
 const coverage = {};
-for (const directory of directories) {
+for (const directory of [...directories, ...hindiDirectories]) {
   const filePath = path.join(ROOT, directory.file);
   assert.ok(fs.existsSync(filePath), "Missing ranking directory: " + directory.file);
   const html = fs.readFileSync(filePath, "utf8");
@@ -74,7 +75,7 @@ for (const directory of directories) {
   const itemList = JSON.parse(itemListBlock[1]);
   assert.equal(itemList.numberOfItems, actual.length, "Structured ItemList count is stale in " + directory.file);
   assert.equal(itemList.itemListElement.length, actual.length, "Structured ItemList entries are stale in " + directory.file);
-  assert.deepEqual(itemList.itemListElement.map(item => item.url.split("/").pop()).sort(), [...actual].sort(),
+  assert.deepEqual(itemList.itemListElement.map(item => item.url.split("/").pop().replace(/\.html?$/i, "")).sort(), [...actual].sort(),
     "Structured ItemList profile links differ from visible rows in " + directory.file);
 
   const coverageMatch = html.match(/(\d+)\s*\/\s*100/);
