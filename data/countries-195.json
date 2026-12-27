@@ -4,7 +4,7 @@
   "country_basis": "193 United Nations Member States plus the Holy See and the State of Palestine as UN non-member observer States.",
   "source_published_on": "2026-03-11",
   "wealth_valuation_date": "2026-03-01",
-  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The 2026 annual billionaire benchmark identifies records for 77 countries. Seven additional country-specific rich-list reports (published 2025–2026) provide a named person for Namibia, Cameroon, Ethiopia, Uganda, Serbia, Slovenia and Lithuania. These records use their own dated scope and methods; they are not part of the 2026 billionaire benchmark. The remaining 111 countries have no source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
+  "coverage_note": "195-country directory based on 193 UN Member States plus the Holy See and State of Palestine. The dated 2026 annual billionaire benchmark identifies records for 77 countries. Ten additional country-specific rich-list reports published in 2025–2026 provide a named leading person or joint listing for Botswana, Cameroon, Ethiopia, Lithuania, Malawi, Namibia, Serbia, Slovenia, Sri Lanka and Uganda. These are reported national lists with differing dates and methods, not part of the 2026 billionaire benchmark. Some entries have no comparable personal net-worth estimate; listed shareholding values and joint estimates are separately labelled. The remaining 108 countries do not yet have a source-backed country-leading entry in the sources currently used. This is not a claim that no wealthy individual lives there.",
   "countries": [
     {
       "name": "Afghanistan",
@@ -292,7 +292,24 @@
       "name": "Botswana",
       "code": "BW",
       "iso3": "BWA",
-      "record": null
+      "record": {
+        "country": "Botswana",
+        "classification": "national_rich_list_report",
+        "source_title": "10 richest businessmen in Botswana in 2025",
+        "source_date": "2025-02-13",
+        "valuation_date": "2025 ranking",
+        "source_url": "https://www.billionaires.africa/2025/02/13/10-richest-businessmen-in-botswana-in-2025/",
+        "source_basis": "The country-specific 2025 list names Abdul Satar Dada first.",
+        "people": [
+          {
+            "name": "Abdul Satar Dada",
+            "wealth_source": "Automotive, real estate, poultry, steel, media and telecommunications"
+          }
+        ],
+        "wealth_note": "The report identifies the leading businessperson but does not provide a comparable personal net-worth estimate in the retrieved record.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking"
+      }
     },
     {
       "name": "Brazil",
@@ -1293,7 +1310,28 @@
       "name": "Malawi",
       "code": "MW",
       "iso3": "MWI",
-      "record": null
+      "record": {
+        "country": "Malawi",
+        "classification": "national_rich_list_report",
+        "source_title": "Malawi’s richest man Hitesh Anadkat gains $1.69 billion from FMB Capital in 2025",
+        "source_date": "2026-01-08",
+        "valuation_date": "2025 year-end shareholding valuation",
+        "source_url": "https://www.billionaires.africa/2026/01/08/malawis-richest-man-hitesh-anadkat-gains-1-69-billion-from-fmb-capital-in-2025/",
+        "source_basis": "The 2026 report identifies Hitesh Anadkat as Malawi's richest man and reports the year-end value of his FMB Capital holding.",
+        "people": [
+          {
+            "name": "Hitesh Anadkat",
+            "wealth_source": "FMB Capital Holdings and financial services",
+            "reported_metric_amount": 2.05,
+            "reported_metric_currency": "USD",
+            "reported_metric_label": "Listed holding value (USD billions)",
+            "reported_metric_type": "listed_shareholding_value"
+          }
+        ],
+        "wealth_note": "The reported USD 2.05B is the article's stated value of a listed shareholding at 2025 year-end, not a complete personal net-worth estimate. It is therefore shown separately and not included in total-net-worth sorting.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking"
+      }
     },
     {
       "name": "Malaysia",
@@ -2113,7 +2151,30 @@
       "name": "Sri Lanka",
       "code": "LK",
       "iso3": "LKA",
-      "record": null
+      "record": {
+        "country": "Sri Lanka",
+        "classification": "national_rich_list_report",
+        "source_title": "Ishara Nanayakkara named Sri Lanka's richest person",
+        "source_date": "2025-08-11",
+        "valuation_date": "2025 report",
+        "source_url": "https://economynext.com/ishara-nanayakkara-named-sri-lanka-richest-person-by-gulf-news-235476/",
+        "corroborating_sources": [
+          "https://www.ft.lk/Front-Page/Ishara-Nanayakkara-richest-person-in-Sri-Lanka-Gulf-News-report/44-780159",
+          "https://www.dailymirror.lk/breaking-news/sri-lankan-tycoon-joins-south-asias-richest-persons/108-316386"
+        ],
+        "source_basis": "EconomyNext and Daily FT separately report the 2025 Gulf News ranking naming LOLC's Ishara Nanayakkara as Sri Lanka's wealthiest person.",
+        "people": [
+          {
+            "name": "Ishara Nanayakkara",
+            "net_worth_display": "Approx. $1.6B",
+            "net_worth_usd_billion": 1.6,
+            "wealth_source": "LOLC Holdings, financial services and investments"
+          }
+        ],
+        "wealth_note": "USD 1.6B is an estimate attributed to Gulf News and repeated by Sri Lankan business media in August 2025; not an independently audited personal balance sheet.",
+        "source_label": "National ranking report",
+        "report_scope": "Country-specific rich list or national ranking"
+      }
     },
     {
       "name": "Sudan",
@@ -2565,7 +2626,8 @@
       "scope": "Additional economy or territory; outside the 195-country count"
     }
   ],
-  "national_rich_list_count": 7,
+  "national_rich_list_count": 10,
   "billionaire_benchmark_count": 77,
-  "unverified_count": 111
+  "unverified_count": 108,
+  "country_sourced_record_count": 87
 }
