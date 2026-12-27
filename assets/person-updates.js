@@ -1,0 +1,430 @@
+const byId = id => document.getElementById(id);
+
+function make(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value !== undefined && value !== null) node.textContent = String(value);
+  return node;
+}
+
+function safeHttps(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function dateLabel(value, locale, timeZone = "UTC") {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+      timeZone
+    }).format(date);
+  } catch {
+    return date.toLocaleString();
+  }
+}
+
+function copyText(locale, key) {
+  const labels = {
+    en: {
+      eyebrow: "PERSONAL INTELLIGENCE FEED",
+      title: "Stay updated on this person",
+      subtitle: "Recent public news and verified upcoming events, collected for this profile.",
+      news: "Latest News",
+      events: "Upcoming Events",
+      loading: "Loading verified updates…",
+      newsEmpty: "No matching news articles were found in the last 7 days.",
+      newsUnavailable: "The news source is temporarily unavailable. Please check again later.",
+      eventsEmpty: "No verified upcoming public events are listed yet. RICHLIST shows an event only when a reliable public source confirms it.",
+      eventsUnavailable: "The events service is not configured yet.",
+      alerts: "Alert preferences",
+      newsAlerts: "News alerts",
+      eventAlerts: "Event alerts",
+      browserAlerts: "Browser notifications",
+      browserNote: "Browser alerts are delivered only while this profile page is open. Background push alerts are not enabled yet.",
+      followPrompt: "Follow this person to save your alert preferences and receive updates while you are browsing RICHLIST.",
+      signInPrompt: "Sign in with a free account, then Follow this person to configure alerts.",
+      saved: "Alert preferences saved.",
+      saveFailed: "Could not save alert preferences. Please try again.",
+      permissionDenied: "Browser notification permission was not granted.",
+      permissionUnsupported: "This browser does not support notifications.",
+      refreshed: "Updates checked",
+      newNews: "New news update",
+      newEvent: "New event announcement",
+      source: "Source",
+      eventDetails: "Event details",
+      verification: "Verification source",
+      venue: "Venue",
+      lastChecked: "Last checked",
+      newsPowered: "News index",
+      feedError: "Updates could not be loaded right now."
+    },
+    hi: {
+      eyebrow: "व्यक्तिगत इंटेलिजेंस फीड",
+      title: "इस व्यक्ति के अपडेट प्राप्त करें",
+      subtitle: "इस प्रोफ़ाइल से जुड़ी हाल की सार्वजनिक खबरें और सत्यापित आगामी कार्यक्रम।",
+      news: "ताज़ा समाचार",
+      events: "आगामी कार्यक्रम",
+      loading: "सत्यापित अपडेट लोड हो रहे हैं…",
+      newsEmpty: "पिछले 7 दिनों में इस व्यक्ति से जुड़ी कोई खबर नहीं मिली।",
+      newsUnavailable: "समाचार स्रोत अभी उपलब्ध नहीं है। कृपया बाद में दोबारा देखें।",
+      eventsEmpty: "अभी कोई सत्यापित आगामी सार्वजनिक कार्यक्रम दर्ज नहीं है। RICHLIST केवल विश्वसनीय सार्वजनिक स्रोत से पुष्टि होने पर कार्यक्रम दिखाता है।",
+      eventsUnavailable: "कार्यक्रम सेवा अभी कॉन्फ़िगर नहीं हुई है।",
+      alerts: "अलर्ट सेटिंग्स",
+      newsAlerts: "समाचार अलर्ट",
+      eventAlerts: "कार्यक्रम अलर्ट",
+      browserAlerts: "ब्राउज़र नोटिफिकेशन",
+      browserNote: "ब्राउज़र अलर्ट तभी मिलेंगे जब यह प्रोफ़ाइल पेज खुला रहेगा। पेज बंद होने पर पुश अलर्ट अभी उपलब्ध नहीं हैं।",
+      followPrompt: "अलर्ट सेटिंग्स सेव करने और RICHLIST ब्राउज़ करते समय अपडेट पाने के लिए इस व्यक्ति को Follow करें।",
+      signInPrompt: "मुफ़्त अकाउंट से साइन इन करें और फिर इस व्यक्ति को Follow करके अलर्ट सेट करें।",
+      saved: "अलर्ट सेटिंग्स सेव हो गईं।",
+      saveFailed: "अलर्ट सेटिंग्स सेव नहीं हो सकीं। दोबारा कोशिश करें।",
+      permissionDenied: "ब्राउज़र नोटिफिकेशन की अनुमति नहीं मिली।",
+      permissionUnsupported: "यह ब्राउज़र नोटिफिकेशन सपोर्ट नहीं करता।",
+      refreshed: "अपडेट जाँचे गए",
+      newNews: "नई खबर",
+      newEvent: "नए कार्यक्रम की घोषणा",
+      source: "स्रोत",
+      eventDetails: "कार्यक्रम विवरण",
+      verification: "पुष्टि स्रोत",
+      venue: "स्थान",
+      lastChecked: "अंतिम जाँच",
+      newsPowered: "समाचार स्रोत",
+      feedError: "अभी अपडेट लोड नहीं हो सके।"
+    }
+  };
+  return labels[locale === "hi" ? "hi" : "en"][key] || key;
+}
+
+export function mountPersonUpdates({ slug, name, locale = "en" }) {
+  const hero = document.querySelector(".profile-hero");
+  if (!hero || !slug || !name || byId("person-updates-panel")) return;
+
+  const panel = make("section", "person-updates-panel");
+  panel.id = "person-updates-panel";
+  panel.setAttribute("aria-labelledby", "person-updates-title");
+
+  const heading = make("div", "person-updates-heading");
+  heading.append(
+    make("div", "eyebrow", copyText(locale, "eyebrow")),
+    make("h2", "detail-heading", copyText(locale, "title")),
+    make("p", "profile-meta", copyText(locale, "subtitle"))
+  );
+
+  const alertBanner = make("div", "person-updates-alert hidden");
+  alertBanner.id = "person-updates-alert";
+  alertBanner.setAttribute("role", "status");
+  alertBanner.setAttribute("aria-live", "polite");
+
+  const tabs = make("div", "person-updates-tabs");
+  const newsTab = make("button", "person-updates-tab active", copyText(locale, "news"));
+  const eventsTab = make("button", "person-updates-tab", copyText(locale, "events"));
+  newsTab.type = eventsTab.type = "button";
+  newsTab.setAttribute("aria-pressed", "true");
+  eventsTab.setAttribute("aria-pressed", "false");
+  tabs.append(newsTab, eventsTab);
+
+  const checked = make("p", "person-updates-meta", copyText(locale, "loading"));
+  checked.id = "person-updates-checked";
+  const newsList = make("div", "person-updates-list");
+  newsList.id = "person-updates-news";
+  const eventsList = make("div", "person-updates-list hidden");
+  eventsList.id = "person-updates-events";
+
+  const newsPanel = make("div", "person-updates-content");
+  newsPanel.append(newsList);
+  const eventsPanel = make("div", "person-updates-content hidden");
+  eventsPanel.append(eventsList);
+
+  const feedCredit = make("p", "person-updates-credit");
+  const gdeltLink = make("a", "text-link", "GDELT DOC 2.0");
+  gdeltLink.href = "https://www.gdeltproject.org/";
+  gdeltLink.target = "_blank";
+  gdeltLink.rel = "noopener noreferrer nofollow";
+  feedCredit.append(document.createTextNode(copyText(locale, "newsPowered") + ": "), gdeltLink);
+
+  const settings = make("div", "person-alert-settings");
+  settings.id = "person-alert-settings";
+  settings.append(
+    make("h3", "person-alert-title", copyText(locale, "alerts")),
+    make("p", "person-updates-meta", copyText(locale, "browserNote"))
+  );
+  const settingsStatus = make("p", "person-updates-meta");
+  settingsStatus.id = "person-alert-settings-status";
+  settingsStatus.setAttribute("role", "status");
+  const preferences = {
+    newsEnabled: true,
+    eventsEnabled: true,
+    browserEnabled: false
+  };
+
+  function addPreference(key, label, disabled = false) {
+    const row = make("label", "person-alert-option");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = preferences[key];
+    input.disabled = disabled;
+    input.addEventListener("change", async () => {
+      if (key === "browserEnabled" && input.checked) {
+        if (!("Notification" in window)) {
+          input.checked = false;
+          settingsStatus.textContent = copyText(locale, "permissionUnsupported");
+          return;
+        }
+        let permission = Notification.permission;
+        if (permission === "default") permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          input.checked = false;
+          preferences.browserEnabled = false;
+          settingsStatus.textContent = copyText(locale, "permissionDenied");
+          return;
+        }
+      }
+      preferences[key] = input.checked;
+      await savePreferences();
+    });
+    const text = make("span", "", label);
+    row.append(input, text);
+    settings.append(row);
+    return input;
+  }
+
+  panel.append(heading, alertBanner, tabs, checked, newsPanel, eventsPanel, feedCredit, settings, settingsStatus);
+  hero.after(panel);
+
+  let newsInput;
+  let eventsInput;
+  let browserInput;
+  let isFollowing = false;
+  let isSignedIn = false;
+  let lastNewsIds = null;
+  let lastEventIds = null;
+  let pollHandle = null;
+  let currentData = null;
+  let refreshing = false;
+
+  function showAlert(message) {
+    alertBanner.textContent = message;
+    alertBanner.classList.remove("hidden");
+  }
+
+  function renderNews(data) {
+    newsList.replaceChildren();
+    if (data.newsStatus !== "available") {
+      newsList.append(make("p", "person-updates-empty", copyText(locale, "newsUnavailable")));
+      return;
+    }
+    if (!data.news?.length) {
+      newsList.append(make("p", "person-updates-empty", copyText(locale, "newsEmpty")));
+      return;
+    }
+    data.news.forEach(article => {
+      const url = safeHttps(article.url);
+      if (!url) return;
+      const item = make("article", "person-update-card");
+      const title = make("a", "person-update-title", article.title || name);
+      title.href = url;
+      title.target = "_blank";
+      title.rel = "noopener noreferrer nofollow";
+      item.append(title);
+      const meta = [article.domain, article.publishedAt ? dateLabel(article.publishedAt, locale) : ""].filter(Boolean).join(" · ");
+      if (meta) item.append(make("p", "person-updates-meta", meta));
+      newsList.append(item);
+    });
+    if (!newsList.childNodes.length) newsList.append(make("p", "person-updates-empty", copyText(locale, "newsEmpty")));
+  }
+
+  function renderEvents(data) {
+    eventsList.replaceChildren();
+    if (data.eventsStatus !== "available") {
+      eventsList.append(make("p", "person-updates-empty", copyText(locale, "eventsUnavailable")));
+      return;
+    }
+    if (!data.events?.length) {
+      eventsList.append(make("p", "person-updates-empty", copyText(locale, "eventsEmpty")));
+      return;
+    }
+    data.events.forEach(event => {
+      const eventUrl = safeHttps(event.eventUrl);
+      const sourceUrl = safeHttps(event.sourceUrl);
+      if (!eventUrl || !sourceUrl) return;
+      const item = make("article", "person-update-card person-event-card");
+      const title = make("a", "person-update-title", event.title || copyText(locale, "events"));
+      title.href = eventUrl;
+      title.target = "_blank";
+      title.rel = "noopener noreferrer nofollow";
+      item.append(title);
+      item.append(make("p", "person-update-date", dateLabel(event.startsAt, locale, event.timeZone || "UTC")));
+      const place = [event.venue, event.location].filter(Boolean).join(" · ");
+      if (place) item.append(make("p", "person-updates-meta", copyText(locale, "venue") + ": " + place));
+      if (event.description) item.append(make("p", "person-event-description", event.description));
+      const source = make("a", "text-link", copyText(locale, "verification") + ": " + (event.sourceName || copyText(locale, "source")));
+      source.href = sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer nofollow";
+      item.append(source);
+      eventsList.append(item);
+    });
+    if (!eventsList.childNodes.length) eventsList.append(make("p", "person-updates-empty", copyText(locale, "eventsEmpty")));
+  }
+
+  function updateTab(selected) {
+    const showNews = selected === "news";
+    newsTab.classList.toggle("active", showNews);
+    eventsTab.classList.toggle("active", !showNews);
+    newsTab.setAttribute("aria-pressed", String(showNews));
+    eventsTab.setAttribute("aria-pressed", String(!showNews));
+    newsPanel.classList.toggle("hidden", !showNews);
+    eventsPanel.classList.toggle("hidden", showNews);
+    feedCredit.classList.toggle("hidden", !showNews);
+  }
+  newsTab.addEventListener("click", () => updateTab("news"));
+  eventsTab.addEventListener("click", () => updateTab("events"));
+
+  async function savePreferences() {
+    settingsStatus.textContent = "";
+    const response = await fetch("/api/follows/preferences", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug, ...preferences })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || copyText(locale, "saveFailed"));
+    settingsStatus.textContent = copyText(locale, "saved");
+  }
+
+  async function persistOnChange() {
+    try {
+      await savePreferences();
+    } catch {
+      settingsStatus.textContent = copyText(locale, "saveFailed");
+    }
+  }
+
+  function startPolling() {
+    if (pollHandle || !isFollowing) return;
+    pollHandle = window.setInterval(() => {
+      if (!document.hidden) refreshUpdates({ notify: true });
+    }, 15 * 60 * 1000);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+  }
+
+  function onVisibilityChange() {
+    if (!document.hidden && isFollowing) refreshUpdates({ notify: true });
+  }
+
+  function notifyNewItems(newNews, newEvents) {
+    const firstNews = newNews[0];
+    const firstEvent = newEvents[0];
+    const messages = [];
+    if (firstNews) messages.push(copyText(locale, "newNews") + ": " + firstNews.title);
+    if (firstEvent) messages.push(copyText(locale, "newEvent") + ": " + firstEvent.title);
+    if (!messages.length) return;
+    showAlert(messages.join(" · "));
+    if (preferences.browserEnabled && "Notification" in window && Notification.permission === "granted") {
+      const item = firstNews || firstEvent;
+      try {
+        new Notification(name + " · RICHLIST", {
+          body: item.title,
+          icon: "/assets/favicon.svg",
+          tag: slug + "-person-update"
+        });
+      } catch {
+        // The in-page alert remains available if the browser blocks notifications.
+      }
+    }
+  }
+
+  async function refreshUpdates({ notify = false } = {}) {
+    if (refreshing) return;
+    refreshing = true;
+    try {
+      const url = "/api/person-updates/" + encodeURIComponent(slug) + "?name=" + encodeURIComponent(name);
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error("Update feed request failed.");
+      const data = await response.json();
+      const newsIds = (data.news || []).map(item => item.id || item.url).filter(Boolean);
+      const eventIds = (data.events || []).map(item => item.id).filter(Boolean);
+
+      if (lastNewsIds === null || lastEventIds === null) {
+        lastNewsIds = new Set(newsIds);
+        lastEventIds = new Set(eventIds);
+      } else if (notify) {
+        const freshNews = data.news.filter(item => !lastNewsIds.has(item.id || item.url));
+        const freshEvents = data.events.filter(item => !lastEventIds.has(item.id));
+        const allowedNews = preferences.newsEnabled ? freshNews : [];
+        const allowedEvents = preferences.eventsEnabled ? freshEvents : [];
+        notifyNewItems(allowedNews, allowedEvents);
+        newsIds.forEach(id => lastNewsIds.add(id));
+        eventIds.forEach(id => lastEventIds.add(id));
+      }
+
+      currentData = data;
+      renderNews(data);
+      renderEvents(data);
+      checked.textContent = copyText(locale, "lastChecked") + ": " + dateLabel(data.checkedAt, locale, "Asia/Kolkata");
+    } catch {
+      if (!currentData) {
+        newsList.replaceChildren(make("p", "person-updates-empty", copyText(locale, "feedError")));
+        eventsList.replaceChildren(make("p", "person-updates-empty", copyText(locale, "feedError")));
+      }
+    } finally {
+      refreshing = false;
+    }
+  }
+
+  async function setupFollowingPreferences() {
+    try {
+      const followsResponse = await fetch("/api/follows", { credentials: "same-origin", cache: "no-store" });
+      if (followsResponse.status === 401) {
+        settings.append(make("p", "person-updates-meta", copyText(locale, "signInPrompt")));
+        return;
+      }
+      if (!followsResponse.ok) throw new Error("Follow status could not be read.");
+      isSignedIn = true;
+      const followData = await followsResponse.json();
+      isFollowing = (followData.follows || []).some(item => item.slug === slug);
+      if (!isFollowing) {
+        settings.append(make("p", "person-updates-meta", copyText(locale, "followPrompt")));
+        return;
+      }
+
+      const response = await fetch("/api/follows/preferences?slug=" + encodeURIComponent(slug), {
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+      if (response.ok) {
+        const data = await response.json();
+        Object.assign(preferences, data.preferences || {});
+      }
+
+      newsInput.checked = preferences.newsEnabled;
+      eventsInput.checked = preferences.eventsEnabled;
+      browserInput.checked = preferences.browserEnabled;
+      if (preferences.browserEnabled && (!("Notification" in window) || Notification.permission !== "granted")) {
+        preferences.browserEnabled = false;
+        browserInput.checked = false;
+      }
+      startPolling();
+    } catch {
+      settings.append(make("p", "person-updates-meta", copyText(locale, "signInPrompt")));
+    }
+  }
+
+  newsInput = addPreference("newsEnabled", copyText(locale, "newsAlerts"));
+  eventsInput = addPreference("eventsEnabled", copyText(locale, "eventAlerts"));
+  browserInput = addPreference("browserEnabled", copyText(locale, "browserAlerts"));
+  newsInput.addEventListener("change", persistOnChange);
+  eventsInput.addEventListener("change", persistOnChange);
+  browserInput.addEventListener("change", persistOnChange);
+
+  refreshUpdates();
+  setupFollowingPreferences();
+}
