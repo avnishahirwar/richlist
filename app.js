@@ -4,6 +4,7 @@
   const country = document.getElementById("country-filter");
   const industry = document.getElementById("industry-filter");
   const gender = document.getElementById("gender-filter");
+  const ageFilter = document.getElementById("age-filter");
   const sort = document.getElementById("sort-filter");
   const count = document.getElementById("result-count");
   const clear = document.getElementById("clear-filters");
@@ -155,17 +156,6 @@
     row.append(cell);
   }
 
-  function ageFrom(dateString) {
-    if (!dateString || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) return null;
-    const birth = new Date(dateString + "T00:00:00Z");
-    if (Number.isNaN(birth.getTime())) return null;
-    const now = new Date();
-    let age = now.getUTCFullYear() - birth.getUTCFullYear();
-    const monthDiff = now.getUTCMonth() - birth.getUTCMonth();
-    if (monthDiff < 0 || (monthDiff === 0 && now.getUTCDate() < birth.getUTCDate())) age -= 1;
-    return age >= 0 && age < 125 ? age : null;
-  }
-
   function makeRow(profile) {
     const row = document.createElement("tr");
     row.className = "market-row";
@@ -204,12 +194,25 @@
     name.textContent = profile.name;
     const meta = document.createElement("small");
     const parts = [profile.country,profile.industry];
-    const age = ageFrom(profile.date_of_birth);
-    if (age !== null) parts.push("Age: " + age);
     meta.textContent = parts.filter(Boolean).join(" · ");
     details.append(name,meta);
     link.append(photo,details);
     personCell.append(link);
+
+    const ageCell = document.createElement("td");
+    ageCell.className = "market-age-cell";
+    const ageValue = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
+    const ageNumber = document.createElement("strong");
+    ageNumber.textContent = ageValue === null ? "Not disclosed" : String(ageValue);
+    const ageNote = document.createElement("small");
+    ageNote.textContent = profile.date_of_birth
+      ? "years · verified DOB"
+      : profile.reported_age
+        ? "reported " + dateLabel(profile.reported_age_as_of)
+        : profile.date_of_birth_status === "conflicting"
+          ? "public dates conflict"
+          : "DOB not verified";
+    ageCell.append(ageNumber,ageNote);
 
     const worthCell = document.createElement("td");
     worthCell.className = "market-worth-cell";
@@ -220,7 +223,7 @@
     worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
     worthCell.append(worth,worthDate);
 
-    row.append(rankCell,personCell,worthCell);
+    row.append(rankCell,personCell,ageCell,worthCell);
     const trend = analysis(profile);
     addChangeCell(row,trend.last,"Awaiting verified history");
     addChangeCell(row,trend.yoy,"One-year history unavailable");
@@ -262,7 +265,7 @@
     table.className = "market-table";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    ["Rank","Person","Net worth","Last change","Year-over-year","Trend"].forEach(label => {
+    ["Rank","Person","Age","Net worth","Last change","Year-over-year","Trend"].forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
       th.textContent = label;
@@ -281,6 +284,7 @@
     const selectedCountry = country?.value || "";
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
+    const selectedAge = ageFilter?.value || "";
 
     let visible = profiles.filter(profile => {
       const searchable = [
@@ -288,16 +292,28 @@
         profile.organization,profile.position,...(profile.companies || [])
       ].map(normalize).join(" ");
       const profileGender = profile.gender || "Not publicly disclosed";
+      const age = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
+      const ageGroup = window.RICHLIST_AGE ? window.RICHLIST_AGE.ageBand(age) : "undisclosed";
       return (!term || searchable.includes(term)) &&
         (!selectedCountry || profile.country === selectedCountry) &&
         (!selectedIndustry || profile.industry === selectedIndustry) &&
-        (!selectedGender || profileGender === selectedGender);
+        (!selectedGender || profileGender === selectedGender) &&
+        (!selectedAge || ageGroup === selectedAge);
     });
 
     if (sort?.value === "name") {
       visible.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
     } else if (sort?.value === "updated") {
       visible.sort((a,b)=>String(b.reviewed_at || "").localeCompare(String(a.reviewed_at || "")));
+    } else if (sort?.value === "age-asc" || sort?.value === "age-desc") {
+      const direction = sort.value === "age-asc" ? 1 : -1;
+      visible.sort((a,b)=>{
+        const ageA = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(a) : null;
+        const ageB = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(b) : null;
+        if (ageA === null) return ageB === null ? 0 : 1;
+        if (ageB === null) return -1;
+        return direction * (ageA - ageB);
+      });
     } else {
       visible.sort((a,b)=>
         ((a.rank_scope === "Global" ? 0 : 1) - (b.rank_scope === "Global" ? 0 : 1)) ||
@@ -309,14 +325,14 @@
     const indiaCount = profiles.filter(profile=>profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100).length;
     const worldCount = profiles.filter(profile=>profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100).length;
     count.textContent = visible.length + " shown · " + profiles.length +
-      "/200 verified in Global + India lists (India " + indiaCount + "/100 · World " + worldCount + "/100)";
-    const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender ||
+      "/200 published (India " + indiaCount + "/100 · World " + worldCount + "/100)";
+    const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender || selectedAge ||
       (sort && sort.value !== "rank"));
     clear.classList.toggle("visible",hasFilters);
     renderTable(visible);
   }
 
-  [search,country,industry,gender,sort].forEach(control=>{
+  [search,country,industry,gender,ageFilter,sort].forEach(control=>{
     if (control) control.addEventListener("input",render);
   });
 
@@ -325,6 +341,7 @@
     if (country) country.value = "";
     if (industry) industry.value = "";
     if (gender) gender.value = "";
+    if (ageFilter) ageFilter.value = "";
     if (sort) sort.value = "rank";
     render();
   });
@@ -337,16 +354,15 @@
     .then(data=>{
       profiles = Array.isArray(data) ? data.filter(profile=>
         profile && profile.status === "published" && profile.name &&
-        ((profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100) ||
-          (profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100))
+        (profile.rank_scope === "India" || profile.rank_scope === "Global")
       ) : [];
       profiles.sort((a,b)=>{
         const rankA = Number(a.rank_scope === "Global" ? a.rank_global_2026 : a.rank_india_2026) || 999999;
         const rankB = Number(b.rank_scope === "Global" ? b.rank_global_2026 : b.rank_india_2026) || 999999;
         return (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) || rankA-rankB;
       });
-      const india = profiles.filter(p=>p.rank_scope==="India" && Number(p.rank_india_2026)<=100).slice(0,100);
-      const world = profiles.filter(p=>p.rank_scope==="Global" && Number(p.rank_global_2026)<=100).slice(0,100);
+      const india = profiles.filter(p=>p.rank_scope==="India").slice(0,100);
+      const world = profiles.filter(p=>p.rank_scope==="Global").slice(0,100);
       profiles = [...world,...india];
       fill(country,unique("country"),"All countries");
       fill(industry,unique("industry"),"All industries");
