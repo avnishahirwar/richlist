@@ -1,5 +1,6 @@
 (() => {
   const byId = id => document.getElementById(id);
+  const isPrerendered = document.body.dataset.prerendered === "true";
   const slug = document.body.dataset.profileSlug || new URLSearchParams(window.location.search).get("slug");
   const status = byId("profile-status");
 
@@ -306,7 +307,9 @@
       "Not published"
     );
     setText("profile-worth-date",
-      profile.as_of_date ? "Estimate as of " + profile.as_of_date : "",
+      profile.as_of_date
+        ? "Estimate as of " + profile.as_of_date + (profile.as_of_time ? " · " + profile.as_of_time : "")
+        : "",
       "No valuation date published"
     );
     setText("profile-wealth-scope", profile.wealth_scope, "Estimate scope not confirmed");
@@ -325,6 +328,7 @@
       photo.src = profile.image.url;
       photo.alt = profile.image.alt || profile.name + " portrait";
       photo.referrerPolicy = "no-referrer";
+      photo.classList.toggle("sharealike-photo", /share.?alike/i.test(profile.image.license || ""));
       photo.classList.remove("hidden");
       placeholder.classList.add("hidden");
       const ogImage = document.querySelector('meta[property="og:image"]');
@@ -364,6 +368,7 @@
       };
     }
 
+    if (!isPrerendered) {
     const facts = byId("profile-facts");
     if (facts) facts.replaceChildren();
     ["profile-education","profile-family","profile-achievements","profile-social","profile-sources"].forEach(id => {
@@ -431,6 +436,7 @@
 
     addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
+    }
     setupShare(profile.name);
     loadFollowState();
   }

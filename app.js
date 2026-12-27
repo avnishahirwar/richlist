@@ -42,7 +42,7 @@
 
     if (profile.image && profile.image.url && /^https:\/\//i.test(profile.image.url)) {
       const image = document.createElement("img");
-      image.className = "directory-photo";
+      image.className = "directory-photo" + (/share.?alike/i.test(profile.image.license || "") ? " directory-photo-sharealike" : "");
       image.src = profile.image.url;
       image.alt = profile.image.alt || profile.name + " portrait";
       image.loading = "lazy";
@@ -65,9 +65,11 @@
     top.className = "card-top";
 
     const rank = document.createElement("span");
-    rank.textContent = profile.rank_india_2026
-      ? "INDIA RANK #" + profile.rank_india_2026
-      : "PROFILE";
+    rank.textContent = profile.rank_global_2026
+      ? "GLOBAL RANK #" + profile.rank_global_2026
+      : profile.rank_india_2026
+        ? "INDIA RANK #" + profile.rank_india_2026
+        : "PROFILE";
 
     const place = document.createElement("span");
     place.textContent = profile.country || "Country under review";
@@ -87,7 +89,7 @@
     const worth = document.createElement("div");
     worth.className = "profile-worth";
     worth.textContent = profile.estimated_net_worth && profile.as_of_date
-      ? (profile.currency || "USD") + " " + profile.estimated_net_worth + " · as of " + profile.as_of_date
+      ? (profile.currency || "USD") + " " + profile.estimated_net_worth + " · as of " + profile.as_of_date + (profile.as_of_time ? " " + profile.as_of_time : "")
       : "Net-worth estimate not published";
 
     article.append(photoWrap, top, title, meta, worth);
@@ -144,7 +146,9 @@
       visible.sort((a, b) => String(b.reviewed_at || "").localeCompare(String(a.reviewed_at || "")));
     } else {
       visible.sort((a, b) =>
-        (Number(a.rank_india_2026) || 999999) - (Number(b.rank_india_2026) || 999999)
+        ((a.rank_scope === "Global" ? 0 : 1) - (b.rank_scope === "Global" ? 0 : 1)) ||
+        ((Number(a.rank_global_2026 ?? a.rank_india_2026) || 999999) -
+         (Number(b.rank_global_2026 ?? b.rank_india_2026) || 999999))
       );
     }
 

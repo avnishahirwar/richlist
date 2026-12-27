@@ -1,6 +1,6 @@
 # RICHLIST
 
-Global billionaire intelligence platform covering public profiles, wealth origins, companies, industries and research across India and the world.
+Global billionaire intelligence platform covering public profiles, wealth origins, companies, industries and research across India and the world. The public directory currently contains eight source-reviewed profiles: five global and three India-focused.
 
 ## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
@@ -34,6 +34,7 @@ Profiles include role, organisation, gender, DOB where reliably sourced, country
 Portraits require a suitable licence or documented permission. Record credit, licence and source in the data file.
 
 ## SEO and source handling
+The public directory currently contains five global-ranked and three India-ranked profiles. Those ranking scopes remain separate; the website does not present India-list ranks as global ranks. The global wealth snapshot added on 27 December 2026 is dated 05:20 EST, while existing India-list estimates retain their own 11 September 2026 valuation date. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
 
 ## AdSense strategy

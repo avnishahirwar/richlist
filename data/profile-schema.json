@@ -2,88 +2,316 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "RICHLIST Billionaire Profile",
   "type": "object",
-  "required": ["slug", "name", "status", "country", "gender", "sources", "reviewed_at"],
+  "required": [
+    "slug",
+    "name",
+    "status",
+    "country",
+    "gender",
+    "sources",
+    "reviewed_at"
+  ],
   "properties": {
-    "slug": {"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
-    "name": {"type":"string","minLength":1},
-    "status": {"type":"string","enum":["draft","in_review","published","archived"]},
-    "summary": {"type":"string"},
-    "position": {"type":"string","description":"Publicly documented job title or role."},
-    "organization": {"type":"string","description":"Company or public organisation associated with the role."},
-    "gender": {"type":"string","description":"Use only when self-disclosed or supported by reliable public records; never infer from name or photo. Suggested filter labels: Male, Female, Non-binary, Not publicly disclosed."},
-    "date_of_birth": {"type":["string","null"],"description":"ISO date or source-attributed public date. Omit where unverified or conflicting."},
-    "country": {"type":"string"},
-    "religion": {"type":["string","null"],"description":"Only include when self-disclosed or explicitly confirmed by reliable evidence. Never infer."},
-    "public_business_address": {"type":["string","null"],"description":"Public office, registered office or business address only. Never a private residential address."},
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_review",
+        "published",
+        "archived"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "position": {
+      "type": "string",
+      "description": "Publicly documented job title or role."
+    },
+    "organization": {
+      "type": "string",
+      "description": "Company or public organisation associated with the role."
+    },
+    "gender": {
+      "type": "string",
+      "description": "Use only when self-disclosed or supported by reliable public records; never infer from name or photo. Suggested filter labels: Male, Female, Non-binary, Not publicly disclosed."
+    },
+    "date_of_birth": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO date or source-attributed public date. Omit where unverified or conflicting."
+    },
+    "country": {
+      "type": "string"
+    },
+    "religion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Only include when self-disclosed or explicitly confirmed by reliable evidence. Never infer."
+    },
+    "public_business_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Public office, registered office or business address only. Never a private residential address."
+    },
     "family_members": {
-      "type":"array",
-      "description":"Publicly disclosed adult family details relevant to biography. Do not include private details or names of minor children.",
-      "items":{"type":"object","properties":{
-        "name":{"type":"string"},
-        "relationship":{"type":"string"},
-        "source_url":{"type":"string","format":"uri"}
-      },"required":["relationship"]}
+      "type": "array",
+      "description": "Publicly disclosed adult family details relevant to biography. Do not include private details or names of minor children.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "relationship"
+        ]
+      }
     },
     "education": {
-      "type":"array",
-      "items":{"type":"object","properties":{
-        "qualification":{"type":"string"},
-        "institution":{"type":"string"},
-        "year":{"type":"string"},
-        "source_url":{"type":"string","format":"uri"}
-      }}
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "qualification": {
+            "type": "string"
+          },
+          "institution": {
+            "type": "string"
+          },
+          "year": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
     },
     "achievements": {
-      "type":"array",
-      "items":{"type":"object","properties":{
-        "title":{"type":"string"},
-        "date":{"type":"string"},
-        "description":{"type":"string"},
-        "source_url":{"type":"string","format":"uri"}
-      },"required":["title","source_url"]}
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "title",
+          "source_url"
+        ]
+      }
     },
     "image": {
-      "type":["object","null"],
-      "description":"Portrait images require documented permission or a suitable licence plus required attribution.",
-      "properties":{
-        "url":{"type":"string","format":"uri"},
-        "alt":{"type":"string"},
-        "credit":{"type":"string"},
-        "license":{"type":"string"},
-        "license_url":{"type":"string","format":"uri"},
-        "source_url":{"type":"string","format":"uri"}
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Portrait images require documented permission or a suitable licence plus required attribution.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "license_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        }
       },
-      "required":["url","alt","credit","license","license_url","source_url"]
+      "required": [
+        "url",
+        "alt",
+        "credit",
+        "license",
+        "license_url",
+        "source_url"
+      ]
     },
     "social_profiles": {
-      "type":"array",
-      "description":"Official URLs only. Mark platform_verified only when the platform badge/status has been checked, the evidence URL recorded and a review date supplied.",
-      "items":{"type":"object","properties":{
-        "platform":{"type":"string","enum":["linkedin","facebook","instagram","x","youtube","website"]},
-        "label":{"type":"string"},
-        "url":{"type":"string","format":"uri"},
-        "official":{"type":"boolean"},
-        "platform_verified":{"type":"boolean"},
-        "verification_checked_at":{"type":"string","format":"date"},
-        "evidence_url":{"type":"string","format":"uri"}
-      },"required":["platform","url","official"]}
+      "type": "array",
+      "description": "Official URLs only. Mark platform_verified only when the platform badge/status has been checked, the evidence URL recorded and a review date supplied.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "linkedin",
+              "facebook",
+              "instagram",
+              "x",
+              "youtube",
+              "website"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "official": {
+            "type": "boolean"
+          },
+          "platform_verified": {
+            "type": "boolean"
+          },
+          "verification_checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "platform",
+          "url",
+          "official"
+        ]
+      }
     },
-    "source_of_wealth":{"type":"string"},
-    "estimated_net_worth":{"type":["string","null"]},
-    "wealth_scope":{"type":"string","description":"State whether the reported estimate is individual, family-linked or group/family fortune."},
-    "currency":{"type":"string"},
-    "as_of_date":{"type":["string","null"],"format":"date"},
-    "income_status":{"type":"string"},
-    "industry":{"type":"string"},
-    "companies":{"type":"array","items":{"type":"string"}},
-    "rank_india_2026":{"type":["integer","null"],"minimum":1},
-    "reviewed_at":{"type":"string","format":"date"},
-    "sources":{"type":"array","items":{"type":"object","properties":{
-      "title":{"type":"string"},
-      "publisher":{"type":"string"},
-      "url":{"type":"string","format":"uri"},
-      "published_date":{"type":"string"},
-      "accessed_date":{"type":"string","format":"date"}
-    },"required":["url"]}}
+    "source_of_wealth": {
+      "type": "string"
+    },
+    "estimated_net_worth": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "wealth_scope": {
+      "type": "string",
+      "description": "State whether the reported estimate is individual, family-linked or group/family fortune."
+    },
+    "currency": {
+      "type": "string"
+    },
+    "as_of_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "income_status": {
+      "type": "string"
+    },
+    "industry": {
+      "type": "string"
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rank_india_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "published_date": {
+            "type": "string"
+          },
+          "accessed_date": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    "rank_scope": {
+      "type": "string",
+      "enum": [
+        "India",
+        "Global"
+      ],
+      "description": "The ranking scope for the displayed rank; scopes are not directly comparable."
+    },
+    "rank_global_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "as_of_time": {
+      "type": "string",
+      "description": "Optional timezone-labelled wealth valuation snapshot time, e.g. 05:20 EST."
+    }
   }
 }

@@ -1,5 +1,468 @@
 [
   {
+    "slug": "elon-musk",
+    "name": "Elon Musk",
+    "status": "published",
+    "rank_scope": "Global",
+    "rank_global_2026": 1,
+    "summary": "Technology entrepreneur associated with Tesla and SpaceX. This profile separates company leadership and public biography from a third-party wealth estimate that changes with market prices.",
+    "position": "Chief Executive Officer, Tesla; Chief Executive Officer, SpaceX",
+    "organization": "Tesla, SpaceX",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts in Physics",
+        "institution": "University of Pennsylvania",
+        "source_url": "https://ir.tesla.com/corporate/elon-musk"
+      },
+      {
+        "qualification": "Bachelor of Science in Business",
+        "institution": "The Wharton School, University of Pennsylvania",
+        "source_url": "https://ir.tesla.com/corporate/elon-musk"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Joined Tesla's Board of Directors",
+        "date": "2004",
+        "description": "Tesla Investor Relations records his Board appointment in April 2004.",
+        "source_url": "https://ir.tesla.com/corporate/elon-musk"
+      },
+      {
+        "title": "Became Tesla Chief Executive Officer",
+        "date": "2008",
+        "description": "Tesla's official biography records his CEO appointment in October 2008.",
+        "source_url": "https://ir.tesla.com/corporate/elon-musk"
+      },
+      {
+        "title": "Led SpaceX as Chief Executive Officer, CTO and Chairman",
+        "date": "2002",
+        "description": "Tesla's official biography records his SpaceX leadership beginning in May 2002.",
+        "source_url": "https://ir.tesla.com/corporate/elon-musk"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Elon_Musk_%2833377877458%29.jpg",
+      "alt": "Elon Musk at a public event in 2019",
+      "credit": "Daniel Oberhaus / Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to equity and business interests in Tesla, SpaceX and other ventures.",
+    "estimated_net_worth": "969 billion",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "as_of_time": "05:20 EST",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Technology, electric vehicles and aerospace",
+    "companies": [
+      "Tesla",
+      "SpaceX",
+      "Neuralink",
+      "The Boring Company"
+    ],
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Elon Musk — Tesla Investor Relations biography",
+        "publisher": "Tesla",
+        "url": "https://ir.tesla.com/corporate/elon-musk",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(33377877458).jpg",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "jeff-bezos",
+    "name": "Jeff Bezos",
+    "status": "published",
+    "rank_scope": "Global",
+    "rank_global_2026": 2,
+    "summary": "Founder of Amazon and its Executive Chair. This profile uses Amazon's official leadership biography and a dated third-party wealth estimate; estimated wealth is not a personal financial statement.",
+    "position": "Executive Chair",
+    "organization": "Amazon",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Graduated summa cum laude and Phi Beta Kappa in Electrical Engineering and Computer Science",
+        "institution": "Princeton University",
+        "year": "1986",
+        "source_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Founded Amazon.com",
+        "date": "1994",
+        "description": "Amazon's official biography records that Jeff Bezos founded Amazon in 1994.",
+        "source_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx"
+      },
+      {
+        "title": "Became Amazon Executive Chair",
+        "date": "2021",
+        "description": "Amazon's officers-and-directors page identifies him as Executive Chair.",
+        "source_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx"
+      },
+      {
+        "title": "Founded Blue Origin",
+        "date": "2000",
+        "description": "Amazon's official biography also identifies him as the founder of aerospace company Blue Origin.",
+        "source_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Jeff_Bezos-171025-F-PP655-236_%2839479699761%29_%28cropped%29.jpg",
+      "alt": "Jeff Bezos at a public event in October 2017",
+      "credit": "Los Angeles Air Force Base Space and Missile System Center / Wikimedia Commons",
+      "license": "Public domain — U.S. Air Force work",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to Amazon equity and business interests, alongside other private investments.",
+    "estimated_net_worth": "391 billion",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "as_of_time": "05:20 EST",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "E-commerce, cloud computing and aerospace",
+    "companies": [
+      "Amazon",
+      "Blue Origin",
+      "The Washington Post"
+    ],
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Jeffrey P. Bezos — official officers and directors biography",
+        "publisher": "Amazon Investor Relations",
+        "url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and public-domain status",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Jeff_Bezos-171025-F-PP655-236_(39479699761)_(cropped).jpg",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "mark-zuckerberg",
+    "name": "Mark Zuckerberg",
+    "status": "published",
+    "rank_scope": "Global",
+    "rank_global_2026": 3,
+    "summary": "Co-founder, Chairman and CEO of Meta Platforms, originally founded as Facebook. His public profile includes company-confirmed education and leadership information, with a separately dated third-party wealth estimate.",
+    "position": "Founder, Chairman and Chief Executive Officer",
+    "organization": "Meta Platforms",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Studied Computer Science",
+        "institution": "Harvard University",
+        "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Founded Facebook",
+        "date": "2004",
+        "description": "Meta's official biography records that he originally founded the company as Facebook in 2004.",
+        "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
+      },
+      {
+        "title": "Co-founded the Chan Zuckerberg Initiative",
+        "date": "2015",
+        "description": "Meta's official biography identifies him as a co-founder of the philanthropic organisation with his wife Priscilla.",
+        "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
+      },
+      {
+        "title": "Leads Meta Platforms as Chairman and CEO",
+        "date": "",
+        "description": "Meta identifies him as the company's Founder, Chairman and Chief Executive Officer.",
+        "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Mark_Zuckerberg_%282025%29_%28cropped%29.jpg",
+      "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
+      "credit": "Jeff Sainlar / Meta / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to Meta Platforms equity and related business interests.",
+    "estimated_net_worth": "252.6 billion",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "as_of_time": "05:20 EST",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Social media and technology",
+    "companies": [
+      "Meta Platforms",
+      "Chan Zuckerberg Initiative"
+    ],
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Mark Zuckerberg — official leadership biography",
+        "publisher": "Meta",
+        "url": "https://www.meta.com/about/leadership/mark-zuckerberg/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Mark_Zuckerberg_(2025)_(cropped).jpg",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "larry-page",
+    "name": "Larry Page",
+    "status": "published",
+    "rank_scope": "Global",
+    "rank_global_2026": 4,
+    "summary": "Google co-founder and Alphabet board member. This profile uses Alphabet's current board listing and company proxy disclosures for career and education facts, alongside a dated third-party wealth estimate.",
+    "position": "Co-Founder and Board Director",
+    "organization": "Alphabet Inc.",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science in Engineering, concentration in Computer Engineering",
+        "institution": "University of Michigan",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16"
+      },
+      {
+        "qualification": "Master of Science in Computer Science",
+        "institution": "Stanford University",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Co-founded Google",
+        "date": "1998",
+        "description": "Alphabet's governance materials identify Larry Page as a Google co-founder and board director since 1998.",
+        "source_url": "https://abc.xyz/investor/board-and-governance/"
+      },
+      {
+        "title": "Served as Google's Chief Executive Officer",
+        "date": "2011–2015",
+        "description": "Alphabet's 2025 proxy statement records his Google CEO tenure from April 2011 to October 2015.",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16"
+      },
+      {
+        "title": "Served as Alphabet's Chief Executive Officer",
+        "date": "2015–2019",
+        "description": "Alphabet's 2025 proxy statement records his Alphabet CEO tenure from October 2015 to December 2019.",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Larry_Page.jpg",
+      "alt": "Larry Page in a 2003 photograph",
+      "credit": "Ehud Kenan / Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
+    "estimated_net_worth": "242.1 billion",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "as_of_time": "05:20 EST",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Internet search and technology",
+    "companies": [
+      "Google",
+      "Alphabet Inc."
+    ],
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Alphabet Board of Directors — current governance listing",
+        "publisher": "Alphabet Investor Relations",
+        "url": "https://abc.xyz/investor/board-and-governance/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Alphabet 2025 Proxy Statement — biography and education",
+        "publisher": "Alphabet Inc.",
+        "url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16",
+        "published_date": "2025-04-08",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Larry_Page.jpg",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "sergey-brin",
+    "name": "Sergey Brin",
+    "status": "published",
+    "rank_scope": "Global",
+    "rank_global_2026": 5,
+    "summary": "Google co-founder and Alphabet board member. This profile relies on Alphabet's board listing and proxy disclosures for public professional and education information and labels net worth as a third-party estimate.",
+    "position": "Co-Founder and Board Director",
+    "organization": "Alphabet Inc.",
+    "gender": "Male",
+    "date_of_birth": null,
+    "country": "United States",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science with high honours in Mathematics and Computer Science",
+        "institution": "University of Maryland, College Park",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17"
+      },
+      {
+        "qualification": "Master of Science in Computer Science",
+        "institution": "Stanford University",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Co-founded Google",
+        "date": "1998",
+        "description": "Alphabet's governance materials identify Sergey Brin as a Google co-founder and board director since 1998.",
+        "source_url": "https://abc.xyz/investor/board-and-governance/"
+      },
+      {
+        "title": "Served as Google's President, Technology",
+        "date": "2001–2011",
+        "description": "Alphabet's 2025 proxy statement records his role as President, Technology and Co-Founder from July 2001 to April 2011.",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17"
+      },
+      {
+        "title": "Served as Alphabet's President",
+        "date": "2015–2019",
+        "description": "Alphabet's 2025 proxy statement records his Alphabet President tenure from October 2015 to December 2019.",
+        "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Sergey_Brin_2008.jpg",
+      "alt": "Sergey Brin at the 2008 BBC World Debate",
+      "credit": "Steve Jurvetson / Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
+    "estimated_net_worth": "222.9 billion",
+    "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-12-27",
+    "as_of_time": "05:20 EST",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Internet search and technology",
+    "companies": [
+      "Google",
+      "Alphabet Inc."
+    ],
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires",
+        "published_date": "2026-12-27",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Alphabet Board of Directors — current governance listing",
+        "publisher": "Alphabet Investor Relations",
+        "url": "https://abc.xyz/investor/board-and-governance/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Alphabet 2025 Proxy Statement — biography and education",
+        "publisher": "Alphabet Inc.",
+        "url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17",
+        "published_date": "2025-04-08",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Sergey_Brin_2008.jpg",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
     "slug": "gautam-adani",
     "name": "Gautam Adani",
     "status": "published",
@@ -99,7 +562,8 @@
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_scope": "India"
   },
   {
     "slug": "mukesh-ambani",
@@ -218,7 +682,8 @@
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_scope": "India"
   },
   {
     "slug": "savitri-jindal",
@@ -314,6 +779,7 @@
         "published_date": "2025-10",
         "accessed_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_scope": "India"
   }
 ]
