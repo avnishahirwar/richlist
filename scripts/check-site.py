@@ -2,6 +2,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 import json
+import math
+import re
+from datetime import date
 import sys
 import xml.etree.ElementTree as ET
 
@@ -88,6 +91,46 @@ try:
                     image = profile["image"]
                     if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
                         report(f"Published profile {slug} has incomplete photo attribution/licence.")
+
+                history = profile.get("wealth_history")
+                if profile.get("estimated_net_worth") and profile.get("as_of_date"):
+                    if not isinstance(history, list) or not history:
+                        report(f"Published profile {slug} needs at least one dated wealth_history observation.")
+                    else:
+                        history_dates = []
+                        for observation in history:
+                            if not isinstance(observation, dict):
+                                report(f"Published profile {slug} has an invalid wealth_history observation.")
+                                continue
+                            observation_date = observation.get("date")
+                            try:
+                                date.fromisoformat(observation_date)
+                                history_dates.append(observation_date)
+                            except (TypeError, ValueError):
+                                report(f"Published profile {slug} has an invalid wealth_history date: {observation_date}")
+                            value = observation.get("value")
+                            if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+                                report(f"Published profile {slug} has an invalid wealth_history value.")
+                            if observation.get("currency") != profile.get("currency"):
+                                report(f"Published profile {slug} wealth_history currency does not match the profile currency.")
+                            if observation.get("unit") != "billions":
+                                report(f"Published profile {slug} wealth_history unit must be billions.")
+                            if not str(observation.get("source_url") or "").startswith("https://") or not observation.get("source_name"):
+                                report(f"Published profile {slug} wealth_history observation needs a source name and HTTPS URL.")
+                        if history_dates != sorted(history_dates) or len(history_dates) != len(set(history_dates)):
+                            report(f"Published profile {slug} wealth_history dates must be unique and chronological.")
+                        if history and history[-1].get("date") != profile.get("as_of_date"):
+                            report(f"Published profile {slug} latest wealth_history date must match as_of_date.")
+                        match = re.search(r"([\d,]+(?:\.\d+)?)", str(profile.get("estimated_net_worth") or ""))
+                        if match and history:
+                            estimated = float(match.group(1).replace(",", ""))
+                            estimate_text = str(profile.get("estimated_net_worth") or "").lower()
+                            if "trillion" in estimate_text:
+                                estimated *= 1000
+                            elif "million" in estimate_text:
+                                estimated /= 1000
+                            if not math.isclose(float(history[-1].get("value", 0)), estimated, rel_tol=1e-8, abs_tol=1e-8):
+                                report(f"Published profile {slug} latest wealth_history value does not match estimated_net_worth.")
 except Exception as exc:
     report(f"data/billionaires.json is invalid: {exc}")
 
