@@ -123,6 +123,31 @@ try:
                 route = ROOT / f"{slug}.html"
                 if not route.exists():
                     report(f"Published profile {slug} is missing its static route: {route.name}")
+            dob = profile.get("date_of_birth")
+            dob_status = profile.get("date_of_birth_status")
+            dob_source = profile.get("date_of_birth_source")
+            if dob:
+                try:
+                    from datetime import date as _date
+                    parsed_dob = _date.fromisoformat(dob)
+                    if parsed_dob.isoformat() != dob or parsed_dob > _date.today():
+                        report(f"Published profile {slug} has an invalid/future date_of_birth.")
+                except Exception:
+                    report(f"Published profile {slug} has an invalid date_of_birth.")
+                if dob_status != "verified" or not isinstance(dob_source, dict) or not dob_source.get("title") or not dob_source.get("publisher") or not str(dob_source.get("url") or "").startswith("https://"):
+                    report(f"Published profile {slug} needs a source-backed verified date_of_birth.")
+            elif dob_status == "age_reported_only":
+                age = profile.get("reported_age")
+                age_date = profile.get("reported_age_as_of")
+                age_source = profile.get("reported_age_source")
+                try:
+                    from datetime import date as _date
+                    valid_age_date = _date.fromisoformat(age_date).isoformat() == age_date
+                except Exception:
+                    valid_age_date = False
+                if not isinstance(age, int) or age < 0 or age >= 125 or not valid_age_date or not isinstance(age_source, dict) or not age_source.get("title") or not age_source.get("publisher") or not str(age_source.get("url") or "").startswith("https://"):
+                    report(f"Published profile {slug} has an invalid reported-age-only record.")
+
                 if profile.get("image"):
                     image = profile["image"]
                     if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
@@ -154,7 +179,7 @@ for required in (
     "membership.html", "account.html", "profile.html",
     "functions/api/auth/register.js", "functions/api/auth/password.js",
     "functions/_lib/local_auth.js", "migrations/0003_local_password_auth.sql",
-    "scripts/test-password-auth.js",
+    "scripts/test-password-auth.js", "assets/age.js", "scripts/test-age.js",
     "functions/_lib/premium_compare.js", "functions/api/premium/compare.js",
     "scripts/test-premium-compare.js", "assets/premium.js",
     "data/dossiers.json", "data/companies.json", "migrations/0004_personal_watchlists.sql",
