@@ -601,5 +601,36 @@
         "accessed_date": "2026-12-27"
       }
     ]
+  },
+  {
+    "slug": "path-ltd",
+    "name": "Prakash Asphaltings & Toll Highways (India) Ltd.",
+    "country": "India",
+    "industry": "Civil construction, road infrastructure and toll operations",
+    "business_model": "Infrastructure business operating in road construction, toll collection and related highway services.",
+    "connections": [
+      {
+        "person_slug": "nitin-agrawal",
+        "person_name": "Nitin Agrawal",
+        "relationship": "Managing Director",
+        "reported_position": "Managing Director",
+        "as_of": "2026-12-27",
+        "basis": "PATH Ltd.'s official management page identifies Mr. Nitin Agrawal as Managing Director. No shareholding percentage is inferred.",
+        "interpretation": "An executive role only; it is not evidence of beneficial ownership or personal net worth.",
+        "source_url": "https://www.pathltd.com/about-us/management/"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Management — Prakash Asphaltings & Toll Highways",
+        "publisher": "PATH Ltd.",
+        "url": "https://www.pathltd.com/about-us/management/"
+      },
+      {
+        "title": "Company overview — Prakash Asphaltings & Toll Highways",
+        "publisher": "PATH Ltd.",
+        "url": "https://www.pathltd.com/about-us/overview/"
+      }
+    ]
   }
 ]
