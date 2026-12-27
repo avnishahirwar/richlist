@@ -245,3 +245,12 @@ button:disabled{opacity:.48;cursor:not-allowed}
   .wealth-chart-header { align-items:flex-start; flex-direction:column; }
   .wealth-chart { min-height:145px; }
 }
+
+
+/* Automatically refreshed public company filing activity */
+.sec-filings-panel { margin-top: 18px; }
+.sec-issuer-block { padding: 14px 0 2px; border-top: 1px solid rgba(144,157,174,.16); }
+.sec-issuer-title { margin: 4px 0 10px; color: #ede4d1; font: 18px var(--serif); font-weight: 400; }
+.sec-filing-list { margin: 0; }
+.sec-filing-list .source-item { margin: 8px 0; }
+.sec-filing-list .source-item p { margin: 4px 0; }
