@@ -190,6 +190,9 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
   assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
   assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
+  const visibleCountText = path.startsWith("hi/") ? expectedRows + " प्रोफ़ाइलें" : expectedRows + " profiles";
+  assert.ok(html.includes('id="ranking-result-count">' + visibleCountText),
+    path + " visible result count must match the static profile rows.");
   assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
   assert.ok(rankingScript.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
   assert.ok(rankingScript.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");
