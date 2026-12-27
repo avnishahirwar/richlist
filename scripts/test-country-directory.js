@@ -48,7 +48,7 @@ for(const path of ["countries.html","hi/countries.html"]){
  assert.equal(html.split('class="country-card ').length-1,198,path+" must server-render all 195 countries and three separate areas.");
  assert.ok(html.includes('data-coverage="listed"'));
  assert.ok(html.includes('data-coverage="unverified"'));
- assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,14,path+" must server-render 10 national rich-list cards.");
+ assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,14,path+" must server-render 14 national rich-list cards.");
  assert.ok(html.includes('numberOfItems\":195'));
 }
 assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries.html"));
@@ -57,4 +57,7 @@ console.log("195-country wealth directory data, source coverage, age filters, te
 
 assert.equal(data.countries.find(c=>c.name==="Namibia").record.people[0].age_as_of_source_date,89);
 assert.equal(data.countries.find(c=>c.name==="Kenya").record.people[0].net_worth_usd_billion,0.42);
+assert.equal(data.countries.find(c=>c.name==="Burkina Faso").record.people[0].name,"Mahamadou Bonkoungou");
+assert.equal(data.countries.find(c=>c.name==="Gabon").record.people[0].net_worth_usd_billion,0.6);
+assert.equal(data.countries.find(c=>c.name==="Madagascar").record.people[0].net_worth_usd_billion,undefined);
 assert.ok(read("assets/countries.js").includes("age_as_of_source_date"));
