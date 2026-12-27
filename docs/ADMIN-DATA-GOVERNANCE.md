@@ -1,0 +1,56 @@
+# RICHLIST editorial administration, asset rights and operational controls
+
+Status: feature-branch implementation. This document describes the new admin workflow. It is not proof that the feature is already deployed or enabled in production.
+
+## Admin access and safe account handling
+
+- The admin UI is `/admin.html`. All data endpoints use the existing RICHLIST session cookie and the existing `RICHDB` user/session tables.
+- Access is granted only to email addresses in the private Cloudflare Pages variable `RICHLIST_ADMIN_EMAILS` (comma-separated, lower-case email addresses). Do not put this list in public source files or client JavaScript.
+- Sign-in must continue to use the existing supported RICHLIST provider flow. No user rows, password credentials, sessions, follows, subscriptions or watchlists are rewritten by this feature.
+- The production account database was read-only checked before implementation: it contained zero user rows, zero password credential rows, zero active sessions, zero follows, zero subscriptions and zero watchlists at that check. There was therefore no existing account cohort to migrate in this snapshot. This is a dated baseline, not a permanent assumption.
+- Local email/password auth must stay OFF until email verification, secure password recovery, account deletion, legal entity, support and grievance processes are implemented and reviewed. Do not enable it just to access the editor.
+- Do not change shared Supabase Auth settings or Razorpay configuration. Checkout and Premium gates remain unchanged.
+
+## Record editing workflow
+
+- Editors can browse the active first-party release for people, companies, countries and ownership relationships.
+- Changes are stored in `intel_editor_drafts`; revisions are append-only in `intel_editor_revisions`. The published `intel_records` and ownership tables are not mutated by the editor.
+- A draft must include a stable record key, a JSON object and a reason for change.
+- Marking a draft `ready_for_export` creates a reviewed change package. It does not publish it.
+- Export the bundle from the admin UI, apply it to the canonical JSON files under `data/` through a GitHub pull request, run all quality checks, merge the PR, then run the approved first-party data sync workflow.
+- This protects the canonical GitHub datasets from silent divergence. The repository remains the canonical editorial source; the published D1 release is the read-optimised delivery copy.
+- Old drafts, revisions and audit events are retained. No delete endpoint is provided.
+
+## First-party public asset storage and rights
+
+- R2 was not enabled on the Cloudflare account during the audit. It was deliberately not activated because doing so could introduce a storage/billing path.
+- Public binary files use the repository-backed `assets/library/` directory. The admin form registers the exact path, SHA-256, MIME type, size, record association, source, creator, licence, attribution and permission evidence.
+- Binary file changes must be committed through a reviewed GitHub change. The admin API stores rights metadata; it does not upload file bytes.
+- Only verified/public-domain assets marked for redistribution may be registered. Restricted, unknown-rights, unlicensed, confidential or private files must not be committed to this public folder.
+- Commercial-use permission is recorded separately. A licence allowing redistribution does not automatically imply commercial use.
+- Before referencing a portrait in a public profile, verify the asset file is in the repository, its checksum matches, and its rights record is complete. Preserve attribution and licence URL.
+- Public files in a public Git repository cannot be made private by a metadata flag. Do not use this library for private user documents or sensitive research.
+
+## Data quality and source verification
+
+- The deterministic quality audit checks duplicate people/company/country/dossier identities, duplicate within-company ownership rows, ownership percentages, required identities, URL syntax and image licence metadata.
+- Pull requests that change source datasets run the deterministic audit and editor validation tests.
+- A manual GitHub Actions run with source verification enabled checks source URL HTTP availability using bounded concurrency and timeouts.
+- URL availability is not fact verification. A 403, 404 or timeout is a review signal; it does not prove that the underlying fact is false. Researchers must still review source authority, publication date, valuation date, scope, rights and corroboration.
+- The automation never scrapes page content, copies articles, infers wealth, or invents missing values.
+
+## API performance and usage telemetry
+
+- A Pages middleware measures every `/api/*` response duration and records minute-bucketed aggregates by API route group, method and status code in `intel_api_metrics`.
+- Metrics contain counts, total/max response time, method and status only. No IP addresses, email addresses, query strings or user agents are stored.
+- Telemetry writes are best-effort and must not fail the underlying API request.
+- Auth, admin, billing, follows, Premium and config API responses are marked `no-store`. First-party public intelligence reads retain their explicit short public cache policy.
+- The admin monitoring panel shows request counts, average duration, maximum duration and route/status breakdowns for 24 hours, 72 hours or 7 days.
+- Metrics are operational signals, not an SLA. Review D1 usage/limits and API status patterns before increasing collection detail or request volume.
+
+## Schema and rollout
+
+- Migration `0006_editor_assets_metrics.sql` is additive and creates draft, revision, asset, admin audit and aggregate API metrics tables.
+- The migration is applied by the first-party intelligence sync workflow after it is updated to include migration 0006. Do not apply an alternate schema manually.
+- Deployment order: merge after CI passes; run the first-party intelligence sync to apply migrations and refresh the active release; configure the private admin allowlist in Cloudflare Pages; sign in with an existing verified RICHLIST provider; then test read-only admin access before making a draft.
+- No production database migration, admin allowlist configuration, authentication toggle, R2 activation, paid service or billing change is part of the feature-branch work.
