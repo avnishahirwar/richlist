@@ -6444,8 +6444,8 @@
     "rank_scope": "India",
     "rank_india_2026": 20,
     "rank_global_2026": null,
-    "summary": "Ravi Jaipuria leads RJ Corp and is the promoter and founding Chairman of Varun Beverages. Forbes describes the group interests as spanning beverages, food service, healthcare and education. The 2026 India rich-list estimate for Jaipuria is USD 10.7 billion; the real-time figure on his Forbes page is a separate, changing measure.",
-    "summary_hi": "रवि जयपुरिया, RJ Corp के प्रमुख और Varun Beverages के promoter एवं founding Chairman हैं। Forbes उनके समूह के कारोबार को beverages, food service, healthcare और education से जोड़ता है। 2026 India rich list में उनकी अनुमानित संपत्ति USD 10.7 billion है; यह Forbes के real-time बदलते आँकड़े से अलग वार्षिक सूची का अनुमान है।",
+    "summary": "Ravi Jaipuria leads RJ Corp and is the promoter and founding Chairman of Varun Beverages. Forbes ranks him No. 20 in its 2026 India rich list with USD 10.7 billion. His published age is withheld because Forbes' reported age conflicts with the birth date in Varun Beverages' official 30 September 2026 governance filing.",
+    "summary_hi": "रवि जयपुरिया, RJ Corp के प्रमुख और Varun Beverages के promoter एवं founding Chairman हैं। Forbes की 2026 India rich list में वे #20 पर USD 10.7 billion अनुमान के साथ हैं। उनकी आयु फिलहाल नहीं दिखाई गई है, क्योंकि Forbes की रिपोर्टेड आयु और Varun Beverages की आधिकारिक 30 सितंबर 2026 governance filing में दी गई जन्मतिथि मेल नहीं खाती।",
     "position": "Promoter and Chairman, Varun Beverages; Chairman, RJ Corp",
     "organization": "RJ Corp / Varun Beverages / Devyani International",
     "gender": "Male",
@@ -6453,15 +6453,10 @@
     "city": "New Delhi",
     "state": "Delhi",
     "date_of_birth": null,
-    "date_of_birth_status": "age_reported_only",
-    "reported_age": 72,
-    "reported_age_as_of": "2026-09-30",
-    "reported_age_source": {
-      "title": "Ravi Jaipuria — Forbes 2026 India's Richest profile",
-      "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/ravi-jaipuria/?list=india-billionaires",
-      "accessed_date": "2026-12-28"
-    },
+    "date_of_birth_status": "conflicting",
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
     "industry": "Food, beverages and hospitality",
     "industry_hi": "खाद्य, पेय पदार्थ और आतिथ्य",
     "companies": [
@@ -6508,6 +6503,13 @@
         "publisher": "Varun Beverages",
         "url": "https://www.varunbeverages.com/board-of-directors/",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Quarterly Corporate Governance Report — director birth-date disclosure",
+        "publisher": "Varun Beverages Limited",
+        "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -6516,7 +6518,13 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Forbes lists age 72, while Varun Beverages' 30 September 2026 governance filing reports date of birth 28 November 1954, which implies age 71 on that date. RICHLIST withholds the age until the conflict is reconciled.",
+    "date_of_birth_source": {
+      "title": "Quarterly Corporate Governance Report — director birth-date disclosure",
+      "publisher": "Varun Beverages Limited",
+      "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "shapoor-mistry-family",
