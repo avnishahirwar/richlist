@@ -548,7 +548,7 @@
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
     const displaySummary = isHindiProfile
       ? (profile.summary_hi || (profile.name + " की सार्वजनिक प्रोफ़ाइल, व्यवसाय और उपलब्ध संपत्ति अनुमान।"))
-      : (displaySummary);
+      : (profile.summary || (profile.name + " — RICHLIST billionaire profile"));
     const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
     const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
     document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
@@ -572,10 +572,10 @@
     const personJsonLd = {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": profile.name,
+      "name": displayName,
       "url": window.location.href.split("#")[0],
       "description": displaySummary,
-      ...(profile.position ? { "jobTitle": profile.position } : {}),
+      ...(displayPosition ? { "jobTitle": displayPosition } : {}),
       ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
       ...(profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
       ...(profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
