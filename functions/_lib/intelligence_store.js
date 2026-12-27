@@ -122,7 +122,7 @@ export async function intelligenceList(request, env, dataset) {
     }
 
     const filter=filters(params,types,release.release_id);
-    const limit=Math.max(1,Math.min(500,Number(params.get("limit"))||100));
+    const limit=Math.max(1,Math.min(500,Number(params.get("limit"))||(dataset==="countries"?500:100)));
     const page=Math.max(1,Math.min(10000,Number(params.get("page"))||1));
     const offset=(page-1)*limit;
     const order=dataset==="people"
