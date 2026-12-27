@@ -25,6 +25,37 @@
   const normalize = value => String(value || "").trim().toLowerCase();
   const unique = key => [...new Set(profiles.map(item => item[key]).filter(Boolean))].sort();
 
+  // Keep two independent directories. The cap is enforced before filters render.
+  function capProfiles(records) {
+    const eligible = records.filter(profile =>
+      profile &&
+      profile.status === "published" &&
+      profile.name &&
+      (profile.rank_scope === "India" || profile.rank_scope === "Global")
+    );
+    const rankOf = profile => {
+      const rank = profile.rank_scope === "India"
+        ? profile.rank_india_2026
+        : profile.rank_global_2026;
+      return Number.isFinite(Number(rank)) && Number(rank) > 0
+        ? Number(rank)
+        : Number.POSITIVE_INFINITY;
+    };
+    eligible.sort((a, b) =>
+      (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) ||
+      (rankOf(a) - rankOf(b)) ||
+      String(a.slug || "").localeCompare(String(b.slug || ""))
+    );
+
+    const counts = { India: 0, Global: 0 };
+    return eligible.filter(profile => {
+      const scope = profile.rank_scope;
+      if (counts[scope] >= 100) return false;
+      counts[scope] += 1;
+      return true;
+    });
+  }
+
   function fill(select, values, label) {
     if (!select) return;
     const previousValue = select.value;
@@ -152,7 +183,11 @@
       );
     }
 
-    count.textContent = visible.length + " reviewed profile" + (visible.length === 1 ? "" : "s");
+    const indiaCount = profiles.filter(profile => profile.rank_scope === "India").length;
+    const worldCount = profiles.filter(profile => profile.rank_scope === "Global").length;
+    count.textContent = visible.length + " shown · " +
+      profiles.length + "/200 published (India " + indiaCount +
+      "/100 · World " + worldCount + "/100)";
 
     const hasFilters = Boolean(
       term || selectedCountry || selectedIndustry || selectedGender ||
@@ -209,9 +244,7 @@
       return response.json();
     })
     .then(data => {
-      profiles = Array.isArray(data)
-        ? data.filter(profile => profile && profile.status === "published" && profile.name)
-        : [];
+      profiles = Array.isArray(data) ? capProfiles(data) : [];
 
       fill(country, unique("country"), "All countries");
       fill(industry, unique("industry"), "All industries");
