@@ -6622,14 +6622,9 @@
     "country": "India",
     "city": "Ahmedabad",
     "state": "Gujarat",
-    "date_of_birth": "1953-03-16",
-    "date_of_birth_status": "verified",
-    "date_of_birth_source": {
-      "title": "Pankaj Patel — public biography",
-      "publisher": "Reserve Bank of India",
-      "url": "https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4153",
-      "accessed_date": "2026-12-28"
-    },
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_source": null,
     "industry": "Pharmaceuticals and life sciences",
     "industry_hi": "फार्मास्यूटिकल्स और जीवन विज्ञान",
     "companies": [
@@ -6661,13 +6656,7 @@
         "source_url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf"
       }
     ],
-    "education": [
-      {
-        "qualification": "Pharmaceutical sciences education",
-        "institution": "Gujarat University",
-        "source_url": "https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4153"
-      }
-    ],
+    "education": [],
     "sources": [
       {
         "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
@@ -6683,9 +6672,9 @@
         "accessed_date": "2026-12-28"
       },
       {
-        "title": "Pankaj Patel — public biography",
-        "publisher": "Reserve Bank of India",
-        "url": "https://rbi.org.in/scripts/bs_viewcontent.aspx?Id=4153",
+        "title": "Zydus Lifesciences — official board profile",
+        "publisher": "Zydus Lifesciences",
+        "url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -6693,6 +6682,15 @@
     "family_members": [],
     "social_profiles": [],
     "image": null,
-    "net_worth_history": []
+    "net_worth_history": [],
+    "date_of_birth_note": "Forbes reports age 73 in its 30 September 2026 profile; an exact birth date has not been independently confirmed.",
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
+      "publisher": "Forbes",
+      "url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires",
+      "accessed_date": "2026-12-28"
+    }
   }
 ]
