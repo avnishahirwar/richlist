@@ -37,6 +37,27 @@ for(const person of withPortraits){
   assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
   assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
     person.slug+" stored checksum must match the image bytes.");
+
+  const homeHtml=read("index.html");
+  assert.ok(homeHtml.includes(image.local_path),
+    person.slug+" portrait must be present on the pre-rendered homepage.");
+  assert.ok(!homeHtml.includes(image.original_url),
+    person.slug+" original upstream image URL must not remain in homepage markup.");
+
+  for(const page of [person.slug+".html","hi/"+person.slug+".html"]){
+    assert.ok(fs.existsSync(path.join(root,page)),page+" must exist as a pre-rendered profile page.");
+    const html=read(page);
+    assert.ok(html.includes('src="/'+image.local_path+'"'),
+      page+" profile photo must use the first-party local asset.");
+    assert.ok(!html.includes(image.original_url),
+      page+" must not retain the upstream original image URL in static markup or social metadata.");
+    assert.ok(html.includes(image.license_url),
+      page+" must preserve the visible source licence URL.");
+    assert.ok(html.includes(image.source_url),
+      page+" must preserve the image source attribution link.");
+    assert.ok(html.includes(page.startsWith("hi/") ? "WebP में बदला गया" : "Resized proportionally"),
+      page+" must disclose the image conversion/resize in the static attribution.");
+  }
 }
 
 const ranking=read("assets/ranking-directory.js");
