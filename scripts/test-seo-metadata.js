@@ -231,7 +231,9 @@ for (const slug of ["sudhir-agarwal", "nitin-agrawal"]) {
   assert.equal(person.estimated_net_worth, null, slug + " must not carry an unsupported personal net-worth estimate.");
   for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
-    const pageTitle = decode((html.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i) || [])[1] || "");
+    const titleStart = html.indexOf("<title>");
+    const titleEnd = html.indexOf("</title>", titleStart);
+    const pageTitle = decode(titleStart >= 0 && titleEnd >= 0 ? html.slice(titleStart + 7, titleEnd) : "");
     assert.doesNotMatch(pageTitle, /net worth|की संपत्ति/i, relative + " must not imply a verified personal net-worth estimate.");
     const pageMetadata = metadata.pages[relative];
     assert.ok(pageMetadata, relative + " must have SEO metadata.");
