@@ -366,7 +366,7 @@
         "relationship": "beneficial_ownership",
         "ownership_entity": "Indirect ownership; specific holding entity not identified in the cited filing",
         "ownership_basis": "Meta's 2026 SEC information statement says the private aircraft are indirectly and wholly owned by Mark Zuckerberg, operated by an independent charter company, and used for his personal travel under the company's charter and time-sharing arrangements.",
-        "description": "The public filing confirms the ownership relationship but does not identify the aircraft manufacturer, model, registration, fleet count or an individual airframe. No aircraft image is attached because an exact match and reusable image rights have not been established.",
+        "description": "Meta's public filings confirm an indirect, wholly owned private-aircraft relationship, but do not identify any individual airframe, manufacturer, model, registration, count or delivery date. This profile records only the disclosed ownership relationship; no image is attached because an exact aircraft match and reusable image rights are not established.",
         "lifecycle_status": "active",
         "verification_status": "verified",
         "reviewed_at": "2026-12-27",
