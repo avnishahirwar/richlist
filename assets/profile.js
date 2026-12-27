@@ -1,6 +1,34 @@
 (() => {
   const byId = id => document.getElementById(id);
   const isPrerendered = document.body.dataset.prerendered === "true";
+  const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
+  const rootPrefix = locale === "hi" ? "../" : "./";
+  const translations = {
+    hi: {
+      "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
+      "loading":"स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है…",
+      "netWorth":"अनुमानित कुल संपत्ति",
+      "lastChange":"पिछला बदलाव",
+      "yearChange":"वर्ष-दर-वर्ष बदलाव",
+      "wealthPerformance":"संपत्ति का प्रदर्शन",
+      "movement":"कुल संपत्ति में बदलाव",
+      "history":"ऐतिहासिक संपत्ति चार्ट",
+      "awaiting":"सत्यापित ऐतिहासिक डेटा उपलब्ध होने की प्रतीक्षा है",
+      "compare":"अपनी संपत्ति की तुलना करें",
+      "compareCopy":"इस प्रोफ़ाइल से निःशुल्क तुलना करें और अपना रिपोर्ट कार्ड डाउनलोड करें।",
+      "compareButton":"मुफ़्त रिपोर्ट कार्ड बनाएँ",
+      "technical":"तकनीकी विश्लेषण (Premium)",
+      "technicalCopy":"गहन कंपनी एवं बाज़ार तकनीकी विश्लेषण सक्रिय Premium सदस्यता के लिए उपलब्ध होगा।"
+    }
+  };
+  const tr = key => translations[locale]?.[key] || ({
+    netWorth:"ESTIMATED NET WORTH",lastChange:"LAST CHANGE",yearChange:"YEAR-OVER-YEAR",
+    wealthPerformance:"WEALTH PERFORMANCE",movement:"Net worth movement",history:"Historical net worth",
+    awaiting:"Awaiting verified snapshots",compare:"Compare your wealth",
+    compareCopy:"Compare with this profile free and download your personal report card.",
+    compareButton:"Create free report card",technical:"Technical analysis (Premium)",
+    technicalCopy:"Advanced company and market technical analysis is reserved for active Premium members."
+  })[key] || key;
   const slug = document.body.dataset.profileSlug || new URLSearchParams(window.location.search).get("slug");
   const status = byId("profile-status");
 
@@ -351,7 +379,7 @@
     const panel = make("section","wealth-panel profile-detail-section");
     panel.id = "profile-wealth-history";
     const heading = make("div","wealth-panel-heading");
-    heading.append(make("div","eyebrow","WEALTH PERFORMANCE"),make("h2","detail-heading","Net worth movement"));
+    heading.append(make("div","eyebrow",tr("wealthPerformance")),make("h2","detail-heading",tr("movement")));
     const asOf = make("p","profile-meta","Latest valuation: "+(profile.as_of_date ? profileDateLabel(profile.as_of_date) : "Date unavailable")+(profile.as_of_time ? " · "+profile.as_of_time : ""));
     heading.append(asOf);
     panel.append(heading);
@@ -365,17 +393,17 @@
       metrics.append(card);
     };
     const currency = profile.currency || "USD";
-    addMetric("ESTIMATED NET WORTH",byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
-    addMetric("LAST CHANGE",changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
-      changes.last ? "vs "+profileDateLabel(changes.last.reference) : "Awaiting verified snapshots",
+    addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
+    addMetric(tr("lastChange"),changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
+      changes.last ? "vs "+profileDateLabel(changes.last.reference) : tr("awaiting"),
       changes.last ? changes.last.value>=0 : null);
-    addMetric("YEAR-OVER-YEAR",changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
+    addMetric(tr("yearChange"),changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
       changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
       changes.yoy ? changes.yoy.value>=0 : null);
     panel.append(metrics);
 
     const chartHeader = make("div","wealth-chart-header");
-    chartHeader.append(make("h3","","Historical net worth"));
+    chartHeader.append(make("h3","",tr("history")));
     const ranges = make("div","wealth-range-controls");
     const rangeDefs = [["1D",86400000],["1W",7*86400000],["1M",30*86400000],["1Y",365*86400000],["ALL",null]];
     const chart = document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -425,7 +453,7 @@
     if (document.getElementById("profile-sec-filings")) return;
 
     const workerEndpoint = "https://richlist-sec-filings.avnishahirwar.workers.dev/v1/sec-filings";
-    const staticEndpoint = "./data/sec-filings.json";
+    const staticEndpoint = rootPrefix + "data/sec-filings.json";
     const fetchJson = url => fetch(url, { cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error("Filing data unavailable");
@@ -495,6 +523,25 @@
       });
   }
 
+  function renderCompareCta(profile) {
+    if (document.getElementById("profile-compare-cta")) return;
+    const section = make("section","profile-detail-section compare-cta");
+    section.id = "profile-compare-cta";
+    section.append(make("div","eyebrow",tr("compare")));
+    section.append(make("h2","detail-heading",profile.name + " · " + tr("compare")));
+    section.append(make("p","profile-meta",tr("compareCopy")));
+    const actions = make("div","profile-action-row");
+    const compareLink = make("a","button button-gold",tr("compareButton"));
+    compareLink.href = (locale==="hi" ? "../hi/compare.html" : "./compare.html") + "?profile=" + encodeURIComponent(profile.slug);
+    const techLink = make("a","button button-outline",tr("technical"));
+    techLink.href = (locale==="hi" ? "../technical-analysis.html" : "./technical-analysis.html") + "?profile=" + encodeURIComponent(profile.slug);
+    actions.append(compareLink,techLink);
+    section.append(actions);
+    section.append(make("p","profile-meta",tr("technicalCopy")));
+    const overview = document.querySelector(".profile-overview");
+    if (overview) overview.insertAdjacentElement("afterend",section);
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     document.title = profile.name + " — RICHLIST";
@@ -562,6 +609,7 @@
     );
     renderWealthPanel(profile);
     renderSecFilingMonitor(profile);
+    renderCompareCta(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
@@ -684,7 +732,7 @@
     loadFollowState();
   }
 
-  fetch("./data/billionaires.json", { cache: "no-store" })
+  fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("Profile data could not be loaded.");
       return response.json();
