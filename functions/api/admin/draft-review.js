@@ -1,10 +1,11 @@
-import { adminGuard, adminResponse, getActiveRelease } from "../../_lib/admin.js";
+import { adminGuard, adminResponse, getActiveRelease, readJsonLimited } from "../../_lib/admin.js";
 
 export async function onRequestPost({ request, env }) {
   const access = await adminGuard(request, env, { write: true });
   if (access.response) return access.response;
-  let body;
-  try { body = await request.json(); } catch { return adminResponse({ error: "Invalid JSON request." }, 400); }
+  const parsed = await readJsonLimited(request, 8000);
+  if (parsed.error) return adminResponse({ error: parsed.error }, parsed.status);
+  const body = parsed.body;
   const draftId = String(body.draftId || "").trim();
   const status = String(body.status || "");
   const reviewNote = String(body.reviewNote || "").trim().slice(0, 500);
