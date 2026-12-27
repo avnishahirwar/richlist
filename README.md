@@ -6,7 +6,7 @@ Global wealth intelligence platform covering public profiles, wealth origins, co
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
 - Production host: Cloudflare Pages at https://richlist.pages.dev.
 - Server-side API and membership/follow database: Cloudflare Pages Functions and a separate Cloudflare D1 database, binding `RICHDB`.
-- Premium: one plan only, ₹999 INR/month through Razorpay Subscriptions. Checkout remains disabled until provider credentials, a plan, real Premium content and legal disclosures are ready.
+- Premium: one plan only, ₹999 INR/month through Razorpay Subscriptions. Checkout remains disabled. No payment is currently collected; do not activate payment or incur new service costs without explicit approval and complete legal/business disclosures.
 
 ## Authentication
 RICHLIST includes a first-party email/password implementation in its own D1 database. It uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a random per-user salt; passwords are not stored in plaintext. Session tokens are hashed in storage and delivered in HttpOnly/Secure/SameSite cookies. Authentication attempts are rate-limited using one-way hashed keys.
@@ -18,20 +18,20 @@ Social OAuth providers are read from the connected Supabase Auth settings and on
 Supabase email OTP/magic links require a verified custom SMTP sender. SMS sign-in is not enabled because third-party SMS can be chargeable. See [AUTH_SETUP.md](./AUTH_SETUP.md).
 
 ## Premium research tools
-The source-linked Billionaire Comparison Lab (2–4 profiles), extended research dossiers, company ownership intelligence, downloadable research reports and private personal watchlists have been implemented in a feature branch behind separate server-side Premium entitlement and release-flag checks. They are not yet released to customers. Apply and verify the additive D1 watchlist migration, pass CI, deploy and test each module before enabling its flag.
+Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers for 17 of 27 published profiles and 16 company records. The D1 database has the required membership, session, follow, password and watchlist tables; the watchlist schema is present in production. Current user, subscription, follow and watchlist counts are all zero. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
 
 ## One paid membership
 - Single plan only: ₹999 INR/month.
 - Razorpay recurring subscription, cancellation requested at the end of the paid cycle.
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
-- Checkout remains OFF until Razorpay plan/API/webhook credentials, real Premium modules and legal/business disclosures are complete.
+- Checkout remains OFF. The displayed ₹999/month is a planned customer price only; no subscription is currently available. Legal/business disclosures and payment configuration have not been completed.
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
 - Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 27 December 2026, 16 of 27 published profiles have either a reliable date of birth or a dated age disclosure; the other 11 are undisclosed.
 - Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
-- The list target is 100 per directory. Show actual reviewed coverage clearly and do not invent profiles or rank positions to fill gaps.
-- Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass.
+- The list target is 100 per directory. Current published coverage is World 5/100, India 12/100, Madhya Pradesh 10/100 and Bhopal 5/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
+- Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass. The SEC issuer filing feed currently has no imported filings and is awaiting the configured contact identifier; it is not a live share-price or personal-wealth feed.
 
 ## Follow / share
 - Signed-in free users can follow/unfollow public profiles.
