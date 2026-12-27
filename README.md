@@ -58,3 +58,13 @@ Keep original public profiles, company explainers, methodology and wealth storie
 
 ## Validation
 Run `npm run check` to validate JavaScript, password-crypto helpers, local references, JSON, image attribution and sitemap membership.
+
+
+## Today Dashboard — sourced daily snapshots
+
+- The public dashboard reads `data/today-movers.json` alongside the profile directory. The file is a dated public snapshot, not a live brokerage feed.
+- The World panel uses a published daily net-worth movers snapshot. The India, Madhya Pradesh and Bhopal panels use a different, explicitly labelled measure: estimated daily mark-to-market change in directly disclosed listed equity positions, calculated from disclosed share quantity multiplied by the change in the exchange close.
+- Current Indian listed-position estimates use Dilip Buildcon's 24 December 2026 close (₹352.55; previous close ₹354.15) and director share quantities disclosed as at 31 March 2026. The holding quantity is assumed unchanged between disclosure and the price date. The estimated losses are approximately ₹8.82 crore for Dilip Suryavanshi and ₹5.69 crore for Devendra Jain. These figures are not total net worth, liquid cash, or a complete measure of personal wealth.
+- The 2026 exchange holiday schedule lists 25 December as a market holiday; 26–27 December are the weekend. Therefore 24 December was the latest Indian trading session for this snapshot.
+- Each panel carries its own valuation date and generic source links. Do not mix the World daily net-worth metric with the Indian listed-position metric. Do not infer gains or losses for anyone whose holdings and comparable price series are not disclosed.
+- The snapshot is manually updated from lawful public sources. No paid market-data API or scheduled scraper is used. Any recurring update needs a genuinely free permitted source and explicit approval before scheduling.
