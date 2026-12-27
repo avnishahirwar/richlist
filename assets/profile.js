@@ -749,6 +749,10 @@
       : (profile.summary || (profile.name + " — RICHLIST billionaire profile"));
     const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
     const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
+    const profileEyebrow = document.querySelector(".profile-hero .eyebrow");
+    if (profileEyebrow) profileEyebrow.textContent = profile.profile_type === "family_wealth_group"
+      ? (isHindiProfile ? "परिवार की संयुक्त संपत्ति प्रोफ़ाइल" : "FAMILY WEALTH PROFILE")
+      : (isHindiProfile ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
     document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = canonicalProfileUrl;
@@ -769,7 +773,7 @@
     if (oldJsonLd) oldJsonLd.remove();
     const personJsonLd = {
       "@context": "https://schema.org",
-      "@type": "Person",
+      "@type": profile.profile_type === "family_wealth_group" ? "Organization" : "Person",
       "name": displayName,
       "url": canonicalProfileUrl,
       "description": displaySummary,

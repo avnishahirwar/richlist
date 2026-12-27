@@ -19,8 +19,8 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 12, "The source-reviewed World Top 100 inventory currently contains twelve profiles.");
-assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
+assert.equal(globalTop100.length, 27, "The World Top 100 currently includes 20 leading global ranks and seven India-ranked people who are also in the global top 100.");
+assert.equal(indiaTop100.length, 20, "The India Top 100 currently includes twenty source-reviewed profiles.");
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
@@ -100,12 +100,12 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 12, "Age"],
-  ["india-top-100.html", 12, "Age"],
+  ["global-top-100.html", 27, "Age"],
+  ["india-top-100.html", 20, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 12, "आयु"],
-  ["hi/india-top-100.html", 12, "आयु"],
+  ["hi/global-top-100.html", 27, "आयु"],
+  ["hi/india-top-100.html", 20, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
@@ -129,4 +129,25 @@ for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
 }
 
-console.log("Geographic rankings, Hindi metadata and personal-comparison eligibility tests passed.");
+
+const directoryRouteChecks = [
+  "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html",
+  "hi/global-top-100.html","hi/india-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"
+];
+for (const directoryPath of directoryRouteChecks) {
+  const html = fs.readFileSync(new URL("../" + directoryPath, import.meta.url), "utf8");
+  const rows = [...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/gi)].map(match => match[0]);
+  for (const row of rows) {
+    const link = row.match(/<a class="person-link" href="([^"]+)">/i);
+    assert.ok(link, directoryPath + " must link each listed person.");
+    const slug = decodeURIComponent(link[1].split("/").pop().replace(/\.html?$/i, ""));
+    assert.ok(published.some(profile => profile.slug === slug), directoryPath + " must link to a published profile record: " + slug);
+    assert.ok(fs.existsSync(new URL("../" + slug + ".html", import.meta.url)), slug + " must have an English profile HTML page.");
+    assert.ok(fs.existsSync(new URL("../hi/" + slug + ".html", import.meta.url)), slug + " must have a Hindi profile HTML page.");
+  }
+}
+for (const profile of published.filter(item => item.profile_type === "family_wealth_group")) {
+  assert.equal(profile.compare_eligible, false, profile.slug + " family or joint wealth must not be compared as an individual fortune.");
+}
+
+console.log("Geographic rankings, 8 bilingual directory routes, and family-fortune safeguards passed.");
