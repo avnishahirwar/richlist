@@ -1,8 +1,8 @@
-import { adminGuard, adminResponse, parseStoredJson } from "../../_lib/admin.js";
+import { adminGuard, adminResponse } from "../../_lib/admin.js";
 import { validateAssetInput } from "../../_lib/editor-validation.js";
 
-export async function onRequestGet({ env }) {
-  const access = await adminGuard(new Request("https://richlist.pages.dev/api/admin/assets"), env);
+export async function onRequestGet({ request, env }) {
+  const access = await adminGuard(request, env);
   if (access.response) return access.response;
   try {
     const result = await access.db.prepare(
