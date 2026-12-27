@@ -355,7 +355,42 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "personal_assets": [
+      {
+        "asset_id": "mark-zuckerberg-private-aircraft-undisclosed",
+        "asset_type": "business_aircraft",
+        "public_name": "Private aircraft — individual airframe not publicly identified",
+        "manufacturer": "Not disclosed in SEC filing",
+        "model": "Not disclosed in SEC filing",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Indirect ownership; specific holding entity not identified in the cited filing",
+        "ownership_basis": "Meta's 2026 SEC information statement says the private aircraft are indirectly and wholly owned by Mark Zuckerberg, operated by an independent charter company, and used for his personal travel under the company's charter and time-sharing arrangements.",
+        "description": "The public filing confirms the ownership relationship but does not identify the aircraft manufacturer, model, registration, fleet count or an individual airframe. No aircraft image is attached because an exact match and reusable image rights have not been established.",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Meta Platforms, Inc. — Preliminary Information Statement (Schedule 14C), filed 21 October 2026",
+            "publisher": "U.S. Securities and Exchange Commission",
+            "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm",
+            "published_date": "2026-10-21",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "regulatory_filing"
+          },
+          {
+            "title": "Meta Platforms, Inc. — 2026 Proxy Statement, filed 16 April 2026",
+            "publisher": "U.S. Securities and Exchange Commission",
+            "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+            "published_date": "2026-04-16",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "regulatory_filing"
+          }
+        ],
+        "image": null
+      }
+    ]
   },
   {
     "slug": "larry-page",
