@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const records = JSON.parse(fs.readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
+const published = records.filter(profile => profile.status === "published");
+
+const globalTop100 = published.filter(profile =>
+  profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+);
+const indiaTop100 = published.filter(profile =>
+  profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
+);
+const madhyaPradesh = published.filter(profile =>
+  Number(profile.regional_rankings?.madhya_pradesh_2026) > 0
+);
+const bhopal = published.filter(profile =>
+  Number(profile.regional_rankings?.bhopal_2026) > 0
+);
+
+assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
+assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
+assert.equal(madhyaPradesh.length, 10, "The source-reviewed Madhya Pradesh inventory currently contains ten names.");
+assert.equal(bhopal.length, 5, "The source-reviewed Bhopal inventory currently contains five names.");
+
+for (const profile of published) {
+  assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
+  assert.ok(profile.summary_hi, profile.slug + " needs a Hindi summary.");
+  assert.ok(profile.gender, profile.slug + " needs a gender-filter value.");
+}
+
+for (const slug of ["anil-bansal", "sunil-bansal"]) {
+  const profile = published.find(item => item.slug === slug);
+  assert.ok(profile, slug + " profile is required.");
+  assert.equal(profile.compare_eligible, false, "Joint family wealth must not be attributed to an individual.");
+  assert.match(profile.wealth_scope, /joint/i, "Joint family wealth must be clearly disclosed.");
+}
+
+const vinod = published.find(profile => profile.slug === "vinod-kumar-agarwal");
+assert.equal(vinod.currency, "INR");
+assert.equal(vinod.wealth_estimate_unit, "crore");
+assert.equal(vinod.wealth_estimate_value, 10200);
+assert.equal(vinod.regional_rankings.madhya_pradesh_2026, 1);
+
+const dilip = published.find(profile => profile.slug === "dilip-suryavanshi");
+assert.equal(dilip.regional_rankings.bhopal_2026, 1);
+
+console.log("Geographic rankings, Hindi metadata and personal-comparison eligibility tests passed.");

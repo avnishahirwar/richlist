@@ -1,6 +1,35 @@
 (() => {
   const byId = id => document.getElementById(id);
   const isPrerendered = document.body.dataset.prerendered === "true";
+  const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
+  const rootPrefix = locale === "hi" ? "../" : "./";
+  const translations = {
+    hi: {
+      "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
+      "loading":"स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है…",
+      "netWorth":"अनुमानित कुल संपत्ति",
+      "lastChange":"पिछला बदलाव",
+      "yearChange":"वर्ष-दर-वर्ष बदलाव",
+      "wealthPerformance":"संपत्ति का प्रदर्शन",
+      "movement":"कुल संपत्ति में बदलाव",
+      "history":"ऐतिहासिक संपत्ति चार्ट",
+      "awaiting":"सत्यापित ऐतिहासिक डेटा उपलब्ध होने की प्रतीक्षा है",
+      "compare":"अपनी संपत्ति की तुलना करें",
+      "compareCopy":"इस प्रोफ़ाइल से निःशुल्क तुलना करें और अपना रिपोर्ट कार्ड डाउनलोड करें।",
+      "compareButton":"मुफ़्त रिपोर्ट कार्ड बनाएँ",
+      "notComparable":"इस व्यक्ति की अनुमानित संपत्ति संयुक्त पारिवारिक है; व्यक्तिगत हिस्सा प्रकाशित नहीं है, इसलिए व्यक्तिगत तुलना उपलब्ध नहीं है।",
+      "technical":"तकनीकी विश्लेषण (Premium)",
+      "technicalCopy":"गहन कंपनी एवं बाज़ार तकनीकी विश्लेषण सक्रिय Premium सदस्यता के लिए उपलब्ध होगा।"
+    }
+  };
+  const tr = key => translations[locale]?.[key] || ({
+    netWorth:"ESTIMATED NET WORTH",lastChange:"LAST CHANGE",yearChange:"YEAR-OVER-YEAR",
+    wealthPerformance:"WEALTH PERFORMANCE",movement:"Net worth movement",history:"Historical net worth",
+    awaiting:"Awaiting verified snapshots",compare:"Compare your wealth",
+    compareCopy:"Compare with this profile free and download your personal report card.",
+    compareButton:"Create free report card",age:"Age",dateOfBirth:"Date of birth",ageNotDisclosed:"Not publicly disclosed",ageDatesConflict:"Public birth-date sources conflict",technical:"Technical analysis (Premium)",
+    technicalCopy:"Advanced company and market technical analysis is reserved for active Premium members."
+  })[key] || key;
   const slug = document.body.dataset.profileSlug || new URLSearchParams(window.location.search).get("slug");
   const status = byId("profile-status");
 
@@ -9,6 +38,7 @@
     return;
   }
 
+  const canonicalProfileUrl = new URL((locale === "hi" ? "/hi/" : "/") + slug, window.location.origin).href;
   const setText = (id, value, fallback = "Not publicly disclosed") => {
     const node = byId(id);
     if (node) node.textContent = value || fallback;
@@ -28,6 +58,17 @@
     } catch {
       return null;
     }
+  }
+
+  function ensureAgeHelper() {
+    if (window.RICHLIST_AGE) return Promise.resolve();
+    return new Promise(resolve => {
+      const script = document.createElement("script");
+      script.src = rootPrefix + "assets/age.js";
+      script.onload = resolve;
+      script.onerror = resolve;
+      document.head.append(script);
+    });
   }
 
   function addField(container, label, value, fallback = "Not publicly disclosed") {
@@ -351,7 +392,7 @@
     const panel = make("section","wealth-panel profile-detail-section");
     panel.id = "profile-wealth-history";
     const heading = make("div","wealth-panel-heading");
-    heading.append(make("div","eyebrow","WEALTH PERFORMANCE"),make("h2","detail-heading","Net worth movement"));
+    heading.append(make("div","eyebrow",tr("wealthPerformance")),make("h2","detail-heading",tr("movement")));
     const asOf = make("p","profile-meta","Latest valuation: "+(profile.as_of_date ? profileDateLabel(profile.as_of_date) : "Date unavailable")+(profile.as_of_time ? " · "+profile.as_of_time : ""));
     heading.append(asOf);
     panel.append(heading);
@@ -365,17 +406,17 @@
       metrics.append(card);
     };
     const currency = profile.currency || "USD";
-    addMetric("ESTIMATED NET WORTH",byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
-    addMetric("LAST CHANGE",changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
-      changes.last ? "vs "+profileDateLabel(changes.last.reference) : "Awaiting verified snapshots",
+    addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
+    addMetric(tr("lastChange"),changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
+      changes.last ? "vs "+profileDateLabel(changes.last.reference) : tr("awaiting"),
       changes.last ? changes.last.value>=0 : null);
-    addMetric("YEAR-OVER-YEAR",changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
+    addMetric(tr("yearChange"),changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
       changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
       changes.yoy ? changes.yoy.value>=0 : null);
     panel.append(metrics);
 
     const chartHeader = make("div","wealth-chart-header");
-    chartHeader.append(make("h3","","Historical net worth"));
+    chartHeader.append(make("h3","",tr("history")));
     const ranges = make("div","wealth-range-controls");
     const rangeDefs = [["1D",86400000],["1W",7*86400000],["1M",30*86400000],["1Y",365*86400000],["ALL",null]];
     const chart = document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -425,7 +466,7 @@
     if (document.getElementById("profile-sec-filings")) return;
 
     const workerEndpoint = "https://richlist-sec-filings.avnishahirwar.workers.dev/v1/sec-filings";
-    const staticEndpoint = "./data/sec-filings.json";
+    const staticEndpoint = rootPrefix + "data/sec-filings.json";
     const fetchJson = url => fetch(url, { cache: "no-store" })
       .then(response => {
         if (!response.ok) throw new Error("Filing data unavailable");
@@ -495,33 +536,65 @@
       });
   }
 
+  function renderCompareCta(profile) {
+    if (document.getElementById("profile-compare-cta")) return;
+    const section = make("section","profile-detail-section compare-cta");
+    section.id = "profile-compare-cta";
+    const displayName = locale === "hi" ? (profile.name_hi || profile.name) : profile.name;
+    section.append(make("div","eyebrow",tr("compare")));
+    section.append(make("h2","detail-heading",displayName + " · " + tr("compare")));
+    const actions = make("div","profile-action-row");
+    if (profile.compare_eligible !== false) {
+      section.append(make("p","profile-meta",tr("compareCopy")));
+      const compareLink = make("a","button button-gold",tr("compareButton"));
+      compareLink.href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
+      actions.append(compareLink);
+    } else {
+      section.append(make("p","profile-meta",tr("notComparable")));
+    }
+    const techLink = make("a","button button-outline",tr("technical"));
+    techLink.href = "./technical-analysis.html?profile=" + encodeURIComponent(profile.slug);
+    actions.append(techLink);
+    section.append(actions);
+    section.append(make("p","profile-meta",tr("technicalCopy")));
+    const overview = document.querySelector(".profile-overview");
+    if (overview) overview.insertAdjacentElement("afterend",section);
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
-    document.title = profile.name + " — RICHLIST";
+    const isHindiProfile = locale === "hi";
+    const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
+    const displaySummary = isHindiProfile
+      ? (profile.summary_hi || (profile.name + " की सार्वजनिक प्रोफ़ाइल, व्यवसाय और उपलब्ध संपत्ति अनुमान।"))
+      : (profile.summary || (profile.name + " — RICHLIST billionaire profile"));
+    const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
+    const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
+    document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = window.location.href.split("#")[0];
+    if (canonical) canonical.href = canonicalProfileUrl;
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = (profile.summary || (profile.name + " — RICHLIST billionaire profile")).slice(0, 300);
+    if (description) description.content = (displaySummary).slice(0, 300);
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.content = profile.name + " — RICHLIST";
+    if (ogTitle) ogTitle.content = displayName + " — RICHLIST";
     const ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) ogDescription.content = (profile.summary || "").slice(0, 300);
+    if (ogDescription) ogDescription.content = (displaySummary).slice(0, 300);
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = window.location.href.split("#")[0];
+    if (ogUrl) ogUrl.content = canonicalProfileUrl;
     const twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) twitterTitle.content = profile.name + " — RICHLIST";
+    if (twitterTitle) twitterTitle.content = displayName + " — RICHLIST";
     const twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) twitterDescription.content = (profile.summary || "").slice(0, 300);
+    if (twitterDescription) twitterDescription.content = (displaySummary).slice(0, 300);
 
     const oldJsonLd = document.getElementById("richlist-person-jsonld");
     if (oldJsonLd) oldJsonLd.remove();
     const personJsonLd = {
       "@context": "https://schema.org",
       "@type": "Person",
-      "name": profile.name,
-      "url": window.location.href.split("#")[0],
-      "description": profile.summary || "",
-      ...(profile.position ? { "jobTitle": profile.position } : {}),
+      "name": displayName,
+      "url": canonicalProfileUrl,
+      "description": displaySummary,
+      ...(displayPosition ? { "jobTitle": displayPosition } : {}),
       ...(profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
       ...(profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
       ...(profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
@@ -537,10 +610,10 @@
     jsonLdScript.textContent = JSON.stringify(personJsonLd);
     document.head.append(jsonLdScript);
 
-    setText("profile-name", profile.name, "Profile");
-    setText("profile-position", profile.position);
+    setText("profile-name", displayName, "Profile");
+    setText("profile-position", displayPosition);
     setText("profile-organization", profile.organization);
-    setText("profile-summary", profile.summary, "This profile contains public information reviewed by the RICHLIST editorial team.");
+    setText("profile-summary", displaySummary, isHindiProfile ? "यह स्रोत-समीक्षित सार्वजनिक प्रोफ़ाइल है।" : "This profile contains public information reviewed by the RICHLIST editorial team.");
     setText("profile-networth",
       profile.estimated_net_worth
         ? (profile.currency || "USD") + " " + profile.estimated_net_worth
@@ -562,6 +635,7 @@
     );
     renderWealthPanel(profile);
     renderSecFilingMonitor(profile);
+    renderCompareCta(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
@@ -621,12 +695,7 @@
     addField(facts, "Post / position", profile.position);
     addField(facts, "Organization", profile.organization);
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
-    const ageValue = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
-    const ageText = ageValue === null
-      ? (profile.date_of_birth_status === "conflicting" ? "Not disclosed — conflicting public dates" : "Not publicly disclosed")
-      : profile.date_of_birth ? ageValue + " years" : ageValue + " years (reported as of " + profile.reported_age_as_of + ")";
-    addField(facts, "Age", ageText);
-    addField(facts, "Date of birth", profile.date_of_birth, profile.date_of_birth_status === "conflicting" ? "Not published — sources conflict" : "Not publicly disclosed");
+    addField(facts, "Date of birth", profile.date_of_birth);
     addField(facts, "Country", profile.country);
     addField(facts, "Religion", profile.religion, "Not publicly disclosed / not confirmed");
     addField(facts, "Public business address", profile.public_business_address, "No public business address listed");
@@ -685,35 +754,11 @@
     addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
     }
-
-    // Static, pre-rendered profile pages need the same live age display as the generic template.
-    const factsHost = byId("profile-facts");
-    if (factsHost) {
-      const currentAge = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
-      const currentAgeText = currentAge === null
-        ? (profile.date_of_birth_status === "conflicting" ? "Not disclosed — conflicting public dates" : "Not publicly disclosed")
-        : profile.date_of_birth ? currentAge + " years" : currentAge + " years (reported as of " + profile.reported_age_as_of + ")";
-      const rows = Array.from(factsHost.children);
-      let ageRow = rows.find(row => row.querySelector(".detail-label")?.textContent === "Age");
-      if (!ageRow) {
-        ageRow = make("div", "detail-row");
-        ageRow.append(
-          make("div", "detail-label", "Age"),
-          make("div", "detail-value", currentAgeText)
-        );
-        const dobRow = rows.find(row => row.querySelector(".detail-label")?.textContent === "Date of birth");
-        factsHost.insertBefore(ageRow, dobRow || null);
-      } else {
-        const valueNode = ageRow.querySelector(".detail-value");
-        if (valueNode) valueNode.textContent = currentAgeText;
-      }
-    }
-
-    setupShare(profile.name);
+    setupShare(displayName);
     loadFollowState();
   }
 
-  fetch("./data/billionaires.json", { cache: "no-store" })
+  ensureAgeHelper().then(() => fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }))
     .then(response => {
       if (!response.ok) throw new Error("Profile data could not be loaded.");
       return response.json();

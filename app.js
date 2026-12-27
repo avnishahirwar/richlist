@@ -322,8 +322,8 @@
       );
     }
 
-    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India").length;
-    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global").length;
+    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100).length;
+    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100).length;
     count.textContent = visible.length + " shown · " + profiles.length +
       "/200 published (India " + indiaCount + "/100 · World " + worldCount + "/100)";
     const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender || selectedAge ||
