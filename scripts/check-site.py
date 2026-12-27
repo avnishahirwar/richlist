@@ -176,7 +176,9 @@ try:
         "https://richlist.pages.dev/hi/india-top-100.html",
         "https://richlist.pages.dev/hi/madhya-pradesh-top-100.html",
         "https://richlist.pages.dev/hi/bhopal-top-100.html",
-        "https://richlist.pages.dev/hi/compare.html"
+        "https://richlist.pages.dev/hi/compare.html",
+        "https://richlist.pages.dev/today.html",
+        "https://richlist.pages.dev/hi/today.html"
     ):
         if expected_page not in sitemap_locs:
             report(f"Important landing page is missing from sitemap.xml: {expected_page}")
@@ -202,6 +204,7 @@ for required in (
     ".github/workflows/sec-filings-refresh.yml",
     "global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html",
     "compare.html", "assets/compare.js", "technical-analysis.html",
+    "today.html", "hi/today.html", "assets/today.js", "assets/today-data.js", "scripts/test-today-dashboard.js",
     "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
     "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html", "hi/compare.html", "hi/technical-analysis.html",
     "functions/api/premium/technical-analysis.js"
