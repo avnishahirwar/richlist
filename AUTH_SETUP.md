@@ -11,47 +11,31 @@ It is deliberately **not active in production yet**. After the Privacy Policy, o
 
 In this mode, the email address is only a login ID. No verification email or password-reset email is sent. Password recovery is unavailable until a verified mail sender and recovery workflow are set up. The account page discloses these limits.
 
-## Supabase project
+## RICHLIST first-party Google sign-in
+
+Google sign-in for RICHLIST uses Google Identity Services and the first-party Cloudflare Pages endpoint `/api/auth/google`. It does **not** require enabling Google's provider in the shared Supabase Auth project, changing the Supabase Site URL, or adding a Supabase callback URL.
+
+1. In the [Google Auth Platform Clients console](https://console.cloud.google.com/auth/clients), create an OAuth client ID and choose **Web application**.
+2. Under **Authorized JavaScript origins**, add:
+   - `https://richlist.pages.dev`
+   - Add the final custom production origin only after that domain is configured.
+3. Copy the OAuth **Client ID** (the value ending in `.apps.googleusercontent.com`). A client secret is not required for this Google Identity Services ID-token flow.
+4. In Cloudflare Dashboard, open Pages project `richlist` → Settings → Variables and Secrets → Production. Add the plain-text variable:
+   `GOOGLE_CLIENT_ID` = your Google Web application client ID.
+5. Save/redeploy the Pages project. The account and membership pages will show the Google button when `/api/config` reports a configured public client ID.
+
+The client ID is a public application identifier, not a secret. The browser obtains a Google-signed ID token; `/api/auth/google` verifies its signature against Google's published certificates, checks the exact audience, issuer, expiry and verified email, then creates a RICHLIST-only HttpOnly session in the `RICHDB` database. Sign-in attempts are rate-limited using a one-way hash of the edge client IP. Do not paste credentials or secrets into chat, Notion or GitHub.
+
+## Shared Supabase project — do not change global defaults for RICHLIST
 
 - Project ref: `gtuycqunlihegsbvvsol`
 - Dashboard: https://supabase.com/dashboard/project/gtuycqunlihegsbvvsol
 - Authentication providers: https://supabase.com/dashboard/project/gtuycqunlihegsbvvsol/auth/providers
 - URL configuration: https://supabase.com/dashboard/project/gtuycqunlihegsbvvsol/auth/url-configuration
 
-Set:
-- Site URL: `https://richlist.pages.dev`
-- Additional Redirect URL: `https://richlist.pages.dev/account.html`
+This Supabase project is shared with existing calculator/payment-related data and is not dedicated to RICHLIST. Do not change its project-wide Site URL, enabled provider set, SMTP settings, or broad redirect defaults just for RICHLIST. Google sign-in above deliberately avoids that shared Auth configuration.
 
-For each OAuth provider's developer console, use this Supabase callback URI:
-`https://gtuycqunlihegsbvvsol.supabase.co/auth/v1/callback`
-
-The website sends users back to `/account.html`. Supabase returns the authenticated PKCE session to the browser. The site exchanges the access token with its server, which verifies it with Supabase before creating a RICHLIST HttpOnly session.
-
-## Free-baseline social providers
-
-Supported buttons are shown only after the Supabase settings API confirms that the corresponding provider is enabled. Enable only providers for which you have created and verified an application:
-- Google
-- GitHub
-- Discord
-- Facebook
-- Microsoft (Azure)
-- LinkedIn (OIDC)
-- GitLab
-- Bitbucket
-- Slack (OIDC)
-- Spotify
-- Notion
-- Zoom
-- Twitch
-- Figma
-- Kakao
-- Keycloak
-- Snapchat
-- WorkOS
-
-Supabase configuration must include each provider's client ID and client secret. Other provider cards remain disabled and say setup is required until Supabase reports the provider enabled.
-
-Apple sign-in is excluded from the no-cost baseline: Apple Developer Program membership currently costs US$99/year. X sign-in is optional; check X Developer Console requirements, usage charges and terms before enabling it.
+Other optional social providers still use Supabase Auth. Before enabling one, confirm the exact allowed redirect URL `https://richlist.pages.dev/account.html` is present in the redirect allowlist. Do not change the shared Site URL or provider configuration without reviewing the impact on every site that uses this project.
 
 ## Free public email signup and magic links
 
@@ -73,6 +57,6 @@ Do not enable the flag before SMTP is working. It unlocks public email signup an
 
 ## Provider setup remains owner-controlled
 
-Create OAuth applications and obtain client ID/secret values in each provider's own console. Enter them only in Supabase Auth provider settings. RICHLIST code does not need provider secrets in GitHub or Cloudflare.
+For Google, create a Web OAuth client and set only the public GOOGLE_CLIENT_ID variable in the Cloudflare Pages project as described above; no Google client secret is needed for this direct ID-token flow. For other Supabase-backed providers, create OAuth applications and enter their client ID/secret values only in Supabase Auth provider settings. RICHLIST code does not need provider secrets in GitHub, Cloudflare or Notion.
 
 Keep at least one working sign-in provider enabled before public launch. Test logout, sign-in on another device, and same-email account linking.
