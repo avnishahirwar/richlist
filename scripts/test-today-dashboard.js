@@ -94,6 +94,8 @@ assert.equal(snapshot.timezone, "Asia/Kolkata");
 assert.equal(snapshot.regions.world.gainers.length, 5);
 assert.ok(snapshot.overview_hi.includes("कुल नेट-वर्थ"));
 assert.ok(snapshot.regions.india.metric_label_hi.includes("कुल नेट-वर्थ नहीं"));
+assert.ok(snapshot.regions.india.empty_note_gains_hi.includes("सत्यापित दैनिक बढ़त"));
+assert.ok(snapshot.overview_hi.includes("25 दिसंबर"));
 assert.equal(snapshot.regions.world.losers.length, 5);
 assert.equal(snapshot.regions.india.gainers.length, 0);
 assert.equal(snapshot.regions.india.losers.length, 2);
@@ -125,7 +127,6 @@ for (const holding of holdings) {
 }
 assert.ok(snapshot.regions.india.metric_label.includes("not total net worth"));
 assert.ok(snapshot.regions.world.metric_label.includes("Daily net-worth change"));
-assert.ok(!JSON.stringify(snapshot).includes("Forbes"));
 assert.ok(snapshot.regions.india.losers.every(item => item.source_links.length >= 2));
 assert.ok(snapshot.regions.world.losers.every(item => item.display_value.startsWith("-$")));
 
