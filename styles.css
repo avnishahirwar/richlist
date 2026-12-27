@@ -471,3 +471,14 @@ button:disabled{opacity:.48;cursor:not-allowed}
 /* First-party Google credential sign-in. The Google script loads only when a client ID is configured. */
 .google-signin-host{display:flex;justify-content:center;align-items:center;min-height:44px;margin:12px 0;}
 .google-signin-host p{margin:0;text-align:center;}
+
+
+/* Publicly verified aircraft and vessel assets */
+.personal-assets-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:18px; }
+.personal-asset-card { min-width:0; padding:16px; background:#111a27; border:1px solid var(--line); border-radius:14px; }
+.personal-asset-image { display:block; width:100%; height:190px; object-fit:cover; border-radius:10px; background:#0b111a; }
+.personal-asset-credit { margin:8px 0 12px; color:var(--muted); font-size:12px; line-height:1.5; }
+.personal-asset-title { margin:8px 0; color:#f2e5ca; font:20px var(--serif); font-weight:400; }
+.personal-asset-type,.personal-asset-relation { margin:6px 0; color:var(--muted); font-size:13px; }
+.personal-asset-description { margin:8px 0; line-height:1.55; }
+.personal-asset-sources { margin:12px 0 0; padding-left:18px; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
