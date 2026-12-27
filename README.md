@@ -75,8 +75,8 @@ Run `npm run check` to validate JavaScript, password-crypto helpers, local refer
 The country directory at `/countries.html` and `/hi/countries.html` combines distinct evidence classes and keeps them visibly separate:
 
 - The 2026 annual billionaire benchmark contributes 77 country records. Its USD estimates are dated 1 March 2026.
-- Ten additional national rich-list records are dated 2025–2026 and use their own publisher methods and currencies. They are not relabelled as 2026 billionaire benchmark entries.
-- 108 of the 195 baseline countries remain without enough country-specific evidence in the sources currently used. An empty entry is not evidence that a country has no wealthy people.
+- Eleven additional national rich-list records are dated 2025–2026 and use their own publisher methods and currencies. They are not relabelled as 2026 billionaire benchmark entries.
+- 107 of the 195 baseline countries remain without enough country-specific evidence in the sources currently used. An empty entry is not evidence that a country has no wealthy people.
 - Age is shown only where a source states it. Gender is shown only where the cited source explicitly describes the person or a joint listing; it is never inferred from a name.
 - Net-worth amounts in USD are sortable against USD estimates only. EUR and other currency estimates are displayed in their source currency, not mixed into a cross-currency ranking without a dated exchange-rate methodology.
 - Joint/family wealth and listed-shareholding values are labelled separately and must not be described as an individual's complete net worth.
