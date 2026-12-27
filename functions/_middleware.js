@@ -1,0 +1,75 @@
+function routeGroup(pathname) {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length < 2 || parts[0] !== "api") return "/api/other";
+  const root = parts[1];
+  if (root === "intelligence") return "/api/intelligence/" + String(parts[2] || "index");
+  if (root === "admin") return "/api/admin/" + String(parts[2] || "index");
+  if (root === "auth") return "/api/auth/" + String(parts[2] || "index");
+  if (root === "billing") return "/api/billing/" + String(parts[2] || "index");
+  if (root === "follows") return parts[2] === "count" ? "/api/follows/count" : "/api/follows";
+  if (root === "premium") return "/api/premium/" + String(parts[2] || "index");
+  return "/api/" + root;
+}
+
+function applyCachePolicy(response, pathname, method) {
+  const headers = new Headers(response.headers);
+  const isPrivate = /^\/api\/(admin|auth|billing|follows|premium|config)(\/|$)/.test(pathname);
+  if (isPrivate || method !== "GET") {
+    headers.set("cache-control", "no-store");
+  } else if (!headers.has("cache-control")) {
+    headers.set("cache-control", pathname.startsWith("/api/intelligence/")
+      ? "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+      : "no-store");
+  }
+  return headers;
+}
+
+async function recordMetric(env, minuteStart, route, method, status, duration) {
+  if (!env.INTELDB) return;
+  await env.INTELDB.prepare(
+    "INSERT INTO intel_api_metrics (minute_start,route_key,method,status_code,request_count,total_duration_ms,max_duration_ms) " +
+    "VALUES (?,?,?, ?,1,?,?) " +
+    "ON CONFLICT(minute_start,route_key,method,status_code) DO UPDATE SET " +
+    "request_count=request_count+1,total_duration_ms=total_duration_ms+excluded.total_duration_ms," +
+    "max_duration_ms=MAX(max_duration_ms,excluded.max_duration_ms)"
+  ).bind(minuteStart,route,method,status,duration,duration).run();
+}
+
+export async function onRequest(context) {
+  const url = new URL(context.request.url);
+  if (!url.pathname.startsWith("/api/")) return context.next();
+
+  const started = Date.now();
+  const method = context.request.method.toUpperCase();
+  const route = routeGroup(url.pathname);
+  let response;
+  try {
+    response = await context.next();
+  } catch (error) {
+    const duration = Math.max(0, Date.now() - started);
+    const promise = recordMetric(context.env, Math.floor(Date.now() / 60000) * 60, route, method, 500, duration).catch(() => {});
+    if (typeof context.waitUntil === "function") context.waitUntil(promise);
+    throw error;
+  }
+
+  const duration = Math.max(0, Date.now() - started);
+  const headers = applyCachePolicy(response, url.pathname, method);
+  headers.set("x-richlist-duration-ms", String(duration));
+  const monitored = new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+
+  const promise = recordMetric(
+    context.env,
+    Math.floor(Date.now() / 60000) * 60,
+    route,
+    method,
+    response.status,
+    duration
+  ).catch(() => {});
+  if (typeof context.waitUntil === "function") context.waitUntil(promise);
+
+  return monitored;
+}
