@@ -1,10 +1,41 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { mergeProfileRankingFieldsFromLocal } from "../assets/profile-ranking-data.js";
 
 const records = JSON.parse(fs.readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = records.filter(profile => profile.status === "published");
 
 const rankingScript = fs.readFileSync(new URL("../assets/ranking-directory.js", import.meta.url), "utf8");
+
+const globalCandidate = published.find(profile => profile.slug === "mukesh-ambani");
+const apiSnapshot = {
+  slug: "mukesh-ambani",
+  name: "API source name remains authoritative",
+  organization: "API source organisation",
+  rank_global_2026: null,
+  rank_india_2026: null,
+  regional_rankings: {}
+};
+const mergedSnapshot = mergeProfileRankingFieldsFromLocal([apiSnapshot], records);
+const mergedMukesh = mergedSnapshot.find(profile => profile.slug === "mukesh-ambani");
+assert.equal(mergedMukesh.name, apiSnapshot.name, "The API biography identity must remain authoritative.");
+assert.equal(mergedMukesh.organization, apiSnapshot.organization, "The API company field must remain authoritative.");
+assert.equal(mergedMukesh.rank_global_2026, globalCandidate.rank_global_2026,
+  "The reviewed global rank must supplement a stale API rank.");
+assert.equal(mergedMukesh.rank_india_2026, globalCandidate.rank_india_2026,
+  "The reviewed India rank must supplement a stale API rank.");
+assert.equal(mergedMukesh.global_estimated_net_worth, globalCandidate.global_estimated_net_worth,
+  "The dated global estimate must be available on the profile.");
+assert.equal(mergedMukesh.global_net_worth_as_of_date, globalCandidate.global_net_worth_as_of_date);
+assert.deepEqual(mergedMukesh.regional_rankings, globalCandidate.regional_rankings);
+
+const apiWithoutNewPerson = [{ slug: "existing-api-person", status: "published", name: "Keep this API record" }];
+const mergedWithNewPerson = mergeProfileRankingFieldsFromLocal(apiWithoutNewPerson, records);
+assert.ok(mergedWithNewPerson.some(profile => profile.slug === "nitin-agrawal"),
+  "Newly reviewed profiles must remain accessible while the D1 release is behind.");
+assert.equal(mergedWithNewPerson.find(profile => profile.slug === "existing-api-person").name,
+  "Keep this API record");
+
 
 const globalTop100 = published.filter(profile =>
   Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
@@ -117,6 +148,11 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.ok(html.includes("assets/age.js"), path + " must use the shared source-aware age helper.");
   assert.ok(html.includes('<th scope="col">' + ageHeading + '</th>'), path + " needs an age column.");
   assert.equal((html.match(/class="ranking-age"/g) || []).length, expectedRows, path + " must show an age value for every published row.");
+  const statValues = [...html.matchAll(/<div class="ranking-stat"><strong>(.*?)<\/strong>/g)]
+    .map(match => match[1]);
+  assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
+  assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
+  assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
   assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
   assert.ok(rankingScript.includes('String(value).trim()===""'), path + " must not treat undisclosed age as zero.");
   assert.ok(rankingScript.includes('a.dataset.age!==""'), path + " must sort unknown ages after disclosed ages.");

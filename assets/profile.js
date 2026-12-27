@@ -892,6 +892,24 @@
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
     addField(facts, "Date of birth", profile.date_of_birth);
     addField(facts, "Country", profile.country);
+    const formatPublishedRank = value =>
+      Number.isInteger(Number(value)) && Number(value) > 0 ? "#" + Number(value) : "";
+    addField(facts, locale === "hi" ? "वैश्विक रैंक (2026)" : "Global rank (2026)",
+      formatPublishedRank(profile.rank_global_2026), locale === "hi" ? "रैंक प्रकाशित नहीं" : "Not ranked");
+    addField(facts, locale === "hi" ? "भारत रैंक (2026)" : "India rank (2026)",
+      formatPublishedRank(profile.rank_india_2026), locale === "hi" ? "रैंक प्रकाशित नहीं" : "Not ranked");
+    addField(facts, locale === "hi" ? "मध्य प्रदेश रैंक (2026)" : "Madhya Pradesh rank (2026)",
+      formatPublishedRank(profile.regional_rankings?.madhya_pradesh_2026), locale === "hi" ? "रैंक प्रकाशित नहीं" : "Not ranked");
+    addField(facts, locale === "hi" ? "भोपाल रैंक (2026)" : "Bhopal rank (2026)",
+      formatPublishedRank(profile.regional_rankings?.bhopal_2026), locale === "hi" ? "रैंक प्रकाशित नहीं" : "Not ranked");
+    if (profile.global_estimated_net_worth) {
+      addField(facts, locale === "hi" ? "वैश्विक संपत्ति अनुमान" : "Global wealth estimate",
+        (profile.global_net_worth_currency || "USD") + " " + profile.global_estimated_net_worth);
+    }
+    if (profile.global_net_worth_as_of_date) {
+      addField(facts, locale === "hi" ? "वैश्विक अनुमान की तारीख" : "Global estimate as of",
+        profile.global_net_worth_as_of_date);
+    }
     addField(facts, "Religion", profile.religion, "Not publicly disclosed / not confirmed");
     addField(facts, "Public business address", profile.public_business_address, "No public business address listed");
     addField(facts, "Source of wealth", profile.source_of_wealth);
@@ -975,12 +993,18 @@
       let mergedRecords = apiResult.value;
       try {
         const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js");
-        mergedRecords = mergePersonalAssetsFromLocal(apiResult.value, localRecords);
+        mergedRecords = mergePersonalAssetsFromLocal(mergedRecords, localRecords);
       } catch {
         // The first-party profile data remains available if optional asset enrichment fails.
       }
+      try {
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
+        mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, localRecords);
+      } catch {
+        // Rank metadata is supplemental; a temporary module failure must not break profiles.
+      }
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
-      // Existing API profiles remain authoritative.
+      // Existing API profile facts remain authoritative; only reviewed rank metadata is overlaid.
       const apiSlugs = new Set(mergedRecords.map(item => item && item.slug).filter(Boolean));
       const supplementalProfiles = localRecords.filter(item =>
         item && item.status === "published" && item.slug && !apiSlugs.has(item.slug)
