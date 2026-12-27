@@ -1,6 +1,6 @@
 # RICHLIST
 
-Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 28 published profiles.
+Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 29 published profiles.
 
 ## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
@@ -18,7 +18,7 @@ Social OAuth providers are read from the connected Supabase Auth settings and on
 Supabase email OTP/magic links require a verified custom SMTP sender. SMS sign-in is not enabled because third-party SMS can be chargeable. See [AUTH_SETUP.md](./AUTH_SETUP.md).
 
 ## Premium research tools
-Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers for 17 of 28 published profiles and 16 company records. The D1 database has the required membership, session, follow, password and watchlist tables; the watchlist schema is present in production. Current user, subscription, follow and watchlist counts are all zero. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
+Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers for 17 of 29 published profiles and 18 company records. The D1 database has the required membership, session, follow, password and watchlist tables; the watchlist schema is present in production. Current user, subscription, follow and watchlist counts are all zero. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
 
 ## One paid membership
 - Single plan only: ₹999 INR/month.
@@ -28,9 +28,9 @@ Premium dossier, company-ownership, downloadable-report and private-watchlist co
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
-- Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 27 December 2026, 16 of 28 published profiles have either a reliable date of birth or a dated age disclosure; the other 12 are undisclosed.
+- Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 27 December 2026, 16 of 29 published profiles have either a reliable date of birth or a dated age disclosure; the other 13 are undisclosed.
 - Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
-- The list target is 100 per directory. Current published coverage is World 5/100, India 12/100, Madhya Pradesh 11/100 and Bhopal 6/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
+- The list target is 100 per directory. Current published coverage is World 5/100, India 12/100, Madhya Pradesh 12/100 and Bhopal 6/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
 - Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass. The SEC issuer filing feed currently has no imported filings and is awaiting the configured contact identifier; it is not a live share-price or personal-wealth feed.
 
 ## Follow / share
@@ -44,7 +44,7 @@ Profiles include role, organisation, gender, DOB where reliably sourced, country
 Portraits require a suitable licence or documented permission. Record credit, licence and source in the data file.
 
 ## SEO and source handling
-The current 2026 directories show five source-reviewed Global Top 100 entries, twelve India Top 100 entries, eleven Madhya Pradesh regional entries and six Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
+The current 2026 directories show five source-reviewed Global Top 100 entries, twelve India Top 100 entries, twelve Madhya Pradesh regional entries and six Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
 
 ## AdSense strategy
