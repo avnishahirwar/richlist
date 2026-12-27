@@ -7,13 +7,13 @@ const published=data.countries.filter(country=>country.record);
 const pending=data.countries.filter(country=>!country.record);
 assert.equal(data.countries.length,195,"Directory must include exactly 195 countries.");
 assert.equal(new Set(data.countries.map(country=>country.code)).size,195,"Country codes must be unique.");
-assert.equal(published.length,88,"88 country records must be source-backed.");
+assert.equal(published.length,91,"91 country records must be source-backed.");
 assert.equal(data.countries.filter(country=>country.record?.classification==="richest_billionaire_in_2026_source").length,77,"77 records must remain in the dated billionaire benchmark.");
-assert.equal(data.countries.filter(country=>country.record?.classification==="national_rich_list_report").length,11,"11 records must remain separately classified as national rich lists.");
-assert.equal(pending.length,107,"Countries without a source match must remain explicitly unverified.");
-assert.equal(data.national_rich_list_count,11);
-assert.equal(data.country_sourced_record_count,88);
-assert.equal(data.unverified_count,107);
+assert.equal(data.countries.filter(country=>country.record?.classification==="national_rich_list_report").length,14,"14 records must remain separately classified as national rich lists.");
+assert.equal(pending.length,104,"Countries without a source match must remain explicitly unverified.");
+assert.equal(data.national_rich_list_count,14);
+assert.equal(data.country_sourced_record_count,91);
+assert.equal(data.unverified_count,104);
 assert.equal(data.additional_areas.length,3,"Territories/economies must be separated from the 195-country count.");
 assert.ok(data.additional_areas.every(area=>area.name&&area.code&&area.record?.people?.length));
 assert.ok(read("assets/countries.js").includes('if(filter==="undisclosed")return !!record&&!ages.length;'));
@@ -28,7 +28,7 @@ assert.ok(published.some(country=>country.name==="Pakistan"&&country.record.peop
 assert.ok(published.some(country=>country.name==="Bulgaria"&&country.record.people.length===2));
 assert.ok(published.some(country=>country.name==="Switzerland"&&country.record.people.length===2));
 assert.ok(pending.every(country=>country.record===null));
-for (const name of ["Botswana","Cameroon","Ethiopia","Kenya","Lithuania","Malawi","Namibia","Serbia","Slovenia","Sri Lanka","Uganda"]){
+for (const name of ["Botswana","Burkina Faso","Cameroon","Ethiopia","Gabon","Kenya","Lithuania","Madagascar","Malawi","Namibia","Serbia","Slovenia","Sri Lanka","Uganda"]){
  const country=data.countries.find(item=>item.name===name);
  assert.ok(country?.record?.source_url, name+" must have a public source URL.");
  assert.equal(country.record.classification,"national_rich_list_report");
@@ -48,7 +48,7 @@ for(const path of ["countries.html","hi/countries.html"]){
  assert.equal(html.split('class="country-card ').length-1,198,path+" must server-render all 195 countries and three separate areas.");
  assert.ok(html.includes('data-coverage="listed"'));
  assert.ok(html.includes('data-coverage="unverified"'));
- assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,10,path+" must server-render 10 national rich-list cards.");
+ assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,14,path+" must server-render 10 national rich-list cards.");
  assert.ok(html.includes('numberOfItems\":195'));
 }
 assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries.html"));
