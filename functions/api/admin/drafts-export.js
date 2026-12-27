@@ -1,7 +1,7 @@
 import { adminGuard, adminResponse, parseStoredJson } from "../../_lib/admin.js";
 
-export async function onRequestGet({ env }) {
-  const access = await adminGuard(new Request("https://richlist.pages.dev/api/admin/drafts-export"), env);
+export async function onRequestGet({ request, env }) {
+  const access = await adminGuard(request, env);
   if (access.response) return access.response;
   try {
     const result = await access.db.prepare(
@@ -27,6 +27,6 @@ export async function onRequestGet({ env }) {
       data
     });
   } catch {
-    return adminResponse({ error: "Approved editorial changes could not be exported." },503);
+    return adminResponse({ error: "Editorial changes could not be exported." },503);
   }
 }
