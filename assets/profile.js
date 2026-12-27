@@ -3,7 +3,6 @@
   const isPrerendered = document.body.dataset.prerendered === "true";
   const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
   const rootPrefix = locale === "hi" ? "../" : "./";
-  const canonicalProfileUrl = new URL((locale === "hi" ? "/hi/" : "/") + slug, window.location.origin).href;
   const translations = {
     hi: {
       "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
@@ -39,6 +38,7 @@
     return;
   }
 
+  const canonicalProfileUrl = new URL((locale === "hi" ? "/hi/" : "/") + slug, window.location.origin).href;
   const setText = (id, value, fallback = "Not publicly disclosed") => {
     const node = byId(id);
     if (node) node.textContent = value || fallback;
