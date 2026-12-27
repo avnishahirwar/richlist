@@ -19,8 +19,8 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
-assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
+assert.equal(globalTop100.length, 20, "World directory should contain twenty currently source-reviewed profiles.");
+assert.equal(indiaTop100.length, 20, "India directory should contain twenty currently source-reviewed profiles.");
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
@@ -77,12 +77,12 @@ assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/m
 
 
 const regionalPages = [
-  ["global-top-100.html", 5, "Age"],
-  ["india-top-100.html", 12, "Age"],
+  ["global-top-100.html", 20, "Age"],
+  ["india-top-100.html", 20, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 5, "आयु"],
-  ["hi/india-top-100.html", 12, "आयु"],
+  ["hi/global-top-100.html", 20, "आयु"],
+  ["hi/india-top-100.html", 20, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];

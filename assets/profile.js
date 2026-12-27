@@ -749,6 +749,10 @@
       : (profile.summary || (profile.name + " — RICHLIST billionaire profile"));
     const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
     const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
+    const eyebrow = document.querySelector(".profile-hero .eyebrow");
+    if (eyebrow) eyebrow.textContent = profile.profile_type === "family_wealth_group"
+      ? (isHindiProfile ? "परिवार की संयुक्त संपत्ति प्रोफ़ाइल" : "FAMILY WEALTH PROFILE")
+      : (isHindiProfile ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
     document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = canonicalProfileUrl;
@@ -769,7 +773,7 @@
     if (oldJsonLd) oldJsonLd.remove();
     const personJsonLd = {
       "@context": "https://schema.org",
-      "@type": "Person",
+      "@type": profile.profile_type === "family_wealth_group" ? "Organization" : "Person",
       "name": displayName,
       "url": canonicalProfileUrl,
       "description": displaySummary,
@@ -968,12 +972,18 @@
     const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
     if (apiResult.status === "fulfilled") {
       if (!localRecords) return apiResult.value;
+      // Keep the API authoritative for existing slugs, but show new published local profiles
+      // immediately even before the next D1 release.
+      const bySlug = new Map(apiResult.value.filter(item => item && item.slug).map(item => [item.slug, item]));
+      for (const profile of localRecords) {
+        if (profile && profile.status === "published" && profile.slug && !bySlug.has(profile.slug)) bySlug.set(profile.slug, profile);
+      }
+      const combined = [...bySlug.values()];
       try {
         const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js");
-        return mergePersonalAssetsFromLocal(apiResult.value, localRecords);
+        return mergePersonalAssetsFromLocal(combined, localRecords);
       } catch {
-        // The main profile data remains available even if optional asset enrichment fails.
-        return apiResult.value;
+        return combined;
       }
     }
     if (localRecords) return localRecords;
