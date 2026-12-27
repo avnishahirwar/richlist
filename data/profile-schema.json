@@ -312,6 +312,56 @@
     "as_of_time": {
       "type": "string",
       "description": "Optional timezone-labelled wealth valuation snapshot time, e.g. 05:20 EST."
+    },
+    "net_worth_history": {
+      "type": "array",
+      "description": "Optional, source-verified net-worth snapshots. Do not populate from unlicensed feeds or estimates that are not approved for public display. At least two points are needed for a line chart.",
+      "items": {
+        "type": "object",
+        "required": [
+          "as_of",
+          "value",
+          "unit",
+          "currency",
+          "source_name",
+          "source_url"
+        ],
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO 8601 timestamp with explicit timezone."
+          },
+          "value": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "million",
+              "billion",
+              "trillion"
+            ]
+          },
+          "currency": {
+            "type": "string",
+            "minLength": 3
+          },
+          "source_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "methodology_note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
     }
   }
 }
