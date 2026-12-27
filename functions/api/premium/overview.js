@@ -21,6 +21,7 @@ export async function onRequestGet({ request, env }) {
       { id: "ownership", title: "Company ownership intelligence", status: researchReady ? "available" : "building" },
       { id: "research", title: "Research library and source dossiers", status: researchReady ? "available" : "building" },
       { id: "reports", title: "Downloadable research reports", status: reportsReady ? "available" : "building" },
+      { id: "technical-analysis", title: "Technical analysis and market indicators", status: env.PREMIUM_TECH_ANALYSIS_LIVE === "true" && env.PREMIUM_MARKET_DATA_LICENSED === "true" ? "available" : "building" },
       { id: "watchlists", title: "Personal research watchlists", status: watchlistsReady ? "available" : "building" }
     ]
   });
