@@ -1,6 +1,7 @@
 import { adminGuard, adminResponse, getActiveRelease, parseStoredJson } from "../../_lib/admin.js";
 import { sha256Hex } from "../../_lib/auth.js";
 import { validateDraftPayload } from "../../_lib/editor-validation.js";
+import { readJsonLimited } from "../../_lib/admin.js";
 
 const RECORD_TYPES = {
   person: "person",
@@ -43,11 +44,9 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   const access = await adminGuard(request, env, { write: true });
   if (access.response) return access.response;
-  const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > 160000) return adminResponse({ error: "Draft request is too large." }, 413);
-
-  let body;
-  try { body = await request.json(); } catch { return adminResponse({ error: "Invalid JSON request." }, 400); }
+  const parsed = await readJsonLimited(request, 160000);
+  if (parsed.error) return adminResponse({ error: parsed.error }, parsed.status);
+  const body = parsed.body;
   const recordType = String(body.recordType || "");
   const recordKey = String(body.recordKey || "").trim();
   const payload = body.payload;
@@ -66,6 +65,20 @@ export async function onRequestPost({ request, env }) {
     const release = await getActiveRelease(access.db);
     if (!release) return adminResponse({ error: "No active research release is available." }, 503);
     const baseline = await getBaseRecord(access.db, release.release_id, recordType, recordKey);
+    if (recordType === "ownership") {
+      const [person, company] = await Promise.all([
+        access.db.prepare("SELECT 1 AS found FROM intel_records WHERE release_id=? AND record_type='person' AND record_key=? LIMIT 1")
+          .bind(release.release_id, payload.person_slug).first(),
+        access.db.prepare("SELECT 1 AS found FROM intel_records WHERE release_id=? AND record_type='company' AND record_key=? LIMIT 1")
+          .bind(release.release_id, payload.company_slug).first()
+      ]);
+      if (!person || !company) {
+        return adminResponse({ error: "Ownership records must reference a person and company that exist in the active release." }, 400);
+      }
+      const hasEvidence = Boolean(payload.source_url || payload.source_id ||
+        (Array.isArray(payload.sources) && payload.sources.some(item => item && (item.url || item.source_url))));
+      if (!hasEvidence) return adminResponse({ error: "Ownership changes need a source URL or evidence reference." }, 400);
+    }
     const baselineJson = baseline ? JSON.stringify(baseline) : "";
     const baseHash = baselineJson ? await sha256Hex(baselineJson) : "";
     const now = new Date().toISOString();
@@ -73,14 +86,18 @@ export async function onRequestPost({ request, env }) {
     let existing = null;
     if (draftId) {
       existing = await access.db.prepare(
-        "SELECT draft_id,payload_json,status FROM intel_editor_drafts WHERE draft_id=? LIMIT 1"
+        "SELECT draft_id,record_type,record_key,base_release_id,payload_json,status FROM intel_editor_drafts WHERE draft_id=? LIMIT 1"
       ).bind(draftId).first();
-      if (!existing || existing.status !== "draft") {
-        return adminResponse({ error: "Only an existing draft can be edited. Start a new draft for later revisions." }, 409);
+      if (!existing || existing.status !== "draft" ||
+          existing.record_type !== recordType || existing.record_key !== recordKey) {
+        return adminResponse({ error: "The draft ID, record type or record key does not match an open draft." }, 409);
+      }
+      if (existing.base_release_id !== release.release_id) {
+        return adminResponse({ error: "The published release changed after this draft was opened. Reload the latest record and create a fresh draft." }, 409);
       }
     } else {
       existing = await access.db.prepare(
-        "SELECT draft_id,payload_json,status FROM intel_editor_drafts WHERE record_type=? AND record_key=? AND status='draft' ORDER BY updated_at DESC LIMIT 1"
+        "SELECT draft_id,record_type,record_key,base_release_id,payload_json,status FROM intel_editor_drafts WHERE record_type=? AND record_key=? AND status='draft' ORDER BY updated_at DESC LIMIT 1"
       ).bind(recordType, recordKey).first();
     }
 
