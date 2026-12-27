@@ -1,0 +1,137 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { spawnSync } from "node:child_process";
+
+const ROOT = process.cwd();
+const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
+const PUBLIC_ORIGIN = "https://richlist.pages.dev";
+const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
+const allowedLicence = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)|public domain)/i;
+
+function sha256(buffer) {
+  return createHash("sha256").update(buffer).digest("hex");
+}
+
+function assertSlug(slug) {
+  if (typeof slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error("Unsafe portrait slug: " + String(slug));
+  }
+}
+
+function convertToWebp(source, outputPath) {
+  const result = spawnSync("magick", [
+    "-", "-auto-orient", "-thumbnail", "640x640>", "-strip",
+    "-quality", "82", outputPath
+  ], {
+    input: source,
+    encoding: "utf8",
+    maxBuffer: 4 * 1024 * 1024
+  });
+
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error("ImageMagick failed: " + String(result.stderr || result.stdout || ""));
+  }
+
+  const output = fs.readFileSync(outputPath);
+  if (output.length < 16 ||
+      output.toString("ascii", 0, 4) !== "RIFF" ||
+      output.toString("ascii", 8, 12) !== "WEBP") {
+    throw new Error("Output is not a valid WebP file: " + outputPath);
+  }
+  return output;
+}
+
+async function main() {
+  const profiles = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+  if (!Array.isArray(profiles)) throw new Error("billionaires.json must be an array.");
+
+  let processed = 0;
+  let skipped = 0;
+
+  for (const profile of profiles) {
+    const image = profile && profile.image;
+    if (!image || !image.url) continue;
+
+    if (image.local_path && image.url.startsWith(PUBLIC_ORIGIN + "/assets/library/people/")) {
+      const existing = path.join(ROOT, image.local_path);
+      if (fs.existsSync(existing)) {
+        const bytes = fs.readFileSync(existing);
+        if (image.sha256 && sha256(bytes) === image.sha256) {
+          skipped++;
+          continue;
+        }
+      }
+    }
+
+    assertSlug(profile.slug);
+    const originalUrl = image.original_url || image.url;
+    const parsed = new URL(originalUrl);
+    if (parsed.protocol !== "https:" || parsed.hostname !== "upload.wikimedia.org") {
+      throw new Error("Portrait source host is not approved for this one-time import: " + originalUrl);
+    }
+    if (!image.credit || !image.license || !image.license_url || !image.source_url) {
+      throw new Error("Missing creator, licence, licence URL or source page for " + profile.slug);
+    }
+    if (!allowedLicence.test(image.license)) {
+      throw new Error("Licence is not in the approved CC BY / CC BY-SA / public-domain import set: " + image.license);
+    }
+    if (!/^https:\/\/commons\.wikimedia\.org\//i.test(image.source_url)) {
+      throw new Error("Expected a Wikimedia Commons source page for " + profile.slug);
+    }
+    if (!/^https:\/\//i.test(image.license_url)) {
+      throw new Error("Expected an HTTPS licence URL for " + profile.slug);
+    }
+
+    const response = await fetch(originalUrl, {
+      redirect: "follow",
+      headers: {
+        "User-Agent": "RICHLIST portrait asset importer/1.0 (https://richlist.pages.dev/)"
+      }
+    });
+    if (!response.ok) {
+      throw new Error("Portrait download failed for " + profile.slug + ": HTTP " + response.status);
+    }
+
+    const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.startsWith("image/")) {
+      throw new Error("Portrait source did not return an image for " + profile.slug + ": " + contentType);
+    }
+
+    const sourceBytes = Buffer.from(await response.arrayBuffer());
+    if (!sourceBytes.length || sourceBytes.length > MAX_SOURCE_BYTES) {
+      throw new Error("Portrait file size is invalid for " + profile.slug + ": " + sourceBytes.length);
+    }
+
+    const localPath = "assets/library/people/" + profile.slug + "/portrait.webp";
+    const outputPath = path.join(ROOT, localPath);
+    fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+    const webp = convertToWebp(sourceBytes, outputPath);
+
+    image.original_url = originalUrl;
+    image.url = PUBLIC_ORIGIN + "/" + localPath;
+    image.local_path = localPath;
+    image.mime_type = "image/webp";
+    image.byte_size = webp.length;
+    image.sha256 = sha256(webp);
+    image.storage = "first_party_static_asset";
+    image.transformation_note = "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.";
+    image.derivative_license = image.license;
+    image.materialized_at = new Date().toISOString();
+    processed++;
+    console.log(profile.slug + ": " + sourceBytes.length + " bytes -> " + webp.length + " bytes");
+  }
+
+  if (!processed && !skipped) {
+    throw new Error("No eligible portraits were found. No profile data was changed.");
+  }
+
+  fs.writeFileSync(DATA_PATH, JSON.stringify(profiles, null, 2) + "\n");
+  console.log("Materialized " + processed + " licensed portrait assets; already-local assets skipped: " + skipped + ".");
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

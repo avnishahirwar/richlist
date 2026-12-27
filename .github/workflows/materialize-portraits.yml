@@ -1,0 +1,48 @@
+name: Materialize licensed RICHLIST portraits
+
+on:
+  push:
+    branches:
+      - feature/self-host-licensed-portraits
+    paths:
+      - "scripts/materialize-portraits.js"
+      - ".github/workflows/materialize-portraits.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the portrait-import branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install free image tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Download and materialize licensed portraits
+        run: node scripts/materialize-portraits.js
+
+      - name: Commit first-party assets and metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/billionaires.json assets/library/people
+          if git diff --cached --quiet; then
+            echo "No new portrait assets required." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "Self-host licensed portrait assets"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
