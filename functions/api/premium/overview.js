@@ -22,7 +22,10 @@ export async function onRequestGet({ request, env }) {
     return json({ error: "An active, paid RICHLIST Premium subscription is required." }, 402);
   }
 
-  const comparisonReady = env.PREMIUM_COMPARE_LIVE === "true";
+  const researchReady = env.PREMIUM_RESEARCH_LIVE === "true";
+  const reportsReady = env.PREMIUM_REPORTS_LIVE === "true";
+  const watchlistsReady = env.PREMIUM_WATCHLISTS_LIVE === "true" && Boolean(env.RICHDB);
+
   return json({
     ok: true,
     membership: {
@@ -31,15 +34,12 @@ export async function onRequestGet({ request, env }) {
       cancelAtCycleEnd: Boolean(subscription.cancel_at_cycle_end)
     },
     modules: [
-      {
-        id: "comparison",
-        title: "Billionaire Comparison Lab",
-        status: comparisonReady ? "available" : "building"
-      },
-      { id: "dossiers", title: "Extended billionaire research dossiers", status: "building" },
-      { id: "ownership", title: "Company ownership intelligence", status: "building" },
-      { id: "research", title: "Downloadable research reports", status: "building" },
-      { id: "watchlists", title: "Personal research watchlists", status: "building" }
+      { id: "comparison", title: "Billionaire Comparison Lab", status: env.PREMIUM_COMPARE_LIVE === "true" ? "available" : "building" },
+      { id: "dossiers", title: "Extended billionaire research dossiers", status: researchReady ? "available" : "building" },
+      { id: "ownership", title: "Company ownership intelligence", status: researchReady ? "available" : "building" },
+      { id: "research", title: "Research library and source dossiers", status: researchReady ? "available" : "building" },
+      { id: "reports", title: "Downloadable research reports", status: reportsReady ? "available" : "building" },
+      { id: "watchlists", title: "Personal research watchlists", status: watchlistsReady ? "available" : "building" }
     ]
   });
 }

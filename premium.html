@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="./styles.css">
 <style>
-.comparison-panel{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#101720}
+.comparison-panel,.research-panel{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#101720}
 .comparison-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:18px}
 .comparison-controls label{display:grid;gap:8px;color:var(--muted);font-size:13px}
 .comparison-controls select{min-height:180px;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#080e16;color:#e7edf5}
@@ -15,11 +15,25 @@
 .comparison-table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}
 .comparison-table th,.comparison-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .comparison-table th{color:var(--gold2);font-weight:600}
-.comparison-citations{display:grid;gap:6px}
-.comparison-citations a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.comparison-citations,.research-source-list{display:grid;gap:6px;margin-top:12px}
+.comparison-citations a,.research-source-list a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .comparison-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.comparison-note{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7}
-@media(max-width:700px){.comparison-controls{grid-template-columns:1fr}.comparison-controls select{min-height:220px}}
+.comparison-note,.report-footnote{margin-top:15px;color:var(--muted);font-size:12px;line-height:1.7}
+.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.research-card,.report-card,.watchlist-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0a111a;min-width:0}
+.research-card h3,.report-card h3,.watchlist-card h3{margin:8px 0 10px}
+.research-card h4{margin:16px 0 6px;color:var(--gold2)}
+.research-lede{color:var(--gold2)}
+.ownership-relationship{padding:12px 0;border-top:1px solid var(--line)}
+.report-list,.watchlist-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.watchlist-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:14px;align-items:end}
+.watchlist-controls label{display:grid;gap:7px;color:var(--muted);font-size:13px}
+.watchlist-controls input,.watchlist-controls select{width:100%;min-height:42px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#080e16;color:#fff}
+.watchlist-heading,.watchlist-item{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.watchlist-items{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.watchlist-item{padding:8px 0;border-bottom:1px solid var(--line)}
+.watchlist-item button{border:0;background:none;color:var(--gold2);text-decoration:underline}
+@media(max-width:760px){.comparison-controls,.research-grid,.report-list,.watchlist-list,.watchlist-controls{grid-template-columns:1fr}.comparison-controls select{min-height:220px}}
 </style>
 </head>
 <body class="premium-body">
@@ -44,16 +58,37 @@
     </div>
     <div id="comparison-message" class="membership-message" role="status"></div>
     <div id="comparison-results" class="comparison-table-wrap" aria-live="polite"></div>
-    <div class="comparison-actions">
-      <button id="comparison-csv" class="button button-outline" type="button" disabled>Export CSV</button>
-    </div>
+    <div class="comparison-actions"><button id="comparison-csv" class="button button-outline" type="button" disabled>Export CSV</button></div>
     <p class="comparison-note">Global and India rank scopes are not directly comparable. Estimates may have different valuation dates and are not audited financial statements, annual income or liquid cash.</p>
   </section>
-  <section id="building-modules" class="profile-detail-section hidden">
-    <h2 class="detail-heading">Additional Premium modules</h2>
-    <p class="profile-meta">These features are still being researched and source-reviewed. They will not be described as available until their content, data sources and member workflows are complete.</p>
-    <div id="building-module-list" class="detail-list"></div>
+
+  <section id="dossier-section" class="research-panel hidden">
+    <div class="eyebrow">PREMIUM RESEARCH</div><h2 class="membership-title">Extended research dossiers</h2>
+    <div id="dossier-list" class="research-grid"></div>
   </section>
+  <section id="ownership-section" class="research-panel hidden">
+    <div class="eyebrow">OWNERSHIP INTELLIGENCE</div><h2 class="membership-title">Companies, stakes and control</h2>
+    <div id="ownership-list" class="research-grid"></div>
+  </section>
+  <section id="reports-section" class="research-panel hidden">
+    <div class="eyebrow">DOWNLOAD CENTRE</div><h2 class="membership-title">Research reports</h2>
+    <div id="report-list" class="report-list"></div>
+    <p class="report-footnote">Reports are generated from the date-stamped RICHLIST research dataset with source links embedded. Use your browser's print option to save a report as PDF.</p>
+  </section>
+  <section id="watchlists-section" class="research-panel hidden">
+    <div class="eyebrow">PERSONAL RESEARCH</div><h2 class="membership-title">My watchlists</h2>
+    <p class="profile-meta">Your watchlists are private to your signed-in account. Add published billionaire and company records for follow-up research.</p>
+    <div class="watchlist-controls">
+      <label for="watchlist-name">New watchlist name<input id="watchlist-name" type="text" maxlength="60" placeholder="e.g. India infrastructure"></label>
+      <button id="watchlist-create" class="button button-outline" type="button">Create watchlist</button>
+      <label for="watchlist-select">Choose a watchlist<select id="watchlist-select" disabled></select></label>
+      <label for="watchlist-record">Add a research record<select id="watchlist-record"></select></label>
+      <button id="watchlist-add" class="button button-gold" type="button">Add record</button>
+      <button id="watchlist-delete" class="button button-outline" type="button" disabled>Delete selected list</button>
+    </div>
+    <div id="watchlist-list" class="watchlist-list"></div>
+  </section>
+  <div id="research-module-status" class="membership-message" role="status">Loading Premium research modules…</div>
   <p class="profile-meta premium-footnote">This private workspace is not part of public search indexing and does not display AdSense advertising.</p>
 </main>
 <footer class="site-footer">
@@ -61,5 +96,6 @@
   <div class="footer-links"><a href="./methodology.html">Methodology</a><a href="./editorial-policy.html">Editorial policy</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div>
 </footer>
 <script src="./assets/premium.js" defer></script>
+<script src="./assets/research-modules.js" defer></script>
 </body>
 </html>

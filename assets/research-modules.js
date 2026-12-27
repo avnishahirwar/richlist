@@ -1,0 +1,314 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const status = $("research-module-status");
+  const dossierHost = $("dossier-list");
+  const ownershipHost = $("ownership-list");
+  const reportHost = $("report-list");
+  const watchHost = $("watchlist-list");
+  const watchSelect = $("watchlist-select");
+  const recordSelect = $("watchlist-record");
+  const nameInput = $("watchlist-name");
+  const createButton = $("watchlist-create");
+  const addButton = $("watchlist-add");
+  const removeListButton = $("watchlist-delete");
+  let research = null;
+  let watchlists = [];
+
+  async function api(url, options = {}) {
+    const response = await fetch(url, {
+      credentials: "same-origin",
+      cache: "no-store",
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        ...(options.body ? { "content-type": "application/json" } : {})
+      }
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Request could not be completed.");
+    return data;
+  }
+
+  function say(message, error = false) {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.toggle("is-error", error);
+  }
+
+  function el(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = String(text);
+    if (className) node.className = className;
+    return node;
+  }
+
+  function linkList(sources) {
+    const links = document.createElement("div");
+    links.className = "research-source-list";
+    (sources || []).forEach(source => {
+      if (!source.url || !source.url.startsWith("https://")) return;
+      const link = el("a", (source.title || "Source") + (source.publisher ? " · " + source.publisher : ""));
+      link.href = source.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer nofollow";
+      links.append(link);
+    });
+    return links;
+  }
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function downloadHtml(filename, html) {
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function reportTemplate(title, intro, sections, sources, date) {
+    const sectionHtml = sections.map(section =>
+      "<section><h2>" + escapeHtml(section.title) + "</h2><p>" + escapeHtml(section.body) + "</p></section>"
+    ).join("");
+    const sourceHtml = (sources || []).map(source =>
+      '<li><a href="' + escapeHtml(source.url) + '">' + escapeHtml(source.title || source.publisher || "Source") + "</a> — " + escapeHtml(source.publisher || "") + "</li>"
+    ).join("");
+    return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>" +
+      escapeHtml(title) + " — RICHLIST Research</title><style>body{font:16px/1.65 Georgia,serif;max-width:850px;margin:40px auto;padding:0 22px;color:#1c2630}h1,h2{font-family:Arial,sans-serif}h1{font-size:30px}h2{font-size:20px;margin-top:30px}a{color:#785a20;overflow-wrap:anywhere}.meta{color:#65717c;font:13px Arial,sans-serif;border-bottom:1px solid #ddd;padding-bottom:15px}footer{margin-top:36px;border-top:1px solid #ddd;padding-top:15px;font:13px Arial,sans-serif;color:#65717c}</style></head><body><div class=\"meta\">RICHLIST · PRIVATE RESEARCH REPORT · Reviewed " +
+      escapeHtml(date) + "</div><h1>" + escapeHtml(title) + "</h1><p>" + escapeHtml(intro) + "</p>" + sectionHtml +
+      "<h2>Sources and evidence</h2><ul>" + sourceHtml + "</ul><footer>Research is based on public information and dated disclosures. Reported ownership is not the same as personal net worth, liquid cash or annual income. This document is informational, not investment, legal, tax or financial advice. Values and relationships may change after the stated review date.</footer></body></html>";
+  }
+
+  function renderDossiers() {
+    dossierHost.replaceChildren();
+    reportHost.replaceChildren();
+    (research.dossiers || []).forEach(dossier => {
+      const card = el("article", null, "research-card");
+      card.append(el("div", "RESEARCH DOSSIER", "eyebrow"));
+      card.append(el("h3", dossier.name));
+      card.append(el("p", dossier.headline, "research-lede"));
+      card.append(el("p", dossier.executive_snapshot));
+      const firstSections = (dossier.research_sections || []).slice(0, 3);
+      firstSections.forEach(section => {
+        card.append(el("h4", section.title));
+        card.append(el("p", section.body));
+      });
+      if (dossier.limitations?.length) {
+        card.append(el("h4", "Scope and limitations"));
+        const ul = document.createElement("ul");
+        dossier.limitations.forEach(item => ul.append(el("li", item)));
+        card.append(ul);
+      }
+      card.append(linkList(dossier.sources));
+      dossierHost.append(card);
+
+      const report = el("article", null, "report-card");
+      report.append(el("h3", dossier.name + " — Research Brief"));
+      report.append(el("p", "Reviewed " + dossier.reviewed_at + " · " + (dossier.sources || []).length + " sources"));
+      const button = el("button", "Download HTML report", "button button-outline");
+      button.type = "button";
+      button.addEventListener("click", () => downloadHtml(
+        "richlist-" + dossier.slug + "-research-report.html",
+        reportTemplate(dossier.name + " — Research Dossier", dossier.executive_snapshot, dossier.research_sections || [], dossier.sources || [], dossier.reviewed_at)
+      ));
+      report.append(button);
+      reportHost.append(report);
+    });
+  }
+
+  function renderOwnership() {
+    ownershipHost.replaceChildren();
+    (research.companies || []).forEach(company => {
+      const card = el("article", null, "research-card");
+      card.append(el("div", "COMPANY OWNERSHIP INTELLIGENCE", "eyebrow"));
+      card.append(el("h3", company.name));
+      card.append(el("p", company.industry + " · " + company.listing));
+      card.append(el("p", company.business_model));
+      const list = document.createElement("div");
+      list.className = "ownership-relationship-list";
+      (company.connections || []).forEach(connection => {
+        const relation = el("section", null, "ownership-relationship");
+        relation.append(el("strong", connection.person_name));
+        relation.append(el("p", connection.relationship));
+        relation.append(el("p", connection.reported_position + " · As of " + connection.as_of));
+        relation.append(el("p", connection.interpretation));
+        relation.append(linkList([{ title: "Underlying disclosure", url: connection.source_url, publisher: "Source filing" }]));
+        list.append(relation);
+      });
+      card.append(list);
+      card.append(linkList(company.sources));
+      ownershipHost.append(card);
+    });
+  }
+
+  function renderWatchlists() {
+    watchSelect.replaceChildren();
+    watchlists.forEach(list => {
+      const option = document.createElement("option");
+      option.value = list.id;
+      option.textContent = list.name + " (" + list.item_count + ")";
+      watchSelect.append(option);
+    });
+    watchSelect.disabled = watchlists.length === 0;
+    removeListButton.disabled = watchlists.length === 0;
+    watchHost.replaceChildren();
+    if (!watchlists.length) {
+      watchHost.append(el("p", "No personal watchlists yet."));
+      return;
+    }
+    watchlists.forEach(list => {
+      const card = el("article", null, "watchlist-card");
+      const heading = el("div", null, "watchlist-heading");
+      heading.append(el("h3", list.name));
+      heading.append(el("span", list.item_count + " records", "profile-meta"));
+      card.append(heading);
+      if (list.description) card.append(el("p", list.description));
+      const open = el("button", "Load items", "button button-outline");
+      open.type = "button";
+      open.addEventListener("click", () => loadItems(list.id, card));
+      card.append(open);
+      watchHost.append(card);
+    });
+  }
+
+  async function loadItems(id, card) {
+    try {
+      const data = await api("/api/premium/watchlists/" + encodeURIComponent(id) + "/items");
+      const host = el("div", null, "watchlist-items");
+      const recordNames = new Map();
+      (research.dossiers || []).forEach(item => recordNames.set("billionaire:" + item.slug, item.name));
+      (research.companies || []).forEach(item => recordNames.set("company:" + item.slug, item.name));
+      (data.items || []).forEach(item => {
+        const row = el("div", null, "watchlist-item");
+        row.append(el("span", recordNames.get(item.item_type + ":" + item.item_slug) || item.item_slug));
+        row.append(el("small", item.note || item.item_type));
+        const remove = el("button", "Remove");
+        remove.type = "button";
+        remove.addEventListener("click", async () => {
+          await api("/api/premium/watchlists/" + encodeURIComponent(id) + "/items", {
+            method: "DELETE",
+            body: JSON.stringify({ itemType: item.item_type, slug: item.item_slug })
+          });
+          await loadItems(id, card);
+          await refreshWatchlists();
+        });
+        row.append(remove);
+        host.append(row);
+      });
+      if (!data.items?.length) host.append(el("p", "This watchlist is empty."));
+      const previous = card.querySelector(".watchlist-items");
+      if (previous) previous.remove();
+      card.append(host);
+    } catch (error) {
+      say(error.message, true);
+    }
+  }
+
+  async function refreshWatchlists() {
+    const data = await api("/api/premium/watchlists");
+    watchlists = data.watchlists || [];
+    renderWatchlists();
+  }
+
+  async function createWatchlist() {
+    const name = (nameInput.value || "").trim();
+    if (name.length < 2) return say("Enter a watchlist name with at least two characters.", true);
+    createButton.disabled = true;
+    try {
+      await api("/api/premium/watchlists", { method: "POST", body: JSON.stringify({ name }) });
+      nameInput.value = "";
+      await refreshWatchlists();
+      say("Personal watchlist created.");
+    } catch (error) {
+      say(error.message, true);
+    } finally {
+      createButton.disabled = false;
+    }
+  }
+
+  async function addToWatchlist() {
+    const listId = watchSelect.value;
+    const [itemType, slug] = (recordSelect.value || "").split(":");
+    if (!listId || !itemType || !slug) return say("Choose a watchlist and a research record.", true);
+    addButton.disabled = true;
+    try {
+      await api("/api/premium/watchlists/" + encodeURIComponent(listId) + "/items", {
+        method: "POST", body: JSON.stringify({ itemType, slug })
+      });
+      await refreshWatchlists();
+      say("Record added to your watchlist.");
+    } catch (error) {
+      say(error.message, true);
+    } finally {
+      addButton.disabled = false;
+    }
+  }
+
+  async function deleteWatchlist() {
+    const id = watchSelect.value;
+    if (!id) return;
+    if (!window.confirm("Delete this watchlist and all its saved items?")) return;
+    removeListButton.disabled = true;
+    try {
+      await api("/api/premium/watchlists/" + encodeURIComponent(id), { method: "DELETE" });
+      await refreshWatchlists();
+      say("Watchlist deleted.");
+    } catch (error) {
+      say(error.message, true);
+    } finally {
+      removeListButton.disabled = false;
+    }
+  }
+
+  async function init() {
+    createButton.addEventListener("click", createWatchlist);
+    addButton.addEventListener("click", addToWatchlist);
+    removeListButton.addEventListener("click", deleteWatchlist);
+
+    try {
+      const access = await api("/api/premium/overview");
+      const ready = new Set((access.modules || []).filter(item => item.status === "available").map(item => item.id));
+
+      if (ready.has("dossiers") || ready.has("ownership") || ready.has("reports")) {
+        research = await api("/api/premium/research");
+        const records = $("watchlist-record");
+        (research.dossiers || []).forEach(item => {
+          const option = document.createElement("option");
+          option.value = "billionaire:" + item.slug;
+          option.textContent = "Billionaire · " + item.name;
+          records.append(option);
+        });
+        (research.companies || []).forEach(item => {
+          const option = document.createElement("option");
+          option.value = "company:" + item.slug;
+          option.textContent = "Company · " + item.name;
+          records.append(option);
+        });
+        if (ready.has("dossiers")) $("dossier-section").classList.remove("hidden");
+        if (ready.has("ownership")) $("ownership-section").classList.remove("hidden");
+        if (ready.has("reports")) $("reports-section").classList.remove("hidden");
+        if (ready.has("dossiers")) renderDossiers();
+        if (ready.has("ownership")) renderOwnership();
+        if (ready.has("reports")) renderDossiers();
+      }
+
+      if (ready.has("watchlists")) {
+        $("watchlists-section").classList.remove("hidden");
+        await refreshWatchlists();
+      }
+      say("Premium access verified. Research data remains date-stamped and source-linked.");
+    } catch (error) {
+      say(error.message, true);
+    }
+  }
+
+  init();
+})();

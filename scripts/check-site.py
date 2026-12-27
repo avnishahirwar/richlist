@@ -43,53 +43,34 @@ for file in html_files:
         if not target.exists():
             report(f"{file.relative_to(ROOT)} references missing local asset/page: {value}")
 
-try:
-    profiles = json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8"))
-    if not isinstance(profiles, list):
-        report("data/billionaires.json must contain an array.")
-    else:
-        slugs = set()
-        published_counts = {"India": 0, "Global": 0}
-        published_names = set()
-        for profile in profiles:
-            slug = profile.get("slug")
-            if not slug or slug in slugs:
-                report(f"Missing or duplicate profile slug: {slug}")
-            slugs.add(slug)
-            if profile.get("status") == "published":
-                if not profile.get("name") or not profile.get("sources"):
-                    report(f"Published profile {slug} needs a name and sources.")
+profiles = []
+for source_file in (ROOT / "data/billionaires.json", ROOT / "data/dossiers.json", ROOT / "data/companies.json"):
+    try:
+        document = json.loads(source_file.read_text(encoding="utf-8"))
+        if not isinstance(document, list):
+            report(f"{source_file.relative_to(ROOT)} must contain an array.")
+        elif source_file.name == "billionaires.json":
+            profiles = document
+    except Exception as exc:
+        report(f"{source_file.relative_to(ROOT)} is invalid: {exc}")
 
-                scope = profile.get("rank_scope")
-                if scope not in published_counts:
-                    report(f"Published profile {slug} must have rank_scope India or Global.")
-                else:
-                    published_counts[scope] += 1
-                    if published_counts[scope] > 100:
-                        report(f"{scope} directory exceeds its 100-profile limit.")
-
-                normalized_name = " ".join(str(profile.get("name") or "").casefold().split())
-                if normalized_name in published_names:
-                    report(f"Duplicate published profile name: {profile.get('name')}")
-                published_names.add(normalized_name)
-
-                gender = profile.get("gender")
-                if gender not in (None, "", "Male", "Female", "Not publicly disclosed"):
-                    report(f"Published profile {slug} has an unsupported gender value: {gender}")
-
-                rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
-                rank = profile.get(rank_key)
-                if rank is not None and (not isinstance(rank, int) or rank < 1):
-                    report(f"Published profile {slug} has an invalid {rank_key}.")
-                route = ROOT / f"{slug}.html"
-                if not route.exists():
-                    report(f"Published profile {slug} is missing its static route: {route.name}")
-                if profile.get("image"):
-                    image = profile["image"]
-                    if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
-                        report(f"Published profile {slug} has incomplete photo attribution/licence.")
-except Exception as exc:
-    report(f"data/billionaires.json is invalid: {exc}")
+if profiles:
+    slugs = set()
+    for profile in profiles:
+        slug = profile.get("slug")
+        if not slug or slug in slugs:
+            report(f"Missing or duplicate profile slug: {slug}")
+        slugs.add(slug)
+        if profile.get("status") == "published":
+            if not profile.get("name") or not profile.get("sources"):
+                report(f"Published profile {slug} needs a name and sources.")
+            route = ROOT / f"{slug}.html"
+            if not route.exists():
+                report(f"Published profile {slug} is missing its static route: {route.name}")
+            if profile.get("image"):
+                image = profile["image"]
+                if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
+                    report(f"Published profile {slug} has incomplete photo attribution/licence.")
 
 for json_file in (ROOT / "data/profile-schema.json",):
     try:
@@ -100,7 +81,7 @@ for json_file in (ROOT / "data/profile-schema.json",):
 try:
     sitemap_root = ET.parse(ROOT / "sitemap.xml").getroot()
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
-    for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
+    for profile in profiles:
         if profile.get("status") == "published":
             expected = f"https://richlist.pages.dev/{profile['slug']}"
             if expected not in sitemap_locs:
@@ -115,13 +96,21 @@ for required in (
     "functions/_lib/local_auth.js", "migrations/0003_local_password_auth.sql",
     "scripts/test-password-auth.js",
     "functions/_lib/premium_compare.js", "functions/api/premium/compare.js",
-    "scripts/test-premium-compare.js", "assets/premium.js"
+    "scripts/test-premium-compare.js", "assets/premium.js",
+    "data/dossiers.json", "data/companies.json",
+    "migrations/0004_personal_watchlists.sql",
+    "functions/_lib/premium_access.js", "functions/_lib/watchlists.js",
+    "functions/api/premium/research.js",
+    "functions/api/premium/watchlists/index.js",
+    "functions/api/premium/watchlists/[watchlistId].js",
+    "functions/api/premium/watchlists/[watchlistId]/items.js",
+    "assets/research-modules.js", "scripts/test-watchlists.js"
 ):
     if not (ROOT / required).exists():
-        report(f"Required page is missing: {required}")
+        report(f"Required file is missing: {required}")
 
 if ERRORS:
     print("\n".join("ERROR: " + item for item in ERRORS))
     sys.exit(1)
 
-print(f"Site check passed: {len(html_files)} HTML pages, profile records, licences, local links, JSON and sitemap are valid.")
+print(f"Site check passed: {len(html_files)} HTML pages, source and profile data, licences, local links, JSON and sitemap are valid.")

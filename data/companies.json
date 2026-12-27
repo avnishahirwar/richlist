@@ -1,0 +1,236 @@
+[
+  {
+    "slug": "tesla",
+    "name": "Tesla, Inc.",
+    "country": "United States",
+    "industry": "Electric vehicles, energy generation and storage",
+    "listing": "NASDAQ: TSLA",
+    "business_model": "Designs and sells electric vehicles, battery storage, solar and charging/energy services. Revenue and profitability should be assessed from separate Tesla financial filings.",
+    "connections": [
+      {
+        "person_slug": "elon-musk",
+        "person_name": "Elon Musk",
+        "relationship": "Founder and CEO; reported beneficial owner",
+        "reported_position": "19.8% beneficial ownership",
+        "as_of": "2026-09-30",
+        "basis": "Tesla 2026 proxy; 699,580,882 shares",
+        "interpretation": "A filing-defined beneficial ownership position, not liquid cash or total personal net worth.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Tesla 2026 Proxy Statement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116700/tm267596-1_def14a.htm",
+        "publisher": "Tesla / SEC"
+      },
+      {
+        "title": "Tesla Investor Relations",
+        "url": "https://ir.tesla.com/",
+        "publisher": "Tesla"
+      }
+    ]
+  },
+  {
+    "slug": "amazon",
+    "name": "Amazon.com, Inc.",
+    "country": "United States",
+    "industry": "E-commerce, cloud computing, advertising and subscriptions",
+    "listing": "NASDAQ: AMZN",
+    "business_model": "Operates online stores and third-party marketplace services, AWS cloud infrastructure, advertising, subscription and logistics businesses.",
+    "connections": [
+      {
+        "person_slug": "jeff-bezos",
+        "person_name": "Jeff Bezos",
+        "relationship": "Founder and Executive Chair; reported beneficial owner",
+        "reported_position": "8.8% beneficial ownership",
+        "as_of": "2026-02-24",
+        "basis": "Amazon 2026 proxy; 950,434,581 shares",
+        "interpretation": "The proxy's date-specific common-stock beneficial ownership figure, not current share value or annual income.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Amazon 2026 Proxy Statement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+        "publisher": "Amazon / SEC"
+      },
+      {
+        "title": "Amazon Leadership",
+        "url": "https://www.aboutamazon.com/about-us/leadership",
+        "publisher": "Amazon"
+      }
+    ]
+  },
+  {
+    "slug": "meta",
+    "name": "Meta Platforms, Inc.",
+    "country": "United States",
+    "industry": "Social media, digital advertising and technology",
+    "listing": "NASDAQ: META",
+    "business_model": "Operates Facebook, Instagram, WhatsApp and related advertising and technology products; investments in AI and immersive technologies are separate capital-allocation areas.",
+    "connections": [
+      {
+        "person_slug": "mark-zuckerberg",
+        "person_name": "Mark Zuckerberg",
+        "relationship": "Founder, CEO and Board Chair; beneficial owner with enhanced voting rights",
+        "reported_position": "13.4% economic interest; 60.6% voting power",
+        "as_of": "2026-10-01",
+        "basis": "Meta SEC filing; Class A and Class B beneficial ownership",
+        "interpretation": "Economic interest and voting power differ materially due to dual-class shares.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Meta SEC filing — beneficial ownership and voting power",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066710/meta-20261021.htm",
+        "publisher": "Meta / SEC"
+      },
+      {
+        "title": "Meta Investor Relations",
+        "url": "https://investor.fb.com/",
+        "publisher": "Meta"
+      }
+    ]
+  },
+  {
+    "slug": "alphabet",
+    "name": "Alphabet Inc.",
+    "country": "United States",
+    "industry": "Internet services, digital advertising, cloud and AI",
+    "listing": "NASDAQ: GOOGL / GOOG",
+    "business_model": "Parent company of Google and other businesses, with principal operations in Search, YouTube, advertising, Android, cloud and AI-related services.",
+    "connections": [
+      {
+        "person_slug": "larry-page",
+        "person_name": "Larry Page",
+        "relationship": "Co-founder and beneficial owner of Class B shares",
+        "reported_position": "46.5% of Class B; 27.4% of total voting power",
+        "as_of": "2026-04-06",
+        "basis": "Alphabet 2026 proxy; 389,051,160 Class B shares",
+        "interpretation": "Class B shares carry ten votes each; voting power is distinct from economic ownership.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm"
+      },
+      {
+        "person_slug": "sergey-brin",
+        "person_name": "Sergey Brin",
+        "relationship": "Co-founder and beneficial owner of Class B shares",
+        "reported_position": "42.9% of Class B; 25.3% of total voting power",
+        "as_of": "2026-04-06",
+        "basis": "Alphabet 2026 proxy; 358,939,978 Class B shares",
+        "interpretation": "Class B shares carry ten votes each; voting power is distinct from economic ownership.",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Alphabet 2026 Proxy Statement",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+        "publisher": "Alphabet / SEC"
+      },
+      {
+        "title": "Alphabet 2026 Annual Meeting",
+        "url": "https://abc.xyz/investor/annual-meeting/default.aspx",
+        "publisher": "Alphabet Investor Relations"
+      }
+    ]
+  },
+  {
+    "slug": "adani-enterprises",
+    "name": "Adani Enterprises Limited",
+    "country": "India",
+    "industry": "Infrastructure incubation, airports, roads, energy and related businesses",
+    "listing": "NSE: ADANIENT",
+    "business_model": "An incubator and holding company for infrastructure-led businesses. It has interests across multiple subsidiaries and associated companies; each legal entity has its own capital structure.",
+    "connections": [
+      {
+        "person_slug": "gautam-adani",
+        "person_name": "Gautam S. Adani (with Rajesh S. Adani, on behalf of S.B. Adani Family Trust)",
+        "relationship": "Family-trust-linked shareholder shown in issuer draft prospectus",
+        "reported_position": "47.44% of Adani Enterprises shares via S.B. Adani Family Trust",
+        "as_of": "2026-09-30",
+        "basis": "Adani Enterprises Draft Prospectus dated 2 Dec 2026",
+        "interpretation": "This is a trust-linked holding in Adani Enterprises alone; it must not be labelled a direct personal holding or group-wide ownership figure.",
+        "source_url": "https://www.nuvama.com/wp-content/uploads/2026/12/Adani-Enterprises-Limited_Draft-Prospectus-dated-December-2-2026.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adani Enterprises Draft Prospectus dated December 2, 2026",
+        "url": "https://www.nuvama.com/wp-content/uploads/2026/12/Adani-Enterprises-Limited_Draft-Prospectus-dated-December-2-2026.pdf",
+        "publisher": "Adani Enterprises / Nuvama"
+      },
+      {
+        "title": "Gautam Adani — Founder and Chairman",
+        "url": "https://www.adani.com/about-us/leadership/gautam-adani",
+        "publisher": "Adani Group"
+      }
+    ]
+  },
+  {
+    "slug": "reliance-industries",
+    "name": "Reliance Industries Limited",
+    "country": "India",
+    "industry": "Oil and gas, refining, petrochemicals, retail, digital and new energy",
+    "listing": "NSE: RELIANCE",
+    "business_model": "A diversified listed group operating across energy, materials, retail, digital services and other growth sectors.",
+    "connections": [
+      {
+        "person_slug": "mukesh-ambani",
+        "person_name": "Mukesh D. Ambani",
+        "relationship": "Chairman and Managing Director; individual named promoter holding",
+        "reported_position": "0.12% direct shareholding (16,104,040 shares)",
+        "as_of": "2026-03-31",
+        "basis": "Reliance Industries Integrated Annual Report 2025–26",
+        "interpretation": "Individual shareholding only; family and promoter-group interests are separate and not consolidated in this percentage.",
+        "source_url": "https://www.ril.com/reports/RIL-Integrated-Annual-Report-2025-26.pdf"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Reliance Industries Integrated Annual Report 2025–26",
+        "url": "https://www.ril.com/reports/RIL-Integrated-Annual-Report-2025-26.pdf",
+        "publisher": "Reliance Industries"
+      },
+      {
+        "title": "Mukesh D. Ambani — Chairman and Managing Director",
+        "url": "https://www.ril.com/about/chairman-managing-director",
+        "publisher": "Reliance Industries"
+      }
+    ]
+  },
+  {
+    "slug": "jsw-steel",
+    "name": "JSW Steel Limited",
+    "country": "India",
+    "industry": "Steel and related industrial materials",
+    "listing": "NSE: JSWSTEEL",
+    "business_model": "Manufactures flat and long steel products serving infrastructure, automotive, energy, railways and other industrial end markets.",
+    "connections": [
+      {
+        "person_slug": "savitri-jindal",
+        "person_name": "Savitri Devi Jindal",
+        "relationship": "Chairperson Emeritus; historic board member (May 2005–October 2011)",
+        "reported_position": "Current direct equity percentage not verified in the cited leadership source",
+        "as_of": "2026-12-27",
+        "basis": "JSW Steel leadership page",
+        "interpretation": "An emeritus title and former board tenure do not establish current direct ownership. RICHLIST leaves the stake undisclosed unless a dated filing proves it.",
+        "source_url": "https://www.jswsteel.in/our-leadership"
+      }
+    ],
+    "sources": [
+      {
+        "title": "JSW Steel — Leadership",
+        "url": "https://www.jswsteel.in/our-leadership",
+        "publisher": "JSW Steel"
+      },
+      {
+        "title": "JSW Steel Integrated Report 2025–26",
+        "url": "https://www.jswsteel.in/jsw-steel-annual-report-2025-26/",
+        "publisher": "JSW Steel"
+      }
+    ]
+  }
+]
