@@ -75,7 +75,7 @@ for (const directory of [...directories, ...hindiDirectories]) {
   const itemList = JSON.parse(itemListBlock[1]);
   assert.equal(itemList.numberOfItems, actual.length, "Structured ItemList count is stale in " + directory.file);
   assert.equal(itemList.itemListElement.length, actual.length, "Structured ItemList entries are stale in " + directory.file);
-  assert.deepEqual(itemList.itemListElement.map(item => item.url.split("/").pop()).sort(), [...actual].sort(),
+  assert.deepEqual(itemList.itemListElement.map(item => item.url.split("/").pop().replace(/\.html?$/i, "")).sort(), [...actual].sort(),
     "Structured ItemList profile links differ from visible rows in " + directory.file);
 
   const coverageMatch = html.match(/(\d+)\s*\/\s*100/);
