@@ -55,7 +55,8 @@
         <label class="sr-only" for="country-filter">Filter by country</label><select id="country-filter"><option value="">All countries</option></select>
         <label class="sr-only" for="industry-filter">Filter by industry</label><select id="industry-filter"><option value="">All industries</option></select>
         <label class="sr-only" for="gender-filter">Filter by gender</label><select id="gender-filter"><option value="">All genders</option></select>
-        <label class="sr-only" for="sort-filter">Sort profiles</label><select id="sort-filter"><option value="rank">Rank within list</option><option value="name">Name: A to Z</option><option value="updated">Recently reviewed</option></select>
+        <label class="sr-only" for="age-filter">Filter by age</label><select id="age-filter"><option value="">All ages</option><option value="under-30">Under 30</option><option value="30-39">30–39</option><option value="40-49">40–49</option><option value="50-59">50–59</option><option value="60-69">60–69</option><option value="70-plus">70 and above</option><option value="undisclosed">Age not disclosed</option></select>
+        <label class="sr-only" for="sort-filter">Sort profiles</label><select id="sort-filter"><option value="rank">Rank within list</option><option value="name">Name: A to Z</option><option value="age-asc">Age: youngest first</option><option value="age-desc">Age: oldest first</option><option value="updated">Recently reviewed</option></select>
         <button id="clear-filters" class="clear-button" type="button">Clear</button>
       </div>
       <div id="profile-grid" class="profile-grid" aria-live="polite"><a class="profile-card directory-card" href="./elon-musk" aria-label="Open Elon Musk profile"><div class="directory-photo-wrap"><img class="directory-photo" src="https://upload.wikimedia.org/wikipedia/commons/1/10/Elon_Musk_%2833377877458%29.jpg" alt="Elon Musk at a public event in 2019" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div><div class="card-top"><span>GLOBAL RANK #1</span><span>United States</span></div><h3>Elon Musk</h3><div class="profile-meta">Chief Executive Officer, Tesla; Chief Executive Officer, SpaceX · Tesla, SpaceX · Male</div><div class="profile-worth">USD 969 billion · as of 2026-12-27 05:20 EST</div><span class="text-link">View profile ↗</span></a>
@@ -100,6 +101,7 @@
   </main>
 
   <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a><div class="footer-links"><a href="./methodology.html">Methodology</a><a href="./editorial-policy.html">Editorial policy</a><a href="./about.html">About</a><a href="./membership.html">Premium</a><a href="./account.html">Account</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./refund-cancellation.html">Refunds</a><a href="./contact.html">Contact</a></div><p>RICHLIST is an independent research project. Net-worth figures are estimates, not verified personal financial statements. Public research remains open; Premium access requires an active subscription. <span id="year"></span> RICHLIST.</p></footer>
+  <script src="./assets/age.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
