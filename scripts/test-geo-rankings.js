@@ -21,8 +21,8 @@ const bhopal = published.filter(profile =>
 
 assert.equal(globalTop100.length, 12, "The source-reviewed World Top 100 inventory currently contains twelve profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
-assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
-assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
+assert.equal(madhyaPradesh.length, 10, "Only independently rankable Madhya Pradesh records receive a regional rank.");
+assert.equal(bhopal.length, 5, "Only independently rankable Bhopal records receive a city rank.");
 
 for (const profile of published) {
   assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
@@ -75,14 +75,14 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
 const nitin = published.find(profile => profile.slug === "nitin-agrawal");
 assert.ok(nitin, "Nitin Agrawal's source-reviewed profile is required.");
 assert.equal(nitin.rank_india_2026, 1139);
-assert.equal(nitin.regional_rankings.madhya_pradesh_2026, 6);
+assert.equal(nitin.regional_rankings.madhya_pradesh_2026, null);
 assert.equal(nitin.city, "Indore");
 assert.equal(nitin.estimated_net_worth, undefined, "Do not publish an unsupported current wealth figure.");
 
 const sudhir = published.find(profile => profile.slug === "sudhir-agarwal");
 assert.ok(sudhir, "Sudhir Agarwal's separate DB Corp profile is required.");
 assert.equal(sudhir.organization, "D.B. Corp Ltd");
-assert.equal(sudhir.regional_rankings.bhopal_2026, 6);
+assert.equal(sudhir.regional_rankings.bhopal_2026, null);
 assert.notEqual(sudhir.slug, "sudhir-kumar-agarwal", "Do not merge two different people named Sudhir Agarwal.");
 
 for (const slug of ["nitin-agrawal", "sudhir-agarwal"]) {
@@ -92,6 +92,12 @@ for (const slug of ["nitin-agrawal", "sudhir-agarwal"]) {
     assert.ok(html.includes('name="robots" content="index,follow"'), path + " must be indexable.");
   }
 }
+const mpHtml = fs.readFileSync(new URL("../madhya-pradesh-top-100.html", import.meta.url), "utf8");
+const bhopalHtml = fs.readFileSync(new URL("../bhopal-top-100.html", import.meta.url), "utf8");
+assert.match(mpHtml, /nitin-agrawal[\s\S]*?<td class="rank-number">#—<\/td>/);
+assert.match(mpHtml, /sudhir-agarwal[\s\S]*?<td class="rank-number">#—<\/td>/);
+assert.match(bhopalHtml, /sudhir-agarwal[\s\S]*?<td class="rank-number">#—<\/td>/);
+
 const profileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
 assert.ok(profileScript.includes("supplementalProfiles"), "Static source-reviewed profiles must remain accessible when the D1 release is behind.");
 
