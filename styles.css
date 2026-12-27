@@ -179,3 +179,264 @@ button:disabled{opacity:.48;cursor:not-allowed}
   .profile-facts-grid,.detail-list { grid-template-columns: 1fr; }
   .detail-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+
+/* Market-style net-worth directory and historical wealth chart */
+.market-intro-note {
+  margin: 14px 0 18px;
+  color: var(--muted);
+  font-size: 11px;
+  max-width: 900px;
+}
+.market-table-head {
+  display: grid;
+  grid-template-columns: 46px 58px minmax(210px,1.6fr) repeat(3,minmax(112px,.8fr)) 120px;
+  gap: 14px;
+  align-items: end;
+  padding: 0 18px 12px;
+  border-bottom: 1px solid var(--line);
+  color: #9ba6b5;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.market-table-head span:nth-child(2) { visibility: hidden; }
+.profile-grid.market-directory {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 0;
+}
+.profile-card.market-row {
+  display: grid;
+  grid-template-columns: 46px 58px minmax(210px,1.6fr) repeat(3,minmax(112px,.8fr)) 120px;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  padding: 14px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: linear-gradient(90deg,rgba(20,29,42,.78),rgba(12,18,28,.68));
+  cursor: pointer;
+  transition: background .18s,border-color .18s;
+}
+.profile-card.market-row:hover {
+  transform: none;
+  background: linear-gradient(90deg,rgba(36,48,64,.9),rgba(17,25,37,.9));
+  border-color: rgba(217,182,110,.38);
+}
+.market-rank { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.market-rank strong { font: 22px var(--serif); color: #f1e7d1; }
+.market-rank small { color: var(--gold); font-size: 8px; letter-spacing: .1em; }
+.market-photo {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #111824;
+  border: 1px solid rgba(217,182,110,.18);
+}
+.market-photo .directory-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 1;
+}
+.market-photo .directory-photo-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  font-size: 7px;
+  letter-spacing: .05em;
+}
+.market-identity { min-width: 0; }
+.profile-card.market-row .market-identity h3 {
+  margin: 0 0 4px;
+  font: 19px/1.15 var(--serif);
+  font-weight: 400;
+  color: #f3f0e8;
+}
+.market-identity .profile-meta {
+  font-size: 10px;
+  line-height: 1.45;
+  color: #aab4c1;
+}
+.market-organisation {
+  display: block;
+  margin-top: 2px;
+  color: #7f8997;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.market-metric {
+  min-width: 0;
+  min-height: 55px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(154,166,184,.22);
+}
+.market-metric-label {
+  color: #8994a3;
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.market-metric-value {
+  display: block;
+  color: #f2f0e9;
+  font: 600 16px/1.15 Inter,ui-sans-serif,system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.market-metric-note {
+  display: block;
+  color: #7f8997;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.market-positive { color: #83c79a !important; }
+.market-negative { color: #d78b89 !important; }
+.market-neutral { color: #c0c6cf !important; }
+.market-spark {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+}
+.market-spark svg { display: block; width: 100%; max-width: 108px; height: 34px; overflow: visible; }
+.market-spark small { color: #758293; font-size: 8px; white-space: nowrap; }
+.market-spark-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.market-positive-line { stroke: #83c79a; }
+.market-negative-line { stroke: #d78b89; }
+.market-spark-dot { fill: #83c79a; stroke: #0d1520; stroke-width: 1.5; }
+.market-spark-dot-single { fill: var(--gold); }
+
+.wealth-market-board {
+  margin: 34px 0 48px;
+  padding: clamp(18px,3vw,30px);
+  border: 1px solid rgba(217,182,110,.2);
+  background: linear-gradient(145deg,rgba(21,31,45,.94),rgba(11,17,26,.94));
+}
+.market-board-heading { margin-bottom: 20px; }
+.market-board-heading .detail-heading { margin: 8px 0 6px; }
+.market-board-intro { max-width: 760px; margin: 0; color: #aab4c1; font-size: 12px; }
+.market-board-metrics {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.market-board-metric {
+  min-width: 0;
+  padding: 16px;
+  background: rgba(7,12,19,.55);
+  border: 1px solid rgba(154,166,184,.17);
+}
+.market-board-value {
+  display: block;
+  margin: 8px 0 4px;
+  font: 600 clamp(19px,2.3vw,27px)/1.15 Inter,ui-sans-serif,system-ui,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.market-chart-panel {
+  padding: 18px 16px 14px;
+  border: 1px solid rgba(154,166,184,.15);
+  background: rgba(5,10,17,.42);
+}
+.market-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.market-chart-header h3 { margin: 0 0 2px; font: 20px var(--serif); font-weight: 400; color: #eee5d1; }
+.market-chart-header p { margin: 0; }
+.market-chart-tag {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid rgba(217,182,110,.35);
+  color: var(--gold);
+  font-size: 8px;
+  letter-spacing: .13em;
+}
+.market-chart-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 150px;
+  overflow: visible;
+}
+.market-gridline { stroke: rgba(154,166,184,.16); stroke-width: 1; stroke-dasharray: 3 5; }
+.market-axis-label,.market-axis-date { fill: #7f8997; font: 10px Inter,ui-sans-serif,system-ui,sans-serif; }
+.market-chart-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.market-chart-dot { fill: var(--gold); stroke: #101824; stroke-width: 2; }
+.market-chart-explanation { margin: 8px 0 10px; max-width: 850px; color: #929dad; font-size: 10px; }
+.market-chart-panel > .text-link { font-size: 10px; }
+
+@media (max-width: 1100px) {
+  .market-table-head { display: none; }
+  .profile-card.market-row {
+    grid-template-columns: 40px 52px minmax(0,1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+  .market-rank { grid-column: 1; grid-row: 1; }
+  .market-photo { grid-column: 2; grid-row: 1; }
+  .market-identity { grid-column: 3; grid-row: 1; }
+  .profile-card.market-row .market-metric {
+    grid-column: auto;
+    grid-row: 2;
+    min-height: 50px;
+    padding: 9px 7px 4px;
+    border-left: 0;
+    border-top: 1px solid rgba(154,166,184,.17);
+  }
+  .market-spark {
+    grid-column: 1/-1;
+    grid-row: 3;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding-top: 3px;
+  }
+  .market-spark svg { width: 108px; }
+  .market-board-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 560px) {
+  .profile-card.market-row { padding: 12px 8px; gap: 8px; }
+  .market-rank strong { font-size: 18px; }
+  .market-photo { width: 44px; height: 44px; min-width: 44px; }
+  .profile-card.market-row .market-identity h3 { font-size: 17px; }
+  .market-identity .profile-meta { font-size: 9px; }
+  .market-organisation { font-size: 8px; }
+  .profile-card.market-row .market-metric { padding-inline: 3px; }
+  .market-metric-label { font-size: 7px; letter-spacing: .07em; }
+  .market-metric-value { font-size: 13px; }
+  .market-metric-note { font-size: 8px; }
+  .wealth-market-board { padding: 16px 10px; margin-block: 25px 38px; }
+  .market-board-metrics { grid-template-columns: 1fr; gap: 8px; }
+  .market-board-metric { padding: 13px; }
+  .market-chart-panel { padding: 14px 8px; }
+  .market-chart-panel svg { min-height: 120px; }
+  .market-axis-label,.market-axis-date { font-size: 9px; }
+}
