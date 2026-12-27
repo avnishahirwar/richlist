@@ -36,5 +36,13 @@ assert.equal(snapshot.releaseId.length, 24);
 assert.equal(snapshot.manifest.counts.people, data.people.length);
 assert.equal(snapshot.manifest.counts.companies, data.companies.length);
 
+const sudhirAgarwal = data.people.find(person => person.slug === "sudhir-agarwal");
+assert.ok(sudhirAgarwal && sudhirAgarwal.estimated_net_worth === null);
+assert.ok(snapshot.ownerships.some(item => item.person_slug === "sudhir-agarwal" && item.company_slug === "db-corp"));
+const nitin = data.people.find(person => person.slug === "nitin-agrawal");
+assert.ok(nitin && nitin.estimated_net_worth === null);
+assert.ok(snapshot.ownerships.some(item => item.person_slug === "nitin-agrawal" && item.company_slug === "path-ltd"));
+
+
 console.log("RICHLIST first-party data checks passed.");
 console.log(JSON.stringify(snapshot.manifest.counts));

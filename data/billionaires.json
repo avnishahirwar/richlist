@@ -3110,5 +3110,149 @@
         "accessed_date": "2026-12-27"
       }
     ]
+  },
+  {
+    "slug": "sudhir-agarwal",
+    "name": "Sudhir Agarwal",
+    "name_hi": "सुधीर अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "summary": "Bhopal-based Managing Director of D.B. Corp Ltd. Dainik Jagran's 23 September 2026 report lists him at rank 1,607 in the Hurun Rich List 2026. The sources reviewed do not establish an independently attributable personal net-worth estimate.",
+    "summary_hi": "भोपाल स्थित D.B. Corp Ltd. के प्रबंध निदेशक। दैनिक जागरण की 23 सितंबर 2026 की रिपोर्ट में उन्हें Hurun Rich List 2026 में राष्ट्रीय रैंक 1,607 के साथ भोपाल के कारोबारी के रूप में सूचीबद्ध किया गया है। उपलब्ध स्रोतों से उनकी व्यक्तिगत नेट-वर्थ का स्वतंत्र रूप से सत्यापित अनुमान स्थापित नहीं होता।",
+    "position": "Managing Director",
+    "position_hi": "प्रबंध निदेशक",
+    "organization": "D.B. Corp Ltd.",
+    "gender": "Male",
+    "country": "India",
+    "city": "Bhopal",
+    "state": "Madhya Pradesh",
+    "industry": "Newspaper publishing, radio and digital media",
+    "industry_hi": "समाचार पत्र प्रकाशन, रेडियो और डिजिटल मीडिया",
+    "source_of_wealth": "Publicly documented executive role at D.B. Corp Ltd.; an independently attributable personal wealth estimate is not established in the sources reviewed.",
+    "estimated_net_worth": null,
+    "wealth_scope": "No independently attributable personal net-worth estimate is published in the sources reviewed. Do not infer personal wealth from D.B. Corp Ltd. or family holdings.",
+    "currency": "INR",
+    "as_of_date": null,
+    "income_status": "Personal annual income is not independently verified in the sources reviewed.",
+    "companies": [
+      "D.B. Corp Ltd."
+    ],
+    "rank_scope": "India",
+    "rank_india_2026": 1607,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 11,
+      "bhopal_2026": 6
+    },
+    "wealth_estimate_value": null,
+    "wealth_estimate_unit": "crore",
+    "compare_eligible": false,
+    "date_of_birth": "1967-07-20",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Official DB Corp AGM Notice FY 2025-26 reports 20 July 1967; age is calculated from this date.",
+    "date_of_birth_source": {
+      "title": "D.B. Corp AGM Notice FY 2025-26 — Annexure I",
+      "publisher": "D.B. Corp Ltd.",
+      "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/AGM_held_September_2_2026.pdf",
+      "accessed_date": "2026-12-27"
+    },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "D.B. Corp Director Profiles",
+        "publisher": "D.B. Corp Ltd.",
+        "url": "https://dbcorpltd.com/director-profiles.php",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun Rich List 2026: Madhya Pradesh and Bhopal business rankings",
+        "publisher": "Dainik Jagran",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "D.B. Corp AGM Notice FY 2025-26 — Director age and biography",
+        "publisher": "D.B. Corp Ltd.",
+        "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/AGM_held_September_2_2026.pdf",
+        "published_date": "2026-09-02",
+        "accessed_date": "2026-12-27"
+      }
+    ],
+    "education": [],
+    "family_members": [],
+    "achievements": [],
+    "social_profiles": [],
+    "net_worth_history": [],
+    "personal_assets": []
+  },
+  {
+    "slug": "nitin-agrawal",
+    "name": "Nitin Agrawal",
+    "name_hi": "नितिन अग्रवाल",
+    "status": "published",
+    "profile_type": "person",
+    "summary": "Indore-based Managing Director of Prakash Asphaltings & Toll Highways (India) Ltd. The 2026 Hurun Rich List coverage cited by Dainik Jagran lists him at national rank 1,139. The sources reviewed do not establish an independently attributable personal net-worth estimate.",
+    "summary_hi": "इंदौर स्थित Prakash Asphaltings & Toll Highways (India) Ltd. के प्रबंध निदेशक। दैनिक जागरण द्वारा प्रकाशित 2026 Hurun Rich List की रिपोर्ट में उन्हें राष्ट्रीय रैंक 1,139 के साथ सूचीबद्ध किया गया है। उपलब्ध स्रोतों से उनकी व्यक्तिगत नेट-वर्थ का स्वतंत्र रूप से सत्यापित अनुमान स्थापित नहीं होता।",
+    "position": "Managing Director",
+    "position_hi": "प्रबंध निदेशक",
+    "organization": "Prakash Asphaltings & Toll Highways (India) Ltd.",
+    "gender": "Male",
+    "country": "India",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "industry": "Road construction, civil infrastructure and toll operations",
+    "industry_hi": "सड़क निर्माण, सिविल इंफ्रास्ट्रक्चर और टोल संचालन",
+    "source_of_wealth": "Publicly documented executive role at PATH Ltd.; personal beneficial ownership and an attributable net-worth estimate are not established in the sources reviewed.",
+    "estimated_net_worth": null,
+    "wealth_scope": "No independently attributable personal net-worth estimate is published in the sources reviewed. Do not infer personal wealth from group revenues or family holdings.",
+    "currency": "INR",
+    "as_of_date": null,
+    "income_status": "Personal annual income is not independently verified in the sources reviewed.",
+    "companies": [
+      "Prakash Asphaltings & Toll Highways (India) Ltd."
+    ],
+    "rank_scope": "India",
+    "rank_india_2026": 1139,
+    "rank_global_2026": null,
+    "regional_rankings": {
+      "madhya_pradesh_2026": 6,
+      "bhopal_2026": null
+    },
+    "wealth_estimate_value": null,
+    "wealth_estimate_unit": "crore",
+    "compare_eligible": false,
+    "date_of_birth": null,
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "A reliable public date of birth was not found in the sources reviewed; age is withheld.",
+    "date_of_birth_source": null,
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "Management — Prakash Asphaltings & Toll Highways",
+        "publisher": "Prakash Asphaltings & Toll Highways (India) Ltd.",
+        "url": "https://www.pathltd.com/about-us/management/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hurun Rich List 2026 — Madhya Pradesh and Indore rankings",
+        "publisher": "Dainik Jagran",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      }
+    ],
+    "education": [],
+    "family_members": [],
+    "achievements": [],
+    "social_profiles": [],
+    "net_worth_history": [],
+    "personal_assets": []
   }
 ]

@@ -21,8 +21,8 @@ const bhopal = published.filter(profile =>
 
 assert.equal(globalTop100.length, 5, "The source-reviewed World Top 100 inventory currently contains five profiles.");
 assert.equal(indiaTop100.length, 12, "The source-reviewed India Top 100 inventory currently contains twelve profiles.");
-assert.equal(madhyaPradesh.length, 10, "The source-reviewed Madhya Pradesh inventory currently contains ten names.");
-assert.equal(bhopal.length, 5, "The source-reviewed Bhopal inventory currently contains five names.");
+assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
+assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
 for (const profile of published) {
   assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
@@ -46,16 +46,45 @@ assert.equal(vinod.regional_rankings.madhya_pradesh_2026, 1);
 const dilip = published.find(profile => profile.slug === "dilip-suryavanshi");
 assert.equal(dilip.regional_rankings.bhopal_2026, 1);
 
+const sudhirAgarwal = published.find(profile => profile.slug === "sudhir-agarwal");
+assert.ok(sudhirAgarwal, "The separately identified D.B. Corp Managing Director profile must exist.");
+assert.equal(sudhirAgarwal.rank_india_2026, 1607);
+assert.equal(sudhirAgarwal.regional_rankings.madhya_pradesh_2026, 11);
+assert.equal(sudhirAgarwal.regional_rankings.bhopal_2026, 6);
+assert.equal(sudhirAgarwal.estimated_net_worth, null, "Do not infer individual wealth from family or company holdings.");
+assert.equal(sudhirAgarwal.date_of_birth, "1967-07-20");
+assert.equal(sudhirAgarwal.date_of_birth_source.publisher, "D.B. Corp Ltd.");
+for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"]) {
+  const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  assert.ok(html.includes('data-age="59" data-age-band="50-59"'), path + " must show the officially disclosed age.");
+  assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
+}
+assert.equal(sudhirAgarwal.compare_eligible, false);
+
+const nitinAgrawal = published.find(profile => profile.slug === "nitin-agrawal");
+assert.ok(nitinAgrawal, "The PATH Managing Director profile must exist.");
+assert.equal(nitinAgrawal.rank_india_2026, 1139);
+assert.equal(nitinAgrawal.regional_rankings.madhya_pradesh_2026, 6);
+assert.equal(nitinAgrawal.regional_rankings.bhopal_2026, null);
+assert.equal(nitinAgrawal.estimated_net_worth, null);
+assert.equal(nitinAgrawal.compare_eligible, false);
+assert.equal(nitinAgrawal.date_of_birth_status, "not_verified");
+assert.ok(nitinAgrawal.sources.some(source => source.url === "https://www.pathltd.com/about-us/management/"));
+assert.ok(nitinAgrawal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
+assert.ok(sudhirAgarwal.sources.some(source => source.url === "https://dbcorpltd.com/director-profiles.php"));
+assert.ok(sudhirAgarwal.sources.some(source => source.url.includes("jagran.com/madhya-pradesh/indore-vinod-agarwal")));
+
+
 
 const regionalPages = [
   ["global-top-100.html", 5, "Age"],
   ["india-top-100.html", 12, "Age"],
-  ["madhya-pradesh-top-100.html", 10, "Age"],
-  ["bhopal-top-100.html", 5, "Age"],
+  ["madhya-pradesh-top-100.html", 12, "Age"],
+  ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 5, "आयु"],
   ["hi/india-top-100.html", 12, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 10, "आयु"],
-  ["hi/bhopal-top-100.html", 5, "आयु"]
+  ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
+  ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
