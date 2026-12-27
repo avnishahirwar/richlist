@@ -27,7 +27,7 @@
     wealthPerformance:"WEALTH PERFORMANCE",movement:"Net worth movement",history:"Historical net worth",
     awaiting:"Awaiting verified snapshots",compare:"Compare your wealth",
     compareCopy:"Compare with this profile free and download your personal report card.",
-    compareButton:"Create free report card",technical:"Technical analysis (Premium)",
+    compareButton:"Create free report card",age:"Age",dateOfBirth:"Date of birth",ageNotDisclosed:"Not publicly disclosed",ageDatesConflict:"Public birth-date sources conflict",technical:"Technical analysis (Premium)",
     technicalCopy:"Advanced company and market technical analysis is reserved for active Premium members."
   })[key] || key;
   const slug = document.body.dataset.profileSlug || new URLSearchParams(window.location.search).get("slug");
@@ -60,7 +60,7 @@
     }
   }
 
-  function addField(container, label, value, fallback = "Not publicly disclosed") {
+  function ensureAgeHelper() {\n    if (window.RICHLIST_AGE) return Promise.resolve();\n    return new Promise(resolve => {\n      const script = document.createElement("script");\n      script.src = rootPrefix + "assets/age.js";\n      script.onload = resolve;\n      script.onerror = resolve;\n      document.head.append(script);\n    });\n  }\n\n  function addField(container, label, value, fallback = "Not publicly disclosed") {
     if (!container) return;
     const row = make("div", "detail-row");
     row.append(
@@ -747,7 +747,7 @@
     loadFollowState();
   }
 
-  fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" })
+  ensureAgeHelper().then(() => fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }))
     .then(response => {
       if (!response.ok) throw new Error("Profile data could not be loaded.");
       return response.json();
