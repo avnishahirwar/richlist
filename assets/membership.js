@@ -25,6 +25,7 @@
     ["figma", "Figma", "F"],
     ["kakao", "Kakao", "K"],
     ["keycloak", "Keycloak", "K"],
+    ["snapchat", "Snapchat", "S"],
     ["workos", "WorkOS", "W"]
   ];
 

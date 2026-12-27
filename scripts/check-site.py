@@ -36,6 +36,10 @@ for file in html_files:
         target = (file.parent / path).resolve()
         if target.is_dir():
             target = target / "index.html"
+        if not target.exists() and not target.suffix:
+            clean_route = target.with_suffix(".html")
+            if clean_route.exists():
+                target = clean_route
         if not target.exists():
             report(f"{file.relative_to(ROOT)} references missing local asset/page: {value}")
 

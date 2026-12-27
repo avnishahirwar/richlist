@@ -13,14 +13,14 @@ Set:
 - Site URL: `https://richlist.pages.dev`
 - Additional Redirect URL: `https://richlist.pages.dev/account.html`
 
-For each OAuth provider, its developer console must use this callback URI:
+For each OAuth provider's developer console, use this Supabase callback URI:
 `https://gtuycqunlihegsbvvsol.supabase.co/auth/v1/callback`
 
-The website redirects users back to `/account.html`. Supabase returns the authenticated PKCE session to the browser. The site exchanges the access token with its server, which verifies it with Supabase before creating a RICHLIST HttpOnly session.
+The website sends users back to `/account.html`. Supabase returns the authenticated PKCE session to the browser. The site exchanges the access token with its server, which verifies it with Supabase before creating a RICHLIST HttpOnly session.
 
 ## Free-baseline social providers
 
-Enable only providers for which you have created and verified an application:
+Supported buttons are shown only after the Supabase settings API confirms that the corresponding provider is enabled. Enable only providers for which you have created and verified an application:
 - Google
 - GitHub
 - Discord
@@ -37,17 +37,18 @@ Enable only providers for which you have created and verified an application:
 - Figma
 - Kakao
 - Keycloak
+- Snapchat
 - WorkOS
 
-Supabase configuration must include each provider's client ID and client secret. The website dynamically reads the real Supabase `/auth/v1/settings` response and activates only enabled providers. Other provider cards remain disabled and say setup is required.
+Supabase configuration must include each provider's client ID and client secret. Other provider cards remain disabled and say setup is required until Supabase reports the provider enabled.
 
-Apple sign-in is excluded from this no-cost baseline: Apple Developer Program membership currently costs US$99/year. X sign-in is optional; check X Developer Console requirements, usage charges and terms before enabling it.
+Apple sign-in is excluded from the no-cost baseline: Apple Developer Program membership currently costs US$99/year. X sign-in is optional; check X Developer Console requirements, usage charges and terms before enabling it.
 
 ## Free public email signup and magic links
 
 Supabase's default SMTP is testing-only: it sends only to pre-authorised team email addresses and has a low hourly limit. It is not suitable for public registration.
 
-A no-monthly-fee SMTP option to evaluate is Brevo Free, currently advertised at 300 email sends/day. Verify your sender domain and complete the provider's account approval before using it. Free-plan limits and branding may apply.
+A no-monthly-fee SMTP option to evaluate is Brevo Free, currently advertised at 300 sends/day. Verify your sender domain and complete the provider's account approval before using it. Free-plan limits and branding may apply.
 
 After custom SMTP is configured in Supabase Authentication settings, test:
 1. New email/password signup and confirmation

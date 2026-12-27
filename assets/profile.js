@@ -365,6 +365,11 @@
     }
 
     const facts = byId("profile-facts");
+    if (facts) facts.replaceChildren();
+    ["profile-education","profile-family","profile-achievements","profile-social","profile-sources"].forEach(id => {
+      const node = byId(id);
+      if (node) node.replaceChildren();
+    });
     addField(facts, "Post / position", profile.position);
     addField(facts, "Organization", profile.organization);
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");

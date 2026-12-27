@@ -18,6 +18,7 @@ const SOCIAL_PROVIDERS = [
   { id: "figma", label: "Figma" },
   { id: "kakao", label: "Kakao" },
   { id: "keycloak", label: "Keycloak" },
+  { id: "snapchat", label: "Snapchat" },
   { id: "workos", label: "WorkOS" }
 ];
 
@@ -58,9 +59,8 @@ export async function onRequestGet({ env }) {
           .filter(Boolean);
 
         authProviders = SOCIAL_PROVIDERS.filter(provider =>
-          override.length
-            ? override.includes(provider.id)
-            : external[provider.id] === true
+          external[provider.id] === true &&
+          (!override.length || override.includes(provider.id))
         );
 
         emailEnabled = settings.email_enabled !== false &&
