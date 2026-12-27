@@ -78,7 +78,7 @@ try:
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":
-            expected = f"https://richlist.pages.dev/{profile['slug']}.html"
+            expected = f"https://richlist.pages.dev/{profile['slug']}"
             if expected not in sitemap_locs:
                 report(f"Published profile {profile['slug']} is missing from sitemap.xml")
 except Exception as exc:
