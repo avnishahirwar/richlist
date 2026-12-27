@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   getCurrentPersonalAssets,
+  getReportedCurrentPersonalAssets,
   getArchivedPersonalAssets,
   isReusableAssetImage,
   mergePersonalAssetsFromLocal,
@@ -29,6 +30,58 @@ assert.deepEqual(getCurrentPersonalAssets([verifiedActive,sold,destroyed,reporte
 assert.deepEqual(getArchivedPersonalAssets([verifiedActive,sold,destroyed,reported]).map(x=>x.asset_id), ["jet-02","jet-03"]);
 assert.ok(validatePersonalAsset(missingEvidence).length > 0);
 assert.equal(getCurrentPersonalAssets("not-an-array").length, 0);
+
+const verifiedProperty = {
+  asset_id:"antilia-property",
+  asset_type:"property",
+  property_name:"Antilia",
+  property_type:"mansion",
+  location_region:"Mumbai, Maharashtra, India",
+  architect:"Perkins & Will",
+  developer_or_builder:"Leighton Holdings",
+  land_area_value:48780,
+  land_area_unit:"sq_ft",
+  built_up_area_value:400000,
+  built_up_area_unit:"sq_ft",
+  floor_count:27,
+  relationship:"family_residence",
+  ownership_entity:"Mukesh Ambani family",
+  lifecycle_status:"active",
+  verification_status:"verified",
+  reviewed_at:"2026-12-27",
+  sources:[{title:"Tallest house — Antilia",publisher:"Guinness World Records",url:"https://www.guinnessworldrecords.com/world-records/106348-tallest-house"}],
+  image:{
+    url:"https://upload.wikimedia.org/wikipedia/commons/b/b2/Antilia.JPG",
+    alt:"Antilia residential tower in Mumbai.",
+    credit:"Krupasindhu Muduli / Wikimedia Commons",
+    license:"CC BY-SA 3.0",
+    license_url:"https://creativecommons.org/licenses/by-sa/3.0/",
+    source_url:"https://commons.wikimedia.org/wiki/File:Antilia.JPG"
+  }
+};
+const reportedProperty = {
+  ...verifiedProperty,
+  asset_id:"indian-creek-reported",
+  property_name:"Indian Creek luxury residence",
+  location_region:"Miami-Dade County, Florida, USA",
+  relationship:"family_residence",
+  verification_status:"reported",
+  image:undefined
+};
+const transferredProperty = {
+  ...verifiedProperty,
+  asset_id:"transferred-property",
+  lifecycle_status:"transferred",
+  event_date:"2026-01-01"
+};
+assert.deepEqual(validatePersonalAsset(verifiedProperty),[]);
+assert.deepEqual(getCurrentPersonalAssets([verifiedProperty,reportedProperty,transferredProperty]).map(x=>x.asset_id),["antilia-property"]);
+assert.deepEqual(getReportedCurrentPersonalAssets([verifiedProperty,reportedProperty]).map(x=>x.asset_id),["indian-creek-reported"]);
+assert.deepEqual(getArchivedPersonalAssets([verifiedProperty,transferredProperty]).map(x=>x.asset_id),["transferred-property"]);
+assert.ok(validatePersonalAsset({...verifiedProperty,address:"private street address"}).some(x=>x.includes("Sensitive location/security field")));
+assert.ok(validatePersonalAsset({...verifiedProperty,location_region:""}).some(x=>x.includes("public city/region")));
+assert.ok(validatePersonalAsset({...verifiedProperty,property_type:"unknown"}).some(x=>x.includes("property_type")));
+assert.ok(validatePersonalAsset({...verifiedProperty,image:{url:"https://example.com/image.jpg"}}).some(x=>x.includes("Image")));
 
 const apiProfile = {slug:"mark-zuckerberg",name:"Mark Zuckerberg",rank_global_2026:3};
 const localProfile = {slug:"mark-zuckerberg",personal_assets:[verifiedActive]};

@@ -528,8 +528,6 @@
         "required": [
           "asset_id",
           "asset_type",
-          "manufacturer",
-          "model",
           "relationship",
           "lifecycle_status",
           "verification_status",
@@ -551,7 +549,8 @@
               "helicopter",
               "yacht",
               "cruise_ship",
-              "other_vessel"
+              "other_vessel",
+              "property"
             ]
           },
           "public_name": {
@@ -573,6 +572,8 @@
             "enum": [
               "personal_ownership",
               "beneficial_ownership",
+              "family_owned",
+              "family_residence",
               "company_owned",
               "leased",
               "chartered",
@@ -600,7 +601,9 @@
             "enum": [
               "active",
               "sold",
+              "transferred",
               "destroyed",
+              "demolished",
               "written_off",
               "scrapped",
               "unknown"
@@ -711,8 +714,128 @@
                 "format": "uri"
               }
             }
+          },
+          "property_name": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "property_type": {
+            "type": "string",
+            "enum": [
+              "mansion",
+              "estate",
+              "villa",
+              "penthouse",
+              "ranch",
+              "castle",
+              "luxury_residence",
+              "residential_compound"
+            ]
+          },
+          "location_region": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180,
+            "description": "Broad public city/region/country only. Do not use street address, building number, postcode, coordinates or exact parcel location."
+          },
+          "architect": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "developer_or_builder": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "land_area_value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "land_area_unit": {
+            "type": "string",
+            "enum": [
+              "sq_ft",
+              "sq_m",
+              "acre",
+              "hectare"
+            ]
+          },
+          "built_up_area_value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "built_up_area_unit": {
+            "type": "string",
+            "enum": [
+              "sq_ft",
+              "sq_m"
+            ]
+          },
+          "floor_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bedroom_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bathroom_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "purchase_price_display": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "Publicly reported transaction amount only; not a current market valuation."
           }
-        }
+        },
+        "description": "Source-reviewed aircraft, vessels and luxury real-estate assets associated with a person. Clearly distinguish personal ownership, family ownership/residence, company ownership, beneficial ownership, leases, charters and use-only associations. Properties include a public property name/type and only a broad public region—never street addresses, coordinates, live locations or security details. Only verified active assets are shown in the verified current group; source-backed but unconfirmed records are shown separately as reported. Sold, transferred, destroyed, demolished, written-off or scrapped assets are excluded from the current group and retained in the record history.",
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "asset_type": {
+                  "const": "property"
+                }
+              },
+              "required": [
+                "asset_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "property_name",
+                "property_type",
+                "location_region"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "asset_type": {
+                  "enum": [
+                    "private_jet",
+                    "business_aircraft",
+                    "helicopter",
+                    "yacht",
+                    "cruise_ship",
+                    "other_vessel"
+                  ]
+                }
+              },
+              "required": [
+                "asset_type"
+              ]
+            },
+            "then": {
+              "required": [
+                "manufacturer",
+                "model"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": false
       }
     }
   }

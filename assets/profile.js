@@ -568,20 +568,27 @@
     if (!anchor || !Array.isArray(profile.personal_assets)) return;
 
     try {
-      const { getCurrentPersonalAssets, isReusableAssetImage } = await import("/assets/personal-assets.js");
-      const assets = getCurrentPersonalAssets(profile.personal_assets);
-      if (!assets.length) return;
+      const {
+        getCurrentPersonalAssets,
+        getReportedCurrentPersonalAssets,
+        isPropertyAsset,
+        isReusableAssetImage
+      } = await import("/assets/personal-assets.js");
+      const verifiedAssets = getCurrentPersonalAssets(profile.personal_assets);
+      const reportedAssets = getReportedCurrentPersonalAssets(profile.personal_assets);
+      if (!verifiedAssets.length && !reportedAssets.length) return;
 
       const section = make("section", "profile-detail-section personal-assets-section");
       section.append(make("h2", "detail-heading",
-        locale === "hi" ? "निजी विमान एवं लग्ज़री वेसल" : "Private aircraft & luxury vessels"));
+        locale === "hi"
+          ? "विमान, यॉट, मैनशन एवं लग्ज़री प्रॉपर्टीज़"
+          : "Aircraft, yachts, mansions & luxury properties"));
       section.append(make("p", "profile-meta",
         locale === "hi"
-          ? "केवल सार्वजनिक स्रोतों से पुष्ट वर्तमान स्वामित्व या उपयोग-संबंध दिखाए जाते हैं।"
-          : "Only current asset relationships confirmed by public evidence are shown."));
-      const grid = make("div", "personal-assets-grid");
+          ? "सार्वजनिक स्रोतों से पुष्ट संपत्ति और उपयोग-संबंध दिखाए जाते हैं। निजी पते, लाइव लोकेशन और सुरक्षा से जुड़ी जानकारी प्रकाशित नहीं की जाती।"
+          : "Publicly sourced asset and use relationships are shown. Private street addresses, live locations and security-sensitive details are not published."));
 
-      const labels = {
+      const assetLabels = {
         private_jet: locale === "hi" ? "प्राइवेट जेट" : "Private jet",
         business_aircraft: locale === "hi" ? "बिज़नेस एयरक्राफ्ट" : "Business aircraft",
         helicopter: locale === "hi" ? "हेलीकॉप्टर" : "Helicopter",
@@ -589,76 +596,145 @@
         cruise_ship: locale === "hi" ? "क्रूज़ वेसल" : "Cruise vessel",
         other_vessel: locale === "hi" ? "अन्य वेसल" : "Other vessel"
       };
+      const propertyLabels = {
+        mansion: locale === "hi" ? "मैनशन" : "Mansion",
+        estate: locale === "hi" ? "एस्टेट" : "Estate",
+        villa: locale === "hi" ? "विला" : "Villa",
+        penthouse: locale === "hi" ? "पेंटहाउस" : "Penthouse",
+        ranch: locale === "hi" ? "रैंच / कंट्री एस्टेट" : "Ranch / country estate",
+        castle: locale === "hi" ? "कैसल" : "Castle",
+        luxury_residence: locale === "hi" ? "लग्ज़री रेज़िडेंस" : "Luxury residence",
+        residential_compound: locale === "hi" ? "रेज़िडेंशियल कंपाउंड" : "Residential compound"
+      };
       const relationships = {
         personal_ownership: locale === "hi" ? "व्यक्तिगत स्वामित्व" : "Personally owned",
-        beneficial_ownership: locale === "hi" ? "लाभकारी स्वामित्व पुष्ट" : "Beneficial ownership confirmed",
+        beneficial_ownership: locale === "hi" ? "लाभकारी स्वामित्व रिपोर्टेड" : "Reported beneficial ownership",
+        family_owned: locale === "hi" ? "परिवार के स्वामित्व में" : "Family owned",
+        family_residence: locale === "hi" ? "परिवार का सार्वजनिक रूप से दर्ज निवास; कानूनी टाइटल अलग से पुष्ट नहीं" : "Publicly documented family residence; legal title not independently confirmed",
         company_owned: locale === "hi" ? "संबद्ध कंपनी के स्वामित्व में" : "Owned by an associated company",
         leased: locale === "hi" ? "लीज़ पर" : "Leased",
         chartered: locale === "hi" ? "चार्टर पर" : "Chartered",
         associated_use_only: locale === "hi" ? "उपयोग-संबंध पुष्ट; स्वामित्व नहीं" : "Use confirmed; ownership not established"
       };
 
-      assets.forEach(asset => {
-        const card = make("article", "personal-asset-card");
-        if (isReusableAssetImage(asset.image)) {
-          const image = document.createElement("img");
-          image.className = "personal-asset-image";
-          image.src = safeHttps(asset.image.url);
-          image.alt = asset.image.alt || [asset.manufacturer, asset.model].filter(Boolean).join(" ");
-          image.loading = "lazy";
-          image.decoding = "async";
-          image.referrerPolicy = "no-referrer";
-          card.append(image);
-          const credit = make("p", "personal-asset-credit",
-            (asset.image.credit || "") + " · " + (asset.image.license || ""));
-          const source = safeHttps(asset.image.source_url);
-          if (source) {
-            const link = make("a", "text-link", locale === "hi" ? "इमेज स्रोत" : "Image source");
-            link.href = source;
+      const addGroup = (title, assets, isReported = false) => {
+        if (!assets.length) return;
+        const group = make("div", isReported ? "personal-assets-group personal-assets-reported" : "personal-assets-group");
+        group.append(make("h3", "personal-assets-group-title", title));
+        if (isReported) {
+          group.append(make("p", "personal-assets-verification-note",
+            locale === "hi"
+              ? "इन संपत्तियों की खरीद/संबद्धता प्रतिष्ठित सार्वजनिक रिपोर्टों में दर्ज है, लेकिन लाभकारी मालिकाना हक या कानूनी टाइटल स्वतंत्र रूप से पुष्ट नहीं है।"
+              : "These properties appear in reputable public reporting, but beneficial ownership or legal title has not been independently confirmed."));
+        }
+        const grid = make("div", "personal-assets-grid");
+
+        assets.forEach(asset => {
+          const isProperty = isPropertyAsset(asset);
+          const card = make("article", isProperty ? "personal-asset-card property-asset-card" : "personal-asset-card");
+
+          if (isReusableAssetImage(asset.image)) {
+            const image = document.createElement("img");
+            image.className = "personal-asset-image";
+            image.src = safeHttps(asset.image.url);
+            image.alt = asset.image.alt || [asset.property_name, asset.manufacturer, asset.model].filter(Boolean).join(" ");
+            image.loading = "lazy";
+            image.decoding = "async";
+            image.referrerPolicy = "no-referrer";
+            card.append(image);
+            const credit = make("p", "personal-asset-credit",
+              (asset.image.credit || "") + " · " + (asset.image.license || ""));
+            const source = safeHttps(asset.image.source_url);
+            if (source) {
+              const link = make("a", "text-link", locale === "hi" ? "इमेज स्रोत" : "Image source");
+              link.href = source;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer nofollow";
+              credit.append(document.createTextNode(" · "), link);
+            }
+            const licenceUrl = safeHttps(asset.image.license_url);
+            if (licenceUrl) {
+              const licence = make("a", "text-link", locale === "hi" ? "लाइसेंस" : "Licence");
+              licence.href = licenceUrl;
+              licence.target = "_blank";
+              licence.rel = "noopener noreferrer nofollow";
+              credit.append(document.createTextNode(" · "), licence);
+            }
+            card.append(credit);
+          }
+
+          const title = isProperty
+            ? (asset.public_name || asset.property_name || (locale === "hi" ? "प्रॉपर्टी" : "Property"))
+            : [asset.public_name, asset.manufacturer, asset.model].filter(Boolean).join(" · ");
+          card.append(make("h3", "personal-asset-title", title));
+          card.append(make("p", "personal-asset-type",
+            isProperty
+              ? (propertyLabels[asset.property_type] || (locale === "hi" ? "प्रॉपर्टी" : "Property"))
+              : (assetLabels[asset.asset_type] || (locale === "hi" ? "एयरक्राफ्ट / वेसल" : "Aircraft / vessel"))));
+          card.append(make("p", "personal-asset-relation",
+            relationships[asset.relationship] || (locale === "hi" ? "सार्वजनिक स्रोतों में दर्ज संबंध" : "Publicly documented relationship")));
+
+          if (isReported) {
+            card.append(make("p", "personal-asset-verification-note",
+              locale === "hi" ? "स्थिति: रिपोर्टेड — स्वतंत्र पुष्टि शेष" : "Status: Reported — independent verification pending"));
+          }
+
+          const addFact = (label, value) => {
+            if (value === undefined || value === null || value === "") return;
+            card.append(make("p", "profile-meta", label + ": " + value));
+          };
+
+          if (isProperty) {
+            addFact(locale === "hi" ? "क्षेत्र" : "Public region", asset.location_region);
+            addFact(locale === "hi" ? "आर्किटेक्ट" : "Architect", asset.architect);
+            addFact(locale === "hi" ? "डेवलपर / निर्माता" : "Developer / builder", asset.developer_or_builder);
+            if (asset.land_area_value) addFact(locale === "hi" ? "भूमि क्षेत्र" : "Land area", asset.land_area_value.toLocaleString() + " " + (asset.land_area_unit || ""));
+            if (asset.built_up_area_value) addFact(locale === "hi" ? "निर्मित क्षेत्र" : "Built-up area", asset.built_up_area_value.toLocaleString() + " " + (asset.built_up_area_unit || ""));
+            addFact(locale === "hi" ? "मंज़िलें" : "Floors", asset.floor_count);
+            addFact(locale === "hi" ? "बेडरूम" : "Bedrooms", asset.bedroom_count);
+            addFact(locale === "hi" ? "बाथरूम" : "Bathrooms", asset.bathroom_count);
+            addFact(locale === "hi" ? "रिपोर्टेड खरीद मूल्य" : "Reported purchase price", asset.purchase_price_display);
+          } else {
+            addFact(locale === "hi" ? "स्वामित्व इकाई" : "Ownership entity", asset.ownership_entity);
+            addFact(locale === "hi" ? "प्राप्ति तारीख" : "Acquired", asset.acquired_date);
+          }
+
+          if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
+          if (asset.ownership_basis) card.append(make("p", "personal-asset-description", asset.ownership_basis));
+
+          const evidenceList = make("ul", "personal-asset-sources");
+          asset.sources.forEach(source => {
+            const href = safeHttps(source.url);
+            if (!href) return;
+            const item = make("li", "");
+            const link = make("a", "text-link", source.title || source.publisher || (locale === "hi" ? "स्रोत" : "Source"));
+            link.href = href;
             link.target = "_blank";
             link.rel = "noopener noreferrer nofollow";
-            credit.append(document.createTextNode(" · "), link);
-          }
-          card.append(credit);
-        }
-
-        const heading = make("h3", "personal-asset-title",
-          [asset.public_name, asset.manufacturer, asset.model].filter(Boolean).join(" · "));
-        card.append(heading);
-        card.append(make("p", "personal-asset-type", labels[asset.asset_type] || (locale === "hi" ? "वेसल / एयरक्राफ्ट" : "Aircraft / vessel")));
-        card.append(make("p", "personal-asset-relation",
-          relationships[asset.relationship] || (locale === "hi" ? "सार्वजनिक स्रोतों से संबंध पुष्ट" : "Publicly documented relationship")));
-        if (asset.ownership_entity) {
-          card.append(make("p", "profile-meta",
-            (locale === "hi" ? "स्वामित्व इकाई: " : "Ownership entity: ") + asset.ownership_entity));
-        }
-        if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
-        if (asset.acquired_date) {
-          card.append(make("p", "profile-meta",
-            (locale === "hi" ? "पुष्ट तारीख: " : "Confirmed from: ") + asset.acquired_date));
-        }
-        const evidenceList = make("ul", "personal-asset-sources");
-        asset.sources.forEach(source => {
-          const href = safeHttps(source.url);
-          if (!href) return;
-          const item = make("li", "");
-          const link = make("a", "text-link", source.title || source.publisher || (locale === "hi" ? "स्रोत" : "Source"));
-          link.href = href;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer nofollow";
-          item.append(link);
-          const meta = [source.publisher, source.published_date, source.accessed_date].filter(Boolean).join(" · ");
-          if (meta) item.append(document.createTextNode(" · " + meta));
-          evidenceList.append(item);
+            item.append(link);
+            const meta = [source.publisher, source.published_date, source.accessed_date].filter(Boolean).join(" · ");
+            if (meta) item.append(document.createTextNode(" · " + meta));
+            evidenceList.append(item);
+          });
+          if (evidenceList.childElementCount) card.append(evidenceList);
+          grid.append(card);
         });
-        if (evidenceList.childElementCount) card.append(evidenceList);
-        grid.append(card);
-      });
 
-      if (grid.childElementCount) {
-        section.append(grid);
-        anchor.parentNode.insertBefore(section, anchor);
-      }
+        group.append(grid);
+        section.append(group);
+      };
+
+      addGroup(
+        locale === "hi" ? "वर्तमान — स्रोतों से सत्यापित संपत्तियाँ" : "Current — source-verified assets",
+        verifiedAssets
+      );
+      addGroup(
+        locale === "hi" ? "सार्वजनिक रिपोर्टेड प्रॉपर्टीज़ — स्वतंत्र पुष्टि शेष" : "Reported properties — independent verification pending",
+        reportedAssets,
+        true
+      );
+
+      if (section.childElementCount) anchor.parentNode.insertBefore(section, anchor);
     } catch {
       // Keep the rest of the public profile available if the optional asset module fails.
     }

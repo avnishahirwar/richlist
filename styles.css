@@ -482,3 +482,12 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .personal-asset-type,.personal-asset-relation { margin:6px 0; color:var(--muted); font-size:13px; }
 .personal-asset-description { margin:8px 0; line-height:1.55; }
 .personal-asset-sources { margin:12px 0 0; padding-left:18px; font-size:13px; line-height:1.7; overflow-wrap:anywhere; }
+
+
+/* Publicly sourced luxury real-estate assets; exact residential addresses are never rendered. */
+.personal-asset-card.property-asset-card{background:linear-gradient(180deg,rgba(217,182,110,.055),rgba(255,255,255,.02))}
+.personal-asset-card.property-asset-card .personal-asset-title{font-size:21px}
+.personal-assets-reported{margin-top:24px;padding-top:16px;border-top:1px solid var(--border,rgba(255,255,255,.12))}
+.personal-assets-verification-note{margin:8px 0 12px;color:var(--muted,#aab3bd);font-size:10px;line-height:1.65}
+.property-asset-card .personal-asset-sources{margin-top:12px}
+@media(max-width:560px){.personal-asset-card.property-asset-card .personal-asset-title{font-size:19px}}

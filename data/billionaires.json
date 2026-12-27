@@ -288,6 +288,73 @@
           "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
           "source_url": "https://commons.wikimedia.org/wiki/File:Koru_Superyacht.jpg"
         }
+      },
+      {
+        "asset_id": "jack-warner-estate-beverly-hills",
+        "asset_type": "property",
+        "property_name": "Jack Warner Estate",
+        "property_type": "estate",
+        "location_region": "Beverly Hills, California, USA",
+        "architect": "Roland Coate",
+        "land_area_value": 10,
+        "land_area_unit": "acre",
+        "built_up_area_value": 13600,
+        "built_up_area_unit": "sq_ft",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Jeff Bezos",
+        "ownership_basis": "Architectural Digest's 2 May 2026 property review states Bezos purchased the historic estate in 2020 and still owns it. The public reporting describes the property but does not disclose a street address here.",
+        "description": "Historic Georgian-style estate designed in 1923 for Warner Bros. founder Harry Warner. The main residence is reported at approximately 13,600 sq ft, with guesthouses, gardens, tennis court and golf course. No image is displayed because a suitable reuse licence was not confirmed.",
+        "purchase_price_display": "USD 165 million (reported 2020 transaction)",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Jeff Bezos’s Houses: Unpacking the Multibillionaire’s More Than $700 Million Property Portfolio",
+            "publisher": "Architectural Digest",
+            "url": "https://www.architecturaldigest.com/story/jeff-bezos-homes-property-portfolio",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2026-05-02"
+          },
+          {
+            "title": "Jeff Bezos Buys David Geffen’s Historic Beverly Hills Mansion for a Record $165 Million",
+            "publisher": "Architectural Digest",
+            "url": "https://www.architecturaldigest.com/story/jeff-bezos-buys-jack-warner-estate-beverly-hills",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2020-02-13"
+          }
+        ]
+      },
+      {
+        "asset_id": "la-perouse-bay-maui-compound",
+        "asset_type": "property",
+        "property_name": "La Perouse Bay Compound",
+        "property_type": "luxury_residence",
+        "location_region": "South Maui, Hawaii, USA",
+        "land_area_value": 14,
+        "land_area_unit": "acre",
+        "built_up_area_value": 4500,
+        "built_up_area_unit": "sq_ft",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Holding company associated with Jeff Bezos",
+        "ownership_basis": "Architectural Digest reports Bezos acquired the holding company that owns the land, rather than buying the land directly. The property association is publicly reported; the underlying title is held through the company.",
+        "description": "A coastal compound with a reported 4,500 sq ft main house, two guesthouses and additional amenities. Exact address, beach access details and security-sensitive site information are omitted.",
+        "purchase_price_display": "USD 78 million (estimated 2020 purchase value reported by media)",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Jeff Bezos’s Houses: Unpacking the Multibillionaire’s More Than $700 Million Property Portfolio",
+            "publisher": "Architectural Digest",
+            "url": "https://www.architecturaldigest.com/story/jeff-bezos-homes-property-portfolio",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2026-05-02"
+          }
+        ]
       }
     ]
   },
@@ -439,6 +506,86 @@
           }
         ],
         "image": null
+      },
+      {
+        "asset_id": "indian-creek-mansion-reported",
+        "asset_type": "property",
+        "property_name": "Indian Creek waterfront mansion",
+        "property_type": "mansion",
+        "location_region": "Indian Creek Island, Miami-Dade County, Florida, USA",
+        "bedroom_count": 9,
+        "bathroom_count": 11,
+        "relationship": "family_residence",
+        "ownership_entity": "A land trust is named in county property records; media reports associate the purchase with Mark Zuckerberg and Priscilla Chan.",
+        "ownership_basis": "Fortune's 31 October 2026 report says the couple reportedly acquired the mansion for USD 170 million, while the cited county property record names a land trust. The beneficial owners are therefore shown as reported, not as conclusively verified title holders.",
+        "description": "A waterfront mansion reported as a 2026 purchase, with nine bedrooms and eleven full bathrooms. Property records identify a land trust; the personal/family association remains in the reported category pending independent beneficial-ownership confirmation.",
+        "purchase_price_display": "USD 170 million (reported 2026 transaction)",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Mark Zuckerberg’s $170 million Miami mansion is just one piece of his sprawling real estate empire",
+            "publisher": "Fortune",
+            "url": "https://fortune.com/article/mark-zuckerberg-meta-ceo-real-estate-portfolio-tech-billionaires-jeff-bezos-indian-creek-island-miami/",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2026-10-31"
+          }
+        ]
+      },
+      {
+        "asset_id": "koolau-ranch-kauai-reported",
+        "asset_type": "property",
+        "property_name": "Koʻolau Ranch",
+        "property_type": "ranch",
+        "location_region": "Kauaʻi, Hawaii, USA",
+        "land_area_value": 2300,
+        "land_area_unit": "acre",
+        "relationship": "family_owned",
+        "ownership_entity": "Mark Zuckerberg and Priscilla Chan (as reported)",
+        "ownership_basis": "Fortune's 31 October 2026 property profile reports the family's Kauaʻi holdings at more than 2,300 acres after additional acquisitions. No exact parcel details or addresses are published in this RICHLIST record.",
+        "description": "A large ranch and residential estate reported to include multiple residential structures. Land area is an approximate combined holding reported by media, not a cadastral survey.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Mark Zuckerberg’s $170 million Miami mansion is just one piece of his sprawling real estate empire",
+            "publisher": "Fortune",
+            "url": "https://fortune.com/article/mark-zuckerberg-meta-ceo-real-estate-portfolio-tech-billionaires-jeff-bezos-indian-creek-island-miami/",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2026-10-31"
+          }
+        ]
+      },
+      {
+        "asset_id": "strancally-castle-estate-reported",
+        "asset_type": "property",
+        "property_name": "Strancally Castle Estate",
+        "property_type": "castle",
+        "location_region": "County Waterford, Ireland",
+        "land_area_value": 440,
+        "land_area_unit": "acre",
+        "relationship": "family_owned",
+        "ownership_entity": "Mark Zuckerberg and Priscilla Chan (as reported)",
+        "ownership_basis": "Fortune's 31 October 2026 report describes the August 2026 purchase as a reported acquisition by the couple. This entry is marked reported because independent title/beneficial ownership has not been established in the reviewed source.",
+        "description": "A reported 440-acre estate containing a historic castle described as approximately 196 years old.",
+        "purchase_price_display": "EUR 51.17 million (reported August 2026 purchase)",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Mark Zuckerberg’s $170 million Miami mansion is just one piece of his sprawling real estate empire",
+            "publisher": "Fortune",
+            "url": "https://fortune.com/article/mark-zuckerberg-meta-ceo-real-estate-portfolio-tech-billionaires-jeff-bezos-indian-creek-island-miami/",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting",
+            "published_date": "2026-10-31"
+          }
+        ]
       }
     ]
   },
@@ -1075,6 +1222,59 @@
           "license": "CC BY 2.0",
           "license_url": "https://creativecommons.org/licenses/by/2.0/",
           "source_url": "https://commons.wikimedia.org/wiki/File:Boeing,_N7379E,_Boeing_737-9_MAX.jpg"
+        }
+      },
+      {
+        "asset_id": "antilia-mumbai-residence",
+        "asset_type": "property",
+        "property_name": "Antilia",
+        "property_type": "mansion",
+        "location_region": "Mumbai, Maharashtra, India",
+        "architect": "Perkins & Will",
+        "developer_or_builder": "Leighton Holdings",
+        "land_area_value": 48780,
+        "land_area_unit": "sq_ft",
+        "built_up_area_value": 400000,
+        "built_up_area_unit": "sq_ft",
+        "floor_count": 27,
+        "relationship": "family_residence",
+        "ownership_entity": "Mukesh Ambani family",
+        "ownership_basis": "Guinness World Records identifies Antilia as Mukesh Ambani's private residential home. This record describes the publicly documented family residence; it does not assert a separately verified land-title entity.",
+        "description": "A 27-storey private residential tower completed in 2010. The published living floor area is approximately 400,000 sq ft. Street-level address and security details are intentionally not included.",
+        "lifecycle_status": "active",
+        "verification_status": "verified",
+        "reviewed_at": "2026-12-27",
+        "sources": [
+          {
+            "title": "Tallest house — Antilia",
+            "publisher": "Guinness World Records",
+            "url": "https://www.guinnessworldrecords.com/world-records/106348-tallest-house",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "official_record"
+          },
+          {
+            "title": "Inside Mukesh Ambani's home, Antilia",
+            "publisher": "Architectural Digest India",
+            "url": "https://www.architecturaldigest.in/content/mukesh-ambani-antilia-home-mumbai/",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Antilia.JPG — author and image licence",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Antilia.JPG",
+            "accessed_date": "2026-12-27",
+            "evidence_type": "other",
+            "published_date": "2011-12-08"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Antilia.JPG",
+          "alt": "Antilia, the 27-storey residential tower in Mumbai.",
+          "credit": "Krupasindhu Muduli / Wikimedia Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Antilia.JPG"
         }
       }
     ]
