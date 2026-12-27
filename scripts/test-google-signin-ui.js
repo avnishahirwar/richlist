@@ -34,6 +34,8 @@ for (const page of ["account.html", "membership.html"]) {
 
 assert.ok(setup.includes("GOOGLE_CLIENT_ID"), "The owner setup instructions must explain the Cloudflare variable.");
 assert.ok(setup.includes("do not change global defaults"), "The shared Supabase project must remain isolated.");
+assert.ok(setup.includes("custom HTTPS domain that you own"), "Production Google OAuth must use a verified domain owned by the site operator.");
+assert.ok(setup.includes("Google Search Console"), "The setup must require ownership verification for OAuth app domains.");
 assert.ok(setup.includes("no Google client secret is required") || setup.includes("A client secret is not required"), "The direct Google ID-token flow must not ask for a client secret.");
 
 console.log("RICHLIST first-party Google sign-in checks passed.");
