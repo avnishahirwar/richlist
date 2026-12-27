@@ -254,6 +254,173 @@
     });
   }
 
+
+  function profileHistory(profile) {
+    const records = Array.isArray(profile.net_worth_history) ? profile.net_worth_history : [];
+    const valid = records.filter(item =>
+      item && typeof item.as_of === "string" && Number.isFinite(Date.parse(item.as_of)) &&
+      typeof item.value === "number" && Number.isFinite(item.value) && item.value >= 0 &&
+      ["million","billion","trillion"].includes(item.unit) && item.currency &&
+      item.source_name && /^https:\/\//i.test(item.source_url || "")
+    ).sort((a,b)=>Date.parse(a.as_of)-Date.parse(b.as_of));
+    if (!valid.length || !profile.as_of_date) return [];
+    const latest = valid[valid.length-1];
+    if (latest.as_of.slice(0,10) !== profile.as_of_date) return [];
+    return valid.filter(item=>item.currency===latest.currency && item.unit===latest.unit);
+  }
+
+  function profileMoneySymbol(currency) {
+    return ({USD:"$",INR:"₹",EUR:"€",GBP:"£",JPY:"¥",CHF:"CHF "})[currency] || ((currency || "USD") + " ");
+  }
+
+  function profileDelta(value,unit,currency) {
+    let amount = Math.abs(value);
+    if (unit === "trillion") amount *= 1000;
+    if (unit === "million") amount /= 1000;
+    let suffix = "B";
+    if (amount >= 1000) { amount /= 1000; suffix = "T"; }
+    else if (amount < 1) { amount *= 1000; suffix = "M"; }
+    const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+    return sign + profileMoneySymbol(currency) + amount.toLocaleString("en-US",{maximumFractionDigits:2}) + suffix;
+  }
+
+  function profileChanges(history) {
+    if (history.length < 2) return {last:null,yoy:null};
+    const latest = history[history.length-1];
+    const previous = history[history.length-2];
+    const elapsed = Date.parse(latest.as_of)-Date.parse(previous.as_of);
+    const last = elapsed > 0 && elapsed <= 7*86400000
+      ? {value:latest.value-previous.value,unit:latest.unit,currency:latest.currency,reference:previous.as_of}
+      : null;
+    const target = Date.parse(latest.as_of)-365*86400000;
+    const candidates = history.slice(0,-1).map(item=>({item,gap:Math.abs(Date.parse(item.as_of)-target)}));
+    candidates.sort((a,b)=>a.gap-b.gap);
+    const yoy = candidates.length && candidates[0].gap <= 45*86400000
+      ? {value:latest.value-candidates[0].item.value,unit:latest.unit,currency:latest.currency,reference:candidates[0].item.as_of}
+      : null;
+    return {last,yoy};
+  }
+
+  function profileDateLabel(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  }
+
+  function drawWealthChart(svg,records) {
+    svg.replaceChildren();
+    svg.setAttribute("viewBox","0 0 900 260");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label","Verified estimated net worth history chart");
+    const ns = "http://www.w3.org/2000/svg";
+    const values = records.map(item=>item.value);
+    const min = Math.min(...values), max = Math.max(...values);
+    const spread = max-min || Math.max(1,Math.abs(max)*0.01);
+    for (let i=0;i<4;i++) {
+      const y = 24 + i*62;
+      const line = document.createElementNS(ns,"line");
+      line.setAttribute("x1","24"); line.setAttribute("x2","876");
+      line.setAttribute("y1",String(y)); line.setAttribute("y2",String(y));
+      line.setAttribute("class","wealth-chart-gridline");
+      svg.append(line);
+    }
+    const points = values.map((value,index)=>{
+      const x = 30 + index*(840/Math.max(1,values.length-1));
+      const y = 225 - ((value-min)/spread)*185;
+      return x.toFixed(1)+","+y.toFixed(1);
+    }).join(" ");
+    const series = document.createElementNS(ns,"polyline");
+    series.setAttribute("points",points);
+    series.setAttribute("class","wealth-chart-line "+(values[values.length-1]>=values[0]?"is-positive":"is-negative"));
+    svg.append(series);
+    records.forEach((item,index)=>{
+      if (index !== 0 && index !== records.length-1) return;
+      const x = 30 + index*(840/Math.max(1,values.length-1));
+      const y = 225 - ((item.value-min)/spread)*185;
+      const dot = document.createElementNS(ns,"circle");
+      dot.setAttribute("cx",String(x)); dot.setAttribute("cy",String(y));
+      dot.setAttribute("r","5"); dot.setAttribute("class","wealth-chart-point");
+      svg.append(dot);
+    });
+  }
+
+  function renderWealthPanel(profile) {
+    const overview = document.querySelector(".profile-overview");
+    if (!overview || document.getElementById("profile-wealth-history")) return;
+    const history = profileHistory(profile);
+    const changes = profileChanges(history);
+    const panel = make("section","wealth-panel profile-detail-section");
+    panel.id = "profile-wealth-history";
+    const heading = make("div","wealth-panel-heading");
+    heading.append(make("div","eyebrow","WEALTH PERFORMANCE"),make("h2","detail-heading","Net worth movement"));
+    const asOf = make("p","profile-meta","Latest valuation: "+(profile.as_of_date ? profileDateLabel(profile.as_of_date) : "Date unavailable")+(profile.as_of_time ? " · "+profile.as_of_time : ""));
+    heading.append(asOf);
+    panel.append(heading);
+
+    const metrics = make("div","wealth-metrics");
+    const addMetric = (label,value,note,positive) => {
+      const card = make("article","wealth-metric");
+      card.append(make("span","wealth-metric-label",label));
+      card.append(make("strong","wealth-metric-value"+(positive===null?"":positive?" is-positive":" is-negative"),value));
+      card.append(make("small","wealth-metric-note",note));
+      metrics.append(card);
+    };
+    const currency = profile.currency || "USD";
+    addMetric("ESTIMATED NET WORTH",byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
+    addMetric("LAST CHANGE",changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
+      changes.last ? "vs "+profileDateLabel(changes.last.reference) : "Awaiting verified snapshots",
+      changes.last ? changes.last.value>=0 : null);
+    addMetric("YEAR-OVER-YEAR",changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
+      changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
+      changes.yoy ? changes.yoy.value>=0 : null);
+    panel.append(metrics);
+
+    const chartHeader = make("div","wealth-chart-header");
+    chartHeader.append(make("h3","","Historical net worth"));
+    const ranges = make("div","wealth-range-controls");
+    const rangeDefs = [["1D",86400000],["1W",7*86400000],["1M",30*86400000],["1Y",365*86400000],["ALL",null]];
+    const chart = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    chart.classList.add("wealth-chart");
+    const renderRange = duration => {
+      let selected = duration === null ? history : history.filter(item=>Date.parse(item.as_of)>=Date.parse(history[history.length-1].as_of)-duration);
+      if (selected.length < 2) selected = history;
+      drawWealthChart(chart,selected);
+      ranges.querySelectorAll("button").forEach(button=>button.classList.toggle("active",button.dataset.range===(duration===null?"ALL":String(duration))));
+    };
+    rangeDefs.forEach((item,index)=>{
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "wealth-range-button";
+      button.textContent = item[0];
+      button.dataset.range = item[1]===null ? "ALL" : String(item[1]);
+      button.disabled = history.length < 2 || (item[1]!==null && history.filter(point=>Date.parse(point.as_of)>=Date.parse(history[history.length-1].as_of)-item[1]).length<2);
+      button.addEventListener("click",()=>renderRange(item[1]));
+      ranges.append(button);
+    });
+    chartHeader.append(ranges);
+    panel.append(chartHeader);
+
+    const chartFrame = make("div","wealth-chart-frame");
+    if (history.length >= 2) {
+      const hasYearRange = history.filter(point=>Date.parse(point.as_of)>=Date.parse(history[history.length-1].as_of)-365*86400000).length >= 2;
+      renderRange(hasYearRange ? 365*86400000 : null);
+      chartFrame.append(chart);
+      const first = history[0], latest = history[history.length-1];
+      const sourceLink = make("a","wealth-source-link","Data source: "+latest.source_name);
+      sourceLink.href = latest.source_url;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer nofollow";
+      chartFrame.append(sourceLink,make("p","wealth-chart-footnote","Values are sourced estimates. Historical series reflects only the snapshots shown; it is not a share-price index or a forecast."));
+    } else {
+      chartFrame.classList.add("has-no-history");
+      chartFrame.append(make("div","wealth-chart-empty-title",history.length===1?"One verified snapshot recorded":"Historical data not available yet"));
+      chartFrame.append(make("p","wealth-chart-footnote",history.length===1
+        ? "A second timestamped, licensed valuation is required before a trend line or last-change figure can be calculated."
+        : "A verified historical chart will appear after at least two timestamped, licensed net-worth snapshots are available."));
+    }
+    panel.append(chartFrame);
+    overview.insertAdjacentElement("afterend",panel);
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     document.title = profile.name + " — RICHLIST";
@@ -319,6 +486,7 @@
       profile.reviewed_at ? "Reviewed " + profile.reviewed_at : "",
       "Review date pending"
     );
+    renderWealthPanel(profile);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
