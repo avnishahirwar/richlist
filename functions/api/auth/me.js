@@ -2,10 +2,18 @@ import { json, getSessionUser, getMembership, hasPremiumAccess } from "../../_li
 
 export async function onRequestGet({ request, env }) {
   const user = await getSessionUser(request, env);
-  if (!user) return json({ user: null, membership: { active: false, status: "signed_out" } });
+  if (!user) {
+    return json({ user: null, membership: { active: false, status: "signed_out" } });
+  }
+
   const subscription = await getMembership(env.RICHDB, user.id);
   return json({
-    user: { email: user.email, name: user.full_name, avatar: user.avatar_url },
+    user: {
+      email: user.email,
+      name: user.full_name,
+      avatar: user.avatar_url,
+      provider: user.auth_provider || "unknown"
+    },
     membership: {
       active: hasPremiumAccess(subscription),
       status: subscription ? subscription.status : "free",

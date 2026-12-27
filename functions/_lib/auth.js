@@ -129,7 +129,7 @@ export async function getSessionUser(request, env) {
   const tokenHash = await sha256Hex(token);
   const now = Math.floor(Date.now() / 1000);
   const row = await env.RICHDB.prepare(
-    "SELECT u.id, u.email, u.full_name, u.avatar_url FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? LIMIT 1"
+    "SELECT u.id, u.email, u.full_name, u.avatar_url, u.auth_provider FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ? LIMIT 1"
   ).bind(tokenHash, now).first();
   return row || null;
 }

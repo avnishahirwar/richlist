@@ -26,7 +26,29 @@
 </ul>
 <p class="plan-footnote">Premium features are released only after their research and source checks are complete. Access requires an active, paid subscription.</p>
 <div id="membership-message" class="membership-message" role="status">Checking membership configuration…</div>
-<div id="google-signin" class="google-signin"></div>
+<div id="auth-methods" class="auth-methods">
+  <div class="auth-title">Create a free account or sign in</div>
+  <div id="auth-provider-buttons" class="auth-provider-grid"></div>
+  <div class="auth-separator"><span>OR USE EMAIL</span></div>
+  <label class="auth-label" for="auth-email">Email address</label>
+  <input id="auth-email" class="auth-input" type="email" autocomplete="email" placeholder="you@example.com">
+  <label class="auth-label" for="auth-password">Password</label>
+  <input id="auth-password" class="auth-input" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+  <div class="auth-email-actions">
+    <button id="email-password-signin" class="button button-outline" type="button">Sign in</button>
+    <button id="email-signup" class="button button-outline" type="button">Create account</button>
+  </div>
+  <button id="email-magic-link" class="button button-gold full-button" type="button">Send free email sign-in link / OTP</button>
+  <p id="email-delivery-note" class="auth-footnote">Email sign-in setup is being checked.</p>
+  <p class="auth-footnote">SMS login is not enabled because SMS delivery may have per-message charges. Social sign-in services may require separate free developer app registration and OAuth credentials.</p>
+</div>
+<div id="account-details" class="account-details hidden">
+  <div class="account-email" id="account-email"></div>
+  <div class="membership-status" id="membership-status"></div>
+  <div id="account-provider" class="profile-meta"></div>
+  <div id="account-actions" class="account-actions"></div>
+</div>
+<button id="logout-button" class="button button-outline full-button hidden" type="button">Sign out</button>
 <button id="subscribe-button" class="button button-gold full-button" type="button" disabled>Subscribe for ₹999/month</button>
 <a id="premium-link" class="button button-outline full-button hidden" href="./premium.html">Open Premium workspace ↗</a>
 <a id="account-link" class="text-link membership-account-link" href="./account.html">Already subscribed? Manage your account →</a>
@@ -38,6 +60,6 @@
 </div>
 </main>
 <footer class="site-footer"><a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a><div class="footer-links"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./refund-cancellation.html">Refund & cancellation</a><a href="./methodology.html">Methodology</a></div><p>Public research remains accessible without membership. Subscription terms and support contact must be completed before paid launch.</p></footer>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./assets/membership.js" defer></script>
 </body></html>

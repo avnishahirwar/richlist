@@ -1,1 +1,272 @@
-[]
+[
+  {
+    "slug": "gautam-adani",
+    "name": "Gautam Adani",
+    "status": "published",
+    "summary": "Indian entrepreneur and Founder and Chairman of the Adani Group. This profile separates Gautam Adani's public biography from a family-linked wealth estimate reported in a 2026 Indian rich-list release.",
+    "position": "Founder and Chairman",
+    "organization": "Adani Group",
+    "gender": "Male",
+    "date_of_birth": "1962-06-24",
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "College studies were not completed; no awarded degree is stated in the reviewed official biography.",
+        "institution": "No completed degree or institution confirmed",
+        "source_url": "https://connect.adani.com/gsa/"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Founded Adani Exports, the beginning of the Adani Group",
+        "date": "1988",
+        "description": "The group's official history records the business beginning as an Ahmedabad commodities trading company.",
+        "source_url": "https://www.adani.com/about-us/our-journey"
+      },
+      {
+        "title": "Returned to No. 1 in the 2026 Indian rich-list release",
+        "date": "2026-09-30",
+        "description": "The reported $112.7 billion figure refers to Gautam Adani and family; RICHLIST does not present it as his individual liquid wealth.",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Gautam_Adani.jpg",
+      "alt": "Portrait of Gautam Adani",
+      "credit": "Gautam Adani / Wikimedia Commons",
+      "license": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gautam_Adani.jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
+    "estimated_net_worth": "112.7 billion",
+    "wealth_scope": "Family-linked estimate reported for Gautam Adani & family; not an individual-only or liquid-cash figure.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Infrastructure and diversified businesses",
+    "companies": [
+      "Adani Group",
+      "Adani Enterprises",
+      "Adani Ports"
+    ],
+    "rank_india_2026": 1,
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "2026 India rich-list release — valuation date and family-linked estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Gautam Adani — official leadership biography",
+        "publisher": "Adani Group",
+        "url": "https://www.adani.com/about-us/leadership/gautam-adani",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "The Architect of India — official biographical timeline",
+        "publisher": "Adani Group",
+        "url": "https://connect.adani.com/gsa/",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Gautam_Adani.jpg",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Historical October 2025 Indian wealth-list cross-check",
+        "publisher": "Forbes Asia (asset hosted in the Forbes India media library)",
+        "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
+        "published_date": "2025-10",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "mukesh-ambani",
+    "name": "Mukesh Ambani",
+    "status": "published",
+    "summary": "Indian business executive and Chairman and Managing Director of Reliance Industries Limited. The profile uses company disclosures for his professional biography and education, and labels the wealth estimate with its valuation date.",
+    "position": "Chairman and Managing Director",
+    "organization": "Reliance Industries Limited",
+    "gender": "Male",
+    "date_of_birth": "1957-04-19",
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [
+      {
+        "qualification": "Chemical Engineering",
+        "institution": "Institute of Chemical Technology, Mumbai (formerly University Department of Chemical Technology, University of Mumbai)",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      },
+      {
+        "qualification": "MBA studies pursued",
+        "institution": "Stanford University, USA",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Joined the Reliance board",
+        "date": "1977",
+        "description": "Reliance Industries records his appointment to the board on April 1, 1977.",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      },
+      {
+        "title": "Led Reliance's expansion across energy, petrochemicals and refining",
+        "date": "",
+        "description": "The company's official biography describes its backward-integration journey under his leadership.",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg",
+      "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
+      "credit": "World Economic Forum via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mukesh_Ambani.jpg"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Reliance Industries businesses across energy, petrochemicals, retail, telecom and digital services.",
+    "estimated_net_worth": "86.3 billion",
+    "wealth_scope": "Individual entry in the 2026 Indian rich-list release; this remains a third-party estimate, not a personal financial statement.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Diversified conglomerate",
+    "companies": [
+      "Reliance Industries Limited",
+      "Jio Platforms",
+      "Reliance Retail"
+    ],
+    "rank_india_2026": 2,
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "2026 India rich-list release — valuation date and estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Chairman and Managing Director — official biography",
+        "publisher": "Reliance Industries Limited",
+        "url": "https://www.ril.com/about/chairman-managing-director",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Integrated Filing — director date-of-birth disclosure",
+        "publisher": "Reliance Industries Limited",
+        "url": "https://www.ril.com/sites/default/files/2025-07/Integrated-Filing-Governance.pdf",
+        "published_date": "2025-07",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Mukesh_Ambani.jpg",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Historical October 2025 Indian wealth-list cross-check",
+        "publisher": "Forbes Asia (asset hosted in the Forbes India media library)",
+        "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
+        "published_date": "2025-10",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "slug": "savitri-jindal",
+    "name": "Savitri Jindal",
+    "status": "published",
+    "summary": "Indian businesswoman associated with the O.P. Jindal Group and Chairperson Emeritus of JSW Steel. Her reported fortune is a dated wealth-list estimate; her date of birth is not published here because reviewed sources conflict.",
+    "position": "Chairperson Emeritus",
+    "organization": "JSW Group / O.P. Jindal Group",
+    "gender": "Female",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [
+      {
+        "title": "Associated with the leadership of the O.P. Jindal Group",
+        "date": "",
+        "description": "The official JSW and group materials document the Jindal family's business leadership. Further individual achievement claims are being reviewed.",
+        "source_url": "https://group.jsw.in/steel/jsw-steel-board-directors"
+      },
+      {
+        "title": "Ranked among India's leading fortunes in the 2026 list",
+        "date": "2026-09-30",
+        "description": "The reported estimate is dated and should not be interpreted as verified personal cash or income.",
+        "source_url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Savitri_Jindal%2C_2026.png",
+      "alt": "Portrait of Savitri Jindal in 2026",
+      "credit": "Ah507 / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Savitri_Jindal,_2026.png"
+    },
+    "social_profiles": [],
+    "source_of_wealth": "Publicly attributed to business and family holding interests associated with the O.P. Jindal Group.",
+    "estimated_net_worth": "39.8 billion",
+    "wealth_scope": "Published estimate for Savitri Jindal in the 2026 Indian rich-list release; the underlying holdings are linked to a family business group.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
+    "industry": "Steel, energy and industrial businesses",
+    "companies": [
+      "O.P. Jindal Group",
+      "JSW Group",
+      "JSW Steel"
+    ],
+    "rank_india_2026": 3,
+    "reviewed_at": "2026-12-27",
+    "sources": [
+      {
+        "title": "2026 India rich-list release — valuation date and estimate",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Official Board of Directors profile",
+        "publisher": "JSW Steel",
+        "url": "https://group.jsw.in/steel/jsw-steel-board-directors",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Portrait and Creative Commons licence",
+        "publisher": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Savitri_Jindal,_2026.png",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Historical October 2025 Indian wealth-list cross-check",
+        "publisher": "Forbes Asia (asset hosted in the Forbes India media library)",
+        "url": "https://images.forbesindia.com/blog/wp-content/uploads/assets/images/FA1025RLIndiaRankings.pdf",
+        "published_date": "2025-10",
+        "accessed_date": "2026-12-27"
+      }
+    ]
+  }
+]

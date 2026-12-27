@@ -1,65 +1,50 @@
 # RICHLIST
 
-Global billionaire intelligence platform covering people, wealth origins, companies, industries and research across India and the world.
+Global billionaire intelligence platform covering public profiles, wealth origins, companies, industries and research across India and the world.
 
-## Current hosting architecture
-
+## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
-- Live hosting target: Cloudflare Pages project `richlist` at `https://richlist.pages.dev`.
-- Membership database: Cloudflare D1 database `richlist-memberships`, binding name `RICHDB`.
-- Server-side endpoints: Cloudflare Pages Functions under `functions/api/`.
-- Payments: Razorpay Subscriptions. No card or UPI credentials are stored by RICHLIST.
-- Login: Google Identity Services; Google ID tokens are verified on the server.
+- Production hostname: `https://richlist.pages.dev` on Cloudflare Pages.
+- Membership and follow database: Cloudflare D1, binding `RICHDB`.
+- Server-side API: Cloudflare Pages Functions under `functions/api/`.
+- Authentication: Supabase Auth (email/password, passwordless email when custom SMTP is configured, and enabled social OAuth providers).
+- Payments: Razorpay Subscriptions. Card/UPI mandate credentials are not stored by RICHLIST.
 
-GitHub Pages deployment is intentionally disabled because RICHLIST is planned as a paid membership service. Keep GitHub as source control; use Cloudflare Pages for production hosting.
+GitHub Pages deployment is disabled. This is a free-tier-friendly web application with server-side functions and paid membership, so Cloudflare Pages is the production host.
 
-## One subscription plan
+## Authentication
+Available providers are read from the Supabase project's enabled provider configuration. The UI shows only enabled providers as active buttons; the remaining supported options are marked as requiring setup. OAuth providers need their own developer application credentials and redirect configuration. Public email signup and magic links require a custom SMTP sender. SMS authentication is not enabled because third-party SMS delivery may be chargeable.
 
-- Product: RICHLIST Premium.
-- Price: ₹999 INR per month.
-- Billing: Razorpay recurring subscription, cancellation at the end of the paid cycle.
-- No other paid plan is to be added without a new product decision.
-- Access is granted only after the server verifies the Razorpay webhook and an active, unexpired subscription record.
-- Client-side checkout callbacks do not grant access.
+## One paid membership
+- Single plan only: ₹999 INR per month.
+- Razorpay recurring subscription, cancellation requested at the end of the paid cycle.
+- Access requires a server-verified Razorpay webhook and active, unexpired subscription.
+- No other paid plan, annual plan or discount is added without the owner's explicit decision.
+- Checkout remains disabled until Google/Supabase auth, Razorpay plan and secrets, legal disclosures and real Premium modules are complete and tested.
 
-## Pre-launch checklist — payment deliberately disabled
+## Follow / share
+- Users can follow and unfollow a public billionaire profile using a free RICHLIST account.
+- Follower counts are public; the personal list of followed profiles is private to the signed-in user.
+- Profile sharing uses the device share sheet where available, with a copy-link fallback.
 
-The site is not permitted to accept payments until all of these are completed:
+## Profile editorial standard
+Profiles include role, organisation, gender, date of birth, country, public business address, source of wealth, family details, education, achievements, public social links and sources. Gender, religion, DOB and family details must be supported by a reliable public source or self-disclosure. If no reliable information is available, show "Not publicly disclosed" rather than infer. Do not publish private home addresses, personal phone numbers or details of minors. Social profile verification requires evidence and a recent review date.
 
-1. Add Cloudflare Pages environment variables/secrets:
-   - `GOOGLE_CLIENT_ID` (public OAuth client ID)
-   - `RAZORPAY_KEY_ID` (public checkout key ID)
-   - `RAZORPAY_KEY_SECRET` (secret)
-   - `RAZORPAY_PLAN_ID` (the verified monthly INR 999 plan)
-   - `RAZORPAY_WEBHOOK_SECRET` (secret)
-   - `MEMBERSHIP_LAUNCH_ENABLED=true` only at launch
-   - `PREMIUM_FEATURES_LIVE=true` only after real Premium modules exist and have been tested
-2. Create the Razorpay Plan as monthly, interval 1, INR 99900 paise. Verify the plan in test mode first.
-3. Configure Razorpay webhook URL: `https://richlist.pages.dev/api/billing/webhook`.
-4. Subscribe to subscription activation, charge, halt, cancellation, pause, resume and completion events.
-5. Configure Google OAuth with authorized JavaScript origin `https://richlist.pages.dev`.
-6. Replace every bracketed placeholder in Privacy, Terms and Refund/Cancellation pages; confirm operator identity, support and grievance contacts, statutory details and applicable consumer disclosures with qualified counsel.
-7. Complete and test the actual Premium research modules. Never charge while the user receives only "building" placeholders.
-8. Test authorisation, renewal, payment failure, webhook replay/out-of-order delivery, cancellation, expiry, logout and cross-account access using Razorpay Test Mode.
+Only use portrait images with documented permission or a suitable licence. Record credit, licence and source in the data file. Do not use unlicensed editorial photography.
 
-**Never paste Razorpay secrets, OAuth client secrets, passwords or API tokens into GitHub code or Notion.** Add them in Cloudflare Pages > Settings > Variables and Secrets. Keep launch flags off until the checklist is complete.
+## Research source handling
+Public wealth rankings are research leads, not a licence to copy a publisher's compiled list or articles. RICHLIST independently verifies public business facts and estimates, records valuation dates and wealth scope, and avoids replicating third-party list design or proprietary editorial copy. A family-linked wealth estimate is never described as the personal liquid wealth of one family member. Source references are factual attribution, not sponsorship, endorsement or promotion.
 
 ## AdSense strategy
+- Keep original, useful public profiles, company explainers, methodology and wealth stories accessible without membership.
+- Add AdSense only to public editorial pages after approval, publisher ID/ad-unit configuration, consent requirements and content quality are complete.
+- Do not show ads on sign-in, checkout, account or subscriber workspace pages.
+- Do not publish large volumes of thin or copied profile pages. Approval and revenue are not guaranteed.
 
-- Keep original public profiles, rankings methodology, company explainers and wealth stories crawlable without a subscription.
-- Place AdSense only on public editorial pages with substantial original publisher content, after AdSense approval and publisher ID/consent requirements are complete.
-- Do not place ads on the sign-in, checkout, account or Premium workspace pages.
-- The current directory data is empty by design. No billionaire or net-worth claims should be published without source review.
-- AdSense approval or income is not guaranteed.
+## Secrets and free-tier guardrails
+- Store OAuth and payment secrets in Cloudflare Pages environment secrets only.
+- Never place secrets, customer payment credentials or private session tokens in GitHub code or Notion.
+- Keep Cloudflare Pages/Workers/D1 within the current free limits. Do not enable paid upgrades without explicit approval. Razorpay transaction fees may apply.
 
-## Free-tier guardrails
-
-Use Cloudflare Workers/Pages and D1 within their current free quotas. Monitor daily requests, D1 reads/writes and stored data. Do not enable paid upgrades or paid services without the owner explicitly changing the zero-monthly-cost constraint. Razorpay transaction fees may still apply.
-
-## Main directories
-
-- `functions/_lib/` — security/session/payment helpers
-- `functions/api/` — server-side API endpoints
-- `migrations/` — D1 schema
-- `data/` — source-reviewed public research records
-- `assets/` — front-end assets
+## Validation
+Run `npm run check` to validate JavaScript syntax, local asset links, JSON and sitemap.

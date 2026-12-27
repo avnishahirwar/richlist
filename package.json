@@ -1,9 +1,9 @@
 {
   "name": "richlist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check assets/membership.js && node --check app.js && node --check functions/_lib/auth.js && node --check functions/api/config.js && node --check functions/api/auth/google.js && node --check functions/api/auth/me.js && node --check functions/api/auth/logout.js && node --check functions/api/billing/create-subscription.js && node --check functions/api/billing/webhook.js && node --check functions/api/billing/cancel.js && node --check functions/api/premium/overview.js && python scripts/check-site.py"
+    "check": "node --check assets/membership.js && node --check assets/profile.js && node --check app.js && node --check functions/_lib/auth.js && node --check functions/api/config.js && node --check functions/api/auth/google.js && node --check functions/api/auth/supabase.js && node --check functions/api/auth/me.js && node --check functions/api/auth/logout.js && node --check functions/api/follows/index.js && node --check 'functions/api/follows/count/[slug].js' && node --check functions/api/billing/create-subscription.js && node --check functions/api/billing/webhook.js && node --check functions/api/billing/cancel.js && node --check functions/api/premium/overview.js && python scripts/check-site.py"
   }
 }

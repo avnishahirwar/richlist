@@ -2,14 +2,39 @@
   const byId = id => document.getElementById(id);
   const message = byId("membership-message");
   const subscribeButton = byId("subscribe-button");
-  const googleBox = byId("google-signin");
+  const authPanel = byId("auth-methods");
   const accountDetails = byId("account-details");
   const premiumLink = byId("premium-link");
   const logoutButton = byId("logout-button");
+
+  const providers = [
+    ["google", "Google", "G"],
+    ["apple", "Apple", "A"],
+    ["facebook", "Facebook", "f"],
+    ["azure", "Microsoft", "M"],
+    ["linkedin_oidc", "LinkedIn", "in"],
+    ["twitter", "X", "𝕏"],
+    ["github", "GitHub", "GH"],
+    ["discord", "Discord", "D"],
+    ["gitlab", "GitLab", "GL"],
+    ["bitbucket", "Bitbucket", "B"],
+    ["slack", "Slack", "S"],
+    ["spotify", "Spotify", "SP"],
+    ["notion", "Notion", "N"],
+    ["zoom", "Zoom", "Z"],
+    ["twitch", "Twitch", "T"],
+    ["figma", "Figma", "F"],
+    ["kakao", "Kakao", "K"],
+    ["keycloak", "Keycloak", "K"]
+  ];
+
   let config = null;
   let currentUser = null;
   let membership = { active: false };
-  let googleRendered = false;
+  let authClient = null;
+  let lastExchangedToken = "";
+  let authBusy = false;
+  let exchangePromise = null;
 
   const say = (text, isError = false) => {
     if (!message) return;
@@ -22,34 +47,126 @@
       credentials: "same-origin",
       cache: "no-store",
       ...options,
-      headers: { ...(options.headers || {}), ...(options.body ? { "content-type": "application/json" } : {}) }
+      headers: {
+        ...(options.headers || {}),
+        ...(options.body ? { "content-type": "application/json" } : {})
+      }
     });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error || "Request failed.");
     return body;
   }
 
+  function safeNextUrl() {
+    const next = new URLSearchParams(window.location.search).get("next") || "";
+    return next.startsWith("/") && !next.startsWith("//") ? next : "";
+  }
+
+  function afterLogin() {
+    const next = safeNextUrl();
+    if (next) window.location.replace(next);
+  }
+
+  async function exchangeSupabaseSession(accessToken) {
+    if (!accessToken || accessToken === lastExchangedToken) return;
+    if (exchangePromise) return exchangePromise;
+
+    exchangePromise = (async () => {
+      try {
+        await api("/api/auth/supabase", {
+          method: "POST",
+          body: JSON.stringify({ accessToken })
+        });
+        lastExchangedToken = accessToken;
+        await loadStatus();
+        say("You are signed in to RICHLIST.");
+        afterLogin();
+      } catch (error) {
+        say(error.message, true);
+      } finally {
+        exchangePromise = null;
+      }
+    })();
+
+    return exchangePromise;
+  }
+
+  function setAuthControlsDisabled(disabled) {
+    authBusy = disabled;
+    [
+      "auth-email",
+      "auth-password",
+      "email-password-signin",
+      "email-signup",
+      "email-magic-link"
+    ].forEach(id => {
+      const control = byId(id);
+      if (control) control.disabled = disabled;
+    });
+    renderProviderButtons();
+  }
+
+  function renderProviderButtons() {
+    const host = byId("auth-provider-buttons");
+    if (!host) return;
+    host.replaceChildren();
+
+    const enabled = new Set((config?.authProviders || []).map(item => item.id));
+    providers.forEach(([id, label, mark]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "provider-button" + (enabled.has(id) ? "" : " provider-disabled");
+      button.disabled = !enabled.has(id) || !authClient || authBusy;
+      button.setAttribute("aria-label", enabled.has(id) ? "Continue with " + label : label + " sign-in requires setup");
+
+      const icon = document.createElement("span");
+      icon.className = "provider-mark";
+      icon.textContent = mark;
+      const text = document.createElement("span");
+      text.textContent = label + (enabled.has(id) ? "" : " · setup required");
+
+      button.append(icon, text);
+      if (enabled.has(id)) {
+        button.addEventListener("click", () => socialSignIn(id));
+      } else {
+        button.title = "Enable this provider in Supabase Authentication > Sign In / Providers and add its OAuth application credentials.";
+      }
+      host.append(button);
+    });
+  }
+
   function renderAccount(data) {
     currentUser = data.user;
     membership = data.membership || { active: false };
-    if (!googleBox) return;
+
+    if (authPanel) authPanel.classList.toggle("hidden", Boolean(currentUser));
+    if (accountDetails) accountDetails.classList.toggle("hidden", !currentUser);
+    if (logoutButton) logoutButton.classList.toggle("hidden", !currentUser);
+
+    if (subscribeButton) {
+      subscribeButton.disabled = !config || !config.subscriptionEnabled || !currentUser || membership.active;
+    }
+    if (premiumLink) premiumLink.classList.toggle("hidden", !membership.active);
+
     if (currentUser) {
-      googleBox.classList.add("hidden");
-      if (accountDetails) accountDetails.classList.remove("hidden");
-      if (logoutButton) logoutButton.classList.remove("hidden");
-      if (subscribeButton) subscribeButton.disabled = !config || !config.subscriptionEnabled || membership.active;
-      if (premiumLink) premiumLink.classList.toggle("hidden", !membership.active);
       const email = byId("account-email");
       if (email) email.textContent = currentUser.email;
+
       const status = byId("membership-status");
       if (status) {
         if (membership.active) {
-          const expiry = membership.currentEnd ? " · paid through " + new Date(membership.currentEnd * 1000).toLocaleDateString() : "";
+          const expiry = membership.currentEnd
+            ? " · paid through " + new Date(membership.currentEnd * 1000).toLocaleDateString()
+            : "";
           status.textContent = "Premium active" + expiry;
         } else {
           status.textContent = "Free account · no active Premium subscription";
         }
       }
+
+      const providerLabel = byId("account-provider");
+      if (providerLabel) providerLabel.textContent = "Sign-in method: " + (currentUser.provider || "unknown");
+
       const actions = byId("account-actions");
       if (actions) {
         actions.replaceChildren();
@@ -66,6 +183,7 @@
           link.textContent = "View ₹999/month Premium";
           actions.append(link);
         }
+
         if (membership.active && !membership.cancelAtCycleEnd) {
           const cancel = document.createElement("button");
           cancel.className = "button button-outline";
@@ -75,14 +193,10 @@
           actions.append(cancel);
         }
       }
+
+      loadFollowedProfiles();
     } else {
-      if (accountDetails) accountDetails.classList.add("hidden");
-      if (logoutButton) logoutButton.classList.add("hidden");
-      if (googleBox) googleBox.classList.remove("hidden");
-      if (subscribeButton) subscribeButton.disabled = true;
-      if (premiumLink) premiumLink.classList.add("hidden");
-      say("Sign in with Google to manage or start a membership.");
-      renderGoogleButton();
+      renderProviderButtons();
     }
   }
 
@@ -91,43 +205,139 @@
     renderAccount(data);
   }
 
-  function renderGoogleButton() {
-    if (!googleBox || !config || !config.googleClientId || googleRendered) return;
-    const init = () => {
-      if (!window.google || !window.google.accounts || !window.google.accounts.id) return false;
-      googleBox.replaceChildren();
-      window.google.accounts.id.initialize({
-        client_id: config.googleClientId,
-        callback: async response => {
-          try {
-            say("Verifying your Google account…");
-            await api("/api/auth/google", { method: "POST", body: JSON.stringify({ credential: response.credential }) });
-            googleRendered = false;
-            await loadStatus();
-            say("You are signed in.");
-          } catch (error) {
-            say(error.message, true);
-          }
-        },
-        auto_select: false,
-        cancel_on_tap_outside: true
+  function getRedirectUrl() {
+    return window.location.origin + "/account.html" +
+      (safeNextUrl() ? "?next=" + encodeURIComponent(safeNextUrl()) : "");
+  }
+
+  async function socialSignIn(provider) {
+    if (!authClient || authBusy) return;
+    setAuthControlsDisabled(true);
+    say("Connecting securely to " + providers.find(item => item[0] === provider)?.[1] + "…");
+
+    try {
+      const { error } = await authClient.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: getRedirectUrl() }
       });
-      window.google.accounts.id.renderButton(googleBox, {
-        theme: "filled_black",
-        size: "large",
-        shape: "rectangular",
-        text: "signin_with",
-        width: Math.min(320, window.innerWidth - 56)
+      if (error) throw error;
+    } catch (error) {
+      say(error.message || "Social sign-in could not be started.", true);
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function emailSignIn() {
+    if (!authClient || authBusy) return;
+    const email = (byId("auth-email")?.value || "").trim();
+    const password = byId("auth-password")?.value || "";
+    if (!email || !password) return say("Enter your email and password.", true);
+
+    setAuthControlsDisabled(true);
+    try {
+      const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (data.session?.access_token) {
+        await exchangeSupabaseSession(data.session.access_token);
+      } else {
+        say("Sign-in completed. Checking your account status…");
+      }
+    } catch (error) {
+      say(error.message || "Email sign-in failed.", true);
+    } finally {
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function emailSignUp() {
+    if (!authClient || authBusy) return;
+    const email = (byId("auth-email")?.value || "").trim();
+    const password = byId("auth-password")?.value || "";
+
+    if (!config?.signupEnabled) return say("New account registration is currently disabled.", true);
+    if (!email || password.length < 8) {
+      return say("Enter your email and a password with at least 8 characters.", true);
+    }
+    if (config.emailOtpDelivery !== "custom_smtp_configured") {
+      return say("Public email sign-up needs a custom SMTP sender. Use an enabled social sign-in option for now.", true);
+    }
+
+    setAuthControlsDisabled(true);
+    try {
+      const { data, error } = await authClient.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: getRedirectUrl() }
       });
-      googleRendered = true;
-      return true;
-    };
-    if (init()) return;
-    let attempts = 0;
-    const timer = setInterval(() => {
-      attempts++;
-      if (init() || attempts >= 30) clearInterval(timer);
-    }, 250);
+      if (error) throw error;
+
+      if (data.session?.access_token) {
+        await exchangeSupabaseSession(data.session.access_token);
+      } else {
+        say("A confirmation email has been requested. Confirm your address, then sign in.");
+      }
+    } catch (error) {
+      say(error.message || "Account registration failed.", true);
+    } finally {
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function emailMagicLink() {
+    if (!authClient || authBusy) return;
+    const email = (byId("auth-email")?.value || "").trim();
+
+    if (!email) return say("Enter your email address first.", true);
+    if (config.emailOtpDelivery !== "custom_smtp_configured") {
+      return say("Public email sign-in delivery needs a custom SMTP sender. Use an enabled social sign-in option for now.", true);
+    }
+
+    setAuthControlsDisabled(true);
+    try {
+      const { error } = await authClient.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: getRedirectUrl(),
+          shouldCreateUser: true
+        }
+      });
+      if (error) throw error;
+      say("Check your inbox for the secure one-time sign-in link.");
+    } catch (error) {
+      say(error.message || "Email sign-in link could not be sent.", true);
+    } finally {
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function loadFollowedProfiles() {
+    const host = byId("followed-profiles");
+    if (!host || !currentUser) return;
+    try {
+      const [response, recordsResponse] = await Promise.all([
+        api("/api/follows"),
+        fetch("./data/billionaires.json", { cache: "no-store" })
+      ]);
+      const records = recordsResponse.ok ? await recordsResponse.json() : [];
+      const map = new Map(records.map(item => [item.slug, item]));
+
+      host.replaceChildren();
+      const entries = (response.follows || []).map(item => map.get(item.slug)).filter(Boolean);
+      if (!entries.length) {
+        host.append(document.createTextNode("You are not following any published profiles yet."));
+        return;
+      }
+
+      entries.forEach(item => {
+        const link = document.createElement("a");
+        link.className = "followed-profile-link";
+        link.href = "./profile.html?slug=" + encodeURIComponent(item.slug);
+        link.textContent = item.name;
+        host.append(link);
+      });
+    } catch {
+      host.textContent = "Followed profiles could not be loaded.";
+    }
   }
 
   async function loadRazorpayCheckout() {
@@ -142,26 +352,29 @@
   }
 
   async function subscribe() {
-    if (!currentUser) {
-      say("Sign in with Google before subscribing.", true);
-      return;
+    if (!currentUser) return say("Create a free RICHLIST account or sign in before subscribing.", true);
+    if (!config?.subscriptionEnabled) {
+      return say("Premium checkout is not live yet. No payment has been taken.", true);
     }
-    if (!config || !config.subscriptionEnabled) {
-      say("Premium checkout is not live yet. No payment has been taken.", true);
-      return;
-    }
+
     subscribeButton.disabled = true;
     try {
       say("Creating your Razorpay subscription…");
-      const created = await api("/api/billing/create-subscription", { method: "POST", body: "{}" });
+      const created = await api("/api/billing/create-subscription", {
+        method: "POST",
+        body: "{}"
+      });
       await loadRazorpayCheckout();
+
       const checkout = new window.Razorpay({
         key: created.keyId,
         subscription_id: created.subscriptionId,
         name: "RICHLIST",
         description: "RICHLIST Premium — ₹999 per month",
-        image: "",
-        prefill: { email: currentUser.email, name: currentUser.name || "" },
+        prefill: {
+          email: currentUser.email,
+          name: currentUser.name || ""
+        },
         theme: { color: "#d9b66e" },
         modal: {
           ondismiss: () => {
@@ -187,7 +400,7 @@
       try {
         const status = await api("/api/auth/me");
         renderAccount(status);
-        if (status.membership && status.membership.active) {
+        if (status.membership?.active) {
           say("Premium is active. Welcome to RICHLIST.");
           return;
         }
@@ -210,9 +423,11 @@
 
   async function logout() {
     try {
+      if (authClient) await authClient.auth.signOut();
       await api("/api/auth/logout", { method: "POST", body: "{}" });
-      googleRendered = false;
+      lastExchangedToken = "";
       await loadStatus();
+      say("You are signed out.");
     } catch (error) {
       say(error.message, true);
     }
@@ -221,25 +436,85 @@
   async function init() {
     if (subscribeButton) subscribeButton.addEventListener("click", subscribe);
     if (logoutButton) logoutButton.addEventListener("click", logout);
+
+    const emailSignin = byId("email-password-signin");
+    const emailSignup = byId("email-signup");
+    const magicLink = byId("email-magic-link");
+
+    if (emailSignin) emailSignin.addEventListener("click", emailSignIn);
+    if (emailSignup) emailSignup.addEventListener("click", emailSignUp);
+    if (magicLink) magicLink.addEventListener("click", emailMagicLink);
+
     try {
       config = await api("/api/config");
+
+      if (config.supabaseConfigured && window.supabase?.createClient) {
+        authClient = window.supabase.createClient(
+          config.supabaseUrl,
+          config.supabasePublishableKey,
+          {
+            auth: {
+              autoRefreshToken: true,
+              persistSession: true,
+              detectSessionInUrl: true,
+              flowType: "pkce"
+            }
+          }
+        );
+
+        authClient.auth.onAuthStateChange((event, session) => {
+          if (session?.access_token) {
+            Promise.resolve().then(() => exchangeSupabaseSession(session.access_token));
+          } else if (event === "SIGNED_OUT") {
+            lastExchangedToken = "";
+          }
+        });
+
+        const { data, error } = await authClient.auth.getSession();
+        if (error) throw error;
+        if (data.session?.access_token) {
+          await exchangeSupabaseSession(data.session.access_token);
+        }
+      }
+
       await loadStatus();
+
       if (!currentUser) {
-        if (!config.googleClientId) say("Google sign-in is not configured yet. Membership purchase is disabled.");
-        else say("Sign in with Google to continue.");
+        if (!config.supabaseConfigured) {
+          say("Free sign-in is being configured. No payment is needed for a basic RICHLIST account.", true);
+        } else if (!config.authProviders?.length && config.emailOtpDelivery !== "custom_smtp_configured") {
+          say("Sign-in providers need to be enabled in the authentication settings before public registration can start.");
+        } else {
+          say("Choose a free sign-in method to create your account or sign in.");
+        }
       } else if (membership.active) {
         say("Your RICHLIST Premium membership is active.");
-      } else if (!config.subscriptionEnabled) {
-        say("Account ready. Premium checkout will open after Razorpay and Google setup is complete.");
       } else {
-        say("Account ready. Subscribe for ₹999 per month.");
+        say("You are signed in with a free RICHLIST account.");
       }
+
+      const emailSignup = byId("email-signup");
+      const emailMagic = byId("email-magic-link");
+      const emailNote = byId("email-delivery-note");
+
+      if (emailSignup) {
+        emailSignup.disabled = !config.signupEnabled || config.emailOtpDelivery !== "custom_smtp_configured";
+      }
+      if (emailMagic) {
+        emailMagic.disabled = config.emailOtpDelivery !== "custom_smtp_configured";
+      }
+      if (emailNote) {
+        emailNote.textContent = config.emailOtpDelivery === "custom_smtp_configured"
+          ? "Email password and magic-link sign-in are available."
+          : "Public email registration and magic-link delivery need a custom SMTP sender; existing email/password users can still sign in.";
+      }
+
       if (subscribeButton) {
         subscribeButton.disabled = !config.subscriptionEnabled || !currentUser || membership.active;
       }
-      renderGoogleButton();
+      renderProviderButtons();
     } catch (error) {
-      say(error.message, true);
+      say(error.message || "Account setup could not be loaded.", true);
     }
   }
 

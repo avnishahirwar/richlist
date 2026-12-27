@@ -33,29 +33,53 @@ for file in html_files:
         path = parsed.path
         if not path:
             continue
-        target = (file.parent / path).resolve() if not path.startswith("/") else (ROOT / path.lstrip("/")).resolve()
+        target = (file.parent / path).resolve()
         if target.is_dir():
             target = target / "index.html"
         if not target.exists():
             report(f"{file.relative_to(ROOT)} references missing local asset/page: {value}")
 
 try:
-    json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8"))
+    profiles = json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8"))
+    if not isinstance(profiles, list):
+        report("data/billionaires.json must contain an array.")
+    else:
+        slugs = set()
+        for profile in profiles:
+            slug = profile.get("slug")
+            if not slug or slug in slugs:
+                report(f"Missing or duplicate profile slug: {slug}")
+            slugs.add(slug)
+            if profile.get("status") == "published":
+                if not profile.get("name") or not profile.get("sources"):
+                    report(f"Published profile {slug} needs a name and sources.")
+                if profile.get("image"):
+                    image = profile["image"]
+                    if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
+                        report(f"Published profile {slug} has incomplete photo attribution/licence.")
 except Exception as exc:
     report(f"data/billionaires.json is invalid: {exc}")
+
+for json_file in (ROOT / "data/profile-schema.json",):
+    try:
+        json.loads(json_file.read_text(encoding="utf-8"))
+    except Exception as exc:
+        report(f"{json_file.relative_to(ROOT)} is invalid: {exc}")
 
 try:
     ET.parse(ROOT / "sitemap.xml")
 except Exception as exc:
     report(f"sitemap.xml is invalid: {exc}")
 
-for policy in ("privacy.html", "terms.html", "refund-cancellation.html", "contact.html"):
-    path = ROOT / policy
-    if not path.exists():
-        report(f"Required policy/contact page is missing: {policy}")
+for required in (
+    "privacy.html", "terms.html", "refund-cancellation.html", "contact.html",
+    "membership.html", "account.html", "profile.html"
+):
+    if not (ROOT / required).exists():
+        report(f"Required page is missing: {required}")
 
 if ERRORS:
     print("\n".join("ERROR: " + item for item in ERRORS))
     sys.exit(1)
 
-print(f"Site check passed: {len(html_files)} HTML pages, local references, JSON and sitemap are valid.")
+print(f"Site check passed: {len(html_files)} HTML pages, profile records, licences, local links, JSON and sitemap are valid.")
