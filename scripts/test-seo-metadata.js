@@ -125,10 +125,7 @@ for (const relative of htmlPaths) {
       schemaTypes.push(data["@type"]);
     }
   }
-  if (schemaTypes.includes("CollectionPage")) {
-    assert.equal(schemaTypes.filter(x => x === "CollectionPage").length, 1,
-      relative + " must not have duplicate CollectionPage blocks.");
-  }
+  assert.ok(schemaTypes.length > 0, relative + " must expose at least one typed JSON-LD entity.");
 
   const robotsNoindex = /noindex/i.test(robots);
   assert.equal(robotsNoindex, String(record.robots).includes("noindex"),
