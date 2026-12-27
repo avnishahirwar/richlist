@@ -50,7 +50,7 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 39, "The World Top 100 includes thirty-nine profiles with source-reviewed Forbes real-time ranks and estimates.");
+assert.equal(globalTop100.length, 44, "The World Top 100 includes forty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
 assert.equal(indiaTop100.length, 34, "The India Top 100 currently includes thirty-four source-reviewed profiles.");
 
 const newIndiaProfiles = {
@@ -214,11 +214,11 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 39, "Age"],
+  ["global-top-100.html", 44, "Age"],
   ["india-top-100.html", 34, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 39, "आयु"],
+  ["hi/global-top-100.html", 44, "आयु"],
   ["hi/india-top-100.html", 34, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
@@ -282,4 +282,33 @@ for (const [age, label] of expandedWorldAgeChecks) {
   assert.ok(globalHtml.includes(label), "English World list must display " + label + ".");
   assert.ok(globalHtmlHi.includes('data-age="' + age + '"'), "Hindi World list must expose age " + age + ".");
   assert.ok(globalHtmlHi.includes(age + " वर्ष"), "Hindi World list must display " + age + " वर्ष.");
+}
+
+
+const verifiedWorldBatchTwo = {
+  "liang-wenfeng": [31, 59.2, 41, "Male"],
+  "dieter-schwarz": [32, 58.7, 87, "Male"],
+  "giovanni-ferrero": [42, 44.2, 62, "Male"],
+  "abigail-johnson": [45, 41.6, 65, "Female"],
+  "stephen-schwarzman": [47, 41.4, 79, "Male"]
+};
+for (const [slug, [rank, wealth, age, gender]] of Object.entries(verifiedWorldBatchTwo)) {
+  const profile = published.find(item => item.slug === slug);
+  assert.ok(profile, slug + " profile must be published.");
+  assert.equal(profile.rank_global_2026, rank);
+  assert.equal(profile.wealth_estimate_value, wealth);
+  assert.equal(profile.reported_age, age);
+  assert.equal(profile.gender, gender);
+  assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
+  assert.ok(profile.sources.some(source => source.source_type === "reported_age"));
+  for (const path of [slug + ".html", "hi/" + slug + ".html"]) {
+    assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " bilingual route must exist.");
+  }
+}
+const batchTwoAgeChecks = [[41,"41 years"],[87,"87 years"],[62,"62 years"],[65,"65 years"],[79,"79 years"]];
+for (const [age, label] of batchTwoAgeChecks) {
+  assert.ok(globalHtml.includes('data-age="' + age + '"'), "World directory must expose age " + age + ".");
+  assert.ok(globalHtml.includes(label), "World directory must display " + label + ".");
+  assert.ok(globalHtmlHi.includes('data-age="' + age + '"'), "Hindi World directory must expose age " + age + ".");
+  assert.ok(globalHtmlHi.includes(age + " वर्ष"), "Hindi World directory must display " + age + " वर्ष.");
 }
