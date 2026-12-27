@@ -1,6 +1,6 @@
 # RICHLIST
 
-Global billionaire intelligence platform covering public profiles, wealth origins, companies, industries and research across India and the world. The public directory contains 17 published profiles: five global and twelve India-focused.
+Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 27 published profiles.
 
 ## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
@@ -26,6 +26,13 @@ The source-linked Billionaire Comparison Lab (2–4 profiles), extended research
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
 - Checkout remains OFF until Razorpay plan/API/webhook credentials, real Premium modules and legal/business disclosures are complete.
 
+## Regional rankings and free comparison
+- Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
+- Each reviewed person has an individual profile in English and Hindi. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld.
+- Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
+- The list target is 100 per directory. Show actual reviewed coverage clearly and do not invent profiles or rank positions to fill gaps.
+- Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass.
+
 ## Follow / share
 - Signed-in free users can follow/unfollow public profiles.
 - Follower counts are public; each account's own followed list is private.
@@ -37,7 +44,7 @@ Profiles include role, organisation, gender, DOB where reliably sourced, country
 Portraits require a suitable licence or documented permission. Record credit, licence and source in the data file.
 
 ## SEO and source handling
-The public directory currently contains five global-ranked and three India-ranked profiles. Those ranking scopes remain separate; the website does not present India-list ranks as global ranks. The global wealth snapshot added on 27 December 2026 is dated 05:20 EST, while existing India-list estimates retain their own 11 September 2026 valuation date. All net-worth numbers are third-party estimates, not verified personal financial statements.
+The current 2026 directories show five source-reviewed Global Top 100 entries, twelve India Top 100 entries, ten Madhya Pradesh regional entries and five Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
 
 ## AdSense strategy
