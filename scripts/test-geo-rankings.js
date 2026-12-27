@@ -51,7 +51,35 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 34, "The World Top 100 currently includes 27 earlier profiles plus seven newly source-reviewed profiles.");
-assert.equal(indiaTop100.length, 24, "The India Top 100 currently includes twenty-four source-reviewed profiles.");
+assert.equal(indiaTop100.length, 34, "The India Top 100 currently includes thirty-four source-reviewed profiles.");
+
+const newIndiaProfiles = {
+  "radhakishan-damani-family": 11,
+  "bajaj-family": 12,
+  "uday-kotak": 14,
+  "murali-divi-family": 15,
+  "kushal-pal-singh": 16,
+  "madhukar-parekh-family": 17,
+  "jamshyd-godrej-smita-godrej-crishna": 19,
+  "ravi-jaipuria": 20,
+  "shapoor-mistry-family": 21,
+  "pankaj-patel": 22
+};
+for (const [slug, rank] of Object.entries(newIndiaProfiles)) {
+  const person = published.find(item => item.slug === slug);
+  assert.ok(person, slug + " must be in the source-reviewed India inventory.");
+  assert.equal(person.rank_scope, "India");
+  assert.equal(person.rank_india_2026, rank);
+  assert.ok(person.estimated_net_worth && person.as_of_date === "2026-09-11");
+  assert.ok(person.sources.some(source => source.url.includes("forbes.com/profile/") && source.url.includes("india-billionaires")),
+    slug + " needs its exact Forbes 2026 India profile source.");
+  assert.ok(person.name_hi && person.summary_hi && person.industry_hi);
+  assert.ok(fs.existsSync(new URL("../" + slug + ".html", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../hi/" + slug + ".html", import.meta.url)));
+  assert.equal(person.compare_eligible, person.profile_type !== "family_wealth_group");
+}
+assert.equal(Object.keys(newIndiaProfiles).length, 10);
+
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
 
@@ -169,11 +197,11 @@ assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages 
 
 const regionalPages = [
   ["global-top-100.html", 34, "Age"],
-  ["india-top-100.html", 24, "Age"],
+  ["india-top-100.html", 34, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 34, "आयु"],
-  ["hi/india-top-100.html", 24, "आयु"],
+  ["hi/india-top-100.html", 34, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
