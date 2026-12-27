@@ -3147,10 +3147,15 @@
     "wealth_estimate_value": null,
     "wealth_estimate_unit": "crore",
     "compare_eligible": false,
-    "date_of_birth": null,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not found in the sources reviewed; age is withheld.",
-    "date_of_birth_source": null,
+    "date_of_birth": "1967-07-20",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Official DB Corp AGM Notice FY 2025-26 reports 20 July 1967; age is calculated from this date.",
+    "date_of_birth_source": {
+      "title": "D.B. Corp AGM Notice FY 2025-26 — Annexure I",
+      "publisher": "D.B. Corp Ltd.",
+      "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/AGM_held_September_2_2026.pdf",
+      "accessed_date": "2026-12-27"
+    },
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
@@ -3167,6 +3172,13 @@
         "publisher": "Dainik Jagran",
         "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
         "published_date": "2026-09-23",
+        "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "D.B. Corp AGM Notice FY 2025-26 — Director age and biography",
+        "publisher": "D.B. Corp Ltd.",
+        "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/AGM_held_September_2_2026.pdf",
+        "published_date": "2026-09-02",
         "accessed_date": "2026-12-27"
       }
     ],
