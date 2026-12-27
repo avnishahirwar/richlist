@@ -230,8 +230,14 @@
         followButton.textContent = following ? "Following · Unfollow" : "＋ Follow";
         followButton.setAttribute("aria-pressed", String(following));
       };
+      const announceFollowState = () => {
+        window.dispatchEvent(new CustomEvent("richlist:follow-change", {
+          detail: { slug, following }
+        }));
+      };
 
       updateButton();
+      announceFollowState();
 
       followButton.addEventListener("click", async () => {
         followButton.disabled = true;
@@ -248,6 +254,7 @@
 
           following = result.following === true;
           updateButton();
+          announceFollowState();
 
           if (countNode) {
             countNode.textContent = Number(result.followerCount || 0).toLocaleString() + " followers";
@@ -977,6 +984,15 @@
     }
     setupShare(displayName);
     loadFollowState();
+    import("/assets/person-updates.js")
+      .then(({ mountPersonUpdates }) => mountPersonUpdates({
+        slug,
+        name: profile.name || displayName,
+        locale
+      }))
+      .catch(() => {
+        // Profile facts and follow controls remain usable if the optional updates module is unavailable.
+      });
   }
 
   async function loadProfileRecords() {
