@@ -465,7 +465,7 @@
   function renderSecFilingMonitor(profile) {
     if (document.getElementById("profile-sec-filings")) return;
 
-    const workerEndpoint = "https://richlist-sec-filings.avnishahirwar.workers.dev/v1/sec-filings";
+    const firstPartyEndpoint = "/api/intelligence/sec-filings";
     const staticEndpoint = rootPrefix + "data/sec-filings.json";
     const fetchJson = url => fetch(url, { cache: "no-store" })
       .then(response => {
@@ -473,7 +473,8 @@
         return response.json();
       });
 
-    fetchJson(workerEndpoint)
+    fetchJson(firstPartyEndpoint)
+      .then(payload => payload.data || payload)
       .catch(() => fetchJson(staticEndpoint))
       .then(data => {
         if (data.status !== "active" || !Array.isArray(data.companies)) return;
