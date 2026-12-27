@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const root=new URL("../",import.meta.url);
+const read=path=>fs.readFileSync(new URL(path,root),"utf8");
+const data=JSON.parse(read("data/countries-195.json"));
+const published=data.countries.filter(country=>country.record);
+const pending=data.countries.filter(country=>!country.record);
+assert.equal(data.countries.length,195,"Directory must include exactly 195 countries.");
+assert.equal(new Set(data.countries.map(country=>country.code)).size,195,"Country codes must be unique.");
+assert.equal(published.length,77,"77 source entries must map to the 195-country baseline.");
+assert.equal(pending.length,118,"Countries without a source match must remain explicitly unverified.");
+assert.equal(data.additional_areas.length,3,"Territories/economies must be separated from the 195-country count.");
+assert.equal(data.wealth_valuation_date,"2026-03-01");
+assert.equal(data.source_published_on,"2026-03-11");
+assert.ok(published.some(country=>country.name==="United States"&&country.record.people[0].name==="Elon Musk"));
+assert.ok(published.some(country=>country.name==="India"&&country.record.people[0].name==="Mukesh Ambani"));
+assert.ok(published.some(country=>country.name==="Pakistan"&&country.record.people[0].name==="Sualeh Asif"));
+assert.ok(published.some(country=>country.name==="Bulgaria"&&country.record.people.length===2));
+assert.ok(published.some(country=>country.name==="Switzerland"&&country.record.people.length===2));
+assert.ok(pending.every(country=>country.record===null));
+assert.ok(data.coverage_note.includes("not a claim that the other countries have no wealthy people"));
+for(const path of ["countries.html","hi/countries.html"]){
+ const html=read(path);
+ assert.ok(html.includes("assets/countries.js"));
+ assert.ok(html.includes("id=\"country-grid\""));
+ assert.ok(html.includes("id=\"country-age\""));
+ assert.ok(html.includes('numberOfItems\":195'));
+}
+assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries.html"));
+assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries.html"));
+console.log("195-country wealth directory data, source coverage, age filters, territory separation, and bilingual page checks passed.");
