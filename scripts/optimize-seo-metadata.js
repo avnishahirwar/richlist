@@ -209,7 +209,16 @@ function extractBodyDescription(html) {
 }
 
 function canonicalFor(relative, current, noindex, person) {
-  if (noindex) return current || "";
+  if (noindex) {
+    if (!current) return "";
+    try {
+      const canonicalUrl = new URL(current);
+      canonicalUrl.pathname = canonicalUrl.pathname.replace(/\.html$/i, "");
+      return canonicalUrl.href;
+    } catch {
+      return current;
+    }
+  }
   if (person) return ORIGIN + (relative.startsWith("hi/") ? "/hi/" : "/") + person.slug;
   if (relative === "index.html") return ORIGIN + "/";
   if (relative === "hi/index.html") return ORIGIN + "/hi/";
