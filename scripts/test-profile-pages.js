@@ -47,9 +47,10 @@ const directories = [
   { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
   { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
 ];
+const hindiDirectories = directories.map(directory => ({ ...directory, file: "hi/" + directory.file }));
 
 const coverage = {};
-for (const directory of directories) {
+for (const directory of [...directories, ...hindiDirectories]) {
   const filePath = path.join(ROOT, directory.file);
   assert.ok(fs.existsSync(filePath), "Missing ranking directory: " + directory.file);
   const html = fs.readFileSync(filePath, "utf8");
