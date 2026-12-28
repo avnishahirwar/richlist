@@ -202,6 +202,8 @@
     details.append(name,meta);
     link.append(photo,details);
     personCell.append(link);
+    const socialLinks = window.RICHLIST_SOCIAL_LINKS?.create(profile, document.documentElement.lang);
+    if (socialLinks) personCell.append(socialLinks);
 
     const ageCell = document.createElement("td");
     ageCell.className = "market-age-cell";
