@@ -273,7 +273,13 @@ function syncProfileSources(html, profile, hindi) {
     });
   }
 
-  if (!additions.length) return { html, added: 0 };
+  if (!additions.length) {
+    if (existingSection && currentHtml !== existingSection[2]) {
+      const cleanedSection = existingSection[1] + currentHtml + existingSection[3];
+      return { html: html.replace(sectionPattern, cleanedSection), added: 0 };
+    }
+    return { html, added: 0 };
+  }
   if (existingSection) {
     const updatedList = existingSection[1] + currentHtml + additions.join("") + existingSection[3];
     return { html: html.replace(sectionPattern, updatedList), added: additions.length };
