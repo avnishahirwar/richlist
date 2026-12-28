@@ -97,7 +97,19 @@ function insertProfilePortrait(html, profile, hindi) {
   if (!portrait) return { html, added: false };
 
   const photoPattern = /<img\b[^>]*\bid=["']profile-photo["'][^>]*>/i;
+  let photoMatch = html.match(photoPattern);
+  if (!photoMatch) {
+    const placeholderPattern = /<div\b[^>]*\bid=["']profile-photo-placeholder["'][^>]*>/i;
+    if (!placeholderPattern.test(html)) return { html, added: false };
+    const newPhoto = '<img id="profile-photo" class="profile-photo" src="' +
+      escapeHtml(portrait.src) + '" alt="' + escapeHtml(image.alt || profile.name + " portrait") +
+      '" referrerpolicy="no-referrer">';
+    html = html.replace(placeholderPattern, newPhoto + "  const photoPattern = /<img\b[^>]*\bid=["']profile-photo["'][^>]*>/i;
   const photoMatch = html.match(photoPattern);
+  if (!photoMatch) return { html, added: false };
+  let photo = photoMatch[0];");
+    photoMatch = html.match(photoPattern);
+  }
   if (!photoMatch) return { html, added: false };
   let photo = photoMatch[0];
   photo = setAttribute(photo, "src", portrait.src);
