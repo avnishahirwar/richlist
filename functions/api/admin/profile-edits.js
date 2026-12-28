@@ -52,10 +52,23 @@ export async function onRequestPost({ request, env }) {
 
     if (action === "reject") {
       const now = Math.floor(Date.now() / 1000);
-      await env.RICHDB.prepare(
-        "UPDATE profile_edit_requests SET status='rejected',reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE edit_id=? AND status='pending'"
-      ).bind(access.user.email,now,reviewNote,now,editId).run();
-      return adminResponse({ ok: true, editId, status: "rejected", note: "The suggestion was rejected. The published profile is unchanged." });
+      const [update,audit] = await env.RICHDB.batch([
+        env.RICHDB.prepare(
+          "UPDATE profile_edit_requests SET status='rejected',reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE edit_id=? AND status='pending'"
+        ).bind(access.user.email,now,reviewNote,now,editId),
+        env.RICHDB.prepare(
+          "INSERT INTO profile_claim_audit (event_id,claim_id,edit_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+          "SELECT ?,?,?,?,'reviewer','edit_rejected',?,?,?,?,? WHERE EXISTS " +
+          "(SELECT 1 FROM profile_edit_requests WHERE edit_id=? AND status='rejected' AND reviewed_by=? AND reviewed_at=?)"
+        ).bind(
+          crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
+          "Reviewer rejected a profile edit proposal.",JSON.stringify({reviewNote}),now,
+          editId,"rejected",access.user.email,now
+        )
+      ]);
+      if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The edit request changed during review. Refresh the queue." },409);
+      if (!Number(audit.meta?.changes || 0)) return adminResponse({ error: "The edit was rejected but its RICHDB audit event was not written. Stop further reviews and inspect RICHDB." },503);
+      return adminResponse({ ok: true, editId, status: "rejected", auditLogged: true, note: "The suggestion was rejected. The published profile is unchanged." });
     }
 
     const claim = await env.RICHDB.prepare(
@@ -121,9 +134,23 @@ export async function onRequestPost({ request, env }) {
     }
 
     const epoch = Math.floor(Date.now() / 1000);
-    await env.RICHDB.prepare(
-      "UPDATE profile_edit_requests SET status='sent_to_editorial',editorial_draft_id=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE edit_id=? AND status='pending'"
-    ).bind(draftId,access.user.email,epoch,reviewNote,epoch,editId).run();
+    const [update,audit] = await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "UPDATE profile_edit_requests SET status='sent_to_editorial',editorial_draft_id=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE edit_id=? AND status='pending'"
+      ).bind(draftId,access.user.email,epoch,reviewNote,epoch,editId),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,edit_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "SELECT ?,?,?,?,'reviewer','edit_forwarded',?,?,?,?,? WHERE EXISTS " +
+        "(SELECT 1 FROM profile_edit_requests WHERE edit_id=? AND status='sent_to_editorial' AND reviewed_by=? AND reviewed_at=?)"
+      ).bind(
+        crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
+        "Reviewer forwarded an accepted profile edit to the editorial draft queue.",
+        JSON.stringify({editorialDraftId:draftId,reviewNote}),epoch,
+        editId,"sent_to_editorial",access.user.email,epoch
+      )
+    ]);
+    if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The edit request changed during review. Refresh the queue." },409);
+    if (!Number(audit.meta?.changes || 0)) return adminResponse({ error: "The edit was forwarded but its RICHDB audit event was not written. Stop further reviews and inspect RICHDB." },503);
 
     try {
       await access.db.prepare(
