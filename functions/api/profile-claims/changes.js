@@ -45,10 +45,16 @@ export async function onRequestPost({ request, env }) {
     if (!allowed) return json({ error: "The daily correction request limit has been reached." }, 429);
 
     const suggestionId = crypto.randomUUID();
-    await env.RICHDB.prepare(
-      "INSERT INTO profile_change_suggestions (suggestion_id,claim_id,person_slug,user_id,field_key,proposed_value,evidence_url,explanation,status,created_at,updated_at) " +
-      "VALUES (?,?,?,?,?,?,?,?, 'pending_review',?,?)"
-    ).bind(suggestionId,claim.claim_id,slug,user.id,fieldKey,proposedValue,evidenceUrl,explanation,now,now).run();
+    await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "INSERT INTO profile_change_suggestions (suggestion_id,claim_id,person_slug,user_id,field_key,proposed_value,evidence_url,explanation,status,created_at,updated_at) " +
+        "VALUES (?,?,?,?,?,?,?,?, 'pending_review',?,?)"
+      ).bind(suggestionId,claim.claim_id,slug,user.id,fieldKey,proposedValue,evidenceUrl,explanation,now,now),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,suggestion_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "VALUES (?,?,?,?,'claimant','correction_submitted',?,?,?,?)"
+      ).bind(crypto.randomUUID(),claim.claim_id,suggestionId,user.id,suggestionId,"Verified person submitted a profile correction suggestion.",JSON.stringify({personSlug:slug,fieldKey,evidenceUrl}),now)
+    ]);
 
     return json({
       ok: true,
