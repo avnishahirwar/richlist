@@ -25,6 +25,7 @@ const money=new Intl.NumberFormat(HINDI?"hi-IN":"en-US",{maximumFractionDigits:2
 let dataset=null;
 let localizedNames=null;
 let portraitsByName=new Map();
+let socialProfilesByName=new Map();
 function personNameKey(value){
  return String(value||"").toLocaleLowerCase().replace(/&\s*family$/i,"").replace(/[^a-z0-9]+/g,"");
 }
@@ -67,6 +68,7 @@ async function loadPersonPortraits(){
   }
   if(Array.isArray(profiles)){
    portraitsByName=new Map(profiles.filter(profile=>profile?.image?.url).map(profile=>[personNameKey(profile.name),profile]));
+   socialProfilesByName=new Map(profiles.filter(profile=>profile?.name).map(profile=>[personNameKey(profile.name),profile]));
   }
  }catch{}
 }
@@ -143,6 +145,11 @@ function renderCard(country,extra=false){
    const identity=make("div","country-person-identity");
    identity.append(renderPersonPortrait(person));
    identity.append(make("strong","country-person-name",person.name));
+   const socialProfile=socialProfilesByName.get(personNameKey(person.name));
+   if(socialProfile && String(socialProfile.name||"").trim().toLocaleLowerCase()===String(person.name||"").trim().toLocaleLowerCase()){
+    const socialLinks=window.RICHLIST_SOCIAL_LINKS?.create(socialProfile,HINDI?"hi":"en");
+    if(socialLinks)identity.append(socialLinks);
+   }
    personRow.append(identity);
    if(Number.isFinite(person.age_as_of_2026_03_01))
     personRow.append(make("span","country-person-age",COPY.age+": "+person.age_as_of_2026_03_01+" ("+COPY.ageAsOf+")"));
