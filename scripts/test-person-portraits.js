@@ -93,7 +93,10 @@ for(const person of withPortraits){
     }
     assert.ok(html.includes(image.license_url),page+" must preserve the licence URL.");
     assert.ok(html.includes(image.source_url),page+" must preserve the image source URL.");
-    assert.ok(html.includes(image.transformation_note),page+" must show the image display/transformation note.");
+    const displayNote = page.startsWith("hi/") && local
+      ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
+      : image.transformation_note;
+    assert.ok(html.includes(displayNote),page+" must show the image display/transformation note.");
   }
   if(local && hasHomeDirectoryCard)assert.ok(homeHtml.includes(image.local_path),
     person.slug+" featured homepage cards should use the portrait asset.");
