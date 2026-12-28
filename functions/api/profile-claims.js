@@ -21,6 +21,7 @@ export async function onRequestGet({ request, env }) {
       ).bind(slug, user.id).first();
     }
     return json({
+      claimsEnabled: env.PROFILE_CLAIMS_ENABLED === "true",
       verifiedManager: Boolean(verified),
       verificationType: verified?.claim_type || null,
       verifiedLabel: verified ? (verified.claim_type === "self" ? "Verified Person" : "Verified Representative") : null,
@@ -43,6 +44,7 @@ export async function onRequestGet({ request, env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (env.PROFILE_CLAIMS_ENABLED !== "true") return json({ error: "Profile claims are not open yet." }, 503);
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);
   if (!env.RICHDB || !env.INTELDB) return json({ error: "Profile-claim services are not configured." }, 503);
 
