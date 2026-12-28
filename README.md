@@ -45,6 +45,14 @@ Profiles include role, organisation, gender, DOB where reliably sourced, country
 
 Portraits require a suitable licence or documented permission. Record credit, licence and source in the data file.
 
+## Personal asset lifecycle
+
+- Record publicly documented private jets, business aircraft, helicopters, yachts, cruise ships and other vessels in the person's `personal_assets` array. Include the manufacturer, model, public name where available, the ownership/use relationship, the responsible owner or company, acquisition date where disclosed, and source evidence.
+- Asset images require a reusable licence or documented permission, attribution, source URL and licence URL. A representative model photograph must be labelled as representative, not presented as the exact person's airframe or vessel.
+- Only evidence-validated `active` records appear in the current fleet. `reported` active records are displayed separately. When a reviewed record changes to `sold`, `transferred`, `destroyed`, `written_off` or `scrapped`, the current-fleet selector drops it and the profile keeps it in the former-assets history with its event date, details and sources.
+- A new purchase is a new asset record with its own stable `asset_id`; do not overwrite the previously owned aircraft or vessel. Do not infer ownership from travel use, chartering, company affiliation or a representative photograph.
+- Lifecycle changes are reflected automatically from the source-reviewed data state. They are not a guaranteed real-time aircraft/vessel tracking or event-monitoring feed; every change needs reliable public evidence and editorial review.
+
 ## SEO and source handling
 The current 2026 directories show 34 source-reviewed Global Top 100 entries, 24 India Top 100 entries, 12 Madhya Pradesh regional entries and 6 Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
