@@ -8066,7 +8066,28 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Prakash_Hinduja_at_Horasis_Global_Meeting.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Prakash_Hinduja_at_Horasis_Global_Meeting.jpg",
+      "alt": "Prakash Hinduja, Chairman Europe of Hinduja Group, at the Horasis Global Meeting in Cascais in April 2019",
+      "credit": "Richter Frank-Jurgen / Horasis via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Prakash_Hinduja_at_Horasis_Global_Meeting.jpg",
+      "title": "Prakash Hinduja at the Horasis Global Meeting, 2019",
+      "caption": "Prakash Hinduja, Chairman Europe of Hinduja Group, photographed at the Horasis Global Meeting in Cascais, Portugal, on 7 April 2019. This profile represents the wider Hinduja family; this image depicts Prakash only, not the entire family.",
+      "keywords": [
+        "Prakash Hinduja",
+        "Hinduja Family",
+        "Hinduja Group",
+        "Horasis Global Meeting",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original photograph by Richter Frank-Jurgen / Horasis. Wikimedia Commons identifies the source Flickr image, confirms the CC BY-SA 2.0 licence and records review by FlickreviewR 2. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "azim-premji",
