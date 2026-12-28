@@ -456,6 +456,203 @@
             "published_date": "2026-05-02"
           }
         ]
+      },
+      {
+        "asset_id": "jeff-bezos-gulfstream-g650er-fleet",
+        "asset_type": "private_jet",
+        "public_name": "Gulfstream G650ER fleet (2 aircraft)",
+        "manufacturer": "Gulfstream Aerospace",
+        "model": "G650ER (two-aircraft fleet)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Poplar Glen LLC",
+        "ownership_basis": "Business Insider reported that public records and JetSpy data identified two G650ER aircraft associated with Bezos. Related reporting identifies Poplar Glen LLC as the holding company. This is reported beneficial ownership, not a claim that the aircraft are directly titled in his personal name.",
+        "description": "Two Gulfstream G650ER aircraft are grouped into one fleet record. Public evidence reviewed is dated May 2024; current status remains labelled reported pending newer ownership evidence. No aircraft registration identifiers are published. The displayed photograph is a representative G650ER image, not either individual aircraft associated with Bezos.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Jeff Bezos' 3 private jets are worth $140 million and include 2 Gulfstream G650ERs",
+            "publisher": "Business Insider via Yahoo Finance",
+            "url": "https://www.yahoo.com/news/jeff-bezos-3-private-jets-102302269.html",
+            "published_date": "2024-05-19",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Jeff Bezos — private aircraft ownership research",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/private-jet/owner/jeff-bezos/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Gulfstream Aerospace G650ER — image and CC BY-SA 4.0 licence record",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G650ER_(c-n_6416,_OK-KKF)_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Gulfstream_Aerospace_G650ER_%28c-n_6416%2C_OK-KKF%29_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg",
+          "alt": "Representative photograph of a Gulfstream G650ER operated by another owner; not an image of either aircraft associated with Jeff Bezos.",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G650ER_(c-n_6416,_OK-KKF)_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg"
+        }
+      },
+      {
+        "asset_id": "jeff-bezos-pilatus-pc24",
+        "asset_type": "business_aircraft",
+        "public_name": "Pilatus PC-24",
+        "manufacturer": "Pilatus Aircraft",
+        "model": "PC-24",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "TVPX Aircraft Solutions (trust/registration arrangement reported)",
+        "ownership_basis": "Business Insider reporting identifies a PC-24 as one of the three aircraft in Bezos' fleet in May 2024 and reports a 2020 aircraft purchase. The aircraft is registered through a trust service; direct personal legal title is not established in the public reporting.",
+        "description": "Private business aircraft publicly associated with Bezos. No tail number or other aircraft registration identifier is published. The displayed photograph is a representative PC-24 image, not the individual aircraft associated with Bezos.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Jeff Bezos owns a $10 million Swiss private jet: Pilatus PC-24",
+            "publisher": "Business Insider via Yahoo Finance",
+            "url": "https://www.yahoo.com/news/jeff-bezos-owns-10-million-100302751.html",
+            "published_date": "2024-06-09",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Jeff Bezos' 3 private jets are worth $140 million and include 2 Gulfstream G650ERs",
+            "publisher": "Business Insider via Yahoo Finance",
+            "url": "https://www.yahoo.com/news/jeff-bezos-3-private-jets-102302269.html",
+            "published_date": "2024-05-19",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Pilatus PC-24 — image and CC BY-SA 4.0 licence record",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-24_(cn_315,_LX-ZAP)_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Pilatus_PC-24_%28cn_315%2C_LX-ZAP%29_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg",
+          "alt": "Representative photograph of a Pilatus PC-24 aircraft; not an image of the aircraft associated with Jeff Bezos.",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-24_(cn_315,_LX-ZAP)_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg"
+        }
+      },
+      {
+        "asset_id": "jeff-bezos-gulfstream-g700",
+        "asset_type": "private_jet",
+        "public_name": "Gulfstream G700",
+        "manufacturer": "Gulfstream Aerospace",
+        "model": "G700",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "TVPX Aircraft Solutions (trust/registration arrangement reported)",
+        "ownership_basis": "Business Insider and Fox Business reported that JetSpy data indicated delivery to Bezos in July 2024. The aircraft is registered through TVPX Aircraft Solutions, which provides aircraft trust services. The record distinguishes reported beneficial ownership from direct registered title.",
+        "description": "Reported fourth aircraft in Bezos' private-jet collection, with reported delivery in July 2024. Aircraft registration identifiers are intentionally omitted.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Jeff Bezos' new $80 million ride: Gulfstream G700",
+            "publisher": "Fox Business",
+            "url": "https://www.foxbusiness.com/lifestyle/jeff-bezos-new-80-million-ride",
+            "published_date": "2024-08-31",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Jeff Bezos appears to have taken delivery of the newest private jet: Gulfstream G700",
+            "publisher": "Business Insider via Yahoo Finance",
+            "url": "https://www.yahoo.com/news/jeff-bezos-appears-taken-delivery-103141120.html",
+            "published_date": "2024-08-23",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "asset_id": "jeff-bezos-abeona-support-vessel",
+        "asset_type": "other_vessel",
+        "public_name": "ABEONA",
+        "manufacturer": "Damen Yachting",
+        "model": "YS 75 custom support vessel (75.25m)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Reported owner: Jeff Bezos",
+        "ownership_basis": "YachtBuyer states the 75.25m Damen support vessel was delivered in 2023 and is now owned by Jeff Bezos; it also identifies ABEONA as support vessel to KORU. Earlier 2023 marine reporting described the owner link as source-reported while the builder kept the client identity confidential. The relationship is therefore labelled reported.",
+        "description": "Purpose-built shadow/support vessel for KORU. Commons photograph depicts ABEONA itself and is reused under CC BY-SA 4.0 with attribution.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "ABEONA yacht — 75.25m Damen Yachting, 2023",
+            "publisher": "YachtBuyer",
+            "url": "https://www.yachtbuyer.com/en-gb/fleet/abeona-246-damen-yachting",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Support yacht Abeona is in her owner's hands",
+            "publisher": "Megayacht News",
+            "url": "https://megayachtnews.com/2023/02/support-yacht-abeona-is-in-her-owners-hands/",
+            "published_date": "2023-02-02",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Abeona.jpg",
+          "alt": "Abeona support yacht anchored off the coast of St. Lucia.",
+          "credit": "Conmat13 / Wikimedia Commons",
+          "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Abeona.jpg"
+        }
+      },
+      {
+        "asset_id": "jeff-bezos-dassault-falcon-900ex-former",
+        "asset_type": "private_jet",
+        "public_name": "Dassault Falcon 900EX",
+        "manufacturer": "Dassault Aviation",
+        "model": "Falcon 900EX",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Former aircraft associated with Jeff Bezos / Poplar Glen",
+        "ownership_basis": "Business Insider reported from aircraft data that Bezos sold his Falcon 900EX in 2015. This is a former beneficial-ownership association because registration and direct-title information may differ from the individual owner.",
+        "description": "Historical aircraft only. Sale is recorded at year precision (2015) because the source does not provide a confirmed day or month. It is excluded from the current fleet.",
+        "lifecycle_status": "sold",
+        "event_date": "2015",
+        "event_details": "Reported sold during 2015; exact sale date and buyer were not disclosed in the sources reviewed.",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Jeff Bezos' 3 private jets are worth $140 million and include 2 Gulfstream G650ERs",
+            "publisher": "Business Insider via Yahoo Finance",
+            "url": "https://www.yahoo.com/news/jeff-bezos-3-private-jets-102302269.html",
+            "published_date": "2024-05-19",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Jeff Bezos — private aircraft ownership research",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/private-jet/owner/jeff-bezos/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ]
       }
     ],
     "public_reference_sources": [
@@ -1027,6 +1224,34 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "larry-page-senses-yacht-former",
+        "asset_type": "yacht",
+        "public_name": "SENSES",
+        "manufacturer": "Fr. Schweers Shipyard",
+        "model": "59m custom motor yacht (1999)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Former reported owner: Larry Page",
+        "ownership_basis": "Port Nikau Marine states that Larry Page bought SENSES in 2011 from Sir Douglas Myers and sold it in 2020 to an unknown person. The account does not include direct registered-title documentation.",
+        "description": "Former yacht. Sale is recorded at year precision (2020); buyer and exact sale date were not disclosed. It remains in the historical fleet and is not listed as a current asset.",
+        "lifecycle_status": "sold",
+        "event_date": "2020",
+        "event_details": "Port Nikau Marine reported that Page sold the yacht in 2020 to an unknown buyer.",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Senses $45 million superyacht",
+            "publisher": "Port Nikau Marine",
+            "url": "https://portnikaumarine.nz/testimonials/senses-45-million-superyacht/",
+            "published_date": "2021-02-09",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
     ]
   },
   {
@@ -1228,6 +1453,79 @@
         "evidence_url": "https://research.google/people/sergeybrin/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "sergey-brin-lurssen-dragonfly-142m",
+        "asset_type": "yacht",
+        "public_name": "DRAGONFLY",
+        "manufacturer": "Lürssen",
+        "model": "142.08m full-custom motor yacht (2024)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Undisclosed company/holding structure; personal legal title not established",
+        "ownership_basis": "YachtBuyer reported in December 2024 that Google co-founder Sergey Brin was suspected to be the new owner. Specialist yacht databases later identify him as owner, but no public registry evidence establishing direct personal legal title was verified in this pass. It is therefore labelled reported beneficial ownership.",
+        "description": "The current 142.08m Lürssen motor yacht delivered in 2024. This is distinct from Brin's earlier 73m SilverYachts DRAGONFLY, later renamed CAPRICORN. No vessel image is attached because reusable rights for a photograph of this exact vessel were not confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "142m Lurssen Superyacht DRAGONFLY: Everything You Need to Know",
+            "publisher": "YachtBuyer",
+            "url": "https://www.yachtbuyer.com/en-gb/news/142m-lurssen-superyacht-dragonfly",
+            "published_date": "2024-12-06",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "DRAGONFLY yacht — owner and vessel research",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/dragonfly/for-sale-for-charter/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "DRAGONFLY yacht — 142m Lürssen, 2024",
+            "publisher": "SuperYacht Times",
+            "url": "https://www.superyachttimes.com/yachts/dragonfly-142m/overview",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "sergey-brin-silveryachts-dragonfly-former",
+        "asset_type": "yacht",
+        "public_name": "DRAGONFLY (later CAPRICORN)",
+        "manufacturer": "SilverYachts",
+        "model": "73m custom motor yacht (2009)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Former reported owner: Sergey Brin",
+        "ownership_basis": "YachtBuyer states that Brin sold the 73m yacht in October 2024 for €27 million; the vessel was later renamed CAPRICORN. This record is distinct from the newer 142.08m Lürssen DRAGONFLY.",
+        "description": "Former yacht associated with Brin. Sale is recorded at month precision only (October 2024); no precise sale day is invented.",
+        "lifecycle_status": "sold",
+        "event_date": "2024-10",
+        "event_details": "Reported sold in October 2024 and subsequently renamed CAPRICORN. Do not confuse it with the separate 142.08m Lürssen DRAGONFLY delivered in 2024.",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "142m Lurssen Superyacht DRAGONFLY: Everything You Need to Know",
+            "publisher": "YachtBuyer",
+            "url": "https://www.yachtbuyer.com/en-gb/news/142m-lurssen-superyacht-dragonfly",
+            "published_date": "2024-12-06",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "DRAGONFLY yacht — owner and vessel research",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/dragonfly/for-sale-for-charter/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ]
       }
     ]
   },
@@ -2248,6 +2546,77 @@
         "evidence_url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "lakshmi-mittal-alaiya-yacht",
+        "asset_type": "yacht",
+        "public_name": "ALAIYA (formerly TIS and LADY GULYA)",
+        "manufacturer": "Lürssen",
+        "model": "111.5m full-custom motor yacht (2019)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "SKY HIGH BUILDINGS LTD (registered owner reported)",
+        "ownership_basis": "SuperYachtFan identifies Lakshmi Mittal as beneficial owner and says he acquired ALAIYA in December 2021; the vessel is reported registered to SKY HIGH BUILDINGS LTD. Lürssen independently confirms that the 111m yacht left its shipyard in 2019 as TIS. Legal title and beneficial ownership remain distinct.",
+        "description": "Current yacht associated with Lakshmi Mittal. Former names include TIS and LADY GULYA. Lürssen confirms build year and Winch design; ownership remains labelled reported.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "ALAIYA — Lürssen new-build yacht profile",
+            "publisher": "Lürssen",
+            "url": "https://www.lurssen.com/en/new-build/yachts/alaiya/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "company_disclosure"
+          },
+          {
+            "title": "Who owns the ALAIYA yacht? Lakshmi Mittal",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/alaiya/owner/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "ALAIYA yacht — 111.5m Lürssen, 2019",
+            "publisher": "YachtBuyer",
+            "url": "https://www.yachtbuyer.com/en/fleet/alaiya-365-lurssen",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "lakshmi-mittal-amevi-former-batello",
+        "asset_type": "yacht",
+        "public_name": "AMEVI (later AALTO; now BATELLO)",
+        "manufacturer": "Oceanco",
+        "model": "80m custom motor yacht (2007)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Former reported owner: Lakshmi Mittal",
+        "ownership_basis": "SuperYachtFan identifies Mittal as original owner of the 80m Oceanco yacht delivered in 2007 as AMEVI, later renamed AALTO, and reports that it was sold in 2025 and renamed BATELLO. Current ownership is not attributed to Mittal.",
+        "description": "Historical yacht associated with Mittal. Successive names were AMEVI, AALTO and BATELLO; the sale is recorded at year precision (2025).",
+        "lifecycle_status": "sold",
+        "event_date": "2025",
+        "event_details": "Reported sold in 2025 and subsequently renamed BATELLO. Current ownership is not attributed to Lakshmi Mittal.",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "AMEVI yacht — now known as BATELLO, formerly owned by Lakshmi Mittal",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/amevi/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "BATELLO yacht — previous ownership and 2025 sale",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/batello/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          }
+        ]
       }
     ]
   },
@@ -5697,7 +6066,47 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:12.702Z"
-    }
+    },
+    "personal_assets": [
+      {
+        "asset_id": "larry-ellison-musashi-feadship-yacht",
+        "asset_type": "yacht",
+        "public_name": "MUSASHI",
+        "manufacturer": "Feadship",
+        "model": "87.78m custom motor yacht (2012)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Undisclosed holding entity; reported individual association: Larry Ellison",
+        "ownership_basis": "SuperYachtFan identifies Ellison as owner, while Yachts International described the ownership attribution as speculation in June 2012. Feadship's official fleet page confirms construction details but does not disclose the client. Because independent public confirmation of beneficial ownership remains limited, this is labelled reported rather than verified.",
+        "description": "87.78m Feadship custom yacht, hull 1002, launched as MUSASHI. The builder's fleet record confirms length and year; individual ownership remains a reported association.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Musashi — Feadship official fleet record",
+            "publisher": "Feadship",
+            "url": "https://feadship.nl/fleet/musashi",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "company_disclosure"
+          },
+          {
+            "title": "Larry Ellison: Musashi superyacht and ownership research",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/musashi/owner/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Musashi — Yachts International, ownership was described as speculation at launch",
+            "publisher": "Yachts International",
+            "url": "https://yachtsinternational.com/yachts/musashi/",
+            "published_date": "2012-06-18",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "steve-ballmer",
@@ -12625,7 +13034,40 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T04:00:17.764Z"
-    }
+    },
+    "personal_assets": [
+      {
+        "asset_id": "eric-schmidt-whisper-lurssen-yacht",
+        "asset_type": "yacht",
+        "public_name": "WHISPER (formerly KISMET)",
+        "manufacturer": "Lürssen",
+        "model": "95.2m full-custom motor yacht (2014)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Reported owner: Eric Schmidt",
+        "ownership_basis": "Forbes reported in December 2026 that Eric Schmidt owned WHISPER. YachtBuyer reported on 14 August 2026 that the 95.2m Lürssen yacht was listed for sale with Christie Yachts. A listing is not a completed sale; the asset remains active unless a later sale is publicly confirmed.",
+        "description": "Formerly KISMET, delivered in 2014. Reported listed for sale in August 2026 at €149 million; the public evidence located by 28 December 2026 does not establish that the sale has completed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "Inside the billionaire superyacht showdown in St. Barts this New Year's Eve",
+            "publisher": "Forbes",
+            "url": "https://www.forbes.com/sites/jimdobson/2026/12/15/inside-the-billionaire-superyacht-showdown-in-st-barts-this-new-years-eve/",
+            "published_date": "2026-12-15",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Iconic 95m Lürssen custom superyacht WHISPER listed for sale",
+            "publisher": "YachtBuyer",
+            "url": "https://www.yachtbuyer.com/en-us/news/95m-luerssen-custom-superyacht-whisper-for-sale",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "ken-griffin",
@@ -12793,7 +13235,40 @@
       "mime_type": "image/jpeg",
       "storage": "wikimedia_commons_remote",
       "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
-    }
+    },
+    "personal_assets": [
+      {
+        "asset_id": "ken-griffin-defy-feadship-yacht",
+        "asset_type": "yacht",
+        "public_name": "DEFY (formerly VIVA)",
+        "manufacturer": "Feadship",
+        "model": "94m custom motor yacht (2021)",
+        "relationship": "beneficial_ownership",
+        "ownership_entity": "Reported owner: Ken Griffin",
+        "ownership_basis": "SuperYachtFan states Feadship delivered the yacht as VIVA for Frank Fertitta III in 2021 and that Ken Griffin acquired it in 2024 and renamed DEFY. Forbes' December 2026 yacht coverage independently describes DEFY as belonging to Griffin.",
+        "description": "Current reported yacht associated with Ken Griffin. December 2026 Forbes coverage continues to identify the vessel with Griffin; no sale or transfer was located in this review.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "sources": [
+          {
+            "title": "DEFY yacht — Ken Griffin's 94m Feadship, formerly VIVA",
+            "publisher": "SuperYachtFan",
+            "url": "https://www.superyachtfan.com/yacht/defy/",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
+          },
+          {
+            "title": "Inside the billionaire superyacht showdown in St. Barts this New Year's Eve",
+            "publisher": "Forbes",
+            "url": "https://www.forbes.com/sites/jimdobson/2026/12/15/inside-the-billionaire-superyacht-showdown-in-st-barts-this-new-years-eve/",
+            "published_date": "2026-12-15",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "aliko-dangote",
