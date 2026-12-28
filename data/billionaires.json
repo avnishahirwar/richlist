@@ -289,6 +289,20 @@
         "url": "https://www.biography.com/business-leaders/jeff-bezos",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Jeffrey P. Bezos — Executive Chair",
+        "publisher": "Amazon Investor Relations",
+        "url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx?PersonId=19954",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jeff Bezos — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -425,11 +439,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for Jeff Bezos. Secondary cross-check only; Amazon Investor Relations remains the primary biography source."
       },
       {
         "platform": "facebook",
@@ -458,10 +472,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx",
-        "evidence_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx",
+        "url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx?PersonId=19954",
+        "evidence_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx?PersonId=19954",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Person-specific Amazon Investor Relations profile identifies Jeff Bezos as Executive Chair and records his education at Princeton."
       }
     ]
   },
@@ -1875,6 +1889,13 @@
         "url": "https://en.wikipedia.org/wiki/Savitri_Jindal",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Savitri Devi Jindal — Chairperson Emeritus",
+        "publisher": "JSW Steel",
+        "url": "https://www.jswsteel.in/our-leadership",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
@@ -1935,11 +1956,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.jswsteel.in/our-leadership",
+        "evidence_url": "https://www.jswsteel.in/our-leadership",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official JSW Steel leadership page has a named biography and records her Chairperson Emeritus role."
       }
     ]
   },
@@ -2151,6 +2172,18 @@
         "qualification": "Bachelor of Arts/Science",
         "institution": "Punjab University",
         "source_url": "https://www.bharti.com/leadership.html"
+      },
+      {
+        "qualification": "Bachelor of Arts",
+        "institution": "Panjab University",
+        "year": "1976",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/sunil-bharti-mittal"
+      },
+      {
+        "qualification": "Owner/President Management Program",
+        "institution": "Harvard Business School",
+        "year": "1999",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/sunil-bharti-mittal"
       }
     ],
     "achievements": [
@@ -2240,6 +2273,13 @@
         "url": "https://investir.eutelsat.com/pdf/UK_Prospectus.pdf#page=45",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Sunil Bharti Mittal — oral history and education",
+        "publisher": "Harvard Business School Baker Library",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/sunil-bharti-mittal",
+        "source_type": "institutional_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2295,7 +2335,7 @@
         "url": "https://www.bharti.com/leadership.html",
         "evidence_url": "https://www.bharti.com/leadership.html",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official Bharti Enterprises leadership page identifies the Founder and Chairman."
       }
     ]
   },
@@ -2314,7 +2354,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Commerce",
+        "institution": "Brihan Maharashtra College of Commerce, Pune",
+        "source_url": "https://www.seruminstitute.com/about_us.php"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Serum Institute of India",
@@ -2415,6 +2461,13 @@
         "url": "https://en.wikipedia.org/wiki/Cyrus_S._Poonawalla",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dr Cyrus S. Poonawalla — Chairman and Managing Director",
+        "publisher": "Cyrus Poonawalla Group",
+        "url": "https://www.cyruspoonawallagroup.com/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2473,11 +2526,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.cyruspoonawallagroup.com/",
+        "evidence_url": "https://www.cyruspoonawallagroup.com/",
+        "reviewed_at": "2026-12-28",
+        "notes": "The official group website has a named biography identifying Dr Cyrus S. Poonawalla as Chairman and Managing Director."
       }
     ]
   },
@@ -3344,6 +3397,12 @@
         "qualification": "Post-Graduate Diploma in Malting and Brewing",
         "institution": "Ballarat Institute of Advanced Education, Melbourne",
         "source_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/"
+      },
+      {
+        "qualification": "B.Sc. Zoology Honours",
+        "institution": "Bangalore University",
+        "year": "1973",
+        "source_url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/"
       }
     ],
     "achievements": [
@@ -3432,6 +3491,13 @@
         "url": "https://www.indiascienceandtechnology.gov.in/sites/default/files/pdfs/vigyan-vidushi.pdf",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — Executive Chairperson and education",
+        "publisher": "Biocon Biologics",
+        "url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3484,10 +3550,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
-        "evidence_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
+        "url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
+        "evidence_url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official Biocon Biologics biography gives role, year of birth and education. Exact day and month of birth are not stated there."
       }
     ]
   },
@@ -5368,6 +5434,13 @@
         "url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Annual Corporate Governance Report 2025 — Amancio Ortega Gaona",
+        "publisher": "Inditex",
+        "url": "https://www.inditex.com/itxcomweb/api/media/bc056846-807b-4924-b11c-c85797226a7f/IAGC2025_ENG.pdf?t=1773251265953#page=26",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5417,11 +5490,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.inditex.com/itxcomweb/api/media/bc056846-807b-4924-b11c-c85797226a7f/IAGC2025_ENG.pdf?t=1773251265953#page=26",
+        "evidence_url": "https://www.inditex.com/itxcomweb/api/media/bc056846-807b-4924-b11c-c85797226a7f/IAGC2025_ENG.pdf?t=1773251265953#page=26",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Inditex governance report contains a named biography of its founder and shareholder; not a personal website."
       }
     ]
   },
@@ -5898,6 +5971,13 @@
         "url": "https://carlosslim.com/biografia_ing.html",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Carlos Slim Helu & family — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carlos_Slim",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5915,11 +5995,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Carlos_Slim",
+        "evidence_url": "https://en.wikipedia.org/wiki/Carlos_Slim",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article covers Carlos Slim Helú, not every member of the family represented in this joint family wealth profile."
       },
       {
         "platform": "facebook",
@@ -5975,7 +6055,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Studied mathematics and computer science; left before completing degree",
+        "institution": "Harvard University",
+        "source_url": "https://en.wikipedia.org/wiki/Bill_Gates"
+      }
+    ],
     "achievements": [],
     "social_profiles": [
       {
@@ -6036,6 +6122,13 @@
         "publisher": "Gates Foundation",
         "url": "https://www.gatesfoundation.org/about/verified-accounts",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bill Gates — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bill_Gates",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6053,11 +6146,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Bill_Gates",
+        "evidence_url": "https://en.wikipedia.org/wiki/Bill_Gates",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for Bill Gates. Secondary cross-check only; company and foundation records remain primary sources."
       },
       {
         "platform": "facebook",
@@ -6089,7 +6182,7 @@
         "url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
         "evidence_url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official Gates Foundation biography covers his current foundation role and public work; Microsoft founder status is also separately source-linked."
       }
     ]
   },
@@ -6113,7 +6206,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Computer Science studies",
+        "institution": "McGill University, Montreal",
+        "source_url": "https://www.binance.com/en/about/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Changpeng Zhao, widely known as CZ, co-founded Binance and formerly served as its chief executive officer.",
@@ -6198,11 +6297,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.binance.com/en/about/",
+        "evidence_url": "https://www.binance.com/en/about/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Binance founders page identifies CZ/Changpeng Zhao as Co-Founder and Former CEO and summarises the company launch."
       }
     ]
   },
@@ -6388,6 +6487,13 @@
         "publisher": "L'Oréal",
         "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/395/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "L'Oréal 2025 Universal Registration Document — Françoise Bettencourt Meyers",
+        "publisher": "L'Oréal",
+        "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/80/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6437,11 +6543,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/80/",
+        "evidence_url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/80/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company filing documents her long-running directorship and its expiry in 2025; this profile covers the family-linked fortune, not only Françoise."
       }
     ]
   },
@@ -6514,6 +6620,13 @@
         "url": "https://en.wikipedia.org/wiki/Thomas_Peterffy",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas Peterffy — Founder and Chairman",
+        "publisher": "Interactive Brokers",
+        "url": "https://www.interactivebrokers.com/en/general/about/IR-ExeProfiles.php",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6563,11 +6676,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.interactivebrokers.com/en/general/about/IR-ExeProfiles.php",
+        "evidence_url": "https://www.interactivebrokers.com/en/general/about/IR-ExeProfiles.php",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Interactive Brokers executive profile names Thomas Peterffy as Founder and Chairman."
       }
     ]
   },
@@ -6711,7 +6824,7 @@
         "url": "https://www.facebook.com/mikebloomberg",
         "evidence_url": "https://www.youtube.com/@MikeBloomberg",
         "reviewed_at": "2026-12-28",
-        "notes": "The verified Mike Bloomberg YouTube channel description links directly to this Facebook page."
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Facebook page."
       },
       {
         "platform": "instagram",
@@ -6719,7 +6832,7 @@
         "url": "https://www.instagram.com/mikebloomberg/",
         "evidence_url": "https://www.youtube.com/@MikeBloomberg",
         "reviewed_at": "2026-12-28",
-        "notes": "The verified Mike Bloomberg YouTube channel description links directly to this Instagram account."
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Instagram account."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7027,6 +7140,13 @@
         "publisher": "Vedanta Resources",
         "url": "https://www.vedantaresources.com/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Anil Agarwal — Non-Executive Chairman",
+        "publisher": "Vedanta Limited",
+        "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7072,11 +7192,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
+        "evidence_url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Vedanta leadership page identifies Anil Agarwal and his board role; it also records the founding of Vedanta Group."
       }
     ]
   },
@@ -8320,11 +8440,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://tether.to/en/about-us/",
+        "evidence_url": "https://tether.to/en/about-us/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Tether leadership page lists Giancarlo Devasini as Chairman."
       }
     ]
   },
@@ -8444,11 +8564,11 @@
       },
       {
         "platform": "official_website",
-        "status": "verified",
+        "status": "reported",
         "url": "https://www.juliakoch.com/",
         "evidence_url": "https://www.juliakoch.com/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Julia Koch's personal website lists her board roles and foundations; the RICHLIST profile is family-linked, so the page does not establish details for every family member."
       }
     ]
   },
@@ -9177,6 +9297,13 @@
         "publisher": "Avenue Supermarts / DMart",
         "url": "https://www.dmartindia.com/about-us",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Avenue Supermarts Annual Report — Founder Radhakishan Damani",
+        "publisher": "Avenue Supermarts / BSE",
+        "url": "https://www.bseindia.com/bseplus/AnnualReport/540376/69056540376.pdf#page=5",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9221,11 +9348,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.bseindia.com/bseplus/AnnualReport/540376/69056540376.pdf#page=5",
+        "evidence_url": "https://www.bseindia.com/bseplus/AnnualReport/540376/69056540376.pdf#page=5",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company annual report discusses Damani as founder and the origin of DMart; this wealth record is family-linked, not a personal asset statement."
       }
     ]
   },
@@ -10270,11 +10397,11 @@
       },
       {
         "platform": "official_website",
-        "status": "verified",
-        "url": "https://www.shapoorjipallonji.com/",
-        "evidence_url": "https://www.shapoorjipallonji.com/",
+        "status": "reported",
+        "url": "https://shapoorji.in/company/leadership/",
+        "evidence_url": "https://shapoorji.in/company/leadership/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official group leadership page is a company reference; the profile represents a family-linked fortune and should not be read as a personal biography for every member."
       }
     ]
   },
@@ -10417,11 +10544,11 @@
       },
       {
         "platform": "official_website",
-        "status": "verified",
+        "status": "reported",
         "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
         "evidence_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Government of India award citation is an official public institutional biography, not Pankaj Patel's personal website."
       }
     ]
   },
@@ -11006,7 +11133,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Formal education ended after secondary school",
+        "institution": "Not applicable — Wikipedia's biography describes leaving school to support his family",
+        "source_url": "https://en.wikipedia.org/wiki/Li_Ka-shing"
+      }
+    ],
     "achievements": [
       {
         "title": "Became Senior Advisor to CK Group companies",
@@ -11060,6 +11193,13 @@
         "url": "https://www.ckh.com.hk/en/about/senior_advisor.php",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Li Ka-shing — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Li_Ka-shing",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -11085,11 +11225,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Li_Ka-shing",
+        "evidence_url": "https://en.wikipedia.org/wiki/Li_Ka-shing",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for Li Ka-shing. Secondary cross-check only; CK Hutchison is the primary current-role source."
       },
       {
         "platform": "facebook",
@@ -11511,11 +11651,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.ferrero.com/int/en/about-us/our-people/leadership-team",
+        "evidence_url": "https://www.ferrero.com/int/en/about-us/our-people/leadership-team",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Ferrero leadership team lists Giovanni Ferrero as President of Ferrero Group."
       }
     ]
   },
@@ -12744,6 +12884,11 @@
         "qualification": "Bachelor of Arts/Science",
         "institution": "Harvard University",
         "source_url": "https://b.capital/team/eduardo-saverin/"
+      },
+      {
+        "qualification": "Bachelor of Arts",
+        "institution": "Harvard University",
+        "source_url": "https://b.capital/team/eduardo-saverin/"
       }
     ],
     "achievements": [
@@ -12853,11 +12998,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://b.capital/team/eduardo-saverin/",
+        "evidence_url": "https://b.capital/team/eduardo-saverin/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official B Capital team profile identifies Saverin's current role and Harvard BA."
       }
     ]
   },
@@ -13009,6 +13154,12 @@
         "institution": "Shenzhen University",
         "year": "1993",
         "source_url": "https://www.tencent.com/our-actions/governance/board-of-directors/"
+      },
+      {
+        "qualification": "Bachelor of Science in Computer Science and Applied Engineering",
+        "institution": "Shenzhen University",
+        "year": "1993",
+        "source_url": "https://www.tencent.com/our-actions/governance/board-of-directors/"
       }
     ],
     "achievements": [
@@ -13119,11 +13270,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.tencent.com/our-actions/governance/board-of-directors/",
+        "evidence_url": "https://www.tencent.com/our-actions/governance/board-of-directors/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Tencent Board of Directors page identifies Ma Huateng as Chairman and CEO."
       }
     ]
   }
