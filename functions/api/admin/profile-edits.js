@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
         ).bind(access.user.email,now,reviewNote,now,editId),
         env.RICHDB.prepare(
           "INSERT INTO profile_claim_audit (event_id,claim_id,edit_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
-          "SELECT ?,?,?,?,'reviewer','edit_rejected',?,?,?,?,? WHERE EXISTS " +
+          "SELECT ?,?,?,?,'reviewer','edit_rejected',?,?,?,? WHERE EXISTS " +
           "(SELECT 1 FROM profile_edit_requests WHERE edit_id=? AND status='rejected' AND reviewed_by=? AND reviewed_at=?)"
         ).bind(
           crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
@@ -140,7 +140,7 @@ export async function onRequestPost({ request, env }) {
       ).bind(draftId,access.user.email,epoch,reviewNote,epoch,editId),
       env.RICHDB.prepare(
         "INSERT INTO profile_claim_audit (event_id,claim_id,edit_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
-        "SELECT ?,?,?,?,'reviewer','edit_forwarded',?,?,?,?,? WHERE EXISTS " +
+        "SELECT ?,?,?,?,'reviewer','edit_forwarded',?,?,?,? WHERE EXISTS " +
         "(SELECT 1 FROM profile_edit_requests WHERE edit_id=? AND status='sent_to_editorial' AND reviewed_by=? AND reviewed_at=?)"
       ).bind(
         crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
