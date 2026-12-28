@@ -31,9 +31,16 @@ export async function onRequestPost({ request, env }) {
       return json({ error: "This verification code has expired. Start a new claim request." }, 410);
     }
 
-    await env.RICHDB.prepare(
-      "UPDATE profile_claims SET proof_url=?,status='pending_review',updated_at=? WHERE claim_id=? AND user_id=? AND status='awaiting_proof'"
-    ).bind(proofUrl, now, claimId, user.id).run();
+    await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "UPDATE profile_claims SET proof_url=?,status='pending_review',updated_at=? WHERE claim_id=? AND user_id=? AND status='awaiting_proof'"
+      ).bind(proofUrl, now, claimId, user.id),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "SELECT ?,?,?,'claimant','proof_submitted',?,?,?,? WHERE EXISTS " +
+        "(SELECT 1 FROM profile_claims WHERE claim_id=? AND user_id=? AND status='pending_review' AND proof_url=?)"
+      ).bind(crypto.randomUUID(),claimId,user.id,claimId,"Official-channel proof URL submitted for manual review.",JSON.stringify({proofUrl}),now,claimId,user.id,proofUrl)
+    ]);
     return json({
       ok: true,
       status: "pending_review",
