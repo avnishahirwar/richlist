@@ -32,9 +32,16 @@ export async function onRequestGet({ request, env }) {
         "FROM profile_claims WHERE person_slug=? AND user_id=? ORDER BY updated_at DESC LIMIT 1"
       ).bind(slug, user.id).first();
       if (myClaim && myClaim.status === "awaiting_proof" && Number(myClaim.expires_at) <= Math.floor(Date.now()/1000)) {
-        await env.RICHDB.prepare(
+        const expiredAt = Math.floor(Date.now()/1000);
+        const expiry = await env.RICHDB.prepare(
           "UPDATE profile_claims SET status='expired',updated_at=? WHERE claim_id=? AND status='awaiting_proof'"
-        ).bind(Math.floor(Date.now()/1000), myClaim.claim_id).run();
+        ).bind(expiredAt, myClaim.claim_id).run();
+        if (Number(expiry.meta?.changes || 0)) {
+          await env.RICHDB.prepare(
+            "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+            "VALUES (?,?,?,'system','claim_expired',?,?,?,?)"
+          ).bind(crypto.randomUUID(),myClaim.claim_id,user.id,slug,"The verification code expired before submission.",JSON.stringify({expiresAt:myClaim.expires_at}),expiredAt).run();
+        }
         myClaim.status = "expired";
         myClaim.challenge_code = "";
       }
@@ -111,10 +118,16 @@ export async function onRequestPost({ request, env }) {
     const claimId = crypto.randomUUID();
     const challengeCode = makeChallengeCode();
     const expiresAt = now + 14 * 86400;
-    await env.RICHDB.prepare(
-      "INSERT INTO profile_claims (claim_id,person_slug,user_id,proof_method,challenge_code,status,claimant_statement,created_at,updated_at,expires_at) " +
-      "VALUES (?,?,?,?,?,'awaiting_proof',1,?,?,?)"
-    ).bind(claimId, personSlug, user.id, proofMethod, challengeCode, now, now, expiresAt).run();
+    await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claims (claim_id,person_slug,user_id,proof_method,challenge_code,status,claimant_statement,created_at,updated_at,expires_at) " +
+        "VALUES (?,?,?,?,?,'awaiting_proof',1,?,?,?)"
+      ).bind(claimId, personSlug, user.id, proofMethod, challengeCode, now, now, expiresAt),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "VALUES (?,?,?,'claimant','claim_started',?,?,?,?)"
+      ).bind(crypto.randomUUID(),claimId,user.id,personSlug,"Person profile claim started.",JSON.stringify({proofMethod,expiresAt}),now)
+    ]);
 
     return json({
       ok: true,
