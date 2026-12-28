@@ -80,6 +80,25 @@ export function auditDatasets(data) {
     if (person.status === "published" && (!Array.isArray(person.sources) || !person.sources.length)) {
       issue("error", "published_person_without_sources", "Published person record needs at least one source.", { slug: person.slug });
     }
+    const requiredReferencePlatforms = ["wikipedia","facebook","instagram","google_knowledge_panel","official_website"];
+    const references = Array.isArray(person.public_reference_sources) ? person.public_reference_sources : [];
+    const referenceCounts = new Map();
+    for (const reference of references) {
+      const platform = String(reference?.platform || "");
+      referenceCounts.set(platform, (referenceCounts.get(platform) || 0) + 1);
+      if (!requiredReferencePlatforms.includes(platform)) issue("error", "invalid_public_reference_platform", "Unsupported public reference platform.", { slug: person.slug, platform });
+      if (!["verified","reported","not_found","not_verified","research_pending"].includes(reference?.status)) issue("error", "invalid_public_reference_status", "Public reference needs a valid research status.", { slug: person.slug, platform });
+      if (reference?.status === "research_pending" && (reference.url || reference.reviewed_at)) issue("error", "pending_reference_claims_data", "Research-pending reference must not have an invented URL or review date.", { slug: person.slug, platform });
+      if (["verified","reported","not_found","not_verified"].includes(reference?.status) && !reference?.reviewed_at) issue("error", "reference_review_date_missing", "Completed source checks need a review date.", { slug: person.slug, platform });
+      for (const key of ["url","evidence_url"]) {
+        if (!reference?.[key]) continue;
+        try { if (new URL(reference[key]).protocol !== "https:") throw new Error("non-https"); }
+        catch { issue("error", "invalid_public_reference_url", "Public reference links must be valid HTTPS URLs.", { slug: person.slug, platform, field: key }); }
+      }
+    }
+    for (const platform of requiredReferencePlatforms) {
+      if (referenceCounts.get(platform) !== 1) issue("error", "public_reference_coverage_missing", "Published profile must have exactly one record for each of the five public reference categories.", { slug: person.slug, platform, count: referenceCounts.get(platform) || 0 });
+    }
     const eventKeys = new Set();
     for (const event of person.historical_events || []) {
       const eventKey = String(event?.date || "") + "|" + normaliseIdentity(event?.title || "");

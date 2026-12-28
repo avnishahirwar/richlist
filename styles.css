@@ -162,6 +162,27 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .social-name { font-size: 11px; }
 .verified-mark { font-size: 9px; color: #8fd5ae; }
 .official-mark { font-size: 9px; color: var(--gold); }
+.public-reference-list {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:16px;
+}
+.public-reference-item {
+  display:grid;
+  gap:7px;
+  align-content:start;
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--line);
+  background:#111a27;
+}
+.public-reference-label { color:#f2e5ca; font:18px var(--serif); font-weight:400; }
+.public-reference-status { margin:0; overflow-wrap:anywhere; }
+.public-reference-link { width:max-content; max-width:100%; }
+@media(max-width:760px) {
+  .public-reference-list { grid-template-columns:1fr; }
+}
 .source-list { padding-left: 22px; }
 .source-item { margin: 12px 0; color: var(--muted); }
 .source-link {

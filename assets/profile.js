@@ -159,6 +159,77 @@
     container.append(section);
   }
 
+  function renderPublicReferenceSources(profile) {
+    const anchor = byId("profile-social");
+    if (!anchor) return;
+
+    const rows = Array.isArray(profile.public_reference_sources) ? profile.public_reference_sources : [];
+    const definitions = [
+      { id: "wikipedia", label: "Wikipedia" },
+      { id: "facebook", label: "Facebook" },
+      { id: "instagram", label: "Instagram" },
+      { id: "google_knowledge_panel", label: "Google Knowledge Panel" },
+      { id: "official_website", label: locale === "hi" ? "आधिकारिक वेबसाइट" : "Official Website" }
+    ];
+    const statusLabels = locale === "hi" ? {
+      verified: "व्यक्ति से मेल खाता स्रोत — जाँचा गया",
+      reported: "रिपोर्टेड संबंध — स्वतंत्र पुष्टि शेष",
+      not_found: "जाँच में सार्वजनिक स्रोत नहीं मिला",
+      not_verified: "स्रोत मिला — व्यक्ति की पहचान की पुष्टि शेष",
+      research_pending: "शोध बाकी"
+    } : {
+      verified: "Matched to this person — reviewed",
+      reported: "Reported association — independent confirmation pending",
+      not_found: "No public result found in the recorded review",
+      not_verified: "Candidate found — identity match not confirmed",
+      research_pending: "Research pending"
+    };
+
+    const section = make("section", "profile-detail-section public-reference-sources-section");
+    section.append(make("h2", "detail-heading",
+      locale === "hi" ? "सार्वजनिक संदर्भ एवं डिजिटल उपस्थिति" : "Public References & Digital Presence"));
+    section.append(make("p", "profile-meta",
+      locale === "hi"
+        ? "नीचे सभी पाँच स्रोतों की जाँच स्थिति दी गई है। केवल वही लिंक दिखते हैं जिनका व्यक्ति से संबंध दर्ज है। Wikipedia और Google Knowledge Panel खोज/क्रॉस-चेक के स्रोत हैं; महत्वपूर्ण तथ्यों को प्राथमिक और स्वतंत्र स्रोतों से भी जाँचा जाता है।"
+        : "All five reference categories are listed below. Links appear only when a candidate source has been recorded. Wikipedia and Google Knowledge Panels are discovery and cross-check references; material facts are also checked against primary and independent sources."));
+
+    const list = make("div", "public-reference-list");
+    definitions.forEach(definition => {
+      const record = rows.find(item => item && item.platform === definition.id) || {
+        platform: definition.id,
+        status: "research_pending"
+      };
+      const item = make("article", "public-reference-item");
+      const label = make("strong", "public-reference-label", definition.label);
+      const status = statusLabels[record.status] || statusLabels.research_pending;
+      item.append(label);
+      const href = safeHttps(record.url);
+      if (href && record.status !== "not_found" && record.status !== "research_pending") {
+        const link = make("a", "text-link public-reference-link",
+          locale === "hi" ? "स्रोत खोलें ↗" : "Open reference ↗");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        item.append(link);
+      }
+      item.append(make("p", "profile-meta public-reference-status", status));
+      if (record.notes) item.append(make("p", "profile-meta", record.notes));
+      if (record.reviewed_at) item.append(make("p", "profile-meta",
+        (locale === "hi" ? "जाँच तारीख: " : "Reviewed: ") + record.reviewed_at));
+      const evidence = safeHttps(record.evidence_url);
+      if (evidence) {
+        const evidenceLink = make("a", "text-link", locale === "hi" ? "पहचान/साक्ष्य देखें ↗" : "View identity evidence ↗");
+        evidenceLink.href = evidence;
+        evidenceLink.target = "_blank";
+        evidenceLink.rel = "noopener noreferrer nofollow";
+        item.append(evidenceLink);
+      }
+      list.append(item);
+    });
+    section.append(list);
+    anchor.insertAdjacentElement("afterend", section);
+  }
+
   function renderSources(container, sources) {
     if (!container) return;
 
@@ -1251,6 +1322,7 @@
     addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
     }
+    renderPublicReferenceSources(profile);
     setupShare(displayName);
     loadFollowState();
     import("/assets/person-updates.js")
@@ -1299,9 +1371,12 @@
       const localBySlug = new Map(localRecords.filter(item => item && item.slug).map(item => [item.slug, item]));
       mergedRecords = mergedRecords.map(record => {
         const local = localBySlug.get(record && record.slug);
-        return local && Array.isArray(local.historical_events)
-          ? { ...record, historical_events: local.historical_events }
-          : record;
+        if (!local) return record;
+        return {
+          ...record,
+          ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
+          ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {})
+        };
       });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
       // Existing API profile facts remain authoritative; only reviewed rank metadata is overlaid.
