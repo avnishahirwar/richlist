@@ -5961,19 +5961,35 @@
         "url": "https://news.uark.edu/articles/12491/university-of-arkansas-announces-leadership-team-for-campaign-for-21st-century",
         "source_type": "university_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rob Walton & family — Forbes Personal Stats, age 82",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/s-robson-walton/?list=forbes-400",
+        "published_date": "2026-12-26",
+        "source_type": "reported_age",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rob Walton — official foundation biography and education",
+        "publisher": "Rob Walton Foundation",
+        "url": "https://robwaltonfoundation.org/",
+        "source_type": "official_personal_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": false,
     "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
+    "date_of_birth_note": "Forbes displays age 82 for Rob Walton in its December 2026 profile. This family wealth entry's age field refers to Rob Walton only; it is not an age for every family member.",
     "date_of_birth_source": null,
-    "reported_age": 81,
-    "reported_age_as_of": "2026-03-10",
+    "reported_age": 82,
+    "reported_age_as_of": "2026-12-26",
     "reported_age_source": {
-      "title": "Rob Walton — Forbes 2026 World’s Billionaires list age",
+      "title": "Rob Walton & family — Forbes Personal Stats, age 82",
       "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/rob-walton/",
+      "url": "https://tollbit.forbes.com/profile/s-robson-walton/?list=forbes-400",
+      "published_date": "2026-12-26",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -6267,19 +6283,28 @@
         "url": "https://news.uark.edu/articles/82776/arkansas-business-hall-of-fame-to-induct-walton-siblings-during-walton-college-centennial",
         "source_type": "university_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jim Walton & family — Forbes Personal Stats, age 78",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/jim-walton/?list=forbes-400",
+        "published_date": "2026-12-27",
+        "source_type": "reported_age",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": false,
     "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
+    "date_of_birth_note": "Forbes displays age 78 for Jim Walton in its December 2026 profile. This family wealth entry's age field refers to Jim Walton only; it is not an age for every family member.",
     "date_of_birth_source": null,
-    "reported_age": 77,
-    "reported_age_as_of": "2026-03-10",
+    "reported_age": 78,
+    "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
-      "title": "Jim Walton — Forbes 2026 World’s Billionaires list age",
+      "title": "Jim Walton & family — Forbes Personal Stats, age 78",
       "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/jim-walton/",
+      "url": "https://tollbit.forbes.com/profile/jim-walton/?list=forbes-400",
+      "published_date": "2026-12-27",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -9166,6 +9191,11 @@
         "qualification": "Siddhartha Vikram Lal (family member; son of Vikram Lal): mechanical-engineering qualification.",
         "institution": "Cranfield University",
         "source_url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415"
+      },
+      {
+        "qualification": "Vikram Lal: studied Mechanical Engineering; the cited profile does not state whether a degree was completed.",
+        "institution": "Technische Universität Darmstadt, Germany",
+        "source_url": "https://yourstory.com/people/vikram-lal"
       }
     ],
     "achievements": [
@@ -9224,6 +9254,13 @@
         "publisher": "Eicher Motors Limited",
         "url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415",
         "source_type": "official_director_filing",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Vikram Lal — education and profile",
+        "publisher": "YourStory",
+        "url": "https://yourstory.com/people/vikram-lal",
+        "source_type": "reported_education",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -9306,8 +9343,25 @@
     "country": "India",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
-    "education": [],
+    "family_members": [
+      {
+        "name": "Kapil Bhatia",
+        "relationship": "Father; Executive Chairman of InterGlobe Enterprises",
+        "source_url": "https://www.interglobe.com/about-us/leadership-team"
+      },
+      {
+        "name": "Rahul Bhatia",
+        "relationship": "Son; Group Managing Director of InterGlobe Enterprises",
+        "source_url": "https://www.interglobe.com/about-us/leadership-team"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Rahul Bhatia: Bachelor's degree in Electrical Engineering",
+        "institution": "University of Waterloo, Ontario, Canada",
+        "source_url": "https://www.goindigoventures.com/team/rahul-bhatia.html"
+      }
+    ],
     "achievements": [
       {
         "title": "Established Delhi Express Travels",
@@ -9363,6 +9417,13 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Rahul_Bhatia",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rahul Bhatia — education and leadership biography",
+        "publisher": "IndiGo Ventures",
+        "url": "https://www.goindigoventures.com/team/rahul-bhatia.html",
+        "source_type": "official_company_biography",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -10346,12 +10407,17 @@
     "reviewed_at": "2026-12-28",
     "sources": [
       {
-        "title": "Zhong Shanshan — Forbes Real-Time Billionaires profile",
+        "title": "Zhong Shanshan — Forbes Personal Stats and editorial biography",
         "publisher": "Forbes",
         "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
         "published_date": "2026-12-26",
         "accessed_date": "2026-12-28",
-        "source_type": "global_rank_and_real_time_net_worth"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ],
+        "reported_age_source_title": "Zhong Shanshan — Forbes Personal Stats and editorial biography"
       },
       {
         "title": "Management — Nongfu Spring",
@@ -10376,13 +10442,13 @@
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "Nongfu Spring's official management biography states he was born in 1954, but does not disclose the day or month. An exact DOB and calculated age are therefore not shown.",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes profile explicitly displays age 72 in its 26 December 2026 real-time snapshot. Nongfu Spring's official management biography states birth year 1954 but not the month or day; no exact DOB is inferred.",
     "date_of_birth_source": null,
-    "reported_age": 71,
+    "reported_age": 72,
     "reported_age_as_of": "2026-12-26",
     "reported_age_source": {
-      "title": "Zhong Shanshan — Forbes profile personal statistics",
+      "title": "Zhong Shanshan — Forbes Personal Stats and editorial biography",
       "publisher": "Forbes",
       "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
       "published_date": "2026-12-26",
@@ -13081,12 +13147,30 @@
     "position_hi": "मालिक एवं प्रभावी नियंत्रक",
     "organization": "Schwarz Group",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1939-09-24",
     "country": "Germany",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Abitur (German university-entrance qualification)",
+        "institution": "Theodor-Heuss-Gymnasium, Heilbronn",
+        "year": "1958",
+        "source_url": "https://www.munzinger.de/register/portrait/biographien/wd/00/00000024237"
+      },
+      {
+        "qualification": "One-year American Field Service exchange scholarship as a school student",
+        "institution": "United States (host school not named)",
+        "source_url": "https://www.munzinger.de/register/portrait/biographien/wd/00/00000024237"
+      },
+      {
+        "qualification": "Commercial apprenticeship (Kaufmann)",
+        "institution": "Lidl & Schwarz, family company",
+        "year": "1960",
+        "source_url": "https://www.munzinger.de/register/portrait/biographien/wd/00/00000024237"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Retail and business interests associated with Schwarz Group, including Lidl and Kaufland.",
@@ -13130,19 +13214,23 @@
         "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dieter Schwarz — biographical reference: birth date and education",
+        "publisher": "Munzinger Biographie",
+        "url": "https://www.munzinger.de/register/portrait/biographien/wd/00/00000024237",
+        "source_type": "institutional_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 87,
-    "reported_age_as_of": "2026-12-27",
-    "reported_age_source": {
-      "title": "Dieter Schwarz — Forbes Personal Stats",
-      "publisher": "Forbes",
-      "url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Munzinger biography states 24 September 1939, the 1958 Abitur at Theodor-Heuss-Gymnasium Heilbronn, a one-year American Field Service exchange in the United States, and a commercial apprenticeship at Lidl & Schwarz completed in 1960.",
+    "date_of_birth_source": {
+      "title": "Dieter Schwarz — biographical reference: birth date and education",
+      "publisher": "Munzinger Biographie",
+      "url": "https://www.munzinger.de/register/portrait/biographien/wd/00/00000024237",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
