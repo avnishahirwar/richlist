@@ -44,7 +44,9 @@ assert.ok(worker.includes("crypto.subtle.importKey") && worker.includes("ECDSA")
 assert.ok(worker.includes("Authorization: authorization"), "Push service requests must use VAPID authorization.");
 assert.ok(worker.includes('method: "POST"') && worker.includes('body: ""'), "Push service requests use a bodyless Web Push wake-up; user details are fetched only by the signed-in service worker.");
 assert.ok(worker.includes("push_alert_log"), "The scheduler must deduplicate delivered updates.");
-assert.ok(worker.includes("person_news_cache") === false, "The scheduler must use the first-party profile news API rather than a separate provider implementation.");
+assert.ok(worker.includes("person_news_cache"), "The scheduler must compare against the saved cache so historical headlines are not resent as new.");
+assert.ok(worker.includes("GDELT_REFRESH_URL") && worker.includes("/api/person-updates/"), "The scheduler must refresh through the existing first-party profile news API.");
+assert.ok(!worker.includes("api.gdeltproject.org") && !worker.includes("api.newscatcher.com"), "The scheduler must not call a separate news provider directly.");
 assert.equal(workerConfig.name, "richlist-push-alerts");
 assert.deepEqual(workerConfig.triggers.crons, ["* * * * *"]);
 assert.equal(workerConfig.d1_databases[0].binding, "RICHDB");
