@@ -83,26 +83,28 @@ function insertProfilePortrait(html, profile, hindi) {
   }
   html = html.replace(photoPattern, photo);
 
-  const updateMetaImage = (selectorPattern) => {
-    const pattern = new RegExp("<meta\\\\b(?=[^>]*" + selectorPattern + ")[^>]*>", "i");
-    if (pattern.test(html)) {
-      html = html.replace(pattern, tag => setAttribute(tag, "content", image.url));
+  const updateMetaImage = (attribute, key) => {
+    const tags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+    const existing = tags.find(tag => {
+      const lower = tag.toLowerCase();
+      return lower.includes(attribute.toLowerCase() + '="' + key.toLowerCase() + '"') ||
+        lower.includes(attribute.toLowerCase() + "='" + key.toLowerCase() + "'");
+    });
+    if (existing) {
+      html = html.replace(existing, setAttribute(existing, "content", image.url));
     } else {
-      const name = selectorPattern.includes("twitter:image") ? "name" : "property";
-      const key = selectorPattern.includes("twitter:image") ? "twitter:image" : "og:image";
-      const meta = '<meta ' + name + '="' + key + '" content="' + escapeHtml(image.url) + '">';
+      const meta = '<meta ' + attribute + '="' + key + '" content="' + escapeHtml(image.url) + '">';
       html = html.replace(/<\/head>/i, meta + "</head>");
     }
   };
-  updateMetaImage('property=["\\\\']og:image["\\\\']');
-  updateMetaImage('name=["\\\\']twitter:image["\\\\']');
-  html = html.replace(/<meta\\b(?=[^>]*property=["']og:image:type["'])[^>]*>/i,
+  updateMetaImage("property", "og:image");
+  updateMetaImage("name", "twitter:image");
+  html = html.replace(/<meta\b(?=[^>]*property=["']og:image:type["'])[^>]*>/i,
     tag => setAttribute(tag, "content", "image/webp"));
 
-  const updateJsonLdImage = (id, fallback) => {
-    const pattern = new RegExp("<script\\\\b(?=[^>]*id=[\\\\\"']" + id + "[\\\\\"'])[^>]*>([\\\\s\\\\S]*?)<\\\\/script>", "i");
+  const updateJsonLdImage = (pattern, fallback) => {
     if (!pattern.test(html)) {
-      const script = '<script type="application/ld+json" id="' + id + '">' +
+      const script = '<script type="application/ld+json" id="richlist-person-jsonld">' +
         JSON.stringify(fallback) + "</script>";
       html = html.replace(/<\/head>/i, script + "</head>");
       return;
@@ -120,21 +122,29 @@ function insertProfilePortrait(html, profile, hindi) {
   };
   const profileUrl = "https://richlist.pages.dev/" + profile.slug;
   const groupProfile = profile.profile_type === "family_wealth_group";
-  updateJsonLdImage("richlist-person-jsonld", {
+  const personSchema = {
     "@context": "https://schema.org",
     "@type": groupProfile ? "Thing" : "Person",
     "@id": profileUrl + "#subject",
     "name": profile.name,
     "url": profileUrl,
     "image": image.url
-  });
-  updateJsonLdImage("seo-webpage-jsonld", {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": profile.name + " — RICHLIST",
-    "url": profileUrl,
-    "primaryImageOfPage": { "@type": "ImageObject", "url": image.url }
-  });
+  };
+  const personPattern = /<script\b(?=[^>]*id=["']richlist-person-jsonld["'])[^>]*>([\s\S]*?)<\/script>/i;
+  updateJsonLdImage(personPattern, personSchema);
+
+  const webpagePattern = /<script\b(?=[^>]*data-seo-webpage=["']true["'])[^>]*>([\s\S]*?)<\/script>/i;
+  if (webpagePattern.test(html)) {
+    html = html.replace(webpagePattern, (whole, json) => {
+      try {
+        const schema = JSON.parse(json);
+        schema.primaryImageOfPage = { "@type": "ImageObject", "url": image.url };
+        return whole.slice(0, whole.indexOf(">") + 1) + JSON.stringify(schema) + "</script>";
+      } catch {
+        return whole;
+      }
+    });
+  }
 
   const placeholderPattern = /<div\\b[^>]*\\bid=["']profile-photo-placeholder["'][^>]*>/i;
   if (placeholderPattern.test(html)) {
