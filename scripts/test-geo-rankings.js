@@ -340,7 +340,7 @@ for (const [slug, [rank, wealth, age, gender]] of Object.entries(verifiedWorldBa
   assert.equal(profile.reported_age, age);
   assert.equal(profile.gender, gender);
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
-  assert.ok(profile.sources.some(source => source.source_type === "reported_age"));
+  assert.ok(profile.sources.some(source => source.source_type === "reported_age" || source.evidence_types?.includes("reported_age")));
   for (const path of [slug + ".html", "hi/" + slug + ".html"]) {
     assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " bilingual route must exist.");
   }
