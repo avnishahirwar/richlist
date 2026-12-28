@@ -2354,13 +2354,7 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [
-      {
-        "qualification": "Bachelor of Commerce",
-        "institution": "Brihan Maharashtra College of Commerce, Pune",
-        "source_url": "https://www.seruminstitute.com/about_us.php"
-      }
-    ],
+    "education": [],
     "achievements": [
       {
         "title": "Founded Serum Institute of India",
@@ -4410,11 +4404,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://bansalgroup.in/Leadership.php",
+        "evidence_url": "https://bansalgroup.in/Leadership.php",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official organisation profile reviewed and matched to the named profile."
       }
     ]
   },
@@ -6208,7 +6202,7 @@
     "family_members": [],
     "education": [
       {
-        "qualification": "Computer Science studies",
+        "qualification": "Attended university",
         "institution": "McGill University, Montreal",
         "source_url": "https://www.binance.com/en/about/"
       }
@@ -6494,6 +6488,13 @@
         "url": "https://www.loreal-finance.com/eng/2025-universal-registration-document/en/article/80/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Françoise Bettencourt Meyers & family — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Bettencourt_Meyers",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6511,11 +6512,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Bettencourt_Meyers",
+        "evidence_url": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Bettencourt_Meyers",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article covers Françoise Bettencourt Meyers, not every family member in this family-linked wealth profile."
       },
       {
         "platform": "facebook",
@@ -7220,7 +7221,32 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "B.Tech. (Honours) in Mechanical Engineering",
+        "institution": "Indian Institute of Technology Bombay",
+        "year": "1968",
+        "source_url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/"
+      },
+      {
+        "qualification": "M.Tech. in Aeronautical Engineering",
+        "institution": "Indian Institute of Technology Madras",
+        "year": "1970",
+        "source_url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/"
+      },
+      {
+        "qualification": "MBA",
+        "institution": "Harvard Business School",
+        "year": "1980",
+        "source_url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/"
+      },
+      {
+        "qualification": "Doctor of Letters (D.Litt.)",
+        "institution": "Tumkur University",
+        "year": "2012",
+        "source_url": "https://heritage.iitm.ac.in/hi/node/6024"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Krishna Chivukula is associated with Indo-MIM, a precision-engineering and metal-injection-moulding business. Forbes India ranked him sixty-sixth in 2026 with estimated wealth of USD 4.35 billion.",
@@ -7256,6 +7282,13 @@
         "publisher": "Indo-MIM",
         "url": "https://www.indo-mim.com/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Dr. Krishna Chivukula — Distinguished Alumni Profile",
+        "publisher": "IIT Bombay",
+        "url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7301,11 +7334,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/",
+        "evidence_url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official IIT Bombay alumni profile documents education, companies and entrepreneurship; it is an institutional biography rather than a personal website."
       }
     ]
   },
@@ -7789,11 +7822,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.balajiwafers.com/pages/our-journey",
+        "evidence_url": "https://www.balajiwafers.com/pages/our-journey",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Balaji Wafers company story documents the Virani family's founding journey; it does not by itself verify each family member's current ownership share."
       }
     ]
   },
@@ -7869,6 +7902,13 @@
         "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Torrent Group — public leadership and history",
+        "publisher": "Torrent Power",
+        "url": "https://www.torrentpower.com/index.php/site/info/aboutgroup",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7921,11 +7961,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.torrentpower.com/index.php/site/info/aboutgroup",
+        "evidence_url": "https://www.torrentpower.com/index.php/site/info/aboutgroup",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Torrent Group description identifies leadership by Sudhir Mehta and Samir Mehta; this RICHLIST profile combines the two individuals and does not assert equal ownership."
       }
     ]
   },
@@ -8727,7 +8767,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts in Economics and Mathematics",
+        "institution": "Binghamton University",
+        "source_url": "https://en.wikipedia.org/wiki/Jeff_Yass"
+      }
+    ],
     "achievements": [
       {
         "title": "Co-founded Susquehanna International Group",
@@ -8770,6 +8816,13 @@
         "publisher": "Susquehanna International Group",
         "url": "https://sig.com/who-we-are/",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jeff Yass — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jeff_Yass",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -8794,11 +8847,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Jeff_Yass",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jeff_Yass",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -9419,6 +9472,13 @@
         "publisher": "Bajaj Auto",
         "url": "https://www.bajajauto.com/leadership",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bajaj Heritage — family and business history",
+        "publisher": "Bajaj Group",
+        "url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9463,11 +9523,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
+        "evidence_url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Bajaj Group archive discusses selected members and the group's family history; it is not a complete genealogy or statement of beneficial ownership."
       }
     ]
   },
@@ -9704,7 +9764,23 @@
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Pharmacy",
+        "institution": "College of Pharmaceutical Sciences, Manipal",
+        "source_url": "https://www.smude.edu.in/mcops-manipal/news-events/divi-murali--managing-director--divis-laboratories--an-mcopsean-.html"
+      },
+      {
+        "qualification": "Postgraduate degree in Pharmaceutical Chemistry",
+        "institution": "College of Pharmacy, Manipal",
+        "source_url": "https://financialfilings.com/filings/divis-laboratories-ltd/annual-report/2024/59087284/"
+      },
+      {
+        "qualification": "Ph.D. in Pharmaceutical Sciences",
+        "institution": "Kakatiya University",
+        "source_url": "https://www.divislabs.com/api-manufacturing-company/leadership/"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
@@ -9745,11 +9821,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.divislabs.com/api-manufacturing-company/leadership/",
+        "evidence_url": "https://www.divislabs.com/api-manufacturing-company/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company leadership page profiles Dr. Murali Divi; this RICHLIST entry is family-linked and the source does not establish the whole family's personal holdings."
       }
     ]
   },
@@ -9873,11 +9949,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.dlf.in/about-us",
+        "evidence_url": "https://www.dlf.in/about-us",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official DLF profile identifies Dr. Kushal Pal Singh as Chairman Emeritus and provides public career recognition."
       }
     ]
   },
@@ -10353,6 +10429,13 @@
         "url": "https://www.shapoorjipallonji.com/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Shapoor Mistry & family — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shapoor_Mistry",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -10365,11 +10448,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Shapoor_Mistry",
+        "evidence_url": "https://en.wikipedia.org/wiki/Shapoor_Mistry",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article focuses on Shapoor Mistry as the principal individual, not all members of this family-linked wealth profile."
       },
       {
         "platform": "facebook",
@@ -10544,11 +10627,11 @@
       },
       {
         "platform": "official_website",
-        "status": "reported",
-        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
-        "evidence_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
+        "status": "verified",
+        "url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
+        "evidence_url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
         "reviewed_at": "2026-12-28",
-        "notes": "Government of India award citation is an official public institutional biography, not Pankaj Patel's personal website."
+        "notes": "Official Zydus board profile is the direct company biography. Government award citations remain a separate supporting reference."
       }
     ]
   },
@@ -11049,6 +11132,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Masayoshi Son — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -11073,11 +11163,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+        "evidence_url": "https://en.wikipedia.org/wiki/Masayoshi_Son",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -11285,7 +11375,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Engineering in Electronic Information Engineering",
+        "institution": "Zhejiang University",
+        "year": "2007",
+        "source_url": "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+      },
+      {
+        "qualification": "Master of Engineering in Information and Communication Engineering",
+        "institution": "Zhejiang University",
+        "year": "2010",
+        "source_url": "https://en.wikipedia.org/wiki/Liang_Wenfeng"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "AI and hedge fund interests associated with DeepSeek and High-Flyer Capital Management.",
@@ -11360,7 +11463,7 @@
         "url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
         "evidence_url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -11492,7 +11595,7 @@
         "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
         "evidence_url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -12075,6 +12178,11 @@
         "qualification": "Bachelor of Arts/Science",
         "institution": "Bryn Mawr College",
         "source_url": "https://www.forbes.com/profile/jacqueline-mars/"
+      },
+      {
+        "qualification": "Bachelor's degree",
+        "institution": "Bryn Mawr College",
+        "source_url": "https://en.wikipedia.org/wiki/Jacqueline_Mars"
       }
     ],
     "achievements": [
@@ -12120,6 +12228,13 @@
         "url": "https://www.mars.com/about/history",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jacqueline Mars — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jacqueline_Mars",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -12145,11 +12260,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Jacqueline_Mars",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jacqueline_Mars",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -12177,11 +12292,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.mars.com/about/history",
+        "evidence_url": "https://www.mars.com/about/history",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company history identifies Jacqueline Badger Mars among the next generation who led the company's globalisation; it is a group history, not a full individual biography."
       }
     ]
   },
@@ -12315,11 +12430,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.mars.com/about/history",
+        "evidence_url": "https://www.mars.com/about/history",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company history identifies John F. Mars among the next generation who led the company's globalisation; it is a group history, not a full individual biography."
       }
     ]
   },
@@ -12621,7 +12736,13 @@
     "country": "Austria",
     "date_of_birth": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Business administration studies",
+        "institution": "Salzburg University of Applied Sciences",
+        "source_url": "https://en.wikipedia.org/wiki/Mark_Mateschitz"
+      }
+    ],
     "achievements": [
       {
         "title": "Inherited a 49% stake in Red Bull",
@@ -12658,6 +12779,13 @@
           "global_rank_and_real_time_net_worth",
           "reported_age"
         ]
+      },
+      {
+        "title": "Mark Mateschitz — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mark_Mateschitz",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -12683,11 +12811,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Mark_Mateschitz",
+        "evidence_url": "https://en.wikipedia.org/wiki/Mark_Mateschitz",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -12802,6 +12930,13 @@
         "url": "https://en.wikipedia.org/wiki/Thomas_F._Frist_Jr.",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas F. Frist Jr. — Co-Founder and Chairman Emeritus of HCA",
+        "publisher": "Washington University in St. Louis",
+        "url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -12854,10 +12989,10 @@
       {
         "platform": "official_website",
         "status": "reported",
-        "url": "https://www.hcahealthcare.com/about/leadership/",
-        "evidence_url": "https://www.hcahealthcare.com/about/leadership/",
+        "url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/",
+        "evidence_url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
+        "notes": "Official university profile documents Thomas Frist Jr.'s education and HCA role; the RICHLIST record is family-linked."
       }
     ]
   },
@@ -12941,6 +13076,13 @@
         "url": "https://b.capital/team/eduardo-saverin/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Eduardo Saverin — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Eduardo_Saverin",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -12966,11 +13108,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Eduardo_Saverin",
+        "evidence_url": "https://en.wikipedia.org/wiki/Eduardo_Saverin",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
@@ -13071,6 +13213,13 @@
         "url": "https://www.midea.com.cn/en/about-midea/news/news-2020-07-09",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "He Xiangjian & family — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/He_Xiangjian",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -13090,11 +13239,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/He_Xiangjian",
+        "evidence_url": "https://en.wikipedia.org/wiki/He_Xiangjian",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article covers He Xiangjian, one principal associated with this family-linked wealth profile; it does not describe every family member."
       },
       {
         "platform": "facebook",
@@ -13213,6 +13362,13 @@
         "url": "https://www.tencent.com/our-actions/governance/board-of-directors/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Ma Huateng — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pony_Ma",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -13238,11 +13394,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Pony_Ma",
+        "evidence_url": "https://en.wikipedia.org/wiki/Pony_Ma",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located as a secondary biographical cross-check; material facts must be supported with primary or independent sources."
       },
       {
         "platform": "facebook",
