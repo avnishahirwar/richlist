@@ -227,7 +227,9 @@ function syncProfileSources(html, profile, hindi) {
   const placeholder = !existingSection ? html.match(placeholderPattern) : null;
   if (!existingSection && !placeholder) return { html, added: 0 };
 
-  const currentHtml = existingSection ? existingSection[2] : placeholder[0];
+  const currentHtml = existingSection
+    ? existingSection[2].replace(/<div\b[^>]*\bid=["']profile-sources["'][^>]*>\s*<\/div>/gi, "")
+    : placeholder[0];
   const existing = new Set([...currentHtml.matchAll(/\bhref=["']([^"']+)["']/gi)].map(item =>
     item[1].replace(/&amp;/g, "&")
   ));
@@ -271,7 +273,13 @@ function syncProfileSources(html, profile, hindi) {
     });
   }
 
-  if (!additions.length) return { html, added: 0 };
+  if (!additions.length) {
+    if (existingSection && currentHtml !== existingSection[2]) {
+      const cleanedSection = existingSection[1] + currentHtml + existingSection[3];
+      return { html: html.replace(sectionPattern, cleanedSection), added: 0 };
+    }
+    return { html, added: 0 };
+  }
   if (existingSection) {
     const updatedList = existingSection[1] + currentHtml + additions.join("") + existingSection[3];
     return { html: html.replace(sectionPattern, updatedList), added: additions.length };
