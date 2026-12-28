@@ -16,6 +16,7 @@ assert.ok(api.includes("WHERE f.user_id=?"), "The aggregate feed must be restric
 assert.ok(api.includes("person_news_cache"), "The aggregate feed must read the saved person-news cache.");
 assert.ok(api.includes("person_events"), "The aggregate feed must read published person events.");
 assert.ok(api.includes("follow_alert_preferences"), "The aggregate feed must return per-person alert preferences.");
+assert.ok(api.includes("push_enabled") && api.includes("pushEnabled"), "The aggregate feed must preserve per-person background push preferences.");
 assert.ok(api.includes("status='published'"), "Only published events may enter the user feed.");
 assert.ok(api.includes("safeHttpsUrl"), "External news and event links must be HTTPS validated.");
 assert.ok(!api.includes("api.gdeltproject.org") && !api.includes("api.newscatcher.com"), "The aggregate feed must not make paid or upstream news calls.");
