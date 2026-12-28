@@ -30,6 +30,7 @@
       <button type="button" class="admin-tab active" data-panel="overview-panel">Overview</button>
       <button type="button" class="admin-tab" data-panel="records-panel">Records</button>
       <button type="button" class="admin-tab" data-panel="events-panel">Events & updates</button>
+      <button type="button" class="admin-tab" data-panel="claims-panel">Profile claims</button>
       <button type="button" class="admin-tab" data-panel="drafts-panel">Draft review</button>
       <button type="button" class="admin-tab" data-panel="assets-panel">Assets & rights</button>
       <button type="button" class="admin-tab" data-panel="audit-panel">Audit trail</button>
@@ -134,6 +135,20 @@
         </form>
       </div>
       <p class="admin-note">Times are interpreted in the IANA time zone entered above. Public events are automatically hidden after their end time by the profile API.</p>
+    </section>
+
+    <section id="claims-panel" class="admin-panel">
+      <div class="admin-panel-heading">
+        <div><div class="eyebrow">IDENTITY OWNERSHIP · MANUAL REVIEW</div><h2>Verified person claims</h2></div>
+        <button id="claims-refresh" class="button button-outline" type="button">Refresh claim queue</button>
+      </div>
+      <div class="admin-warning">Approve only after opening the submitted official-channel URL and confirming that the exact one-time RICHLIST code is published there. Google/account sign-in alone is not identity proof. Never request identity-document uploads, private contact details or financial account information here.</div>
+      <div class="admin-editor-form">
+        <label class="admin-check"><input id="claim-proof-confirmed" type="checkbox"> I manually checked the official URL and confirmed the one-time code.</label>
+        <label>Reviewer note <input id="claim-review-note" maxlength="500" placeholder="Explain which official source was checked; at least 8 characters."></label>
+      </div>
+      <div id="claim-review-list" class="admin-draft-list" aria-live="polite">Loading profile claims…</div>
+      <p class="admin-note">Approved claims only add a Verified Person badge and permission to send corrections. Accepted corrections enter the editorial review queue; publication still requires evidence review, a GitHub change and a successful production sync.</p>
     </section>
 
     <section id="drafts-panel" class="admin-panel">
