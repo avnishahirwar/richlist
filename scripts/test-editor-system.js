@@ -59,6 +59,7 @@ const validEvent = {
 assert.deepEqual(validatePersonEvent(validEvent).error, undefined);
 assert.ok(validatePersonEvent({ ...validEvent, eventUrl: "http://unsafe.example/event" }).error);
 assert.ok(validatePersonEvent({ ...validEvent, sourceUrl: "" }).error);
+assert.ok(validatePersonEvent({ ...validEvent, sourceUrl: validEvent.eventUrl }).error);
 assert.ok(validatePersonEvent({ ...validEvent, startsAt: "2027-01-15T10:00:00" }).error);
 assert.ok(validatePersonEvent({ ...validEvent, timeZone: "Not/A_Timezone" }).error);
 
