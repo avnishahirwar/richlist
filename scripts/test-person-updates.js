@@ -115,6 +115,6 @@ assert.ok(updatesApi.includes("https://api.newscatcherapi.com/news-api/search"))
 assert.ok(updatesApi.includes('effort: "low"'));
 assert.ok(updatesApi.includes("NEWSCATCHER_CACHE_TTL_MS = 24 * 60 * 60 * 1000"));
 assert.ok(updatesApi.includes("claimProviderRequest"));
-assert.ok(helper.content);
+assert.equal(typeof normalizeNewsCatcherArticles, "function");
 
 console.log("RICHLIST person updates and follow alert tests passed.");
