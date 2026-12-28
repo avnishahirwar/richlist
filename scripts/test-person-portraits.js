@@ -108,8 +108,10 @@ for(const person of withPortraits){
       assert.ok(html.includes('name="twitter:image" content="'+image.url+'"'),
         page+" Twitter image must use the approved absolute URL.");
     }
-    assert.ok(html.includes(image.license_url),page+" must preserve the licence URL.");
-    assert.ok(html.includes(image.source_url),page+" must preserve the image source URL.");
+    const escapedLicenseUrl=String(image.license_url).replace(/&/g,"&amp;");
+    const escapedSourceUrl=String(image.source_url).replace(/&/g,"&amp;");
+    assert.ok(html.includes(escapedLicenseUrl),page+" must preserve the licence URL.");
+    assert.ok(html.includes(escapedSourceUrl),page+" must preserve the image source URL.");
     const displayNote = page.startsWith("hi/") && local
       ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
       : image.transformation_note;
