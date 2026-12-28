@@ -54,9 +54,9 @@ function iconSvg(platform) {
 
 function setAttribute(tag, name, value) {
   const escaped = escapeHtml(value);
-  const pattern = new RegExp("\\\\b" + name + "=(['\\\"])[^'\\\"]*\\\\1", "i");
+  const pattern = new RegExp("\\b" + name + "=(['"])[^'"]*\\1", "i");
   if (pattern.test(tag)) return tag.replace(pattern, name + '="' + escaped + '"');
-  return tag.replace(/\\s*\\/?\\s*>$/, " " + name + '="' + escaped + '">');
+  return tag.replace(/\s*\/?\s*>$/, " " + name + '="' + escaped + '">');
 }
 
 function insertProfilePortrait(html, profile) {
@@ -67,15 +67,15 @@ function insertProfilePortrait(html, profile) {
       !safeHttps(image.url) || !image.credit || !image.license || !safeHttps(image.license_url) ||
       !safeHttps(image.source_url)) return { html, added: false };
 
-  const photoPattern = /<img\\b[^>]*\\bid=["']profile-photo["'][^>]*>/i;
+  const photoPattern = /<img\b[^>]*\bid=["']profile-photo["'][^>]*>/i;
   const photoMatch = html.match(photoPattern);
   if (!photoMatch) return { html, added: false };
   let photo = photoMatch[0];
   photo = setAttribute(photo, "src", "/" + expectedPath);
   photo = setAttribute(photo, "alt", image.alt || profile.name + " portrait");
-  const classMatch = photo.match(/\\bclass=(["'])([^"']*)\\1/i);
+  const classMatch = photo.match(/\bclass=(["'])([^"']*)\1/i);
   if (classMatch) {
-    const classes = classMatch[2].split(/\\s+/).filter(Boolean).filter(name => name !== "hidden");
+    const classes = classMatch[2].split(/\s+/).filter(Boolean).filter(name => name !== "hidden");
     if (!classes.includes("profile-photo")) classes.push("profile-photo");
     photo = photo.replace(classMatch[0], 'class="' + classes.join(" ") + '"');
   } else {
@@ -83,18 +83,18 @@ function insertProfilePortrait(html, profile) {
   }
   html = html.replace(photoPattern, photo);
 
-  const placeholderPattern = /<div\\b[^>]*\\bid=["']profile-photo-placeholder["'][^>]*>/i;
+  const placeholderPattern = /<div\b[^>]*\bid=["']profile-photo-placeholder["'][^>]*>/i;
   if (placeholderPattern.test(html)) {
     html = html.replace(placeholderPattern, tag => {
-      const found = tag.match(/\\bclass=(["'])([^"']*)\\1/i);
-      const classes = found ? found[2].split(/\\s+/).filter(Boolean) : [];
+      const found = tag.match(/\bclass=(["'])([^"']*)\1/i);
+      const classes = found ? found[2].split(/\s+/).filter(Boolean) : [];
       if (!classes.includes("hidden")) classes.push("hidden");
       return found ? tag.replace(found[0], 'class="' + classes.join(" ") + '"') :
         tag.replace(/>$/, ' class="hidden">');
     });
   }
 
-  const attributionPattern = /(<p\\b[^>]*\\bid=["']photo-attribution["'][^>]*>)([\\s\\S]*?)(<\\/p>)/i;
+  const attributionPattern = /(<p\b[^>]*\bid=["']photo-attribution["'][^>]*>)([\s\S]*?)(<\/p>)/i;
   if (attributionPattern.test(html)) {
     const attribution = '<span class="photo-credit">' + escapeHtml(image.credit) + "</span> · " +
       '<a class="text-link" href="' + escapeHtml(image.license_url) +
