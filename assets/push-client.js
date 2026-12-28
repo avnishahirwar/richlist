@@ -81,3 +81,31 @@ export async function ensurePushSubscription() {
   if (!baselineSaved) throw new Error("Your existing updates could not be saved as the alert baseline. Try again while signed in.");
   return { registered: true };
 }
+
+
+export async function disablePushSubscription() {
+  if (!("serviceWorker" in navigator)) {
+    throw new Error("This browser does not have a RICHLIST service worker.");
+  }
+
+  const registration = await navigator.serviceWorker.getRegistration("/");
+  if (!registration) return { removed: false };
+
+  const subscription = await registration.pushManager.getSubscription();
+  if (subscription) {
+    const response = await fetch("/api/push/subscribe", {
+      method: "DELETE",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ endpoint: subscription.endpoint })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "This device's push subscription could not be removed.");
+    const unsubscribed = await subscription.unsubscribe();
+    if (!unsubscribed) throw new Error("The browser did not remove this device's push subscription.");
+  }
+
+  await caches.delete(BASELINE_CACHE);
+  await registration.unregister();
+  return { removed: true };
+}
