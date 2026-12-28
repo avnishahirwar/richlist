@@ -2903,7 +2903,26 @@
         "source_url": "https://sunpharma.com/board-of-directors/"
       }
     ],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Dilip_Shanghvi1.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Dilip_Shanghvi1.jpg",
+      "alt": "Dilip Shanghvi, founder of Sun Pharmaceutical Industries",
+      "credit": "M. Arvindd Shanmugam / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dilip_Shanghvi1.jpg",
+      "title": "Dilip Shanghvi portrait, 2015",
+      "caption": "Portrait of Dilip Shanghvi, founder of Sun Pharmaceutical Industries. The Wikimedia Commons file page identifies him as the depicted person and credits M. Arvindd Shanmugam.",
+      "keywords": [
+        "Dilip Shanghvi",
+        "Sun Pharma founder",
+        "Dilip Shanghvi portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original photograph uploaded by M. Arvindd Shanmugam on 19 November 2015 under CC BY-SA 4.0; the Wikimedia Commons structured data identifies Dilip Shanghvi as the depicted person. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    },
     "social_profiles": [],
     "source_of_wealth": "Pharmaceuticals and equity interests associated with Sun Pharmaceutical Industries and related businesses.",
     "estimated_net_worth": "26.3 billion",
