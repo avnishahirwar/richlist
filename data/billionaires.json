@@ -9120,7 +9120,27 @@
         "source_url": "https://torrentelectricals.com/company/leadership/samir-mehta/"
       }
     ],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sudhir_U_Mehta.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Sudhir_U_Mehta.jpg",
+      "alt": "Sudhir Uttamlal Mehta, one of the brothers covered by the joint Sudhir & Samir Mehta profile",
+      "credit": "VT Gujarat / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sudhir_U_Mehta.jpg",
+      "title": "Sudhir U. Mehta portrait",
+      "caption": "Sudhir Uttamlal Mehta. This joint wealth profile covers brothers Sudhir and Samir Mehta; this photograph depicts Sudhir only.",
+      "keywords": [
+        "Sudhir U Mehta",
+        "Sudhir Uttamlal Mehta",
+        "Sudhir & Samir Mehta",
+        "Torrent Group",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph by VT Gujarat under CC BY-SA 4.0; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching. Samir Mehta is not depicted."
+    },
     "social_profiles": [],
     "source_of_wealth": "Pharmaceuticals, power and related Torrent Group businesses.",
     "estimated_net_worth": "17.5 billion",
