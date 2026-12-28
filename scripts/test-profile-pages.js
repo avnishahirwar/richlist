@@ -81,7 +81,7 @@ for (const profile of published) {
     const html = fs.readFileSync(absolute, "utf8");
     assert.ok(html.includes('data-profile-slug="' + profile.slug + '"'), "Profile page slug does not match its data record: " + localePath);
 
-    assert.ok(!/<ol\\b[^>]*class=["']source-list["'][^>]*>[\\s\\S]*?<div\\b[^>]*id=["']profile-sources["']/i.test(html),
+    assert.ok(!/<ol\b[^>]*class=["']source-list["'][^>]*>[\s\S]*?<div\b[^>]*id=["']profile-sources["']/i.test(html),
       localePath + " must not retain an empty profile-sources placeholder inside its source list.");
     assert.equal((html.match(/id=["']profile-sources["']/gi) || []).length, 1,
       localePath + " must contain exactly one profile-sources ID.");
