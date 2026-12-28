@@ -828,6 +828,10 @@
       fetch("/api/profile-claims?slug=" + encodeURIComponent(slug), { cache: "no-store" })
         .then(response => response.ok ? response.json() : null)
         .then(claimState => {
+          const manageLink = profileActionRow?.querySelector(".profile-claim-link");
+          if (manageLink && claimState?.ownClaim?.status === "verified") {
+            manageLink.textContent = isHindiProfile ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile";
+          }
           if (!claimState?.verifiedManager) return;
           const heading = byId("profile-name");
           if (!heading || heading.querySelector(".verified-person-badge")) return;
