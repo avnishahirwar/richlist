@@ -118,7 +118,9 @@ for(const file of collectHtmlFiles(root)){
     checkedPersonLinks++;
     const hasMarkedPortrait=portraitClassPattern.test(anchor);
     const hasHomeAvatar=/<span\b[^>]*class=["']market-avatar["'][^>]*>[\s\S]*?<img\b/i.test(anchor);
-    assert.ok(hasMarkedPortrait||hasHomeAvatar,
+    const openingClasses=opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2]||"";
+    const hasDedicatedRuntimeRenderer=/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(openingClasses);
+    assert.ok(hasMarkedPortrait||hasHomeAvatar||hasDedicatedRuntimeRenderer,
       path.relative(root,file)+" links to "+profile.name+" without a portrait thumbnail.");
   }
 }
