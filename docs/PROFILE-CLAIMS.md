@@ -36,6 +36,10 @@ Do not submit private home addresses, personal phone numbers, private email addr
 - Audit metadata is written to the existing editorial audit table where available. The review API reports whether that audit write succeeded.
 - Existing published profile content and unrelated account/payment/follow data are not overwritten by this feature.
 
+## Audit history
+
+Claim starts, public proof submissions, expired challenge codes, correction submissions and every reviewer decision are recorded in the append-only `profile_claim_audit` table in RICHDB. Writes tied to a state transition are grouped in the same RICHDB batch as the claim/suggestion update; audit references become nullable if the related user account is later deleted, preserving the event record without retaining that account's email. The existing admin audit endpoint also reads these events when migration 0010 is present. An additional best-effort copy is written to the existing INTELDB editorial audit log for continuity.
+
 ## Launch gates — keep disabled until complete
 
 The Cloudflare Pages environment flag `PROFILE_CLAIMS_ENABLED` must remain unset/off until all items below are explicitly checked:
