@@ -24,8 +24,22 @@ const sold = {...verifiedActive, asset_id:"jet-02", lifecycle_status:"sold", eve
 const destroyed = {...verifiedActive, asset_id:"jet-03", lifecycle_status:"destroyed", event_date:"2026-02-01"};
 const reported = {...verifiedActive, asset_id:"jet-04", verification_status:"reported"};
 const missingEvidence = {...verifiedActive, asset_id:"jet-05", sources:[]};
+const verifiedCar = {
+  ...verifiedActive,
+  asset_id:"car-01",
+  asset_type:"car",
+  manufacturer:"Mercedes-Benz",
+  model:"Mercedes-Maybach S-Class",
+  vehicle_category:"luxury_car",
+  model_year:2026
+};
 
 assert.deepEqual(validatePersonalAsset(verifiedActive), []);
+assert.deepEqual(validatePersonalAsset(verifiedCar), []);
+assert.deepEqual(getCurrentPersonalAssets([verifiedCar]).map(x => x.asset_type), ["car"]);
+assert.ok(validatePersonalAsset({...verifiedCar, vehicle_category:"private_jet"}).some(x => x.includes("vehicle_category")));
+assert.ok(validatePersonalAsset({...verifiedCar, model_year:1700}).some(x => x.includes("model_year")));
+assert.ok(validatePersonalAsset({...verifiedCar, vin:"1HGCM82633A004352"}).some(x => x.includes("Sensitive vehicle/location field")));
 assert.deepEqual(getCurrentPersonalAssets([verifiedActive,sold,destroyed,reported,missingEvidence]).map(x=>x.asset_id), ["jet-01"]);
 assert.deepEqual(getArchivedPersonalAssets([verifiedActive,sold,destroyed,reported]).map(x=>x.asset_id), ["jet-02","jet-03"]);
 assert.ok(validatePersonalAsset(missingEvidence).length > 0);
