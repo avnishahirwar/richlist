@@ -53,6 +53,16 @@ Portraits require a suitable licence or documented permission. Record credit, li
 - A new purchase is a new asset record with its own stable `asset_id`; do not overwrite the previously owned aircraft or vessel. Do not infer ownership from travel use, chartering, company affiliation or a representative photograph.
 - Lifecycle changes are reflected automatically from the source-reviewed data state. They are not a guaranteed real-time aircraft/vessel tracking or event-monitoring feed; every change needs reliable public evidence and editorial review.
 
+## Personal asset research coverage — 28 December 2026
+
+- Added source-reviewed aircraft and vessel records for Jeff Bezos, Sergey Brin, Larry Page, Lakshmi Mittal, Ken Griffin, Eric Schmidt and Larry Ellison.
+- The new records include three aircraft models plus a support vessel and a former jet for Bezos; two distinct Dragonfly yachts for Sergey Brin; Larry Page's former Senses yacht; Lakshmi Mittal's current ALAIYA and former AMEVI/AALTO (now BATELLO); Ken Griffin's DEFY; Eric Schmidt's WHISPER (listed for sale in August 2026, but no completed sale confirmed in the sources reviewed); and Larry Ellison's reported MUSASHI association.
+- Ownership, beneficial ownership, trust/company registration and use-only relationships remain distinct. Claims lacking public proof of legal title are labelled `reported`, not `verified`.
+- Historical events preserve the source precision: year-only sale dates remain `YYYY`, month precision remains `YYYY-MM`, and full dates are used only when reported. Reported former assets now appear in the historical section too.
+- ABEONA has a specific vessel image from Wikimedia Commons under CC BY-SA 4.0 with attribution. No other image was added where the exact vessel/photo reuse rights could not be confirmed.
+- Aircraft registration identifiers, live vessel/aircraft locations and security-sensitive movement information are not published.
+- Sources include YachtBuyer, Lürssen, Feadship, Port Nikau Marine, Forbes, Business Insider, Fox Business, SuperYacht Times, Wikimedia Commons and specialist vessel databases. Each record stores its supporting links and review date.
+
 ## SEO and source handling
 The current 2026 directories show 34 source-reviewed Global Top 100 entries, 24 India Top 100 entries, 12 Madhya Pradesh regional entries and 6 Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
