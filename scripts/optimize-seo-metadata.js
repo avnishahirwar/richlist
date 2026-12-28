@@ -235,6 +235,39 @@ function canonicalFor(relative, current, noindex, person) {
 
 let imageRecordsByPath = new Map();
 
+function firstPartySocialImage(person) {
+  const image = person && person.image ? person.image : null;
+  let localPath = image && image.local_path ? String(image.local_path) : "";
+
+  if (!localPath && image && image.url) {
+    try {
+      const parsed = new URL(image.url);
+      if (parsed.origin === ORIGIN) localPath = parsed.pathname;
+    } catch {}
+  }
+
+  localPath = decode(localPath.split("?")[0]).replace(/^\\/+/, "");
+  if (localPath) {
+    const absolutePath = path.resolve(ROOT, localPath);
+    const insideRoot = absolutePath.startsWith(ROOT + path.sep);
+    if (insideRoot && fs.existsSync(absolutePath) && fs.statSync(absolutePath).isFile()) {
+      return {
+        url: ORIGIN + "/" + localPath.replace(/\\\\/g, "/"),
+        alt: (image && (image.alt || image.title)) || (person.name + " portrait"),
+        mimeType: path.extname(localPath).toLowerCase() === ".png" ? "image/png"
+          : path.extname(localPath).toLowerCase() === ".jpg" || path.extname(localPath).toLowerCase() === ".jpeg" ? "image/jpeg"
+          : path.extname(localPath).toLowerCase() === ".webp" ? "image/webp" : "image/jpeg"
+      };
+    }
+  }
+
+  return {
+    url: DEFAULT_IMAGE,
+    alt: "RICHLIST — Global Billionaire Intelligence",
+    mimeType: "image/png"
+  };
+}
+
 function updateImageTags(html) {
   return html.replace(/<img\b[^>]*>/gi, tag => {
     let updated = tag;
@@ -367,8 +400,9 @@ for (const file of htmlFiles) {
 
   const keywords = focusKeywords(relative, finalTitle, h1, person, isHindi).filter(Boolean).slice(0, 5);
   const focusKeyword = keywords[0];
-  const image = person && person.image && person.image.url ? person.image.url : DEFAULT_IMAGE;
-  const imageAlt = person && person.image ? person.image.alt : "RICHLIST — Global Billionaire Intelligence";
+  const socialImage = firstPartySocialImage(person);
+  const image = socialImage.url;
+  const imageAlt = socialImage.alt;
   const urlValue = canonical || canonicalFor(relative, "", false, person);
   const descriptionValue = description || pageDescriptions[relative] || "Source-led billionaire wealth and business research from RICHLIST.";
 
@@ -384,7 +418,7 @@ for (const file of htmlFiles) {
   html = upsertMeta(html, "property", "og:url", urlValue);
   html = upsertMeta(html, "property", "og:image", image);
   html = upsertMeta(html, "property", "og:image:alt", imageAlt);
-  html = upsertMeta(html, "property", "og:image:type", image.endsWith(".png") ? "image/png" : "image/webp");
+  html = upsertMeta(html, "property", "og:image:type", socialImage.mimeType);
   html = upsertMeta(html, "name", "twitter:card", "summary_large_image");
   html = upsertMeta(html, "name", "twitter:title", finalTitle);
   html = upsertMeta(html, "name", "twitter:description", descriptionValue);
