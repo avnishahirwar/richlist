@@ -90,23 +90,48 @@ export async function onRequestPost({ request, env }) {
     const challenge = await createClaimChallenge();
     const claimId = existing?.claim_id || crypto.randomUUID();
     const name = String(profile.name || record.name || "").slice(0, 180);
+    const expiresAt = now + 14*24*60*60;
+    const auditAction = existing ? "claim_resubmitted" : "claim_submitted";
+    const auditSummary = existing ? "Claimant resubmitted a profile verification request." : "Claimant submitted a profile verification request.";
+    const auditMetadata = JSON.stringify({
+      claimType: validation.value.claimType,
+      representativeRole: validation.value.representativeRole
+    });
     if (existing) {
-      await env.RICHDB.prepare(
-        "UPDATE profile_claims SET person_name=?,claimant_email=?,claimant_name=?,claim_type=?,representative_role=?,official_url=?,challenge_code_hash=?,claim_reason=?,status='pending_verification',submitted_at=?,updated_at=?,expires_at=?,reviewed_by=NULL,reviewed_at=NULL,review_note='' " +
-        "WHERE claim_id=? AND status IN ('pending_verification','rejected')"
-      ).bind(
-        name,user.email,user.full_name || "",validation.value.claimType,validation.value.representativeRole,
-        validation.value.officialUrl,challenge.codeHash,validation.value.claimReason,now,now,now+14*24*60*60,claimId
-      ).run();
+      await env.RICHDB.batch([
+        env.RICHDB.prepare(
+          "UPDATE profile_claims SET person_name=?,claimant_email=?,claimant_name=?,claim_type=?,representative_role=?,official_url=?,challenge_code_hash=?,claim_reason=?,status='pending_verification',submitted_at=?,updated_at=?,expires_at=?,reviewed_by=NULL,reviewed_at=NULL,review_note='' " +
+          "WHERE claim_id=? AND status IN ('pending_verification','rejected')"
+        ).bind(
+          name,user.email,user.full_name || "",validation.value.claimType,validation.value.representativeRole,
+          validation.value.officialUrl,challenge.codeHash,validation.value.claimReason,now,now,expiresAt,claimId
+        ),
+        env.RICHDB.prepare(
+          "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+          "SELECT ?,?,?,'claimant',?,?,?,?,? WHERE EXISTS " +
+          "(SELECT 1 FROM profile_claims WHERE claim_id=? AND claimant_user_id=? AND status='pending_verification' AND challenge_code_hash=?)"
+        ).bind(
+          crypto.randomUUID(),claimId,user.id,auditAction,slug,auditSummary,auditMetadata,now,
+          claimId,user.id,challenge.codeHash
+        )
+      ]);
     } else {
-      await env.RICHDB.prepare(
-        "INSERT INTO profile_claims (claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,representative_role,official_url,challenge_code_hash,claim_reason,status,submitted_at,updated_at,expires_at) " +
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?,'pending_verification',?,?,?)"
-      ).bind(
-        claimId,slug,name,user.id,user.email,user.full_name || "",validation.value.claimType,
-        validation.value.representativeRole,validation.value.officialUrl,challenge.codeHash,
-        validation.value.claimReason,now,now,now+14*24*60*60
-      ).run();
+      await env.RICHDB.batch([
+        env.RICHDB.prepare(
+          "INSERT INTO profile_claims (claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,representative_role,official_url,challenge_code_hash,claim_reason,status,submitted_at,updated_at,expires_at) " +
+          "VALUES (?,?,?,?,?,?,?,?,?,?,?,'pending_verification',?,?,?)"
+        ).bind(
+          claimId,slug,name,user.id,user.email,user.full_name || "",validation.value.claimType,
+          validation.value.representativeRole,validation.value.officialUrl,challenge.codeHash,
+          validation.value.claimReason,now,now,expiresAt
+        ),
+        env.RICHDB.prepare(
+          "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+          "VALUES (?,?,?,'claimant',?,?,?,?,?)"
+        ).bind(
+          crypto.randomUUID(),claimId,user.id,auditAction,slug,auditSummary,auditMetadata,now
+        )
+      ]);
     }
 
     return json({
@@ -114,7 +139,7 @@ export async function onRequestPost({ request, env }) {
       claimId,
       status: "pending_verification",
       challengeCode: challenge.code,
-      expiresAt: now + 14*24*60*60,
+      expiresAt,
       instructions: "Publish this one-time code on the official page you supplied, then keep that page publicly accessible while RICHLIST reviews it. The review team will visit the URL and compare the visible code. The code is shown only once; submit the request again to generate a replacement if you lose it."
     }, existing ? 200 : 201);
   } catch (error) {
