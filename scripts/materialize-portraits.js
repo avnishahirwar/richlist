@@ -7,7 +7,7 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
 const PUBLIC_ORIGIN = "https://richlist.pages.dev";
 const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
-const allowedLicence = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?)$/i;
+const allowedLicence = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i;
 
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
@@ -68,17 +68,36 @@ async function main() {
     assertSlug(profile.slug);
     const originalUrl = image.original_url || image.url;
     const parsed = new URL(originalUrl);
-    if (parsed.protocol !== "https:" || parsed.hostname !== "upload.wikimedia.org") {
-      throw new Error("Portrait source host is not approved for this one-time import: " + originalUrl);
-    }
+    const isPibSource = image.storage === "pib_free_reproduction";
     if (!image.credit || !image.license || !image.license_url || !image.source_url) {
       throw new Error("Missing creator, licence, licence URL or source page for " + profile.slug);
     }
     if (!allowedLicence.test(image.license)) {
-      throw new Error("Licence is not in the approved CC BY / CC BY-SA / public-domain import set: " + image.license);
+      throw new Error("Portrait licence is not in the approved reuse set: " + image.license);
     }
-    if (!/^https:\/\/commons\.wikimedia\.org\//i.test(image.source_url)) {
-      throw new Error("Expected a Wikimedia Commons source page for " + profile.slug);
+    if (isPibSource) {
+      const sourceUrl = new URL(image.source_url);
+      if (parsed.protocol !== "https:" || parsed.hostname !== "static.pib.gov.in" ||
+          !parsed.pathname.startsWith("/WriteReadData/")) {
+        throw new Error("PIB-reuse images must originate from the official PIB static media host: " + originalUrl);
+      }
+      if (sourceUrl.protocol !== "https:" ||
+          !["www.pib.gov.in", "pib.gov.in"].includes(sourceUrl.hostname) ||
+          sourceUrl.pathname !== "/PressReleasePage.aspx") {
+        throw new Error("PIB-reuse portraits must cite their official PIB press-release page: " + image.source_url);
+      }
+      if (image.license !== "PIB Copyright Policy: free reproduction of PIB-owned material; third-party materials excluded" ||
+          image.license_url !== "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=630&reg=48") {
+        throw new Error("PIB-reuse portrait must use the documented PIB copyright-policy terms and link.");
+      }
+    } else {
+      if (image.storage !== "wikimedia_commons_remote" ||
+          parsed.protocol !== "https:" || parsed.hostname !== "upload.wikimedia.org") {
+        throw new Error("Portrait source host is not approved for this one-time import: " + originalUrl);
+      }
+      if (!/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(image.source_url)) {
+        throw new Error("Expected a Wikimedia Commons file source page for " + profile.slug);
+      }
     }
     if (!/^https:\/\//i.test(image.license_url)) {
       throw new Error("Expected an HTTPS licence URL for " + profile.slug);
@@ -144,8 +163,11 @@ async function main() {
     image.mime_type = "image/webp";
     image.byte_size = webp.length;
     image.sha256 = sha256(webp);
+    image.source_storage = image.storage;
     image.storage = "first_party_static_asset";
-    image.transformation_note = "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.";
+    image.transformation_note = isPibSource
+      ? "Official PIB-hosted photograph from the linked Government of India press release. The PIB copyright policy permits free reproduction of PIB-owned website material, excludes third-party material and requires prominent source acknowledgement. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+      : "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.";
     image.derivative_license = image.license;
     image.materialized_at = new Date().toISOString();
     processed++;

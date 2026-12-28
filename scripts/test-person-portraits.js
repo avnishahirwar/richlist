@@ -33,19 +33,32 @@ function personSlugFromHref(href) {
     return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:null;
   }catch{return null;}
 }
-const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?)$/i;
+const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i;
 for(const person of withPortraits){
   const image=person.image;
   const local=image.storage==="first_party_static_asset";
-  const remote=image.storage==="wikimedia_commons_remote";
+  const remote=image.storage==="wikimedia_commons_remote"||image.storage==="pib_free_reproduction";
+  const pibSource=image.source_storage==="pib_free_reproduction"||image.storage==="pib_free_reproduction";
   assert.ok(local||remote,person.slug+" portrait must use an approved storage mode.");
   assert.ok(image.alt,person.slug+" portrait must have useful alt text.");
   assert.ok(image.credit,person.slug+" portrait must preserve attribution.");
   assert.ok(image.license,person.slug+" portrait must preserve its licence.");
   assert.match(image.license_url,/^https:\/\/\S+/i,person.slug+" portrait must link to its licence.");
-  assert.match(image.source_url,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i,person.slug+" portrait must link to a Wikimedia Commons source page.");
-  assert.ok(image.original_url && /^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url),
-    person.slug+" must retain the original Wikimedia image URL.");
+  if(pibSource){
+    assert.equal(image.license,"PIB Copyright Policy: free reproduction of PIB-owned material; third-party materials excluded",
+      person.slug+" PIB portrait must use the precise PIB reproduction policy.");
+    assert.equal(image.license_url,"https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=630&reg=48",
+      person.slug+" PIB portrait must link to the official copyright policy.");
+    assert.match(image.source_url,/^https:\/\/www\.pib\.gov\.in\/PressReleasePage\.aspx\?/i,
+      person.slug+" PIB portrait must cite its official press release.");
+    assert.ok(image.original_url&&/^https:\/\/static\.pib\.gov\.in\/WriteReadData\//i.test(image.original_url),
+      person.slug+" PIB portrait must retain its official PIB image URL.");
+  }else{
+    assert.match(image.source_url,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i,
+      person.slug+" portrait must link to a Wikimedia Commons source page.");
+    assert.ok(image.original_url && /^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url),
+      person.slug+" must retain the original Wikimedia image URL.");
+  }
   assert.ok(image.transformation_note,person.slug+" portrait must disclose how the image is displayed.");
 
   let expectedSrc;
@@ -95,8 +108,10 @@ for(const person of withPortraits){
       assert.ok(html.includes('name="twitter:image" content="'+image.url+'"'),
         page+" Twitter image must use the approved absolute URL.");
     }
-    assert.ok(html.includes(image.license_url),page+" must preserve the licence URL.");
-    assert.ok(html.includes(image.source_url),page+" must preserve the image source URL.");
+    const escapedLicenseUrl=String(image.license_url).replace(/&/g,"&amp;");
+    const escapedSourceUrl=String(image.source_url).replace(/&/g,"&amp;");
+    assert.ok(html.includes(escapedLicenseUrl),page+" must preserve the licence URL.");
+    assert.ok(html.includes(escapedSourceUrl),page+" must preserve the image source URL.");
     const displayNote = page.startsWith("hi/") && local
       ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
       : image.transformation_note;
