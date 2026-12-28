@@ -985,6 +985,92 @@
         ],
         "additionalProperties": false
       }
+    },
+    "public_reference_sources": {
+      "type": "array",
+      "minItems": 5,
+      "description": "Mandatory five-source public reference register for every published person or family profile. Always include one record each for Wikipedia, Facebook, Instagram, Google Knowledge Panel and official website. Use research_pending until that source has actually been checked; never invent a URL or claim a match. A verified status means the source is matched to the correct person and reviewed, not merely that a page exists.",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "status"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "wikipedia",
+              "facebook",
+              "instagram",
+              "google_knowledge_panel",
+              "official_website"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "reported",
+              "not_found",
+              "not_verified",
+              "research_pending"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri",
+            "description": "Independent evidence supporting the match, such as a company bio linking to the account."
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1200,
+            "description": "Brief identity-match reasoning, limitations or why a source is unavailable."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "reported",
+                    "not_found",
+                    "not_verified"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "reviewed_at"
+              ]
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
     }
   }
 }
