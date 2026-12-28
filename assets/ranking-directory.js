@@ -88,6 +88,11 @@
           link.classList.add("person-link-with-portrait");
           link.prepend(portrait);
         }
+        const socialCell = link?.parentElement;
+        if (socialCell && window.RICHLIST_SOCIAL_LINKS && !socialCell.querySelector(".directory-social-links")) {
+          const socialLinks = window.RICHLIST_SOCIAL_LINKS.create(profile, hindi ? "hi" : "en");
+          if (socialLinks) link.insertAdjacentElement("afterend", socialLinks);
+        }
 
         const value=window.RICHLIST_AGE?.getAge(profile);
         if(Number.isInteger(value)) {

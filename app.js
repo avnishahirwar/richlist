@@ -202,6 +202,8 @@
     details.append(name,meta);
     link.append(photo,details);
     personCell.append(link);
+    const socialLinks = window.RICHLIST_SOCIAL_LINKS?.create(profile, document.documentElement.lang);
+    if (socialLinks) personCell.append(socialLinks);
 
     const ageCell = document.createElement("td");
     ageCell.className = "market-age-cell";
@@ -350,6 +352,33 @@
     render();
   });
 
+  function mergeProfileAssetsAndSocialFromLocal(apiRecords, localRecords) {
+    if (!Array.isArray(apiRecords) || !Array.isArray(localRecords)) return apiRecords;
+    const localBySlug = new Map(localRecords
+      .filter(record => record && record.status === "published" && record.slug)
+      .map(record => [record.slug, record]));
+    return apiRecords.map(apiRecord => {
+      const local = apiRecord && localBySlug.get(apiRecord.slug);
+      if (!local) return apiRecord;
+      const next = { ...apiRecord };
+      if (local.image?.url && local.image.license && local.image.license_url && local.image.source_url) {
+        next.image = local.image;
+      }
+      const localSocial = Array.isArray(local.social_profiles) ? local.social_profiles : [];
+      if (localSocial.length) {
+        const platforms = new Set(localSocial.map(item => item && item.platform).filter(Boolean));
+        const existing = Array.isArray(apiRecord.public_reference_sources) ? apiRecord.public_reference_sources : [];
+        const reviewed = Array.isArray(local.public_reference_sources) ? local.public_reference_sources : [];
+        next.social_profiles = localSocial;
+        next.public_reference_sources = [
+          ...existing.filter(reference => !platforms.has(reference && reference.platform)),
+          ...reviewed.filter(reference => platforms.has(reference && reference.platform))
+        ];
+      }
+      return next;
+    });
+  }
+
   async function loadPublishedProfiles() {
     const [apiResult, localResult] = await Promise.allSettled([
       fetch("/api/intelligence/people?limit=500", { cache: "no-store" }).then(async response => {
@@ -371,7 +400,8 @@
       if (!localRecords) return apiResult.value;
       try {
         const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
-        return mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
+        const ranked = mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
+        return mergeProfileAssetsAndSocialFromLocal(ranked, localRecords);
       } catch {
         // Keep the directory resilient: preserve API records and append only new, reviewed profiles.
         const merged = [...apiResult.value];
@@ -382,7 +412,7 @@
             knownSlugs.add(profile.slug);
           }
         }
-        return merged;
+        return mergeProfileAssetsAndSocialFromLocal(merged, localRecords);
       }
     }
     if (localRecords) return localRecords;

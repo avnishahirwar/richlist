@@ -625,3 +625,16 @@ button:disabled{opacity:.48;cursor:not-allowed}
 @media(max-width:760px) {
   .profile-photo-frame .social-profile-link { min-width:54px; min-height:54px; }
 }
+
+
+/* Source-reviewed social profile icons in public directories */
+.directory-social-links{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:8px 0 0}
+.directory-social-link{position:relative;display:inline-grid;place-items:center;width:27px;height:27px;color:#d7c08c;background:rgba(217,182,110,.07);border:1px solid rgba(217,182,110,.22);border-radius:50%;transition:color .18s ease,border-color .18s ease,background .18s ease}
+.directory-social-link:hover,.directory-social-link:focus-visible{color:#f3d99e;border-color:var(--gold);background:rgba(217,182,110,.15);outline:none}
+.directory-social-icon{width:13px;height:13px;display:block}
+.directory-social-status{position:absolute;right:-2px;bottom:-2px;width:7px;height:7px;border:1px solid #101722;border-radius:50%;background:#d6a75f}
+.directory-social-link.is-verified .directory-social-status{background:#75c99b}
+.directory-social-link.is-reported .directory-social-status{background:#d6a75f}
+.market-person-cell .directory-social-links{margin-left:43px}
+.country-person-identity .directory-social-links{flex-basis:100%;margin:0 0 0 48px}
+@media(max-width:760px){.directory-social-link{width:29px;height:29px}.market-person-cell .directory-social-links{margin-left:40px}}
