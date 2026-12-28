@@ -51,18 +51,29 @@ export async function onRequestPost({ request, env }) {
       }
 
       const status = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : "revoked";
-      const update = await env.RICHDB.prepare(
-        "UPDATE profile_claims SET status=?,reviewed_by=?,reviewed_at=?,review_note=?,verified_at=?,updated_at=? " +
-        "WHERE claim_id=? AND status=?"
-      ).bind(status,access.user.email,now,reviewNote,decision === "approve" ? now : null,now,id,claim.status).run();
+      const auditAction = decision === "approve" ? "claim_approved" : decision === "reject" ? "claim_rejected" : "claim_revoked";
+      const auditSummary = "Reviewer set profile claim status to " + status + ".";
+      const auditMeta = JSON.stringify({personSlug:claim.person_slug,proofMethod:claim.proof_method,reviewNote});
+      const [update,audit] = await env.RICHDB.batch([
+        env.RICHDB.prepare(
+          "UPDATE profile_claims SET status=?,reviewed_by=?,reviewed_at=?,review_note=?,verified_at=?,updated_at=? " +
+          "WHERE claim_id=? AND status=?"
+        ).bind(status,access.user.email,now,reviewNote,decision === "approve" ? now : null,now,id,claim.status),
+        env.RICHDB.prepare(
+          "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+          "SELECT ?,?,?, 'reviewer',?,?,?,?,? WHERE EXISTS " +
+          "(SELECT 1 FROM profile_claims WHERE claim_id=? AND status=? AND reviewed_by=? AND reviewed_at=?)"
+        ).bind(crypto.randomUUID(),id,access.user.id,auditAction,claim.person_slug,auditSummary,auditMeta,now,id,status,access.user.email,now)
+      ]);
       if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The claim changed while it was being reviewed. Refresh the queue." },409);
+      if (!Number(audit.meta?.changes || 0)) return adminResponse({ error: "The claim status was saved but its RICHDB audit event was not written. Stop further reviews and inspect the audit store." },503);
 
-      const auditLogged = await writeAudit(
+      const editorialAuditLogged = await writeAudit(
         access.db,access.user.email,"profile_claim_"+status,"profile_claim",id,
         { personSlug:claim.person_slug,status,proofMethod:claim.proof_method },reviewNote
       );
       return adminResponse({
-        ok:true,type,status,auditLogged,
+        ok:true,type,status,auditLogged:true,editorialAuditLogged,
         note: decision === "approve"
           ? "Person claim verified. The public profile can now show the Verified Person badge; the claimant can submit correction suggestions."
           : decision === "revoke"
@@ -83,18 +94,30 @@ export async function onRequestPost({ request, env }) {
       return adminResponse({ error: "This correction is no longer eligible for review." },409);
     }
     const nextStatus = decision === "accept_for_editorial_review" ? "accepted_for_editorial_review" : "rejected";
-    const update = await env.RICHDB.prepare(
-      "UPDATE profile_change_suggestions SET status=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? " +
-      "WHERE suggestion_id=? AND status='pending_review'"
-    ).bind(nextStatus,access.user.email,now,reviewNote,now,id).run();
+    const auditAction = decision === "accept_for_editorial_review"
+      ? "correction_accepted_for_editorial_review" : "correction_rejected";
+    const auditSummary = "Reviewer set correction status to " + nextStatus + ".";
+    const auditMeta = JSON.stringify({personSlug:suggestion.person_slug,fieldKey:suggestion.field_key,reviewNote});
+    const [update,audit] = await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "UPDATE profile_change_suggestions SET status=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? " +
+        "WHERE suggestion_id=? AND status='pending_review'"
+      ).bind(nextStatus,access.user.email,now,reviewNote,now,id),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,suggestion_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "SELECT ?,?,?,?, 'reviewer',?,?,?,?,? WHERE EXISTS " +
+        "(SELECT 1 FROM profile_change_suggestions WHERE suggestion_id=? AND status=? AND reviewed_by=? AND reviewed_at=?)"
+      ).bind(crypto.randomUUID(),suggestion.claim_id,id,access.user.id,auditAction,id,auditSummary,auditMeta,now,id,nextStatus,access.user.email,now)
+    ]);
     if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The correction changed while it was being reviewed. Refresh the queue." },409);
+    if (!Number(audit.meta?.changes || 0)) return adminResponse({ error: "The correction status was saved but its RICHDB audit event was not written. Stop further reviews and inspect the audit store." },503);
 
-    const auditLogged = await writeAudit(
+    const editorialAuditLogged = await writeAudit(
       access.db,access.user.email,"profile_suggestion_"+nextStatus,"profile_suggestion",id,
       { personSlug:suggestion.person_slug,fieldKey:suggestion.field_key,status:nextStatus },reviewNote
     );
     return adminResponse({
-      ok:true,type,status:nextStatus,auditLogged,
+      ok:true,type,status:nextStatus,auditLogged:true,editorialAuditLogged,
       note: decision === "accept_for_editorial_review"
         ? "Correction sent to the editorial queue. It is not published; an editor must verify the evidence and complete the normal profile-draft and GitHub publishing process."
         : "Correction rejected. The published profile remains unchanged."
