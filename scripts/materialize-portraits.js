@@ -7,7 +7,7 @@ const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
 const PUBLIC_ORIGIN = "https://richlist.pages.dev";
 const MAX_SOURCE_BYTES = 15 * 1024 * 1024;
-const allowedLicence = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)|public domain)/i;
+const allowedLicence = /^(creative commons attribution(?:-sharealike)? (?:2\\.0|3\\.0|4\\.0)|public domain|government open data license - india(?: \\(godl-india\\))?)$/i;
 
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
