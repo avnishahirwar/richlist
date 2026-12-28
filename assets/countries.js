@@ -32,7 +32,9 @@ function personNameKey(value){
 function findPortrait(person){
  const key=personNameKey(person?.name);
  if(!key)return null;
- return portraitsByName.get(key)||null;
+ const profile=portraitsByName.get(key)||null;
+ if(!profile)return null;
+ return String(profile.name||"").trim().toLocaleLowerCase()===String(person?.name||"").trim().toLocaleLowerCase()?profile:null;
 }
 function renderPersonPortrait(person){
  const profile=findPortrait(person);
