@@ -12964,17 +12964,13 @@
         "title": "Abigail Johnson — Forbes Personal Stats",
         "publisher": "Forbes",
         "url": "https://tollbit.forbes.com/profile/abigail-johnson/",
-        "source_type": "publisher_reported_age",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Abigail Johnson — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/abigail-johnson/",
+        "source_type": "reported_age",
         "published_date": null,
         "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "evidence_types": [
+          "reported_age",
+          "publisher_reported_age"
+        ]
       }
     ],
     "regional_rankings": {},
