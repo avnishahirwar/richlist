@@ -815,10 +815,10 @@
     if (profileActionRow && profile.profile_type !== "family_wealth_group" &&
         !profileActionRow.querySelector(".profile-claim-link")) {
       const claimLink = make("a", "button button-outline profile-claim-link",
-        isHindiProfile ? "Claim this profile · प्रोफ़ाइल सत्यापन" : "Claim this profile");
+        locale === "hi" ? "प्रोफ़ाइल का दावा करें" : "Claim this profile");
       claimLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
-        (isHindiProfile ? "&lang=hi" : "");
-      claimLink.setAttribute("aria-label", isHindiProfile
+        (locale === "hi" ? "&lang=hi" : "");
+      claimLink.setAttribute("aria-label", locale === "hi"
         ? "इस व्यक्ति की प्रोफ़ाइल को सत्यापित और प्रबंधित करने का अनुरोध करें"
         : "Request verified management of this person profile");
       const followerCount = byId("follower-count");
@@ -830,14 +830,18 @@
         .then(claimState => {
           const manageLink = profileActionRow?.querySelector(".profile-claim-link");
           if (manageLink && claimState?.ownClaim?.status === "verified") {
-            manageLink.textContent = isHindiProfile ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile";
+            manageLink.textContent = locale === "hi" ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile";
           }
           if (!claimState?.verifiedManager) return;
           const heading = byId("profile-name");
           if (!heading || heading.querySelector(".verified-person-badge")) return;
-          const badge = make("span", "verified-person-badge",
-            claimState.verifiedLabel || "Verified Person");
-          badge.title = "RICHLIST checked the identity or authority of a profile manager. This badge does not verify wealth, rankings or company ownership.";
+          const badgeLabel = locale === "hi"
+            ? (claimState.verificationType === "representative" ? "सत्यापित प्रतिनिधि" : "सत्यापित व्यक्ति")
+            : (claimState.verifiedLabel || "Verified Person");
+          const badge = make("span", "verified-person-badge", badgeLabel);
+          badge.title = locale === "hi"
+            ? "RICHLIST ने प्रोफ़ाइल प्रबंधक की पहचान या अधिकार जाँचे हैं। यह संपत्ति, रैंक या कंपनी के स्वामित्व का प्रमाण नहीं है।"
+            : "RICHLIST checked the identity or authority of a profile manager. This badge does not verify wealth, rankings or company ownership.";
           badge.setAttribute("aria-label", badge.title);
           heading.append(document.createTextNode(" "), badge);
         })
