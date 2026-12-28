@@ -156,11 +156,14 @@ function buildSocialMarkup(profile, hindi) {
 }
 
 function syncProfileSources(html, profile, hindi) {
-  const pattern = /(<section\b[^>]*\bid=["']profile-sources["'][^>]*>[\s\S]*?<ol\b[^>]*class=["']source-list["'][^>]*>)([\s\S]*?)(<\/ol>)/i;
-  const match = html.match(pattern);
-  if (!match) return { html, added: 0 };
-  const listHtml = match[2];
-  const existing = new Set([...listHtml.matchAll(/\bhref=["']([^"']+)["']/gi)].map(item =>
+  const sectionPattern = /(<section\b[^>]*\bid=["']profile-sources["'][^>]*>[\s\S]*?<ol\b[^>]*class=["']source-list["'][^>]*>)([\s\S]*?)(<\/ol>)/i;
+  const existingSection = html.match(sectionPattern);
+  const placeholderPattern = /<div\b[^>]*\bid=["']profile-sources["'][^>]*>[\s\S]*?<\/div>/i;
+  const placeholder = !existingSection ? html.match(placeholderPattern) : null;
+  if (!existingSection && !placeholder) return { html, added: 0 };
+
+  const currentHtml = existingSection ? existingSection[2] : placeholder[0];
+  const existing = new Set([...currentHtml.matchAll(/\bhref=["']([^"']+)["']/gi)].map(item =>
     item[1].replace(/&amp;/g, "&")
   ));
   const additions = [];
@@ -204,8 +207,19 @@ function syncProfileSources(html, profile, hindi) {
   }
 
   if (!additions.length) return { html, added: 0 };
-  const updatedList = match[1] + listHtml + additions.join("") + match[3];
-  return { html: html.replace(pattern, updatedList), added: additions.length };
+  if (existingSection) {
+    const updatedList = existingSection[1] + currentHtml + additions.join("") + existingSection[3];
+    return { html: html.replace(sectionPattern, updatedList), added: additions.length };
+  }
+
+  const heading = hindi ? "स्रोत एवं सत्यापन" : "Sources & verification";
+  const intro = hindi
+    ? "प्रोफ़ाइल के जीवनी, कारोबार और सार्वजनिक संदर्भ के लिए उपयोग किए गए स्रोत।"
+    : "Sources used for this profile's biography, business and public-reference research.";
+  const section = '<section id="profile-sources" class="profile-detail-section"><h2 class="detail-heading">' +
+    heading + '</h2><p class="profile-meta">' + intro +
+    '</p><ol class="source-list">' + currentHtml + additions.join("") + '</ol></section>';
+  return { html: html.replace(placeholder[0], section), added: additions.length };
 }
 
 function insertSocialIcons(html, profile, hindi) {
