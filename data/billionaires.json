@@ -4851,7 +4851,13 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Mechanical Engineer (the prospectus does not specify the degree title or awarding institution)",
+        "institution": "Institution not disclosed in the prospectus",
+        "source_url": "https://bansalgroup-assets.s3.ap-south-1.amazonaws.com/STG/Test_BGI_Bhopal/BGI-Prospectus-2024-_11zon-1.pdf#page=3"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -4879,6 +4885,13 @@
         "publisher": "BansalOne",
         "url": "https://bansalone.in/leadership/",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bansal Group of Institutions Prospectus 2024 — Sunil Bansal, Secretary",
+        "publisher": "Bansal Group of Institutions",
+        "url": "https://bansalgroup-assets.s3.ap-south-1.amazonaws.com/STG/Test_BGI_Bhopal/BGI-Prospectus-2024-_11zon-1.pdf#page=3",
+        "source_type": "official_group_prospectus",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -5248,14 +5261,27 @@
         "accessed_date": "2026-12-28"
       },
       {
-        "title": "Nitin Agrawal — LinkedIn people-search match (reported, not verified)",
-        "publisher": "LinkedIn",
+        "title": "Nitin Agrawal — PATH India LinkedIn profile listing Shri G.S. Institute of Technology & Science (1977–1984)",
+        "publisher": "LinkedIn member profile",
         "url": "https://in.linkedin.com/in/nitin-agrawal-9138395",
-        "source_type": "reported_professional_profile",
+        "source_type": "self_reported_professional_profile",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "MoU between Shri G.S. Institute of Technology & Science and PATH India — Managing Director identity",
+        "publisher": "Shri G.S. Institute of Technology & Science / PATH India Ltd.",
+        "url": "https://www.sgsits.ac.in/files/Path_India.pdf#page=2",
+        "source_type": "institutional_company_mou",
         "accessed_date": "2026-12-28"
       }
     ],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Education listed at this institution from 1977–1984; the profile does not state the degree or qualification title.",
+        "institution": "Shri G.S. Institute of Technology & Science, Indore",
+        "source_url": "https://in.linkedin.com/in/nitin-agrawal-9138395"
+      }
+    ],
     "family_members": [],
     "achievements": [],
     "social_profiles": [],
@@ -5985,12 +6011,18 @@
     "position_hi": "Founder of Inditex",
     "organization": "Inditex / Zara",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1936-03-28",
     "country": "Spain",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Left school at age 13 to work as a tailor; no completed school or university qualification is documented in this source.",
+        "institution": "School name not publicly identified",
+        "source_url": "https://www.ebsco.com/research-starters/biography/amancio-ortega"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Amancio Ortega founded Inditex, the global fashion retail group behind Zara and other brands.",
@@ -6048,19 +6080,31 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Inditex Annual Corporate Governance Report 2020 — Director DOB",
+        "publisher": "Comisión Nacional del Mercado de Valores (CNMV) / Inditex",
+        "url": "https://www.cnmv.es/webservices/verdocumento/ver?e=cxl261wz899%2FgdVkpBY%2BxLpPnVeIVnvzBXWOLHN98d1RkTbOJDSVgXYoK%2BQzluTA#page=23",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Amancio Ortega — EBSCO Research Starter: education and early biography",
+        "publisher": "EBSCO Research Starters",
+        "url": "https://www.ebsco.com/research-starters/biography/amancio-ortega",
+        "source_type": "biographical_education_reporting",
+        "published_date": "2020",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 89,
-    "reported_age_as_of": "2026-03-10",
-    "reported_age_source": {
-      "title": "Amancio Ortega — Forbes 2026 World’s Billionaires list age",
-      "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/amancio-ortega/",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Inditex's CNMV-filed Annual Corporate Governance Report lists 28 March 1936 as Amancio Ortega's date of birth. A 2026 Forbes list age snapshot of 89 was dated before his March 2026 birthday; it is retained only as historical source context, not as his current age.",
+    "date_of_birth_source": {
+      "title": "Inditex Annual Corporate Governance Report 2020 — Director DOB",
+      "publisher": "Comisión Nacional del Mercado de Valores (CNMV) / Inditex",
+      "url": "https://www.cnmv.es/webservices/verdocumento/ver?e=cxl261wz899%2FgdVkpBY%2BxLpPnVeIVnvzBXWOLHN98d1RkTbOJDSVgXYoK%2BQzluTA#page=23",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -10202,7 +10246,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Left primary school during the Cultural Revolution; available public sources do not identify a completed university qualification.",
+        "institution": "Primary school name not publicly disclosed",
+        "source_url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Nongfu Spring",
