@@ -7427,7 +7427,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Michael_Bloomberg_%281441106950%29.jpg",
+      "alt": "Michael Bloomberg at an event in September 2007",
+      "credit": "David Berkowitz via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Michael_Bloomberg_(1441106950).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Michael_Bloomberg_%281441106950%29.jpg",
+      "title": "Michael Bloomberg at a public event, September 2007",
+      "caption": "Michael Bloomberg at a public event in September 2007",
+      "keywords": [
+        "Michael Bloomberg",
+        "Michael Bloomberg portrait",
+        "Michael Bloomberg RICHLIST profile",
+        "Business and public leadership portrait"
+      ]
+    }
   },
   {
     "slug": "hinduja-family",
@@ -8322,7 +8339,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Nagavara_Ramarao_Narayana_Murthy.jpg",
+      "alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
+      "credit": "Rupeshsarkar via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nagavara_Ramarao_Narayana_Murthy.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Nagavara_Ramarao_Narayana_Murthy.jpg",
+      "title": "N. R. Narayana Murthy in Ahmedabad, April 2015",
+      "caption": "N. R. Narayana Murthy in Ahmedabad in April 2015",
+      "keywords": [
+        "N. R. Narayana Murthy",
+        "Narayana Murthy portrait",
+        "Narayana Murthy RICHLIST profile",
+        "Infosys founder portrait"
+      ]
+    }
   },
   {
     "slug": "aditya-khemka-family",
@@ -11585,7 +11619,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Eric_Schmidt_%28292169994%29.jpg",
+      "alt": "Eric Schmidt at a public event in November 2006",
+      "credit": "JD Lasica via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eric_Schmidt_(292169994).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Eric_Schmidt_%28292169994%29.jpg",
+      "title": "Eric Schmidt at a public event, November 2006",
+      "caption": "Eric Schmidt at a public event in November 2006",
+      "keywords": [
+        "Eric Schmidt",
+        "Eric Schmidt portrait",
+        "Eric Schmidt RICHLIST profile",
+        "Google technology leadership portrait"
+      ]
+    }
   },
   {
     "slug": "ken-griffin",
