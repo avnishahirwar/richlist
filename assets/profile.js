@@ -321,7 +321,7 @@
         badge.setAttribute("aria-label", locale === "hi" ? "RICHLIST द्वारा सत्यापित व्यक्ति" : "Person verified by RICHLIST");
         actionRow.append(badge);
       }
-      if (data.enabled) {
+      if (data.enabled && !data.verifiedPerson) {
         const link = make("a", "button button-outline", locale === "hi" ? "अपनी प्रोफ़ाइल Claim करें" : "Claim this profile");
         link.href = "/claim-profile.html?slug=" + encodeURIComponent(slug) + "&lang=" + locale;
         link.setAttribute("data-profile-claim-action", "true");
