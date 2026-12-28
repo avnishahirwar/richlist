@@ -466,7 +466,7 @@
         "relationship": "beneficial_ownership",
         "ownership_entity": "Poplar Glen LLC",
         "ownership_basis": "Business Insider reported that public records and JetSpy data identified two G650ER aircraft associated with Bezos. Related reporting identifies Poplar Glen LLC as the holding company. This is reported beneficial ownership, not a claim that the aircraft are directly titled in his personal name.",
-        "description": "Two Gulfstream G650ER aircraft are grouped into one fleet record. Public evidence reviewed is dated May 2024; current status remains labelled reported pending newer ownership evidence. No aircraft registration identifiers are published.",
+        "description": "Two Gulfstream G650ER aircraft are grouped into one fleet record. Public evidence reviewed is dated May 2024; current status remains labelled reported pending newer ownership evidence. No aircraft registration identifiers are published. The displayed photograph is a representative G650ER image, not either individual aircraft associated with Bezos.",
         "lifecycle_status": "active",
         "verification_status": "reported",
         "reviewed_at": "2026-12-28",
@@ -485,8 +485,23 @@
             "url": "https://www.superyachtfan.com/private-jet/owner/jeff-bezos/",
             "accessed_date": "2026-12-28",
             "evidence_type": "other"
+          },
+          {
+            "title": "Gulfstream Aerospace G650ER — image and CC BY-SA 4.0 licence record",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G650ER_(c-n_6416,_OK-KKF)_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Gulfstream_Aerospace_G650ER_%28c-n_6416%2C_OK-KKF%29_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg",
+          "alt": "Representative photograph of a Gulfstream G650ER operated by another owner; not an image of either aircraft associated with Jeff Bezos.",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G650ER_(c-n_6416,_OK-KKF)_2024-07-14_Andre_Gerwing_Collection_ID_020838.jpg"
+        }
       },
       {
         "asset_id": "jeff-bezos-pilatus-pc24",
@@ -497,7 +512,7 @@
         "relationship": "beneficial_ownership",
         "ownership_entity": "TVPX Aircraft Solutions (trust/registration arrangement reported)",
         "ownership_basis": "Business Insider reporting identifies a PC-24 as one of the three aircraft in Bezos' fleet in May 2024 and reports a 2020 aircraft purchase. The aircraft is registered through a trust service; direct personal legal title is not established in the public reporting.",
-        "description": "Private business aircraft publicly associated with Bezos. No tail number or other aircraft registration identifier is published.",
+        "description": "Private business aircraft publicly associated with Bezos. No tail number or other aircraft registration identifier is published. The displayed photograph is a representative PC-24 image, not the individual aircraft associated with Bezos.",
         "lifecycle_status": "active",
         "verification_status": "reported",
         "reviewed_at": "2026-12-28",
@@ -517,8 +532,23 @@
             "published_date": "2024-05-19",
             "accessed_date": "2026-12-28",
             "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Pilatus PC-24 — image and CC BY-SA 4.0 licence record",
+            "publisher": "Wikimedia Commons",
+            "url": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-24_(cn_315,_LX-ZAP)_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg",
+            "accessed_date": "2026-12-28",
+            "evidence_type": "other"
           }
-        ]
+        ],
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Pilatus_PC-24_%28cn_315%2C_LX-ZAP%29_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg",
+          "alt": "Representative photograph of a Pilatus PC-24 aircraft; not an image of the aircraft associated with Jeff Bezos.",
+          "credit": "André Gerwing / Wikimedia Commons",
+          "license": "Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-24_(cn_315,_LX-ZAP)_2024-08-29_Andre_Gerwing_Collection_ID_021786.jpg"
+        }
       },
       {
         "asset_id": "jeff-bezos-gulfstream-g700",
