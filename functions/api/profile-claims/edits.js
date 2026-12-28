@@ -4,6 +4,7 @@ import { readJsonLimited } from "../../_lib/admin.js";
 import { validPersonSlug, validateProfileEdit } from "../../_lib/profile_claims.js";
 
 export async function onRequestPost({ request, env }) {
+  if (env.PROFILE_CLAIMS_ENABLED !== "true") return json({ error: "Profile claims are not open yet." }, 503);
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);
   if (!env.RICHDB) return json({ error: "Profile-claim storage is not configured." }, 503);
   const user = await getSessionUser(request, env);
