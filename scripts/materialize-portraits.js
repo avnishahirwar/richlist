@@ -166,7 +166,7 @@ async function main() {
     image.source_storage = image.storage;
     image.storage = "first_party_static_asset";
     image.transformation_note = isPibSource
-      ? "Official PIB-hosted photograph from the linked Government of India press release. PIB's copyright policy permits free reproduction of PIB-owned website material, excludes third-party material and requires prominent source acknowledgement. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+      ? "Official PIB-hosted photograph from the linked Government of India press release. The PIB copyright policy permits free reproduction of PIB-owned website material, excludes third-party material and requires prominent source acknowledgement. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
       : "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.";
     image.derivative_license = image.license;
     image.materialized_at = new Date().toISOString();
