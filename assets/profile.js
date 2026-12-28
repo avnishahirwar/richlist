@@ -811,6 +811,36 @@
     document.head.append(jsonLdScript);
 
     setText("profile-name", displayName, "Profile");
+    const profileActionRow = document.querySelector(".profile-action-row");
+    if (profileActionRow && profile.profile_type !== "family_wealth_group" &&
+        !profileActionRow.querySelector(".profile-claim-link")) {
+      const claimLink = make("a", "button button-outline profile-claim-link",
+        isHindiProfile ? "Claim this profile · प्रोफ़ाइल सत्यापन" : "Claim this profile");
+      claimLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
+        (isHindiProfile ? "&lang=hi" : "");
+      claimLink.setAttribute("aria-label", isHindiProfile
+        ? "इस व्यक्ति की प्रोफ़ाइल को सत्यापित और प्रबंधित करने का अनुरोध करें"
+        : "Request verified management of this person profile");
+      const followerCount = byId("follower-count");
+      profileActionRow.insertBefore(claimLink, followerCount || null);
+    }
+    if (profile.profile_type !== "family_wealth_group") {
+      fetch("/api/profile-claims?slug=" + encodeURIComponent(slug), { cache: "no-store" })
+        .then(response => response.ok ? response.json() : null)
+        .then(claimState => {
+          if (!claimState?.verifiedManager) return;
+          const heading = byId("profile-name");
+          if (!heading || heading.querySelector(".verified-person-badge")) return;
+          const badge = make("span", "verified-person-badge",
+            claimState.verifiedLabel || "Verified Person");
+          badge.title = "RICHLIST checked the identity or authority of a profile manager. This badge does not verify wealth, rankings or company ownership.";
+          badge.setAttribute("aria-label", badge.title);
+          heading.append(document.createTextNode(" "), badge);
+        })
+        .catch(() => {
+          // Public profile rendering must not depend on the optional claim-verification API.
+        });
+    }
     setText("profile-position", displayPosition);
     setText("profile-organization", profile.organization);
     setText("profile-summary", displaySummary, isHindiProfile ? "यह स्रोत-समीक्षित सार्वजनिक प्रोफ़ाइल है।" : "This profile contains public information reviewed by the RICHLIST editorial team.");
