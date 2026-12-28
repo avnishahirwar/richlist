@@ -39,6 +39,7 @@
     }
   };
   const t = key => labels[locale][key] || labels.en[key] || key;
+  let activeClaimId = "";
   const show = (id, visible) => byId(id)?.classList.toggle("hidden", !visible);
   const status = (message, error = false) => {
     const node = byId("claim-status");
@@ -129,6 +130,7 @@
     }
 
     const claim = data.myClaim;
+    activeClaimId = claim?.claimId || "";
     if (data.verifiedPerson && claim?.status !== "approved") {
       status(t("verifiedElsewhere"));
       return;
@@ -173,6 +175,7 @@
           confirmAccurate:byId("claim-accuracy-confirm").checked
         }
       });
+      activeClaimId = data.claimId || "";
       byId("claim-challenge-code").textContent = data.challengeCode || "";
       byId("claim-expiry").textContent = data.expiresAt ? "Expires: " + safeDate(data.expiresAt) : "";
       status(t("started"));
@@ -193,7 +196,7 @@
       await api("/api/profile-claims/proof", {
         method:"POST",
         body:{
-          claimId: currentClaimId(),
+          claimId: activeClaimId,
           proofUrl:byId("claim-proof-url").value.trim()
         }
       });
@@ -205,22 +208,6 @@
       button.disabled = false;
     }
   });
-
-  function currentClaimId() {
-    return window.__richlistClaimId || "";
-  }
-
-  // Keep the claim identifier only in this page's in-memory state.
-  const originalLoad = load;
-  load = async function() {
-    await originalLoad();
-    try {
-      const auth = await api("/api/auth/me");
-      if (!auth.user) return;
-      const data = await api("/api/profile-claims?slug=" + encodeURIComponent(slug));
-      window.__richlistClaimId = data.myClaim?.claimId || "";
-    } catch {}
-  };
 
   byId("claim-change-form").addEventListener("submit", async event => {
     event.preventDefault();
