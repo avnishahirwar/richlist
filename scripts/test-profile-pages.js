@@ -7,8 +7,15 @@ const BASE_URL = "https://richlist.pages.dev";
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "billionaires.json"), "utf8"));
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const profileLoader = fs.readFileSync(path.join(ROOT, "assets", "profile.js"), "utf8");
+const profileSchema = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "profile-schema.json"), "utf8"));
 assert.ok(profileLoader.includes("/api/intelligence/people?limit=500"), "Profile renderer must load the first-party intelligence API.");
 assert.ok(profileLoader.includes("data/billionaires.json"), "Profile renderer must keep a static dataset fallback.");
+assert.ok(profileLoader.includes("renderVehicleCollection"), "Every profile must render a dedicated car collection section.");
+assert.ok(profileLoader.includes("renderHistoricalTimeline"), "Every profile must render a historical events/career timeline.");
+assert.ok(profileLoader.includes("renderInvestigationReportAccess"), "Every profile must link to its gated investigation/research dossier.");
+assert.ok(profileLoader.includes("Biography & Biodata"), "Every profile must present the biodata section clearly.");
+assert.ok(profileSchema.properties.historical_events, "Profile schema must define historical_events.");
+assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
 const published = data.filter(profile => profile && profile.status === "published");
 const bySlug = new Map();
 
