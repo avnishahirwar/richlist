@@ -11,7 +11,7 @@ function followIds(follow) {
 
 async function readBaseline(cache) {
   const response = await cache.match(new URL(BASELINE_PATH, self.location.origin).toString());
-  if (!response) return {};
+  if (!response) return null;
   try {
     const data = await response.json();
     return data && data.state && typeof data.state === "object" ? data.state : {};
@@ -40,8 +40,16 @@ async function buildNotification() {
   const data = await response.json();
   const cache = await caches.open(PUSH_CACHE);
   const previous = await readBaseline(cache);
-  const next = {};
+  const next = { ...(previous || {}) };
   const newItems = [];
+
+  // No baseline means this push cannot be reliably distinguished from old items.
+  // Refresh the baseline silently instead of sending historical notifications.
+  if (!previous) {
+    (data.follows || []).forEach(follow => { next[follow.slug] = followIds(follow); });
+    await writeBaseline(cache, next);
+    return null;
+  }
 
   (data.follows || []).forEach(follow => {
     const ids = followIds(follow);
