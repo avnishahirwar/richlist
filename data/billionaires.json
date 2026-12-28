@@ -1285,7 +1285,14 @@
         "Infrastructure and diversified businesses portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/gautam.adani/",
+        "official": false
+      }
+    ],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
     "estimated_net_worth": "112.7 billion",
     "wealth_scope": "Family-linked estimate reported for Gautam Adani & family; not an individual-only or liquid-cash figure.",
@@ -1354,6 +1361,13 @@
         "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Gautam Adani — Instagram profile listing",
+        "publisher": "Qoruz",
+        "url": "https://qoruz.com/gautam.adani/instagram",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
@@ -1397,11 +1411,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "status": "reported",
+        "url": "https://www.instagram.com/gautam.adani/",
+        "evidence_url": "https://qoruz.com/gautam.adani/instagram",
+        "reviewed_at": "2026-12-28",
+        "notes": "Qoruz lists @gautam.adani as an Instagram profile for Gautam Adani and provides the matching public biography. This is third-party account attribution; no direct Adani Group website link or platform verification was confirmed, so status remains reported."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5096,7 +5110,20 @@
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/michaeldell/",
+        "official": false
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook — reported account",
+        "url": "https://www.facebook.com/michaeldell",
+        "official": false
+      }
+    ],
     "source_of_wealth": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer.",
     "estimated_net_worth": "218.1 billion",
     "wealth_estimate_value": 218.1,
@@ -5152,6 +5179,13 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "@michaeldell — personal link hub listing Facebook and Instagram",
+        "publisher": "Linktree",
+        "url": "https://linktr.ee/michaeldell",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5182,19 +5216,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "status": "reported",
+        "url": "https://www.facebook.com/michaeldell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "status": "reported",
+        "url": "https://www.instagram.com/michaeldell/",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "A Linktree page titled @michaeldell lists the Instagram account together with Michael Dell's official Dell website and other professional links. Linktree is a self-managed link hub but no platform badge was independently checked; status remains reported."
       },
       {
         "platform": "google_knowledge_panel",
