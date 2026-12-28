@@ -5286,5 +5286,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     }
+  ,
+    "my-updates.html": {
+          "language": "en",
+          "title": "My Updates & Alerts — RICHLIST",
+          "description": "Follow a personal feed of public news and verified upcoming events from billionaire profiles you follow on RICHLIST.",
+          "canonical": null,
+          "robots": "noindex,nofollow",
+          "focus_keyword": "RICHLIST My Updates feed",
+          "secondary_keywords": [
+                "followed billionaire news alerts",
+                "verified billionaire events",
+                "personal wealth intelligence updates"
+          ],
+          "meta_keywords": [
+                "RICHLIST My Updates feed",
+                "followed billionaire news alerts",
+                "verified billionaire events",
+                "personal wealth intelligence updates"
+          ],
+          "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+          "image_alt": "RICHLIST — Global Billionaire Intelligence",
+          "page_images": []
+    }
   }
 }
