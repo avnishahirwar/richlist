@@ -29,7 +29,7 @@ export async function onRequestPost({ request, env }) {
     const claim = await env.RICHDB.prepare(
       "SELECT claim_id FROM profile_claims WHERE person_slug=? AND claimant_user_id=? AND status='verified' LIMIT 1"
     ).bind(slug, user.id).first();
-    if (!claim) return json({ error: "Only the verified person or verified representative for this profile may submit profile changes." }, 403);
+    if (!claim) return json({ error: "Only the verified person named in this profile may submit profile changes." }, 403);
 
     const editId = crypto.randomUUID();
     await env.RICHDB.batch([
