@@ -423,4 +423,22 @@ document.querySelectorAll("[data-filter]").forEach(button => {
   button.addEventListener("click", () => setFilter(button.dataset.filter));
 });
 byId("updates-refresh")?.addEventListener("click", () => refreshUpdates({ notify: true }));
+
+byId("disable-push-device")?.addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const status = byId("my-updates-status");
+  button.disabled = true;
+  if (status) status.textContent = "Removing this browser's background push subscription…";
+  try {
+    const { disablePushSubscription } = await import("/assets/push-client.js");
+    const result = await disablePushSubscription();
+    if (status) status.textContent = result.removed
+      ? "Background push alerts have been removed from this device. Your followed profiles and alert preferences are unchanged."
+      : "No active RICHLIST push subscription was found on this device.";
+  } catch (error) {
+    if (status) status.textContent = error.message || "This device's push subscription could not be removed.";
+  } finally {
+    button.disabled = false;
+  }
+});
 start();

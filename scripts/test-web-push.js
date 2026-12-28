@@ -37,6 +37,8 @@ assert.ok(pushClient.includes("navigator.serviceWorker.register(\"/sw.js\""), "P
 assert.ok(pushClient.includes("pushManager.subscribe"), "Push setup must create a browser subscription.");
 assert.ok(pushClient.includes("Notification.requestPermission"), "Push must require explicit notification permission.");
 assert.ok(pushClient.includes("savePushBaseline"), "Existing feed items must be baselined to avoid old-item alerts.");
+assert.ok(pushClient.includes("disablePushSubscription") && pushClient.includes('method: "DELETE"'), "Users must be able to remove their current device subscription.");
+assert.ok(pushClient.includes("subscription.unsubscribe()"), "The local browser subscription must be removed too.");
 
 assert.ok(serviceWorker.includes('addEventListener("push"'), "The service worker must receive background push events.");
 assert.ok(serviceWorker.includes("/api/follows/updates"), "The service worker must resolve the private update feed before showing a notice.");
