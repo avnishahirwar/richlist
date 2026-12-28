@@ -812,27 +812,32 @@
 
     setText("profile-name", displayName, "Profile");
     const profileActionRow = document.querySelector(".profile-action-row");
-    if (profileActionRow && profile.profile_type !== "family_wealth_group" &&
-        !profileActionRow.querySelector(".profile-claim-link")) {
-      const claimLink = make("a", "button button-outline profile-claim-link",
-        locale === "hi" ? "प्रोफ़ाइल का दावा करें" : "Claim this profile");
-      claimLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
-        (locale === "hi" ? "&lang=hi" : "");
-      claimLink.setAttribute("aria-label", locale === "hi"
-        ? "इस व्यक्ति की प्रोफ़ाइल को सत्यापित और प्रबंधित करने का अनुरोध करें"
-        : "Request verified management of this person profile");
-      const followerCount = byId("follower-count");
-      profileActionRow.insertBefore(claimLink, followerCount || null);
-    }
     if (profile.profile_type !== "family_wealth_group") {
       fetch("/api/profile-claims?slug=" + encodeURIComponent(slug), { cache: "no-store" })
         .then(response => response.ok ? response.json() : null)
         .then(claimState => {
-          const manageLink = profileActionRow?.querySelector(".profile-claim-link");
-          if (manageLink && claimState?.ownClaim?.status === "verified") {
-            manageLink.textContent = locale === "hi" ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile";
+          if (!claimState) return;
+          const oldLink = profileActionRow?.querySelector(".profile-claim-link");
+          if (oldLink) oldLink.remove();
+          if (claimState.claimsEnabled && !claimState.verifiedManager && profileActionRow) {
+            const claimLink = make("a", "button button-outline profile-claim-link",
+              locale === "hi" ? "प्रोफ़ाइल का दावा करें" : "Claim this profile");
+            claimLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
+              (locale === "hi" ? "&lang=hi" : "");
+            claimLink.setAttribute("aria-label", locale === "hi"
+              ? "इस व्यक्ति की प्रोफ़ाइल को सत्यापित और प्रबंधित करने का अनुरोध करें"
+              : "Request verified management of this person profile");
+            const followerCount = byId("follower-count");
+            profileActionRow.insertBefore(claimLink, followerCount || null);
           }
-          if (!claimState?.verifiedManager) return;
+          if (claimState.verifiedManager && claimState.ownClaim?.status === "verified" && profileActionRow) {
+            const manageLink = make("a", "button button-outline profile-claim-link",
+              locale === "hi" ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile");
+            manageLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
+              (locale === "hi" ? "&lang=hi" : "");
+            profileActionRow.insertBefore(manageLink, byId("follower-count") || null);
+          }
+          if (!claimState.verifiedManager) return;
           const heading = byId("profile-name");
           if (!heading || heading.querySelector(".verified-person-badge")) return;
           const badgeLabel = locale === "hi"
