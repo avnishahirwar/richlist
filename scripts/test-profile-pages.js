@@ -16,11 +16,25 @@ assert.ok(profileLoader.includes("renderInvestigationReportAccess"), "Every prof
 assert.ok(profileLoader.includes("Biography & Biodata"), "Every profile must present the biodata section clearly.");
 assert.ok(profileSchema.properties.historical_events, "Profile schema must define historical_events.");
 assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
+assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
+assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
 const published = data.filter(profile => profile && profile.status === "published");
 const bySlug = new Map();
 
 for (const profile of published) {
   assert.ok(profile.slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug), "Published profile needs a valid stable slug.");
+  const requiredReferences = ["wikipedia","facebook","instagram","google_knowledge_panel","official_website"];
+  assert.ok(Array.isArray(profile.public_reference_sources), "Published profile needs five public reference records: " + profile.slug);
+  assert.deepEqual(profile.public_reference_sources.map(item => item.platform).sort(), [...requiredReferences].sort(), "Published profile must contain exactly one entry for each mandatory source: " + profile.slug);
+  for (const reference of profile.public_reference_sources) {
+    assert.ok(["verified","reported","not_found","not_verified","research_pending"].includes(reference.status), "Invalid reference status on " + profile.slug + " / " + reference.platform);
+    if (reference.status === "research_pending") assert.ok(!reference.url && !reference.reviewed_at, "Pending reference must not invent a URL or review date: " + profile.slug + " / " + reference.platform);
+    if (reference.status === "verified" || reference.status === "reported" || reference.status === "not_found" || reference.status === "not_verified") {
+      assert.ok(reference.reviewed_at, "Completed reference checks need a review date: " + profile.slug + " / " + reference.platform);
+    }
+    if (reference.url) assert.ok(/^https:\/\//i.test(reference.url), "Reference URL must use HTTPS: " + profile.slug + " / " + reference.platform);
+    if (reference.evidence_url) assert.ok(/^https:\/\//i.test(reference.evidence_url), "Reference evidence URL must use HTTPS: " + profile.slug + " / " + reference.platform);
+  }
   assert.ok(profile.name && Array.isArray(profile.sources) && profile.sources.length > 0, "Published profile needs a name and source evidence: " + profile.slug);
   assert.ok(!bySlug.has(profile.slug), "Duplicate published profile slug: " + profile.slug);
   bySlug.set(profile.slug, profile);
