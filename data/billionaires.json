@@ -113,6 +113,13 @@
         "url": "https://www.biography.com/business-leaders/elon-musk",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Elon Musk — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -133,11 +140,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+        "evidence_url": "https://en.wikipedia.org/wiki/Elon_Musk",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -165,11 +172,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://ir.tesla.com/corporate/elon-musk",
+        "evidence_url": "https://ir.tesla.com/corporate/elon-musk",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -450,11 +457,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx",
+        "evidence_url": "https://ir.aboutamazon.com/officers-and-directors/person-details/default.aspx",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -476,6 +483,11 @@
     "education": [
       {
         "qualification": "Studied Computer Science",
+        "institution": "Harvard University",
+        "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
+      },
+      {
+        "qualification": "Studied Computer Science; did not complete degree",
         "institution": "Harvard University",
         "source_url": "https://www.meta.com/about/leadership/mark-zuckerberg/"
       }
@@ -565,6 +577,13 @@
         "url": "https://www.biography.com/business-leaders/mark-zuckerberg",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Mark Zuckerberg — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -699,11 +718,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+        "evidence_url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -731,11 +750,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.meta.com/about/leadership/mark-zuckerberg/",
+        "evidence_url": "https://www.meta.com/about/leadership/mark-zuckerberg/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -764,6 +783,16 @@
         "qualification": "Master of Science in Computer Science",
         "institution": "Stanford University",
         "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=16"
+      },
+      {
+        "qualification": "Bachelor of Science in Engineering (Computer Engineering)",
+        "institution": "University of Michigan",
+        "source_url": "https://research.google/people/lawrencepage/"
+      },
+      {
+        "qualification": "Master's degree",
+        "institution": "Stanford University",
+        "source_url": "https://research.google/people/lawrencepage/"
       }
     ],
     "achievements": [
@@ -858,6 +887,20 @@
         "url": "https://achievement.org/achiever/larry-page/",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Lawrence Page — Google research biography",
+        "publisher": "Google Research",
+        "url": "https://research.google/people/lawrencepage/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Larry Page — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Larry_Page",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -877,11 +920,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Larry_Page",
+        "evidence_url": "https://en.wikipedia.org/wiki/Larry_Page",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -909,11 +952,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://research.google/people/lawrencepage/",
+        "evidence_url": "https://research.google/people/lawrencepage/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -942,6 +985,16 @@
         "qualification": "Master of Science in Computer Science",
         "institution": "Stanford University",
         "source_url": "https://abc.xyz/assets/7b/19/1cfce14d4a09a8aa9ad8580219b1/pro012701-1-alphabet-courtesy-edgar.pdf#page=17"
+      },
+      {
+        "qualification": "Bachelor of Science with honours in Mathematics and Computer Science",
+        "institution": "University of Maryland",
+        "source_url": "https://research.google/people/sergeybrin/"
+      },
+      {
+        "qualification": "Master's degree",
+        "institution": "Stanford University",
+        "source_url": "https://research.google/people/sergeybrin/"
       }
     ],
     "achievements": [
@@ -1036,6 +1089,20 @@
         "url": "https://achievement.org/achiever/sergey-brin/",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Sergey Brin — Google research biography",
+        "publisher": "Google Research",
+        "url": "https://research.google/people/sergeybrin/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Sergey Brin — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sergey_Brin",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -1055,11 +1122,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Sergey_Brin",
+        "evidence_url": "https://en.wikipedia.org/wiki/Sergey_Brin",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -1087,11 +1154,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://research.google/people/sergeybrin/",
+        "evidence_url": "https://research.google/people/sergeybrin/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -1226,6 +1293,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Gautam Adani — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
@@ -1253,11 +1327,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Gautam_Adani",
+        "evidence_url": "https://en.wikipedia.org/wiki/Gautam_Adani",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -1285,11 +1359,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.adani.com/about-us/leadership/gautam-adani",
+        "evidence_url": "https://www.adani.com/about-us/leadership/gautam-adani",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -1336,6 +1410,16 @@
       {
         "qualification": "MBA studies pursued",
         "institution": "Stanford University, USA",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      },
+      {
+        "qualification": "Chemical Engineering degree",
+        "institution": "Institute of Chemical Technology, Mumbai",
+        "source_url": "https://www.ril.com/about/chairman-managing-director"
+      },
+      {
+        "qualification": "MBA studies (not completed)",
+        "institution": "Stanford University",
         "source_url": "https://www.ril.com/about/chairman-managing-director"
       }
     ],
@@ -1441,6 +1525,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Mukesh Ambani — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
@@ -1619,11 +1710,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
+        "evidence_url": "https://en.wikipedia.org/wiki/Mukesh_Ambani",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -1651,11 +1742,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.ril.com/about/chairman-managing-director",
+        "evidence_url": "https://www.ril.com/about/chairman-managing-director",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -1777,6 +1868,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Savitri Jindal — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Savitri_Jindal",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
@@ -1805,11 +1903,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Savitri_Jindal",
+        "evidence_url": "https://en.wikipedia.org/wiki/Savitri_Jindal",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -1959,6 +2057,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Lakshmi N. Mittal — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lakshmi_Mittal",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -1986,11 +2091,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Lakshmi_Mittal",
+        "evidence_url": "https://en.wikipedia.org/wiki/Lakshmi_Mittal",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -2018,11 +2123,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal",
+        "evidence_url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -2186,11 +2291,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.bharti.com/leadership.html",
+        "evidence_url": "https://www.bharti.com/leadership.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -2303,6 +2408,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Cyrus S. Poonawalla — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cyrus_S._Poonawalla",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2329,11 +2441,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Cyrus_S._Poonawalla",
+        "evidence_url": "https://en.wikipedia.org/wiki/Cyrus_S._Poonawalla",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -2485,6 +2597,20 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Shiv Nadar — Founder, HCL Group",
+        "publisher": "HCL Group",
+        "url": "https://hcl.com/leadership/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Shiv Nadar — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shiv_Nadar",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2511,11 +2637,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Shiv_Nadar",
+        "evidence_url": "https://en.wikipedia.org/wiki/Shiv_Nadar",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -2543,11 +2669,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://hcl.com/leadership/",
+        "evidence_url": "https://hcl.com/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -2636,6 +2762,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-27",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Dilip Shanghvi — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dilip_Shanghvi",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2663,11 +2796,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Dilip_Shanghvi",
+        "evidence_url": "https://en.wikipedia.org/wiki/Dilip_Shanghvi",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -2695,11 +2828,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://sunpharma.com/board-of-directors/",
+        "evidence_url": "https://sunpharma.com/board-of-directors/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -2728,6 +2861,11 @@
         "qualification": "MBA",
         "institution": "London Business School",
         "source_url": "https://www.hindalco.com/about-us/leadership/board-of-directors/mr-kumar-mangalam-birla"
+      },
+      {
+        "qualification": "Bachelor of Commerce",
+        "institution": "University of Mumbai",
+        "source_url": "https://www.adityabirla.com/our-story/leadership/mr-kumar-mangalam-birla/"
       }
     ],
     "achievements": [
@@ -2817,6 +2955,20 @@
         "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1909685&lang=2&reg=3",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Kumar Mangalam Birla — Chairman",
+        "publisher": "Aditya Birla Group",
+        "url": "https://www.adityabirla.com/our-story/leadership/mr-kumar-mangalam-birla/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kumar Mangalam Birla — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kumar_Mangalam_Birla",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2836,11 +2988,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Kumar_Mangalam_Birla",
+        "evidence_url": "https://en.wikipedia.org/wiki/Kumar_Mangalam_Birla",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -2868,11 +3020,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.adityabirla.com/our-story/leadership/mr-kumar-mangalam-birla/",
+        "evidence_url": "https://www.adityabirla.com/our-story/leadership/mr-kumar-mangalam-birla/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -2953,6 +3105,13 @@
         "url": "https://www.eoibucharest.gov.in/docs/1750082843Ms.%20Falguni%20Sanjay%20Nayar%2C%20Founder%20%26%20CEO%20of%20Nykaa.pdf",
         "accessed_date": "2026-12-27",
         "source_type": "date_of_birth"
+      },
+      {
+        "title": "Falguni Nayar — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Falguni_Nayar",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2972,11 +3131,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Falguni_Nayar",
+        "evidence_url": "https://en.wikipedia.org/wiki/Falguni_Nayar",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -3004,11 +3163,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.nykaa.com/board-of-director-falguni-nayar",
+        "evidence_url": "https://www.nykaa.com/board-of-director-falguni-nayar",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3036,6 +3195,16 @@
       {
         "qualification": "MBA",
         "institution": "Boston University, USA",
+        "source_url": "https://www.usvindia.com/leadership"
+      },
+      {
+        "qualification": "Diplôme de Langue",
+        "institution": "Alliance Française, India and Paris",
+        "source_url": "https://www.usvindia.com/leadership"
+      },
+      {
+        "qualification": "MBA",
+        "institution": "Boston University",
         "source_url": "https://www.usvindia.com/leadership"
       }
     ],
@@ -3132,11 +3301,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.usvindia.com/leadership",
+        "evidence_url": "https://www.usvindia.com/leadership",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3164,6 +3333,16 @@
       {
         "qualification": "Master's degree in Malting and Brewing",
         "institution": "Ballarat College, Melbourne University",
+        "source_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/"
+      },
+      {
+        "qualification": "B.Sc. (Zoology Honours)",
+        "institution": "Bangalore University",
+        "source_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/"
+      },
+      {
+        "qualification": "Post-Graduate Diploma in Malting and Brewing",
+        "institution": "Ballarat Institute of Advanced Education, Melbourne",
         "source_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/"
       }
     ],
@@ -3304,11 +3483,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
+        "evidence_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3413,11 +3592,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://agarwalcoal.com/cmd-corner",
+        "evidence_url": "https://agarwalcoal.com/cmd-corner",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3562,7 +3741,13 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Commerce graduate",
+        "institution": "Not specified in company biography",
+        "source_url": "https://shaktipumps.com/cmd/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -3615,11 +3800,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://shaktipumps.com/cmd/",
+        "evidence_url": "https://shaktipumps.com/cmd/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3663,7 +3848,19 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "B.Sc.",
+        "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
+        "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
+      },
+      {
+        "qualification": "MBA (Finance)",
+        "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
+        "year": "1987",
+        "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -3716,11 +3913,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://rajratan.co.in/investor-governance-section",
+        "evidence_url": "https://rajratan.co.in/investor-governance-section",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3866,7 +4063,18 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Civil Engineering",
+        "institution": "University of Jabalpur",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      },
+      {
+        "qualification": "Postgraduate degree in Civil Engineering",
+        "institution": "University of Jabalpur",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -3919,11 +4127,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://dilipbuildcon.com/company/leadership/",
+        "evidence_url": "https://dilipbuildcon.com/company/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -3967,7 +4175,13 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Civil Engineering",
+        "institution": "Vikram University, Ujjain",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -4020,11 +4234,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://dilipbuildcon.com/company/leadership/",
+        "evidence_url": "https://dilipbuildcon.com/company/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4202,6 +4416,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Sunil Bansal — Managing Director",
+        "publisher": "Bansal Group",
+        "url": "https://bansalone.in/leadership/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "compare_eligible": false,
@@ -4240,11 +4461,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://bansalone.in/leadership/",
+        "evidence_url": "https://bansalone.in/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4348,11 +4569,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.thesagar.in/our-team",
+        "evidence_url": "https://www.thesagar.in/our-team",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4425,6 +4646,13 @@
         "url": "https://storage.googleapis.com/webimages.dbcorp.in/investor/AGM_held_September_2_2026.pdf",
         "published_date": "2026-09-02",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Sudhir Agarwal — Managing Director",
+        "publisher": "Dainik Bhaskar Group",
+        "url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "education": [],
@@ -4468,11 +4696,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
+        "evidence_url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4640,6 +4868,20 @@
         "publisher": "Dell Technologies",
         "url": "https://www.dell.com/en-us/learn/our-company/lp/who-we-are/michael-dell",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Michael Dell — Chairman and CEO biography",
+        "publisher": "Dell Technologies",
+        "url": "https://www.dell.com/en-us/blog/authors/michael-dell",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Michael Dell — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Michael_Dell",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -4657,11 +4899,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Michael_Dell",
+        "evidence_url": "https://en.wikipedia.org/wiki/Michael_Dell",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -4689,11 +4931,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.dell.com/en-us/blog/authors/michael-dell",
+        "evidence_url": "https://www.dell.com/en-us/blog/authors/michael-dell",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4753,6 +4995,13 @@
         "publisher": "Oracle",
         "url": "https://www.oracle.com/corporate/executives/larry-ellison/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Larry Ellison — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -4770,11 +5019,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
+        "evidence_url": "https://en.wikipedia.org/wiki/Larry_Ellison",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -4802,11 +5051,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.oracle.com/corporate/executives/larry-ellison/",
+        "evidence_url": "https://www.oracle.com/corporate/executives/larry-ellison/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4830,7 +5079,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts in Mathematics and Economics",
+        "institution": "Harvard University",
+        "source_url": "https://stvp.stanford.edu/people/steve-ballmer"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers.",
@@ -4866,6 +5121,13 @@
         "publisher": "NBA / LA Clippers",
         "url": "https://www.nba.com/clippers/steve-ballmer",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Steve Ballmer — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -4883,11 +5145,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
+        "evidence_url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -4915,11 +5177,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.nba.com/clippers/steve-ballmer",
+        "evidence_url": "https://www.nba.com/clippers/steve-ballmer",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -4979,6 +5241,13 @@
         "publisher": "Walmart",
         "url": "https://corporate.walmart.com/about/board-of-directors/rob-walton",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Rob Walton & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rob_Walton",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -4996,11 +5265,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Rob_Walton",
+        "evidence_url": "https://en.wikipedia.org/wiki/Rob_Walton",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -5028,11 +5297,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://corporate.walmart.com/about/board-of-directors/rob-walton",
+        "evidence_url": "https://corporate.walmart.com/about/board-of-directors/rob-walton",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -5092,6 +5361,13 @@
         "publisher": "Inditex",
         "url": "https://www.inditex.com/itxcomweb/en/group/about-us",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Amancio Ortega — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5109,11 +5385,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
+        "evidence_url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -5205,6 +5481,13 @@
         "publisher": "Forbes",
         "url": "https://www.forbes.com/profile/jim-walton/?ctpv=rtb&list=rtb",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Jim Walton & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jim_Walton",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5222,11 +5505,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Jim_Walton",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jim_Walton",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -5277,12 +5560,25 @@
     "position_hi": "Philanthropist and arts patron",
     "organization": "Walmart family interests; Crystal Bridges Museum of American Art",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1949-10-07",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Business Administration in Economics and Finance",
+        "institution": "Trinity University",
+        "year": "1971",
+        "source_url": "https://alicelwaltonfoundation.org/about/"
+      },
+      {
+        "qualification": "Bachelor's degree in Business Administration",
+        "institution": "Trinity University",
+        "year": "1971",
+        "source_url": "https://alicelwaltonfoundation.org/about/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Alice Walton is a philanthropist and arts patron who founded Crystal Bridges Museum of American Art.",
@@ -5318,13 +5614,32 @@
         "publisher": "Crystal Bridges Museum of American Art",
         "url": "https://crystalbridges.org/about/leadership/alice-walton",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Alice Walton — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Alice_Walton",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "About Alice L. Walton",
+        "publisher": "Alice L. Walton Foundation",
+        "url": "https://alicelwaltonfoundation.org/about/",
+        "source_type": "primary_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not confirmed in this profile update.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
+    "date_of_birth_source": {
+      "title": "About Alice L. Walton",
+      "publisher": "Alice L. Walton Foundation",
+      "url": "https://alicelwaltonfoundation.org/about/",
+      "accessed_date": "2026-12-28"
+    },
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
@@ -5335,11 +5650,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Alice_Walton",
+        "evidence_url": "https://en.wikipedia.org/wiki/Alice_Walton",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -5367,11 +5682,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://crystalbridges.org/about/leadership/alice-walton",
+        "evidence_url": "https://crystalbridges.org/about/leadership/alice-walton",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -5395,7 +5710,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science in Electrical Engineering",
+        "institution": "Oregon State University",
+        "source_url": "https://www.televisionacademy.com/bios/jensen-huang"
+      },
+      {
+        "qualification": "Master of Science in Electrical Engineering",
+        "institution": "Stanford University",
+        "source_url": "https://www.televisionacademy.com/bios/jensen-huang"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer.",
@@ -5431,6 +5757,20 @@
         "publisher": "NVIDIA",
         "url": "https://nvidianews.nvidia.com/bios/jensen-huang",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Jensen Huang — Official Biography",
+        "publisher": "Television Academy",
+        "url": "https://www.televisionacademy.com/bios/jensen-huang",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jensen Huang — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5448,11 +5788,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -5480,11 +5820,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.televisionacademy.com/bios/jensen-huang",
+        "evidence_url": "https://www.televisionacademy.com/bios/jensen-huang",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -5508,7 +5848,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Civil Engineering",
+        "institution": "National Autonomous University of Mexico (UNAM)",
+        "year": "1961",
+        "source_url": "https://carlosslim.com/biografia_ing.html"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Carlos Slim Helu and family with a combined estimate; the published amount is family-linked wealth, not a separate personal valuation.",
@@ -5544,6 +5891,13 @@
         "publisher": "Forbes",
         "url": "https://www.forbes.com/profile/carlos-slim-helu/?ctpv=rtb&list=rtb",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Carlos Slim Helú — Biography and timeline",
+        "publisher": "Carlos Slim official website",
+        "url": "https://carlosslim.com/biografia_ing.html",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5593,11 +5947,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://carlosslim.com/biografia_ing.html",
+        "evidence_url": "https://carlosslim.com/biografia_ing.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -5623,7 +5977,26 @@
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/BillGates/",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/thisisbillgates/",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      }
+    ],
     "source_of_wealth": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation.",
     "estimated_net_worth": "118.8 billion",
     "wealth_estimate_value": 118.8,
@@ -5657,6 +6030,12 @@
         "publisher": "Gates Foundation",
         "url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Verified accounts — Bill Gates",
+        "publisher": "Gates Foundation",
+        "url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5682,19 +6061,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.facebook.com/BillGates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists Bill Gates on Facebook."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.instagram.com/thisisbillgates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists @thisisbillgates on Instagram."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5706,11 +6085,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
+        "evidence_url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -5847,7 +6226,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Engineering degree",
+        "institution": "École Polytechnique",
+        "source_url": "https://www.lvmh.com/our-group/governance/bernard-arnault/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Bernard Arnault and family with a combined estimate. LVMH identifies Bernard Arnault as its chairman and chief executive officer.",
@@ -5883,6 +6268,13 @@
         "publisher": "LVMH",
         "url": "https://www.lvmh.com/our-group/governance/bernard-arnault/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Bernard Arnault & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bernard_Arnault",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5900,11 +6292,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Bernard_Arnault",
+        "evidence_url": "https://en.wikipedia.org/wiki/Bernard_Arnault",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -5932,11 +6324,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.lvmh.com/our-group/governance/bernard-arnault/",
+        "evidence_url": "https://www.lvmh.com/our-group/governance/bernard-arnault/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -6073,7 +6465,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Attended",
+        "institution": "New York University",
+        "source_url": "https://en.wikipedia.org/wiki/Thomas_Peterffy"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Thomas Peterffy founded Interactive Brokers and serves as chairman of its board.",
@@ -6109,6 +6507,13 @@
         "publisher": "Interactive Brokers",
         "url": "https://brokerage.ibkr.com/en/general/about/IR-ExeProfiles.php",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Thomas Peterffy — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thomas_Peterffy",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6126,11 +6531,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Thomas_Peterffy",
+        "evidence_url": "https://en.wikipedia.org/wiki/Thomas_Peterffy",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -6181,14 +6586,44 @@
     "position_hi": "Founder of Bloomberg L.P. and Bloomberg Philanthropies",
     "organization": "Bloomberg L.P.; Bloomberg Philanthropies",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1942-02-14",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree",
+        "institution": "Johns Hopkins University",
+        "source_url": "https://www.nyc.gov/html/unccp/scp/html/about/bio_bloomberg.shtml"
+      },
+      {
+        "qualification": "MBA",
+        "institution": "Harvard Business School",
+        "source_url": "https://www.nyc.gov/html/unccp/scp/html/about/bio_bloomberg.shtml"
+      }
+    ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/mikebloomberg",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg"
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/mikebloomberg/",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg"
+      }
+    ],
     "source_of_wealth": "Michael Bloomberg founded Bloomberg L.P. and Bloomberg Philanthropies and served three terms as mayor of New York City.",
     "estimated_net_worth": "94.9 billion",
     "wealth_estimate_value": 94.9,
@@ -6222,13 +6657,38 @@
         "publisher": "Bloomberg CityLab",
         "url": "https://citylab.bloomberg.org/people/michael-r-bloomberg/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Michael Bloomberg — Official website",
+        "publisher": "Mike Bloomberg",
+        "url": "https://www.mikebloomberg.com/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Michael Bloomberg biography",
+        "publisher": "New York City Government",
+        "url": "https://www.nyc.gov/html/unccp/scp/html/about/bio_bloomberg.shtml",
+        "source_type": "primary_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Mike Bloomberg — Verified YouTube channel and official links",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@MikeBloomberg",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not confirmed in this profile update.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
+    "date_of_birth_source": {
+      "title": "Michael Bloomberg biography",
+      "publisher": "New York City Government",
+      "url": "https://www.nyc.gov/html/unccp/scp/html/about/bio_bloomberg.shtml",
+      "accessed_date": "2026-12-28"
+    },
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
@@ -6247,19 +6707,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.facebook.com/mikebloomberg",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description links directly to this Facebook page."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.instagram.com/mikebloomberg/",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description links directly to this Instagram account."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6271,11 +6731,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.mikebloomberg.com/",
+        "evidence_url": "https://www.mikebloomberg.com/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -6335,6 +6795,13 @@
         "publisher": "Hinduja Group",
         "url": "https://www.hindujagroup.com/family-tree.php",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Hinduja Family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hinduja_Group",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6348,11 +6815,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Hinduja_Group",
+        "evidence_url": "https://en.wikipedia.org/wiki/Hinduja_Group",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -6380,11 +6847,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.hindujagroup.com/family-tree.php",
+        "evidence_url": "https://www.hindujagroup.com/family-tree.php",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -6444,6 +6911,13 @@
         "publisher": "Wipro",
         "url": "https://www.wipro.com/leadership/azim-h-premji/",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Azim Premji — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Azim_Premji",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -6457,11 +6931,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Azim_Premji",
+        "evidence_url": "https://en.wikipedia.org/wiki/Azim_Premji",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -6489,11 +6963,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.wipro.com/leadership/azim-h-premji/",
+        "evidence_url": "https://www.wipro.com/leadership/azim-h-premji/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -6735,7 +7209,28 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "B.S. in Electrical Engineering",
+        "institution": "University of Pennsylvania — Moore School of Electrical Engineering",
+        "source_url": "https://apar.com/management/"
+      },
+      {
+        "qualification": "Business degree",
+        "institution": "The Wharton School, University of Pennsylvania",
+        "source_url": "https://apar.com/management/"
+      },
+      {
+        "qualification": "B.S. (Hons.) in Chemical Engineering",
+        "institution": "University of Pennsylvania",
+        "source_url": "https://apar.com/management/"
+      },
+      {
+        "qualification": "B.S. (Hons.) in Economics",
+        "institution": "The Wharton School, University of Pennsylvania",
+        "source_url": "https://apar.com/management/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Brothers Kushal and Chaitanya Desai were jointly ranked sixty-ninth in Forbes India's 2026 list with combined estimated wealth of USD 4.25 billion. The figure is not attributable to either person alone.",
@@ -6816,11 +7311,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://apar.com/management/",
+        "evidence_url": "https://apar.com/management/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -6839,12 +7334,24 @@
     "position_hi": "Founder",
     "organization": "Infosys",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1946-08-20",
     "country": "India",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "B.Tech. in Electrical Engineering",
+        "institution": "University of Mysore / National Institute of Engineering",
+        "source_url": "https://iitk.ac.in/dora/new_profile/sri-narayan-murthy"
+      },
+      {
+        "qualification": "Master's degree",
+        "institution": "Indian Institute of Technology Kanpur",
+        "year": "1969",
+        "source_url": "https://iitk.ac.in/dora/new_profile/sri-narayan-murthy"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "N.R. Narayana Murthy founded Infosys in 1981. Forbes India placed him seventy-eighth in 2026 with estimated wealth of USD 3.95 billion.",
@@ -6880,24 +7387,43 @@
         "publisher": "Infosys",
         "url": "https://www.infosys.com/about/management-profiles/narayana-murthy.html",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "N.R. Narayana Murthy — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/N._R._Narayana_Murthy",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Narayana Murthy profile",
+        "publisher": "Indian Institute of Technology Kanpur",
+        "url": "https://iitk.ac.in/dora/new_profile/sri-narayan-murthy",
+        "source_type": "primary_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not confirmed in this profile update.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
+    "date_of_birth_source": {
+      "title": "Narayana Murthy profile",
+      "publisher": "Indian Institute of Technology Kanpur",
+      "url": "https://iitk.ac.in/dora/new_profile/sri-narayan-murthy",
+      "accessed_date": "2026-12-28"
+    },
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/N._R._Narayana_Murthy",
+        "evidence_url": "https://en.wikipedia.org/wiki/N._R._Narayana_Murthy",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -6925,11 +7451,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.infosys.com/about/management-profiles/narayana-murthy.html",
+        "evidence_url": "https://www.infosys.com/about/management-profiles/narayana-murthy.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -7343,6 +7869,13 @@
         "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Vikram Lal & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Vikram_Lal",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7369,11 +7902,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Vikram_Lal",
+        "evidence_url": "https://en.wikipedia.org/wiki/Vikram_Lal",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -7475,6 +8008,13 @@
         "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kapil & Rahul Bhatia — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rahul_Bhatia",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7495,11 +8035,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Rahul_Bhatia",
+        "evidence_url": "https://en.wikipedia.org/wiki/Rahul_Bhatia",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -7527,11 +8067,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.interglobe.com/about-us/leadership-team",
+        "evidence_url": "https://www.interglobe.com/about-us/leadership-team",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -7593,6 +8133,13 @@
         "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Inder T. Jaisinghani — Chairman and Managing Director",
+        "publisher": "Polycab India",
+        "url": "https://polycab.com/about-us/key-people",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7651,11 +8198,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://polycab.com/about-us/key-people",
+        "evidence_url": "https://polycab.com/about-us/key-people",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -7839,6 +8386,13 @@
         "url": "https://tollbit.forbes.com/sites/andreamurphy/2026/05/14/americas-most-valuable-private-family-businesses-2026/",
         "published_date": "2026-05-14",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Julia Koch — Public biography and foundation",
+        "publisher": "Julia Koch official website",
+        "url": "https://www.juliakoch.com/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7890,11 +8444,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.juliakoch.com/",
+        "evidence_url": "https://www.juliakoch.com/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -7961,6 +8515,13 @@
         "publisher": "ByteDance",
         "url": "https://www.bytedance.com/about",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Zhang Yiming — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zhang_Yiming",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7986,11 +8547,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Zhang_Yiming",
+        "evidence_url": "https://en.wikipedia.org/wiki/Zhang_Yiming",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -8018,11 +8579,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.bytedance.com/about",
+        "evidence_url": "https://www.bytedance.com/about",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -8222,6 +8783,13 @@
         "publisher": "Charles Koch",
         "url": "https://www.charleskoch.com/biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Charles Koch & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Charles_Koch",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -8241,11 +8809,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Charles_Koch",
+        "evidence_url": "https://en.wikipedia.org/wiki/Charles_Koch",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -8273,11 +8841,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.kochinc.com/leadership/charles-koch",
+        "evidence_url": "https://www.kochinc.com/leadership/charles-koch",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -8338,6 +8906,13 @@
         "publisher": "Nongfu Spring Co., Ltd.",
         "url": "https://en.nongfuspring.com/aboutus/management.html",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Zhong Shanshan — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zhong_Shanshan",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -8363,11 +8938,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Zhong_Shanshan",
+        "evidence_url": "https://en.wikipedia.org/wiki/Zhong_Shanshan",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -8395,11 +8970,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.nongfuspring.com/aboutus/management.html",
+        "evidence_url": "https://en.nongfuspring.com/aboutus/management.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -8523,11 +9098,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html",
+        "evidence_url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -8785,8 +9360,8 @@
     "country": "India",
     "city": "Mumbai",
     "state": "Maharashtra",
-    "date_of_birth": null,
-    "date_of_birth_status": "age_reported_only",
+    "date_of_birth": "1959-03-15",
+    "date_of_birth_status": "verified",
     "reported_age": 67,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
@@ -8839,23 +9414,56 @@
         "publisher": "Kotak Mahindra Bank",
         "url": "https://www.kotak.bank.in/en/investor-relations/governance/board-of-directors.html",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Uday Kotak — Founder and Non-Executive Director",
+        "publisher": "Kotak Mahindra Bank",
+        "url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Uday Kotak — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Uday_Kotak",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Uday Suresh Kotak — 59th Convocation chief guest profile",
+        "publisher": "IIM Calcutta Archives",
+        "url": "https://iimc-archives.iimcal.ac.in/items/show/3269",
+        "source_type": "primary_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree",
+        "institution": "Sydenham College",
+        "source_url": "https://iimc-archives.iimcal.ac.in/items/show/3269"
+      },
+      {
+        "qualification": "Postgraduate degree in Management Studies",
+        "institution": "Jamnalal Bajaj Institute of Management Studies",
+        "year": "1982",
+        "source_url": "https://iimc-archives.iimcal.ac.in/items/show/3269"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Uday_Kotak",
+        "evidence_url": "https://en.wikipedia.org/wiki/Uday_Kotak",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -8883,13 +9491,19 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
+        "evidence_url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "date_of_birth_source": {
+      "title": "Uday Suresh Kotak — 59th Convocation chief guest profile",
+      "publisher": "IIM Calcutta Archives",
+      "url": "https://iimc-archives.iimcal.ac.in/items/show/3269",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "murali-divi-family",
@@ -9081,6 +9695,13 @@
         "publisher": "DLF Limited",
         "url": "https://www.dlf.in/about-us",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kushal Pal Singh — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kushal_Pal_Singh",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9093,11 +9714,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Kushal_Pal_Singh",
+        "evidence_url": "https://en.wikipedia.org/wiki/Kushal_Pal_Singh",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -9247,11 +9868,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.pidilite.com/about/leadership-team",
+        "evidence_url": "https://www.pidilite.com/about/leadership-team",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -9324,10 +9945,23 @@
         "url": "https://www.godrejenterprises.com/newsroom/press-releases/press-release-godrej-shareholding-realignment",
         "published_date": "2024-04-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jamshyd Godrej & Smita Godrej Crishna — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Jamshyd_Godrej",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Mechanical Engineering degree",
+        "institution": "Illinois Institute of Technology, USA",
+        "source_url": "https://www.godrejenterprises.com/about-us/our-directors"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
@@ -9336,11 +9970,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Jamshyd_Godrej",
+        "evidence_url": "https://en.wikipedia.org/wiki/Jamshyd_Godrej",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -9368,11 +10002,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.godrejenterprises.com/about-us/our-directors",
+        "evidence_url": "https://www.godrejenterprises.com/about-us/our-directors",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -9450,6 +10084,13 @@
         "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Ravi Jaipuria — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9468,11 +10109,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
+        "evidence_url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -9500,11 +10141,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.varunbeverages.com/board-of-directors/",
+        "evidence_url": "https://www.varunbeverages.com/board-of-directors/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -9578,6 +10219,13 @@
         "publisher": "Shapoorji Pallonji",
         "url": "https://shapoorji.in/company/leadership/",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Shapoorji Pallonji Group — Official website",
+        "publisher": "Shapoorji Pallonji Group",
+        "url": "https://www.shapoorjipallonji.com/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9622,11 +10270,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.shapoorjipallonji.com/",
+        "evidence_url": "https://www.shapoorjipallonji.com/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -9646,9 +10294,14 @@
     "country": "India",
     "city": "Ahmedabad",
     "state": "Gujarat",
-    "date_of_birth": null,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_source": null,
+    "date_of_birth": "1953-03-16",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Padma Bhushan citation — Pankaj R. Patel",
+      "publisher": "Government of India, Padma Awards",
+      "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
+      "accessed_date": "2026-12-28"
+    },
     "industry": "Pharmaceuticals and life sciences",
     "industry_hi": "फार्मास्यूटिकल्स और जीवन विज्ञान",
     "companies": [
@@ -9680,7 +10333,19 @@
         "source_url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf"
       }
     ],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Master's in Pharmaceutics and Pharmaceutical Technology",
+        "institution": "L. M. College of Pharmacy",
+        "year": "1976",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1"
+      },
+      {
+        "qualification": "Executive education in Management Studies",
+        "institution": "Indian Institute of Management Ahmedabad",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1"
+      }
+    ],
     "sources": [
       {
         "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
@@ -9694,6 +10359,13 @@
         "publisher": "Zydus Lifesciences",
         "url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Padma Bhushan citation — Pankaj R. Patel",
+        "publisher": "Government of India, Padma Awards",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -9701,7 +10373,7 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Forbes reports age 73 in its 30 September 2026 profile; an exact birth date has not been independently confirmed.",
+    "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
     "reported_age": 73,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
@@ -9745,11 +10417,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
+        "evidence_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -9822,6 +10494,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Eric Schmidt — Official Biography",
+        "publisher": "Eric Schmidt official website",
+        "url": "https://ericschmidt.com/bio/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -9879,11 +10558,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://ericschmidt.com/bio/",
+        "evidence_url": "https://ericschmidt.com/bio/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -9953,6 +10632,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Ken Griffin — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ken_Griffin",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -9978,11 +10664,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Ken_Griffin",
+        "evidence_url": "https://en.wikipedia.org/wiki/Ken_Griffin",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -10010,11 +10696,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.citadel.com/who-we-are/leadership/kenneth-c-griffin/",
+        "evidence_url": "https://www.citadel.com/who-we-are/leadership/kenneth-c-griffin/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -10038,7 +10724,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Graduate degree (business)",
+        "institution": "Al-Azhar University, Cairo",
+        "source_url": "https://www.dangote.com/aliko-dangote/"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Dangote Group",
@@ -10085,6 +10777,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Aliko Dangote — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aliko_Dangote",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10110,11 +10809,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Aliko_Dangote",
+        "evidence_url": "https://en.wikipedia.org/wiki/Aliko_Dangote",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -10142,11 +10841,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.dangote.com/aliko-dangote/",
+        "evidence_url": "https://www.dangote.com/aliko-dangote/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -10170,7 +10869,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Studied Economics",
+        "institution": "University of California, Berkeley",
+        "source_url": "https://en.wikipedia.org/wiki/Masayoshi_Son"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Nihon SoftBank",
@@ -10273,11 +10978,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://group.softbank/en/about/officer/son",
+        "evidence_url": "https://group.softbank/en/about/officer/son",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -10348,6 +11053,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Li Ka-shing — Senior Advisor",
+        "publisher": "CK Hutchison Holdings",
+        "url": "https://www.ckh.com.hk/en/about/senior_advisor.php",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10405,11 +11117,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.ckh.com.hk/en/about/senior_advisor.php",
+        "evidence_url": "https://www.ckh.com.hk/en/about/senior_advisor.php",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -10472,6 +11184,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Liang Wenfeng — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10497,11 +11216,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
+        "evidence_url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -10597,6 +11316,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Dieter Schwarz — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10622,11 +11348,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
+        "evidence_url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -10721,6 +11447,13 @@
         "published_date": "2026-12-26",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Giovanni Ferrero — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10746,11 +11479,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
+        "evidence_url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -10845,6 +11578,13 @@
         "published_date": "2026-12-26",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Abigail Johnson — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Abigail_Johnson",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -10870,11 +11610,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Abigail_Johnson",
+        "evidence_url": "https://en.wikipedia.org/wiki/Abigail_Johnson",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
       },
       {
         "platform": "facebook",
@@ -11025,11 +11765,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.blackstone.com/people/stephen-a-schwarzman/",
+        "evidence_url": "https://www.blackstone.com/people/stephen-a-schwarzman/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -11099,6 +11839,20 @@
         "url": "https://www.gmexico.com/GMDocs/ReportesFinancieros/Esp/2024/RF_ES_2024_BMV.pdf",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Germán Larrea Mota-Velasco — Board biography",
+        "publisher": "Southern Copper Corporation",
+        "url": "https://southerncoppercorp.com/eng/management%20team/german-larrea-mota-velasco/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Germán Larrea Mota Velasco & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Larrea_Mota-Velasco",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -11118,11 +11872,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Larrea_Mota-Velasco",
+        "evidence_url": "https://en.wikipedia.org/wiki/Germ%C3%A1n_Larrea_Mota-Velasco",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -11150,11 +11904,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://southerncoppercorp.com/eng/management%20team/german-larrea-mota-velasco/",
+        "evidence_url": "https://southerncoppercorp.com/eng/management%20team/german-larrea-mota-velasco/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -11562,11 +12316,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.buildersvision.com/who-we-are/lukas-walton/",
+        "evidence_url": "https://www.buildersvision.com/who-we-are/lukas-walton/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ]
   },
@@ -11588,7 +12342,20 @@
     "country": "Germany",
     "date_of_birth": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Master of Science in Computer Engineering",
+        "institution": "Carnegie Mellon University",
+        "year": "1976",
+        "source_url": "https://www.arista.com/en/company/management-team"
+      },
+      {
+        "qualification": "Doctoral studies in Computer Engineering",
+        "institution": "Stanford University",
+        "year": "1977–1982",
+        "source_url": "https://www.arista.com/en/company/management-team"
+      }
+    ],
     "achievements": [
       {
         "title": "Co-founded Arista Networks and Sun Microsystems",
@@ -11688,11 +12455,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.arista.com/en/company/management-team",
+        "evidence_url": "https://www.arista.com/en/company/management-team",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
@@ -11881,6 +12648,20 @@
         "url": "https://hcahealthcaretoday.com/2018/07/09/surprise-tribute-for-hca-co-founder-dr-tommy-frist-jr/",
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "HCA Healthcare leadership",
+        "publisher": "HCA Healthcare",
+        "url": "https://www.hcahealthcare.com/about/leadership/",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas Frist, Jr. & family — Wikipedia article",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thomas_F._Frist_Jr.",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -11900,11 +12681,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Thomas_F._Frist_Jr.",
+        "evidence_url": "https://en.wikipedia.org/wiki/Thomas_F._Frist_Jr.",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page covers the named principal person or group entity, not necessarily every family member represented in this family-level wealth profile. Secondary reference only."
       },
       {
         "platform": "facebook",
@@ -11932,11 +12713,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.hcahealthcare.com/about/leadership/",
+        "evidence_url": "https://www.hcahealthcare.com/about/leadership/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
     ]
   },
