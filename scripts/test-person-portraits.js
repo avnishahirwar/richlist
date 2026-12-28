@@ -9,67 +9,117 @@ const people=JSON.parse(read("data/billionaires.json"));
 const withPortraits=people.filter(person=>person.image?.url);
 
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
+function collectHtmlFiles(dir, out = []) {
+  for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
+    if (entry.name.startsWith(".") || ["node_modules","assets","functions","data"].includes(entry.name)) continue;
+    const absolute = path.join(dir,entry.name);
+    if (entry.isDirectory()) collectHtmlFiles(absolute,out);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) out.push(absolute);
+  }
+  return out;
+}
+function personSlugFromHref(href) {
+  const value=String(href||"").replace(/&amp;/g,"&").trim();
+  if(!value||value.startsWith("#")||/^(?:mailto:|tel:|javascript:)/i.test(value))return null;
+  try{
+    const url=new URL(value,"https://richlist.pages.dev/");
+    if(url.hostname!=="richlist.pages.dev")return null;
+    const segment=decodeURIComponent(url.pathname).replace(/\/+$/,"").split("/").pop()||"";
+    const slug=segment.replace(/\.html$/i,"");
+    return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:null;
+  }catch{return null;}
+}
+const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?)$/i;
 for(const person of withPortraits){
   const image=person.image;
-  assert.match(image.url,/^https:\/\//i,person.slug+" portrait must use HTTPS.");
+  const local=image.storage==="first_party_static_asset";
+  const remote=image.storage==="wikimedia_commons_remote";
+  assert.ok(local||remote,person.slug+" portrait must use an approved storage mode.");
   assert.ok(image.alt,person.slug+" portrait must have useful alt text.");
   assert.ok(image.credit,person.slug+" portrait must preserve attribution.");
   assert.ok(image.license,person.slug+" portrait must preserve its licence.");
-  assert.match(image.license_url,/^https:\/\//i,person.slug+" portrait must link to its licence.");
-  assert.match(image.source_url,/^https:\/\//i,person.slug+" portrait must link to its source.");
+  assert.match(image.license_url,/^https:\/\/\S+/i,person.slug+" portrait must link to its licence.");
+  assert.match(image.source_url,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i,person.slug+" portrait must link to a Wikimedia Commons source page.");
   assert.ok(image.original_url && /^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url),
-    person.slug+" must retain the original image URL for provenance.");
-  assert.match(image.local_path,/^assets\/library\/people\/[a-z0-9-]+\/portrait\.webp$/,
-    person.slug+" portrait must be stored in the first-party asset library.");
-  assert.equal(image.url,"https://richlist.pages.dev/"+image.local_path,
-    person.slug+" portrait must be served from the RICHLIST production host.");
-  assert.equal(image.storage,"first_party_static_asset",
-    person.slug+" portrait must use first-party static storage.");
-  assert.equal(image.mime_type,"image/webp",person.slug+" portrait must be WebP.");
-  assert.equal(image.derivative_license,image.license,
-    person.slug+" must preserve the source licence for the resized derivative.");
-  assert.ok(image.transformation_note,person.slug+" must disclose the WebP/resize transformation.");
-  const assetPath=path.join(root,image.local_path);
-  assert.ok(fs.existsSync(assetPath),person.slug+" local portrait file must exist in the repository.");
-  const bytes=fs.readFileSync(assetPath);
-  assert.equal(bytes.subarray(0,4).toString("ascii"),"RIFF",person.slug+" asset must be a WebP file.");
-  assert.equal(bytes.subarray(8,12).toString("ascii"),"WEBP",person.slug+" asset must be a WebP file.");
-  assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
-  assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
-    person.slug+" stored checksum must match the image bytes.");
+    person.slug+" must retain the original Wikimedia image URL.");
+  assert.ok(image.transformation_note,person.slug+" portrait must disclose how the image is displayed.");
+
+  let expectedSrc;
+  if(local){
+    assert.match(image.local_path,/^assets\/library\/people\/[a-z0-9-]+\/portrait\.webp$/,
+      person.slug+" portrait must use the first-party asset library.");
+    assert.equal(image.url,"https://richlist.pages.dev/"+image.local_path,
+      person.slug+" portrait must be served from the RICHLIST host.");
+    assert.equal(image.mime_type,"image/webp",person.slug+" first-party portrait must be WebP.");
+    assert.equal(image.derivative_license,image.license,person.slug+" derivative must retain the source licence.");
+    const assetPath=path.join(root,image.local_path);
+    assert.ok(fs.existsSync(assetPath),person.slug+" local portrait file must exist.");
+    const bytes=fs.readFileSync(assetPath);
+    assert.equal(bytes.subarray(0,4).toString("ascii"),"RIFF",person.slug+" image must be WebP.");
+    assert.equal(bytes.subarray(8,12).toString("ascii"),"WEBP",person.slug+" image must be WebP.");
+    assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
+    assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
+      person.slug+" stored checksum must match.");
+    expectedSrc="/"+image.local_path;
+  }else{
+    assert.equal(image.local_path,undefined,person.slug+" external image must not claim local storage.");
+    assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.url),
+      person.slug+" external portrait must be an HTTPS Wikimedia image URL.");
+    assert.match(image.mime_type,/^image\/(?:jpeg|png|webp)$/i);
+    assert.match(image.license,allowedRemoteLicense);
+    expectedSrc=image.url;
+  }
 
   const homeHtml=read("index.html");
-  const hasHomeDirectoryCard =
-    homeHtml.includes('href="./'+person.slug+'"') ||
+  const hasHomeDirectoryCard=
+    homeHtml.includes('href="./'+person.slug+'"')||
     homeHtml.includes('href="./'+person.slug+'.html"');
-  assert.ok(!hasHomeDirectoryCard || homeHtml.includes(image.local_path),
-    person.slug+" homepage directory card must use its first-party portrait when the person is featured there.");
-  assert.ok(!homeHtml.includes(image.original_url),
-    person.slug+" original upstream image URL must not remain in homepage markup.");
-
+  if(local)assert.ok(!homeHtml.includes(image.original_url),
+    person.slug+" upstream source URL must not be hotlinked from the homepage.");
   for(const page of [person.slug+".html","hi/"+person.slug+".html"]){
     assert.ok(fs.existsSync(path.join(root,page)),page+" must exist as a pre-rendered profile page.");
     const html=read(page);
-    assert.ok(html.includes('src="/'+image.local_path+'"'),
-      page+" profile photo must use the first-party local asset.");
-    assert.ok(!html.includes(image.original_url),
-      page+" must not retain the upstream original image URL in static markup or social metadata.");
+    assert.ok(html.includes('src="'+expectedSrc.replace(/&/g,"&amp;")+'"'),
+      page+" profile photo must use its approved portrait URL.");
+    if(local)assert.ok(!html.includes(image.original_url),
+      page+" must not retain the upstream source image URL after local materialization.");
     if(!page.startsWith("hi/")){
       assert.ok(html.includes('"image":"'+image.url+'"'),
-        page+" Person JSON-LD image must use an absolute first-party URL.");
+        page+" Person JSON-LD image must use the approved absolute URL.");
       assert.ok(html.includes('property="og:image" content="'+image.url+'"'),
-        page+" Open Graph image must use an absolute first-party URL.");
+        page+" Open Graph image must use the approved absolute URL.");
       assert.ok(html.includes('name="twitter:image" content="'+image.url+'"'),
-        page+" Twitter image must use an absolute first-party URL.");
+        page+" Twitter image must use the approved absolute URL.");
     }
-    assert.ok(html.includes(image.license_url),
-      page+" must preserve the visible source licence URL.");
-    assert.ok(html.includes(image.source_url),
-      page+" must preserve the image source attribution link.");
-    assert.ok(html.includes(page.startsWith("hi/") ? "WebP में बदला गया" : "Resized proportionally"),
-      page+" must disclose the image conversion/resize in the static attribution.");
+    assert.ok(html.includes(image.license_url),page+" must preserve the licence URL.");
+    assert.ok(html.includes(image.source_url),page+" must preserve the image source URL.");
+    assert.ok(html.includes(image.transformation_note),page+" must show the image display/transformation note.");
+  }
+  if(local && hasHomeDirectoryCard)assert.ok(homeHtml.includes(image.local_path),
+    person.slug+" featured homepage cards should use the portrait asset.");
+}
+
+const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
+let checkedPersonLinks=0;
+for(const file of collectHtmlFiles(root)){
+  const html=read(path.relative(root,file));
+  const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)];
+  for(const match of anchors){
+    const anchor=match[0];
+    const opening=anchor.match(/^<a\b[^>]*>/i)?.[0]||"";
+    if(/<img\b/i.test(anchor))continue;
+    const classes=opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2]||"";
+    if(/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(classes))continue;
+    const href=opening.match(/\bhref=(["'])(.*?)\1/i)?.[2];
+    const slug=personSlugFromHref(href);
+    const profile=slug?profilesBySlug.get(slug):null;
+    if(!profile)continue;
+    checkedPersonLinks++;
+    assert.ok(anchor.includes("rich-person-inline-photo"),
+      path.relative(root,file)+" links to "+profile.name+" without a portrait thumbnail.");
   }
 }
+assert.ok(checkedPersonLinks>0,"Public HTML should include linked people with portraits.");
 
 const ranking=read("assets/ranking-directory.js");
 for(const token of ["ranking-person-portrait","profile.image","loading=\"lazy\"","image.credit","image.license"]){
