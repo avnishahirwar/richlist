@@ -85,3 +85,12 @@ The country directory at `/countries.html` and `/hi/countries.html` combines dis
 - Joint/family wealth and listed-shareholding values are labelled separately and must not be described as an individual's complete net worth.
 
 All country-page source links use generic labels. Researchers must record the source URL, publication date, valuation date, wealth metric, country basis and any known limitations before adding a country entry.
+
+
+## Background push alerts
+
+RICHLIST uses the browser's standard Web Push API and the existing Cloudflare D1 database. Users explicitly enable **Background push alerts** per followed person; notification permission is requested by the browser. A root-scope `sw.js` receives push signals and resolves the signed-in user's private My Updates feed before displaying the person and item title.
+
+The scheduler source is `workers/richlist-push-alerts.js`, with its free-first Cron and D1 binding configuration in `wrangler-richlist-push-alerts.jsonc`. It uses the existing `RICHDB` database and the existing first-party person-news endpoint; it does not add a paid news API or paid push provider. The private VAPID key must exist only as the Cloudflare Worker secret `VAPID_PRIVATE_JWK`. The public key and subject are non-secret configuration values.
+
+Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
