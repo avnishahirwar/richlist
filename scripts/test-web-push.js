@@ -14,7 +14,6 @@ const worker = read("workers/richlist-push-alerts.js");
 const workerConfig = JSON.parse(read("wrangler-richlist-push-alerts.jsonc"));
 const preferencesApi = read("functions/api/follows/preferences.js");
 const publicKeyApi = read("functions/api/push/key.js");
-const workerConfig = JSON.parse(read("wrangler-richlist-push-alerts.jsonc"));
 const updatesUi = read("assets/my-updates.js");
 const profileUi = read("assets/person-updates.js");
 
