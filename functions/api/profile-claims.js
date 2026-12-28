@@ -10,27 +10,25 @@ export async function onRequestGet({ request, env }) {
 
   try {
     const verified = await env.RICHDB.prepare(
-      "SELECT claim_type,representative_role,verified_at FROM profile_claims WHERE person_slug=? AND status='verified' LIMIT 1"
+      "SELECT claim_type,verified_at FROM profile_claims WHERE person_slug=? AND status='verified' LIMIT 1"
     ).bind(slug).first();
     const user = await getSessionUser(request, env);
     let ownClaim = null;
     if (user) {
       ownClaim = await env.RICHDB.prepare(
-        "SELECT claim_id,status,claim_type,representative_role,official_url,submitted_at,expires_at,verified_at,review_note " +
+        "SELECT claim_id,status,claim_type,official_url,submitted_at,expires_at,verified_at,review_note " +
         "FROM profile_claims WHERE person_slug=? AND claimant_user_id=? LIMIT 1"
       ).bind(slug, user.id).first();
     }
     return json({
       claimsEnabled: env.PROFILE_CLAIMS_ENABLED === "true",
       verifiedManager: Boolean(verified),
-      verificationType: verified?.claim_type || null,
-      verifiedLabel: verified ? (verified.claim_type === "self" ? "Verified Person" : "Verified Representative") : null,
+      verifiedLabel: verified ? "Verified Person" : null,
       verifiedAt: verified?.verified_at || null,
       ownClaim: ownClaim ? {
         claimId: ownClaim.claim_id,
         status: ownClaim.status,
         claimType: ownClaim.claim_type,
-        representativeRole: ownClaim.representative_role,
         officialUrl: ownClaim.official_url,
         submittedAt: ownClaim.submitted_at,
         expiresAt: ownClaim.expires_at,
@@ -93,17 +91,14 @@ export async function onRequestPost({ request, env }) {
     const expiresAt = now + 14*24*60*60;
     const auditAction = existing ? "claim_resubmitted" : "claim_submitted";
     const auditSummary = existing ? "Claimant resubmitted a profile verification request." : "Claimant submitted a profile verification request.";
-    const auditMetadata = JSON.stringify({
-      claimType: validation.value.claimType,
-      representativeRole: validation.value.representativeRole
-    });
+    const auditMetadata = JSON.stringify({claimType: validation.value.claimType});
     if (existing) {
       await env.RICHDB.batch([
         env.RICHDB.prepare(
-          "UPDATE profile_claims SET person_name=?,claimant_email=?,claimant_name=?,claim_type=?,representative_role=?,official_url=?,challenge_code_hash=?,claim_reason=?,status='pending_verification',submitted_at=?,updated_at=?,expires_at=?,reviewed_by=NULL,reviewed_at=NULL,review_note='' " +
+          "UPDATE profile_claims SET person_name=?,claimant_email=?,claimant_name=?,claim_type=?,official_url=?,challenge_code_hash=?,claim_reason=?,status='pending_verification',submitted_at=?,updated_at=?,expires_at=?,reviewed_by=NULL,reviewed_at=NULL,review_note='' " +
           "WHERE claim_id=? AND status IN ('pending_verification','rejected')"
         ).bind(
-          name,user.email,user.full_name || "",validation.value.claimType,validation.value.representativeRole,
+          name,user.email,user.full_name || "",validation.value.claimType,
           validation.value.officialUrl,challenge.codeHash,validation.value.claimReason,now,now,expiresAt,claimId
         ),
         env.RICHDB.prepare(
@@ -118,11 +113,11 @@ export async function onRequestPost({ request, env }) {
     } else {
       await env.RICHDB.batch([
         env.RICHDB.prepare(
-          "INSERT INTO profile_claims (claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,representative_role,official_url,challenge_code_hash,claim_reason,status,submitted_at,updated_at,expires_at) " +
-          "VALUES (?,?,?,?,?,?,?,?,?,?,?,'pending_verification',?,?,?)"
+          "INSERT INTO profile_claims (claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,official_url,challenge_code_hash,claim_reason,status,submitted_at,updated_at,expires_at) " +
+          "VALUES (?,?,?,?,?,?,?,?,?,?,'pending_verification',?,?,?)"
         ).bind(
           claimId,slug,name,user.id,user.email,user.full_name || "",validation.value.claimType,
-          validation.value.representativeRole,validation.value.officialUrl,challenge.codeHash,
+          validation.value.officialUrl,challenge.codeHash,
           validation.value.claimReason,now,now,expiresAt
         ),
         env.RICHDB.prepare(
