@@ -23,6 +23,7 @@ assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS push_alert_log"), "Deli
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS push_scheduler_state"), "News polling must rotate through followed profiles.");
 
 assert.ok(preferencesApi.includes("push_enabled") && preferencesApi.includes("pushEnabled"), "Preference reads and writes must include the push toggle.");
+assert.ok(read("functions/api/follows/updates.js").includes("push_enabled") && read("functions/api/follows/updates.js").includes("pushEnabled"), "The aggregate My Updates feed must return the push toggle after refresh.");
 assert.ok(subscribeApi.includes("sameOrigin(request)") && subscribeApi.includes("getSessionUser"), "Push subscription writes must be same-origin and authenticated.");
 assert.ok(subscribeApi.includes("https:") && subscribeApi.includes("ALLOWED_PUSH_HOSTS"), "Push endpoints must be HTTPS and restricted to known browser push services.");
 assert.ok(!keyApi.includes("PRIVATE") && !keyApi.includes('"d"'), "The public-key endpoint must never expose the VAPID private key.");
