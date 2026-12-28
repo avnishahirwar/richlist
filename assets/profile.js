@@ -840,13 +840,11 @@
           if (!claimState.verifiedManager) return;
           const heading = byId("profile-name");
           if (!heading || heading.querySelector(".verified-person-badge")) return;
-          const badgeLabel = locale === "hi"
-            ? (claimState.verificationType === "representative" ? "सत्यापित प्रतिनिधि" : "सत्यापित व्यक्ति")
-            : (claimState.verifiedLabel || "Verified Person");
+          const badgeLabel = locale === "hi" ? "सत्यापित व्यक्ति" : "Verified Person";
           const badge = make("span", "verified-person-badge", badgeLabel);
           badge.title = locale === "hi"
-            ? "RICHLIST ने प्रोफ़ाइल प्रबंधक की पहचान या अधिकार जाँचे हैं। यह संपत्ति, रैंक या कंपनी के स्वामित्व का प्रमाण नहीं है।"
-            : "RICHLIST checked the identity or authority of a profile manager. This badge does not verify wealth, rankings or company ownership.";
+            ? "RICHLIST ने इस प्रोफ़ाइल में उल्लिखित व्यक्ति की पहचान जाँची है। यह संपत्ति, रैंक या कंपनी के स्वामित्व का प्रमाण नहीं है।"
+            : "RICHLIST checked the identity of the individual named in this profile. This badge does not verify wealth, rankings or company ownership.";
           badge.setAttribute("aria-label", badge.title);
           heading.append(document.createTextNode(" "), badge);
         })
