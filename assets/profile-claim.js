@@ -8,6 +8,7 @@
     titleSuffix: "दावा करें।",
     intro: "दावा भेजने से संपादन अधिकार नहीं मिलता। RICHLIST पहले पहचान या प्रतिनिधित्व की जाँच करता है।",
     loading: "प्रोफ़ाइल और अकाउंट की जाँच हो रही है…",
+    closed: "प्रोफ़ाइल claim अभी शुरू नहीं हुआ है। RICHLIST पहचान, account-security और privacy safeguards तैयार कर रहा है।",
     invalid: "मान्य व्यक्ति प्रोफ़ाइल नहीं चुनी गई है।",
     signin: "RICHLIST अकाउंट में साइन इन करने के बाद दावा भेजें।",
     pending: "आपका दावा जाँच की प्रतीक्षा में है। कोड खो गया हो तो नया कोड पाने के लिए आवेदन दोबारा भेजें।",
@@ -21,6 +22,7 @@
     titleSuffix: "profile.",
     intro: "Submitting a claim does not grant editing access. RICHLIST checks identity or authority first.",
     loading: "Checking profile and account…",
+    closed: "Profile claiming is not open yet. RICHLIST is completing identity, account-security and privacy safeguards.",
     invalid: "A valid person profile was not selected.",
     signin: "Sign in to your RICHLIST account before submitting a claim.",
     pending: "Your claim is awaiting review. Submit the request again to generate a replacement code if you lost it.",
@@ -164,6 +166,10 @@
     if (profile) byId("claim-profile-name").textContent = profile.name || slug;
     else byId("claim-profile-name").textContent = slug;
 
+    if (!claimStatus.claimsEnabled) {
+      setStatus(copy.closed, true);
+      return;
+    }
     if (!account.user) {
       setStatus(copy.signin);
       show(byId("claim-signin"), true);
