@@ -75,6 +75,19 @@ export function validateProfileChange(input) {
   if (new TextEncoder().encode(proposedValue).byteLength > 10000) errors.push("The proposed information must be 10 KB or smaller.");
   if (!isSafeHttpsUrl(evidenceUrl)) errors.push("Provide a public HTTPS source supporting the correction.");
   if (explanation.length < 12 || explanation.length > 1200) errors.push("Explain the correction in 12–1,200 characters.");
+  if (["education","achievements","official_social_profiles","company_relationships"].includes(fieldKey)) {
+    try {
+      if (!Array.isArray(JSON.parse(proposedValue))) errors.push(fieldKey + " must be supplied as a JSON array.");
+    } catch {
+      errors.push(fieldKey + " must be valid JSON representing an array.");
+    }
+  }
+  if (fieldKey === "date_of_birth" && proposedValue) {
+    const date = new Date(proposedValue + "T00:00:00Z");
+    const isValidIsoDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(proposedValue) &&
+      Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === proposedValue;
+    if (!isValidIsoDate) errors.push("date_of_birth must be a valid ISO date in YYYY-MM-DD format.");
+  }
   if (/(?:private\s+(?:home|residential)\s+address|personal\s+phone|private\s+email|passport|aadhaar|social\s+security|bank\s+account)/i.test(proposedValue + " " + explanation)) {
     errors.push("Do not submit private contact details, home addresses, identity documents or financial account information.");
   }
