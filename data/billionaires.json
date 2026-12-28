@@ -551,7 +551,26 @@
         "Social media and technology portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "facebook",
+        "label": "Facebook",
+        "url": "https://www.facebook.com/zuck",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm"
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "url": "https://www.instagram.com/zuck/",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-28",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm"
+      }
+    ],
     "source_of_wealth": "Publicly attributed to Meta Platforms equity and related business interests.",
     "estimated_net_worth": "252.6 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
@@ -597,6 +616,13 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Mark_Zuckerberg",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Meta Platforms Form 10-K — Official social channels for Mark Zuckerberg",
+        "publisher": "U.S. Securities and Exchange Commission / Meta Platforms",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "source_type": "regulatory_filing",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -740,19 +766,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.facebook.com/zuck",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.instagram.com/zuck/",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2279,6 +2305,13 @@
         "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/sunil-bharti-mittal",
         "source_type": "institutional_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Sunil Bharti Mittal — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sunil_Mittal",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -2298,11 +2331,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Sunil_Mittal",
+        "evidence_url": "https://en.wikipedia.org/wiki/Sunil_Mittal",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page located; use as a secondary cross-reference only."
       },
       {
         "platform": "facebook",
@@ -3503,6 +3536,20 @@
         "url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — My Thoughts and Expressions",
+        "publisher": "Kiran Mazumdar-Shaw official website",
+        "url": "https://kiranshaw.blog/home/",
+        "source_type": "official_personal_website",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3522,11 +3569,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw",
+        "evidence_url": "https://en.wikipedia.org/wiki/Kiran_Mazumdar-Shaw",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page located; use as a secondary cross-reference only."
       },
       {
         "platform": "facebook",
@@ -3555,10 +3602,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
-        "evidence_url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/",
+        "url": "https://kiranshaw.blog/home/",
+        "evidence_url": "https://kiranshaw.blog/home/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official Biocon Biologics biography gives role, year of birth and education. Exact day and month of birth are not stated there."
+        "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
       }
     ]
   },
@@ -3976,11 +4023,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://leversforchange.in/team/sunil-chordia/",
+        "evidence_url": "https://leversforchange.in/team/sunil-chordia/",
+        "reviewed_at": "2026-12-28",
+        "notes": "This is an institutional profile, not a Wikipedia article. A standalone Wikipedia article could not be confirmed in the reviewed search."
       },
       {
         "platform": "facebook",
@@ -7022,6 +7069,13 @@
         "publisher": "YouTube",
         "url": "https://www.youtube.com/@MikeBloomberg",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Michael Bloomberg — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Michael_Bloomberg",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7044,11 +7098,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Michael_Bloomberg",
+        "evidence_url": "https://en.wikipedia.org/wiki/Michael_Bloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page located; use as a secondary cross-reference only."
       },
       {
         "platform": "facebook",
@@ -7398,6 +7452,13 @@
         "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Anil Agarwal — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7408,11 +7469,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)",
+        "evidence_url": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page located; use as a secondary cross-reference only."
       },
       {
         "platform": "facebook",
@@ -8846,16 +8907,28 @@
         "url": "https://www.juliakoch.com/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Julia Koch & family — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Julia_Koch",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": false,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": null,
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Publisher-reported age snapshot only; exact DOB is not independently verified in the profile.",
     "date_of_birth_source": null,
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 64,
+    "reported_age_as_of": "2026-12-28",
+    "reported_age_source": {
+      "title": "Julia Koch — Wikipedia biographical age",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Julia_Koch",
+      "accessed_date": "2026-12-28"
+    },
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 84.6 billion",
     "global_net_worth_currency": "USD",
@@ -8865,11 +8938,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://en.wikipedia.org/wiki/Julia_Koch",
+        "evidence_url": "https://en.wikipedia.org/wiki/Julia_Koch",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia article covers Julia Koch, the principal individual; it does not describe every family member in this family-linked wealth record."
       },
       {
         "platform": "facebook",
@@ -10921,6 +10994,13 @@
         "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2025/202518.pdf#page=1",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Pankaj Patel — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pankaj_Patel",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
@@ -10940,11 +11020,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Pankaj_Patel",
+        "evidence_url": "https://en.wikipedia.org/wiki/Pankaj_Patel",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia page located; use as a secondary cross-reference only."
       },
       {
         "platform": "facebook",
