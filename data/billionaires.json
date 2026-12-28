@@ -9146,7 +9146,28 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Siddhartha Vikram Lal (family member; son of Vikram Lal): Economics graduate.",
+        "institution": "St. Stephen's College, Delhi",
+        "source_url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415"
+      },
+      {
+        "qualification": "Siddhartha Vikram Lal (family member; son of Vikram Lal): alumnus.",
+        "institution": "The Doon School, Dehradun",
+        "source_url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415"
+      },
+      {
+        "qualification": "Siddhartha Vikram Lal (family member; son of Vikram Lal): Master's degree in Automotive Engineering.",
+        "institution": "University of Leeds",
+        "source_url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415"
+      },
+      {
+        "qualification": "Siddhartha Vikram Lal (family member; son of Vikram Lal): mechanical-engineering qualification.",
+        "institution": "Cranfield University",
+        "source_url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415"
+      }
+    ],
     "achievements": [
       {
         "title": "Built a long-term automotive and motorcycle business associated with Eicher Motors",
@@ -9196,6 +9217,13 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Vikram_Lal",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Eicher Motors Annual Report FY2022–23 — Siddhartha Vikram Lal director qualification disclosure",
+        "publisher": "Eicher Motors Limited",
+        "url": "https://eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Annual%20Report%20Financial%20Year-2022-23.pdf#page=415",
+        "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -10773,10 +10801,43 @@
         "url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rahul Bajaj — Creating Emerging Markets oral history, education and career",
+        "publisher": "Harvard Business School, Baker Library",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj",
+        "source_type": "university_oral_history",
+        "published_date": "2014-07-08",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rupa and Rahul Bajaj — Bajaj Group official biography",
+        "publisher": "Bajaj Group",
+        "url": "https://www.bajajgroup.company/prominent-members/rahul-bajaj/",
+        "source_type": "official_group_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Rahul Bajaj (family member): Bachelor's degree in Economics, 1958.",
+        "institution": "University of Delhi",
+        "year": "1958",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj"
+      },
+      {
+        "qualification": "Rahul Bajaj (family member): Master of Business Administration, 1964.",
+        "institution": "Harvard Business School",
+        "year": "1964",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj"
+      },
+      {
+        "qualification": "Rahul Bajaj (family member): law degree.",
+        "institution": "University of Mumbai",
+        "source_url": "https://www.bajajgroup.company/prominent-members/rahul-bajaj/"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
@@ -14478,7 +14539,25 @@
     "country": "United States",
     "date_of_birth": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Thomas F. Frist Jr. (principal person named in this family-wealth profile): graduate of Vanderbilt University's College of Arts and Science, 1961.",
+        "institution": "Vanderbilt University",
+        "year": "1961",
+        "source_url": "https://news.vanderbilt.edu/2002/07/04/vanderbilt-names-frist-distinguished-alumni-60247/"
+      },
+      {
+        "qualification": "Thomas F. Frist Jr. (principal person named in this family-wealth profile): Doctor of Medicine (M.D.), 1965.",
+        "institution": "Washington University School of Medicine, St. Louis",
+        "year": "1965",
+        "source_url": "https://www.belmont.edu/medicine/about/"
+      },
+      {
+        "qualification": "Thomas F. Frist Jr. (principal person named in this family-wealth profile): secondary education.",
+        "institution": "Montgomery Bell Academy, Nashville",
+        "source_url": "https://www.belmont.edu/medicine/about/"
+      }
+    ],
     "achievements": [
       {
         "title": "Co-founded Hospital Corporation of America",
@@ -14545,6 +14624,28 @@
         "publisher": "Washington University in St. Louis",
         "url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Vanderbilt names Frist Distinguished Alumnus — 1961 graduate",
+        "publisher": "Vanderbilt University",
+        "url": "https://news.vanderbilt.edu/2002/07/04/vanderbilt-names-frist-distinguished-alumni-60247/",
+        "source_type": "university_biography",
+        "published_date": "2002-07-04",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas F. Frist Jr. College of Medicine — namesake biography and education",
+        "publisher": "Belmont University",
+        "url": "https://www.belmont.edu/medicine/about/",
+        "source_type": "university_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas Frist Jr., MD — educational biography",
+        "publisher": "Phi Delta Theta",
+        "url": "https://phideltatheta.org/news-stories/famous-phis/thomas-frist-jr-md-vanderbilt/",
+        "source_type": "professional_association_biography",
         "accessed_date": "2026-12-28"
       }
     ],
