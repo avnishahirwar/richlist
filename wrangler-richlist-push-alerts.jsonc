@@ -17,7 +17,7 @@
     }
   ],
   "vars": {
-    "VAPID_PUBLIC_KEY": "BKDOav8GJCuCooxxKAQz3hU9Z9jhB8hquUcR5UL-woJWs1UsGAWevWAwsCfdp2M35HyugKQAZSXPwhXp8ZQXSNo",
+    "VAPID_PUBLIC_KEY": "BNn_3wP9iq5b8mFi8F_nTE7XJQlyPWSTQIKQ-nRIK5V50BZDgYFYkEClWGNcQfBUNHeBOQKqrO-5ESZpKGuc4Ps",
     "VAPID_SUBJECT": "https://richlist.pages.dev/about"
   }
 }
