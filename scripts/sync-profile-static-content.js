@@ -59,20 +59,50 @@ function setAttribute(tag, name, value) {
   return tag.replace(/\s*\/?\s*>$/, " " + name + '="' + escaped + '">');
 }
 
+function getPortraitSource(profile) {
+  const image = profile?.image;
+  if (!image?.url || !image.credit || !image.license ||
+      !safeHttps(image.license_url) || !safeHttps(image.source_url)) return null;
+
+  const expectedPath = "assets/library/people/" + profile.slug + "/portrait.webp";
+  const local = image.storage === "first_party_static_asset" &&
+    image.local_path === expectedPath &&
+    image.url === "https://richlist.pages.dev/" + expectedPath;
+  if (local) return { src: "/" + expectedPath, mimeType: "image/webp", local: true };
+
+  let remoteUrl;
+  let originalUrl;
+  let sourceUrl;
+  try {
+    remoteUrl = new URL(image.url);
+    originalUrl = new URL(image.original_url || image.url);
+    sourceUrl = new URL(image.source_url);
+  } catch {
+    return null;
+  }
+  const allowedLicense = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?)$/i;
+  if (image.storage !== "wikimedia_commons_remote" ||
+      remoteUrl.protocol !== "https:" || remoteUrl.hostname !== "upload.wikimedia.org" ||
+      originalUrl.protocol !== "https:" || originalUrl.hostname !== "upload.wikimedia.org" ||
+      sourceUrl.protocol !== "https:" || sourceUrl.hostname !== "commons.wikimedia.org" ||
+      !sourceUrl.pathname.includes("/wiki/File:") ||
+      !allowedLicense.test(image.license)) return null;
+
+  return { src: remoteUrl.href, mimeType: image.mime_type || "image/jpeg", local: false };
+}
+
 function insertProfilePortrait(html, profile, hindi) {
   const image = profile?.image;
-  const expectedPath = "assets/library/people/" + profile.slug + "/portrait.webp";
-  if (!image?.url || image.local_path !== expectedPath ||
-      image.url !== "https://richlist.pages.dev/" + expectedPath ||
-      !safeHttps(image.url) || !image.credit || !image.license || !safeHttps(image.license_url) ||
-      !safeHttps(image.source_url)) return { html, added: false };
+  const portrait = getPortraitSource(profile);
+  if (!portrait) return { html, added: false };
 
   const photoPattern = /<img\b[^>]*\bid=["']profile-photo["'][^>]*>/i;
   const photoMatch = html.match(photoPattern);
   if (!photoMatch) return { html, added: false };
   let photo = photoMatch[0];
-  photo = setAttribute(photo, "src", "/" + expectedPath);
+  photo = setAttribute(photo, "src", portrait.src);
   photo = setAttribute(photo, "alt", image.alt || profile.name + " portrait");
+  photo = setAttribute(photo, "referrerpolicy", "no-referrer");
   const classMatch = photo.match(/\bclass=(["'])([^"']*)\1/i);
   if (classMatch) {
     const classes = classMatch[2].split(/\s+/).filter(Boolean).filter(name => name !== "hidden");
@@ -100,7 +130,7 @@ function insertProfilePortrait(html, profile, hindi) {
   updateMetaImage("property", "og:image");
   updateMetaImage("name", "twitter:image");
   html = html.replace(/<meta\b(?=[^>]*property=["']og:image:type["'])[^>]*>/i,
-    tag => setAttribute(tag, "content", "image/webp"));
+    tag => setAttribute(tag, "content", portrait.mimeType));
 
   const updateJsonLdImage = (pattern, fallback) => {
     if (!pattern.test(html)) {
@@ -146,7 +176,7 @@ function insertProfilePortrait(html, profile, hindi) {
     });
   }
 
-  const placeholderPattern = /<div\\b[^>]*\\bid=["']profile-photo-placeholder["'][^>]*>/i;
+  const placeholderPattern = /<div\b[^>]*\bid=["']profile-photo-placeholder["'][^>]*>/i;
   if (placeholderPattern.test(html)) {
     html = html.replace(placeholderPattern, tag => {
       const found = tag.match(/\bclass=(["'])([^"']*)\1/i);
@@ -164,12 +194,80 @@ function insertProfilePortrait(html, profile, hindi) {
       '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(image.license) + "</a> · " +
       '<a class="text-link" href="' + escapeHtml(image.source_url) +
       '" target="_blank" rel="noopener noreferrer nofollow">Image source</a>' +
-      (image.transformation_note ? " · " + escapeHtml(hindi
+      (image.transformation_note ? " · " + escapeHtml(hindi && portrait.local
         ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
         : image.transformation_note) : "");
     html = html.replace(attributionPattern, "$1" + attribution + "$3");
   }
   return { html, added: true };
+}
+
+function profileSlugFromHref(href) {
+  const value = String(href || "").replace(/&amp;/g, "&").trim();
+  if (!value || value.startsWith("#") || /^(?:mailto:|tel:|javascript:)/i.test(value)) return null;
+  let pathname;
+  try {
+    const url = new URL(value, "https://richlist.pages.dev/");
+    if (url.hostname !== "richlist.pages.dev") return null;
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    return null;
+  }
+  const segment = pathname.replace(/\/+$/, "").split("/").pop() || "";
+  const slug = segment.replace(/\.html$/i, "");
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? slug : null;
+}
+
+function insertInlinePersonPortraits(html, profilesBySlug) {
+  let added = 0;
+  const updated = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+    if (/<img\b/i.test(anchor)) return anchor;
+    const opening = anchor.match(/^<a\b[^>]*>/i)?.[0];
+    if (!opening) return anchor;
+    const classValue = opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2] || "";
+    if (/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(classValue)) return anchor;
+    const href = opening.match(/\bhref=(["'])(.*?)\1/i)?.[2];
+    const slug = profileSlugFromHref(href);
+    const profile = slug ? profilesBySlug.get(slug) : null;
+    const portrait = profile && getPortraitSource(profile);
+    if (!portrait) return anchor;
+    const title = [profile.image.credit, profile.image.license].filter(Boolean).join(" · ");
+    const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.src) +
+      '" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
+      (title ? ' title="' + escapeHtml(title) + '"' : "") + '>';
+    added++;
+    return anchor.replace(opening, opening + image);
+  });
+  return { html: updated, added };
+}
+
+function listPublicHtmlFiles(directory, output = []) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name.startsWith(".") || ["node_modules", "assets", "functions", "data"].includes(entry.name)) continue;
+    const absolute = path.join(directory, entry.name);
+    if (entry.isDirectory()) listPublicHtmlFiles(absolute, output);
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) output.push(absolute);
+  }
+  return output;
+}
+
+function syncInlinePersonPortraits(profiles) {
+  const profilesBySlug = new Map(profiles
+    .filter(profile => profile && profile.status === "published" && getPortraitSource(profile))
+    .map(profile => [profile.slug, profile]));
+  let filesChanged = 0;
+  let added = 0;
+  const files = listPublicHtmlFiles(ROOT);
+  for (const file of files) {
+    const before = fs.readFileSync(file, "utf8");
+    const result = insertInlinePersonPortraits(before, profilesBySlug);
+    if (result.html !== before) {
+      fs.writeFileSync(file, result.html);
+      filesChanged++;
+      added += result.added;
+    }
+  }
+  return { filesChecked: files.length, filesChanged, portraitsAdded: added };
 }
 
 function buildSocialMarkup(profile, hindi) {
@@ -333,9 +431,13 @@ function main() {
       }
     }
   }
+  const inline = syncInlinePersonPortraits(people);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
     filesChanged + " updated; " + sourceLinksAdded + " source links added; " +
     socialBlocksAdded + " social icon blocks rendered.");
+  console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
+    " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
+    inline.filesChanged + " pages.");
 }
 
 main();
