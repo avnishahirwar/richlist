@@ -3667,7 +3667,7 @@
         "url": "https://agarwalcoal.com/cmd-corner",
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
       }
     ]
   },
@@ -3764,13 +3764,23 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.ujaas.com/board-of-directors/",
+        "evidence_url": "https://www.ujaas.com/board-of-directors/",
+        "reviewed_at": "2026-12-28",
+        "notes": "The Ujaas Energy board page names Anurag Mundhra and gives his board designation; directly relevant to the profile."
       }
-    ]
+    ],
+    "reported_age": 50,
+    "reported_age_as_of": "2026-12-28",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
+    "reported_age_source": {
+      "title": "Anurag Mundhra — regional business profile age",
+      "publisher": "The Sootr",
+      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "dinesh-patidar",
@@ -3875,7 +3885,7 @@
         "url": "https://shaktipumps.com/cmd/",
         "evidence_url": "https://shaktipumps.com/cmd/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official company biography names Dinesh Patidar and confirms his company role."
       }
     ]
   },
@@ -3997,7 +4007,17 @@
         "reviewed_at": "2026-12-28",
         "notes": "Institutional profile records Rajratan chairmanship and public roles in Indore; not a personal website."
       }
-    ]
+    ],
+    "reported_age": 60,
+    "reported_age_as_of": "2026-12-28",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
+    "reported_age_source": {
+      "title": "Sunil Chordia — institutional biography age",
+      "publisher": "Levers for Change",
+      "url": "https://leversforchange.in/team/sunil-chordia/",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "vimal-todi",
@@ -4093,11 +4113,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf",
+        "evidence_url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf",
+        "reviewed_at": "2026-12-28",
+        "notes": "The company annual report is an official corporate filing naming Vimal Todi as director/promoter; it is not a personal website or standalone biography."
       }
     ]
   },
@@ -4209,9 +4229,19 @@
         "url": "https://dilipbuildcon.com/company/leadership/",
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
       }
-    ]
+    ],
+    "reported_age": 62,
+    "reported_age_as_of": "2026-12-28",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
+    "reported_age_source": {
+      "title": "Dilip Suryavanshi — regional business profile age",
+      "publisher": "The Sootr",
+      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "devendra-jain",
@@ -4316,9 +4346,19 @@
         "url": "https://dilipbuildcon.com/company/leadership/",
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official company leadership profile names Devendra Jain and confirms his current role."
       }
-    ]
+    ],
+    "reported_age": 53,
+    "reported_age_as_of": "2026-12-28",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
+    "reported_age_source": {
+      "title": "Devendra Jain — regional business profile age",
+      "publisher": "The Sootr",
+      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "anil-bansal",
@@ -4426,7 +4466,7 @@
         "url": "https://bansalgroup.in/Leadership.php",
         "evidence_url": "https://bansalgroup.in/Leadership.php",
         "reviewed_at": "2026-12-28",
-        "notes": "Official organisation profile reviewed and matched to the named profile."
+        "notes": "Official Bansal Group leadership page lists Anil Bansal; role and company match the Rich Person record."
       }
     ]
   },
@@ -4543,7 +4583,7 @@
         "url": "https://bansalone.in/leadership/",
         "evidence_url": "https://bansalone.in/leadership/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official Bansal One leadership page identifies Sunil Bansal as Managing Director."
       }
     ]
   },
@@ -4610,6 +4650,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Sudhir Kumar Agrawal — Founder and Chairman",
+        "publisher": "Sagar Group",
+        "url": "https://www.thesagar.in/about-sagar-group",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -4648,10 +4695,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://www.thesagar.in/our-team",
-        "evidence_url": "https://www.thesagar.in/our-team",
+        "url": "https://www.thesagar.in/about-sagar-group",
+        "evidence_url": "https://www.thesagar.in/about-sagar-group",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
       }
     ]
   },
@@ -4778,7 +4825,7 @@
         "url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
         "evidence_url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+        "notes": "Official Dainik Bhaskar Group leadership page identifies Sudhir Agarwal as Managing Director."
       }
     ]
   },
@@ -4882,11 +4929,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://www.pathltd.com/about-us/management/",
+        "evidence_url": "https://www.pathltd.com/about-us/management/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company management page lists Nitin Agrawal; identity and title match the profile record."
       }
     ]
   },
@@ -4994,7 +5041,7 @@
         "url": "https://en.wikipedia.org/wiki/Michael_Dell",
         "evidence_url": "https://en.wikipedia.org/wiki/Michael_Dell",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -5127,7 +5174,7 @@
         "url": "https://en.wikipedia.org/wiki/Larry_Ellison",
         "evidence_url": "https://en.wikipedia.org/wiki/Larry_Ellison",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -5266,7 +5313,7 @@
         "url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
         "evidence_url": "https://en.wikipedia.org/wiki/Steve_Ballmer",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -5539,7 +5586,7 @@
         "url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
         "evidence_url": "https://en.wikipedia.org/wiki/Amancio_Ortega",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -5968,7 +6015,7 @@
         "url": "https://en.wikipedia.org/wiki/Jensen_Huang",
         "evidence_url": "https://en.wikipedia.org/wiki/Jensen_Huang",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -6279,7 +6326,7 @@
         "url": "https://en.wikipedia.org/wiki/Bill_Gates",
         "evidence_url": "https://en.wikipedia.org/wiki/Bill_Gates",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -6418,7 +6465,7 @@
         "url": "https://en.wikipedia.org/wiki/Changpeng_Zhao",
         "evidence_url": "https://en.wikipedia.org/wiki/Changpeng_Zhao",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia biography found; secondary cross-check only."
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -7365,12 +7412,17 @@
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not confirmed in this profile update.",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
     "date_of_birth_source": null,
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 73,
+    "reported_age_as_of": "2026-12-28",
+    "reported_age_source": {
+      "title": "Anil Agarwal — Forbes/official reported age",
+      "publisher": "Vedanta / public sources",
+      "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
+      "accessed_date": "2026-12-28"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -7410,7 +7462,7 @@
         "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
         "evidence_url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
         "reviewed_at": "2026-12-28",
-        "notes": "Official Vedanta leadership page identifies Anil Agarwal and his board role; it also records the founding of Vedanta Group."
+        "notes": "Official Vedanta leadership page identifies Anil Agarwal and his founder/chair role."
       }
     ]
   },
@@ -7507,24 +7559,44 @@
         "url": "https://acr.iitbombay.org/awards/dr-krishna-chivukula-3/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Krishna Chivukula — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Krishna_Chivukula",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Krishna Chivukula — Forbes Personal Stats",
+        "publisher": "Forbes",
+        "url": "https://forbeseuropes.uk/profile/krishna-chivukula/",
+        "source_type": "publisher_reported_age",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "A reliable public date of birth was not confirmed in this profile update.",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
     "date_of_birth_source": null,
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 79,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Krishna Chivukula — Forbes Personal Stats",
+      "publisher": "Forbes",
+      "url": "https://forbeseuropes.uk/profile/krishna-chivukula/",
+      "accessed_date": "2026-12-28"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://en.wikipedia.org/wiki/Krishna_Chivukula",
+        "evidence_url": "https://en.wikipedia.org/wiki/Krishna_Chivukula",
+        "reviewed_at": "2026-12-28",
+        "notes": "A name-matched search result did not establish that the article corresponds to this Indo-MIM founder; identity match remains unconfirmed."
       },
       {
         "platform": "facebook",
@@ -7938,11 +8010,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "A similarly named Aditya Khemka appears in company searches, but this is not enough to establish a match to the profile's family-linked wealth record."
+        "status": "reported",
+        "url": "https://adityagroup.com/boardofdirectors",
+        "evidence_url": "https://adityagroup.com/boardofdirectors",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Aditya Infotech board page is associated with the company named in Forbes' family profile; the wealth record is family-linked, so this does not establish each family member's ownership."
       }
     ]
   },
@@ -8326,11 +8398,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Eicher%20Motors%20Annual%20Report%202015-16.pdf",
+        "evidence_url": "https://www.eicher.in/content/dam/eicher-motors/investor/financial-and-reports/annual-reports/Eicher%20Motors%20Annual%20Report%202015-16.pdf",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official historical annual report documents promoter/family ownership context; it is not evidence of current shareholding or every family member's wealth."
       }
     ]
   },
@@ -8655,6 +8727,13 @@
         "publisher": "Tether",
         "url": "https://tether.to/en/about-us/",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Giancarlo Devasini — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Giancarlo_Devasini",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -8680,11 +8759,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Giancarlo_Devasini",
+        "evidence_url": "https://en.wikipedia.org/wiki/Giancarlo_Devasini",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -9124,11 +9203,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://sig.com/who-we-are/",
+        "evidence_url": "https://sig.com/who-we-are/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company website provides company background but does not contain a full named personal biography; the linked Carnegie Council/Forbes sources support Jeff Yass's role."
       }
     ]
   },
@@ -11806,7 +11885,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Business administration / business studies",
+        "institution": "University of Erlangen–Nuremberg",
+        "source_url": "https://en.wikipedia.org/wiki/Dieter_Schwarz"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Retail and business interests associated with Schwarz Group, including Lidl and Kaufland.",
@@ -11909,11 +11994,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://gruppe.schwarz/en/who-we-are",
+        "evidence_url": "https://gruppe.schwarz/en/who-we-are",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official corporate page provides group context for the business associated with Dieter Schwarz; not a personal biography."
       }
     ]
   },
@@ -12189,11 +12274,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000879/filing13580.htm",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/35315/000003531526000879/filing13580.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Primary SEC filing verifies corporate positions; it is a regulator-hosted filing rather than the person's own website."
       }
     ]
   },
@@ -12255,6 +12340,13 @@
         "published_date": "2026-12-27",
         "accessed_date": "2026-12-28",
         "source_type": "reported_age"
+      },
+      {
+        "title": "Stephen Schwarzman — Wikipedia",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
+        "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -12280,11 +12372,11 @@
     "public_reference_sources": [
       {
         "platform": "wikipedia",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "verified",
+        "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
+        "evidence_url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikipedia biography located; secondary cross-check only."
       },
       {
         "platform": "facebook",
@@ -13005,7 +13097,7 @@
         "url": "https://en.wikipedia.org/wiki/Andy_Bechtolsheim",
         "evidence_url": "https://en.wikipedia.org/wiki/Andy_Bechtolsheim",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia page covers Andreas von Bechtolsheim, not the full family represented in this wealth record."
+        "notes": "Wikipedia biography is about Andreas (Andy) Bechtolsheim, the principal person, not the entire family; secondary source."
       },
       {
         "platform": "facebook",
@@ -13109,6 +13201,13 @@
         "url": "https://en.wikipedia.org/wiki/Mark_Mateschitz",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Red Bull — Company information",
+        "publisher": "Red Bull",
+        "url": "https://www.redbull.com/int-en/energydrink/company",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -13169,7 +13268,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific official biography found in this review; Red Bull company website alone does not establish an official personal page."
       }
     ]
   },
