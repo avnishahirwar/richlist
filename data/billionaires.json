@@ -13906,7 +13906,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Stephen_Schwarzman%2C_19_March_2024.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Stephen_Schwarzman%2C_19_March_2024.jpg",
+      "alt": "Stephen Schwarzman at a meeting at Magdalen College, Oxford, in March 2024",
+      "credit": "UKinUSA / Dinah Rose via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stephen_Schwarzman,_19_March_2024.jpg",
+      "title": "Stephen Schwarzman at Magdalen College, Oxford, March 2024",
+      "caption": "Stephen Schwarzman at a meeting at Magdalen College, Oxford on 18 March 2024; photograph by Dinah Rose for UKinUSA",
+      "keywords": [
+        "Stephen Schwarzman",
+        "Stephen A. Schwarzman",
+        "Stephen Schwarzman portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "german-larrea-mota-velasco-family",
