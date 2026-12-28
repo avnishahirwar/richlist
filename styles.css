@@ -638,3 +638,18 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .market-person-cell .directory-social-links{margin-left:43px}
 .country-person-identity .directory-social-links{flex-basis:100%;margin:0 0 0 48px}
 @media(max-width:760px){.directory-social-link{width:29px;height:29px}.market-person-cell .directory-social-links{margin-left:40px}}
+
+
+/* Consistent portrait thumbnails for profile links across static pages */
+.rich-person-inline-photo {
+  display:inline-block;
+  width:32px;
+  height:32px;
+  margin-inline-end:8px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center;
+  vertical-align:middle;
+  background:#202d3d;
+  border:1px solid rgba(217,182,110,.28);
+}
