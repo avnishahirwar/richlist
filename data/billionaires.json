@@ -317,6 +317,14 @@
         "url": "https://www.youtube.com/watch?v=DcWqzZ3I2cY",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "#405 — Jeff Bezos: Amazon and Blue Origin (episode page lists Jeff's Instagram)",
+        "publisher": "Lex Fridman official podcast website",
+        "url": "https://lexfridman.com/jeff-bezos/",
+        "source_type": "reported_social_reference",
+        "published_date": "2023-12-14",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -471,9 +479,9 @@
         "platform": "instagram",
         "status": "reported",
         "url": "https://www.instagram.com/jeffbezos/",
-        "evidence_url": "https://www.youtube.com/watch?v=DcWqzZ3I2cY",
+        "evidence_url": "https://lexfridman.com/jeff-bezos/",
         "reviewed_at": "2026-12-28",
-        "notes": "A verified Lex Fridman interview channel description links to /jeffbezos as Jeff Bezos's Instagram. Reported third-party attribution; not an official Amazon or Bezos-owned confirmation, so it is not marked verified."
+        "notes": "Lex Fridman's official episode page explicitly labels instagram.com/jeffbezos as 'Jeff's Instagram'. This is strong third-party attribution but not a first-party Amazon/Blue Origin link or platform identity verification, so the account remains reported rather than verified."
       },
       {
         "platform": "google_knowledge_panel",
@@ -894,7 +902,15 @@
         "Internet search and technology portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — unverified candidate",
+        "url": "https://www.instagram.com/_larry_page_/",
+        "official": false,
+        "account_status": "reported"
+      }
+    ],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
     "estimated_net_worth": "242.1 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
@@ -955,6 +971,13 @@
         "url": "https://en.wikipedia.org/wiki/Larry_Page",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Larry Page — Wikidata identifier and Instagram username claim",
+        "publisher": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q4934",
+        "source_type": "third_party_social_identity_candidate",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -990,11 +1013,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "status": "not_verified",
+        "url": "https://www.instagram.com/_larry_page_/",
+        "evidence_url": "https://www.wikidata.org/wiki/Q4934",
+        "reviewed_at": "2026-12-28",
+        "notes": "Wikidata records the username _larry_page_ with one reference, but this is not a direct first-party confirmation and the reference's current identity match could not be independently established. Candidate only; not labelled official or verified."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12243,7 +12266,15 @@
         "source_url": "https://www.dangote.com/aliko-dangote/"
       }
     ],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported personal account",
+        "url": "https://www.instagram.com/aliko_dangotegcon/",
+        "official": false,
+        "account_status": "reported"
+      }
+    ],
     "source_of_wealth": "Manufacturing, cement, sugar and commodity businesses associated with Dangote Group.",
     "estimated_net_worth": "53.6 billion",
     "wealth_estimate_value": 53.6,
@@ -12283,6 +12314,22 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Aliko_Dangote",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Aliko Dangote Joins Instagram!",
+        "publisher": "BellaNaija",
+        "url": "https://www.bellanaija.com/2018/07/aliko-dangote-joins-instagram/",
+        "source_type": "reported_social_reference",
+        "published_date": "2018-07-04",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "AFP fact-check — Dangote did not have a personal Facebook account at the time of the 2020 scam report",
+        "publisher": "AFP Fact Check",
+        "url": "https://factcheck.afp.com/scam-alert-africas-richest-man-not-running-facebook-giveaway-youths-affected-covid-19",
+        "source_type": "historical_social_account_context",
+        "published_date": "2020-11-20",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -12325,11 +12372,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "status": "reported",
+        "url": "https://www.instagram.com/aliko_dangotegcon/",
+        "evidence_url": "https://www.bellanaija.com/2018/07/aliko-dangote-joins-instagram/",
+        "reviewed_at": "2026-12-28",
+        "notes": "BellaNaija reported on 4 July 2018 that Aliko Dangote joined Instagram using @aliko_dangotegcon and reproduced an embedded post. This is a historical media attribution, not direct platform verification; current ownership/activity should be rechecked."
       },
       {
         "platform": "google_knowledge_panel",
