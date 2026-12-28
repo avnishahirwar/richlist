@@ -7429,7 +7429,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Michael_Bloomberg_%281441106950%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait.webp",
       "alt": "Michael Bloomberg at an event in September 2007",
       "credit": "David Berkowitz via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -7442,8 +7442,16 @@
         "Michael Bloomberg",
         "Michael Bloomberg portrait",
         "Michael Bloomberg RICHLIST profile",
-        "Business and public leadership portrait"
-      ]
+        "Financial technology, media and philanthropy portrait"
+      ],
+      "local_path": "assets/library/people/michael-bloomberg/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 21766,
+      "sha256": "63d68187e8f6bc8185926cdcbb07d91b55dfd4b1df48501b550c9d57bd4f4666",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T04:00:17.332Z"
     }
   },
   {
@@ -8341,7 +8349,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Nagavara_Ramarao_Narayana_Murthy.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait.webp",
       "alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
       "credit": "Rupeshsarkar via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -8351,11 +8359,19 @@
       "title": "N. R. Narayana Murthy in Ahmedabad, April 2015",
       "caption": "N. R. Narayana Murthy in Ahmedabad in April 2015",
       "keywords": [
-        "N. R. Narayana Murthy",
-        "Narayana Murthy portrait",
-        "Narayana Murthy RICHLIST profile",
-        "Infosys founder portrait"
-      ]
+        "N.R. Narayana Murthy",
+        "N.R. Narayana Murthy portrait",
+        "N.R. Narayana Murthy RICHLIST profile",
+        "Information technology and software services portrait"
+      ],
+      "local_path": "assets/library/people/narayana-murthy/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 21422,
+      "sha256": "09905070373b821d8a8cc4779a19ca3e71a21304e7eb0276110403e74b863642",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-28T04:00:17.559Z"
     }
   },
   {
@@ -11621,7 +11637,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Eric_Schmidt_%28292169994%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait.webp",
       "alt": "Eric Schmidt at a public event in November 2006",
       "credit": "JD Lasica via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -11634,8 +11650,16 @@
         "Eric Schmidt",
         "Eric Schmidt portrait",
         "Eric Schmidt RICHLIST profile",
-        "Google technology leadership portrait"
-      ]
+        "Technology, space systems and venture investments portrait"
+      ],
+      "local_path": "assets/library/people/eric-schmidt/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 17450,
+      "sha256": "cf0cd702afc71d86200a95648d4c555363010983a0f74bb78c3ac177bd2906fd",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T04:00:17.764Z"
     }
   },
   {
