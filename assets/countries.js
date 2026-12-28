@@ -68,7 +68,15 @@ async function loadPersonPortraits(){
   }
   if(Array.isArray(profiles)){
    portraitsByName=new Map(profiles.filter(profile=>profile?.image?.url).map(profile=>[personNameKey(profile.name),profile]));
-   socialProfilesByName=new Map(profiles.filter(profile=>profile?.name).map(profile=>[personNameKey(profile.name),profile]));
+   let socialSourceProfiles=profiles;
+   try{
+    const localResponse=await fetch("/data/billionaires.json",{cache:"force-cache",headers:{accept:"application/json"}});
+    if(localResponse.ok){
+     const localRecords=await localResponse.json();
+     if(Array.isArray(localRecords))socialSourceProfiles=localRecords;
+    }
+   }catch{}
+   socialProfilesByName=new Map(socialSourceProfiles.filter(profile=>profile?.name).map(profile=>[personNameKey(profile.name),profile]));
   }
  }catch{}
 }
