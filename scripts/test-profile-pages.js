@@ -18,6 +18,42 @@ assert.ok(profileSchema.properties.historical_events, "Profile schema must defin
 assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
+
+assert.ok(profileLoader.includes("function createSocialIcon"), "Every profile must have accessible platform icon rendering.");
+assert.ok(profileLoader.includes("social-icon-svg"), "Social profile links must use platform icon artwork.");
+assert.ok(profileLoader.includes('addSocialProfiles(document.querySelector(".profile-photo-frame"), profile)'),
+  "Social profile icons must appear directly beneath each person's portrait.");
+assert.ok(profileLoader.includes("social_profiles: local.social_profiles"),
+  "Reviewed local social account data must overlay stale API account data.");
+const allowedSocialHosts = {
+  linkedin: ["linkedin.com"],
+  facebook: ["facebook.com"],
+  instagram: ["instagram.com"],
+  x: ["x.com","twitter.com"],
+  twitter: ["x.com","twitter.com"],
+  youtube: ["youtube.com","youtu.be"],
+  website: []
+};
+for (const profile of data.filter(person => person && person.status === "published")) {
+  for (const social of Array.isArray(profile.social_profiles) ? profile.social_profiles : []) {
+    assert.ok(allowedSocialHosts[social.platform], "Unsupported social platform on " + profile.slug + ": " + social.platform);
+    const url = new URL(social.url);
+    assert.equal(url.protocol, "https:", "Social profile must use HTTPS: " + profile.slug);
+    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const allowedHosts = allowedSocialHosts[social.platform];
+    assert.ok(!allowedHosts.length || allowedHosts.some(domain => host === domain || host.endsWith("." + domain)),
+      "Social profile URL host does not match its declared platform: " + profile.slug + " / " + social.platform);
+    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform);
+    assert.ok(source && source.url === social.url,
+      "Every clickable social profile must match its reviewed public-source register: " + profile.slug + " / " + social.platform);
+    assert.equal(source.status, social.official === true ? "verified" : "reported",
+      "Social account status must be transparently labelled as official or reported: " + profile.slug + " / " + social.platform);
+    if (social.platform_verified === true) {
+      assert.ok(social.verification_checked_at && social.evidence_url,
+        "Platform-verified accounts need dated evidence: " + profile.slug + " / " + social.platform);
+    }
+  }
+}
 const published = data.filter(profile => profile && profile.status === "published");
 const bySlug = new Map();
 
@@ -53,6 +89,19 @@ for (const profile of published) {
     }
     assert.ok(/<meta name="robots" content="index,follow">/i.test(html),
       "Published profile must be indexable: " + localePath);
+
+    const decodedProfileHtml = html.replace(/&amp;/g, "&");
+    assert.ok((profile.sources || []).every(source => decodedProfileHtml.includes(source.url)),
+      localePath + " must expose every researched source link in static HTML.");
+    assert.ok((profile.public_reference_sources || []).filter(source => source.url)
+      .every(source => decodedProfileHtml.includes(source.url)),
+      localePath + " must expose every researched public-reference link in static HTML.");
+    if ((profile.social_profiles || []).length) {
+      assert.ok(decodedProfileHtml.includes("social-profile-link"),
+        localePath + " must render clickable social profile icons in static HTML.");
+      assert.ok((profile.social_profiles || []).every(account => decodedProfileHtml.includes(account.url)),
+        localePath + " must expose every researched social profile URL in static HTML.");
+    }
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);

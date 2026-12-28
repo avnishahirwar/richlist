@@ -546,3 +546,82 @@ button:disabled{opacity:.48;cursor:not-allowed}
  .person-update-title{font-size:17px}
  .person-alert-option{display:flex;margin:12px 0}
 }
+
+/* Clickable, reviewed social accounts displayed directly beneath each portrait. */
+.profile-photo-frame .profile-social-icons {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  width:100%;
+  margin:12px 0 0;
+  padding:12px 6px 5px;
+  border-top:1px solid rgba(217,182,110,.18);
+}
+.profile-photo-frame .social-icon-heading {
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.profile-photo-frame .social-profile-list {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+.profile-photo-frame .social-profile-link {
+  position:relative;
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:58px;
+  min-height:58px;
+  padding:7px 8px 6px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#111a27;
+  color:var(--gold2);
+  text-decoration:none;
+  transition:border-color .18s ease,background .18s ease,transform .18s ease;
+}
+.profile-photo-frame .social-profile-link:hover,
+.profile-photo-frame .social-profile-link:focus-visible {
+  border-color:var(--gold);
+  background:#172333;
+  color:#f5d89d;
+  transform:translateY(-1px);
+  outline:none;
+}
+.profile-photo-frame .social-icon-svg {
+  display:block;
+  width:21px;
+  height:21px;
+  color:currentColor;
+}
+.profile-photo-frame .social-link-caption {
+  color:#c7cbd1;
+  font-size:8px;
+  line-height:1.15;
+}
+.profile-photo-frame .social-link-status {
+  font-size:8px;
+  line-height:1;
+  letter-spacing:.01em;
+}
+.profile-photo-frame .social-link-status.is-verified { color:#8fd5ae; }
+.profile-photo-frame .social-link-status.is-official { color:#c5ced9; }
+.profile-photo-frame .social-link-status.is-reported { color:#e2bb78; }
+.profile-photo-frame .social-icons-pending {
+  color:#8995a4;
+  font-size:9px;
+  line-height:1.45;
+  text-align:center;
+}
+@media(max-width:760px) {
+  .profile-photo-frame .social-profile-link { min-width:54px; min-height:54px; }
+}

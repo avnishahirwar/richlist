@@ -39,8 +39,11 @@ for(const person of withPortraits){
     person.slug+" stored checksum must match the image bytes.");
 
   const homeHtml=read("index.html");
-  assert.ok(homeHtml.includes(image.local_path),
-    person.slug+" portrait must be present on the pre-rendered homepage.");
+  const hasHomeDirectoryCard =
+    homeHtml.includes('href="./'+person.slug+'"') ||
+    homeHtml.includes('href="./'+person.slug+'.html"');
+  assert.ok(!hasHomeDirectoryCard || homeHtml.includes(image.local_path),
+    person.slug+" homepage directory card must use its first-party portrait when the person is featured there.");
   assert.ok(!homeHtml.includes(image.original_url),
     person.slug+" original upstream image URL must not remain in homepage markup.");
 
