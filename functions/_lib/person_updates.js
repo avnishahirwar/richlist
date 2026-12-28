@@ -107,3 +107,39 @@ export function normalizeGdeltArticles(payload, limit = 15) {
 
   return articles;
 }
+
+
+export function normalizeNewsCatcherArticles(payload, limit = 15) {
+  const source = Array.isArray(payload?.results) ? payload.results : [];
+  const seen = new Set();
+  const articles = [];
+
+  for (const item of source) {
+    const url = safeHttpsUrl(item?.url);
+    const title = cleanText(item?.title, 300);
+    if (!url || title.length < 8 || seen.has(url)) continue;
+    seen.add(url);
+
+    const rawPublishedAt = cleanText(item?.published_at, 64);
+    const publishedAt = rawPublishedAt && Number.isFinite(Date.parse(rawPublishedAt))
+      ? new Date(rawPublishedAt).toISOString()
+      : null;
+    let domain = cleanText(item?.source?.domain, 120);
+    if (!domain) {
+      try { domain = new URL(url).hostname.replace(/^www\\./, ""); } catch { domain = ""; }
+    }
+
+    articles.push({
+      id: cleanText(item?.id, 180) || url,
+      title,
+      url,
+      publishedAt,
+      sourceName: cleanText(item?.source?.name, 120) || domain,
+      domain,
+      language: cleanText(item?.language, 20)
+    });
+    if (articles.length >= Math.max(1, Math.min(50, limit))) break;
+  }
+
+  return articles;
+}

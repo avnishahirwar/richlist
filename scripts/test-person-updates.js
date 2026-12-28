@@ -5,7 +5,8 @@ import {
   validPersonSlug,
   safeHttpsUrl,
   validatePersonEvent,
-  normalizeGdeltArticles
+  normalizeGdeltArticles,
+  normalizeNewsCatcherArticles
 } from "../functions/_lib/person_updates.js";
 
 assert.equal(validPersonSlug("elon-musk"), true);
@@ -62,6 +63,31 @@ assert.equal(normalized.length, 1);
 assert.equal(normalized[0].indexedAt, "2026-12-28T04:15:00Z");
 assert.equal(normalized[0].domain, "news.example");
 
+const normalizedNewsCatcher = normalizeNewsCatcherArticles({
+  results: [
+    {
+      id: "story-123",
+      title: "A public business news headline about Elon Musk and Tesla",
+      url: "https://publisher.example/elon-story",
+      published_at: "2026-12-28T04:15:00+00:00",
+      source: { name: "Publisher Example", domain: "publisher.example" },
+      language: "en"
+    },
+    {
+      id: "unsafe",
+      title: "Unsafe destination must not enter the public feed",
+      url: "http://publisher.example/unsafe",
+      published_at: "2026-12-28T04:16:00+00:00",
+      source: { name: "Publisher Example", domain: "publisher.example" }
+    }
+  ]
+});
+assert.equal(normalizedNewsCatcher.length, 1);
+assert.equal(normalizedNewsCatcher[0].id, "story-123");
+assert.equal(normalizedNewsCatcher[0].publishedAt, "2026-12-28T04:15:00.000Z");
+assert.equal(normalizedNewsCatcher[0].sourceName, "Publisher Example");
+assert.equal(normalizedNewsCatcher[0].domain, "publisher.example");
+
 const root = process.cwd();
 const profileLoader = fs.readFileSync(path.join(root, "assets/profile.js"), "utf8");
 const ui = fs.readFileSync(path.join(root, "assets/person-updates.js"), "utf8");
@@ -79,8 +105,17 @@ assert.ok(preferencesApi.includes("sameOrigin(request)"));
 assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_cache"));
 assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_api_state"));
 assert.ok(updatesApi.includes("UPDATE person_news_api_state"));
-assert.ok(updatesApi.includes("GDELT_RATE_LIMIT_BACKOFF_MS"));
-assert.ok(updatesApi.includes("NEWS_CACHE_TTL_MS"));
+assert.ok(updatesApi.includes("UPSTREAM_RATE_LIMIT_BACKOFF_MS"));
+assert.ok(updatesApi.includes("GDELT_CACHE_TTL_MS"));
+assert.ok(updatesApi.includes("NEWSCATCHER_CACHE_TTL_MS"));
 assert.ok(ui.includes("newsStale"));
+assert.ok(ui.includes("article.publishedAt"));
+assert.ok(ui.includes("newsProviderLink"));
+assert.ok(updatesApi.includes("env.NEWSCATCHER_API_KEY"));
+assert.ok(updatesApi.includes("https://api.newscatcherapi.com/news-api/search"));
+assert.ok(updatesApi.includes('effort: "low"'));
+assert.ok(updatesApi.includes("NEWSCATCHER_CACHE_TTL_MS = 24 * 60 * 60 * 1000"));
+assert.ok(updatesApi.includes("claimProviderRequest"));
+assert.equal(typeof normalizeNewsCatcherArticles, "function");
 
 console.log("RICHLIST person updates and follow alert tests passed.");
