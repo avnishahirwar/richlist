@@ -67,6 +67,8 @@ const profileLoader = fs.readFileSync(path.join(root, "assets/profile.js"), "utf
 const ui = fs.readFileSync(path.join(root, "assets/person-updates.js"), "utf8");
 const migration = fs.readFileSync(path.join(root, "migrations/0007_person_updates_and_alerts.sql"), "utf8");
 const preferencesApi = fs.readFileSync(path.join(root, "functions/api/follows/preferences.js"), "utf8");
+const updatesApi = fs.readFileSync(path.join(root, "functions/api/person-updates/[slug].js"), "utf8");
+const newsCacheMigration = fs.readFileSync(path.join(root, "migrations/0008_person_news_cache.sql"), "utf8");
 assert.ok(profileLoader.includes('import("/assets/person-updates.js")'));
 assert.ok(ui.includes("Latest News") && ui.includes("Upcoming Events"));
 assert.ok(ui.includes("Notification.requestPermission"));
@@ -74,5 +76,11 @@ assert.ok(ui.includes("15 * 60 * 1000"), "Followed profile alerts should use a m
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS person_events"));
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS follow_alert_preferences"));
 assert.ok(preferencesApi.includes("sameOrigin(request)"));
+assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_cache"));
+assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_api_state"));
+assert.ok(updatesApi.includes("UPDATE person_news_api_state"));
+assert.ok(updatesApi.includes("GDELT_RATE_LIMIT_BACKOFF_MS"));
+assert.ok(updatesApi.includes("NEWS_CACHE_TTL_MS"));
+assert.ok(ui.includes("newsStale"));
 
 console.log("RICHLIST person updates and follow alert tests passed.");
