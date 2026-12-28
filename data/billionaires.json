@@ -11128,7 +11128,28 @@
     ],
     "family_members": [],
     "social_profiles": [],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/The_President%2C_Shri_Pranab_Mukherjee_presenting_the_CII_President%E2%80%99s_Award_for_Lifetime_Achievement_to_the_Chairman%2C_Bajaj_Auto_Limited%2C_Shri_Rahul_Bajaj%2C_at_a_function%2C_in_New_Delhi_on_April_27%2C_2017.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/The_President%2C_Shri_Pranab_Mukherjee_presenting_the_CII_President%E2%80%99s_Award_for_Lifetime_Achievement_to_the_Chairman%2C_Bajaj_Auto_Limited%2C_Shri_Rahul_Bajaj%2C_at_a_function%2C_in_New_Delhi_on_April_27%2C_2017.jpg",
+      "alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+      "credit": "President's Secretariat, Government of India via Wikimedia Commons",
+      "license": "Government Open Data License - India (GODL-India)",
+      "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_President,_Shri_Pranab_Mukherjee_presenting_the_CII_President%E2%80%99s_Award_for_Lifetime_Achievement_to_the_Chairman,_Bajaj_Auto_Limited,_Shri_Rahul_Bajaj,_at_a_function,_in_New_Delhi_on_April_27,_2017.jpg",
+      "title": "Rahul Bajaj receives CII Lifetime Achievement Award, 2017",
+      "caption": "President Pranab Mukherjee presents the CII President's Award for Lifetime Achievement to Rahul Bajaj, Chairman of Bajaj Auto, in New Delhi on 27 April 2017. The RICHLIST entry covers the wider Bajaj family; this photograph depicts Rahul Bajaj only.",
+      "keywords": [
+        "Rahul Bajaj",
+        "Bajaj Family",
+        "Bajaj Group",
+        "CII Lifetime Achievement Award",
+        "President's Secretariat",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Official President's Secretariat photograph, originally published by the Press Information Bureau under source photo ID 101609. Wikimedia Commons records the Government Open Data License - India (GODL-India) and a completed copyright/licence review on 5 September 2018. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    },
     "net_worth_history": [],
     "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
     "public_reference_sources": [
