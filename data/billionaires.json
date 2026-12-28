@@ -5246,7 +5246,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Michael_Dell_%286211618173%29.jpg",
+      "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
+      "credit": "Oracle PR / Hartmann Studios via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Michael_Dell_(6211618173).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Michael_Dell_%286211618173%29.jpg",
+      "title": "Michael Dell at Oracle OpenWorld 2011",
+      "caption": "Michael Dell speaking at Oracle OpenWorld in 2011",
+      "keywords": [
+        "Michael Dell",
+        "Michael Dell portrait",
+        "Michael Dell RICHLIST profile",
+        "Enterprise computing and technology leadership portrait"
+      ]
+    }
   },
   {
     "slug": "larry-ellison",
@@ -5379,7 +5396,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Larry_Ellison_2016.png",
+      "alt": "Larry Ellison speaking at a public event in 2016",
+      "credit": "Oracle PR / Hartmann Studios via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Larry_Ellison_2016.png",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Larry_Ellison_2016.png",
+      "title": "Larry Ellison in 2016",
+      "caption": "Larry Ellison speaking at a public event in 2016",
+      "keywords": [
+        "Larry Ellison",
+        "Larry Ellison portrait",
+        "Larry Ellison RICHLIST profile",
+        "Oracle leadership portrait"
+      ]
+    }
   },
   {
     "slug": "steve-ballmer",
@@ -5518,7 +5552,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Steve_Ballmer.jpg",
+      "alt": "Steve Ballmer in a public portrait in April 2008",
+      "credit": "Luc Van Braekel via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Steve_Ballmer.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Steve_Ballmer.jpg",
+      "title": "Steve Ballmer in 2008",
+      "caption": "Steve Ballmer, former Microsoft CEO, in a 2008 public portrait",
+      "keywords": [
+        "Steve Ballmer",
+        "Steve Ballmer portrait",
+        "Steve Ballmer RICHLIST profile",
+        "Microsoft leadership portrait"
+      ]
+    }
   },
   {
     "slug": "rob-walton-family",
@@ -6538,7 +6589,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Gates Foundation biography covers his current foundation role and public work; Microsoft founder status is also separately source-linked."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bill_Gates_June_2015.png",
+      "alt": "Bill Gates in a 2015 portrait by DFID",
+      "credit": "DFID - UK Department for International Development / Simon Davis via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bill_Gates_June_2015.png",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bill_Gates_June_2015.png",
+      "title": "Bill Gates in June 2015",
+      "caption": "Bill Gates in a 2015 portrait by DFID",
+      "keywords": [
+        "Bill Gates",
+        "Bill Gates portrait",
+        "Bill Gates RICHLIST profile",
+        "Microsoft and philanthropy leadership portrait"
+      ]
+    }
   },
   {
     "slug": "changpeng-zhao",
