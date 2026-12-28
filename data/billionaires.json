@@ -6127,7 +6127,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Alice_Walton_portrait_%28cropped%29.jpg",
+      "alt": "Alice Walton in a public portrait in August 2021",
+      "credit": "Stephen Ironside via Wikimedia Commons",
+      "license": "Creative Commons Attribution 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alice_Walton_portrait_(cropped).jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Alice_Walton_portrait_%28cropped%29.jpg",
+      "title": "Alice Walton portrait, August 2021",
+      "caption": "Alice Walton in a public portrait in August 2021",
+      "keywords": [
+        "Alice Walton",
+        "Alice Walton portrait",
+        "Alice Walton RICHLIST profile",
+        "Business and philanthropy portrait"
+      ]
+    }
   },
   {
     "slug": "jensen-huang",
@@ -6278,7 +6295,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Jensen_Huang_at_GTC_Japan_20161005.jpg",
+      "alt": "Jensen Huang at GTC Japan in October 2016",
+      "credit": "Masaru Kamikura / NVIDIA Taiwan via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jensen_Huang_at_GTC_Japan_20161005.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Jensen_Huang_at_GTC_Japan_20161005.jpg",
+      "title": "Jensen Huang at GTC Japan 2016",
+      "caption": "Jensen Huang at GTC Japan in October 2016",
+      "keywords": [
+        "Jensen Huang",
+        "Jensen Huang portrait",
+        "Jensen Huang RICHLIST profile",
+        "NVIDIA technology leader portrait"
+      ]
+    }
   },
   {
     "slug": "carlos-slim-helu-family",
@@ -7596,7 +7630,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Azimpremji.jpg",
+      "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
+      "credit": "World Economic Forum / Dana Smillie via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Azimpremji.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Azimpremji.jpg",
+      "title": "Azim H. Premji at WEF India Economic Summit 2008",
+      "caption": "Azim H. Premji at the World Economic Forum India Economic Summit in 2008",
+      "keywords": [
+        "Azim Premji",
+        "Azim Premji portrait",
+        "Azim Premji RICHLIST profile",
+        "Wipro business leader portrait"
+      ]
+    }
   },
   {
     "slug": "anil-agarwal",
@@ -7754,7 +7805,24 @@
     ],
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02.jpg",
+      "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+      "credit": "Bluerasberry via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02.jpg",
+      "title": "Anil Agarwal at 2017 FICCI–IIFA Global Business Forum",
+      "caption": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+      "keywords": [
+        "Anil Agarwal",
+        "Anil Agarwal portrait",
+        "Anil Agarwal RICHLIST profile",
+        "Vedanta business leader portrait"
+      ]
+    }
   },
   {
     "slug": "krishna-chivukula",
@@ -11736,7 +11804,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Aliko_Dangote.jpg",
+      "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+      "credit": "World Economic Forum / Matthew Jordaan via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Aliko_Dangote.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Aliko_Dangote.jpg",
+      "title": "Aliko Dangote at WEF Africa 2011",
+      "caption": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+      "keywords": [
+        "Aliko Dangote",
+        "Aliko Dangote portrait",
+        "Aliko Dangote RICHLIST profile",
+        "Dangote Group business leader portrait"
+      ]
+    }
   },
   {
     "slug": "masayoshi-son",
@@ -11880,7 +11965,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Masayoshi_Son.jpg",
+      "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+      "credit": "nobihaya via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Masayoshi_Son.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Masayoshi_Son.jpg",
+      "title": "Masayoshi Son at SoftBank Mobile Summit 2008",
+      "caption": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+      "keywords": [
+        "Masayoshi Son",
+        "Masayoshi Son portrait",
+        "Masayoshi Son RICHLIST profile",
+        "SoftBank business leader portrait"
+      ]
+    }
   },
   {
     "slug": "li-ka-shing",
@@ -12032,7 +12134,24 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Li_Ka_Shing.jpg",
+      "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
+      "credit": "EdTech Stanford University School of Medicine via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Li_Ka_Shing.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Li_Ka_Shing.jpg",
+      "title": "Li Ka-shing at Stanford EdTech 2010",
+      "caption": "Li Ka-shing at a Stanford University School of Medicine EdTech event in 2010",
+      "keywords": [
+        "Li Ka-shing",
+        "Li Ka-shing portrait",
+        "Li Ka-shing RICHLIST profile",
+        "Hong Kong business leader portrait"
+      ]
+    }
   },
   {
     "slug": "liang-wenfeng",
