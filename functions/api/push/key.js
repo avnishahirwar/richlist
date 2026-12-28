@@ -2,7 +2,7 @@ import { json } from "../../_lib/auth.js";
 
 // Public application-server key. The private VAPID key is stored only as a
 // Cloudflare Worker secret and is never returned to the browser.
-const VAPID_PUBLIC_KEY = "BKDOav8GJCuCooxxKAQz3hU9Z9jhB8hquUcR5UL-woJWs1UsGAWevWAwsCfdp2M35HyugKQAZSXPwhXp8ZQXSNo";
+const VAPID_PUBLIC_KEY = "BNn_3wP9iq5b8mFi8F_nTE7XJQlyPWSTQIKQ-nRIK5V50BZDgYFYkEClWGNcQfBUNHeBOQKqrO-5ESZpKGuc4Ps";
 
 export async function onRequestGet() {
   return json({

@@ -13,6 +13,7 @@ const serviceWorker = read("sw.js");
 const worker = read("workers/richlist-push-alerts.js");
 const workerConfig = JSON.parse(read("wrangler-richlist-push-alerts.jsonc"));
 const preferencesApi = read("functions/api/follows/preferences.js");
+const publicKeyApi = read("functions/api/push/key.js");
 const updatesUi = read("assets/my-updates.js");
 const profileUi = read("assets/person-updates.js");
 
@@ -28,6 +29,9 @@ assert.ok(subscribeApi.includes("sameOrigin(request)") && subscribeApi.includes(
 assert.ok(subscribeApi.includes("https:") && subscribeApi.includes("ALLOWED_PUSH_HOSTS"), "Push endpoints must be HTTPS and restricted to known browser push services.");
 assert.ok(!keyApi.includes("PRIVATE") && !keyApi.includes('"d"'), "The public-key endpoint must never expose the VAPID private key.");
 assert.ok(keyApi.includes("VAPID_PUBLIC_KEY"), "The browser must receive the VAPID public key.");
+const apiPublicKey = publicKeyApi.match(/const VAPID_PUBLIC_KEY = "([^"]+)"/)?.[1];
+assert.ok(apiPublicKey, "The public key endpoint must contain a VAPID public key.");
+assert.equal(workerConfig.vars.VAPID_PUBLIC_KEY, apiPublicKey, "The Pages public key and Worker public-key binding must match.");
 
 assert.ok(pushClient.includes("navigator.serviceWorker.register(\"/sw.js\""), "Push setup must register the root-scope service worker.");
 assert.ok(pushClient.includes("pushManager.subscribe"), "Push setup must create a browser subscription.");
