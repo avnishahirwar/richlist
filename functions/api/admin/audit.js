@@ -19,7 +19,21 @@ export async function onRequestGet({ request, env }) {
         "ORDER BY r.created_at DESC LIMIT ?"
       ).bind(limit).all()
     ]);
-    const data = [...(adminRows.results || []), ...(revisionRows.results || [])]
+    let claimAuditRows = [];
+    try {
+      const audit = await env.RICHDB.prepare(
+        "SELECT a.event_id AS id,COALESCE(u.email,'Deleted account') AS actor,a.action," +
+        "CASE WHEN a.edit_id IS NULL THEN 'profile_claim' ELSE 'profile_edit_request' END AS entity_type," +
+        "a.entity_key,a.summary AS reason,datetime(a.created_at,'unixepoch') AS created_at," +
+        "'profile_claim_audit' AS source " +
+        "FROM profile_claim_audit a LEFT JOIN users u ON u.id=a.actor_user_id " +
+        "ORDER BY a.created_at DESC LIMIT ?"
+      ).bind(limit).all();
+      claimAuditRows = audit.results || [];
+    } catch {
+      // Preserve the existing editorial audit view if migration 0010 is not yet applied.
+    }
+    const data = [...(adminRows.results || []), ...(revisionRows.results || []), ...claimAuditRows]
       .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
       .slice(0, limit);
     return adminResponse({ data, count: data.length, limit });

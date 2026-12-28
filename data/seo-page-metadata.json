@@ -5307,6 +5307,50 @@
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
+    },
+    "claim-profile.html": {
+      "language": "en",
+      "title": "Claim a RICHLIST profile — Identity verification",
+      "description": "Request verified access to manage a public person profile and submit sourced corrections for independent RICHLIST editorial review.",
+      "canonical": null,
+      "robots": "noindex,nofollow",
+      "focus_keyword": "Claim and verify a RICHLIST profile",
+      "secondary_keywords": [
+        "Verified person profile",
+        "Profile correction request",
+        "Public identity verification"
+      ],
+      "meta_keywords": [
+        "Claim and verify a RICHLIST profile",
+        "Verified person profile",
+        "Profile correction request",
+        "Public identity verification"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence. Know the wealth. Discover the business. Understand the empire.",
+      "page_images": []
+    },
+    "admin-profile-claims.html": {
+      "language": "en",
+      "title": "Profile claims review — RICHLIST Admin",
+      "description": "Review identity claims and sourced person-profile corrections in the private RICHLIST editorial administration workspace.",
+      "canonical": null,
+      "robots": "noindex,nofollow",
+      "focus_keyword": "RICHLIST profile claim review",
+      "secondary_keywords": [
+        "Identity and authority verification",
+        "Verified profile corrections",
+        "Private editorial admin workspace"
+      ],
+      "meta_keywords": [
+        "RICHLIST profile claim review",
+        "Identity and authority verification",
+        "Verified profile corrections",
+        "Private editorial admin workspace"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence. Know the wealth. Discover the business. Understand the empire.",
+      "page_images": []
     }
   }
 }

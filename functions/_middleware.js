@@ -13,7 +13,7 @@ function routeGroup(pathname) {
 
 function applyCachePolicy(response, pathname, method) {
   const headers = new Headers(response.headers);
-  const isPrivate = /^\/api\/(admin|auth|billing|follows|premium|config)(\/|$)/.test(pathname);
+  const isPrivate = /^\/api\/(admin|auth|billing|follows|premium|config|profile-claims)(\/|$)/.test(pathname);
   if (isPrivate || method !== "GET") {
     headers.set("cache-control", "no-store");
   } else if (!headers.has("cache-control")) {
