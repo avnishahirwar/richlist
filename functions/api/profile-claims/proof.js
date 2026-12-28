@@ -26,8 +26,14 @@ export async function onRequestPost({ request, env }) {
     if (!claim) return json({ error: "This claim request was not found for your account." }, 404);
     if (claim.status !== "awaiting_proof") return json({ error: "This claim is no longer waiting for proof submission." }, 409);
     if (Number(claim.expires_at) <= now) {
-      await env.RICHDB.prepare("UPDATE profile_claims SET status='expired',updated_at=? WHERE claim_id=?")
+      const expired = await env.RICHDB.prepare("UPDATE profile_claims SET status='expired',updated_at=? WHERE claim_id=? AND status='awaiting_proof'")
         .bind(now, claimId).run();
+      if (Number(expired.meta?.changes || 0)) {
+        await env.RICHDB.prepare(
+          "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+          "VALUES (?,?,?,'system','claim_expired',?,?,?,?)"
+        ).bind(crypto.randomUUID(),claimId,user.id,claimId,"The verification code expired before proof was submitted.",JSON.stringify({expiredAt:now}),now).run();
+      }
       return json({ error: "This verification code has expired. Start a new claim request." }, 410);
     }
 
