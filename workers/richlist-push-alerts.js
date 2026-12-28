@@ -7,6 +7,7 @@ const PUSH_HOSTS = new Set([
   "push.services.mozilla.com",
   "web.push.apple.com"
 ]);
+const PUSH_HOST_SUFFIXES = [".push.apple.com", ".push.services.mozilla.com", ".notify.windows.com"];
 
 function base64Url(value) {
   const bytes = value instanceof Uint8Array ? value : new TextEncoder().encode(String(value));
@@ -20,7 +21,7 @@ function safePushEndpoint(value) {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
     if (url.protocol !== "https:" || url.username || url.password) return null;
-    if (!PUSH_HOSTS.has(host) && !host.endsWith(".push.apple.com") && !host.endsWith(".push.services.mozilla.com")) return null;
+    if (!PUSH_HOSTS.has(host) && !PUSH_HOST_SUFFIXES.some(suffix => host.endsWith(suffix))) return null;
     return url;
   } catch {
     return null;
@@ -120,7 +121,7 @@ async function getNextNewsSlug(db) {
   return row?.slug || null;
 }
 
-async function sendToFollowers(db, slug, itemType, items, env, tokenCache) {
+async function sendToFollowers(db, slug, itemType, items, env, tokenCache, budget) {
   if (!Array.isArray(items) || !items.length) return 0;
   const preferenceColumn = itemType === "news" ? "news_enabled" : "events_enabled";
   const rows = await db.prepare(
@@ -138,17 +139,20 @@ async function sendToFollowers(db, slug, itemType, items, env, tokenCache) {
 
   let deliveries = 0;
   for (const [userId, subscriptions] of grouped) {
-    const pending = [];
-    for (const item of items) {
-      const itemHash = await sha256Hex(item.id);
-      const existing = await db.prepare(
-        "SELECT 1 AS found FROM push_alert_log WHERE user_id=? AND item_type=? AND item_id=? LIMIT 1"
-      ).bind(userId, itemType, itemHash).first();
-      if (!existing) pending.push({ itemHash });
-    }
-    if (!pending.length) continue;
+    const hashes = await Promise.all(items.map(item => sha256Hex(item.id)));
+    const placeholders = hashes.map(() => "?").join(",");
+    const existingRows = hashes.length
+      ? await db.prepare(
+          "SELECT item_id FROM push_alert_log WHERE user_id=? AND item_type=? AND item_id IN (" + placeholders + ")"
+        ).bind(userId, itemType, ...hashes).all()
+      : { results: [] };
+    const existing = new Set((existingRows.results || []).map(row => row.item_id));
+    const pending = hashes.filter(itemHash => !existing.has(itemHash));
+    if (!pending.length || budget.remaining <= 0) continue;
 
-    const results = await Promise.all(subscriptions.map(async subscription => {
+    const selected = subscriptions.slice(0, budget.remaining);
+    budget.remaining -= selected.length;
+    const results = await Promise.all(selected.map(async subscription => {
       const result = await sendPush(subscription.endpoint, env, tokenCache);
       if (result.expired) {
         await db.prepare(
@@ -169,13 +173,13 @@ async function sendToFollowers(db, slug, itemType, items, env, tokenCache) {
   return deliveries;
 }
 
-async function processRecentEvents(db, env, tokenCache) {
+async function processRecentEvents(db, env, tokenCache, budget) {
   const now = new Date().toISOString();
   const cutoff = Math.floor(Date.now() / 1000) - 180;
   const result = await db.prepare(
     "SELECT event_id,person_slug,title FROM person_events " +
     "WHERE status='published' AND starts_at>=? AND updated_at>=? " +
-    "ORDER BY updated_at DESC LIMIT 30"
+    "ORDER BY updated_at DESC LIMIT 10"
   ).bind(now, cutoff).all();
 
   let deliveries = 0;
@@ -185,12 +189,14 @@ async function processRecentEvents(db, env, tokenCache) {
     bySlug.get(row.person_slug).push({ id: row.event_id, title: row.title });
   }
   for (const [slug, items] of bySlug) {
-    deliveries += await sendToFollowers(db, slug, "event", items, env, tokenCache);
+    deliveries += await sendToFollowers(db, slug, "event", items, env, tokenCache, budget);
+    if (budget.remaining <= 0) break;
   }
   return deliveries;
 }
 
-async function refreshOneFollowedPerson(db, env, tokenCache) {
+async function refreshOneFollowedPerson(db, env, tokenCache, budget) {
+  if (budget.remaining <= 0) return 0;
   const slug = await getNextNewsSlug(db);
   if (!slug) return 0;
 
@@ -238,7 +244,8 @@ async function refreshOneFollowedPerson(db, env, tokenCache) {
     "news",
     fresh.map(item => ({ id: String(item.id || item.url), title: item.title })),
     env,
-    tokenCache
+    tokenCache,
+    budget
   );
 }
 
@@ -252,12 +259,15 @@ export default {
       throw new Error("RICHLIST background push is missing a required binding or VAPID secret.");
     }
     const tokenCache = new Map();
-    const eventDeliveries = await processRecentEvents(env.RICHDB, env, tokenCache);
-    const newsDeliveries = await refreshOneFollowedPerson(env.RICHDB, env, tokenCache);
+    // Bound each Cron invocation to remain well below the Free subrequest quota.
+    const budget = { remaining: 20 };
+    const eventDeliveries = await processRecentEvents(env.RICHDB, env, tokenCache, budget);
+    const newsDeliveries = await refreshOneFollowedPerson(env.RICHDB, env, tokenCache, budget);
     console.log(JSON.stringify({
       checkedAt: new Date(controller.scheduledTime).toISOString(),
       eventDeliveryGroups: eventDeliveries,
-      newsDeliveryGroups: newsDeliveries
+      newsDeliveryGroups: newsDeliveries,
+      pushEndpointBudgetRemaining: budget.remaining
     }));
   }
 };
