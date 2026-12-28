@@ -67,6 +67,30 @@ assert.ok(validateProfileChange({
   explanation:"Please add this private contact detail."
 }).errors.length > 0);
 assert.ok(validateProfileChange({
+  fieldKey:"education",
+  proposedValue:"not valid json",
+  evidenceUrl:"https://example.com",
+  explanation:"The official biography lists an education record that should be added."
+}).errors.length > 0);
+assert.ok(validateProfileChange({
+  fieldKey:"education",
+  proposedValue:'{"school":"Example"}',
+  evidenceUrl:"https://example.com",
+  explanation:"The official biography lists an education record that should be added."
+}).errors.length > 0);
+assert.deepEqual(validateProfileChange({
+  fieldKey:"education",
+  proposedValue:'[{"school":"Example"}]',
+  evidenceUrl:"https://example.com",
+  explanation:"The official biography lists an education record that should be added."
+}).errors,[]);
+assert.ok(validateProfileChange({
+  fieldKey:"date_of_birth",
+  proposedValue:"2026-02-30",
+  evidenceUrl:"https://example.com",
+  explanation:"The official biography shows a different date of birth."
+}).errors.length > 0);
+assert.ok(validateProfileChange({
   fieldKey:"position",
   proposedValue:"CEO",
   evidenceUrl:"http://example.com",
