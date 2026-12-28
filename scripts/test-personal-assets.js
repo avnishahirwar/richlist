@@ -36,6 +36,10 @@ const verifiedCar = {
 
 assert.deepEqual(validatePersonalAsset(verifiedActive), []);
 assert.deepEqual(validatePersonalAsset(verifiedCar), []);
+assert.deepEqual(validatePersonalAsset({...sold,event_date:"2015"}), []);
+assert.deepEqual(validatePersonalAsset({...sold,event_date:"2024-10"}), []);
+assert.ok(validatePersonalAsset({...sold,event_date:"2024-13"}).some(x=>x.includes("event date")));
+assert.deepEqual(getArchivedPersonalAssets([{...sold,verification_status:"reported"}]).map(x=>x.asset_id),["jet-02"]);
 for (const [index, assetType] of ["private_jet","business_aircraft","helicopter","yacht","cruise_ship"].entries()) {
   const asset = {
     ...verifiedActive,
