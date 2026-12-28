@@ -7728,8 +7728,8 @@
     "rank_scope": "India",
     "rank_global_2026": null,
     "rank_india_2026": 10,
-    "summary": "The Hinduja Family is ranked tenth on the 2026 Forbes India list with a combined estimated fortune of USD 21.2 billion. This is family wealth, not an individual member's net worth. Forbes ranked this profile #10 in its 2026 India 100 list with an estimated fortune of USD 21.2 billion. This is a third-party estimate, not an audited personal financial statement.",
-    "summary_hi": "Hinduja परिवार को Forbes India की 2026 सूची में USD 21.2 बिलियन की संयुक्त अनुमानित संपत्ति के साथ दसवाँ स्थान मिला। यह परिवार की संपत्ति है, किसी एक सदस्य की व्यक्तिगत संपत्ति नहीं। Forbes की 2026 India 100 सूची में USD 21.2 बिलियन के अनुमान के साथ 10वाँ स्थान मिला। यह तृतीय-पक्ष अनुमान है, निजी वित्तीय विवरण नहीं।",
+    "summary": "Family wealth profile of the Hinduja Group's founding and leadership family. The official Hinduja family tree identifies the four brothers Srichand, Gopichand, Prakash and Ashok, records the deaths of Srichand and Gopichand, and provides selected education and leadership details for individual members. Member-specific facts are not applied to the family as a whole.",
+    "summary_hi": "Hinduja Group के संस्थापक एवं नेतृत्व परिवार की संयुक्त संपत्ति प्रोफ़ाइल। समूह की आधिकारिक family tree में चार भाई—Srichand, Gopichand, Prakash और Ashok—तथा सदस्यों की अलग-अलग भूमिका और कुछ शिक्षा विवरण दिए गए हैं। किसी एक सदस्य का तथ्य पूरे परिवार पर लागू नहीं किया गया है।",
     "position": "Family business group",
     "position_hi": "Family business group",
     "organization": "Hinduja Group",
@@ -7738,8 +7738,41 @@
     "country": "India",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
-    "education": [],
+    "family_members": [
+      {
+        "name": "Late Srichand P. Hinduja",
+        "relationship": "Eldest son of P. D. Hinduja; former Chairman and head of the Hinduja Family",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      },
+      {
+        "name": "Late Gopichand P. Hinduja",
+        "relationship": "One of the four Hinduja brothers; former Group Chairman",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      },
+      {
+        "name": "Prakash P. Hinduja",
+        "relationship": "One of the four Hinduja brothers; Chairman, Hinduja Group Europe",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      },
+      {
+        "name": "Ashok P. Hinduja",
+        "relationship": "One of the four Hinduja brothers; Chairman, Hinduja Group of Companies India",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Gopichand P. Hinduja (family member): graduated from Jai Hind College",
+        "institution": "Jai Hind College, Mumbai",
+        "year": "1959",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      },
+      {
+        "qualification": "Ashok P. Hinduja (family member): Graduate in Commerce",
+        "institution": "University of Mumbai",
+        "source_url": "https://www.hindujagroup.com/family-tree.php"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "The Hinduja Family is ranked tenth on the 2026 Forbes India list with a combined estimated fortune of USD 21.2 billion. This is family wealth, not an individual member's net worth.",
@@ -7765,10 +7798,11 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Hinduja Brothers Family Tree",
+        "title": "Hinduja Brothers Family Tree — biographies, roles, dates and education of family members",
         "publisher": "Hinduja Group",
         "url": "https://www.hindujagroup.com/family-tree.php",
-        "accessed_date": "2026-12-27"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_family_biography"
       },
       {
         "title": "Hinduja Family — Wikipedia article",
@@ -9997,7 +10031,26 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Charles Koch (principal person): Bachelor of Science in General Engineering, 1957",
+        "institution": "Massachusetts Institute of Technology (MIT)",
+        "year": "1957",
+        "source_url": "https://www.charleskoch.com/biography"
+      },
+      {
+        "qualification": "Charles Koch (principal person): Master of Science in Nuclear Engineering",
+        "institution": "Massachusetts Institute of Technology (MIT)",
+        "year": "1958",
+        "source_url": "https://www.charleskoch.com/biography"
+      },
+      {
+        "qualification": "Charles Koch (principal person): Master of Science in Chemical Engineering",
+        "institution": "Massachusetts Institute of Technology (MIT)",
+        "year": "1959",
+        "source_url": "https://www.charleskoch.com/biography"
+      }
+    ],
     "achievements": [
       {
         "title": "Became chairman and CEO of Koch",
@@ -10036,16 +10089,18 @@
         "source_type": "global_rank_and_real_time_net_worth"
       },
       {
-        "title": "Charles Koch — Chairman and Co-CEO",
-        "publisher": "Koch, Inc.",
+        "title": "Charles Koch — Chairman and Co-CEO, qualifications and biography",
+        "publisher": "Koch Inc.",
         "url": "https://www.kochinc.com/leadership/charles-koch",
-        "accessed_date": "2026-12-28"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_company_biography"
       },
       {
-        "title": "A biography of Charles G. Koch",
-        "publisher": "Charles Koch",
+        "title": "Charles G. Koch — official biography, birth date, education and family overview",
+        "publisher": "Charles Koch official website",
         "url": "https://www.charleskoch.com/biography",
-        "accessed_date": "2026-12-28"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_personal_biography"
       },
       {
         "title": "Charles Koch & family — Wikipedia article",
@@ -10104,11 +10159,11 @@
       },
       {
         "platform": "official_website",
-        "status": "reported",
-        "url": "https://www.kochinc.com/leadership/charles-koch",
-        "evidence_url": "https://www.kochinc.com/leadership/charles-koch",
+        "status": "verified",
+        "url": "https://www.charleskoch.com/biography",
+        "evidence_url": "https://www.charleskoch.com/biography",
         "reviewed_at": "2026-12-28",
-        "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
+        "notes": "Charles Koch's official personal biography provides his own biographical record and qualifications; it covers Charles Koch, the principal individual in this family-linked wealth profile, not every family member."
       }
     ]
   },
@@ -10121,8 +10176,8 @@
     "rank_scope": "Global",
     "rank_global_2026": 28,
     "rank_india_2026": null,
-    "summary": "Chinese entrepreneur and founder, Chairman and General Manager of Nongfu Spring. The company's official management profile says he founded it in 1996 and is responsible for overall strategy and major operating decisions. Forbes also associates his wealth with Wantai Biological.",
-    "summary_hi": "चीनी उद्यमी और Nongfu Spring के संस्थापक, चेयरमैन एवं जनरल मैनेजर। कंपनी के आधिकारिक प्रबंधन विवरण के अनुसार उन्होंने 1996 में इसकी स्थापना की और समग्र रणनीति तथा प्रमुख संचालन निर्णयों की जिम्मेदारी संभालते हैं। Forbes उनकी संपत्ति को Wantai Biological से भी जोड़ता है।",
+    "summary": "Founder, Chairman of the Board and General Manager of Nongfu Spring and Chairman of Yangshengtang. Nongfu Spring's official management biography states that Zhong Shanshan was born in 1954 and founded the company in September 1996; it does not disclose his full date of birth, so no exact age is calculated.",
+    "summary_hi": "Nongfu Spring के संस्थापक, Chairman of the Board और General Manager तथा Yangshengtang के Chairman। कंपनी की आधिकारिक जीवनी के अनुसार Zhong Shanshan का जन्म 1954 में हुआ और उन्होंने सितंबर 1996 में Nongfu Spring की स्थापना की। पूरा जन्मदिन प्रकाशित नहीं है, इसलिए सटीक उम्र नहीं निकाली गई है।",
     "position": "Founder, Chairman of the Board and General Manager",
     "position_hi": "संस्थापक, बोर्ड चेयरमैन एवं जनरल मैनेजर",
     "organization": "Nongfu Spring Co., Ltd.",
@@ -10176,12 +10231,19 @@
         "url": "https://en.wikipedia.org/wiki/Zhong_Shanshan",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Zhong Shanshan — official management biography; birth year and company history",
+        "publisher": "Nongfu Spring",
+        "url": "https://www.nongfuspring.com.sg/pages/management-team",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-26; an exact birth date was not independently verified.",
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "Nongfu Spring's official management biography states he was born in 1954, but does not disclose the day or month. An exact DOB and calculated age are therefore not shown.",
     "date_of_birth_source": null,
     "reported_age": 71,
     "reported_age_as_of": "2026-12-26",
@@ -10250,8 +10312,8 @@
     "rank_scope": "Global",
     "rank_global_2026": 29,
     "rank_india_2026": null,
-    "summary": "Forbes lists Tadashi Yanai & family as a combined fortune. Fast Retailing's official profile identifies Yanai as Chairman, President and CEO and dates his tenure leading the company. The published estimate is family-linked and should not be attributed solely to one individual.",
-    "summary_hi": "Forbes Tadashi Yanai एवं परिवार की संयुक्त संपत्ति को सूचीबद्ध करता है। Fast Retailing की आधिकारिक प्रोफ़ाइल Yanai को Chairman, President एवं CEO बताती है और कंपनी में उनके नेतृत्व का इतिहास देती है। प्रकाशित अनुमान परिवार से जुड़ा है, केवल एक व्यक्ति की संपत्ति नहीं।",
+    "summary": "Family-linked wealth profile centred on Tadashi Yanai, founder and Chairman, President and CEO of Fast Retailing. Fast Retailing's November 2026 company biography confirms his date of birth and current leadership roles; the education entry refers specifically to Yanai, not every member of the family.",
+    "summary_hi": "तदाशी यानाई पर केन्द्रित परिवार-संबद्ध संपत्ति प्रोफ़ाइल। Fast Retailing के संस्थापक और Chairman, President एवं CEO के रूप में उनकी भूमिका कंपनी की नवंबर 2026 की आधिकारिक जीवनी में दर्ज है। शिक्षा का विवरण केवल तदाशी यानाई से संबंधित है, परिवार के सभी सदस्यों से नहीं।",
     "position": "Chairman, President and CEO",
     "position_hi": "चेयरमैन, प्रेसिडेंट एवं CEO",
     "organization": "Fast Retailing Co., Ltd.",
@@ -10261,7 +10323,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Tadashi Yanai (principal person): Bachelor's Degree in Political Science and Economics",
+        "institution": "Waseda University",
+        "year": "1971",
+        "source_url": "https://www.fastretailing.com/eng/ir/news/1304190900.html"
+      }
+    ],
     "achievements": [
       {
         "title": "Joined Fast Retailing",
@@ -10306,9 +10375,18 @@
         "source_type": "global_rank_and_real_time_net_worth"
       },
       {
-        "title": "Tadashi Yanai — Company Profile",
-        "publisher": "Fast Retailing Co., Ltd.",
+        "title": "Tadashi Yanai — official company biography and date of birth",
+        "publisher": "Fast Retailing",
         "url": "https://www.fastretailing.com/eng/about/company/profile_yanai.html",
+        "accessed_date": "2026-12-28",
+        "source_type": "official_biography"
+      },
+      {
+        "title": "Tadashi Yanai — Waseda University graduation and business biography",
+        "publisher": "Fast Retailing",
+        "url": "https://www.fastretailing.com/eng/ir/news/1304190900.html",
+        "source_type": "official_company_biography",
+        "published_date": "2013-04-19",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -10377,8 +10455,8 @@
     "rank_scope": "India",
     "rank_india_2026": 11,
     "rank_global_2026": null,
-    "summary": "Radhakishan Damani is a Mumbai-based investor and the founder of Avenue Supermarts, the company that owns and operates DMart. Forbes lists his fortune jointly with his family at USD 20.4 billion in its 2026 India rich list; that figure is a family-linked estimate, not an individually attributable balance sheet.",
-    "summary_hi": "राधाकिशन दमानी मुंबई के निवेशक और Avenue Supermarts के संस्थापक हैं। Avenue Supermarts, DMart सुपरमार्केट श्रृंखला का संचालन करती है। Forbes की 2026 India rich list में उनका और परिवार का संयुक्त अनुमान USD 20.4 billion है; यह किसी एक व्यक्ति की अलग संपत्ति नहीं है।",
+    "summary": "Family-linked wealth profile centred on Radhakishan (RK) Damani, founder of DMart and Bright Star Investments. Ashoka University identifies Damani as a BCom graduate of the University of Mumbai; this education entry is for the principal person only, not every family member.",
+    "summary_hi": "राधाकिशन (RK) Damani पर केन्द्रित परिवार-संबद्ध संपत्ति प्रोफ़ाइल। Ashoka University के अनुसार Damani ने University of Mumbai से BCom किया। शिक्षा का यह विवरण केवल मुख्य व्यक्ति से संबंधित है, परिवार के सभी सदस्यों से नहीं।",
     "position": "Founder of Avenue Supermarts; investor",
     "organization": "Avenue Supermarts Limited / DMart",
     "gender": "Male",
@@ -10454,10 +10532,23 @@
         "url": "https://en.wikipedia.org/wiki/Radhakishan_Damani",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "RK Damani — Founder, DMart and Bright Star Investments; BCom, University of Mumbai",
+        "publisher": "Ashoka University",
+        "url": "https://www.ashoka.edu.in/profile/rk-damani/",
+        "source_type": "university_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Radhakishan (RK) Damani (principal person): Bachelor of Commerce (BCom)",
+        "institution": "University of Mumbai",
+        "source_url": "https://www.ashoka.edu.in/profile/rk-damani/"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
