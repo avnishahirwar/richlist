@@ -90,15 +90,16 @@ for (const profile of published) {
     assert.ok(/<meta name="robots" content="index,follow">/i.test(html),
       "Published profile must be indexable: " + localePath);
 
-    assert.ok((profile.sources || []).every(source => html.includes(source.url)),
+    const decodedProfileHtml = html.replace(/&amp;/g, "&");
+    assert.ok((profile.sources || []).every(source => decodedProfileHtml.includes(source.url)),
       localePath + " must expose every researched source link in static HTML.");
     assert.ok((profile.public_reference_sources || []).filter(source => source.url)
-      .every(source => html.includes(source.url)),
+      .every(source => decodedProfileHtml.includes(source.url)),
       localePath + " must expose every researched public-reference link in static HTML.");
     if ((profile.social_profiles || []).length) {
-      assert.ok(html.includes("social-profile-link"),
+      assert.ok(decodedProfileHtml.includes("social-profile-link"),
         localePath + " must render clickable social profile icons in static HTML.");
-      assert.ok((profile.social_profiles || []).every(account => html.includes(account.url)),
+      assert.ok((profile.social_profiles || []).every(account => decodedProfileHtml.includes(account.url)),
         localePath + " must expose every researched social profile URL in static HTML.");
     }
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
