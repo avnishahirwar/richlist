@@ -10336,7 +10336,12 @@
         "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
         "published_date": "2026-12-26",
         "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "source_type": "global_rank_and_real_time_net_worth",
+        "evidence_types": [
+          "global_rank_and_real_time_net_worth",
+          "reported_age"
+        ],
+        "reported_age_source_title": "Zhong Shanshan — Forbes Personal Stats and editorial biography"
       },
       {
         "title": "Management — Nongfu Spring",
