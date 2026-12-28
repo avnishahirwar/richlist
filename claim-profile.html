@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Claim a Person Profile — RICHLIST</title>
+  <meta name="description" content="Request verification of your RICHLIST person profile and submit source-backed corrections for editorial review.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://richlist.pages.dev/claim-profile">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./assets/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>
+    <a id="claim-back-link" class="text-link" href="./">← Back to profile</a>
+  </header>
+
+  <main class="directory-section membership-page">
+    <div class="eyebrow">IDENTITY · OWNERSHIP · EDITORIAL REVIEW</div>
+    <h1 class="membership-title">Claim your <span class="gold">profile.</span></h1>
+    <p id="claim-person-name" class="profile-summary">RICHLIST profile</p>
+    <div id="claim-status" class="membership-message" role="status" aria-live="polite">Loading claim status…</div>
+
+    <section id="claim-signin-panel" class="account-card hidden">
+      <h2 class="detail-heading">Sign in to continue</h2>
+      <p>Use your RICHLIST account to submit a claim. Signing in proves control of your account, not that you are the person shown in the profile.</p>
+      <a id="claim-signin-link" class="button button-gold" href="./account.html">Sign in / Create account ↗</a>
+    </section>
+
+    <section id="claim-start-panel" class="account-card hidden">
+      <h2 class="detail-heading">Step 1 — Prove control of an official channel</h2>
+      <p>Only the person shown in this profile can claim it in this version. Choose a public official website or official social profile that you personally control. RICHLIST will issue a one-time code; publish it on that channel so our reviewer can verify control.</p>
+      <form id="claim-start-form" class="auth-methods">
+        <label class="auth-label" for="claim-method">Verification channel</label>
+        <select id="claim-method" class="auth-input" required>
+          <option value="official_website">My official website</option>
+          <option value="official_social">My official social media profile</option>
+        </select>
+        <label class="auth-footnote"><input id="claim-self-confirm" type="checkbox" required> I am the person named in this profile. I am not claiming on behalf of another person.</label>
+        <label class="auth-footnote"><input id="claim-accuracy-confirm" type="checkbox" required> The information and proof I submit are accurate, and I understand that RICHLIST will review them manually.</label>
+        <button id="claim-start-button" class="button button-gold" type="submit">Generate verification code</button>
+      </form>
+    </section>
+
+    <section id="claim-proof-panel" class="account-card hidden">
+      <h2 class="detail-heading">Step 2 — Publish your one-time code</h2>
+      <p>Publish this exact code on the official channel you selected. Keep the code visible until RICHLIST completes its review. The code expires after 14 days.</p>
+      <div class="membership-status"><strong id="claim-challenge-code"></strong></div>
+      <p id="claim-expiry" class="profile-meta"></p>
+      <form id="claim-proof-form" class="auth-methods">
+        <label class="auth-label" for="claim-proof-url">Public URL where the code is visible</label>
+        <input id="claim-proof-url" class="auth-input" type="url" inputmode="url" placeholder="https://your-official-site.example/verification" required>
+        <button class="button button-gold" type="submit">Submit proof for review</button>
+      </form>
+    </section>
+
+    <section id="claim-pending-panel" class="account-card hidden">
+      <h2 class="detail-heading">Verification under review</h2>
+      <p>Your proof URL has been submitted. A RICHLIST reviewer will check that the one-time code is visible on an official channel you control. No profile facts are changed while this request is pending.</p>
+      <p id="claim-proof-submitted" class="profile-meta"></p>
+    </section>
+
+    <section id="claim-verified-panel" class="account-card hidden">
+      <div class="verified-mark">✓ Verified Person</div>
+      <h2 class="detail-heading">Profile ownership verified</h2>
+      <p>You can now submit source-backed additions or corrections. Requests are suggestions only; RICHLIST editorial checks the evidence and approves publication independently.</p>
+      <form id="claim-change-form" class="auth-methods">
+        <label class="auth-label" for="change-field">Information to update</label>
+        <select id="change-field" class="auth-input" required>
+          <option value="name">Public name</option>
+          <option value="summary">Biography / profile summary</option>
+          <option value="position">Public role / position</option>
+          <option value="organization">Organisation / company</option>
+          <option value="country">Country</option>
+          <option value="date_of_birth">Date of birth (publicly disclosed)</option>
+          <option value="gender">Gender (self-confirmed and public)</option>
+          <option value="education">Education (JSON array)</option>
+          <option value="achievements">Achievements (JSON array)</option>
+          <option value="official_social_profiles">Official social profiles (JSON array)</option>
+          <option value="company_relationships">Company relationships (JSON array)</option>
+          <option value="source_of_wealth">Source of wealth</option>
+        </select>
+        <label class="auth-label" for="change-value">Proposed information</label>
+        <textarea id="change-value" class="auth-input" rows="5" maxlength="10000" required placeholder="Enter the exact information. For fields marked JSON array, provide valid JSON."></textarea>
+        <label class="auth-label" for="change-evidence">Public evidence URL (HTTPS)</label>
+        <input id="change-evidence" class="auth-input" type="url" required placeholder="https://official-source.example/...">
+        <label class="auth-label" for="change-explanation">Why this correction is needed</label>
+        <textarea id="change-explanation" class="auth-input" rows="3" minlength="12" maxlength="1200" required></textarea>
+        <button class="button button-gold" type="submit">Submit correction for editorial review</button>
+      </form>
+      <div class="admin-note">RICHLIST keeps independent control over wealth estimates, rankings, methodology and publication. Do not submit private home addresses, personal phone numbers, private email addresses, identity documents, bank details or information about minors.</div>
+      <h3 class="detail-heading">Your correction requests</h3>
+      <div id="claim-change-history" class="admin-draft-list" aria-live="polite">Loading requests…</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="./">RICHLIST home</a>
+    <div class="footer-links"><a href="./editorial-policy.html">Editorial policy</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./contact.html">Contact</a></div>
+  </footer>
+  <script src="./assets/claim-profile.js" defer></script>
+</body>
+</html>
