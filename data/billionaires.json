@@ -3797,7 +3797,7 @@
     "city": "Indore",
     "state": "Madhya Pradesh",
     "religion": null,
-    "date_of_birth": null,
+    "date_of_birth": "1976-09-16",
     "industry": "Renewable energy and solar power",
     "industry_hi": "नवीकरणीय ऊर्जा एवं सौर ऊर्जा",
     "companies": [
@@ -3814,7 +3814,23 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Commerce",
+        "institution": "Institution not named in the public company disclosures",
+        "source_url": "https://www.bseindia.com/bseplus/AnnualReport/533644/5336440314.pdf#page=11"
+      },
+      {
+        "qualification": "Post-Graduate Diploma in Business Administration",
+        "institution": "Institution not named in the public company disclosures",
+        "source_url": "https://www.ujaas.com/board-of-directors/"
+      },
+      {
+        "qualification": "CFA Charter holder",
+        "institution": "Institute of Chartered Financial Analysts of India",
+        "source_url": "https://www.ujaas.com/board-of-directors/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -3830,6 +3846,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Ujaas Energy Annual Report 2013–14 — Director details",
+        "publisher": "Ujaas Energy Limited / BSE",
+        "url": "https://www.bseindia.com/bseplus/AnnualReport/533644/5336440314.pdf#page=11",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -3874,8 +3897,14 @@
         "notes": "The Ujaas Energy board page names Anurag Mundhra and gives his board designation; directly relevant to the profile."
       }
     ],
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact birth date is listed in Ujaas Energy's BSE-filed 2013–14 Annual Report; the current Ujaas board profile independently matches the name and professional role.",
+    "date_of_birth_source": {
+      "title": "Ujaas Energy Annual Report 2013–14 — Director details",
+      "publisher": "Ujaas Energy Limited / BSE",
+      "url": "https://www.bseindia.com/bseplus/AnnualReport/533644/5336440314.pdf#page=11",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "dinesh-patidar",
@@ -4053,30 +4082,20 @@
     "family_members": [],
     "education": [
       {
-        "qualification": "B.Sc.",
+        "qualification": "Bachelor of Science",
         "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
         "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
-      },
-      {
-        "qualification": "MBA (Finance)",
-        "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
-        "year": "1987",
-        "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
-      },
-      {
-        "qualification": "B.Sc.",
-        "institution": "Not publicly specified in the director notice",
-        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
       },
       {
         "qualification": "DCMA",
-        "institution": "Not publicly specified in the director notice",
-        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
+        "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
+        "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
       },
       {
         "qualification": "MBA in Finance",
-        "institution": "Not publicly specified in the director notice",
-        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
+        "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
+        "year": "1987",
+        "source_url": "https://rajratan.co.in/investor-governance-section"
       }
     ],
     "achievements": [],
@@ -4145,11 +4164,11 @@
       },
       {
         "platform": "official_website",
-        "status": "reported",
-        "url": "https://leversforchange.in/team/sunil-chordia/",
-        "evidence_url": "https://leversforchange.in/team/sunil-chordia/",
+        "status": "verified",
+        "url": "https://rajratan.co.in/investor-governance-section",
+        "evidence_url": "https://rajratan.co.in/investor-governance-section",
         "reviewed_at": "2026-12-28",
-        "notes": "Institutional profile records Rajratan chairmanship and public roles in Indore; not a personal website."
+        "notes": "Rajratan Global Wire's own board page contains a named biography of Sunil Chordia and identifies his educational qualifications and Chairman/Managing Director role."
       }
     ],
     "date_of_birth_status": "verified",
@@ -4202,7 +4221,18 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Engineering",
+        "institution": "Institution not disclosed in the annual report",
+        "source_url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf#page=48"
+      },
+      {
+        "qualification": "Master of Business Administration",
+        "institution": "Institution not disclosed in the annual report",
+        "source_url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf#page=48"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -4218,6 +4248,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Jaideep Ispat and Alloys Annual Report 2021–22 — Founder and top-employee disclosure",
+        "publisher": "Jaideep Ispat and Alloys Private Limited",
+        "url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf#page=48",
+        "source_type": "official_reported_age",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -4261,7 +4298,17 @@
         "reviewed_at": "2026-12-28",
         "notes": "The company annual report is an official corporate filing naming Vimal Todi as director/promoter; it is not a personal website or standalone biography."
       }
-    ]
+    ],
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "The FY2021–22 annual report records age 66 and identifies Vimal Todi as Founder Emeritus / promoter. It does not disclose a date of birth. Age 66 is a historical FY-end snapshot, not a current age.",
+    "reported_age": 66,
+    "reported_age_as_of": "2022-03-31",
+    "reported_age_source": {
+      "title": "Jaideep Ispat and Alloys Annual Report 2021–22 — Founder and top-employee disclosure",
+      "publisher": "Jaideep Ispat and Alloys Private Limited",
+      "url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf#page=48",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "dilip-suryavanshi",
@@ -4286,7 +4333,7 @@
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "religion": null,
-    "date_of_birth": null,
+    "date_of_birth": "1956-10-12",
     "industry": "Infrastructure and construction",
     "industry_hi": "इंफ्रास्ट्रक्चर एवं निर्माण",
     "companies": [
@@ -4305,9 +4352,9 @@
     "family_members": [],
     "education": [
       {
-        "qualification": "Bachelor's degree in Civil Engineering",
-        "institution": "University of Jabalpur",
-        "source_url": "https://dilipbuildcon.com/company/leadership/"
+        "qualification": "Bachelor of Engineering in Civil Engineering",
+        "institution": "Rani Durgavati Vishwavidyalaya (University of Jabalpur)",
+        "source_url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3"
       },
       {
         "qualification": "Postgraduate degree in Civil Engineering",
@@ -4336,6 +4383,20 @@
         "publisher": "Verified public YouTube channel recording company-office celebration",
         "url": "https://www.youtube.com/watch?v=pLMsTKBuxk0",
         "source_type": "reported_birth_date_day_month",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dilip Buildcon FY2022–23 Corporate Governance — Director details",
+        "publisher": "Dilip Buildcon Limited",
+        "url": "https://dilipbuildcon.com/wp-content/uploads/2023/06/Q4FY22-23_Corporate_Governance.pdf#page=1",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dilip Buildcon Limited — Board-approved director profile, 13 August 2024",
+        "publisher": "Dilip Buildcon Limited / NSE",
+        "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
+        "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -4381,8 +4442,14 @@
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
       }
     ],
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "Public material identifies 12 October as the birthday, but a reliable birth year was not located. Do not calculate or display an age from this partial date."
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Date of birth 12 October 1956 is recorded in Dilip Buildcon's corporate-governance disclosure and repeated in the company's 2024 director profile. This replaces the earlier partial day/month-only entry.",
+    "date_of_birth_source": {
+      "title": "Dilip Buildcon FY2022–23 Corporate Governance — Director details",
+      "publisher": "Dilip Buildcon Limited",
+      "url": "https://dilipbuildcon.com/wp-content/uploads/2023/06/Q4FY22-23_Corporate_Governance.pdf#page=1",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "devendra-jain",
@@ -4426,14 +4493,9 @@
     "family_members": [],
     "education": [
       {
-        "qualification": "Bachelor's degree in Civil Engineering",
-        "institution": "Vikram University, Ujjain",
-        "source_url": "https://dilipbuildcon.com/company/leadership/"
-      },
-      {
         "qualification": "Bachelor of Engineering in Civil Engineering",
         "institution": "Vikram University, Ujjain",
-        "source_url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3"
+        "source_url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3"
       }
     ],
     "achievements": [],
@@ -4457,6 +4519,13 @@
         "publisher": "Dilip Buildcon Limited / NSE",
         "url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3",
         "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dilip Buildcon Limited — Board-approved director profile, 13 August 2024",
+        "publisher": "Dilip Buildcon Limited / NSE",
+        "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
+        "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -4553,7 +4622,13 @@
     "reviewed_at": "2026-12-27",
     "net_worth_history": [],
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Civil Engineering",
+        "institution": "Institution not named in Bansal Group's public leadership biography",
+        "source_url": "https://bansalgroup.in/Leadership.php"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "sources": [
@@ -7770,12 +7845,18 @@
     "position_hi": "Founder and Chairman",
     "organization": "Vedanta Resources",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1952-09-07",
     "country": "India",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "School education (attendance reported; no degree claimed)",
+        "institution": "Miller High School, Patna",
+        "source_url": "https://www.vedantaoilandgas.com/wp-content/uploads/2026/06/Business-Standard-English-09.06.2026-Vedanta-Oil-and-Gas.pdf#page=2"
+      }
+    ],
     "achievements": [],
     "social_profiles": [
       {
@@ -7860,13 +7941,32 @@
         "url": "https://www.miningweekly.com/article/anil-agarwal-2019-08-16",
         "source_type": "reported_birth_date",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Statutory advertisement — promoter educational qualification, age and date of birth",
+        "publisher": "Malco Energy Limited (Vedanta Oil & Gas) / Business Standard",
+        "url": "https://www.vedantaoilandgas.com/wp-content/uploads/2026/06/Business-Standard-English-09.06.2026-Vedanta-Oil-and-Gas.pdf#page=2",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Public announcement — board of directors, date of birth and experience",
+        "publisher": "Vedanta Power Limited / Business Standard",
+        "url": "https://www.vedantapower.com/wp-content/uploads/2026/06/Newspaper-Advt-in-Business-Standard-Eng-Public-Annoucement-Scheme-of-Demerger.pdf#page=2",
+        "source_type": "official_governance_filing",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "conflicting",
-    "date_of_birth_note": "Public profiles report 24 January 1954, while Vedanta's FY2025-26 governance report states age 73 as at 31 March 2026, which does not reconcile with that birth date. Exact age is withheld pending clarification.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Two Vedanta group statutory disclosures dated June 2026 state 7 September 1952; the date is consistent with Vedanta's FY2025-26 board age of 73 as at 31 March 2026. A 2019 Mining Weekly secondary profile gave 24 January 1954; that historical discrepancy is retained in the source list, while the two current company statutory statements are prioritised.",
+    "date_of_birth_source": {
+      "title": "Statutory advertisement — promoter educational qualification, age and date of birth",
+      "publisher": "Malco Energy Limited (Vedanta Oil & Gas) / Business Standard",
+      "url": "https://www.vedantaoilandgas.com/wp-content/uploads/2026/06/Business-Standard-English-09.06.2026-Vedanta-Oil-and-Gas.pdf#page=2",
+      "accessed_date": "2026-12-28"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
