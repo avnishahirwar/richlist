@@ -2,6 +2,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { mergeProfileRankingFieldsFromLocal } from "../assets/profile-ranking-data.js";
 
+function ageFromDateOfBirth(value, now = new Date()) {
+  const [year, month, day] = value.split("-").map(Number);
+  let age = now.getFullYear() - year;
+  if (now.getMonth() + 1 < month || (now.getMonth() + 1 === month && now.getDate() < day)) age -= 1;
+  return age;
+}
+
 const records = JSON.parse(fs.readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = records.filter(profile => profile.status === "published");
 
@@ -337,7 +344,8 @@ for (const [slug, [rank, wealth, age, gender]] of Object.entries(verifiedWorldBa
   assert.ok(profile, slug + " profile must be published.");
   assert.equal(profile.rank_global_2026, rank);
   assert.equal(profile.wealth_estimate_value, wealth);
-  assert.equal(profile.reported_age, age);
+  const displayedAge = profile.date_of_birth ? ageFromDateOfBirth(profile.date_of_birth) : profile.reported_age;
+  assert.equal(displayedAge, age);
   assert.equal(profile.gender, gender);
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
   assert.ok(profile.sources.some(source => source.source_type === "reported_age" || source.evidence_types?.includes("reported_age")));
