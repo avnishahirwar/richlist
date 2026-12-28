@@ -129,7 +129,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jeff-bezos",
@@ -372,6 +414,48 @@
           }
         ]
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -611,6 +695,48 @@
           }
         ]
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -747,7 +873,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "sergey-brin",
@@ -883,7 +1051,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "gautam-adani",
@@ -1039,7 +1249,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "mukesh-ambani",
@@ -1363,7 +1615,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/mukesh-ambani/",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "savitri-jindal",
@@ -1507,7 +1801,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
-    "global_wealth_scope_note": "Forbes labels this estimate as Savitri Jindal & family; it is family-linked, not a separately isolated personal fortune."
+    "global_wealth_scope_note": "Forbes labels this estimate as Savitri Jindal & family; it is family-linked, not a separately isolated personal fortune.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "lakshmi-mittal",
@@ -1646,7 +1982,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/lakshmi-mittal/?list=india-billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -1772,7 +2150,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "cyrus-poonawalla",
@@ -1905,7 +2325,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/nft-profile/cyrus-poonawalla/",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "shiv-nadar",
@@ -2045,7 +2507,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/shiv-nadar/?ctpv=rtb&list=rtb",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "dilip-shanghvi",
@@ -2155,7 +2659,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/dilip-shanghvi/?list=billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -2286,7 +2832,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "falguni-nayar",
@@ -2380,7 +2968,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "leena-tewari",
@@ -2466,7 +3096,49 @@
       "publisher": "Forbes",
       "url": "https://tollbit.forbes.com/profile/leena-tewari/?list=india-billionaires",
       "accessed_date": "2026-12-27"
-    }
+    },
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -2596,7 +3268,49 @@
     },
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -2663,6 +3377,48 @@
         "published_date": "2026-09-23",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -2721,6 +3477,48 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
       }
     ]
   },
@@ -2781,6 +3579,48 @@
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -2839,6 +3679,48 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
       }
     ]
   },
@@ -2900,6 +3782,48 @@
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -2959,6 +3883,48 @@
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
       }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
     ]
   },
   {
@@ -3017,6 +3983,48 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
       }
     ]
   },
@@ -3086,7 +4094,49 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "compare_eligible": false
+    "compare_eligible": false,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "sunil-bansal",
@@ -3154,7 +4204,49 @@
         "accessed_date": "2026-12-27"
       }
     ],
-    "compare_eligible": false
+    "compare_eligible": false,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "sudhir-kumar-agarwal",
@@ -3219,6 +4311,48 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
       }
     ]
   },
@@ -3298,7 +4432,49 @@
     "achievements": [],
     "social_profiles": [],
     "net_worth_history": [],
-    "personal_assets": []
+    "personal_assets": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "nitin-agrawal",
@@ -3364,7 +4540,49 @@
     "achievements": [],
     "social_profiles": [],
     "net_worth_history": [],
-    "personal_assets": []
+    "personal_assets": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "michael-dell",
@@ -3435,7 +4653,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 218.1 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "larry-ellison",
@@ -3506,7 +4766,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 161 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "steve-ballmer",
@@ -3577,7 +4879,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 147.7 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "rob-walton-family",
@@ -3648,7 +4992,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 147.5 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "amancio-ortega",
@@ -3719,7 +5105,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 147.2 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jim-walton-family",
@@ -3790,7 +5218,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 144.2 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "alice-walton",
@@ -3861,7 +5331,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 133.7 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jensen-huang",
@@ -3932,7 +5444,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 124 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "carlos-slim-helu-family",
@@ -4003,7 +5557,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 121.3 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "bill-gates",
@@ -4074,7 +5670,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 118.8 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "changpeng-zhao",
@@ -4145,7 +5783,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 114.6 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "bernard-arnault-family",
@@ -4216,7 +5896,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 108.8 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "francoise-bettencourt-meyers-family",
@@ -4287,7 +6009,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 102.4 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "thomas-peterffy",
@@ -4358,7 +6122,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 96.4 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "michael-bloomberg",
@@ -4429,7 +6235,49 @@
     "rank_global_as_of_date": "2026-12-27",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 94.9 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires"
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "hinduja-family",
@@ -4496,7 +6344,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "azim-premji",
@@ -4563,7 +6453,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "anil-agarwal",
@@ -4630,7 +6562,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "krishna-chivukula",
@@ -4697,7 +6671,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -4764,7 +6780,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "narayana-murthy",
@@ -4831,7 +6889,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "aditya-khemka-family",
@@ -4898,7 +6998,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "virani-brothers-family",
@@ -4965,7 +7107,49 @@
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "sudhir-samir-mehta",
@@ -5055,7 +7239,49 @@
     "date_of_birth_note": "The published ranking entry combines family wealth; no individual date of birth is asserted.",
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "vikram-lal-family",
@@ -5139,7 +7365,49 @@
       "url": "https://www.forbes.com/profile/vikram-lal/?list=india-billionaires",
       "published_date": "2026-09-30",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "kapil-rahul-bhatia",
@@ -5223,7 +7491,49 @@
     "date_of_birth_note": "The published ranking entry combines family wealth; no individual date of birth is asserted.",
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "inder-jaisinghani-family",
@@ -5305,7 +7615,49 @@
       "url": "https://www.forbes.com/profile/inder-jaisinghani/?list=india-billionaires",
       "published_date": "2026-09-30",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "giancarlo-devasini",
@@ -5385,7 +7737,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "julia-koch-family",
@@ -5460,7 +7854,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-26",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400",
-    "global_wealth_scope_note": "Family-linked estimate for Julia Koch & family; not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Family-linked estimate for Julia Koch & family; not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "zhang-yiming",
@@ -5546,7 +7982,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/zhang-yiming/?naturalID=&source=applenews",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jeff-yass",
@@ -5631,7 +8109,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "charles-koch-family",
@@ -5717,7 +8237,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-26",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/charles-koch/?list=forbes-400",
-    "global_wealth_scope_note": "Family-linked estimate for Charles Koch & family; not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Family-linked estimate for Charles Koch & family; not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "zhong-shanshan",
@@ -5797,7 +8359,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-26",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "tadashi-yanai-family",
@@ -5883,7 +8487,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
-    "global_wealth_scope_note": "Family-linked estimate for Tadashi Yanai & family; not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Family-linked estimate for Tadashi Yanai & family; not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "radhakishan-damani-family",
@@ -5964,7 +8610,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "bajaj-family",
@@ -6037,7 +8725,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed."
+    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "uday-kotak",
@@ -6117,7 +8847,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "murali-divi-family",
@@ -6196,7 +8968,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "kushal-pal-singh",
@@ -6275,7 +9089,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "madhukar-parekh-family",
@@ -6355,7 +9211,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jamshyd-godrej-smita-godrej-crishna",
@@ -6434,7 +9332,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed."
+    "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "ravi-jaipuria",
@@ -6524,7 +9464,49 @@
       "publisher": "Varun Beverages Limited",
       "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "shapoor-mistry-family",
@@ -6604,7 +9586,49 @@
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added."
+    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "pankaj-patel",
@@ -6685,7 +9709,49 @@
       "publisher": "Forbes",
       "url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "eric-schmidt",
@@ -6777,7 +9843,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/eric-schmidt/?list=rtb",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "ken-griffin",
@@ -6866,7 +9974,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/ken-griffin/?list=forbes-400",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "aliko-dangote",
@@ -6956,7 +10106,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/aliko-dangote/?list=rtb/",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "masayoshi-son",
@@ -7045,7 +10237,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/masayoshi-son/?list=japan-billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "li-ka-shing",
@@ -7135,7 +10369,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/li-ka-shing/?list=billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "liang-wenfeng",
@@ -7217,7 +10493,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/liang-wenfeng/",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "dieter-schwarz",
@@ -7300,7 +10618,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "giovanni-ferrero",
@@ -7382,7 +10742,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-26",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/giovanni-ferrero/?list=rtb%2F",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "abigail-johnson",
@@ -7464,7 +10866,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-26",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/abigail-johnson/?list=rtb%2F",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "stephen-schwarzman",
@@ -7545,7 +10989,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/stephen-schwarzman/?ctpv=rtb&list=rtb",
-    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash."
+    "global_wealth_scope_note": "Forbes Real-Time estimate; a third-party estimate, not an audited personal financial statement or liquid cash.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "german-larrea-mota-velasco-family",
@@ -7628,7 +11114,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/german-larrea-mota-velasco/",
-    "global_wealth_scope_note": "Forbes lists Germán Larrea Mota Velasco & family jointly. USD 56.7 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Forbes lists Germán Larrea Mota Velasco & family jointly. USD 56.7 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "jacqueline-mars",
@@ -7719,7 +11247,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/jacqueline-mars/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is largely associated with an estimated one-third stake in the family-owned Mars business; it is not an audited personal financial statement."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is largely associated with an estimated one-third stake in the family-owned Mars business; it is not an audited personal financial statement.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "john-mars",
@@ -7815,7 +11385,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/john-mars/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is largely associated with an estimated one-third stake in the family-owned Mars business; it is not an audited personal financial statement."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is largely associated with an estimated one-third stake in the family-owned Mars business; it is not an audited personal financial statement.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "lukas-walton",
@@ -7914,7 +11526,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/lukas-walton/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The estimate is associated with inherited Walmart-linked holdings and investments; it is not an audited personal financial statement."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The estimate is associated with inherited Walmart-linked holdings and investments; it is not an audited personal financial statement.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "andreas-von-bechtolsheim-family",
@@ -7998,7 +11652,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/andreas-von-bechtolsheim/",
-    "global_wealth_scope_note": "Forbes lists Andreas von Bechtolsheim & family together. USD 45.8 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Forbes lists Andreas von Bechtolsheim & family together. USD 45.8 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "mark-mateschitz",
@@ -8076,7 +11772,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/mark-mateschitz/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is chiefly associated with the inherited 49% stake in Red Bull; it is not an audited personal financial statement."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The reported fortune is chiefly associated with the inherited 49% stake in Red Bull; it is not an audited personal financial statement.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "thomas-frist-jr-family",
@@ -8158,7 +11896,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/thomas-frist-jr/",
-    "global_wealth_scope_note": "Forbes lists Thomas Frist, Jr. & family together. USD 41.4 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Forbes lists Thomas Frist, Jr. & family together. USD 41.4 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "eduardo-saverin",
@@ -8256,7 +12036,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/eduardo-saverin/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The estimate is mainly associated with his Meta Platforms stake and investment interests; it is not an audited personal financial statement."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The estimate is mainly associated with his Meta Platforms stake and investment interests; it is not an audited personal financial statement.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "he-xiangjian-family",
@@ -8338,7 +12160,49 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/he-xiangjian/",
-    "global_wealth_scope_note": "Forbes lists He Xiangjian & family together. USD 40.6 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure."
+    "global_wealth_scope_note": "Forbes lists He Xiangjian & family together. USD 40.6 billion is a combined family-linked estimate, not an individual balance sheet or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   },
   {
     "slug": "ma-huateng",
@@ -8438,6 +12302,48 @@
     "global_net_worth_currency": "USD",
     "global_net_worth_as_of_date": "2026-12-27",
     "global_net_worth_source_url": "https://www.forbes.com/profile/ma-huateng/",
-    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The published amount is a third-party estimate, not an audited personal financial statement or liquid-cash figure."
+    "global_wealth_scope_note": "Forbes Real-Time individual estimate as of 27 December 2026. The published amount is a third-party estimate, not an audited personal financial statement or liquid-cash figure.",
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Not yet researched. Do not infer or invent a person/account match."
+      }
+    ]
   }
 ]
