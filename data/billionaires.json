@@ -12551,7 +12551,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Liang Wenfeng — Forbes Personal Stats"
       },
       {
         "title": "High-Flyer, the AI quant fund behind China's DeepSeek",
@@ -12565,14 +12566,6 @@
         "url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Liang Wenfeng — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/liang-wenfeng/",
-        "published_date": null,
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -12686,7 +12679,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Dieter Schwarz — Forbes Personal Stats"
       },
       {
         "title": "Who We Are — The Companies of Schwarz Group",
@@ -12700,14 +12694,6 @@
         "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Dieter Schwarz — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
-        "published_date": null,
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -12820,7 +12806,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Giovanni Ferrero — Forbes Personal Stats"
       },
       {
         "title": "Leadership Team — Ferrero Group",
@@ -12834,14 +12821,6 @@
         "url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Giovanni Ferrero — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/giovanni-ferrero/?list=rtb%2F",
-        "published_date": "2026-12-26",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -13132,7 +13111,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Stephen Schwarzman — Forbes Personal Stats"
       },
       {
         "title": "Stephen A. Schwarzman — Chairman, CEO & Co-Founder",
@@ -13146,14 +13126,6 @@
         "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Stephen Schwarzman — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/stephen-schwarzman/?ctpv=rtb&list=rtb",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
