@@ -33,19 +33,17 @@ export function isClaimablePerson(profile) {
 export function validateClaimInput(body) {
   const errors = [];
   const claimType = String(body?.claimType || "");
-  const role = String(body?.representativeRole || "").trim().slice(0, 180);
   const officialUrl = httpsUrl(body?.officialUrl);
   const reason = String(body?.claimReason || "").trim().slice(0, 800);
 
-  if (!["self", "representative"].includes(claimType)) errors.push("Select whether you are the person or an authorised representative.");
+  if (claimType !== "self") errors.push("Only the individual named in this published profile can submit a claim.");
   if (!officialUrl) errors.push("Provide an HTTPS page on an official website or public profile that you control.");
-  if (claimType === "representative" && role.length < 3) errors.push("Describe your official role or authorisation.");
-  if (reason.length < 12) errors.push("Explain why you are entitled to manage this profile (at least 12 characters).");
+  if (reason.length < 12) errors.push("Explain why you are the person named in this profile (at least 12 characters).");
   if (/[<>]/.test(reason)) errors.push("The explanation must be plain text, not HTML.");
 
   return {
     errors,
-    value: { claimType, representativeRole: role, officialUrl, claimReason: reason }
+    value: { claimType, officialUrl, claimReason: reason }
   };
 }
 
