@@ -6829,7 +6829,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Changpeng_Zhao_in_2022.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
       "alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
       "credit": "Aevozer via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -6842,8 +6842,16 @@
         "Changpeng Zhao",
         "Changpeng Zhao portrait",
         "Changpeng Zhao RICHLIST profile",
-        "Binance founder speaking at Vietnam NFT Summit 2022"
-      ]
+        "Digital asset exchange and blockchain portrait"
+      ],
+      "local_path": "assets/library/people/changpeng-zhao/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 35074,
+      "sha256": "00fa7d70a22f4e4c1e0bd4700dfa06713ceff6911755361c04b97c29858422b9",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-28T04:03:04.174Z"
     }
   },
   {
