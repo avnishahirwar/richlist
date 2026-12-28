@@ -8612,7 +8612,28 @@
         "reviewed_at": "2026-12-28",
         "notes": "Institutional alumni profile documents the individual and education, but is not a personal website."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://static.pib.gov.in/WriteReadData/userfiles/image/L3P4TVNW.JPG",
+      "original_url": "https://static.pib.gov.in/WriteReadData/userfiles/image/L3P4TVNW.JPG",
+      "alt": "Dr. Krishna Chivukula speaking at the IIT Madras press conference for the Krishna Chivukula Block in August 2024",
+      "credit": "Press Information Bureau, Government of India (PIB)",
+      "license": "PIB Copyright Policy: free reproduction of PIB-owned material; third-party materials excluded",
+      "license_url": "https://www.pib.gov.in/ContentPage.aspx?lang=2&menuid=630&reg=48",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2042275&lang=2&reg=48",
+      "title": "Dr. Krishna Chivukula at IIT Madras, August 2024",
+      "caption": "Portrait photograph of Dr. Krishna Chivukula speaking at the IIT Madras press conference connected with the inauguration of the Krishna Chivukula Block on 6 August 2024.",
+      "keywords": [
+        "Krishna Chivukula",
+        "Dr Krishna Chivukula",
+        "Indo-MIM",
+        "IIT Madras",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "pib_free_reproduction",
+      "transformation_note": "Official PIB-hosted photograph from the linked Government of India press release. PIB's copyright policy permits free reproduction of PIB-owned website material, excludes third-party material and requires prominent source acknowledgement. Resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "kushal-chaitanya-desai",
