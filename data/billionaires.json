@@ -1245,7 +1245,13 @@
         "source_url": "https://www.adani.com/-/media/Project/Adani/downloads/Gautam-Adani-The-Growth-King-India-Today.pdf"
       }
     ],
-    "education": [],
+    "education": [
+      {
+        "qualification": "College education not completed; official biography says he left college at age 16 to pursue business",
+        "institution": "Institution not identified in the official biography",
+        "source_url": "https://connect.adani.com/gsa/"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Adani Exports, the beginning of the Adani Group",
@@ -1826,7 +1832,7 @@
     "position": "Chairperson Emeritus",
     "organization": "JSW Group / O.P. Jindal Group",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1950-03-20",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -1847,7 +1853,13 @@
         "source_url": "https://tollbit.forbes.com/profile/savitri-jindal/"
       }
     ],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Education details differ between two archived Haryana Vidhan Sabha records: House Tenure 11 says F.A. and Prabhakar; House Tenure 12 says Matric and Parbhakar.",
+        "institution": "Tinsukhia, Assam (as recorded in the archived MLA profiles)",
+        "source_url": "https://haryanaassembly.gov.in/mla-details/?id=22791"
+      }
+    ],
     "achievements": [
       {
         "title": "Associated with the leadership of the O.P. Jindal Group",
@@ -1950,21 +1962,40 @@
         "url": "https://www.jswsteel.in/our-leadership",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Haryana Vidhan Sabha MLA Details — Savitri Jindal, House Tenure 12",
+        "publisher": "Haryana Vidhan Sabha",
+        "url": "https://haryanaassembly.gov.in/mla-details/?id=22791",
+        "source_type": "government_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Haryana Vidhan Sabha MLA Details — Savitri Jindal, House Tenure 11",
+        "publisher": "Haryana Vidhan Sabha",
+        "url": "https://haryanaassembly.gov.in/mla-details/?id=21545",
+        "source_type": "government_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Delegation met Savitri Jindal in Hisar on 24 December 2026",
+        "publisher": "Amar Ujala",
+        "url": "https://www.amarujala.com/haryana/jind/the-delegation-met-with-savitri-jindal-jind-news-c-199-1-sroh1006-165923-2026-12-24",
+        "source_type": "current_public_activity_reporting",
+        "published_date": "2026-12-24",
+        "accessed_date": "2026-12-28"
       }
     ],
     "rank_scope": "India",
     "regional_rankings": {},
     "name_hi": "सावित्री जिंदल",
     "summary_hi": "सावित्री जिंदल JSW Group / O.P. Jindal Group से जुड़े व्यवसाय क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson Emeritus के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 76,
-    "reported_age_as_of": "2026-12-27",
-    "reported_age_source": {
-      "title": "Savitri Jindal — Forbes Personal Stats",
-      "publisher": "Forbes",
-      "url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Both archived Haryana Vidhan Sabha MLA records state 20 March 1950. The two records differ in their education fields (House Tenure 11 says F.A. and Prabhakar; House Tenure 12 says Matric and Parbhakar), so the profile preserves that discrepancy rather than choosing one. The older archive contains inconsistent 'Is Not Alive' deactivation text; it is not treated as a reliable death record because a contemporary report dated 24 December 2026 describes a delegation meeting her in Hisar.",
+    "date_of_birth_source": {
+      "title": "Haryana Vidhan Sabha MLA Details — Savitri Jindal, House Tenure 12",
+      "publisher": "Haryana Vidhan Sabha",
+      "url": "https://haryanaassembly.gov.in/mla-details/?id=22791",
       "accessed_date": "2026-12-28"
     },
     "rank_global_2026": 52,
@@ -2414,7 +2445,28 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Early education",
+        "institution": "The Bishop's School, Pune",
+        "source_url": "https://timesofindia.indiatimes.com/city/pune/will-work-for-equitable-health-says-dr-poonawalla/articleshow/89129964.cms"
+      },
+      {
+        "qualification": "Graduated in 1966; degree title not specified in this source",
+        "institution": "Brihan Maharashtra College of Commerce, Pune",
+        "source_url": "https://timesofindia.indiatimes.com/city/pune/will-work-for-equitable-health-says-dr-poonawalla/articleshow/89129964.cms"
+      },
+      {
+        "qualification": "Ph.D. awarded in 1988 for research on improved antitoxin manufacturing technology",
+        "institution": "University of Pune",
+        "source_url": "https://timesofindia.indiatimes.com/city/pune/will-work-for-equitable-health-says-dr-poonawalla/articleshow/89129964.cms"
+      },
+      {
+        "qualification": "Honorary Doctor of Science (honoris causa), conferred 26 June 2019",
+        "institution": "University of Oxford",
+        "source_url": "https://www.seruminstitute.com/news_oxford.php"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Serum Institute of India",
@@ -2521,6 +2573,22 @@
         "publisher": "Cyrus Poonawalla Group",
         "url": "https://www.cyruspoonawallagroup.com/",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Will work for equitable health, says Dr Poonawalla",
+        "publisher": "The Times of India",
+        "url": "https://timesofindia.indiatimes.com/city/pune/will-work-for-equitable-health-says-dr-poonawalla/articleshow/89129964.cms",
+        "source_type": "education_biographical_reporting",
+        "published_date": "2022-01-26",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dr Cyrus Poonawalla receives honorary Doctor of Science degree from Oxford University",
+        "publisher": "Serum Institute of India",
+        "url": "https://www.seruminstitute.com/news_oxford.php",
+        "source_type": "official_institutional_honorary_degree",
+        "published_date": "2019-06-26",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -5178,12 +5246,18 @@
     "position_hi": "Chairman and Chief Executive Officer",
     "organization": "Dell Technologies",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1965-02-23",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Attended first year, then left to run his business; no degree completed",
+        "institution": "The University of Texas at Austin",
+        "source_url": "https://achievement.org/achiever/michael-dell/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [
       {
@@ -5228,10 +5302,11 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Michael Dell — Chairman & CEO",
+        "title": "Michael Dell — official personal biography",
         "publisher": "Dell Technologies",
         "url": "https://www.dell.com/en-us/learn/our-company/lp/who-we-are/michael-dell",
-        "accessed_date": "2026-12-27"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_biography"
       },
       {
         "title": "Michael Dell — Chairman and CEO biography",
@@ -5261,19 +5336,23 @@
         "url": "https://linktr.ee/michaeldell",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Michael S. Dell — biography and education",
+        "publisher": "American Academy of Achievement",
+        "url": "https://achievement.org/achiever/michael-dell/",
+        "source_type": "official_or_institutional_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 61,
-    "reported_age_as_of": "2026-03-10",
-    "reported_age_source": {
-      "title": "Michael Dell — Forbes 2026 World’s Billionaires list age",
-      "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/michael-dell/",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact birth date is stated in the American Academy of Achievement biography. The biography also records first-year attendance at the University of Texas before he left to run the company he founded; no completed degree is claimed.",
+    "date_of_birth_source": {
+      "title": "Michael S. Dell — biography and education",
+      "publisher": "American Academy of Achievement",
+      "url": "https://achievement.org/achiever/michael-dell/",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -5363,12 +5442,23 @@
     "position_hi": "Executive Chairman and Chief Technology Officer",
     "organization": "Oracle Corporation",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1944-08-17",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Attended for two years; left without completing a degree",
+        "institution": "University of Illinois",
+        "source_url": "https://achievement.org/achiever/larry-j-ellison/"
+      },
+      {
+        "qualification": "Attended one semester; left without completing a degree",
+        "institution": "University of Chicago",
+        "source_url": "https://achievement.org/achiever/larry-j-ellison/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Larry Ellison co-founded Oracle and serves as its executive chairman and chief technology officer.",
@@ -5419,19 +5509,23 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Larry J. Ellison — biography and education",
+        "publisher": "American Academy of Achievement",
+        "url": "https://achievement.org/achiever/larry-j-ellison/",
+        "source_type": "official_or_institutional_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 81,
-    "reported_age_as_of": "2026-03-10",
-    "reported_age_source": {
-      "title": "Larry Ellison — Forbes 2026 World’s Billionaires list age",
-      "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/larry-ellison/",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact birth date and education history are stated in the American Academy of Achievement biography. It records attendance at the University of Illinois for two years and at the University of Chicago for one semester; no degree is claimed.",
+    "date_of_birth_source": {
+      "title": "Larry J. Ellison — biography and education",
+      "publisher": "American Academy of Achievement",
+      "url": "https://achievement.org/achiever/larry-j-ellison/",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -6579,16 +6673,21 @@
     "position_hi": "Chair, Gates Foundation; Microsoft Co-Founder",
     "organization": "Gates Foundation; Microsoft",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1955-10-28",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
     "family_members": [],
     "education": [
       {
-        "qualification": "Studied mathematics and computer science; left before completing degree",
-        "institution": "Harvard University",
-        "source_url": "https://en.wikipedia.org/wiki/Bill_Gates"
+        "qualification": "High-school education in Seattle; Harvard Gazette identifies Lakeside School as his Seattle school",
+        "institution": "Lakeside School, Seattle",
+        "source_url": "https://news.harvard.edu/gazette/story/2007/03/bill-gates-to-speak-at-commencement/"
+      },
+      {
+        "qualification": "Attended for a few years and left during junior year without completing a degree",
+        "institution": "Harvard College",
+        "source_url": "https://oversight.house.gov/wp-content/uploads/2026/06/Bill-Gates-Transcript.pdf#page=12"
       }
     ],
     "achievements": [],
@@ -6666,19 +6765,39 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "U.S. House Committee on Science and Technology — 2008 hearing biography of William H. Gates",
+        "publisher": "U.S. Government Publishing Office",
+        "url": "https://www.govinfo.gov/content/pkg/CHRG-110hhrg41066/html/CHRG-110hhrg41066.htm",
+        "source_type": "official_or_institutional_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Transcribed interview of William H. Gates III — 10 June 2026, page 12",
+        "publisher": "U.S. House Committee on Oversight and Government Reform",
+        "url": "https://oversight.house.gov/wp-content/uploads/2026/06/Bill-Gates-Transcript.pdf#page=12",
+        "source_type": "first_person_education_testimony",
+        "published_date": "2026-06-10",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bill Gates to speak at Commencement — Lakeside School and Harvard College background",
+        "publisher": "Harvard Gazette / Harvard News Office",
+        "url": "https://news.harvard.edu/gazette/story/2007/03/bill-gates-to-speak-at-commencement/",
+        "source_type": "institutional_biography",
+        "published_date": "2007-03-22",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 70,
-    "reported_age_as_of": "2026-03-10",
-    "reported_age_source": {
-      "title": "Bill Gates — Forbes 2026 World’s Billionaires list age",
-      "publisher": "Forbes",
-      "url": "https://www.forbes.com/profile/bill-gates/",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact date of birth is stated in the official 2008 U.S. House hearing biography. Education is cross-checked against Harvard Gazette and Bill Gates's own June 2026 testimony to the House Committee on Oversight: he graduated high school in Seattle, attended Harvard College for a few years and did not complete a degree.",
+    "date_of_birth_source": {
+      "title": "U.S. House Committee on Science and Technology — 2008 hearing biography of William H. Gates",
+      "publisher": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-110hhrg41066/html/CHRG-110hhrg41066.htm",
       "accessed_date": "2026-12-28"
     },
     "rank_global_as_of_date": "2026-12-27",
@@ -12432,7 +12551,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Liang Wenfeng — Forbes Personal Stats"
       },
       {
         "title": "High-Flyer, the AI quant fund behind China's DeepSeek",
@@ -12446,14 +12566,6 @@
         "url": "https://en.wikipedia.org/wiki/Liang_Wenfeng",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Liang Wenfeng — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/liang-wenfeng/",
-        "published_date": null,
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -12567,7 +12679,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Dieter Schwarz — Forbes Personal Stats"
       },
       {
         "title": "Who We Are — The Companies of Schwarz Group",
@@ -12581,14 +12694,6 @@
         "url": "https://en.wikipedia.org/wiki/Dieter_Schwarz",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Dieter Schwarz — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
-        "published_date": null,
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -12701,7 +12806,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Giovanni Ferrero — Forbes Personal Stats"
       },
       {
         "title": "Leadership Team — Ferrero Group",
@@ -12715,14 +12821,6 @@
         "url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Giovanni Ferrero — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/giovanni-ferrero/?list=rtb%2F",
-        "published_date": "2026-12-26",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
@@ -12866,17 +12964,13 @@
         "title": "Abigail Johnson — Forbes Personal Stats",
         "publisher": "Forbes",
         "url": "https://tollbit.forbes.com/profile/abigail-johnson/",
-        "source_type": "publisher_reported_age",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Abigail Johnson — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/abigail-johnson/",
+        "source_type": "reported_age",
         "published_date": null,
         "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
+        "evidence_types": [
+          "reported_age",
+          "publisher_reported_age"
+        ]
       }
     ],
     "regional_rankings": {},
@@ -13013,7 +13107,8 @@
         "evidence_types": [
           "global_rank_and_real_time_net_worth",
           "reported_age"
-        ]
+        ],
+        "reported_age_source_title": "Stephen Schwarzman — Forbes Personal Stats"
       },
       {
         "title": "Stephen A. Schwarzman — Chairman, CEO & Co-Founder",
@@ -13027,14 +13122,6 @@
         "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Stephen Schwarzman — Forbes Personal Stats",
-        "publisher": "Forbes",
-        "url": "https://tollbit.forbes.com/profile/stephen-schwarzman/?ctpv=rtb&list=rtb",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-28",
-        "source_type": "reported_age"
       }
     ],
     "regional_rankings": {},
