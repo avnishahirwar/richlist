@@ -6829,29 +6829,21 @@
       }
     ],
     "image": {
-      "url": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
-      "alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
-      "credit": "Smorshedi via Wikimedia Commons",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1a/1b/Changpeng_Zhao_in_2022.jpg",
+      "alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
+      "credit": "Aevozer via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Changpeng_Zhao_(2018).jpg",
-      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Changpeng_Zhao_%282018%29.jpg",
-      "title": "Changpeng Zhao at Consensus 2018",
-      "caption": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Changpeng_Zhao_in_2022.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1a/1b/Changpeng_Zhao_in_2022.jpg",
+      "title": "Changpeng Zhao at Vietnam NFT Summit 2022",
+      "caption": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
       "keywords": [
         "Changpeng Zhao",
         "Changpeng Zhao portrait",
         "Changpeng Zhao RICHLIST profile",
-        "Digital asset exchange and blockchain portrait"
-      ],
-      "local_path": "assets/library/people/changpeng-zhao/portrait.webp",
-      "mime_type": "image/webp",
-      "byte_size": 8830,
-      "sha256": "32b3f35266f156585083e9b80214f11b7a8525bfc0e0d7fa1dce2e88041f0642",
-      "storage": "first_party_static_asset",
-      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
-      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-28T04:01:02.999Z"
+        "Binance founder speaking at Vietnam NFT Summit 2022"
+      ]
     }
   },
   {
