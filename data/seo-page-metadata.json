@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T03:11:10.089Z",
+  "generated_at": "2026-12-28T03:57:15.397Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -171,9 +171,21 @@
         "Walmart family interests; Crystal Bridges Museum of American Art",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp",
+      "image_alt": "Alice Walton in a public portrait in August 2021",
+      "page_images": [
+        {
+          "src": "/assets/library/people/alice-walton/portrait.webp",
+          "alt": "Alice Walton in a public portrait in August 2021",
+          "title": "Alice Walton portrait, August 2021",
+          "keywords": [
+            "Alice Walton",
+            "Alice Walton portrait",
+            "Alice Walton RICHLIST profile",
+            "Retail investments, philanthropy and arts portrait"
+          ]
+        }
+      ]
     },
     "aliko-dangote.html": {
       "language": "en",
@@ -193,9 +205,21 @@
         "Dangote Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp",
+      "image_alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/aliko-dangote/portrait.webp",
+          "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+          "title": "Aliko Dangote at WEF Africa 2011",
+          "keywords": [
+            "Aliko Dangote",
+            "Aliko Dangote portrait",
+            "Aliko Dangote RICHLIST profile",
+            "Manufacturing, cement, food and commodities portrait"
+          ]
+        }
+      ]
     },
     "amancio-ortega.html": {
       "language": "en",
@@ -259,9 +283,21 @@
         "Vedanta Resources",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp",
+      "image_alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+      "page_images": [
+        {
+          "src": "/assets/library/people/anil-agarwal/portrait.webp",
+          "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+          "title": "Anil Agarwal at 2017 FICCI–IIFA Global Business Forum",
+          "keywords": [
+            "Anil Agarwal",
+            "Anil Agarwal portrait",
+            "Anil Agarwal RICHLIST profile",
+            "Metals, mining, oil and gas portrait"
+          ]
+        }
+      ]
     },
     "anil-bansal.html": {
       "language": "en",
@@ -325,9 +361,21 @@
         "Wipro",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp",
+      "image_alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/azim-premji/portrait.webp",
+          "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
+          "title": "Azim H. Premji at WEF India Economic Summit 2008",
+          "keywords": [
+            "Azim Premji",
+            "Azim Premji portrait",
+            "Azim Premji RICHLIST profile",
+            "Information technology and business services portrait"
+          ]
+        }
+      ]
     },
     "bajaj-family.html": {
       "language": "en",
@@ -353,7 +401,7 @@
     },
     "bernard-arnault-family.html": {
       "language": "en",
-      "title": "Bernard Arnault & family Profile & Business | RICHLIST",
+      "title": "Bernard Arnault & family Profile, Age & Business | RICHLIST",
       "description": "Forbes lists Bernard Arnault and family with a combined estimate. LVMH identifies Bernard Arnault as its chairman and chief executive officer. Forbes…",
       "canonical": "https://richlist.pages.dev/bernard-arnault-family",
       "robots": "index,follow",
@@ -413,13 +461,25 @@
         "Gates Foundation; Microsoft",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp",
+      "image_alt": "Bill Gates in a 2015 portrait by DFID",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bill-gates/portrait.webp",
+          "alt": "Bill Gates in a 2015 portrait by DFID",
+          "title": "Bill Gates in June 2015",
+          "keywords": [
+            "Bill Gates",
+            "Bill Gates portrait",
+            "Bill Gates RICHLIST profile",
+            "Software, technology and philanthropy portrait"
+          ]
+        }
+      ]
     },
     "carlos-slim-helu-family.html": {
       "language": "en",
-      "title": "Carlos Slim Helu & family Profile & Business | RICHLIST",
+      "title": "Carlos Slim Helu & family Profile, Age & Business | RICHLIST",
       "description": "Forbes lists Carlos Slim Helu and family with a combined estimate; the published amount is family-linked wealth, not a separate personal valuation.…",
       "canonical": "https://richlist.pages.dev/carlos-slim-helu-family",
       "robots": "index,follow",
@@ -817,7 +877,7 @@
     },
     "francoise-bettencourt-meyers-family.html": {
       "language": "en",
-      "title": "Françoise Bettencourt Meyers & family Profile & Business | RICHLIST",
+      "title": "Françoise Bettencourt Meyers & family Profile, Age & Business | RICHLIST",
       "description": "Forbes lists Françoise Bettencourt Meyers and family with combined wealth; L'Oréal's ownership disclosure identifies the family's shareholding. Forbes…",
       "canonical": "https://richlist.pages.dev/francoise-bettencourt-meyers-family",
       "robots": "index,follow",
@@ -1043,9 +1103,21 @@
         "ऐलिस वॉल्टन की प्रोफ़ाइल",
         "Walmart family interests; Crystal Bridges Museum of American Art"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp",
+      "image_alt": "Alice Walton in a public portrait in August 2021",
+      "page_images": [
+        {
+          "src": "/assets/library/people/alice-walton/portrait.webp",
+          "alt": "Alice Walton in a public portrait in August 2021",
+          "title": "Alice Walton portrait, August 2021",
+          "keywords": [
+            "Alice Walton",
+            "Alice Walton portrait",
+            "Alice Walton RICHLIST profile",
+            "Retail investments, philanthropy and arts portrait"
+          ]
+        }
+      ]
     },
     "hi/aliko-dangote.html": {
       "language": "hi",
@@ -1065,9 +1137,21 @@
         "अलीको डांगोटे की प्रोफ़ाइल",
         "Dangote Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp",
+      "image_alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/aliko-dangote/portrait.webp",
+          "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
+          "title": "Aliko Dangote at WEF Africa 2011",
+          "keywords": [
+            "Aliko Dangote",
+            "Aliko Dangote portrait",
+            "Aliko Dangote RICHLIST profile",
+            "Manufacturing, cement, food and commodities portrait"
+          ]
+        }
+      ]
     },
     "hi/amancio-ortega.html": {
       "language": "hi",
@@ -1131,9 +1215,21 @@
         "अनिल अग्रवाल की प्रोफ़ाइल",
         "Vedanta Resources"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp",
+      "image_alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+      "page_images": [
+        {
+          "src": "/assets/library/people/anil-agarwal/portrait.webp",
+          "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
+          "title": "Anil Agarwal at 2017 FICCI–IIFA Global Business Forum",
+          "keywords": [
+            "Anil Agarwal",
+            "Anil Agarwal portrait",
+            "Anil Agarwal RICHLIST profile",
+            "Metals, mining, oil and gas portrait"
+          ]
+        }
+      ]
     },
     "hi/anil-bansal.html": {
       "language": "hi",
@@ -1197,9 +1293,21 @@
         "अज़ीम प्रेमजी की प्रोफ़ाइल",
         "Wipro"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp",
+      "image_alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/azim-premji/portrait.webp",
+          "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
+          "title": "Azim H. Premji at WEF India Economic Summit 2008",
+          "keywords": [
+            "Azim Premji",
+            "Azim Premji portrait",
+            "Azim Premji RICHLIST profile",
+            "Information technology and business services portrait"
+          ]
+        }
+      ]
     },
     "hi/bajaj-family.html": {
       "language": "hi",
@@ -1225,7 +1333,7 @@
     },
     "hi/bernard-arnault-family.html": {
       "language": "hi",
-      "title": "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "बर्नार्ड अर्नो एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Forbes ने Bernard Arnault एवं परिवार की संयुक्त संपत्ति दर्ज की है। LVMH के अनुसार Bernard Arnault इसके चेयरमैन एवं CEO हैं। Forbes के 27 दिसंबर 2026 के…",
       "canonical": "https://richlist.pages.dev/hi/bernard-arnault-family",
       "robots": "index,follow",
@@ -1285,13 +1393,25 @@
         "बिल गेट्स की प्रोफ़ाइल",
         "Gates Foundation; Microsoft"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp",
+      "image_alt": "Bill Gates in a 2015 portrait by DFID",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bill-gates/portrait.webp",
+          "alt": "Bill Gates in a 2015 portrait by DFID",
+          "title": "Bill Gates in June 2015",
+          "keywords": [
+            "Bill Gates",
+            "Bill Gates portrait",
+            "Bill Gates RICHLIST profile",
+            "Software, technology and philanthropy portrait"
+          ]
+        }
+      ]
     },
     "hi/carlos-slim-helu-family.html": {
       "language": "hi",
-      "title": "कार्लोस स्लिम हेलू एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "कार्लोस स्लिम हेलू एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Forbes ने Carlos Slim Helu एवं परिवार की संयुक्त अनुमानित संपत्ति दर्ज की है; इसे किसी एक व्यक्ति की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27…",
       "canonical": "https://richlist.pages.dev/hi/carlos-slim-helu-family",
       "robots": "index,follow",
@@ -1645,7 +1765,7 @@
     },
     "hi/francoise-bettencourt-meyers-family.html": {
       "language": "hi",
-      "title": "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "फ्रांस्वा बेटेनकोर्ट मायर्स एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Forbes ने Françoise Bettencourt Meyers एवं परिवार की संयुक्त संपत्ति दर्ज की है; L'Oréal के स्वामित्व दस्तावेज़ परिवार की हिस्सेदारी बताते हैं। Forbes के…",
       "canonical": "https://richlist.pages.dev/hi/francoise-bettencourt-meyers-family",
       "robots": "index,follow",
@@ -2015,13 +2135,25 @@
         "जेंसन हुआंग की प्रोफ़ाइल",
         "NVIDIA"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp",
+      "image_alt": "Jensen Huang at GTC Japan in October 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jensen-huang/portrait.webp",
+          "alt": "Jensen Huang at GTC Japan in October 2016",
+          "title": "Jensen Huang at GTC Japan 2016",
+          "keywords": [
+            "Jensen Huang",
+            "Jensen Huang portrait",
+            "Jensen Huang RICHLIST profile",
+            "Semiconductors, accelerated computing and AI portrait"
+          ]
+        }
+      ]
     },
     "hi/jim-walton-family.html": {
       "language": "hi",
-      "title": "जिम वॉल्टन एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "जिम वॉल्टन एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Forbes ने Jim Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; यह परिवार की संपत्ति है, केवल Jim Walton की व्यक्तिगत संपत्ति नहीं। Forbes के 27 दिसंबर…",
       "canonical": "https://richlist.pages.dev/hi/jim-walton-family",
       "robots": "index,follow",
@@ -2065,7 +2197,7 @@
     },
     "hi/julia-koch-family.html": {
       "language": "hi",
-      "title": "जूलिया कोच एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "जूलिया कोच एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Julia Koch और उनके बच्चों को Koch, Inc. में 42% हिस्सेदारी विरासत में मिली। Forbes ने संयुक्त पारिवारिक संपत्ति को #23 और USD 84.6 बिलियन बताया।",
       "canonical": "https://richlist.pages.dev/hi/julia-koch-family",
       "robots": "index,follow",
@@ -2315,9 +2447,21 @@
         "लैरी एलिसन की प्रोफ़ाइल",
         "Oracle Corporation"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp",
+      "image_alt": "Larry Ellison speaking at a public event in 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/larry-ellison/portrait.webp",
+          "alt": "Larry Ellison speaking at a public event in 2016",
+          "title": "Larry Ellison in 2016",
+          "keywords": [
+            "Larry Ellison",
+            "Larry Ellison portrait",
+            "Larry Ellison RICHLIST profile",
+            "Enterprise software and cloud technology portrait"
+          ]
+        }
+      ]
     },
     "hi/larry-page.html": {
       "language": "hi",
@@ -2393,9 +2537,21 @@
         "ली का-शिंग की प्रोफ़ाइल",
         "CK Asset Holdings; CK Hutchison Holdings"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp",
+      "image_alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
+      "page_images": [
+        {
+          "src": "/assets/library/people/li-ka-shing/portrait.webp",
+          "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
+          "title": "Li Ka-shing at Stanford EdTech 2010",
+          "keywords": [
+            "Li Ka-shing",
+            "Li Ka-shing portrait",
+            "Li Ka-shing RICHLIST profile",
+            "Diversified businesses, property, infrastructure and investments portrait"
+          ]
+        }
+      ]
     },
     "hi/liang-wenfeng.html": {
       "language": "hi",
@@ -2581,9 +2737,21 @@
         "मासायोशी सोन की प्रोफ़ाइल",
         "SoftBank Group Corp."
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp",
+      "image_alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/masayoshi-son/portrait.webp",
+          "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+          "title": "Masayoshi Son at SoftBank Mobile Summit 2008",
+          "keywords": [
+            "Masayoshi Son",
+            "Masayoshi Son portrait",
+            "Masayoshi Son RICHLIST profile",
+            "Telecommunications, technology and investments portrait"
+          ]
+        }
+      ]
     },
     "hi/michael-bloomberg.html": {
       "language": "hi",
@@ -2625,9 +2793,21 @@
         "माइकल डेल की प्रोफ़ाइल",
         "Dell Technologies"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp",
+      "image_alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/michael-dell/portrait.webp",
+          "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
+          "title": "Michael Dell at Oracle OpenWorld 2011",
+          "keywords": [
+            "Michael Dell",
+            "Michael Dell portrait",
+            "Michael Dell RICHLIST profile",
+            "Technology and IT infrastructure portrait"
+          ]
+        }
+      ]
     },
     "hi/mukesh-ambani.html": {
       "language": "hi",
@@ -2797,7 +2977,7 @@
     },
     "hi/rob-walton-family.html": {
       "language": "hi",
-      "title": "रॉब वॉल्टन एवं परिवार की प्रोफ़ाइल और कारोबार | RICHLIST हिन्दी",
+      "title": "रॉब वॉल्टन एवं परिवार की प्रोफ़ाइल, उम्र और कारोबार | RICHLIST हिन्दी",
       "description": "Forbes ने Rob Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; इसे केवल Rob Walton की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27 दिसंबर 2026 के…",
       "canonical": "https://richlist.pages.dev/hi/rob-walton-family",
       "robots": "index,follow",
@@ -2981,9 +3161,21 @@
         "स्टीव बाल्मर की प्रोफ़ाइल",
         "LA Clippers; Microsoft"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp",
+      "image_alt": "Steve Ballmer in a public portrait in April 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/steve-ballmer/portrait.webp",
+          "alt": "Steve Ballmer in a public portrait in April 2008",
+          "title": "Steve Ballmer in 2008",
+          "keywords": [
+            "Steve Ballmer",
+            "Steve Ballmer portrait",
+            "Steve Ballmer RICHLIST profile",
+            "Technology, software and sports portrait"
+          ]
+        }
+      ]
     },
     "hi/sudhir-agarwal.html": {
       "language": "hi",
@@ -3754,13 +3946,25 @@
         "NVIDIA",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp",
+      "image_alt": "Jensen Huang at GTC Japan in October 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jensen-huang/portrait.webp",
+          "alt": "Jensen Huang at GTC Japan in October 2016",
+          "title": "Jensen Huang at GTC Japan 2016",
+          "keywords": [
+            "Jensen Huang",
+            "Jensen Huang portrait",
+            "Jensen Huang RICHLIST profile",
+            "Semiconductors, accelerated computing and AI portrait"
+          ]
+        }
+      ]
     },
     "jim-walton-family.html": {
       "language": "en",
-      "title": "Jim Walton & family Profile & Business | RICHLIST",
+      "title": "Jim Walton & family Profile, Age & Business | RICHLIST",
       "description": "Forbes lists Jim Walton and family with combined wealth; the published value refers to family-linked holdings, not a standalone personal valuation.…",
       "canonical": "https://richlist.pages.dev/jim-walton-family",
       "robots": "index,follow",
@@ -3804,7 +4008,7 @@
     },
     "julia-koch-family.html": {
       "language": "en",
-      "title": "Julia Koch & family Profile & Business | RICHLIST",
+      "title": "Julia Koch & family Profile, Age & Business | RICHLIST",
       "description": "Julia Koch & family inherited a reported 42% stake in Koch, Inc. Forbes ranks the combined family fortune #23 at USD 84.6 billion.",
       "canonical": "https://richlist.pages.dev/julia-koch-family",
       "robots": "index,follow",
@@ -4054,9 +4258,21 @@
         "Oracle Corporation",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp",
+      "image_alt": "Larry Ellison speaking at a public event in 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/larry-ellison/portrait.webp",
+          "alt": "Larry Ellison speaking at a public event in 2016",
+          "title": "Larry Ellison in 2016",
+          "keywords": [
+            "Larry Ellison",
+            "Larry Ellison portrait",
+            "Larry Ellison RICHLIST profile",
+            "Enterprise software and cloud technology portrait"
+          ]
+        }
+      ]
     },
     "larry-page.html": {
       "language": "en",
@@ -4132,9 +4348,21 @@
         "CK Asset Holdings; CK Hutchison Holdings",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp",
+      "image_alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
+      "page_images": [
+        {
+          "src": "/assets/library/people/li-ka-shing/portrait.webp",
+          "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
+          "title": "Li Ka-shing at Stanford EdTech 2010",
+          "keywords": [
+            "Li Ka-shing",
+            "Li Ka-shing portrait",
+            "Li Ka-shing RICHLIST profile",
+            "Diversified businesses, property, infrastructure and investments portrait"
+          ]
+        }
+      ]
     },
     "liang-wenfeng.html": {
       "language": "en",
@@ -4320,9 +4548,21 @@
         "SoftBank Group Corp.",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp",
+      "image_alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/masayoshi-son/portrait.webp",
+          "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
+          "title": "Masayoshi Son at SoftBank Mobile Summit 2008",
+          "keywords": [
+            "Masayoshi Son",
+            "Masayoshi Son portrait",
+            "Masayoshi Son RICHLIST profile",
+            "Telecommunications, technology and investments portrait"
+          ]
+        }
+      ]
     },
     "membership.html": {
       "language": "en",
@@ -4408,9 +4648,21 @@
         "Dell Technologies",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp",
+      "image_alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/michael-dell/portrait.webp",
+          "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
+          "title": "Michael Dell at Oracle OpenWorld 2011",
+          "keywords": [
+            "Michael Dell",
+            "Michael Dell portrait",
+            "Michael Dell RICHLIST profile",
+            "Technology and IT infrastructure portrait"
+          ]
+        }
+      ]
     },
     "mukesh-ambani.html": {
       "language": "en",
@@ -4690,7 +4942,7 @@
     },
     "rob-walton-family.html": {
       "language": "en",
-      "title": "Rob Walton & family Profile & Business | RICHLIST",
+      "title": "Rob Walton & family Profile, Age & Business | RICHLIST",
       "description": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone. Forbes ranked this profile #9 on its 27…",
       "canonical": "https://richlist.pages.dev/rob-walton-family",
       "robots": "index,follow",
@@ -4874,9 +5126,21 @@
         "LA Clippers; Microsoft",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp",
+      "image_alt": "Steve Ballmer in a public portrait in April 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/steve-ballmer/portrait.webp",
+          "alt": "Steve Ballmer in a public portrait in April 2008",
+          "title": "Steve Ballmer in 2008",
+          "keywords": [
+            "Steve Ballmer",
+            "Steve Ballmer portrait",
+            "Steve Ballmer RICHLIST profile",
+            "Technology, software and sports portrait"
+          ]
+        }
+      ]
     },
     "sudhir-agarwal.html": {
       "language": "en",

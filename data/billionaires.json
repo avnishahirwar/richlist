@@ -5248,7 +5248,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Michael_Dell_%286211618173%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp",
       "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
       "credit": "Oracle PR / Hartmann Studios via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -5261,8 +5261,16 @@
         "Michael Dell",
         "Michael Dell portrait",
         "Michael Dell RICHLIST profile",
-        "Enterprise computing and technology leadership portrait"
-      ]
+        "Technology and IT infrastructure portrait"
+      ],
+      "local_path": "assets/library/people/michael-dell/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 9964,
+      "sha256": "7c5de4faae822fc0a758433978a7bab3ea9b8138515f19002dab7141c0b45ecc",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:12.442Z"
     }
   },
   {
@@ -5398,7 +5406,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/47/Larry_Ellison_2016.png",
+      "url": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp",
       "alt": "Larry Ellison speaking at a public event in 2016",
       "credit": "Oracle PR / Hartmann Studios via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -5411,8 +5419,16 @@
         "Larry Ellison",
         "Larry Ellison portrait",
         "Larry Ellison RICHLIST profile",
-        "Oracle leadership portrait"
-      ]
+        "Enterprise software and cloud technology portrait"
+      ],
+      "local_path": "assets/library/people/larry-ellison/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 30578,
+      "sha256": "67281c651f6ceb31d3f17a2346997a916c428c5dc340ab3d800285098962b482",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:12.702Z"
     }
   },
   {
@@ -5554,7 +5570,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Steve_Ballmer.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp",
       "alt": "Steve Ballmer in a public portrait in April 2008",
       "credit": "Luc Van Braekel via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -5567,8 +5583,16 @@
         "Steve Ballmer",
         "Steve Ballmer portrait",
         "Steve Ballmer RICHLIST profile",
-        "Microsoft leadership portrait"
-      ]
+        "Technology, software and sports portrait"
+      ],
+      "local_path": "assets/library/people/steve-ballmer/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 15724,
+      "sha256": "a9e309b52e9aaea8af7baacebbe10432ddd230d2f161d99c080eab02252eeb5c",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:12.858Z"
     }
   },
   {
@@ -6129,7 +6153,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Alice_Walton_portrait_%28cropped%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp",
       "alt": "Alice Walton in a public portrait in August 2021",
       "credit": "Stephen Ironside via Wikimedia Commons",
       "license": "Creative Commons Attribution 4.0 International",
@@ -6142,8 +6166,16 @@
         "Alice Walton",
         "Alice Walton portrait",
         "Alice Walton RICHLIST profile",
-        "Business and philanthropy portrait"
-      ]
+        "Retail investments, philanthropy and arts portrait"
+      ],
+      "local_path": "assets/library/people/alice-walton/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 30930,
+      "sha256": "d5c450539cd7aedf698fd327aca0c02145207d0acb85d5a9afcc973490d2301f",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 4.0 International",
+      "materialized_at": "2026-12-28T03:57:13.000Z"
     }
   },
   {
@@ -6297,7 +6329,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Jensen_Huang_at_GTC_Japan_20161005.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp",
       "alt": "Jensen Huang at GTC Japan in October 2016",
       "credit": "Masaru Kamikura / NVIDIA Taiwan via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -6310,8 +6342,16 @@
         "Jensen Huang",
         "Jensen Huang portrait",
         "Jensen Huang RICHLIST profile",
-        "NVIDIA technology leader portrait"
-      ]
+        "Semiconductors, accelerated computing and AI portrait"
+      ],
+      "local_path": "assets/library/people/jensen-huang/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 52004,
+      "sha256": "5d736a7dacd7b198553d772177ab9f4df6aeb49cb28d1c25a95015c5a1832670",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:13.127Z"
     }
   },
   {
@@ -6625,7 +6665,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Bill_Gates_June_2015.png",
+      "url": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp",
       "alt": "Bill Gates in a 2015 portrait by DFID",
       "credit": "DFID - UK Department for International Development / Simon Davis via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -6638,8 +6678,16 @@
         "Bill Gates",
         "Bill Gates portrait",
         "Bill Gates RICHLIST profile",
-        "Microsoft and philanthropy leadership portrait"
-      ]
+        "Software, technology and philanthropy portrait"
+      ],
+      "local_path": "assets/library/people/bill-gates/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 38882,
+      "sha256": "6f87b17569f08f775e43669b23773a146a1ecf1f6680271e939292187280f52a",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:13.350Z"
     }
   },
   {
@@ -7632,7 +7680,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Azimpremji.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp",
       "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
       "credit": "World Economic Forum / Dana Smillie via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
@@ -7645,8 +7693,16 @@
         "Azim Premji",
         "Azim Premji portrait",
         "Azim Premji RICHLIST profile",
-        "Wipro business leader portrait"
-      ]
+        "Information technology and business services portrait"
+      ],
+      "local_path": "assets/library/people/azim-premji/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 20346,
+      "sha256": "f841526b3905dadbeb8f800919d2ccc4508c7508b5d41a40b52dce3f3c70eee6",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:13.480Z"
     }
   },
   {
@@ -7807,7 +7863,7 @@
     "reported_age_as_of": null,
     "reported_age_source": null,
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Anil_Agarwal_at_2017_FICCI_-_IIFA_Global_Business_Forum_02.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp",
       "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
       "credit": "Bluerasberry via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -7820,8 +7876,16 @@
         "Anil Agarwal",
         "Anil Agarwal portrait",
         "Anil Agarwal RICHLIST profile",
-        "Vedanta business leader portrait"
-      ]
+        "Metals, mining, oil and gas portrait"
+      ],
+      "local_path": "assets/library/people/anil-agarwal/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 24988,
+      "sha256": "45d83403b6bd22f770ccf4d349021bea91b56dcb9f29342cc56cce9db34f8251",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-28T03:57:14.087Z"
     }
   },
   {
@@ -11806,7 +11870,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Aliko_Dangote.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp",
       "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
       "credit": "World Economic Forum / Matthew Jordaan via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
@@ -11819,8 +11883,16 @@
         "Aliko Dangote",
         "Aliko Dangote portrait",
         "Aliko Dangote RICHLIST profile",
-        "Dangote Group business leader portrait"
-      ]
+        "Manufacturing, cement, food and commodities portrait"
+      ],
+      "local_path": "assets/library/people/aliko-dangote/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 38738,
+      "sha256": "6ad12df7ffc1894be7a735da82a7bcd850ab33cd34ac777acd3ab799fde6a6f7",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:14.259Z"
     }
   },
   {
@@ -11967,7 +12039,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Masayoshi_Son.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp",
       "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
       "credit": "nobihaya via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -11980,8 +12052,16 @@
         "Masayoshi Son",
         "Masayoshi Son portrait",
         "Masayoshi Son RICHLIST profile",
-        "SoftBank business leader portrait"
-      ]
+        "Telecommunications, technology and investments portrait"
+      ],
+      "local_path": "assets/library/people/masayoshi-son/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 11944,
+      "sha256": "6f08f115e89e527d85b0ddf959e827513efe5d89c3d72af347945e6c402ceed8",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:14.589Z"
     }
   },
   {
@@ -12136,7 +12216,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Li_Ka_Shing.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp",
       "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
       "credit": "EdTech Stanford University School of Medicine via Wikimedia Commons",
       "license": "Creative Commons Attribution 2.0 Generic",
@@ -12149,8 +12229,16 @@
         "Li Ka-shing",
         "Li Ka-shing portrait",
         "Li Ka-shing RICHLIST profile",
-        "Hong Kong business leader portrait"
-      ]
+        "Diversified businesses, property, infrastructure and investments portrait"
+      ],
+      "local_path": "assets/library/people/li-ka-shing/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 32926,
+      "sha256": "a80328439534dfd5c151890dded33b65a7be480efea300bb170f7401d9fab371",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution 2.0 Generic",
+      "materialized_at": "2026-12-28T03:57:14.876Z"
     }
   },
   {
