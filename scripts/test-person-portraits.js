@@ -6,6 +6,10 @@ import { createHash } from "node:crypto";
 const root=process.cwd();
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
 const people=JSON.parse(read("data/billionaires.json"));
+const materializer=read("scripts/materialize-portraits.js");
+assert.ok(materializer.includes("const maxAttempts = 5"),"Portrait importer must retry transient download failures.");
+assert.ok(materializer.includes('response.headers.get("retry-after")'),"Portrait importer must honour Retry-After headers.");
+assert.ok(materializer.includes("[429, 500, 502, 503, 504]"),"Portrait importer must retry common rate-limit and transient server responses.");
 const withPortraits=people.filter(person=>person.image?.url);
 
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
