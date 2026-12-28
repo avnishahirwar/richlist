@@ -110,7 +110,7 @@ export async function onRequestPost({ request, env }) {
       const reason = ("Verified profile manager suggestion: " + edit.change_reason + " | " + reviewNote).slice(0, 500);
       await access.db.batch([
         access.db.prepare(
-          "INSERT INTO intel_editor_drafts (draft_id,record_type,record_key,base_release_id,base_payload_sha256,payload_json,change_reason,status,created_by,created_at,updated_at) VALUES (?,'person',?,?,?,?,?,?,'draft',?,?,?)"
+          "INSERT INTO intel_editor_drafts (draft_id,record_type,record_key,base_release_id,base_payload_sha256,payload_json,change_reason,status,created_by,created_at,updated_at) VALUES (?,'person',?,?,?,?,?,'draft',?,?,?)"
         ).bind(draftId,edit.person_slug,release.release_id,baseHash,payloadJson,reason,edit.requester_email,now,now),
         access.db.prepare(
           "INSERT INTO intel_editor_revisions (revision_id,draft_id,action,before_json,after_json,reason,actor_email,created_at) VALUES (?,?,?, ?,?,?,?,?)"
