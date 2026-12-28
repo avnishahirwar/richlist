@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profile claims review — RICHLIST Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="./assets/favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>ADMINISTRATION</small></span></a>
+  <a class="text-link" href="./admin.html">← Editorial admin</a>
+</header>
+<main class="directory-section claim-admin-page">
+  <div class="eyebrow">IDENTITY & AUTHORITY REVIEW</div>
+  <h1 class="membership-title">Profile claims <span class="gold">& corrections.</span></h1>
+  <div id="claim-admin-status" class="membership-message" role="status">Checking admin access…</div>
+  <div class="claim-admin-toolbar">
+    <label>Claim status
+      <select id="admin-claim-filter">
+        <option value="pending_verification">Pending verification</option>
+        <option value="verified">Verified</option>
+        <option value="rejected">Rejected</option>
+        <option value="revoked">Revoked</option>
+        <option value="all">All claims</option>
+      </select>
+    </label>
+    <button id="refresh-claims" class="button button-outline" type="button">Refresh claims</button>
+  </div>
+  <section class="claim-admin-section">
+    <h2>Person / representative claims</h2>
+    <div id="admin-claim-list" class="claim-admin-list" aria-live="polite">Loading claims…</div>
+  </section>
+  <div class="claim-admin-toolbar">
+    <label>Edit status
+      <select id="admin-edit-filter">
+        <option value="pending">Pending editorial triage</option>
+        <option value="sent_to_editorial">Sent to editorial</option>
+        <option value="rejected">Rejected</option>
+        <option value="all">All requests</option>
+      </select>
+    </label>
+    <button id="refresh-edits" class="button button-outline" type="button">Refresh changes</button>
+  </div>
+  <section class="claim-admin-section">
+    <h2>Suggested profile changes</h2>
+    <div id="admin-edit-list" class="claim-admin-list" aria-live="polite">Loading changes…</div>
+  </section>
+  <p class="profile-meta">Admin API access is checked server-side against the RICHLIST admin allowlist. Verification means identity or authority to manage the profile was checked; it does not certify net worth, ranking or ownership. Forwarded edits remain unpublished in the normal editorial draft workflow.</p>
+</main>
+<footer class="site-footer"><a href="./">RICHLIST home</a><div class="footer-links"><a href="./editorial-policy.html">Editorial policy</a><a href="./privacy.html">Privacy</a></div></footer>
+<script src="./assets/profile-claims-admin.js" defer></script>
+</body>
+</html>
