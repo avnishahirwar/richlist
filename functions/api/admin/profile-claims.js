@@ -64,9 +64,24 @@ export async function onRequestPost({ request, env }) {
 
   const nextStatus = action === "verify" ? "verified" : action === "reject" ? "rejected" : "revoked";
   try {
-    await env.RICHDB.prepare(
-      "UPDATE profile_claims SET status=?,verified_at=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE claim_id=?"
-    ).bind(nextStatus, action === "verify" ? now : null, access.user.email, now, reviewNote, now, claimId).run();
+    const auditAction = action === "verify" ? "claim_verified" : action === "reject" ? "claim_rejected" : "claim_revoked";
+    const auditSummary = "Reviewer set profile claim status to " + nextStatus + ".";
+    const auditMetadata = JSON.stringify({claimType:claim.claim_type,reviewNote});
+    const [update,audit] = await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "UPDATE profile_claims SET status=?,verified_at=?,reviewed_by=?,reviewed_at=?,review_note=?,updated_at=? WHERE claim_id=? AND status=?"
+      ).bind(nextStatus, action === "verify" ? now : null, access.user.email, now, reviewNote, now, claimId, claim.status),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "SELECT ?,?,?,'reviewer',?,?,?,?,? WHERE EXISTS " +
+        "(SELECT 1 FROM profile_claims WHERE claim_id=? AND status=? AND reviewed_by=? AND reviewed_at=?)"
+      ).bind(
+        crypto.randomUUID(),claimId,access.user.id,auditAction,claim.person_slug,auditSummary,auditMetadata,now,
+        claimId,nextStatus,access.user.email,now
+      )
+    ]);
+    if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The claim changed during review. Refresh the queue." },409);
+    if (!Number(audit.meta?.changes || 0)) return adminResponse({ error: "Claim state was saved but its append-only audit event was not written. Stop further reviews and inspect RICHDB." },503);
 
     let auditLogged = false;
     try {
