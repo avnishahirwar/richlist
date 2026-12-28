@@ -13,7 +13,7 @@ export async function onRequestGet({ request, env }) {
 
   try {
     const result = await env.RICHDB.prepare(
-      "SELECT claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,representative_role,official_url,claim_reason,status,submitted_at,updated_at,expires_at,verified_at,reviewed_by,reviewed_at,review_note " +
+      "SELECT claim_id,person_slug,person_name,claimant_user_id,claimant_email,claimant_name,claim_type,official_url,claim_reason,status,submitted_at,updated_at,expires_at,verified_at,reviewed_by,reviewed_at,review_note " +
       "FROM profile_claims " + (status === "all" ? "" : "WHERE status=? ") +
       "ORDER BY submitted_at DESC LIMIT 200"
     ).bind(...(status === "all" ? [] : [status])).all();
