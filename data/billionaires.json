@@ -11838,7 +11838,27 @@
     ],
     "family_members": [],
     "social_profiles": [],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Secretary_Clinton_Meets_With_Business_Leaders_in_Mumbai_%283730888811%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Secretary_Clinton_Meets_With_Business_Leaders_in_Mumbai_%283730888811%29.jpg",
+      "alt": "Jamshyd N. Godrej at a 2009 Mumbai meeting of Indian business leaders with U.S. Secretary of State Hillary Rodham Clinton",
+      "credit": "U.S. Department of State / Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Secretary_Clinton_Meets_With_Business_Leaders_in_Mumbai_(3730888811).jpg",
+      "title": "Jamshyd N. Godrej at a Mumbai business-leaders meeting, 2009",
+      "caption": "Group photograph taken in Mumbai on 18 July 2009. Jamshyd N. Godrej is identified as the person at the far left in the Commons description. This image depicts Jamshyd only, not Smita Godrej or Smita Godrej Crishna.",
+      "keywords": [
+        "Jamshyd Godrej",
+        "Jamshyd N. Godrej",
+        "Jamshyd Godrej profile",
+        "Godrej family",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original U.S. Department of State photograph released as a U.S. Government work in the public domain; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    },
     "net_worth_history": [],
     "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
     "public_reference_sources": [
