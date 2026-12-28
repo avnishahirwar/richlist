@@ -48,6 +48,7 @@
     });
     if (panelId === "overview-panel") loadOverview();
     if (panelId === "events-panel") loadEvents();
+    if (panelId === "claims-panel") loadProfileClaims();
     if (panelId === "drafts-panel") loadDrafts();
     if (panelId === "assets-panel") loadAssets();
     if (panelId === "audit-panel") loadAudit();
@@ -521,6 +522,144 @@
     byId("event-save-status").textContent = "Editing " + event.event_id + ". Saving creates a new audit entry.";
   }
 
+  function appendClaimActionButton(host, label, onClick, variant = "button-outline") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button " + variant;
+    button.textContent = label;
+    button.addEventListener("click", onClick);
+    host.append(button);
+    return button;
+  }
+
+  async function loadProfileClaims() {
+    const host = byId("claim-review-list");
+    if (!host) return;
+    host.textContent = "Loading profile claim queue…";
+    try {
+      const result = await api("/api/admin/profile-claims");
+      host.replaceChildren();
+      const claims = result.claims || [];
+      const suggestions = result.suggestions || [];
+      if (!claims.length && !suggestions.length) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No pending person claims or correction suggestions.";
+        host.append(empty);
+        return;
+      }
+
+      if (claims.length) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Identity verification requests (" + claims.length + ")";
+        host.append(heading);
+      }
+      claims.forEach(claim => {
+        const row = document.createElement("div");
+        row.className = "admin-draft-row";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = claim.person_slug + " · " + (claim.claimant_name || claim.claimant_email || "Account holder");
+        const meta = document.createElement("small");
+        meta.textContent = claim.proof_method.replace(/_/g," ") + " · " + claim.claimant_email + " · submitted " + new Date(Number(claim.created_at)*1000).toLocaleString();
+        const code = document.createElement("small");
+        code.textContent = "Code to check: " + claim.challenge_code;
+        const proof = document.createElement("a");
+        proof.className = "text-link";
+        proof.href = claim.proof_url;
+        proof.target = "_blank";
+        proof.rel = "noopener noreferrer nofollow";
+        proof.textContent = "Open submitted proof URL ↗";
+        info.append(title,meta,code,proof);
+        const actions = document.createElement("div");
+        actions.className = "admin-inline-actions";
+        appendClaimActionButton(actions,"Approve verified person",() => reviewProfileClaim(claim,"approve"),"button-gold");
+        appendClaimActionButton(actions,"Reject",() => reviewProfileClaim(claim,"reject"));
+        row.append(info,actions);
+        host.append(row);
+      });
+
+      if (suggestions.length) {
+        const heading = document.createElement("h3");
+        heading.textContent = "Profile correction suggestions (" + suggestions.length + ")";
+        host.append(heading);
+      }
+      suggestions.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "admin-draft-row";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = item.person_slug + " · " + item.field_key.replace(/_/g," ");
+        const meta = document.createElement("small");
+        meta.textContent = (item.claimant_name || item.claimant_email) + " · " + new Date(Number(item.created_at)*1000).toLocaleString();
+        const value = document.createElement("p");
+        value.className = "admin-note";
+        value.textContent = item.proposed_value;
+        const explanation = document.createElement("p");
+        explanation.className = "admin-note";
+        explanation.textContent = item.explanation;
+        const evidence = document.createElement("a");
+        evidence.className = "text-link";
+        evidence.href = item.evidence_url;
+        evidence.target = "_blank";
+        evidence.rel = "noopener noreferrer nofollow";
+        evidence.textContent = "Open evidence ↗";
+        info.append(title,meta,value,explanation,evidence);
+        const actions = document.createElement("div");
+        actions.className = "admin-inline-actions";
+        appendClaimActionButton(actions,"Accept for editorial review",() => reviewProfileSuggestion(item,"accept_for_editorial_review"),"button-gold");
+        appendClaimActionButton(actions,"Reject",() => reviewProfileSuggestion(item,"reject"));
+        row.append(info,actions);
+        host.append(row);
+      });
+    } catch (error) {
+      host.textContent = error.message;
+      setStatus(error.message,true);
+    }
+  }
+
+  async function reviewProfileClaim(claim, decision) {
+    const proofReviewed = byId("claim-proof-confirmed").checked;
+    const reviewNote = byId("claim-review-note").value.trim();
+    if (decision === "approve" && !proofReviewed) {
+      setStatus("Tick the manual proof-check confirmation only after checking the official URL.",true);
+      return;
+    }
+    if (reviewNote.length < 8) {
+      setStatus("Add a reviewer note of at least 8 characters before reviewing a claim.",true);
+      return;
+    }
+    try {
+      const result = await api("/api/admin/profile-claim-review",{
+        method:"POST",
+        body:JSON.stringify({type:"claim",id:claim.claim_id,decision,proofReviewed,reviewNote})
+      });
+      setStatus(result.note || "Profile claim review saved.");
+      byId("claim-proof-confirmed").checked = false;
+      await loadProfileClaims();
+    } catch (error) {
+      setStatus(error.message,true);
+    }
+  }
+
+  async function reviewProfileSuggestion(item, decision) {
+    const reviewNote = byId("claim-review-note").value.trim();
+    if (reviewNote.length < 8) {
+      setStatus("Add a reviewer note of at least 8 characters before reviewing a correction.",true);
+      return;
+    }
+    try {
+      const result = await api("/api/admin/profile-claim-review",{
+        method:"POST",
+        body:JSON.stringify({type:"suggestion",id:item.suggestion_id,decision,reviewNote})
+      });
+      setStatus(result.note || "Correction review saved.");
+      await loadProfileClaims();
+    } catch (error) {
+      setStatus(error.message,true);
+    }
+  }
+
   async function loadEvents() {
     const host = byId("event-list");
     const count = byId("event-count");
@@ -677,6 +816,7 @@
   });
   byId("overview-refresh").addEventListener("click", loadOverview);
   byId("events-refresh").addEventListener("click", loadEvents);
+  byId("claims-refresh").addEventListener("click", loadProfileClaims);
   byId("event-form").addEventListener("submit", saveEvent);
   byId("event-new").addEventListener("click", resetEventForm);
   byId("audit-refresh").addEventListener("click", loadAudit);
