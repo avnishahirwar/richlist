@@ -74,7 +74,7 @@
     const profileUrl = "/" + encodeURIComponent(claim.person_slug);
     card.append(node("p", "profile-meta", "Profile: " + profileUrl));
     card.append(node("p", "profile-meta", "Claimant: " + claim.claimant_name + " · " + claim.claimant_email));
-    card.append(node("p", "profile-meta", "Type: " + claim.claim_type + (claim.representative_role ? " · " + claim.representative_role : "")));
+    card.append(node("p", "profile-meta", "Claim type: " + (claim.claim_type === "self" ? "Individual named in profile" : "Invalid claim type")));
     card.append(node("p", "profile-meta", "Reason: " + claim.claim_reason));
     card.append(link(claim.official_url, "Open official proof URL ↗"));
     card.append(node("p", "profile-meta", "Submitted: " + new Date(Number(claim.submitted_at) * 1000).toLocaleString() + " · Code expires: " + new Date(Number(claim.expires_at) * 1000).toLocaleString()));
@@ -83,7 +83,7 @@
     const note = node("textarea", "claim-admin-note");
     note.rows = 2;
     note.maxLength = 800;
-    note.placeholder = "Review note: evidence checked, identity / authority basis, decision reason (minimum 8 characters).";
+    note.placeholder = "Review note: evidence checked, identity evidence, decision reason (minimum 8 characters).";
     if (claim.status === "pending_verification") {
       const code = node("input", "claim-admin-code");
       code.type = "text";
