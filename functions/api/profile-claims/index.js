@@ -7,7 +7,8 @@ async function getPublishedPerson(db, slug) {
   return db.prepare(
     "SELECT i.record_key FROM intel_active_release a " +
     "JOIN intel_records i ON i.release_id=a.release_id " +
-    "WHERE a.singleton_id=1 AND i.record_type='person' AND i.record_key=? AND i.status='published' LIMIT 1"
+    "WHERE a.singleton_id=1 AND i.record_type='person' AND i.record_key=? AND i.status='published' " +
+    "AND COALESCE(json_extract(i.payload_json, '$.profile_type'),'person') <> 'family_wealth_group' LIMIT 1"
   ).bind(slug).first();
 }
 
