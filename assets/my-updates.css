@@ -1,0 +1,35 @@
+.my-updates-page{max-width:1180px;margin:0 auto;padding-top:58px}
+.my-updates-hero{max-width:780px;margin-bottom:34px}
+.my-updates-intro{font:18px/1.65 var(--serif);color:#b8c2cd;max-width:680px}
+.my-updates-summary{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.my-updates-summary article{min-width:135px;padding:14px 18px;background:#111a27;border:1px solid var(--line);display:flex;flex-direction:column}
+.my-updates-summary strong{font:30px var(--serif);color:var(--gold2);font-weight:400}
+.my-updates-summary span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.my-updates-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;margin:28px 0 12px}
+.my-updates-filters{display:flex;gap:7px;flex-wrap:wrap}
+.my-updates-filter{border:1px solid var(--line);background:#111824;color:#cbd2db;padding:9px 13px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.my-updates-filter.active{border-color:var(--gold);color:var(--gold2);background:rgba(217,182,110,.09)}
+.my-updates-delivery-note,.my-updates-meta{font-size:11px;color:var(--muted);line-height:1.65}
+.my-updates-feed{display:grid;gap:18px;margin-top:22px}
+.my-follow-card{padding:clamp(18px,3vw,28px);background:linear-gradient(145deg,#151f2d,#0e151f);border:1px solid #2b3747}
+.my-follow-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.my-follow-title-group h2{font:clamp(25px,3vw,34px) var(--serif);font-weight:400;margin:5px 0 0;color:#f1e5ca}
+.my-updates-preferences{margin:18px 0 20px;padding:15px 17px;border:1px solid var(--line);background:rgba(9,13,21,.48)}
+.my-updates-preferences h3{font:17px var(--serif);font-weight:400;color:var(--gold2);margin:0 0 12px}
+.my-updates-preference{display:inline-flex;align-items:center;gap:8px;margin:0 18px 8px 0;font-size:11px;color:#d6dce3;cursor:pointer}
+.my-updates-preference input{accent-color:var(--gold);width:15px;height:15px}
+.my-updates-preference-status{font-size:10px;color:var(--gold2);min-height:1em;margin:3px 0 0}
+.my-updates-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.my-updates-section{min-width:0}
+.my-updates-section-title{font:21px var(--serif);font-weight:400;color:var(--gold2);border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 10px}
+.my-update-item{padding:11px 0;border-bottom:1px solid rgba(40,50,65,.7)}
+.my-update-title{display:inline-block;color:#efe3c8;font-size:13px;font-weight:650;line-height:1.5}
+.my-update-title:hover{color:var(--gold)}
+.my-update-meta,.my-update-date{font-size:10px;color:#95a0ae;margin:5px 0 0;line-height:1.5}
+.my-update-description{font-size:11px;color:#bdc6d0;line-height:1.6}
+.my-update-item .text-link{font-size:10px}
+.my-updates-empty{font-size:11px;color:#9aa5b2;padding:13px;background:rgba(9,13,21,.35);border:1px dashed #344255}
+.my-updates-empty-state{text-align:center;padding:44px 22px;border:1px dashed #3b4656;background:rgba(17,24,36,.45)}
+.my-updates-empty-state h2{font:32px var(--serif);font-weight:400;color:var(--gold2);margin:10px 0}
+.my-updates-empty-state p{font-size:12px;color:var(--muted);max-width:560px;margin:0 auto 18px}
+@media(max-width:760px){.my-updates-sections{grid-template-columns:1fr}.my-follow-head{flex-direction:column}.my-updates-toolbar{align-items:flex-start}.my-updates-toolbar #updates-refresh{width:100%;justify-content:center}.my-updates-summary article{flex:1 1 110px}}

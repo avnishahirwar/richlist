@@ -229,6 +229,8 @@
       const updateButton = () => {
         followButton.textContent = following ? "Following · Unfollow" : "＋ Follow";
         followButton.setAttribute("aria-pressed", String(following));
+        const updatesLink = byId("my-updates-link");
+        if (updatesLink) updatesLink.classList.toggle("hidden", !following);
       };
       const announceFollowState = () => {
         window.dispatchEvent(new CustomEvent("richlist:follow-change", {
