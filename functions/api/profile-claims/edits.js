@@ -32,13 +32,22 @@ export async function onRequestPost({ request, env }) {
     if (!claim) return json({ error: "Only the verified person or verified representative for this profile may submit profile changes." }, 403);
 
     const editId = crypto.randomUUID();
-    await env.RICHDB.prepare(
-      "INSERT INTO profile_edit_requests (edit_id,claim_id,person_slug,requester_user_id,requester_email,fields_json,source_urls_json,change_reason,status,created_at,updated_at) " +
-      "VALUES (?,?,?,?,?,?,?,?,'pending',?,?)"
-    ).bind(
-      editId,claim.claim_id,slug,user.id,user.email,JSON.stringify(validation.fields),
-      JSON.stringify(validation.sourceUrls),reason,now,now
-    ).run();
+    await env.RICHDB.batch([
+      env.RICHDB.prepare(
+        "INSERT INTO profile_edit_requests (edit_id,claim_id,person_slug,requester_user_id,requester_email,fields_json,source_urls_json,change_reason,status,created_at,updated_at) " +
+        "VALUES (?,?,?,?,?,?,?,?,'pending',?,?)"
+      ).bind(
+        editId,claim.claim_id,slug,user.id,user.email,JSON.stringify(validation.fields),
+        JSON.stringify(validation.sourceUrls),reason,now,now
+      ),
+      env.RICHDB.prepare(
+        "INSERT INTO profile_claim_audit (event_id,claim_id,edit_id,actor_user_id,actor_role,action,entity_key,summary,metadata_json,created_at) " +
+        "VALUES (?,?,?,?,'claimant','edit_submitted',?,?,?,?)"
+      ).bind(
+        crypto.randomUUID(),claim.claim_id,editId,user.id,slug,"Verified profile manager submitted an edit proposal.",
+        JSON.stringify({fields:Object.keys(validation.fields),sourceCount:validation.sourceUrls.length}),now
+      )
+    ]);
 
     return json({
       ok: true,
