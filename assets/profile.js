@@ -845,7 +845,7 @@
           card.append(make("p", "personal-asset-relation",
             relationships[asset.relationship] || (locale === "hi" ? "सार्वजनिक स्रोतों में दर्ज संबंध" : "Publicly documented relationship")));
 
-          if (isReported) {
+          if (asset.verification_status === "reported") {
             card.append(make("p", "personal-asset-verification-note",
               locale === "hi" ? "स्थिति: रिपोर्टेड — स्वतंत्र पुष्टि शेष" : "Status: Reported — independent verification pending"));
           }
