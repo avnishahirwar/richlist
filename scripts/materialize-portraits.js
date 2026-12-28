@@ -84,14 +84,43 @@ async function main() {
       throw new Error("Expected an HTTPS licence URL for " + profile.slug);
     }
 
-    const response = await fetch(originalUrl, {
-      redirect: "follow",
-      headers: {
-        "User-Agent": "RICHLIST portrait asset importer/1.0 (https://richlist.pages.dev/)"
+    let response;
+    const maxAttempts = 5;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      response = await fetch(originalUrl, {
+        redirect: "follow",
+        headers: {
+          "User-Agent": "RICHLIST portrait asset importer/1.0 (https://richlist.pages.dev/)"
+        }
+      });
+      if (response.ok) break;
+
+      const retryable = [429, 500, 502, 503, 504].includes(response.status);
+      if (!retryable || attempt === maxAttempts) {
+        throw new Error("Portrait download failed for " + profile.slug +
+          ": HTTP " + response.status + " after " + attempt + " attempt(s)");
       }
-    });
-    if (!response.ok) {
-      throw new Error("Portrait download failed for " + profile.slug + ": HTTP " + response.status);
+
+      const retryAfter = String(response.headers.get("retry-after") || "").trim();
+      let retryDelay = 1500 * (2 ** (attempt - 1));
+      if (retryAfter) {
+        const seconds = Number(retryAfter);
+        const retryDate = Date.parse(retryAfter);
+        if (Number.isFinite(seconds) && seconds >= 0) {
+          retryDelay = Math.max(retryDelay, seconds * 1000);
+        } else if (Number.isFinite(retryDate)) {
+          retryDelay = Math.max(retryDelay, retryDate - Date.now());
+        }
+      }
+      retryDelay = Math.min(Math.max(retryDelay, 1000), 30000);
+      console.warn("Temporary portrait download response HTTP " + response.status +
+        " for " + profile.slug + "; retry " + (attempt + 1) + "/" + maxAttempts +
+        " after " + Math.ceil(retryDelay / 1000) + "s.");
+      if (response.body) await response.body.cancel().catch(() => {});
+      await new Promise(resolve => setTimeout(resolve, retryDelay));
+    }
+    if (!response?.ok) {
+      throw new Error("Portrait download did not complete for " + profile.slug + ".");
     }
 
     const contentType = String(response.headers.get("content-type") || "").toLowerCase();
