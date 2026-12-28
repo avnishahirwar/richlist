@@ -56,23 +56,15 @@
 
   <section id="claim-application" class="claim-panel hidden">
     <div class="eyebrow">STEP 1 · REQUEST VERIFICATION</div>
-    <h2>Who is submitting this claim?</h2>
+    <h2>Are you the person named in this profile?</h2>
     <form id="claim-form" class="claim-form">
-      <label>Claim type
-        <select id="claim-type" required>
-          <option value="self">I am the person named on this profile</option>
-          <option value="representative">I am an authorised representative</option>
-        </select>
-      </label>
-      <label id="representative-role-wrap" class="hidden">Your official role / relationship
-        <input id="representative-role" maxlength="180" placeholder="e.g. official communications representative">
-      </label>
+      <p class="claim-help">Only the individual named in this profile can submit a claim. Family members, assistants, PR firms and other representatives cannot claim or edit someone else's profile.</p>
       <label>Official website or public profile URL
         <input id="claim-proof-url" type="url" maxlength="1200" required placeholder="https://…">
       </label>
       <p class="claim-help">You must be able to publish a one-time verification code on this page or another official public page you control. RICHLIST reviewers will open the URL and check the code.</p>
-      <label>Why are you entitled to manage this profile?
-        <textarea id="claim-reason" rows="4" maxlength="800" required placeholder="Explain whether you are the person or the authorised representative and identify the official connection."></textarea>
+      <label>Why are you the person named in this profile?
+        <textarea id="claim-reason" rows="4" maxlength="800" required placeholder="Explain how the official public page identifies you as the person named in this profile."></textarea>
       </label>
       <div class="claim-warning">Do not upload or send Aadhaar, passport, personal phone numbers, private home addresses or confidential documents. This first version uses a public proof URL and a one-time code.</div>
       <button id="claim-submit" class="button button-gold" type="submit">Submit claim request</button>
