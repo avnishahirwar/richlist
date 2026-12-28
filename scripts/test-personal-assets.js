@@ -36,6 +36,19 @@ const verifiedCar = {
 
 assert.deepEqual(validatePersonalAsset(verifiedActive), []);
 assert.deepEqual(validatePersonalAsset(verifiedCar), []);
+for (const [index, assetType] of ["private_jet","business_aircraft","helicopter","yacht","cruise_ship"].entries()) {
+  const asset = {
+    ...verifiedActive,
+    asset_id: "fleet-" + assetType,
+    asset_type: assetType,
+    manufacturer: "Verified manufacturer " + index,
+    model: "Verified model " + index
+  };
+  assert.deepEqual(validatePersonalAsset(asset), [], assetType + " should be accepted");
+  assert.equal(getCurrentPersonalAssets([asset]).length, 1, assetType + " should appear in the active fleet");
+}
+assert.deepEqual(getCurrentPersonalAssets([sold,destroyed]).length, 0);
+assert.deepEqual(getArchivedPersonalAssets([sold,destroyed]).map(x=>x.asset_id), ["jet-02","jet-03"]);
 assert.deepEqual(getCurrentPersonalAssets([verifiedCar]).map(x => x.asset_type), ["car"]);
 assert.ok(validatePersonalAsset({...verifiedCar, vehicle_category:"private_jet"}).some(x => x.includes("vehicle_category")));
 assert.ok(validatePersonalAsset({...verifiedCar, model_year:1700}).some(x => x.includes("model_year")));

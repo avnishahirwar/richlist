@@ -728,19 +728,21 @@
       const {
         getCurrentPersonalAssets,
         getReportedCurrentPersonalAssets,
+        getArchivedPersonalAssets,
         isPropertyAsset,
         isReusableAssetImage
       } = await import("/assets/personal-assets.js");
       const nonCarAssets = profile.personal_assets.filter(asset => asset && asset.asset_type !== "car");
       const verifiedAssets = getCurrentPersonalAssets(nonCarAssets);
       const reportedAssets = getReportedCurrentPersonalAssets(nonCarAssets);
-      if (!verifiedAssets.length && !reportedAssets.length) return;
+      const formerAssets = getArchivedPersonalAssets(nonCarAssets);
+      if (!verifiedAssets.length && !reportedAssets.length && !formerAssets.length) return;
 
       const section = make("section", "profile-detail-section personal-assets-section");
       section.append(make("h2", "detail-heading",
         locale === "hi"
-          ? "विमान, यॉट, मैनशन एवं लग्ज़री प्रॉपर्टीज़"
-          : "Aircraft, yachts, mansions & luxury properties"));
+          ? "प्राइवेट जेट, एयरक्राफ्ट, हेलीकॉप्टर, यॉट, क्रूज़ शिप एवं लग्ज़री प्रॉपर्टीज़"
+          : "Private jets, aircraft, helicopters, yachts, cruise ships & luxury properties"));
       section.append(make("p", "profile-meta",
         locale === "hi"
           ? "सार्वजनिक स्रोतों से पुष्ट संपत्ति और उपयोग-संबंध दिखाए जाते हैं। निजी पते, लाइव लोकेशन और सुरक्षा से जुड़ी जानकारी प्रकाशित नहीं की जाती।"
@@ -751,7 +753,7 @@
         business_aircraft: locale === "hi" ? "बिज़नेस एयरक्राफ्ट" : "Business aircraft",
         helicopter: locale === "hi" ? "हेलीकॉप्टर" : "Helicopter",
         yacht: locale === "hi" ? "यॉट" : "Yacht",
-        cruise_ship: locale === "hi" ? "क्रूज़ वेसल" : "Cruise vessel",
+        cruise_ship: locale === "hi" ? "क्रूज़ शिप" : "Cruise ship",
         other_vessel: locale === "hi" ? "अन्य वेसल" : "Other vessel"
       };
       const propertyLabels = {
@@ -775,15 +777,26 @@
         associated_use_only: locale === "hi" ? "उपयोग-संबंध पुष्ट; स्वामित्व नहीं" : "Use confirmed; ownership not established"
       };
 
-      const addGroup = (title, assets, isReported = false) => {
+      const addGroup = (title, assets, isReported = false, isHistorical = false) => {
         if (!assets.length) return;
-        const group = make("div", isReported ? "personal-assets-group personal-assets-reported" : "personal-assets-group");
+        const groupClass = isReported
+          ? "personal-assets-group personal-assets-reported"
+          : isHistorical
+            ? "personal-assets-group personal-assets-historical"
+            : "personal-assets-group";
+        const group = make("div", groupClass);
         group.append(make("h3", "personal-assets-group-title", title));
         if (isReported) {
           group.append(make("p", "personal-assets-verification-note",
             locale === "hi"
               ? "इन संपत्तियों की खरीद/संबद्धता प्रतिष्ठित सार्वजनिक रिपोर्टों में दर्ज है, लेकिन लाभकारी मालिकाना हक या कानूनी टाइटल स्वतंत्र रूप से पुष्ट नहीं है।"
-              : "These properties appear in reputable public reporting, but beneficial ownership or legal title has not been independently confirmed."));
+              : "These assets appear in reputable public reporting, but beneficial ownership or legal title has not been independently confirmed."));
+        }
+        if (isHistorical) {
+          group.append(make("p", "personal-assets-verification-note",
+            locale === "hi"
+              ? "ये पूर्व संपत्तियाँ हैं। बिक्री, हस्तांतरण या नष्ट होने के बाद इन्हें वर्तमान सूची से हटाकर ऐतिहासिक रिकॉर्ड में रखा जाता है।"
+              : "These are former assets. After a documented sale, transfer or loss, they are removed from the current list and retained here as historical records."));
         }
         const grid = make("div", "personal-assets-grid");
 
@@ -853,12 +866,27 @@
             addFact(locale === "hi" ? "बाथरूम" : "Bathrooms", asset.bathroom_count);
             addFact(locale === "hi" ? "रिपोर्टेड खरीद मूल्य" : "Reported purchase price", asset.purchase_price_display);
           } else {
+            addFact(locale === "hi" ? "निर्माता / कंपनी" : "Manufacturer / company", asset.manufacturer);
+            addFact(locale === "hi" ? "मॉडल" : "Model", asset.model);
             addFact(locale === "hi" ? "स्वामित्व इकाई" : "Ownership entity", asset.ownership_entity);
             addFact(locale === "hi" ? "प्राप्ति तारीख" : "Acquired", asset.acquired_date);
           }
 
           if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
           if (asset.ownership_basis) card.append(make("p", "personal-asset-description", asset.ownership_basis));
+          if (isHistorical) {
+            const lifecycleLabels = {
+              sold: locale === "hi" ? "बेचा गया" : "Sold",
+              transferred: locale === "hi" ? "स्वामित्व हस्तांतरित" : "Transferred",
+              destroyed: locale === "hi" ? "दुर्घटना/घटना में नष्ट" : "Destroyed in an accident or other event",
+              written_off: locale === "hi" ? "राइट-ऑफ" : "Written off",
+              scrapped: locale === "hi" ? "स्क्रैप किया गया" : "Scrapped",
+              demolished: locale === "hi" ? "ध्वस्त किया गया" : "Demolished"
+            };
+            addFact(locale === "hi" ? "पूर्व स्थिति" : "Former status", lifecycleLabels[asset.lifecycle_status] || asset.lifecycle_status);
+            addFact(locale === "hi" ? "घटना की तारीख" : "Event date", asset.event_date);
+            addFact(locale === "hi" ? "घटना का विवरण" : "Event details", asset.event_details);
+          }
 
           const evidenceList = make("ul", "personal-asset-sources");
           asset.sources.forEach(source => {
@@ -887,8 +915,14 @@
         verifiedAssets
       );
       addGroup(
-        locale === "hi" ? "सार्वजनिक रिपोर्टेड प्रॉपर्टीज़ — स्वतंत्र पुष्टि शेष" : "Reported properties — independent verification pending",
+        locale === "hi" ? "रिपोर्टेड संपत्तियाँ — स्वतंत्र पुष्टि शेष" : "Reported assets — independent verification pending",
         reportedAssets,
+        true
+      );
+      addGroup(
+        locale === "hi" ? "पूर्व विमान, वेसल एवं प्रॉपर्टीज़ — ऐतिहासिक रिकॉर्ड" : "Former aircraft, vessels & properties — historical record",
+        formerAssets,
+        false,
         true
       );
 
