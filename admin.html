@@ -27,13 +27,30 @@
     </section>
 
     <nav class="admin-tabs" aria-label="Admin sections">
-      <button type="button" class="admin-tab active" data-panel="records-panel">Records</button>
+      <button type="button" class="admin-tab active" data-panel="overview-panel">Overview</button>
+      <button type="button" class="admin-tab" data-panel="records-panel">Records</button>
+      <button type="button" class="admin-tab" data-panel="events-panel">Events & updates</button>
       <button type="button" class="admin-tab" data-panel="drafts-panel">Draft review</button>
       <button type="button" class="admin-tab" data-panel="assets-panel">Assets & rights</button>
+      <button type="button" class="admin-tab" data-panel="audit-panel">Audit trail</button>
       <button type="button" class="admin-tab" data-panel="metrics-panel">API monitoring</button>
     </nav>
 
-    <section id="records-panel" class="admin-panel active">
+    <section id="overview-panel" class="admin-panel active">
+      <div class="admin-panel-heading">
+        <div><div class="eyebrow">CONTROL ROOM · LIVE DATABASE COUNTS</div><h2>Platform overview</h2></div>
+        <button id="overview-refresh" class="button button-outline" type="button">Refresh overview</button>
+      </div>
+      <div id="overview-cards" class="admin-metric-cards" aria-live="polite">Loading platform overview…</div>
+      <div class="admin-panel-heading admin-subheading">
+        <div><div class="eyebrow">LATEST OPERATIONS</div><h3>Recent activity</h3></div>
+        <button class="button button-outline" type="button" data-open-panel="audit-panel">View full audit trail</button>
+      </div>
+      <div id="overview-recent" class="admin-draft-list" aria-live="polite">Loading activity…</div>
+      <p class="admin-note">This dashboard reports the current published research release, editorial queues and verified event records. It does not expose member identities or payment credentials.</p>
+    </section>
+
+    <section id="records-panel" class="admin-panel">
       <div class="admin-panel-heading">
         <div><div class="eyebrow">PUBLISHED RELEASE · READ / PROPOSE EDIT</div><h2>Record editor</h2></div>
         <button id="records-refresh" class="button button-outline" type="button">Refresh records</button>
@@ -67,6 +84,56 @@
           <p class="admin-note">Saving creates a private proposal only. Do not paste personal contact details, private home addresses, customer data or confidential records into public profile fields.</p>
         </form>
       </div>
+    </section>
+
+    <section id="events-panel" class="admin-panel">
+      <div class="admin-panel-heading">
+        <div><div class="eyebrow">PERSON-SPECIFIC UPDATES</div><h2>Events & announcements</h2></div>
+        <button id="events-refresh" class="button button-outline" type="button">Refresh events</button>
+      </div>
+      <div class="admin-warning">Only publish a real, upcoming event after checking both the official event page and a separate named verification source. Draft and cancelled events stay hidden from public profiles. Every save requires an editorial reason and creates an audit entry.</div>
+      <div class="admin-record-layout admin-event-layout">
+        <div class="admin-record-list">
+          <div id="event-count" class="admin-muted">Loading events…</div>
+          <div id="event-list" class="admin-list" aria-live="polite"></div>
+        </div>
+        <form id="event-form" class="admin-editor-form">
+          <div class="admin-form-heading">
+            <div><div class="eyebrow">VERIFIED EVENT ENTRY</div><h3 id="event-editor-title">Add an event</h3></div>
+            <button id="event-new" class="button button-outline" type="button">New event</button>
+          </div>
+          <input id="event-id" type="hidden">
+          <label>Person profile slug
+            <input id="event-person" list="event-people" maxlength="100" required placeholder="elon-musk">
+            <datalist id="event-people"></datalist>
+          </label>
+          <label>Event title <input id="event-title" maxlength="180" required></label>
+          <label>Description <textarea id="event-description" rows="3" maxlength="2000"></textarea></label>
+          <div class="admin-event-grid">
+            <label>Start date & time <input id="event-start" type="datetime-local" required></label>
+            <label>End date & time <input id="event-end" type="datetime-local"></label>
+            <label>Time zone (IANA) <input id="event-timezone" value="Asia/Kolkata" maxlength="80" required placeholder="Asia/Kolkata"></label>
+            <label>Venue <input id="event-venue" maxlength="160"></label>
+            <label>City / location <input id="event-location" maxlength="160"></label>
+            <label>Status
+              <select id="event-status">
+                <option value="draft">Draft — hidden</option>
+                <option value="published">Publish — visible on profile</option>
+                <option value="cancelled">Cancelled — hidden</option>
+              </select>
+            </label>
+          </div>
+          <label>Official event page (HTTPS) <input id="event-url" type="url" required placeholder="https://…"></label>
+          <label>Independent verification publisher / source <input id="event-source-name" maxlength="120" required placeholder="Official company newsroom / venue / regulator"></label>
+          <label>Verification source URL (HTTPS) <input id="event-source-url" type="url" required placeholder="https://…"></label>
+          <label>Reason & verification notes <textarea id="event-reason" rows="3" maxlength="500" minlength="8" required placeholder="Why is this event accurate, and what was checked?"></textarea></label>
+          <div class="admin-form-actions">
+            <button id="event-save" class="button button-gold" type="submit">Save event</button>
+            <span id="event-save-status" class="admin-muted" role="status"></span>
+          </div>
+        </form>
+      </div>
+      <p class="admin-note">Times are interpreted in the IANA time zone entered above. Public events are automatically hidden after their end time by the profile API.</p>
     </section>
 
     <section id="drafts-panel" class="admin-panel">
@@ -110,6 +177,15 @@
         <div class="admin-full admin-form-actions"><button class="button button-gold" type="submit">Save rights metadata</button><button id="asset-reset" class="button button-outline" type="button">Clear form</button><span id="asset-save-status" role="status" class="admin-muted"></span></div>
       </form>
       <div id="asset-list" class="admin-asset-list" aria-live="polite">Loading asset register…</div>
+    </section>
+
+    <section id="audit-panel" class="admin-panel">
+      <div class="admin-panel-heading">
+        <div><div class="eyebrow">ACCOUNTABILITY · APPEND-ONLY HISTORY</div><h2>Admin audit trail</h2></div>
+        <button id="audit-refresh" class="button button-outline" type="button">Refresh audit</button>
+      </div>
+      <div id="audit-table" class="admin-metrics-table" aria-live="polite">Loading audit history…</div>
+      <p class="admin-note">This view shows who performed each editorial/admin action, when it happened and the recorded reason. Sensitive before/after payloads are deliberately not exposed in this browser view.</p>
     </section>
 
     <section id="metrics-panel" class="admin-panel">
