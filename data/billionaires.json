@@ -3746,8 +3746,8 @@
       "madhya_pradesh_2026": 1,
       "bhopal_2026": null
     },
-    "summary": "Indore-based industrialist and Chairman & Managing Director of Agarwal Coal Corporation, with business interests across coal trading, logistics and allied sectors. His 2026 wealth figure is a third-party estimate reported by regional coverage, not a personal financial statement.",
-    "summary_hi": "इंदौर के उद्योगपति और Agarwal Coal Corporation के Chairman एवं Managing Director। उनका कारोबार कोयला, लॉजिस्टिक्स और संबद्ध क्षेत्रों से जुड़ा है। 2026 की संपत्ति का आँकड़ा सार्वजनिक रिपोर्ट पर आधारित अनुमान है, निजी वित्तीय विवरण नहीं।",
+    "summary": "Indore-based industrialist, born in Rohtak and raised in Indore, and Chairman & Managing Director of Agarwal Coal Corporation. The company's biography says he joined the family coal business at a young age and has more than four decades of business experience. The 2026 wealth figure is a third-party estimate, not a personal financial statement.",
+    "summary_hi": "इंदौर के उद्योगपति और Agarwal Coal Corporation के Chairman एवं Managing Director। कंपनी के आधिकारिक परिचय के अनुसार उनका जन्म रोहतक में हुआ और पालन-पोषण इंदौर में हुआ; उन्होंने कम उम्र में पारिवारिक कोयला कारोबार से जुड़कर चार दशकों से अधिक का व्यावसायिक अनुभव अर्जित किया। 2026 की संपत्ति का आँकड़ा तीसरे पक्ष का अनुमान है, निजी वित्तीय विवरण नहीं।",
     "position": "Chairman & Managing Director",
     "position_hi": "चेयरमैन एवं मैनेजिंग डायरेक्टर",
     "organization": "Agarwal Coal Corporation",
@@ -3799,10 +3799,17 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Leadership — Vinod Agarwal biography, career history and business experience",
+        "title": "Leadership — Vinod Agarwal biography, business experience and background",
         "publisher": "Agarwal Coal Corporation",
         "url": "https://www.agarwalcoal.com/about-leadership",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Agarwal Group history — Vinod Kumar Agarwal's role in group expansion",
+        "publisher": "Chameli Devi Group of Institutions",
+        "url": "https://www.cdgi.edu.in/about-us/overview",
+        "source_type": "institutional_business_history",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -4699,8 +4706,8 @@
     "family_members": [],
     "education": [
       {
-        "qualification": "Civil Engineering",
-        "institution": "Institution not named in Bansal Group's public leadership biography",
+        "qualification": "Civil Engineer",
+        "institution": "Degree institution not stated in the official company biography",
         "source_url": "https://bansalgroup.in/Leadership.php"
       }
     ],
@@ -4708,10 +4715,11 @@
     "social_profiles": [],
     "sources": [
       {
-        "title": "Leadership — Anil Bansal",
+        "title": "Leadership — Anil Bansal, Civil Engineer and Chairman",
         "publisher": "Bansal Group",
         "url": "https://bansalgroup.in/Leadership.php",
-        "accessed_date": "2026-12-27"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_biography"
       },
       {
         "title": "Bansal Group leadership overview",
@@ -4784,8 +4792,8 @@
       "madhya_pradesh_2026": 6,
       "bhopal_2026": 3
     },
-    "summary": "Bhopal-based business leader and Managing Director of Bansal Group. Public company biographies describe his work across construction, manufacturing, marketing, finance and other group businesses. The published 2026 wealth figure is a combined family estimate shared with Anil Bansal, not an individual valuation.",
-    "summary_hi": "भोपाल के कारोबारी और Bansal Group के Managing Director। सार्वजनिक परिचय निर्माण, विनिर्माण, मार्केटिंग, वित्त तथा समूह के अन्य कारोबारों में उनके कार्य का उल्लेख करते हैं। 2026 की प्रकाशित संपत्ति Anil Bansal के साथ संयुक्त परिवार अनुमान है, अलग-अलग निजी मूल्यांकन नहीं।",
+    "summary": "Bhopal-based business leader and Managing Director of Bansal Group. BansalOne's official biography describes 33 years of leadership experience and work across education, construction, iron and steel, FMCG, news and healthcare. The published 2026 wealth figure is a combined family estimate shared with Anil Bansal, not an individual valuation.",
+    "summary_hi": "भोपाल के कारोबारी और Bansal Group के Managing Director। BansalOne के आधिकारिक परिचय में उनके 33 वर्षों के नेतृत्व अनुभव तथा शिक्षा, निर्माण, आयरन-स्टील, FMCG, समाचार और स्वास्थ्य क्षेत्रों में कार्य का उल्लेख है। 2026 की प्रकाशित संपत्ति Anil Bansal के साथ संयुक्त परिवार अनुमान है, अलग-अलग निजी मूल्यांकन नहीं।",
     "position": "Managing Director",
     "position_hi": "मैनेजिंग डायरेक्टर",
     "organization": "Bansal Group",
@@ -4837,8 +4845,8 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Bansal Group — official leadership profile for Sunil Bansal",
-        "publisher": "Bansal One",
+        "title": "Leadership — Sunil Bansal, Managing Director and 33 years of leadership experience",
+        "publisher": "BansalOne",
         "url": "https://bansalone.in/leadership/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
@@ -4934,10 +4942,11 @@
     "social_profiles": [],
     "sources": [
       {
-        "title": "Our Team — Sudhir Kumar Agrawal",
+        "title": "Our Team — Sudhir Kumar Agrawal, Founder and Chairman",
         "publisher": "Sagar Group",
         "url": "https://www.thesagar.in/our-team",
-        "accessed_date": "2026-12-27"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_biography"
       },
       {
         "title": "Company history — Sagar Group",
@@ -4953,10 +4962,10 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Sudhir Kumar Agrawal — Founder and Chairman",
+        "title": "About Sagar Group — founded in 1983 under Sudhir Kumar Agrawal",
         "publisher": "Sagar Group",
         "url": "https://www.thesagar.in/about-sagar-group",
-        "source_type": "official_biography",
+        "source_type": "official_company_history",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -5079,9 +5088,22 @@
         "url": "https://dainikbhaskargroup.com/who-we-are/leadership-team/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Dainik Bhaskar — ownership and affiliated interests profile, Sudhir Agarwal education",
+        "publisher": "Media Ownership Monitor (MOM-GMR)",
+        "url": "https://india.mom-gmr.org/en/media/detail/outlet/dainik-bhaskar/",
+        "source_type": "independent_media_ownership_research",
+        "accessed_date": "2026-12-28"
       }
     ],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Science Graduate",
+        "institution": "Bhopal University (now Barkatullah University)",
+        "source_url": "https://india.mom-gmr.org/en/media/detail/outlet/dainik-bhaskar/"
+      }
+    ],
     "family_members": [],
     "achievements": [],
     "social_profiles": [],
@@ -5194,12 +5216,28 @@
         "url": "https://www.pathltd.com/about-us/foundation-stone/",
         "source_type": "official_company_history",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Nitin Agrawal — LinkedIn people-search match (reported, not verified)",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/nitin-agrawal-9138395",
+        "source_type": "reported_professional_profile",
+        "accessed_date": "2026-12-28"
       }
     ],
     "education": [],
     "family_members": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — matching professional profile (not independently verified)",
+        "url": "https://in.linkedin.com/in/nitin-agrawal-9138395",
+        "official": false,
+        "verification_status": "reported",
+        "evidence_note": "LinkedIn people search with first name Nitin, surname Agrawal, company PATH India Ltd and location Indore returned this single matching public profile. The profile page content and exact identity have not been independently read; not treated as an official verified social account."
+      }
+    ],
     "net_worth_history": [],
     "personal_assets": [],
     "public_reference_sources": [
