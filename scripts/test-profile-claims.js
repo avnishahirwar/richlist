@@ -28,10 +28,9 @@ const validClaim = validateClaimInput({
 assert.deepEqual(validClaim.errors, []);
 assert.equal(validateClaimInput({
   claimType: "representative",
-  representativeRole: "",
-  officialUrl: "http://example.com",
-  claimReason: "I am the official representative."
-}).errors.length > 0, true);
+  officialUrl: "https://example.com/about",
+  claimReason: "I am an official representative."
+}).errors.some(message => message.includes("Only the individual named")), true);
 
 const challenge = await createClaimChallenge();
 assert.match(challenge.code, /^RICHLIST-[A-F0-9]{24}$/);
