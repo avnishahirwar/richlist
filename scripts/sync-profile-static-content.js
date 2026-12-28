@@ -1,0 +1,198 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
+const START_MARKER = "<!-- RICHLIST SOCIAL ICONS START -->";
+const END_MARKER = "<!-- RICHLIST SOCIAL ICONS END -->";
+
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+})[character]);
+
+function safeHttps(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function sourceItem({ url, title, details = "" }) {
+  const href = safeHttps(url);
+  if (!href) return "";
+  return '<li class="source-item"><a class="source-link" href="' + escapeHtml(href) +
+    '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(title || "Public source") +
+    "</a>" + (details ? '<div class="profile-meta">' + escapeHtml(details) + "</div>" : "") + "</li>";
+}
+
+function platformLabel(platform, hindi) {
+  const labels = hindi
+    ? { wikipedia: "Wikipedia", facebook: "Facebook", instagram: "Instagram",
+        google_knowledge_panel: "Google Knowledge Panel", official_website: "आधिकारिक वेबसाइट",
+        linkedin: "LinkedIn", x: "X", twitter: "X", youtube: "YouTube", website: "वेबसाइट" }
+    : { wikipedia: "Wikipedia", facebook: "Facebook", instagram: "Instagram",
+        google_knowledge_panel: "Google Knowledge Panel", official_website: "Official website",
+        linkedin: "LinkedIn", x: "X", twitter: "X", youtube: "YouTube", website: "Website" };
+  return labels[platform] || (hindi ? "सार्वजनिक स्रोत" : "Public source");
+}
+
+function iconSvg(platform) {
+  const icons = {
+    facebook: '<path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.4 1.6-1.4h1.7V3.2c-.3 0-1.2-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V21z" fill="currentColor"/>',
+    instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor"/>',
+    linkedin: '<path d="M4.9 3.3c-1 0-1.8.8-1.8 1.8s.8 1.8 1.8 1.8 1.8-.8 1.8-1.8-.8-1.8-1.8-1.8zM3.5 8.5h2.9v12H3.5zM9 8.5h2.8v1.6h.1c.4-.8 1.4-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.5v6.8h-2.9v-6c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6.1H9z" fill="currentColor"/>',
+    x: '<path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.6L5.3 22H2.1l7.3-8.4L1.5 2H8l4.4 6.9zM17.8 19.7h1.7L7 4.2H5.2z" fill="currentColor"/>',
+    twitter: '<path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.6L5.3 22H2.1l7.3-8.4L1.5 2H8l4.4 6.9zM17.8 19.7h1.7L7 4.2H5.2z" fill="currentColor"/>',
+    youtube: '<rect x="2" y="4.5" width="20" height="15" rx="4" fill="currentColor"/><path d="M10 8.3v7.4l6-3.7z" fill="#090d15"/>',
+    website: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9s1-6.6 3.2-9z" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+  };
+  return '<svg class="social-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    (icons[platform] || icons.website) + "</svg>";
+}
+
+function buildSocialMarkup(profile, hindi) {
+  const items = Array.isArray(profile.social_profiles) ? profile.social_profiles : [];
+  if (!items.length) return "";
+  const records = Array.isArray(profile.public_reference_sources) ? profile.public_reference_sources : [];
+  const names = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn",
+    x: "X", twitter: "X", youtube: "YouTube", website: hindi ? "वेबसाइट" : "Website" };
+  const allowedHosts = {
+    facebook: ["facebook.com"], instagram: ["instagram.com"], linkedin: ["linkedin.com"],
+    x: ["x.com", "twitter.com"], twitter: ["x.com", "twitter.com"],
+    youtube: ["youtube.com", "youtu.be"], website: []
+  };
+  const links = [];
+  for (const item of items) {
+    const href = safeHttps(item?.url);
+    const platform = String(item?.platform || "").toLowerCase();
+    if (!href || !allowedHosts[platform]) continue;
+    const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+    const accepted = allowedHosts[platform];
+    if (accepted.length && !accepted.some(domain => host === domain || host.endsWith("." + domain))) continue;
+    const reference = records.find(row => row?.platform === platform);
+    if (!reference || reference.url !== href) continue;
+    const evidence = safeHttps(item.evidence_url || reference.evidence_url);
+    const verified = item.platform_verified === true && !!evidence && !!item.verification_checked_at;
+    const official = item.official === true && reference.status === "verified";
+    const status = verified
+      ? (hindi ? "प्लेटफ़ॉर्म सत्यापित" : "Platform verified")
+      : official
+        ? (hindi ? "आधिकारिक लिंक" : "Official link")
+        : (hindi ? "रिपोर्टेड · पुष्टि शेष" : "Reported · confirmation pending");
+    const name = names[platform] || "Website";
+    links.push('<a class="social-profile-link" href="' + escapeHtml(href) +
+      '" target="_blank" rel="noopener noreferrer nofollow" data-platform="' + escapeHtml(platform) +
+      '" title="' + escapeHtml(name + " — " + status) + '" aria-label="' +
+      escapeHtml(name + " profile: " + status) + '">' + iconSvg(platform) +
+      '<span class="social-link-caption">' + escapeHtml(name) + "</span>" +
+      (verified ? '<span class="social-link-status is-verified">✓</span>' :
+        official ? '<span class="social-link-status is-official">Official</span>' :
+          '<span class="social-link-status is-reported">' + (hindi ? "पुष्टि शेष" : "Reported") + "</span>") +
+      "</a>");
+  }
+  if (!links.length) return "";
+  return START_MARKER +
+    '<div class="profile-social-icons"><span class="social-icon-heading">' +
+    (hindi ? "सोशल मीडिया प्रोफ़ाइल" : "SOCIAL PROFILES") +
+    '</span><div class="social-profile-list">' + links.join("") +
+    "</div></div>" + END_MARKER;
+}
+
+function syncProfileSources(html, profile, hindi) {
+  const pattern = /(<section\b[^>]*\bid=["']profile-sources["'][^>]*>[\s\S]*?<ol\b[^>]*class=["']source-list["'][^>]*>)([\s\S]*?)(<\/ol>)/i;
+  const match = html.match(pattern);
+  if (!match) return { html, added: 0 };
+  const listHtml = match[2];
+  const existing = new Set([...listHtml.matchAll(/\bhref=["']([^"']+)["']/gi)].map(item =>
+    item[1].replace(/&amp;/g, "&")
+  ));
+  const additions = [];
+  const add = entry => {
+    const url = safeHttps(entry.url);
+    if (!url || existing.has(url)) return;
+    const item = sourceItem(entry);
+    if (item) {
+      additions.push(item);
+      existing.add(url);
+    }
+  };
+
+  for (const source of Array.isArray(profile.sources) ? profile.sources : []) {
+    add({
+      url: source?.url,
+      title: source?.title || source?.publisher || (hindi ? "सार्वजनिक स्रोत" : "Public source"),
+      details: [source?.publisher, source?.published_date,
+        source?.accessed_date ? (hindi ? "जाँच " : "checked ") + source.accessed_date : ""]
+        .filter(Boolean).join(" · ")
+    });
+  }
+
+  for (const reference of Array.isArray(profile.public_reference_sources) ? profile.public_reference_sources : []) {
+    if (!reference?.url) continue;
+    const status = reference.status || "research_pending";
+    const statusText = {
+      verified: hindi ? "सत्यापित" : "Verified",
+      reported: hindi ? "रिपोर्टेड — पुष्टि शेष" : "Reported — confirmation pending",
+      not_verified: hindi ? "पहचान की पुष्टि शेष" : "Identity match pending",
+      not_found: hindi ? "सार्वजनिक लिंक नहीं मिला" : "No public link found",
+      research_pending: hindi ? "शोध बाकी" : "Research pending"
+    }[status] || (hindi ? "शोध बाकी" : "Research pending");
+    add({ url: reference.url, title: platformLabel(reference.platform, hindi) + " — " + statusText,
+      details: reference.reviewed_at ? (hindi ? "जाँच तारीख: " : "Reviewed: ") + reference.reviewed_at : "" });
+    if (reference.evidence_url) add({
+      url: reference.evidence_url,
+      title: platformLabel(reference.platform, hindi) + (hindi ? " — पहचान साक्ष्य" : " — identity evidence"),
+      details: reference.reviewed_at || ""
+    });
+  }
+
+  if (!additions.length) return { html, added: 0 };
+  const updatedList = match[1] + listHtml + additions.join("") + match[3];
+  return { html: html.replace(pattern, updatedList), added: additions.length };
+}
+
+function insertSocialIcons(html, profile, hindi) {
+  const markup = buildSocialMarkup(profile, hindi);
+  if (!markup) return { html, added: false };
+  const oldStart = html.indexOf(START_MARKER);
+  const oldEnd = oldStart >= 0 ? html.indexOf(END_MARKER, oldStart) : -1;
+  if (oldStart >= 0 && oldEnd >= 0) {
+    html = html.slice(0, oldStart) + html.slice(oldEnd + END_MARKER.length);
+  }
+  const pattern = /(<p\b[^>]*\bid=["']photo-attribution["'][^>]*>[\s\S]*?<\/p>)/i;
+  if (!pattern.test(html)) return { html, added: false };
+  return { html: html.replace(pattern, "$1" + markup), added: true };
+}
+
+function main() {
+  const people = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
+  if (!Array.isArray(people)) throw new Error("data/billionaires.json must contain an array.");
+  let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0;
+  for (const profile of people.filter(person => person && person.status === "published")) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
+      throw new Error("Invalid published profile slug: " + String(profile.slug));
+    }
+    for (const hindi of [false, true]) {
+      const relative = (hindi ? "hi/" : "") + profile.slug + ".html";
+      const file = path.join(ROOT, relative);
+      if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
+      const before = fs.readFileSync(file, "utf8");
+      const sourceResult = syncProfileSources(before, profile, hindi);
+      const socialResult = insertSocialIcons(sourceResult.html, profile, hindi);
+      sourceLinksAdded += sourceResult.added;
+      if (socialResult.added) socialBlocksAdded++;
+      checked++;
+      if (socialResult.html !== before) {
+        fs.writeFileSync(file, socialResult.html);
+        filesChanged++;
+      }
+    }
+  }
+  console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
+    filesChanged + " updated; " + sourceLinksAdded + " source links added; " +
+    socialBlocksAdded + " social icon blocks rendered.");
+}
+
+main();
