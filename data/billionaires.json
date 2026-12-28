@@ -6037,7 +6037,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/S._Robson_Walton.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/S._Robson_Walton.jpg",
+      "alt": "S. Robson Walton speaking at a Walmart shareholders meeting in 2011",
+      "credit": "Walmart Corporate / Wesley Hitt via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:S._Robson_Walton.jpg",
+      "title": "S. Robson Walton at Walmart shareholders meeting, 2011",
+      "caption": "S. Robson Walton at the Walmart shareholders meeting in Fayetteville on 2 June 2011",
+      "keywords": [
+        "Rob Walton",
+        "S. Robson Walton",
+        "Rob Walton family",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "amancio-ortega",
@@ -6352,7 +6372,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Walmart proxy biographical profile covers Jim Walton's board service and Arvest leadership; this RICHLIST record represents the Walton family-linked fortune, not all family members."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Jim_Walton.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Jim_Walton.jpg",
+      "alt": "Jim Walton photographed at a Walmart Corporate event in 2011",
+      "credit": "Walmart Corporate via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Jim_Walton.jpg",
+      "title": "Jim Walton portrait, 2011",
+      "caption": "Photograph of Jim Walton taken on 2 June 2011 and originally published by Walmart Corporate",
+      "keywords": [
+        "Jim Walton",
+        "Jim Walton family",
+        "Jim Walton portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "alice-walton",
@@ -6839,7 +6879,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Carlos_Slim_Helu.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Carlos_Slim_Helu.jpg",
+      "alt": "Cropped portrait of Carlos Slim Helú, photographed in 2003",
+      "credit": "Imperio Reséndiz / Presidency of Mexico via Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Carlos_Slim_Helu.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Carlos_Slim_Helu.jpg",
+      "title": "Carlos Slim Helú portrait, 2003",
+      "caption": "Cropped photograph of Carlos Slim Helú taken on 29 May 2003; released into the public domain by Noticias e Información de la Presidencia, Mexico",
+      "keywords": [
+        "Carlos Slim Helu",
+        "Carlos Slim Helu & family",
+        "Carlos Slim portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original public-domain Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "bill-gates",
@@ -10394,7 +10454,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Charles Koch's official personal biography provides his own biographical record and qualifications; it covers Charles Koch, the principal individual in this family-linked wealth profile, not every family member."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Charles_Koch_Portrait.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Charles_Koch_Portrait.jpg",
+      "alt": "Portrait of Charles Koch photographed by Gavin Peters in 2019",
+      "credit": "Gavin Peters via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Charles_Koch_Portrait.jpg",
+      "title": "Charles Koch portrait, 2019",
+      "caption": "Portrait of Charles Koch photographed by Gavin Peters on 11 April 2019",
+      "keywords": [
+        "Charles Koch",
+        "Charles Koch & family",
+        "Charles Koch portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons portrait displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "zhong-shanshan",
