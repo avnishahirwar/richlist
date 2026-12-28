@@ -3191,6 +3191,13 @@
         "url": "https://en.wikipedia.org/wiki/Falguni_Nayar",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Falguni Nayar — reported Instagram candidate",
+        "publisher": "Firstread Media third-party profile collection",
+        "url": "https://embed-rech-01.dialog.cm/firstreadmedia/docs/womenpreneur_india_middle_east_united_states_-_w",
+        "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3226,11 +3233,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://www.instagram.com/falguninayar/",
+        "evidence_url": "https://embed-rech-01.dialog.cm/firstreadmedia/docs/womenpreneur_india_middle_east_united_states_-_w",
+        "reviewed_at": "2026-12-28",
+        "notes": "A third-party editorial directory mentions @falguninayar, but no direct link from Nykaa's official biography or a verified platform page was confirmed. Candidate only; not labelled official."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3550,6 +3557,20 @@
         "url": "https://kiranshaw.blog/home/",
         "source_type": "official_personal_website",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — candidate Instagram handle (not verified)",
+        "publisher": "Narrative Group (third-party talent directory)",
+        "url": "https://narrativegroup.co/talents/kiran-mazumdar-shaw/",
+        "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — candidate Facebook handle (not verified)",
+        "publisher": "Podcast episode show notes",
+        "url": "https://toppodcast.com/podcast_feeds/figuring-out-with-raj-shamani-raj-shamani/",
+        "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3577,19 +3598,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://www.facebook.com/KiranShaw1/",
+        "evidence_url": "https://toppodcast.com/podcast_feeds/figuring-out-with-raj-shamani-raj-shamani/",
+        "reviewed_at": "2026-12-28",
+        "notes": "A podcast page lists this as a social follow link, but no direct link from the person's official blog or Biocon was confirmed. Candidate only; not marked official."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://www.instagram.com/realkiranshaws/",
+        "evidence_url": "https://narrativegroup.co/talents/kiran-mazumdar-shaw/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Candidate @realkiranshaws is listed by a third-party talent directory; a separate podcast page lists @kiranmazumdar_shaw. No direct link from Kiran's personal blog or Biocon to either handle was confirmed, so neither is labelled official."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7459,6 +7480,13 @@
         "url": "https://en.wikipedia.org/wiki/Anil_Agarwal_(industrialist)",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Anil Agarwal — reported Instagram account",
+        "publisher": "Economic Times article hosted by Vedanta",
+        "url": "https://www.vedantalimited.com/public/uploads/18437/4th-march26-economic-times-from-attention-to-small-things-in-life-to-rs-40000-cr-fortune--vedanta-group-tycoon-anil-agarwal-shares-his-surprising-success-mantra.pdf#page=1",
+        "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7485,11 +7513,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "not_verified",
+        "url": "https://www.instagram.com/anilagarwal_vedanta/",
+        "evidence_url": "https://www.vedantalimited.com/public/uploads/18437/4th-march26-economic-times-from-attention-to-small-things-in-life-to-rs-40000-cr-fortune--vedanta-group-tycoon-anil-agarwal-shares-his-surprising-success-mantra.pdf#page=1",
+        "reviewed_at": "2026-12-28",
+        "notes": "A media report hosted on Vedanta's website references Anil Agarwal's Instagram activity and names the @anilagarwal_vedanta handle. Platform badge and direct link from his own official biography were not checked; candidate only."
       },
       {
         "platform": "google_knowledge_panel",
