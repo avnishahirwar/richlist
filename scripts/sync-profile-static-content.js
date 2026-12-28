@@ -83,7 +83,60 @@ function insertProfilePortrait(html, profile, hindi) {
   }
   html = html.replace(photoPattern, photo);
 
-  const placeholderPattern = /<div\b[^>]*\bid=["']profile-photo-placeholder["'][^>]*>/i;
+  const updateMetaImage = (selectorPattern) => {
+    const pattern = new RegExp("<meta\\\\b(?=[^>]*" + selectorPattern + ")[^>]*>", "i");
+    if (pattern.test(html)) {
+      html = html.replace(pattern, tag => setAttribute(tag, "content", image.url));
+    } else {
+      const name = selectorPattern.includes("twitter:image") ? "name" : "property";
+      const key = selectorPattern.includes("twitter:image") ? "twitter:image" : "og:image";
+      const meta = '<meta ' + name + '="' + key + '" content="' + escapeHtml(image.url) + '">';
+      html = html.replace(/<\/head>/i, meta + "</head>");
+    }
+  };
+  updateMetaImage('property=["\\\\']og:image["\\\\']');
+  updateMetaImage('name=["\\\\']twitter:image["\\\\']');
+  html = html.replace(/<meta\\b(?=[^>]*property=["']og:image:type["'])[^>]*>/i,
+    tag => setAttribute(tag, "content", "image/webp"));
+
+  const updateJsonLdImage = (id, fallback) => {
+    const pattern = new RegExp("<script\\\\b(?=[^>]*id=[\\\\\"']" + id + "[\\\\\"'])[^>]*>([\\\\s\\\\S]*?)<\\\\/script>", "i");
+    if (!pattern.test(html)) {
+      const script = '<script type="application/ld+json" id="' + id + '">' +
+        JSON.stringify(fallback) + "</script>";
+      html = html.replace(/<\/head>/i, script + "</head>");
+      return;
+    }
+    html = html.replace(pattern, (whole, json) => {
+      try {
+        const data = JSON.parse(json);
+        data.image = image.url;
+        if (data.primaryImageOfPage) data.primaryImageOfPage = { "@type": "ImageObject", "url": image.url };
+        return whole.slice(0, whole.indexOf(">") + 1) + JSON.stringify(data) + "</script>";
+      } catch {
+        return whole;
+      }
+    });
+  };
+  const profileUrl = "https://richlist.pages.dev/" + profile.slug;
+  const groupProfile = profile.profile_type === "family_wealth_group";
+  updateJsonLdImage("richlist-person-jsonld", {
+    "@context": "https://schema.org",
+    "@type": groupProfile ? "Thing" : "Person",
+    "@id": profileUrl + "#subject",
+    "name": profile.name,
+    "url": profileUrl,
+    "image": image.url
+  });
+  updateJsonLdImage("seo-webpage-jsonld", {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": profile.name + " — RICHLIST",
+    "url": profileUrl,
+    "primaryImageOfPage": { "@type": "ImageObject", "url": image.url }
+  });
+
+  const placeholderPattern = /<div\\b[^>]*\\bid=["']profile-photo-placeholder["'][^>]*>/i;
   if (placeholderPattern.test(html)) {
     html = html.replace(placeholderPattern, tag => {
       const found = tag.match(/\bclass=(["'])([^"']*)\1/i);
