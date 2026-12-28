@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T02:36:42.838Z",
+  "generated_at": "2026-12-28T02:50:00.000Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -5303,6 +5303,28 @@
         "Zhong Shanshan business profile",
         "Nongfu Spring Co., Ltd.",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "claim-profile.html": {
+      "language": "en",
+      "title": "Claim a Person Profile — RICHLIST",
+      "description": "Request identity verification for your RICHLIST person profile and submit evidence-backed corrections for editorial review.",
+      "canonical": null,
+      "robots": "noindex,nofollow",
+      "focus_keyword": "claim a RICHLIST profile",
+      "secondary_keywords": [
+        "verified person profile",
+        "billionaire profile corrections",
+        "identity verification"
+      ],
+      "meta_keywords": [
+        "claim a RICHLIST profile",
+        "verified person profile",
+        "billionaire profile corrections",
+        "identity verification"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
