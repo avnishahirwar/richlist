@@ -40,7 +40,8 @@ function copyText(locale, key) {
       events: "Upcoming Events",
       loading: "Loading verified updates…",
       newsEmpty: "No matching news articles were found in the last 7 days.",
-      newsUnavailable: "The news source is temporarily unavailable. Please check again later.",
+      newsUnavailable: "The news source is temporarily unavailable or rate-limited. Please check again later.",
+      newsStale: "Showing the last saved news results while the news index refreshes.",
       eventsEmpty: "No verified upcoming public events are listed yet. RICHLIST shows an event only when a reliable public source confirms it.",
       eventsUnavailable: "The events service is not configured yet.",
       alerts: "Alert preferences",
@@ -75,7 +76,8 @@ function copyText(locale, key) {
       events: "आगामी कार्यक्रम",
       loading: "सत्यापित अपडेट लोड हो रहे हैं…",
       newsEmpty: "पिछले 7 दिनों में इस व्यक्ति से जुड़ी कोई खबर नहीं मिली।",
-      newsUnavailable: "समाचार स्रोत अभी उपलब्ध नहीं है। कृपया बाद में दोबारा देखें।",
+      newsUnavailable: "समाचार स्रोत अभी उपलब्ध नहीं है या अनुरोध सीमा पर है। कृपया बाद में दोबारा देखें।",
+      newsStale: "समाचार सूचकांक अपडेट होने तक पिछली सेव की गई खबरें दिखाई जा रही हैं।"
       eventsEmpty: "अभी कोई सत्यापित आगामी सार्वजनिक कार्यक्रम दर्ज नहीं है। RICHLIST केवल विश्वसनीय सार्वजनिक स्रोत से पुष्टि होने पर कार्यक्रम दिखाता है।",
       eventsUnavailable: "कार्यक्रम सेवा अभी कॉन्फ़िगर नहीं हुई है।",
       alerts: "अलर्ट सेटिंग्स",
@@ -253,6 +255,9 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
     if (data.newsStatus !== "available") {
       newsList.append(make("p", "person-updates-empty", copyText(locale, "newsUnavailable")));
       return;
+    }
+    if (data.newsStale) {
+      newsList.append(make("p", "person-updates-meta", copyText(locale, "newsStale")));
     }
     if (!data.news?.length) {
       newsList.append(make("p", "person-updates-empty", copyText(locale, "newsEmpty")));
