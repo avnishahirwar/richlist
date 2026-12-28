@@ -7356,7 +7356,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Bernard_Arnault.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Bernard_Arnault.jpg",
+      "alt": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris in 2009",
+      "credit": "nicogenin / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bernard_Arnault.jpg",
+      "title": "Bernard Arnault at a Paris haute couture show, 2009",
+      "caption": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris on 6 July 2009",
+      "keywords": [
+        "Bernard Arnault",
+        "Bernard Arnault portrait",
+        "Bernard Arnault & family",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "francoise-bettencourt-meyers-family",
@@ -10045,7 +10065,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/%E4%B8%AD%E5%9B%BD%E5%90%8C%E8%BE%90_%E5%BC%A0%E8%BD%B6%E5%90%8D_%2854540584168%29.jpg/1280px-%E4%B8%AD%E5%9B%BD%E5%90%8C%E8%BE%90_%E5%BC%A0%E8%BD%B6%E5%90%8D_%2854540584168%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%E4%B8%AD%E5%9B%BD%E5%90%8C%E8%BE%90_%E5%BC%A0%E8%BD%B6%E5%90%8D_%2854540584168%29.jpg",
+      "alt": "Zhang Yiming at a meeting with Brazil's Ministry of Science, Technology and Innovation in 2025",
+      "credit": "Luara Baggi / Ministry of Science, Technology and Innovation (MCTI), Brazil via Wikimedia Commons",
+      "license": "Creative Commons Attribution 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E5%90%8C%E8%BE%90_%E5%BC%A0%E8%BD%B6%E5%90%8D_%2854540584168%29.jpg",
+      "title": "Zhang Yiming at a 2025 government meeting in Brasília",
+      "caption": "Zhang Yiming at a meeting at Brazil's Ministry of Science, Technology and Innovation in Brasília on 23 May 2025",
+      "keywords": [
+        "Zhang Yiming",
+        "ByteDance founder",
+        "Zhang Yiming portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Wikimedia Commons 1,280-pixel thumbnail displayed directly; the image remains unretouched and the original source is linked."
+    }
   },
   {
     "slug": "jeff-yass",
@@ -11061,7 +11101,26 @@
     ],
     "family_members": [],
     "social_profiles": [],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Uday_Kotak.jpeg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Uday_Kotak.jpeg",
+      "alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+      "credit": "Ministry of Finance, Government of India / Press Information Bureau via Wikimedia Commons",
+      "license": "Government Open Data License - India (GODL-India)",
+      "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Uday_Kotak.jpeg",
+      "title": "Uday Kotak at a public meeting, 2016",
+      "caption": "Uday Kotak at the India UK Financial Partnership meeting in New Delhi on 7 November 2016; the Commons file is an extracted crop from the government event photograph",
+      "keywords": [
+        "Uday Kotak",
+        "Uday Kotak portrait",
+        "Kotak Mahindra Bank",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Government of India Press Information Bureau photograph crop displayed directly. Provider and GODL-India attribution are retained; RICHLIST has not retouched the image."
+    },
     "net_worth_history": [],
     "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
     "public_reference_sources": [
@@ -12452,7 +12511,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Kenneth_C._Griffin_photo.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Kenneth_C._Griffin_photo.jpg",
+      "alt": "Portrait of Ken Griffin photographed by Paul Elledge in 2017",
+      "credit": "Paul Elledge / Citadel Enterprise Americas LLC via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kenneth_C._Griffin_photo.jpg",
+      "title": "Ken Griffin portrait, 2017",
+      "caption": "Portrait of Kenneth C. Griffin photographed by Paul Elledge in 2017",
+      "keywords": [
+        "Ken Griffin",
+        "Kenneth C. Griffin",
+        "Ken Griffin portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "aliko-dangote",
@@ -14943,7 +15022,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official B Capital team bio identifies his current role, Harvard degree and prior role as Facebook co-founder."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Eduardo_Saverin_CHINICT.JPG",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Eduardo_Saverin_CHINICT.JPG",
+      "alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+      "credit": "Gravesv38 / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eduardo_Saverin_CHINICT.JPG",
+      "title": "Eduardo Saverin at CHINICT, 2012",
+      "caption": "Eduardo Saverin at the 8th annual CHINICT conference in Beijing on 25 May 2012",
+      "keywords": [
+        "Eduardo Saverin",
+        "Eduardo Saverin portrait",
+        "Facebook co-founder",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    }
   },
   {
     "slug": "he-xiangjian-family",
