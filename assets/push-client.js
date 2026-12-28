@@ -77,6 +77,7 @@ export async function ensurePushSubscription() {
   if (!response.ok) throw new Error(result.error || "This device could not be registered for background alerts.");
 
   // Baseline existing items so a new device is not notified about old news/events.
-  try { await savePushBaseline(); } catch { /* Push delivery can still work with a generic alert. */ }
+  const baselineSaved = await savePushBaseline();
+  if (!baselineSaved) throw new Error("Your existing updates could not be saved as the alert baseline. Try again while signed in.");
   return { registered: true };
 }
