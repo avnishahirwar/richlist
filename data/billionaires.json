@@ -3908,6 +3908,11 @@
         "qualification": "Commerce graduate",
         "institution": "Institution not publicly disclosed in the company's biography",
         "source_url": "https://shaktipumps.com/cmd/"
+      },
+      {
+        "qualification": "Graduate",
+        "institution": "Institution not named in public director disclosure",
+        "source_url": "https://stage.shaktipumps.com/wp-content/uploads/2025/04/Shakti_Placement-Document_20240322203143.pdf#page=122"
       }
     ],
     "achievements": [],
@@ -3931,6 +3936,13 @@
         "publisher": "Shakti Pumps (India) Limited / BSE",
         "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/%5Cc399f5f4-595d-46dd-b876-01d8a9eca91f.pdf#page=62",
         "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Shakti Pumps Placement Document — Board of Directors and Senior Management (DOB / occupation / nationality / designation)",
+        "publisher": "Shakti Pumps (India) Limited",
+        "url": "https://stage.shaktipumps.com/wp-content/uploads/2025/04/Shakti_Placement-Document_20240322203143.pdf#page=122",
+        "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -4008,7 +4020,7 @@
     "city": "Indore",
     "state": "Madhya Pradesh",
     "religion": null,
-    "date_of_birth": null,
+    "date_of_birth": "1963-09-05",
     "industry": "Steel wire manufacturing",
     "industry_hi": "स्टील वायर विनिर्माण",
     "companies": [
@@ -4036,6 +4048,21 @@
         "institution": "Devi Ahilya Vishwavidyalaya (DAVV), Indore",
         "year": "1987",
         "source_url": "https://nsearchives.nseindia.com/corporate/RAJRATAN_20012024135449_20240120CMD.pdf#page=2"
+      },
+      {
+        "qualification": "B.Sc.",
+        "institution": "Not publicly specified in the director notice",
+        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
+      },
+      {
+        "qualification": "DCMA",
+        "institution": "Not publicly specified in the director notice",
+        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
+      },
+      {
+        "qualification": "MBA in Finance",
+        "institution": "Not publicly specified in the director notice",
+        "source_url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13"
       }
     ],
     "achievements": [],
@@ -4059,6 +4086,13 @@
         "publisher": "Levers for Change",
         "url": "https://leversforchange.in/team/sunil-chordia/",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rajratan Global Wire Limited — Notice of Annual General Meeting, director profile",
+        "publisher": "Rajratan Global Wire Limited / NSE",
+        "url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13",
+        "source_type": "official_date_of_birth",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -4104,8 +4138,14 @@
         "notes": "Institutional profile records Rajratan chairmanship and public roles in Indore; not a personal website."
       }
     ],
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact date published in official listed-company director disclosure.",
+    "date_of_birth_source": {
+      "title": "Rajratan Global Wire Limited — Notice of Annual General Meeting, director profile",
+      "publisher": "Rajratan Global Wire Limited / NSE",
+      "url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "vimal-todi",
@@ -4276,6 +4316,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Dilip Buildcon Chairman Dilip Suryavanshi — birthday celebration (day/month only)",
+        "publisher": "Verified public YouTube channel recording company-office celebration",
+        "url": "https://www.youtube.com/watch?v=pLMsTKBuxk0",
+        "source_type": "reported_birth_date_day_month",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -4321,7 +4368,7 @@
       }
     ],
     "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
+    "date_of_birth_note": "Public material identifies 12 October as the birthday, but a reliable birth year was not located. Do not calculate or display an age from this partial date."
   },
   {
     "slug": "devendra-jain",
@@ -4346,7 +4393,7 @@
     "city": "Bhopal",
     "state": "Madhya Pradesh",
     "religion": null,
-    "date_of_birth": null,
+    "date_of_birth": "1973-07-03",
     "industry": "Infrastructure and construction",
     "industry_hi": "इंफ्रास्ट्रक्चर एवं निर्माण",
     "companies": [
@@ -4368,6 +4415,11 @@
         "qualification": "Bachelor's degree in Civil Engineering",
         "institution": "Vikram University, Ujjain",
         "source_url": "https://dilipbuildcon.com/company/leadership/"
+      },
+      {
+        "qualification": "Bachelor of Engineering in Civil Engineering",
+        "institution": "Vikram University, Ujjain",
+        "source_url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3"
       }
     ],
     "achievements": [],
@@ -4385,6 +4437,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Dilip Buildcon Limited — Details of Director seeking Appointment / Re-Appointment",
+        "publisher": "Dilip Buildcon Limited / NSE",
+        "url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -4429,8 +4488,14 @@
         "notes": "Official company leadership profile names Devendra Jain and confirms his current role."
       }
     ],
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": "Exact date published in official listed-company director disclosure.",
+    "date_of_birth_source": {
+      "title": "Dilip Buildcon Limited — Details of Director seeking Appointment / Re-Appointment",
+      "publisher": "Dilip Buildcon Limited / NSE",
+      "url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3",
+      "accessed_date": "2026-12-28"
+    }
   },
   {
     "slug": "anil-bansal",
@@ -7522,12 +7587,26 @@
         "url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Vedanta Limited Integrated Report and Annual Accounts 2025-26 — Board of Directors, age as at 31 March 2026",
+        "publisher": "Vedanta Limited",
+        "url": "https://vedantalimited.com/vedantaFY26/docs/Statutory%20Reports.pdf#page=42",
+        "source_type": "official_governance_report",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Mining Personality — Anil Agarwal; date and place of birth stated as 24 January 1954",
+        "publisher": "Mining Weekly / Creamer Media",
+        "url": "https://www.miningweekly.com/article/anil-agarwal-2019-08-16",
+        "source_type": "reported_birth_date",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "not_verified",
-    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate.",
+    "date_of_birth_status": "conflicting",
+    "date_of_birth_note": "Public profiles report 24 January 1954, while Vedanta's FY2025-26 governance report states age 73 as at 31 March 2026, which does not reconcile with that birth date. Exact age is withheld pending clarification.",
     "date_of_birth_source": null,
     "public_reference_sources": [
       {
@@ -7570,7 +7649,10 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Vedanta leadership page identifies Anil Agarwal and his founder/chair role."
       }
-    ]
+    ],
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null
   },
   {
     "slug": "krishna-chivukula",
