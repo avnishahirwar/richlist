@@ -3144,6 +3144,14 @@
         "url": "https://en.wikipedia.org/wiki/Kumar_Mangalam_Birla",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Ananya Birla says her father has a private Instagram account; no public handle disclosed",
+        "publisher": "Moneycontrol",
+        "url": "https://www.moneycontrol.com/news/trends/ananya-birla-reveals-father-kumar-mangalam-birla-has-a-secret-instagram-account-11643391.html",
+        "source_type": "reported_private_social_presence",
+        "published_date": "2023-11-01",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3179,11 +3187,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
+        "status": "not_verified",
         "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
+        "evidence_url": "https://www.moneycontrol.com/news/trends/ananya-birla-reveals-father-kumar-mangalam-birla-has-a-secret-instagram-account-11643391.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Moneycontrol reported in November 2023 that his daughter said he had a private/secret Instagram account, but no public handle was disclosed. No username or public Instagram URL is published here; identity cannot be checked."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3289,10 +3297,17 @@
         "accessed_date": "2026-12-28"
       },
       {
-        "title": "Falguni Nayar — reported Instagram candidate",
-        "publisher": "Firstread Media third-party profile collection",
+        "title": "Falguni Nayar — reported candidate Instagram username in third-party editorial directory",
+        "publisher": "Firstread Media",
         "url": "https://embed-rech-01.dialog.cm/firstreadmedia/docs/womenpreneur_india_middle_east_united_states_-_w",
         "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "@falguninayar — identity mismatch warning for candidate handle",
+        "publisher": "Socialveins",
+        "url": "https://socialveins.com/influencer/instagram/falguninayar",
+        "source_type": "social_identity_mismatch",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -3330,10 +3345,10 @@
       {
         "platform": "instagram",
         "status": "not_verified",
-        "url": "https://www.instagram.com/falguninayar/",
-        "evidence_url": "https://embed-rech-01.dialog.cm/firstreadmedia/docs/womenpreneur_india_middle_east_united_states_-_w",
+        "url": null,
+        "evidence_url": "https://socialveins.com/influencer/instagram/falguninayar",
         "reviewed_at": "2026-12-28",
-        "notes": "A third-party editorial directory mentions @falguninayar, but no direct link from Nykaa's official biography or a verified platform page was confirmed. Candidate only; not labelled official."
+        "notes": "A third-party directory previously listed @falguninayar, but another profile directory describes the same username as a US-based wellness creator (Utah/Armelle Be Well), not Nykaa founder Falguni Nayar. This is an apparent namesake/identity mismatch. The candidate Instagram URL has been removed from the public profile; no account is asserted."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8058,7 +8073,8 @@
         "publisher": "Kalinga Voice",
         "url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
         "source_type": "reported_social_reference",
-        "accessed_date": "2026-12-28"
+        "accessed_date": "2026-12-28",
+        "published_date": "2023-02-23"
       },
       {
         "title": "Vedanta Limited Integrated Report and Annual Accounts 2025-26 — Board of Directors, age as at 31 March 2026",
@@ -8086,6 +8102,14 @@
         "publisher": "Vedanta Power Limited / Business Standard",
         "url": "https://www.vedantapower.com/wp-content/uploads/2026/06/Newspaper-Advt-in-Business-Standard-Eng-Public-Annoucement-Scheme-of-Demerger.pdf#page=2",
         "source_type": "official_governance_filing",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Anil Agarwal — Instagram post and handle cited by Hindustan Times",
+        "publisher": "Hindustan Times",
+        "url": "https://www.hindustantimes.com/trending/indian-billionaire-reveals-he-loves-working-with-gen-z-despite-having-very-little-in-common-101773812779942.html",
+        "source_type": "reported_social_reference",
+        "published_date": "2026-03-18",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -8120,9 +8144,9 @@
         "platform": "instagram",
         "status": "reported",
         "url": "https://www.instagram.com/anilagarwal_vedanta/",
-        "evidence_url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
+        "evidence_url": "https://www.hindustantimes.com/trending/indian-billionaire-reveals-he-loves-working-with-gen-z-despite-having-very-little-in-common-101773812779942.html",
         "reviewed_at": "2026-12-28",
-        "notes": "Kalinga Voice reports this handle as Anil Agarwal's Instagram and links an original reel; Vedanta-hosted reporting also attributes posts to him. No first-party account verification was found, so marked reported, not verified."
+        "notes": "Two independent published reports identify this handle as Anil Agarwal's account and embed/link a post from it (Kalinga Voice, 23 February 2023; Hindustan Times, 18 March 2026). The account itself and platform verification badge were not independently inspected, so it remains reported rather than verified."
       },
       {
         "platform": "google_knowledge_panel",
