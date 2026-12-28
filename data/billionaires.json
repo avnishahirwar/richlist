@@ -152,7 +152,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -160,7 +160,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -168,7 +168,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -248,7 +248,14 @@
         "E-commerce, cloud computing and aerospace portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/jeffbezos/",
+        "official": false
+      }
+    ],
     "source_of_wealth": "Publicly attributed to Amazon equity and business interests, alongside other private investments.",
     "estimated_net_worth": "391 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
@@ -302,6 +309,13 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Jeff Bezos — Instagram reference in verified Lex Fridman interview description",
+        "publisher": "Lex Fridman (verified YouTube channel)",
+        "url": "https://www.youtube.com/watch?v=DcWqzZ3I2cY",
+        "source_type": "reported_social_reference",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -451,15 +465,15 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://www.instagram.com/jeffbezos/",
+        "evidence_url": "https://www.youtube.com/watch?v=DcWqzZ3I2cY",
+        "reviewed_at": "2026-12-28",
+        "notes": "A verified Lex Fridman interview channel description links to /jeffbezos as Jeff Bezos's Instagram. Reported third-party attribution; not an official Amazon or Bezos-owned confirmation, so it is not marked verified."
       },
       {
         "platform": "google_knowledge_panel",
@@ -467,7 +481,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -786,7 +800,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -972,7 +986,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -980,7 +994,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -988,7 +1002,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -1174,7 +1188,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -1182,7 +1196,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -1190,7 +1204,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -1379,7 +1393,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -1387,7 +1401,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -1395,7 +1409,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -1762,7 +1776,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -1770,7 +1784,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -1778,7 +1792,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -1961,7 +1975,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -1969,7 +1983,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -1977,7 +1991,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -2149,7 +2163,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -2157,7 +2171,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2165,7 +2179,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -2343,7 +2357,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -2351,7 +2365,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2359,7 +2373,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -2532,7 +2546,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -2540,7 +2554,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2548,7 +2562,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -2728,7 +2742,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -2736,7 +2750,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2744,7 +2758,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -2887,7 +2901,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -2895,7 +2909,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -2903,7 +2917,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3079,7 +3093,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3087,7 +3101,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3095,7 +3109,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3229,7 +3243,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3245,7 +3259,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3379,7 +3393,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3387,7 +3401,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3395,7 +3409,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3571,6 +3585,13 @@
         "url": "https://toppodcast.com/podcast_feeds/figuring-out-with-raj-shamani-raj-shamani/",
         "source_type": "social_identity_candidate",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kiran Mazumdar-Shaw — candidate social handle in interview notes",
+        "publisher": "Figuring Out with Raj Shamani — show notes",
+        "url": "https://toppodcast.com/podcast_feeds/figuring-out-with-raj-shamani-raj-shamani/?episode_page=7",
+        "source_type": "social_identity_candidate",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -3607,10 +3628,10 @@
       {
         "platform": "instagram",
         "status": "not_verified",
-        "url": "https://www.instagram.com/realkiranshaws/",
-        "evidence_url": "https://narrativegroup.co/talents/kiran-mazumdar-shaw/",
+        "url": "https://www.instagram.com/kiranmazumdar_shaw/",
+        "evidence_url": "https://toppodcast.com/podcast_feeds/figuring-out-with-raj-shamani-raj-shamani/?episode_page=7",
         "reviewed_at": "2026-12-28",
-        "notes": "Candidate @realkiranshaws is listed by a third-party talent directory; a separate podcast page lists @kiranmazumdar_shaw. No direct link from Kiran's personal blog or Biocon to either handle was confirmed, so neither is labelled official."
+        "notes": "Interview show notes list this candidate handle, while a separate talent directory lists @realkiranshaws. Neither was linked directly from her official website or Biocon profile; conflicting candidates, not verified."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3618,7 +3639,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3711,7 +3732,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3719,7 +3740,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3727,7 +3748,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3812,7 +3833,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3820,7 +3841,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3828,7 +3849,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -3928,7 +3949,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -3936,7 +3957,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -3944,7 +3965,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4056,7 +4077,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4064,7 +4085,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4072,7 +4093,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4160,7 +4181,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4168,7 +4189,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4176,7 +4197,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4272,7 +4293,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4280,7 +4301,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4288,7 +4309,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4381,7 +4402,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4389,7 +4410,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4397,7 +4418,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4493,7 +4514,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4501,7 +4522,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4509,7 +4530,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4610,7 +4631,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4618,7 +4639,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4626,7 +4647,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4725,7 +4746,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4733,7 +4754,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4741,7 +4762,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4852,7 +4873,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4860,7 +4881,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4868,7 +4889,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -4960,7 +4981,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -4968,7 +4989,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -4976,7 +4997,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5100,7 +5121,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5108,7 +5129,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5116,7 +5137,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5233,7 +5254,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5241,7 +5262,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5249,7 +5270,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5372,7 +5393,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5380,7 +5401,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5388,7 +5409,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5505,7 +5526,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5513,7 +5534,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5521,7 +5542,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5645,7 +5666,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5653,7 +5674,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5661,7 +5682,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5785,7 +5806,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5793,7 +5814,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5801,7 +5822,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -5930,7 +5951,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -5938,7 +5959,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -5946,7 +5967,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6081,7 +6102,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6089,7 +6110,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6097,7 +6118,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6228,7 +6249,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6236,7 +6257,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6244,7 +6265,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6408,7 +6429,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6531,7 +6552,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6539,7 +6560,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6547,7 +6568,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6670,7 +6691,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6678,7 +6699,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6686,7 +6707,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6810,7 +6831,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6818,7 +6839,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6826,7 +6847,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -6956,7 +6977,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -6964,7 +6985,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -6972,7 +6993,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7147,7 +7168,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7247,7 +7268,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -7255,7 +7276,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7263,7 +7284,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7382,7 +7403,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -7390,7 +7411,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7398,7 +7419,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7432,7 +7453,14 @@
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/anilagarwal_vedanta/",
+        "official": false
+      }
+    ],
     "source_of_wealth": "Anil Agarwal is the founder and chairman of Vedanta Resources. Forbes India ranked him forty-first in 2026 with estimated wealth of USD 6.4 billion.",
     "estimated_net_worth": "6.4 billion",
     "wealth_estimate_value": 6.4,
@@ -7487,6 +7515,13 @@
         "url": "https://www.vedantalimited.com/public/uploads/18437/4th-march26-economic-times-from-attention-to-small-things-in-life-to-rs-40000-cr-fortune--vedanta-group-tycoon-anil-agarwal-shares-his-surprising-success-mantra.pdf#page=1",
         "source_type": "social_identity_candidate",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Anil Agarwal Wows Fans with a Debut Reel on Instagram",
+        "publisher": "Kalinga Voice",
+        "url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -7509,15 +7544,15 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
-        "status": "not_verified",
+        "status": "reported",
         "url": "https://www.instagram.com/anilagarwal_vedanta/",
-        "evidence_url": "https://www.vedantalimited.com/public/uploads/18437/4th-march26-economic-times-from-attention-to-small-things-in-life-to-rs-40000-cr-fortune--vedanta-group-tycoon-anil-agarwal-shares-his-surprising-success-mantra.pdf#page=1",
+        "evidence_url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
         "reviewed_at": "2026-12-28",
-        "notes": "A media report hosted on Vedanta's website references Anil Agarwal's Instagram activity and names the @anilagarwal_vedanta handle. Platform badge and direct link from his own official biography were not checked; candidate only."
+        "notes": "Kalinga Voice reports this handle as Anil Agarwal's Instagram and links an original reel; Vedanta-hosted reporting also attributes posts to him. No first-party account verification was found, so marked reported, not verified."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7525,7 +7560,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7675,7 +7710,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -7683,7 +7718,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7691,7 +7726,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7805,7 +7840,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -7813,7 +7848,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7821,7 +7856,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -7945,7 +7980,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -7953,7 +7988,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -7961,7 +7996,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8061,7 +8096,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8069,7 +8104,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8077,7 +8112,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8170,7 +8205,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8178,7 +8213,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8186,7 +8221,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8316,7 +8351,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8324,7 +8359,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8332,7 +8367,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8449,7 +8484,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8457,7 +8492,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8465,7 +8500,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8582,7 +8617,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8590,7 +8625,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8598,7 +8633,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8713,7 +8748,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8721,7 +8756,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8729,7 +8764,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8842,7 +8877,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8850,7 +8885,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8858,7 +8893,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -8978,7 +9013,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -8986,7 +9021,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -8994,7 +9029,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9113,7 +9148,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9121,7 +9156,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9129,7 +9164,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9266,7 +9301,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9274,7 +9309,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9282,7 +9317,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9401,7 +9436,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9409,7 +9444,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9417,7 +9452,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9530,7 +9565,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9538,7 +9573,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9546,7 +9581,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9658,7 +9693,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9666,7 +9701,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9674,7 +9709,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9795,7 +9830,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9803,7 +9838,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9811,7 +9846,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -9917,7 +9952,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -9925,7 +9960,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -9933,7 +9968,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10072,7 +10107,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10080,7 +10115,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10088,7 +10123,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10215,7 +10250,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10223,7 +10258,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10231,7 +10266,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10343,7 +10378,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10351,7 +10386,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10359,7 +10394,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10484,7 +10519,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10492,7 +10527,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10500,7 +10535,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10618,7 +10653,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10626,7 +10661,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10634,7 +10669,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10770,7 +10805,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10778,7 +10813,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10786,7 +10821,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -10906,7 +10941,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -10914,7 +10949,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -10922,7 +10957,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11060,7 +11095,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11068,7 +11103,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11076,7 +11111,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11208,7 +11243,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11216,7 +11251,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11224,7 +11259,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11346,7 +11381,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11354,7 +11389,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11362,7 +11397,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11491,7 +11526,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11499,7 +11534,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11507,7 +11542,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11635,7 +11670,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11643,7 +11678,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11651,7 +11686,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11787,7 +11822,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11795,7 +11830,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11803,7 +11838,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -11940,7 +11975,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -11948,7 +11983,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -11956,7 +11991,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12071,7 +12106,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12079,7 +12114,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12087,7 +12122,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12202,7 +12237,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12210,7 +12245,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12218,7 +12253,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12351,7 +12386,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12359,7 +12394,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12367,7 +12402,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12481,7 +12516,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12489,7 +12524,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12497,7 +12532,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12620,7 +12655,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12628,7 +12663,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12636,7 +12671,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12764,7 +12799,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12772,7 +12807,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12780,7 +12815,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -12908,7 +12943,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -12916,7 +12951,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -12924,7 +12959,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13056,7 +13091,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13064,7 +13099,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13072,7 +13107,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13202,7 +13237,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13210,7 +13245,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13218,7 +13253,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13341,7 +13376,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13349,7 +13384,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13357,7 +13392,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13486,7 +13521,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13494,7 +13529,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13502,7 +13537,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13637,7 +13672,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13645,7 +13680,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13653,7 +13688,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13775,7 +13810,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13783,7 +13818,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13791,7 +13826,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
@@ -13929,7 +13964,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "instagram",
@@ -13937,7 +13972,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "No person-specific account could be confirmed from a primary source in this research pass. A matching display name or third-party search snippet alone is not sufficient to publish an official social link. Re-check against the person's own website, a company biography or direct platform verification."
       },
       {
         "platform": "google_knowledge_panel",
@@ -13945,7 +13980,7 @@
         "url": null,
         "evidence_url": null,
         "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
         "platform": "official_website",
