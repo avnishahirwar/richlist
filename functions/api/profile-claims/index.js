@@ -12,6 +12,9 @@ async function getPublishedPerson(db, slug) {
 }
 
 export async function onRequestGet({ request, env }) {
+  if (env.PROFILE_CLAIMS_ENABLED !== "true") {
+    return json({enabled:false,verifiedPerson:false,myClaim:null,myChanges:[]});
+  }
   if (!env.RICHDB || !env.INTELDB) return json({ error: "Profile claim service is not configured." }, 503);
   const slug = new URL(request.url).searchParams.get("slug") || "";
   if (!validProfileSlug(slug)) return json({ error: "Choose a valid published person profile." }, 400);
