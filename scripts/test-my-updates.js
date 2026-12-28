@@ -28,6 +28,8 @@ assert.ok(ui.includes("/api/follows/updates"), "The UI must load the authenticat
 assert.ok(ui.includes("/api/follows/preferences"), "The UI must save each person's alert preferences.");
 assert.ok(ui.includes("Notification.requestPermission"), "Browser alerts must require explicit permission.");
 assert.ok(ui.includes("15 * 60 * 1000"), "The live feed should use a moderate polling interval.");
+assert.ok(ui.includes("disablePushSubscription") && ui.includes("disable-push-device"), "The dashboard must offer a control to remove this device push subscription.");
+assert.ok(page.includes("disable-push-device"), "The My Updates page must expose a device-level push removal control.");
 assert.ok(ui.includes("visibilitychange"), "The feed should refresh when the user returns to the page.");
 assert.ok(ui.includes("localStorage"), "Seen update IDs should persist between visits on the same browser.");
 assert.ok(ui.includes("newsEnabled") && ui.includes("eventsEnabled") && ui.includes("browserEnabled"));
