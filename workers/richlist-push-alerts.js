@@ -179,7 +179,7 @@ async function processRecentEvents(db, env, tokenCache, budget) {
   const result = await db.prepare(
     "SELECT event_id,person_slug,title FROM person_events " +
     "WHERE status='published' AND starts_at>=? AND updated_at>=? " +
-    "ORDER BY updated_at DESC LIMIT 10"
+    "ORDER BY updated_at DESC LIMIT 5"
   ).bind(now, cutoff).all();
 
   let deliveries = 0;
@@ -260,7 +260,7 @@ export default {
     }
     const tokenCache = new Map();
     // Bound each Cron invocation to remain well below the Free subrequest quota.
-    const budget = { remaining: 20 };
+    const budget = { remaining: 8 };
     const eventDeliveries = await processRecentEvents(env.RICHDB, env, tokenCache, budget);
     const newsDeliveries = await refreshOneFollowedPerson(env.RICHDB, env, tokenCache, budget);
     console.log(JSON.stringify({
