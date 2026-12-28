@@ -84,7 +84,7 @@ export function validateProfileChange(input) {
   }
   if (fieldKey === "date_of_birth" && proposedValue) {
     const date = new Date(proposedValue + "T00:00:00Z");
-    const isValidIsoDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(proposedValue) &&
+    const isValidIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(proposedValue) &&
       Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === proposedValue;
     if (!isValidIsoDate) errors.push("date_of_birth must be a valid ISO date in YYYY-MM-DD format.");
   }
