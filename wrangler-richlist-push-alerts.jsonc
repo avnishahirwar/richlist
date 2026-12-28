@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/wrangler.json",
+  "name": "richlist-push-alerts",
+  "main": "workers/richlist-push-alerts.js",
+  "compatibility_date": "2026-12-28",
+  "workers_dev": false,
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "RICHDB",
+      "database_name": "richlist-memberships",
+      "database_id": "b7d836ca-8524-4ae1-8791-12c3d69ca5bc"
+    }
+  ],
+  "vars": {
+    "VAPID_PUBLIC_KEY": "BKDOav8GJCuCooxxKAQz3hU9Z9jhB8hquUcR5UL-woJWs1UsGAWevWAwsCfdp2M35HyugKQAZSXPwhXp8ZQXSNo",
+    "VAPID_SUBJECT": "https://richlist.pages.dev/about"
+  }
+}

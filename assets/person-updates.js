@@ -50,8 +50,9 @@ function copyText(locale, key) {
       alerts: "Alert preferences",
       newsAlerts: "News alerts",
       eventAlerts: "Event alerts",
-      browserAlerts: "Browser notifications",
-      browserNote: "Browser alerts are delivered only while this profile page is open. Background push alerts are not enabled yet.",
+      browserAlerts: "Browser notifications while the page is open",
+      pushAlerts: "Background push alerts (even when RICHLIST is closed)",
+      browserNote: "Enable Background push alerts to receive a device notification when a new news item or verified event is detected.",
       followPrompt: "Follow this person to save your alert preferences and receive updates while you are browsing RICHLIST.",
       signInPrompt: "Sign in to an existing RICHLIST account, then Follow this person to configure alerts.",
       saved: "Alert preferences saved.",
@@ -89,8 +90,9 @@ function copyText(locale, key) {
       alerts: "अलर्ट सेटिंग्स",
       newsAlerts: "समाचार अलर्ट",
       eventAlerts: "कार्यक्रम अलर्ट",
-      browserAlerts: "ब्राउज़र नोटिफिकेशन",
-      browserNote: "ब्राउज़र अलर्ट तभी मिलेंगे जब यह प्रोफ़ाइल पेज खुला रहेगा। पेज बंद होने पर पुश अलर्ट अभी उपलब्ध नहीं हैं।",
+      browserAlerts: "पेज खुला रहने पर ब्राउज़र नोटिफिकेशन",
+      pushAlerts: "Background push alerts (पेज बंद होने पर भी)",
+      browserNote: "नई खबर या सत्यापित कार्यक्रम मिलने पर फोन पर नोटिफिकेशन पाने के लिए Background push alerts चालू करें।",
       followPrompt: "अलर्ट सेटिंग्स सेव करने और RICHLIST ब्राउज़ करते समय अपडेट पाने के लिए इस व्यक्ति को Follow करें।",
       signInPrompt: "अलर्ट सेट करने के लिए अपने मौजूदा RICHLIST अकाउंट में साइन इन करके इस व्यक्ति को Follow करें।",
       saved: "अलर्ट सेटिंग्स सेव हो गईं।",
@@ -178,7 +180,8 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   const preferences = {
     newsEnabled: true,
     eventsEnabled: true,
-    browserEnabled: false
+    browserEnabled: false,
+    pushEnabled: false
   };
 
   function addPreference(key, label, disabled = true) {
@@ -188,6 +191,17 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
     input.checked = preferences[key];
     input.disabled = disabled;
     input.addEventListener("change", async () => {
+      if (key === "pushEnabled" && input.checked) {
+        try {
+          const { ensurePushSubscription } = await import("/assets/push-client.js");
+          await ensurePushSubscription();
+        } catch (error) {
+          input.checked = false;
+          preferences.pushEnabled = false;
+          settingsStatus.textContent = error.message || copyText(locale, "settingsUnavailable");
+          return;
+        }
+      }
       if (key === "browserEnabled" && input.checked) {
         if (!("Notification" in window)) {
           input.checked = false;
@@ -218,6 +232,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   let newsInput;
   let eventsInput;
   let browserInput;
+  let pushInput;
   let isFollowing = false;
   let accessMessage = null;
   let lastNewsIds = null;
@@ -248,6 +263,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
     newsInput.disabled = !enabled;
     eventsInput.disabled = !enabled;
     browserInput.disabled = !enabled;
+    pushInput.disabled = !enabled;
   }
 
   function stopPolling() {
@@ -474,6 +490,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
       newsInput.checked = preferences.newsEnabled;
       eventsInput.checked = preferences.eventsEnabled;
       browserInput.checked = preferences.browserEnabled;
+      pushInput.checked = preferences.pushEnabled;
       if (preferences.browserEnabled && (!("Notification" in window) || Notification.permission !== "granted")) {
         preferences.browserEnabled = false;
         browserInput.checked = false;
@@ -490,6 +507,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   newsInput = addPreference("newsEnabled", copyText(locale, "newsAlerts"));
   eventsInput = addPreference("eventsEnabled", copyText(locale, "eventAlerts"));
   browserInput = addPreference("browserEnabled", copyText(locale, "browserAlerts"));
+  pushInput = addPreference("pushEnabled", copyText(locale, "pushAlerts"));
   window.addEventListener("richlist:follow-change", event => {
     if (event.detail?.slug === slug) setupFollowingPreferences();
   });

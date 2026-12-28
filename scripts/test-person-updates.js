@@ -94,6 +94,7 @@ const ui = fs.readFileSync(path.join(root, "assets/person-updates.js"), "utf8");
 const migration = fs.readFileSync(path.join(root, "migrations/0007_person_updates_and_alerts.sql"), "utf8");
 const preferencesApi = fs.readFileSync(path.join(root, "functions/api/follows/preferences.js"), "utf8");
 const updatesApi = fs.readFileSync(path.join(root, "functions/api/person-updates/[slug].js"), "utf8");
+const pushClient = fs.readFileSync(path.join(root, "assets/push-client.js"), "utf8");
 const newsCacheMigration = fs.readFileSync(path.join(root, "migrations/0008_person_news_cache.sql"), "utf8");
 assert.ok(profileLoader.includes('import("/assets/person-updates.js")'));
 assert.ok(ui.includes("Latest News") && ui.includes("Upcoming Events"));
@@ -102,6 +103,9 @@ assert.ok(ui.includes("15 * 60 * 1000"), "Followed profile alerts should use a m
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS person_events"));
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS follow_alert_preferences"));
 assert.ok(preferencesApi.includes("sameOrigin(request)"));
+assert.ok(preferencesApi.includes("push_enabled") && preferencesApi.includes("pushEnabled"));
+assert.ok(ui.includes("pushEnabled") && ui.includes("ensurePushSubscription"));
+assert.ok(pushClient.includes("pushManager.subscribe"));
 assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_cache"));
 assert.ok(newsCacheMigration.includes("CREATE TABLE IF NOT EXISTS person_news_api_state"));
 assert.ok(updatesApi.includes("UPDATE person_news_api_state"));

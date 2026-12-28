@@ -54,7 +54,8 @@ export async function onRequestGet({ request, env }) {
       "SELECT f.billionaire_slug AS slug,f.created_at AS followed_at," +
       "COALESCE(p.news_enabled,1) AS news_enabled," +
       "COALESCE(p.events_enabled,1) AS events_enabled," +
-      "COALESCE(p.browser_enabled,0) AS browser_enabled " +
+      "COALESCE(p.browser_enabled,0) AS browser_enabled," +
+      "COALESCE(p.push_enabled,0) AS push_enabled " +
       "FROM follows f LEFT JOIN follow_alert_preferences p " +
       "ON p.user_id=f.user_id AND p.billionaire_slug=f.billionaire_slug " +
       "WHERE f.user_id=? ORDER BY f.created_at DESC LIMIT 100"
@@ -117,7 +118,8 @@ export async function onRequestGet({ request, env }) {
         preferences: {
           newsEnabled: row.news_enabled === 1,
           eventsEnabled: row.events_enabled === 1,
-          browserEnabled: row.browser_enabled === 1
+          browserEnabled: row.browser_enabled === 1,
+          pushEnabled: row.push_enabled === 1
         },
         newsStatus: cached ? (news.length ? "available" : "empty") : "not_cached",
         newsStale: cached ? Number(cached.expires_at) <= now : false,
