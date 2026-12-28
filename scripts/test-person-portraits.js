@@ -104,21 +104,21 @@ for(const person of withPortraits){
 
 const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
 let checkedPersonLinks=0;
+const portraitClassPattern=/<img\b[^>]*class=["'][^"']*(?:rich-person-inline-photo|directory-photo|ranking-person-portrait|country-person-photo|today-mover-photo|comparison-person-portrait|compare-result-person-photo|research-person-photo)["'][^>]*>/i;
 for(const file of collectHtmlFiles(root)){
   const html=read(path.relative(root,file));
   const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)];
   for(const match of anchors){
     const anchor=match[0];
     const opening=anchor.match(/^<a\b[^>]*>/i)?.[0]||"";
-    if(/<img\b/i.test(anchor))continue;
-    const classes=opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2]||"";
-    if(/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(classes))continue;
     const href=opening.match(/\bhref=(["'])(.*?)\1/i)?.[2];
     const slug=personSlugFromHref(href);
     const profile=slug?profilesBySlug.get(slug):null;
     if(!profile)continue;
     checkedPersonLinks++;
-    assert.ok(anchor.includes("rich-person-inline-photo"),
+    const hasMarkedPortrait=portraitClassPattern.test(anchor);
+    const hasHomeAvatar=/<span\b[^>]*class=["']market-avatar["'][^>]*>[\s\S]*?<img\b/i.test(anchor);
+    assert.ok(hasMarkedPortrait||hasHomeAvatar,
       path.relative(root,file)+" links to "+profile.name+" without a portrait thumbnail.");
   }
 }
