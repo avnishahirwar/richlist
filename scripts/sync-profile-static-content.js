@@ -59,7 +59,7 @@ function setAttribute(tag, name, value) {
   return tag.replace(/\s*\/?\s*>$/, " " + name + '="' + escaped + '">');
 }
 
-function insertProfilePortrait(html, profile) {
+function insertProfilePortrait(html, profile, hindi) {
   const image = profile?.image;
   const expectedPath = "assets/library/people/" + profile.slug + "/portrait.webp";
   if (!image?.url || image.local_path !== expectedPath ||
@@ -101,7 +101,9 @@ function insertProfilePortrait(html, profile) {
       '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(image.license) + "</a> · " +
       '<a class="text-link" href="' + escapeHtml(image.source_url) +
       '" target="_blank" rel="noopener noreferrer nofollow">Image source</a>' +
-      (image.transformation_note ? " · " + escapeHtml(image.transformation_note) : "");
+      (image.transformation_note ? " · " + escapeHtml(hindi
+        ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
+        : image.transformation_note) : "");
     html = html.replace(attributionPattern, "$1" + attribution + "$3");
   }
   return { html, added: true };
@@ -248,7 +250,7 @@ function main() {
       const file = path.join(ROOT, relative);
       if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
       const before = fs.readFileSync(file, "utf8");
-      const portraitResult = insertProfilePortrait(before, profile);
+      const portraitResult = insertProfilePortrait(before, profile, hindi);
       const sourceResult = syncProfileSources(portraitResult.html, profile, hindi);
       const socialResult = insertSocialIcons(sourceResult.html, profile, hindi);
       sourceLinksAdded += sourceResult.added;
