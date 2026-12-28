@@ -5,8 +5,10 @@
     records: [],
     drafts: [],
     assets: [],
+    events: [],
     activeDraftId: "",
-    selectedAssetId: ""
+    selectedAssetId: "",
+    activeEventId: ""
   };
 
   async function api(path, options = {}) {
@@ -44,8 +46,11 @@
     document.querySelectorAll(".admin-tab").forEach(tab => {
       tab.classList.toggle("active", tab.dataset.panel === panelId);
     });
+    if (panelId === "overview-panel") loadOverview();
+    if (panelId === "events-panel") loadEvents();
     if (panelId === "drafts-panel") loadDrafts();
     if (panelId === "assets-panel") loadAssets();
+    if (panelId === "audit-panel") loadAudit();
     if (panelId === "metrics-panel") loadMetrics();
   }
 
@@ -350,6 +355,265 @@
     }
   }
 
+
+  function displayDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    return Number.isFinite(date.getTime()) ? date.toLocaleString() : String(value);
+  }
+
+  function makeTable(headers, rows) {
+    const table = document.createElement("table");
+    table.className = "admin-table";
+    const head = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    headers.forEach(label => {
+      const th = document.createElement("th");
+      th.textContent = label;
+      headRow.append(th);
+    });
+    head.append(headRow);
+    const body = document.createElement("tbody");
+    rows.forEach(values => {
+      const tr = document.createElement("tr");
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value == null || value === "" ? "—" : String(value);
+        tr.append(td);
+      });
+      body.append(tr);
+    });
+    table.append(head, body);
+    return table;
+  }
+
+  async function loadOverview() {
+    const cards = byId("overview-cards");
+    const recent = byId("overview-recent");
+    cards.textContent = "Loading platform overview…";
+    recent.textContent = "Loading activity…";
+    try {
+      const [overview, activity] = await Promise.all([
+        api("/api/admin/overview"),
+        api("/api/admin/audit?limit=8")
+      ]);
+      cards.replaceChildren();
+      const values = [
+        ["People", overview.counts.people],
+        ["Companies", overview.counts.companies],
+        ["Countries", overview.counts.countries],
+        ["Ownership links", overview.counts.ownership],
+        ["Open drafts", overview.drafts.open],
+        ["Registered assets", overview.assets.total],
+        ["Published events", overview.events.published],
+        ["API requests · 24h", overview.metrics.requests24h]
+      ];
+      values.forEach(([label, value]) => cards.append(makeMetricCard(label, value)));
+      const meta = document.createElement("p");
+      meta.className = "admin-muted admin-release-meta";
+      meta.textContent = "Active release " + overview.release.id + " · imported " + displayDate(overview.release.importedAt) +
+        " · metrics collection " + (overview.metrics.collectionEnabled ? "enabled" : "disabled");
+      cards.append(meta);
+      recent.replaceChildren();
+      const rows = activity.data || [];
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No admin actions have been recorded yet.";
+        recent.append(empty);
+      } else {
+        recent.append(makeTable(
+          ["When", "Actor", "Action", "Record", "Reason"],
+          rows.map(row => [displayDate(row.created_at), row.actor, row.action, [row.entity_type, row.entity_key].filter(Boolean).join(" · "), row.reason])
+        ));
+      }
+      setStatus("Admin session verified. Published research remains protected; edits require review before release.");
+    } catch (error) {
+      cards.textContent = error.message;
+      recent.textContent = "Activity is unavailable until admin access is configured.";
+      setStatus(error.message, true);
+    }
+  }
+
+  async function loadAudit() {
+    const host = byId("audit-table");
+    host.textContent = "Loading audit history…";
+    try {
+      const result = await api("/api/admin/audit?limit=100");
+      const rows = result.data || [];
+      host.replaceChildren();
+      if (!rows.length) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No admin audit entries have been recorded yet.";
+        host.append(empty);
+        return;
+      }
+      host.append(makeTable(
+        ["When", "Actor", "Action", "Entity", "Key", "Reason", "Log type"],
+        rows.map(row => [displayDate(row.created_at), row.actor, row.action, row.entity_type, row.entity_key, row.reason, row.source])
+      ));
+    } catch (error) {
+      host.textContent = error.message;
+    }
+  }
+
+  function localDateTimeToIso(value, timeZone) {
+    if (!value) return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+    if (!match) throw new Error("Enter a valid event date and time.");
+    const target = match.slice(1).map(Number);
+    const targetUtc = Date.UTC(target[0], target[1] - 1, target[2], target[3], target[4], 0);
+    let candidate = targetUtc;
+    const formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+    });
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const parts = Object.fromEntries(formatter.formatToParts(new Date(candidate))
+        .filter(part => part.type !== "literal").map(part => [part.type, Number(part.value)]));
+      const representedUtc = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+      const difference = targetUtc - representedUtc;
+      candidate += difference;
+      if (difference === 0) break;
+    }
+    return new Date(candidate).toISOString();
+  }
+
+  function isoToLocalDateTime(value, timeZone) {
+    if (!value) return "";
+    const formatter = new Intl.DateTimeFormat("en-CA", {
+      timeZone, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    });
+    const parts = Object.fromEntries(formatter.formatToParts(new Date(value))
+      .filter(part => part.type !== "literal").map(part => [part.type, part.value]));
+    return parts.year + "-" + parts.month + "-" + parts.day + "T" + parts.hour + ":" + parts.minute;
+  }
+
+  function resetEventForm() {
+    state.activeEventId = "";
+    byId("event-form").reset();
+    byId("event-id").value = "";
+    byId("event-timezone").value = "Asia/Kolkata";
+    byId("event-status").value = "draft";
+    byId("event-editor-title").textContent = "Add an event";
+    byId("event-save-status").textContent = "New event draft. Add two independent HTTPS source links before publishing.";
+  }
+
+  function fillEventForm(event) {
+    state.activeEventId = event.event_id;
+    byId("event-id").value = event.event_id;
+    byId("event-person").value = event.person_slug || "";
+    byId("event-title").value = event.title || "";
+    byId("event-description").value = event.description || "";
+    byId("event-timezone").value = event.time_zone || "UTC";
+    byId("event-start").value = isoToLocalDateTime(event.starts_at, byId("event-timezone").value);
+    byId("event-end").value = isoToLocalDateTime(event.ends_at, byId("event-timezone").value);
+    byId("event-venue").value = event.venue || "";
+    byId("event-location").value = event.location || "";
+    byId("event-status").value = event.status || "draft";
+    byId("event-url").value = event.event_url || "";
+    byId("event-source-name").value = event.source_name || "";
+    byId("event-source-url").value = event.source_url || "";
+    byId("event-reason").value = "Updated after checking the official event page and verification source.";
+    byId("event-editor-title").textContent = "Edit " + (event.title || event.event_id);
+    byId("event-save-status").textContent = "Editing " + event.event_id + ". Saving creates a new audit entry.";
+  }
+
+  async function loadEvents() {
+    const host = byId("event-list");
+    const count = byId("event-count");
+    host.replaceChildren();
+    count.textContent = "Loading events…";
+    try {
+      const [eventsResult, peopleResult] = await Promise.all([
+        api("/api/admin/person-events"),
+        api("/api/admin/records?type=person&limit=100")
+      ]);
+      state.events = eventsResult.events || [];
+      const datalist = byId("event-people");
+      datalist.replaceChildren();
+      (peopleResult.data || []).forEach(person => {
+        const option = document.createElement("option");
+        option.value = person.recordKey;
+        option.label = person.name || person.recordKey;
+        datalist.append(option);
+      });
+      count.textContent = state.events.length + " event records";
+      if (!state.events.length) {
+        const empty = document.createElement("p");
+        empty.className = "admin-muted";
+        empty.textContent = "No events yet. Add an evidence-backed event using the form.";
+        host.append(empty);
+      }
+      state.events.forEach(event => {
+        const row = document.createElement("div");
+        row.className = "admin-event-row";
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = event.title;
+        const meta = document.createElement("small");
+        meta.textContent = event.person_slug + " · " + displayDate(event.starts_at) + " · " + event.status;
+        info.append(title, meta);
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "button button-outline";
+        edit.textContent = "Edit event";
+        edit.addEventListener("click", () => fillEventForm(event));
+        row.append(info, edit);
+        host.append(row);
+      });
+    } catch (error) {
+      count.textContent = error.message;
+      setStatus(error.message, true);
+    }
+  }
+
+  async function saveEvent(event) {
+    event.preventDefault();
+    const timeZone = byId("event-timezone").value.trim();
+    let startsAt, endsAt;
+    try {
+      startsAt = localDateTimeToIso(byId("event-start").value, timeZone);
+      endsAt = localDateTimeToIso(byId("event-end").value, timeZone);
+    } catch (error) {
+      byId("event-save-status").textContent = error.message;
+      return;
+    }
+    const body = {
+      eventId: state.activeEventId || undefined,
+      personSlug: byId("event-person").value.trim(),
+      title: byId("event-title").value.trim(),
+      description: byId("event-description").value.trim(),
+      startsAt,
+      endsAt,
+      timeZone,
+      venue: byId("event-venue").value.trim(),
+      location: byId("event-location").value.trim(),
+      status: byId("event-status").value,
+      eventUrl: byId("event-url").value.trim(),
+      sourceName: byId("event-source-name").value.trim(),
+      sourceUrl: byId("event-source-url").value.trim(),
+      changeReason: byId("event-reason").value.trim()
+    };
+    byId("event-save").disabled = true;
+    byId("event-save-status").textContent = "Saving event and audit record…";
+    try {
+      const result = await api("/api/admin/person-events", {method:"POST", body:JSON.stringify(body)});
+      byId("event-save-status").textContent = (result.note || "Event saved.") +
+        (result.auditLogged === false ? " Warning: audit entry could not be saved." : " Audit logged.");
+      setStatus(result.auditLogged === false ? "Event saved, but its audit entry needs attention." : "Event saved with an audit record.");
+      resetEventForm();
+      await Promise.all([loadEvents(), loadOverview(), loadAudit()]);
+    } catch (error) {
+      byId("event-save-status").textContent = error.message;
+      setStatus(error.message, true);
+    } finally {
+      byId("event-save").disabled = false;
+    }
+  }
+
   function makeMetricCard(label, value) {
     const card = document.createElement("div");
     card.className = "admin-metric-card";
@@ -408,6 +672,14 @@
   document.querySelectorAll(".admin-tab").forEach(button => {
     button.addEventListener("click", () => setSection(button.dataset.panel));
   });
+  document.querySelectorAll("[data-open-panel]").forEach(button => {
+    button.addEventListener("click", () => setSection(button.dataset.openPanel));
+  });
+  byId("overview-refresh").addEventListener("click", loadOverview);
+  byId("events-refresh").addEventListener("click", loadEvents);
+  byId("event-form").addEventListener("submit", saveEvent);
+  byId("event-new").addEventListener("click", resetEventForm);
+  byId("audit-refresh").addEventListener("click", loadAudit);
   document.querySelectorAll("[data-record-type]").forEach(button => {
     button.addEventListener("click", () => setRecordType(button.dataset.recordType));
   });
@@ -437,7 +709,7 @@
     try {
       await api("/api/admin/records?type=person&limit=1");
       setStatus("Admin session verified. Published records are read-only; edits are private, versioned drafts.");
-      await Promise.all([loadRecords(), loadDrafts()]);
+      await Promise.all([loadOverview(), loadRecords(), loadDrafts()]);
     } catch (error) {
       setStatus(error.message + " If you need to sign in, use the Account / sign in link above; the signed-in email must be on the private admin allowlist.", true);
     }

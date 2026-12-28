@@ -52,6 +52,7 @@ export function validatePersonEvent(body) {
   }
   if (!eventUrl) return { error: "The official event URL must use HTTPS." };
   if (!sourceName || !sourceUrl) return { error: "A named verification source and HTTPS source URL are required." };
+  if (eventUrl && sourceUrl === eventUrl) return { error: "The verification source URL must be separate from the official event URL." };
   if (!["draft", "published", "cancelled"].includes(status)) return { error: "Invalid event status." };
 
   try {

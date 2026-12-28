@@ -5,6 +5,7 @@ import {
   validateAssetInput
 } from "../functions/_lib/editor-validation.js";
 import { auditDatasets } from "./audit-intelligence-quality.js";
+import { validatePersonEvent } from "../functions/_lib/person_updates.js";
 
 assert.equal(normaliseIdentity("  GÁUTAM   ADÁNI "), "gautam adani");
 
@@ -42,6 +43,25 @@ assert.deepEqual(validateAssetInput(validAsset).errors, []);
 assert.ok(validateAssetInput({ ...validAsset, assetPath: "assets/library/../../private.pdf" }).errors.length > 0);
 assert.ok(validateAssetInput({ ...validAsset, permissionStatus: "restricted" }).errors.length > 0);
 assert.ok(validateAssetInput({ ...validAsset, sha256: "not-a-hash" }).errors.length > 0);
+
+const validEvent = {
+  personSlug: "elon-musk",
+  title: "Public company shareholder meeting",
+  description: "A publicly announced company event.",
+  startsAt: "2027-01-15T10:00:00+05:30",
+  endsAt: "2027-01-15T12:00:00+05:30",
+  timeZone: "Asia/Kolkata",
+  eventUrl: "https://company.example/events/meeting",
+  sourceName: "Official company newsroom",
+  sourceUrl: "https://company.example/newsroom/meeting",
+  status: "draft"
+};
+assert.deepEqual(validatePersonEvent(validEvent).error, undefined);
+assert.ok(validatePersonEvent({ ...validEvent, eventUrl: "http://unsafe.example/event" }).error);
+assert.ok(validatePersonEvent({ ...validEvent, sourceUrl: "" }).error);
+assert.ok(validatePersonEvent({ ...validEvent, sourceUrl: validEvent.eventUrl }).error);
+assert.ok(validatePersonEvent({ ...validEvent, startsAt: "2027-01-15T10:00:00" }).error);
+assert.ok(validatePersonEvent({ ...validEvent, timeZone: "Not/A_Timezone" }).error);
 
 const audit = auditDatasets({
   people: [{ slug: "one", name: "Same Person", status: "published", sources: [{ url: "https://example.com" }] },
