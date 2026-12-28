@@ -52,6 +52,61 @@ function iconSvg(platform) {
     (icons[platform] || icons.website) + "</svg>";
 }
 
+function setAttribute(tag, name, value) {
+  const escaped = escapeHtml(value);
+  const pattern = new RegExp("\\\\b" + name + "=(['\\\"])[^'\\\"]*\\\\1", "i");
+  if (pattern.test(tag)) return tag.replace(pattern, name + '="' + escaped + '"');
+  return tag.replace(/\\s*\\/?\\s*>$/, " " + name + '="' + escaped + '">');
+}
+
+function insertProfilePortrait(html, profile) {
+  const image = profile?.image;
+  const expectedPath = "assets/library/people/" + profile.slug + "/portrait.webp";
+  if (!image?.url || image.local_path !== expectedPath ||
+      image.url !== "https://richlist.pages.dev/" + expectedPath ||
+      !safeHttps(image.url) || !image.credit || !image.license || !safeHttps(image.license_url) ||
+      !safeHttps(image.source_url)) return { html, added: false };
+
+  const photoPattern = /<img\\b[^>]*\\bid=["']profile-photo["'][^>]*>/i;
+  const photoMatch = html.match(photoPattern);
+  if (!photoMatch) return { html, added: false };
+  let photo = photoMatch[0];
+  photo = setAttribute(photo, "src", "/" + expectedPath);
+  photo = setAttribute(photo, "alt", image.alt || profile.name + " portrait");
+  const classMatch = photo.match(/\\bclass=(["'])([^"']*)\\1/i);
+  if (classMatch) {
+    const classes = classMatch[2].split(/\\s+/).filter(Boolean).filter(name => name !== "hidden");
+    if (!classes.includes("profile-photo")) classes.push("profile-photo");
+    photo = photo.replace(classMatch[0], 'class="' + classes.join(" ") + '"');
+  } else {
+    photo = setAttribute(photo, "class", "profile-photo");
+  }
+  html = html.replace(photoPattern, photo);
+
+  const placeholderPattern = /<div\\b[^>]*\\bid=["']profile-photo-placeholder["'][^>]*>/i;
+  if (placeholderPattern.test(html)) {
+    html = html.replace(placeholderPattern, tag => {
+      const found = tag.match(/\\bclass=(["'])([^"']*)\\1/i);
+      const classes = found ? found[2].split(/\\s+/).filter(Boolean) : [];
+      if (!classes.includes("hidden")) classes.push("hidden");
+      return found ? tag.replace(found[0], 'class="' + classes.join(" ") + '"') :
+        tag.replace(/>$/, ' class="hidden">');
+    });
+  }
+
+  const attributionPattern = /(<p\\b[^>]*\\bid=["']photo-attribution["'][^>]*>)([\\s\\S]*?)(<\\/p>)/i;
+  if (attributionPattern.test(html)) {
+    const attribution = '<span class="photo-credit">' + escapeHtml(image.credit) + "</span> · " +
+      '<a class="text-link" href="' + escapeHtml(image.license_url) +
+      '" target="_blank" rel="noopener noreferrer nofollow">' + escapeHtml(image.license) + "</a> · " +
+      '<a class="text-link" href="' + escapeHtml(image.source_url) +
+      '" target="_blank" rel="noopener noreferrer nofollow">Image source</a>' +
+      (image.transformation_note ? " · " + escapeHtml(image.transformation_note) : "");
+    html = html.replace(attributionPattern, "$1" + attribution + "$3");
+  }
+  return { html, added: true };
+}
+
 function buildSocialMarkup(profile, hindi) {
   const items = Array.isArray(profile.social_profiles) ? profile.social_profiles : [];
   if (!items.length) return "";
@@ -179,7 +234,8 @@ function main() {
       const file = path.join(ROOT, relative);
       if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
       const before = fs.readFileSync(file, "utf8");
-      const sourceResult = syncProfileSources(before, profile, hindi);
+      const portraitResult = insertProfilePortrait(before, profile);
+      const sourceResult = syncProfileSources(portraitResult.html, profile, hindi);
       const socialResult = insertSocialIcons(sourceResult.html, profile, hindi);
       sourceLinksAdded += sourceResult.added;
       if (socialResult.added) socialBlocksAdded++;
