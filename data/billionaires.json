@@ -11524,7 +11524,26 @@
     ],
     "family_members": [],
     "social_profiles": [],
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Kushal_Pal_Singh_Latest_Image_14th_November_2024.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Kushal_Pal_Singh_Latest_Image_14th_November_2024.jpg",
+      "alt": "Kushal Pal Singh photographed in November 2024",
+      "credit": "Zimbaskr / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kushal_Pal_Singh_Latest_Image_14th_November_2024.jpg",
+      "title": "Kushal Pal Singh portrait, November 2024",
+      "caption": "Kushal Pal Singh, Indian real-estate entrepreneur, photographed on 14 November 2024",
+      "keywords": [
+        "Kushal Pal Singh",
+        "Kushal Pal Singh portrait",
+        "DLF founder",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph by Zimbaskr under CC BY-SA 4.0; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    },
     "net_worth_history": [],
     "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
     "public_reference_sources": [
@@ -15031,7 +15050,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official university profile documents Thomas Frist Jr.'s education and HCA role; the RICHLIST record is family-linked."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Thomas_F._Frist_Jr._May%2C_2010.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Thomas_F._Frist_Jr._May%2C_2010.jpg",
+      "alt": "Thomas F. Frist Jr. in May 2010",
+      "credit": "Eagledj / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Thomas_F._Frist_Jr._May,_2010.jpg",
+      "title": "Thomas F. Frist Jr. portrait, May 2010",
+      "caption": "Thomas F. Frist Jr. photographed on 9 May 2010",
+      "keywords": [
+        "Thomas F. Frist Jr.",
+        "Thomas Frist Jr. & family",
+        "HCA Healthcare co-founder",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph by Eagledj under CC BY-SA 4.0; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "eduardo-saverin",
