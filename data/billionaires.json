@@ -3771,16 +3771,8 @@
         "notes": "The Ujaas Energy board page names Anurag Mundhra and gives his board designation; directly relevant to the profile."
       }
     ],
-    "reported_age": 50,
-    "reported_age_as_of": "2026-12-28",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
-    "reported_age_source": {
-      "title": "Anurag Mundhra — regional business profile age",
-      "publisher": "The Sootr",
-      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
-      "accessed_date": "2026-12-28"
-    }
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
   },
   {
     "slug": "dinesh-patidar",
@@ -3805,7 +3797,7 @@
     "city": "Indore",
     "state": "Madhya Pradesh",
     "religion": null,
-    "date_of_birth": null,
+    "date_of_birth": "1962-03-25",
     "industry": "Pumps, manufacturing and renewable irrigation",
     "industry_hi": "पंप, विनिर्माण एवं नवीकरणीय सिंचाई",
     "companies": [
@@ -3825,7 +3817,7 @@
     "education": [
       {
         "qualification": "Commerce graduate",
-        "institution": "Not specified in company biography",
+        "institution": "Institution not publicly disclosed in the company's biography",
         "source_url": "https://shaktipumps.com/cmd/"
       }
     ],
@@ -3844,6 +3836,13 @@
         "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
         "published_date": "2026-09-24",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Shakti Pumps Annual Report 2022–23 — Director Information",
+        "publisher": "Shakti Pumps (India) Limited / BSE",
+        "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/%5Cc399f5f4-595d-46dd-b876-01d8a9eca91f.pdf#page=62",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -3887,7 +3886,15 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company biography names Dinesh Patidar and confirms his company role."
       }
-    ]
+    ],
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Shakti Pumps Annual Report 2022–23 — Director Information",
+      "publisher": "Shakti Pumps (India) Limited / BSE",
+      "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/%5Cc399f5f4-595d-46dd-b876-01d8a9eca91f.pdf#page=62",
+      "accessed_date": "2026-12-28"
+    },
+    "date_of_birth_note": "Exact date taken from a public company / stock-exchange filing reviewed on 28 December 2026."
   },
   {
     "slug": "sunil-chordia",
@@ -4008,16 +4015,8 @@
         "notes": "Institutional profile records Rajratan chairmanship and public roles in Indore; not a personal website."
       }
     ],
-    "reported_age": 60,
-    "reported_age_as_of": "2026-12-28",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
-    "reported_age_source": {
-      "title": "Sunil Chordia — institutional biography age",
-      "publisher": "Levers for Change",
-      "url": "https://leversforchange.in/team/sunil-chordia/",
-      "accessed_date": "2026-12-28"
-    }
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
   },
   {
     "slug": "vimal-todi",
@@ -4232,16 +4231,8 @@
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
       }
     ],
-    "reported_age": 62,
-    "reported_age_as_of": "2026-12-28",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
-    "reported_age_source": {
-      "title": "Dilip Suryavanshi — regional business profile age",
-      "publisher": "The Sootr",
-      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
-      "accessed_date": "2026-12-28"
-    }
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
   },
   {
     "slug": "devendra-jain",
@@ -4349,16 +4340,8 @@
         "notes": "Official company leadership profile names Devendra Jain and confirms his current role."
       }
     ],
-    "reported_age": 53,
-    "reported_age_as_of": "2026-12-28",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
-    "reported_age_source": {
-      "title": "Devendra Jain — regional business profile age",
-      "publisher": "The Sootr",
-      "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
-      "accessed_date": "2026-12-28"
-    }
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate."
   },
   {
     "slug": "anil-bansal",
@@ -5693,6 +5676,13 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Walmart 2016 Proxy Statement — Jim C. Walton biography",
+        "publisher": "Walmart Inc.",
+        "url": "https://stock.walmart.com/_assets/_3080d8d91811bb77088b552b06cc9622/walmart/db/950/9643/proxy_statement/Proxy-Statement.pdf#page=23",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "regional_rankings": {},
@@ -5747,11 +5737,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "status": "reported",
+        "url": "https://stock.walmart.com/_assets/_3080d8d91811bb77088b552b06cc9622/walmart/db/950/9643/proxy_statement/Proxy-Statement.pdf#page=23",
+        "evidence_url": "https://stock.walmart.com/_assets/_3080d8d91811bb77088b552b06cc9622/walmart/db/950/9643/proxy_statement/Proxy-Statement.pdf#page=23",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official Walmart proxy biographical profile covers Jim Walton's board service and Arvest leadership; this RICHLIST record represents the Walton family-linked fortune, not all family members."
       }
     ]
   },
@@ -7412,17 +7402,9 @@
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Only the publisher's age snapshot is available; exact birth date not independently established in this profile.",
+    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "No exact birth date or publisher-confirmed age snapshot was found in the sources reviewed; do not estimate.",
     "date_of_birth_source": null,
-    "reported_age": 73,
-    "reported_age_as_of": "2026-12-28",
-    "reported_age_source": {
-      "title": "Anil Agarwal — Forbes/official reported age",
-      "publisher": "Vedanta / public sources",
-      "url": "https://www.vedantalimited.com/eng/who-we-are-leadership.php/1000",
-      "accessed_date": "2026-12-28"
-    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -10579,8 +10561,8 @@
     "country": "India",
     "city": "New Delhi",
     "state": "Delhi",
-    "date_of_birth": null,
-    "date_of_birth_status": "conflicting",
+    "date_of_birth": "1954-11-28",
+    "date_of_birth_status": "verified",
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
@@ -10644,19 +10626,32 @@
         "url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Varun Beverages Integrated Filing — Governance Report, Quarter ended 30 September 2026",
+        "publisher": "Varun Beverages Limited / NSE & BSE",
+        "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf#page=3",
+        "source_type": "official_date_of_birth",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Higher Secondary education",
+        "institution": "Delhi Public School, Mathura Road, New Delhi",
+        "source_url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf#page=3"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
-    "date_of_birth_note": "Forbes lists age 72, while Varun Beverages' 30 September 2026 governance filing reports date of birth 28 November 1954, which implies age 71 on that date. RICHLIST withholds the age until the conflict is reconciled.",
+    "date_of_birth_note": "Exact date taken from a public company / stock-exchange filing reviewed on 28 December 2026.",
     "date_of_birth_source": {
-      "title": "Quarterly Corporate Governance Report — director birth-date disclosure",
-      "publisher": "Varun Beverages Limited",
-      "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf",
+      "title": "Varun Beverages Integrated Filing — Governance Report, Quarter ended 30 September 2026",
+      "publisher": "Varun Beverages Limited / NSE & BSE",
+      "url": "https://www.varunbeverages.com/wp-content/uploads/2026/10/IGR_30092026.pdf#page=3",
       "accessed_date": "2026-12-28"
     },
     "public_reference_sources": [
@@ -10666,7 +10661,7 @@
         "url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
         "evidence_url": "https://en.wikipedia.org/wiki/Ravi_Jaipuria",
         "reviewed_at": "2026-12-28",
-        "notes": "Wikipedia article located for the named person. Secondary cross-check only; material facts must be supported by official or independent primary sources."
+        "notes": "Wikipedia biography found for Ravi Kant Jaipuria; secondary reference only. Exact birth date is instead supported by Varun Beverages' September 2026 stock-exchange filing."
       },
       {
         "platform": "facebook",
@@ -11857,11 +11852,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
+        "status": "not_found",
         "url": null,
         "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not yet researched. Do not infer or invent a person/account match."
+        "reviewed_at": "2026-12-28",
+        "notes": "No person-specific official website or DeepSeek founder biography was located in this review. DeepSeek's company site is not treated as a personal website; Reuters/Forbes remain secondary reporting sources."
       }
     ]
   },
@@ -11885,13 +11880,7 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [
-      {
-        "qualification": "Business administration / business studies",
-        "institution": "University of Erlangen–Nuremberg",
-        "source_url": "https://en.wikipedia.org/wiki/Dieter_Schwarz"
-      }
-    ],
+    "education": [],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Retail and business interests associated with Schwarz Group, including Lidl and Kaufland.",
@@ -13264,11 +13253,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
+        "status": "not_found",
         "url": null,
         "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No person-specific official biography found in this review; Red Bull company website alone does not establish an official personal page."
+        "reviewed_at": "2026-12-28",
+        "notes": "No person-specific official website or Red Bull biography page was located in this review. A company homepage alone is not treated as his official personal website."
       }
     ]
   },
