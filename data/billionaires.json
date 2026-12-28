@@ -9975,7 +9975,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Julia Koch's personal website lists her board roles and foundations; the RICHLIST profile is family-linked, so the page does not establish details for every family member."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Julia_Koch_in_November_2023.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Julia_Koch_in_November_2023.jpg",
+      "alt": "Julia Koch in Vienna, Austria, in November 2023",
+      "credit": "Marianne Laura / Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Julia_Koch_in_November_2023.jpg",
+      "title": "Julia Koch in Vienna, November 2023",
+      "caption": "Julia Koch photographed in Vienna, Austria, on 12 November 2023",
+      "keywords": [
+        "Julia Koch",
+        "Julia Koch & family",
+        "Julia Koch portrait",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "CC0 1.0 public-domain photograph from Wikimedia Commons; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "zhang-yiming",
@@ -10765,7 +10785,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Company profile is Tadashi Yanai-specific; the RICHLIST profile represents a family-linked fortune."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Tadashi_Yanai%2C_in_Japan_on_May_23%2C_2022_%281%29_%28cropped%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Tadashi_Yanai%2C_in_Japan_on_May_23%2C_2022_%281%29_%28cropped%29.jpg",
+      "alt": "Tadashi Yanai, Chairman and CEO of UNIQLO, at a meeting in Japan in May 2022",
+      "credit": "Prime Minister's Office, Government of India / Press Information Bureau via Wikimedia Commons",
+      "license": "Government Open Data License - India (GODL-India)",
+      "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tadashi_Yanai,_in_Japan_on_May_23,_2022_(1)_(cropped).jpg",
+      "title": "Tadashi Yanai at a meeting in Japan, May 2022",
+      "caption": "Tadashi Yanai, Chairman/President and CEO of UNIQLO, at a meeting with the Prime Minister of India in Japan on 23 May 2022",
+      "keywords": [
+        "Tadashi Yanai",
+        "Tadashi Yanai & family",
+        "UNIQLO Chairman",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Government of India Press Information Bureau photograph under GODL-India; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "radhakishan-damani-family",
@@ -14647,7 +14687,27 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Andreas_bechtolsheim_%28cropped%29.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Andreas_bechtolsheim_%28cropped%29.jpg",
+      "alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+      "credit": "Norbert Stuhrmann / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Andreas_bechtolsheim_(cropped).jpg",
+      "title": "Andreas von Bechtolsheim at Stanford, May 2012",
+      "caption": "Andreas Bechtolsheim at Stanford holding a lecture in the Stanford Engineering Hero Lecture series on 22 May 2012",
+      "keywords": [
+        "Andreas von Bechtolsheim",
+        "Andreas Bechtolsheim & family",
+        "Sun Microsystems co-founder",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Original Wikimedia Commons photograph under CC BY-SA 3.0; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   },
   {
     "slug": "mark-mateschitz",
@@ -15434,6 +15494,26 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Tencent board page identifies current role and the company's founder history."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/%E9%A9%AC%E5%8C%96%E8%85%BE_Pony_Ma_2019.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/%E9%A9%AC%E5%8C%96%E8%85%BE_Pony_Ma_2019.jpg",
+      "alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+      "credit": "中国新闻网 (China News Service) via Wikimedia Commons",
+      "license": "Creative Commons Attribution 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:马化腾_Pony_Ma_2019.jpg",
+      "title": "Ma Huateng at a Tencent event, March 2019",
+      "caption": "Ma Huateng (Pony Ma) at a Tencent public event on 22 March 2019; the file is a reviewed screenshot from a China News Service video published under CC BY 3.0",
+      "keywords": [
+        "Ma Huateng",
+        "Pony Ma",
+        "Tencent founder",
+        "RICHLIST profile"
+      ],
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote",
+      "transformation_note": "Wikimedia Commons screenshot from a source video whose CC BY 3.0 status was reviewed; resized proportionally to a maximum 640 × 640 pixels and converted to WebP without retouching."
+    }
   }
 ]
