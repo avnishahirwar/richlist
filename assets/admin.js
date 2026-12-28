@@ -460,7 +460,7 @@
 
   function localDateTimeToIso(value, timeZone) {
     if (!value) return null;
-    const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2})$/.exec(value);
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
     if (!match) throw new Error("Enter a valid event date and time.");
     const target = match.slice(1).map(Number);
     const targetUtc = Date.UTC(target[0], target[1] - 1, target[2], target[3], target[4], 0);
