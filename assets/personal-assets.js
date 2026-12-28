@@ -1,4 +1,5 @@
-const ALLOWED_TYPES = new Set(["private_jet","business_aircraft","helicopter","yacht","cruise_ship","other_vessel","property"]);
+const ALLOWED_TYPES = new Set(["car","private_jet","business_aircraft","helicopter","yacht","cruise_ship","other_vessel","property"]);
+const ALLOWED_VEHICLE_CATEGORIES = new Set(["luxury_car","supercar","hypercar","sports_car","limousine","classic_car","electric_car","other"]);
 const PROPERTY_TYPES = new Set(["mansion","estate","villa","penthouse","ranch","castle","luxury_residence","residential_compound"]);
 const ALLOWED_RELATIONSHIPS = new Set(["personal_ownership","beneficial_ownership","family_owned","family_residence","company_owned","leased","chartered","associated_use_only"]);
 const ALLOWED_STATUSES = new Set(["active","sold","transferred","destroyed","demolished","written_off","scrapped","unknown"]);
@@ -36,6 +37,8 @@ export function validatePersonalAsset(asset) {
   } else {
     if (!String(asset.manufacturer || "").trim()) errors.push("Manufacturer is required.");
     if (!String(asset.model || "").trim()) errors.push("Model is required.");
+    if (asset.asset_type === "car" && asset.vehicle_category && !ALLOWED_VEHICLE_CATEGORIES.has(asset.vehicle_category)) errors.push("Unsupported vehicle_category.");
+    if (asset.asset_type === "car" && asset.model_year !== undefined && (!Number.isInteger(asset.model_year) || asset.model_year < 1886 || asset.model_year > 2100)) errors.push("model_year must be a valid four-digit model year.");
   }
   if (!ALLOWED_RELATIONSHIPS.has(asset.relationship)) errors.push("A documented ownership/use relationship is required.");
   if (!ALLOWED_STATUSES.has(asset.lifecycle_status)) errors.push("Unsupported lifecycle_status.");
@@ -44,6 +47,8 @@ export function validatePersonalAsset(asset) {
   if (!Array.isArray(asset.sources) || !asset.sources.some(source => source && isHttps(source.url))) errors.push("At least one HTTPS evidence source is required.");
   if (asset.lifecycle_status !== "active" && !/^\d{4}-\d{2}-\d{2}$/.test(String(asset.event_date || ""))) errors.push("A lifecycle event date is required for non-active assets.");
   if (asset.verification_status === "verified" && (!Array.isArray(asset.sources) || !asset.sources.length)) errors.push("Verified assets need source evidence.");
+  const privateVehicleAndLocationFields = ["license_plate","registration_number","vehicle_registration","vin","vehicle_identification_number","garage_address","storage_location","exact_location","live_location","tracking_url","security_details"];
+  for (const key of privateVehicleAndLocationFields) if (Object.hasOwn(asset,key)) errors.push("Sensitive vehicle/location field is not allowed: " + key + ".");
   if (asset.image && !isReusableAssetImage(asset.image)) errors.push("Image requires HTTPS URL, source, licence URL, credit, licence and alt text.");
   return errors;
 }
