@@ -583,8 +583,9 @@
         isPropertyAsset,
         isReusableAssetImage
       } = await import("/assets/personal-assets.js");
-      const verifiedAssets = getCurrentPersonalAssets(profile.personal_assets);
-      const reportedAssets = getReportedCurrentPersonalAssets(profile.personal_assets);
+      const nonCarAssets = profile.personal_assets.filter(asset => asset && asset.asset_type !== "car");
+      const verifiedAssets = getCurrentPersonalAssets(nonCarAssets);
+      const reportedAssets = getReportedCurrentPersonalAssets(nonCarAssets);
       if (!verifiedAssets.length && !reportedAssets.length) return;
 
       const section = make("section", "profile-detail-section personal-assets-section");
@@ -749,6 +750,268 @@
     }
   }
 
+  async function renderVehicleCollection(profile) {
+    const anchor = byId("profile-education");
+    if (!anchor) return;
+
+    const section = make("section", "profile-detail-section personal-assets-section vehicle-collection-section");
+    section.append(make("h2", "detail-heading",
+      locale === "hi" ? "कार कलेक्शन एवं लग्ज़री वाहन" : "Car Collection & Luxury Vehicles"));
+    section.append(make("p", "profile-meta",
+      locale === "hi"
+        ? "केवल सार्वजनिक स्रोतों से पुष्ट स्वामित्व, पारिवारिक संबंध या उपयोग-संबंध दिखाए जाते हैं। निजी नंबर प्लेट, VIN, गैराज का पता, वाहन की वर्तमान लोकेशन या सुरक्षा संबंधी विवरण प्रकाशित नहीं किए जाते।"
+        : "Only source-supported ownership, family association or use relationships are listed. Private number plates, VINs, garage addresses, live vehicle locations and security-sensitive details are never published."));
+
+    let currentCars = [];
+    let reportedCars = [];
+    let formerCars = [];
+    try {
+      const {
+        getCurrentPersonalAssets,
+        getReportedCurrentPersonalAssets,
+        getArchivedPersonalAssets,
+        isReusableAssetImage
+      } = await import("/assets/personal-assets.js");
+      const cars = Array.isArray(profile.personal_assets)
+        ? profile.personal_assets.filter(asset => asset && asset.asset_type === "car")
+        : [];
+      currentCars = getCurrentPersonalAssets(cars);
+      reportedCars = getReportedCurrentPersonalAssets(cars);
+      formerCars = getArchivedPersonalAssets(cars);
+      const relationships = {
+        personal_ownership: locale === "hi" ? "व्यक्तिगत स्वामित्व" : "Personally owned",
+        beneficial_ownership: locale === "hi" ? "लाभकारी स्वामित्व रिपोर्टेड" : "Reported beneficial ownership",
+        family_owned: locale === "hi" ? "परिवार के स्वामित्व में" : "Family owned",
+        company_owned: locale === "hi" ? "संबद्ध कंपनी के स्वामित्व में" : "Owned by an associated company",
+        leased: locale === "hi" ? "लीज़ पर" : "Leased",
+        chartered: locale === "hi" ? "चार्टर पर" : "Chartered",
+        associated_use_only: locale === "hi" ? "उपयोग-संबंध पुष्ट; स्वामित्व नहीं" : "Use confirmed; ownership not established"
+      };
+      const categories = {
+        luxury_car: locale === "hi" ? "लग्ज़री कार" : "Luxury car",
+        supercar: locale === "hi" ? "सुपरकार" : "Supercar",
+        hypercar: locale === "hi" ? "हाइपरकार" : "Hypercar",
+        sports_car: locale === "hi" ? "स्पोर्ट्स कार" : "Sports car",
+        limousine: locale === "hi" ? "लिमोज़िन" : "Limousine",
+        classic_car: locale === "hi" ? "क्लासिक कार" : "Classic car",
+        electric_car: locale === "hi" ? "इलेक्ट्रिक कार" : "Electric car",
+        other: locale === "hi" ? "अन्य वाहन" : "Other vehicle"
+      };
+
+      const renderGroup = (title, carsInGroup, note = "") => {
+        if (!carsInGroup.length) return;
+        const group = make("div", "personal-assets-group");
+        group.append(make("h3", "personal-assets-group-title", title));
+        if (note) group.append(make("p", "personal-assets-verification-note", note));
+        const grid = make("div", "personal-assets-grid");
+        carsInGroup.forEach(asset => {
+          const card = make("article", "personal-asset-card vehicle-asset-card");
+          if (isReusableAssetImage(asset.image)) {
+            const image = document.createElement("img");
+            image.className = "personal-asset-image";
+            image.src = safeHttps(asset.image.url);
+            image.alt = asset.image.alt || [asset.manufacturer, asset.model].filter(Boolean).join(" ");
+            image.loading = "lazy";
+            image.decoding = "async";
+            image.referrerPolicy = "no-referrer";
+            card.append(image);
+            const credit = make("p", "personal-asset-credit",
+              [asset.image.credit, asset.image.license].filter(Boolean).join(" · "));
+            const sourceUrl = safeHttps(asset.image.source_url);
+            const licenseUrl = safeHttps(asset.image.license_url);
+            if (sourceUrl) {
+              const sourceLink = make("a", "text-link", locale === "hi" ? "इमेज स्रोत" : "Image source");
+              sourceLink.href = sourceUrl;
+              sourceLink.target = "_blank";
+              sourceLink.rel = "noopener noreferrer nofollow";
+              credit.append(document.createTextNode(" · "), sourceLink);
+            }
+            if (licenseUrl) {
+              const licenseLink = make("a", "text-link", locale === "hi" ? "लाइसेंस" : "Licence");
+              licenseLink.href = licenseUrl;
+              licenseLink.target = "_blank";
+              licenseLink.rel = "noopener noreferrer nofollow";
+              credit.append(document.createTextNode(" · "), licenseLink);
+            }
+            card.append(credit);
+          }
+          const name = [asset.public_name, asset.manufacturer, asset.model].filter(Boolean).join(" · ");
+          card.append(make("h3", "personal-asset-title", name || (locale === "hi" ? "कार" : "Car")));
+          card.append(make("p", "personal-asset-type", categories[asset.vehicle_category] || (locale === "hi" ? "कार" : "Car")));
+          card.append(make("p", "personal-asset-relation",
+            relationships[asset.relationship] || (locale === "hi" ? "सार्वजनिक स्रोतों में दर्ज संबंध" : "Publicly documented relationship")));
+          if (asset.model_year) card.append(make("p", "profile-meta",
+            (locale === "hi" ? "मॉडल वर्ष: " : "Model year: ") + asset.model_year));
+          if (asset.ownership_entity) card.append(make("p", "profile-meta",
+            (locale === "hi" ? "स्वामित्व इकाई: " : "Ownership entity: ") + asset.ownership_entity));
+          if (asset.acquired_date) card.append(make("p", "profile-meta",
+            (locale === "hi" ? "प्राप्ति तारीख: " : "Acquired: ") + asset.acquired_date));
+          if (asset.reported_purchase_price_display) card.append(make("p", "profile-meta",
+            (locale === "hi" ? "रिपोर्टेड खरीद मूल्य: " : "Reported purchase price: ") + asset.reported_purchase_price_display));
+          if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
+          if (asset.ownership_basis) card.append(make("p", "personal-asset-description", asset.ownership_basis));
+          if (asset.verification_status === "reported") card.append(make("p", "personal-asset-verification-note",
+            locale === "hi" ? "स्थिति: रिपोर्टेड — स्वतंत्र पुष्टि शेष" : "Status: reported — independent confirmation pending"));
+          if (asset.lifecycle_status !== "active") card.append(make("p", "personal-asset-verification-note",
+            (locale === "hi" ? "पूर्व वाहन स्थिति: " : "Former vehicle status: ") + asset.lifecycle_status +
+            (asset.event_date ? " · " + asset.event_date : "")));
+          const sources = make("ul", "personal-asset-sources");
+          (asset.sources || []).forEach(source => {
+            const href = safeHttps(source.url);
+            if (!href) return;
+            const item = make("li", "");
+            const link = make("a", "text-link", source.title || source.publisher || (locale === "hi" ? "स्रोत" : "Source"));
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer nofollow";
+            item.append(link);
+            const meta = [source.publisher, source.published_date, source.accessed_date].filter(Boolean).join(" · ");
+            if (meta) item.append(document.createTextNode(" · " + meta));
+            sources.append(item);
+          });
+          if (sources.childElementCount) card.append(sources);
+          grid.append(card);
+        });
+        group.append(grid);
+        section.append(group);
+      };
+
+      renderGroup(
+        locale === "hi" ? "वर्तमान — स्रोतों से सत्यापित कारें" : "Current — source-verified cars",
+        currentCars
+      );
+      renderGroup(
+        locale === "hi" ? "रिपोर्टेड कारें — स्वतंत्र पुष्टि शेष" : "Reported cars — independent verification pending",
+        reportedCars,
+        locale === "hi"
+          ? "इनका उल्लेख प्रतिष्ठित सार्वजनिक रिपोर्टों में है, लेकिन स्वामित्व या उपयोग-संबंध की स्वतंत्र पुष्टि शेष है।"
+          : "These cars appear in reputable public reporting, but the ownership or use relationship is not independently confirmed."
+      );
+      renderGroup(
+        locale === "hi" ? "पूर्व कारें — ऐतिहासिक रिकॉर्ड" : "Former cars — historical record",
+        formerCars
+      );
+    } catch {
+      // The biography and the rest of the profile stay available if the optional vehicle renderer fails.
+    }
+
+    if (!currentCars.length && !reportedCars.length && !formerCars.length) {
+      section.append(make("p", "profile-meta",
+        profile.profile_type === "family_wealth_group"
+          ? (locale === "hi"
+            ? "यह परिवार/समूह प्रोफ़ाइल है। किसी व्यक्ति को कार का स्वामी तभी बताया जाएगा जब सार्वजनिक स्रोत उस संबंध की पुष्टि करें।"
+            : "This is a family/group profile. A vehicle will be attributed to an individual only when public evidence supports that relationship.")
+          : (locale === "hi"
+            ? "इस व्यक्ति के कार कलेक्शन का स्रोत-समीक्षित रिकॉर्ड अभी प्रकाशित नहीं है। इसका अर्थ यह नहीं है कि उनके पास कारें नहीं हैं।"
+            : "No source-reviewed car collection is published for this person yet. This does not mean the person owns no cars.")));
+    }
+
+    if (section.childElementCount) anchor.parentNode.insertBefore(section, anchor);
+  }
+
+  function renderHistoricalTimeline(profile) {
+    const host = byId("profile-achievements");
+    if (!host) return;
+    const explicitEvents = Array.isArray(profile.historical_events) ? profile.historical_events : [];
+    const sourceEvents = explicitEvents.length
+      ? explicitEvents
+      : (Array.isArray(profile.achievements) ? profile.achievements.map(item => ({
+          date: item.date || "",
+          title: item.title || "",
+          description: item.description || "",
+          source_url: item.source_url || "",
+          category: "career_milestone"
+        })) : []);
+    const events = sourceEvents.slice().sort((a, b) => {
+      const key = item => {
+        const match = String(item.date || item.event_date || "").match(/\d{4}(?:-\d{2})?(?:-\d{2})?/);
+        return match ? match[0] : "9999";
+      };
+      return key(a).localeCompare(key(b));
+    });
+
+    host.replaceChildren();
+    host.append(make("h2", "detail-heading",
+      locale === "hi" ? "ऐतिहासिक घटनाएँ एवं करियर टाइमलाइन" : "Historical Events & Career Timeline"));
+    if (!events.length) {
+      host.append(make("p", "profile-meta",
+        locale === "hi"
+          ? "सार्वजनिक स्रोतों से पुष्ट ऐतिहासिक घटनाओं की टाइमलाइन पर शोध जारी है।"
+          : "The source-reviewed historical timeline is being researched; no dated events are published yet."));
+      return;
+    }
+
+    const list = make("div", "detail-list historical-event-list");
+    events.forEach(event => {
+      const item = make("article", "detail-list-item historical-event-item");
+      const heading = make("strong", "", event.title || (locale === "hi" ? "ऐतिहासिक घटना" : "Historical event"));
+      item.append(heading);
+      const eventDate = event.date || event.event_date || "";
+      if (eventDate) item.append(make("span", "profile-meta", " · " + eventDate));
+      if (event.category) item.append(make("p", "profile-meta",
+        (locale === "hi" ? "श्रेणी: " : "Category: ") + event.category.replace(/_/g, " ")));
+      if (event.evidence_status) {
+        item.append(make("p", "profile-meta",
+          (locale === "hi" ? "साक्ष्य स्थिति: " : "Evidence status: ") + event.evidence_status.replace(/_/g, " ")));
+      }
+      if (event.status_note) item.append(make("p", "profile-meta", event.status_note));
+      if (event.description) item.append(make("p", "profile-meta", event.description));
+      const sources = Array.isArray(event.sources) ? event.sources.slice() : [];
+      if (event.source_url) sources.push({ title: event.source_title || "Source", url: event.source_url });
+      const sourceList = make("ul", "personal-asset-sources");
+      sources.forEach(source => {
+        const href = safeHttps(source.url);
+        if (!href) return;
+        const row = make("li", "");
+        const link = make("a", "text-link", source.title || source.publisher || (locale === "hi" ? "स्रोत" : "Source"));
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        row.append(link);
+        if (source.publisher) row.append(document.createTextNode(" · " + source.publisher));
+        sourceList.append(row);
+      });
+      if (sourceList.childElementCount) item.append(sourceList);
+      list.append(item);
+    });
+    host.append(list);
+  }
+
+  function renderInvestigationReportAccess(profile) {
+    const timeline = byId("profile-achievements");
+    if (!timeline || timeline.dataset.investigationSection === "mounted") return;
+    const section = make("section", "profile-detail-section investigation-report-section");
+    section.dataset.investigationSection = "mounted";
+    section.append(make("h2", "detail-heading",
+      locale === "hi" ? "जाँच एवं विस्तृत रिसर्च रिपोर्ट" : "Investigation & Research Dossier"));
+    section.append(make("p", "profile-meta",
+      locale === "hi"
+        ? "विस्तृत डोज़ियर में सार्वजनिक नियामकीय फाइलिंग, न्यायालयी रिकॉर्ड, कंपनी खुलासे, स्वामित्व संबंध और प्रतिष्ठित रिपोर्टिंग शामिल हो सकती है। आरोप, जाँच, समझौते, खारिज मामले और अंतिम निष्कर्ष अलग-अलग स्पष्ट किए जाएँगे।"
+        : "Where published, the extended dossier draws on public regulatory filings, court records, company disclosures, ownership evidence and reputable reporting. Allegations, investigations, settlements, dismissals and final findings are clearly distinguished."));
+    const teaser = make("div", "membership-teaser profile-premium-teaser");
+    const copy = make("div", "");
+    copy.append(make("div", "eyebrow", "PREMIUM RESEARCH"));
+    copy.append(make("h3", "", locale === "hi" ? "विस्तृत व्यक्ति-विशेष डोज़ियर" : "Extended person-specific dossier"));
+    copy.append(make("p", "profile-meta",
+      locale === "hi"
+        ? "विस्तृत रिसर्च डोज़ियर और डाउनलोड योग्य रिपोर्ट Premium workspace के लिए निर्धारित हैं। Premium checkout और access अभी जारी नहीं हैं।"
+        : "Extended research dossiers and downloadable reports are reserved for the Premium workspace. Premium checkout and access are not yet released."));
+    const price = make("div", "teaser-price");
+    const link = make("a", "button button-outline",
+      locale === "hi" ? "रिसर्च वर्कस्पेस देखें ↗" : "View research workspace ↗");
+    link.href = rootPrefix + "premium.html#dossier-section";
+    price.append(link);
+    teaser.append(copy, price);
+    section.append(teaser);
+    timeline.insertAdjacentElement("afterend", section);
+  }
+
+  function renderProfileBiodataHeading() {
+    const facts = byId("profile-facts");
+    const heading = facts?.closest(".profile-detail-section")?.querySelector(".detail-heading");
+    if (heading) heading.textContent = locale === "hi" ? "जीवनी एवं व्यक्तिगत विवरण" : "Biography & Biodata";
+  }
+
   function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     const isHindiProfile = locale === "hi";
@@ -836,6 +1099,10 @@
     renderWealthPanel(profile);
     renderSecFilingMonitor(profile);
     renderCompareCta(profile);
+    renderProfileBiodataHeading();
+    renderHistoricalTimeline(profile);
+    renderInvestigationReportAccess(profile);
+    renderVehicleCollection(profile);
     renderPersonalAssets(profile);
 
     const photo = byId("profile-photo");
@@ -1029,6 +1296,13 @@
       } catch {
         // Rank metadata is supplemental; a temporary module failure must not break profiles.
       }
+      const localBySlug = new Map(localRecords.filter(item => item && item.slug).map(item => [item.slug, item]));
+      mergedRecords = mergedRecords.map(record => {
+        const local = localBySlug.get(record && record.slug);
+        return local && Array.isArray(local.historical_events)
+          ? { ...record, historical_events: local.historical_events }
+          : record;
+      });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
       // Existing API profile facts remain authoritative; only reviewed rank metadata is overlaid.
       const apiSlugs = new Set(mergedRecords.map(item => item && item.slug).filter(Boolean));
