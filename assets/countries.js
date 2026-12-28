@@ -32,7 +32,9 @@ function personNameKey(value){
 function findPortrait(person){
  const key=personNameKey(person?.name);
  if(!key)return null;
- return portraitsByName.get(key)||null;
+ const profile=portraitsByName.get(key)||null;
+ if(!profile)return null;
+ return String(profile.name||"").trim().toLocaleLowerCase()===String(person?.name||"").trim().toLocaleLowerCase()?profile:null;
 }
 function renderPersonPortrait(person){
  const profile=findPortrait(person);
@@ -67,16 +69,16 @@ async function loadPersonPortraits(){
    if(response.ok)profiles=await response.json();
   }
   if(Array.isArray(profiles)){
-   portraitsByName=new Map(profiles.filter(profile=>profile?.image?.url).map(profile=>[personNameKey(profile.name),profile]));
-   let socialSourceProfiles=profiles;
+   let localSourceProfiles=profiles;
    try{
     const localResponse=await fetch("/data/billionaires.json",{cache:"force-cache",headers:{accept:"application/json"}});
     if(localResponse.ok){
      const localRecords=await localResponse.json();
-     if(Array.isArray(localRecords))socialSourceProfiles=localRecords;
+     if(Array.isArray(localRecords))localSourceProfiles=localRecords;
     }
    }catch{}
-   socialProfilesByName=new Map(socialSourceProfiles.filter(profile=>profile?.name).map(profile=>[personNameKey(profile.name),profile]));
+   portraitsByName=new Map(localSourceProfiles.filter(profile=>profile?.image?.url).map(profile=>[personNameKey(profile.name),profile]));
+   socialProfilesByName=new Map(localSourceProfiles.filter(profile=>profile?.name).map(profile=>[personNameKey(profile.name),profile]));
   }
  }catch{}
 }
