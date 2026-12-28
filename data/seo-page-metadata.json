@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T04:00:18.280Z",
+  "generated_at": "2026-12-28T04:01:03.542Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -61,9 +61,21 @@
         "FMR LLC; Fidelity Investments",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp",
+      "image_alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/abigail-johnson/portrait.webp",
+          "alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
+          "title": "Abigail Johnson at the Boston Convention and Exhibition Center, 2012",
+          "keywords": [
+            "Abigail Johnson",
+            "Abigail Johnson portrait",
+            "Abigail Johnson RICHLIST profile",
+            "Financial services and investment management portrait"
+          ]
+        }
+      ]
     },
     "about.html": {
       "language": "en",
@@ -517,9 +529,21 @@
         "Binance",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
+      "image_alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
+      "page_images": [
+        {
+          "src": "/assets/library/people/changpeng-zhao/portrait.webp",
+          "alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
+          "title": "Changpeng Zhao at Consensus 2018",
+          "keywords": [
+            "Changpeng Zhao",
+            "Changpeng Zhao portrait",
+            "Changpeng Zhao RICHLIST profile",
+            "Digital asset exchange and blockchain portrait"
+          ]
+        }
+      ]
     },
     "charles-koch-family.html": {
       "language": "en",
@@ -1071,9 +1095,21 @@
         "अबिगेल जॉनसन की प्रोफ़ाइल",
         "FMR LLC; Fidelity Investments"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp",
+      "image_alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/abigail-johnson/portrait.webp",
+          "alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
+          "title": "Abigail Johnson at the Boston Convention and Exhibition Center, 2012",
+          "keywords": [
+            "Abigail Johnson",
+            "Abigail Johnson portrait",
+            "Abigail Johnson RICHLIST profile",
+            "Financial services and investment management portrait"
+          ]
+        }
+      ]
     },
     "hi/aditya-khemka-family.html": {
       "language": "hi",
@@ -1461,9 +1497,21 @@
         "चांगपेंग झाओ की प्रोफ़ाइल",
         "Binance"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
+      "image_alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
+      "page_images": [
+        {
+          "src": "/assets/library/people/changpeng-zhao/portrait.webp",
+          "alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
+          "title": "Changpeng Zhao at Consensus 2018",
+          "keywords": [
+            "Changpeng Zhao",
+            "Changpeng Zhao portrait",
+            "Changpeng Zhao RICHLIST profile",
+            "Digital asset exchange and blockchain portrait"
+          ]
+        }
+      ]
     },
     "hi/charles-koch-family.html": {
       "language": "hi",

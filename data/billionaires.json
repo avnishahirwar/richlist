@@ -6829,7 +6829,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Changpeng_Zhao_%282018%29.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
       "alt": "Changpeng Zhao at the Consensus conference in Singapore in September 2018",
       "credit": "Smorshedi via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -6842,8 +6842,16 @@
         "Changpeng Zhao",
         "Changpeng Zhao portrait",
         "Changpeng Zhao RICHLIST profile",
-        "Binance founder portrait"
-      ]
+        "Digital asset exchange and blockchain portrait"
+      ],
+      "local_path": "assets/library/people/changpeng-zhao/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 8830,
+      "sha256": "32b3f35266f156585083e9b80214f11b7a8525bfc0e0d7fa1dce2e88041f0642",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-28T04:01:02.999Z"
     }
   },
   {
@@ -12897,7 +12905,7 @@
       }
     ],
     "image": {
-      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Abigail_Johnson_at_the_Boston_Convention_and_Exhibition_Center_on_April_24%2C_2012.jpg",
+      "url": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp",
       "alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
       "credit": "Singhaniket255 via Wikimedia Commons",
       "license": "Creative Commons Attribution-ShareAlike 4.0 International",
@@ -12910,8 +12918,16 @@
         "Abigail Johnson",
         "Abigail Johnson portrait",
         "Abigail Johnson RICHLIST profile",
-        "Fidelity Investments business leader portrait"
-      ]
+        "Financial services and investment management portrait"
+      ],
+      "local_path": "assets/library/people/abigail-johnson/portrait.webp",
+      "mime_type": "image/webp",
+      "byte_size": 34104,
+      "sha256": "ba245b136a3e17bb83f4b78a5c1a547cd9d14cfbc4f16530bc6014ae10faf8df",
+      "storage": "first_party_static_asset",
+      "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
+      "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "materialized_at": "2026-12-28T04:01:03.048Z"
     }
   },
   {
