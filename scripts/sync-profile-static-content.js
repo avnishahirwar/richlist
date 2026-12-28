@@ -54,7 +54,7 @@ function iconSvg(platform) {
 
 function setAttribute(tag, name, value) {
   const escaped = escapeHtml(value);
-  const pattern = new RegExp("\\b" + name + "=(['"])[^'"]*\\1", "i");
+  const pattern = new RegExp("\\b" + name + "=(?:" + String.fromCharCode(34) + "[^" + String.fromCharCode(34) + "]*" + String.fromCharCode(34) + "|'[^']*')", "i");
   if (pattern.test(tag)) return tag.replace(pattern, name + '="' + escaped + '"');
   return tag.replace(/\s*\/?\s*>$/, " " + name + '="' + escaped + '">');
 }
