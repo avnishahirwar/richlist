@@ -5841,8 +5841,27 @@
     "country": "United States",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
-    "education": [],
+    "family_members": [
+      {
+        "name": "S. Robson 'Rob' Walton",
+        "relationship": "Son of Walmart founder Sam Walton; former Chairman of Walmart",
+        "source_url": "https://corporate.walmart.com/content/corporate/en_us/about/board-of-directors/rob-walton.html"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Rob Walton (family member): B.S. in Accounting / Business Administration",
+        "institution": "University of Arkansas",
+        "year": "1966",
+        "source_url": "https://news.uark.edu/articles/12491/university-of-arkansas-announces-leadership-team-for-campaign-for-21st-century"
+      },
+      {
+        "qualification": "Rob Walton (family member): Law degree",
+        "institution": "Columbia University School of Law",
+        "year": "1969",
+        "source_url": "https://news.uark.edu/articles/12491/university-of-arkansas-announces-leadership-team-for-campaign-for-21st-century"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone.",
@@ -5892,6 +5911,27 @@
         "url": "https://www.forbes.com/profile/rob-walton/",
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rob Walton — official Walmart biography",
+        "publisher": "Walmart",
+        "url": "https://corporate.walmart.com/content/corporate/en_us/about/board-of-directors/rob-walton.html",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rob Walton — official philanthropy biography and education",
+        "publisher": "Rob Walton Foundation",
+        "url": "https://robwaltonfoundation.org/",
+        "source_type": "official_personal_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "University of Arkansas: Rob Walton B.S. Accounting (1966), Columbia law degree (1969)",
+        "publisher": "University of Arkansas",
+        "url": "https://news.uark.edu/articles/12491/university-of-arkansas-announces-leadership-team-for-campaign-for-21st-century",
+        "source_type": "university_biography",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -6114,8 +6154,21 @@
     "country": "United States",
     "religion": null,
     "public_business_address": null,
-    "family_members": [],
-    "education": [],
+    "family_members": [
+      {
+        "name": "Jim Walton",
+        "relationship": "Son of Walmart founder Sam Walton; member of the Walton family",
+        "source_url": "https://news.uark.edu/articles/82776/arkansas-business-hall-of-fame-to-induct-walton-siblings-during-walton-college-centennial"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Jim Walton (family member): Degree in Business Administration",
+        "institution": "University of Arkansas",
+        "year": "1971",
+        "source_url": "https://news.uark.edu/articles/82776/arkansas-business-hall-of-fame-to-induct-walton-siblings-during-walton-college-centennial"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Jim Walton and family with combined wealth; the published value refers to family-linked holdings, not a standalone personal valuation.",
@@ -6166,6 +6219,13 @@
         "publisher": "Walmart Inc.",
         "url": "https://stock.walmart.com/_assets/_3080d8d91811bb77088b552b06cc9622/walmart/db/950/9643/proxy_statement/Proxy-Statement.pdf#page=23",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "University of Arkansas: Jim Walton degree in Business Administration (1971)",
+        "publisher": "University of Arkansas",
+        "url": "https://news.uark.edu/articles/82776/arkansas-business-hall-of-fame-to-induct-walton-siblings-during-walton-college-centennial",
+        "source_type": "university_biography",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -10667,11 +10727,75 @@
         "url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rahul Bajaj — official family and business biography, date of birth and education",
+        "publisher": "Bajaj Group",
+        "url": "https://www.bajajgroup.company/prominent-members/rahul-bajaj/",
+        "source_type": "official_family_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Rahul Bajaj — Harvard Business School oral history and biography",
+        "publisher": "Harvard Business School, Baker Library",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj",
+        "source_type": "university_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Sanjiv Bajaj — official family and education biography",
+        "publisher": "Bajaj Group",
+        "url": "https://www.bajajgroup.company/prominent-members/sanjiv-bajaj/",
+        "source_type": "official_family_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
-    "family_members": [],
+    "education": [
+      {
+        "qualification": "Rahul Bajaj (family member): BA (Honours) in Economics",
+        "institution": "University of Delhi",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj"
+      },
+      {
+        "qualification": "Rahul Bajaj (family member): Law degree",
+        "institution": "University of Mumbai",
+        "source_url": "https://www.bajajgroup.company/prominent-members/rahul-bajaj/"
+      },
+      {
+        "qualification": "Rahul Bajaj (family member): MBA",
+        "institution": "Harvard Business School",
+        "year": "1964",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/rahul-bajaj"
+      },
+      {
+        "qualification": "Sanjiv Bajaj (family member): Bachelor's degree in Mechanical Engineering",
+        "institution": "University of Pune",
+        "source_url": "https://www.bajajgroup.company/prominent-members/sanjiv-bajaj/"
+      },
+      {
+        "qualification": "Sanjiv Bajaj (family member): M.Sc. in Manufacturing Systems Engineering",
+        "institution": "University of Warwick",
+        "source_url": "https://www.bajajgroup.company/prominent-members/sanjiv-bajaj/"
+      },
+      {
+        "qualification": "Sanjiv Bajaj (family member): MBA",
+        "institution": "Harvard Business School",
+        "source_url": "https://www.bajajgroup.company/prominent-members/sanjiv-bajaj/"
+      }
+    ],
+    "family_members": [
+      {
+        "name": "Late Rahul Bajaj",
+        "relationship": "Former Chairman of Bajaj Group; father of Sanjiv Bajaj",
+        "source_url": "https://www.bajajgroup.company/prominent-members/rahul-bajaj/"
+      },
+      {
+        "name": "Sanjiv Bajaj",
+        "relationship": "Younger son of Rahul Bajaj; Chairman and Managing Director, Bajaj Finserv",
+        "source_url": "https://www.bajajgroup.company/prominent-members/sanjiv-bajaj/"
+      }
+    ],
     "social_profiles": [],
     "image": null,
     "net_worth_history": [],
@@ -14334,8 +14458,33 @@
     "gender": "Not publicly disclosed",
     "country": "United States",
     "date_of_birth": null,
-    "family_members": [],
-    "education": [],
+    "family_members": [
+      {
+        "name": "Dr. Thomas F. Frist Jr.",
+        "relationship": "HCA Healthcare co-founder and Chairman Emeritus; principal individual in the family-linked profile",
+        "source_url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Thomas F. Frist Jr. (family member): Bachelor's degree",
+        "institution": "Vanderbilt University",
+        "year": "1961",
+        "source_url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/"
+      },
+      {
+        "qualification": "Thomas F. Frist Jr. (family member): Doctor of Medicine (M.D.)",
+        "institution": "Washington University School of Medicine",
+        "year": "1965",
+        "source_url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/"
+      },
+      {
+        "qualification": "Thomas F. Frist Jr. (family member): honorary Doctor of Humane Letters",
+        "institution": "Washington University in St. Louis",
+        "year": "2017",
+        "source_url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/"
+      }
+    ],
     "achievements": [
       {
         "title": "Co-founded Hospital Corporation of America",
@@ -14398,10 +14547,17 @@
         "accessed_date": "2026-12-28"
       },
       {
-        "title": "Thomas F. Frist Jr. — Co-Founder and Chairman Emeritus of HCA",
+        "title": "Thomas F. Frist Jr. — HCA co-founder, Vanderbilt bachelor's degree and Washington University MD",
         "publisher": "Washington University in St. Louis",
         "url": "https://commencement-archive.wustl.edu/people/thomas-f-frist-jr/",
-        "source_type": "official_biography",
+        "source_type": "university_biography",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Thomas F. Frist Jr. — biography and education",
+        "publisher": "Belmont University, Thomas F. Frist Jr. College of Medicine",
+        "url": "https://www.belmont.edu/medicine/about/",
+        "source_type": "university_biography",
         "accessed_date": "2026-12-28"
       }
     ],
