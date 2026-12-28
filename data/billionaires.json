@@ -5228,16 +5228,7 @@
     "education": [],
     "family_members": [],
     "achievements": [],
-    "social_profiles": [
-      {
-        "platform": "linkedin",
-        "label": "LinkedIn — matching professional profile (not independently verified)",
-        "url": "https://in.linkedin.com/in/nitin-agrawal-9138395",
-        "official": false,
-        "verification_status": "reported",
-        "evidence_note": "LinkedIn people search with first name Nitin, surname Agrawal, company PATH India Ltd and location Indore returned this single matching public profile. The profile page content and exact identity have not been independently read; not treated as an official verified social account."
-      }
-    ],
+    "social_profiles": [],
     "net_worth_history": [],
     "personal_assets": [],
     "public_reference_sources": [
