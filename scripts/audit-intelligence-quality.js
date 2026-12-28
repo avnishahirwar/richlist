@@ -80,6 +80,26 @@ export function auditDatasets(data) {
     if (person.status === "published" && (!Array.isArray(person.sources) || !person.sources.length)) {
       issue("error", "published_person_without_sources", "Published person record needs at least one source.", { slug: person.slug });
     }
+    const eventKeys = new Set();
+    for (const event of person.historical_events || []) {
+      const eventKey = String(event?.date || "") + "|" + normaliseIdentity(event?.title || "");
+      if (!event?.date || !event?.title || !event?.description) {
+        issue("error", "historical_event_incomplete", "Historical events need a date, title and factual description.", { slug: person.slug });
+      }
+      if (eventKeys.has(eventKey)) {
+        issue("error", "duplicate_historical_event", "Duplicate dated historical event detected.", { slug: person.slug, title: event?.title || "" });
+      }
+      eventKeys.add(eventKey);
+      const hasHttpsSource = (event?.sources || []).some(source => {
+        try { return new URL(source?.url).protocol === "https:"; } catch { return false; }
+      });
+      if (!hasHttpsSource) {
+        issue("error", "historical_event_without_source", "Every historical event needs at least one HTTPS evidence source.", { slug: person.slug, title: event?.title || "" });
+      }
+      if (["allegation","under_investigation","settled","dismissed","official_finding","conviction"].includes(event?.evidence_status) && !String(event?.status_note || "").trim()) {
+        issue("error", "historical_event_status_unqualified", "Legal or regulatory event statuses need an explanatory status_note.", { slug: person.slug, title: event?.title || "" });
+      }
+    }
     if (person.image) {
       const image = person.image;
       const required = ["url", "credit", "license", "license_url", "source_url"];
