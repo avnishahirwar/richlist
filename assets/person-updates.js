@@ -41,7 +41,10 @@ function copyText(locale, key) {
       loading: "Loading verified updates…",
       newsEmpty: "No matching news articles were found in the last 7 days.",
       newsUnavailable: "The news source is temporarily unavailable or rate-limited. Please check again later.",
-      newsStale: "Showing the last saved news results while the news index refreshes.",
+      newsStale: "Showing the last saved news results while the news source refreshes.",
+      published: "Published",
+      newsUpdated: "News data cached",
+      newsDailyNote: "NewsCatcher results may refresh once per day under the free-plan request budget.",
       eventsEmpty: "No verified upcoming public events are listed yet. RICHLIST shows an event only when a reliable public source confirms it.",
       eventsUnavailable: "The events service is not configured yet.",
       alerts: "Alert preferences",
@@ -77,7 +80,10 @@ function copyText(locale, key) {
       loading: "सत्यापित अपडेट लोड हो रहे हैं…",
       newsEmpty: "पिछले 7 दिनों में इस व्यक्ति से जुड़ी कोई खबर नहीं मिली।",
       newsUnavailable: "समाचार स्रोत अभी उपलब्ध नहीं है या अनुरोध सीमा पर है। कृपया बाद में दोबारा देखें।",
-      newsStale: "समाचार सूचकांक अपडेट होने तक पिछली सेव की गई खबरें दिखाई जा रही हैं।",
+      newsStale: "समाचार स्रोत अपडेट होने तक पिछली सेव की गई खबरें दिखाई जा रही हैं।",
+      published: "प्रकाशित",
+      newsUpdated: "समाचार डेटा सेव",
+      newsDailyNote: "Free plan की सीमा में रहने के लिए NewsCatcher परिणाम दिन में एक बार तक अपडेट हो सकते हैं।"
       eventsEmpty: "अभी कोई सत्यापित आगामी सार्वजनिक कार्यक्रम दर्ज नहीं है। RICHLIST केवल विश्वसनीय सार्वजनिक स्रोत से पुष्टि होने पर कार्यक्रम दिखाता है।",
       eventsUnavailable: "कार्यक्रम सेवा अभी कॉन्फ़िगर नहीं हुई है।",
       alerts: "अलर्ट सेटिंग्स",
@@ -151,14 +157,14 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
   eventsPanel.append(eventsList);
 
   const feedCredit = make("p", "person-updates-credit");
-  const gdeltLink = make("a", "text-link", "GDELT DOC 2.0");
-  gdeltLink.href = "https://www.gdeltproject.org/";
-  gdeltLink.target = "_blank";
-  gdeltLink.rel = "noopener noreferrer nofollow";
-  feedCredit.append(document.createTextNode(copyText(locale, "newsPowered") + ": "), gdeltLink);
+  const newsProviderLink = make("a", "text-link", "GDELT DOC 2.0");
+  newsProviderLink.href = "https://www.gdeltproject.org/";
+  newsProviderLink.target = "_blank";
+  newsProviderLink.rel = "noopener noreferrer nofollow";
+  feedCredit.append(document.createTextNode(copyText(locale, "newsPowered") + ": "), newsProviderLink);
   feedCredit.append(document.createTextNode(locale === "hi"
-    ? " · लेख सार्वजनिक समाचार सूचकांक से खोजे गए हैं; दावों की पुष्टि मूल प्रकाशक के पेज पर करें।"
-    : " · Articles are discovery results from a public news index; verify claims on the linked publisher's page."));
+    ? " · शीर्षक और प्रकाशन विवरण मूल प्रकाशक के हैं; पूरी खबर मूल लिंक पर पढ़ें।"
+    : " · Headlines and publication details belong to their publishers; read the full story at the original link."));
 
   const settings = make("div", "person-alert-settings");
   settings.id = "person-alert-settings";
@@ -252,6 +258,17 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
 
   function renderNews(data) {
     newsList.replaceChildren();
+    const providerName = data.newsSource?.name || "News index";
+    const providerUrl = safeHttps(data.newsSource?.url);
+    newsProviderLink.textContent = providerName;
+    newsProviderLink.href = providerUrl || "https://www.gdeltproject.org/";
+    const dailyNote = data.newsSource?.name === "NewsCatcher"
+      ? copyText(locale, "newsDailyNote")
+      : "";
+    feedCredit.lastChild.textContent = (locale === "hi"
+      ? " · शीर्षक और प्रकाशन विवरण मूल प्रकाशक के हैं; पूरी खबर मूल लिंक पर पढ़ें।"
+      : " · Headlines and publication details belong to their publishers; read the full story at the original link.") +
+      (dailyNote ? " " + dailyNote : "");
     if (data.newsStatus !== "available") {
       newsList.append(make("p", "person-updates-empty", copyText(locale, "newsUnavailable")));
       return;
@@ -272,7 +289,14 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
       title.target = "_blank";
       title.rel = "noopener noreferrer nofollow";
       item.append(title);
-      const meta = [article.domain, article.indexedAt ? copyText(locale, "indexed") + " " + dateLabel(article.indexedAt, locale) : ""].filter(Boolean).join(" · ");
+      const meta = [
+        article.sourceName || article.domain,
+        article.publishedAt
+          ? copyText(locale, "published") + " " + dateLabel(article.publishedAt, locale)
+          : article.indexedAt
+            ? copyText(locale, "indexed") + " " + dateLabel(article.indexedAt, locale)
+            : ""
+      ].filter(Boolean).join(" · ");
       if (meta) item.append(make("p", "person-updates-meta", meta));
       newsList.append(item);
     });
@@ -408,7 +432,8 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
       currentData = data;
       renderNews(data);
       renderEvents(data);
-      checked.textContent = copyText(locale, "lastChecked") + ": " + dateLabel(data.checkedAt, locale, "Asia/Kolkata");
+      checked.textContent = copyText(locale, "lastChecked") + ": " + dateLabel(data.checkedAt, locale, "Asia/Kolkata") +
+        (data.newsCachedAt ? " · " + copyText(locale, "newsUpdated") + ": " + dateLabel(data.newsCachedAt, locale, "Asia/Kolkata") : "");
     } catch {
       if (!currentData) {
         newsList.replaceChildren(make("p", "person-updates-empty", copyText(locale, "feedError")));
