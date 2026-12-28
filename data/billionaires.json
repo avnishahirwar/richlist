@@ -3797,6 +3797,13 @@
         "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
         "published_date": "2026-09-23",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "Leadership — Vinod Agarwal biography, career history and business experience",
+        "publisher": "Agarwal Coal Corporation",
+        "url": "https://www.agarwalcoal.com/about-leadership",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "public_reference_sources": [
@@ -4830,8 +4837,8 @@
         "accessed_date": "2026-12-27"
       },
       {
-        "title": "Sunil Bansal — Managing Director",
-        "publisher": "Bansal Group",
+        "title": "Bansal Group — official leadership profile for Sunil Bansal",
+        "publisher": "Bansal One",
         "url": "https://bansalone.in/leadership/",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
@@ -5180,6 +5187,13 @@
         "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
         "published_date": "2026-09-23",
         "accessed_date": "2026-12-27"
+      },
+      {
+        "title": "PATH Group — Foundation Stone and leadership history",
+        "publisher": "Prakash Asphaltings & Toll Highways (India) Ltd.",
+        "url": "https://www.pathltd.com/about-us/foundation-stone/",
+        "source_type": "official_company_history",
+        "accessed_date": "2026-12-28"
       }
     ],
     "education": [],
@@ -9346,7 +9360,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Doctor of Medicine (M.D.)",
+        "institution": "University of Milan",
+        "year": "1990",
+        "source_url": "https://blog.bitfinex.com/education/bitfinex-leadership-giancarlo-devasini/"
+      }
+    ],
     "achievements": [
       {
         "title": "Listed as Chairman of Tether",
@@ -9379,16 +9400,25 @@
         "source_type": "global_rank_and_real_time_net_worth"
       },
       {
-        "title": "About Tether — leadership team",
+        "title": "Tether — About Us and Leadership",
         "publisher": "Tether",
         "url": "https://tether.to/en/about-us/",
-        "accessed_date": "2026-12-28"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_company_biography"
       },
       {
         "title": "Giancarlo Devasini — Wikipedia",
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Giancarlo_Devasini",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Bitfinex Leadership — Giancarlo Devasini, Doctor of Medicine",
+        "publisher": "Bitfinex official blog",
+        "url": "https://blog.bitfinex.com/education/bitfinex-leadership-giancarlo-devasini/",
+        "source_type": "official_company_biography",
+        "published_date": "2018-03-12",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -9451,7 +9481,7 @@
         "url": "https://tether.to/en/about-us/",
         "evidence_url": "https://tether.to/en/about-us/",
         "reviewed_at": "2026-12-28",
-        "notes": "Official Tether leadership page lists Giancarlo Devasini as Chairman."
+        "notes": "Official Tether about/leadership page identifies Giancarlo Devasini as Chairman. This is an official company biography reference, not a personal website."
       }
     ]
   },
@@ -9611,7 +9641,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Alumnus of the College of Software; enrolled in 2005. The source does not specify the exact degree title.",
+        "institution": "Nankai University, College of Software",
+        "year": "2005",
+        "source_url": "https://en.nankai.edu.cn/2021/0202/c22795a338979/page.htm"
+      }
+    ],
     "achievements": [
       {
         "title": "Co-founded ByteDance",
@@ -9660,6 +9697,14 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Zhang_Yiming",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Two Alumni of Nankai University Selected as 2020 Top Ten Figures of Chinese Enterprises",
+        "publisher": "Nankai University",
+        "url": "https://en.nankai.edu.cn/2021/0202/c22795a338979/page.htm",
+        "source_type": "university_biography",
+        "published_date": "2021-02-02",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -10904,10 +10949,23 @@
         "url": "https://en.wikipedia.org/wiki/Kushal_Pal_Singh",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kushal Pal Singh — Forbes Personal Stats and Education",
+        "publisher": "Forbes Europe",
+        "url": "https://forbeseuropes.uk/profile/kushal-pal-singh/",
+        "source_type": "publisher_biography",
+        "accessed_date": "2026-12-28"
       }
     ],
     "status": "published",
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts/Science (Forbes profile wording)",
+        "institution": "University of Delhi",
+        "source_url": "https://forbeseuropes.uk/profile/kushal-pal-singh/"
+      }
+    ],
     "family_members": [],
     "social_profiles": [],
     "image": null,
@@ -11693,7 +11751,23 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science in Electrical Engineering",
+        "institution": "Princeton University",
+        "source_url": "https://ericschmidt.com/bio/"
+      },
+      {
+        "qualification": "Master of Science in Computer Science",
+        "institution": "University of California, Berkeley",
+        "source_url": "https://ericschmidt.com/bio/"
+      },
+      {
+        "qualification": "Ph.D. in Computer Science",
+        "institution": "University of California, Berkeley",
+        "source_url": "https://ericschmidt.com/bio/"
+      }
+    ],
     "achievements": [
       {
         "title": "Served as Google's Chairman and CEO",
@@ -11740,7 +11814,7 @@
         "accessed_date": "2026-12-28"
       },
       {
-        "title": "Eric Schmidt — Official Biography",
+        "title": "About Eric — education and professional biography",
         "publisher": "Eric Schmidt official website",
         "url": "https://ericschmidt.com/bio/",
         "source_type": "official_biography",
@@ -11862,7 +11936,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Economics",
+        "institution": "Harvard University",
+        "year": "1989",
+        "source_url": "https://news.harvard.edu/gazette/story/2014/02/kenneth-griffin-makes-largest-gift-in-harvard-college-history/"
+      }
+    ],
     "achievements": [
       {
         "title": "Founded Citadel",
@@ -11910,6 +11991,13 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Ken_Griffin",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Kenneth Griffin makes largest gift in Harvard College history — degree and graduation year",
+        "publisher": "Harvard Gazette / Harvard University",
+        "url": "https://news.harvard.edu/gazette/story/2014/02/kenneth-griffin-makes-largest-gift-in-harvard-college-history/",
+        "source_type": "university_biography",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -12778,7 +12866,25 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Studied marketing for six months in 1980; no completed degree is stated by the source.",
+        "institution": "Lebanon Valley College",
+        "year": "1980",
+        "source_url": "https://www.lvc.edu/news/international-chocolate-day-meet-giovanni-ferrero-h-22/"
+      },
+      {
+        "qualification": "Secondary-school education",
+        "institution": "European School, Brussels",
+        "source_url": "https://www.lvc.edu/news/international-chocolate-day-meet-giovanni-ferrero-h-22/"
+      },
+      {
+        "qualification": "Honorary doctorate (Doctor of Humane Letters)",
+        "institution": "Lebanon Valley College",
+        "year": "2022",
+        "source_url": "https://www.lvc.edu/news/international-chocolate-day-meet-giovanni-ferrero-h-22/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Family business interests associated with Ferrero, including confectionery brands such as Nutella and Kinder.",
@@ -12820,6 +12926,14 @@
         "publisher": "Wikipedia",
         "url": "https://en.wikipedia.org/wiki/Giovanni_Ferrero",
         "source_type": "secondary_encyclopedia",
+        "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "International Chocolate Day — Meet Giovanni Ferrero H’22",
+        "publisher": "Lebanon Valley College",
+        "url": "https://www.lvc.edu/news/international-chocolate-day-meet-giovanni-ferrero-h-22/",
+        "source_type": "university_biography",
+        "published_date": "2022-07-07",
         "accessed_date": "2026-12-28"
       }
     ],
@@ -13080,7 +13194,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts",
+        "institution": "Yale University",
+        "source_url": "https://www.blackstone.com/people/stephen-a-schwarzman/"
+      },
+      {
+        "qualification": "Master of Business Administration",
+        "institution": "Harvard Business School",
+        "source_url": "https://www.blackstone.com/people/stephen-a-schwarzman/"
+      }
+    ],
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Private equity, investment management and financial investments through Blackstone.",
@@ -13111,10 +13236,11 @@
         "reported_age_source_title": "Stephen Schwarzman — Forbes Personal Stats"
       },
       {
-        "title": "Stephen A. Schwarzman — Chairman, CEO & Co-Founder",
+        "title": "Stephen A. Schwarzman — official biography and education",
         "publisher": "Blackstone",
         "url": "https://www.blackstone.com/people/stephen-a-schwarzman/",
-        "accessed_date": "2026-12-28"
+        "accessed_date": "2026-12-28",
+        "source_type": "official_biography"
       },
       {
         "title": "Stephen Schwarzman — Wikipedia",
