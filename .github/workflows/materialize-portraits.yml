@@ -7,6 +7,13 @@ on:
       - research/profile-public-sources-batch-01
     paths:
       - "scripts/materialize-portraits.js"
+      - "scripts/sync-profile-static-content.js"
+      - "scripts/optimize-seo-metadata.js"
+      - "scripts/test-profile-pages.js"
+      - "scripts/test-person-portraits.js"
+      - "scripts/test-seo-metadata.js"
+      - "assets/profile.js"
+      - "styles.css"
       - "data/billionaires.json"
       - ".github/workflows/materialize-portraits.yml"
   workflow_dispatch:
