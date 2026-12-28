@@ -105,12 +105,57 @@
     container.append(section);
   }
 
-  function addSocialProfiles(container, links) {
+  function createSocialIcon(platform) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.classList.add("social-icon-svg");
+
+    const drawings = {
+      facebook: [
+        ["path", { d: "M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.4 1.6-1.4h1.7V3.2c-.3 0-1.2-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V21z", fill: "currentColor" }]
+      ],
+      instagram: [
+        ["rect", { x: "3", y: "3", width: "18", height: "18", rx: "5", fill: "none", stroke: "currentColor", "stroke-width": "2" }],
+        ["circle", { cx: "12", cy: "12", r: "4", fill: "none", stroke: "currentColor", "stroke-width": "2" }],
+        ["circle", { cx: "17.5", cy: "6.5", r: "1.1", fill: "currentColor" }]
+      ],
+      linkedin: [
+        ["path", { d: "M4.9 3.3c-1 0-1.8.8-1.8 1.8s.8 1.8 1.8 1.8 1.8-.8 1.8-1.8-.8-1.8-1.8-1.8zM3.5 8.5h2.9v12H3.5zM9 8.5h2.8v1.6h.1c.4-.8 1.4-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.5v6.8h-2.9v-6c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6.1H9z", fill: "currentColor" }]
+      ],
+      x: [
+        ["path", { d: "M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.6L5.3 22H2.1l7.3-8.4L1.5 2H8l4.4 6.9zM17.8 19.7h1.7L7 4.2H5.2z", fill: "currentColor" }]
+      ],
+      twitter: [
+        ["path", { d: "M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.6L5.3 22H2.1l7.3-8.4L1.5 2H8l4.4 6.9zM17.8 19.7h1.7L7 4.2H5.2z", fill: "currentColor" }]
+      ],
+      youtube: [
+        ["rect", { x: "2", y: "4.5", width: "20", height: "15", rx: "4", fill: "currentColor" }],
+        ["path", { d: "M10 8.3v7.4l6-3.7z", fill: "#090d15" }]
+      ],
+      website: [
+        ["circle", { cx: "12", cy: "12", r: "9", fill: "none", stroke: "currentColor", "stroke-width": "1.8" }],
+        ["path", { d: "M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9s1-6.6 3.2-9z", fill: "none", stroke: "currentColor", "stroke-width": "1.5" }]
+      ]
+    };
+    const shapes = drawings[platform] || drawings.website;
+    shapes.forEach(([tag, attributes]) => {
+      const shape = document.createElementNS(namespace, tag);
+      Object.entries(attributes).forEach(([name, value]) => shape.setAttribute(name, value));
+      svg.append(shape);
+    });
+    return svg;
+  }
+
+  function addSocialProfiles(container, profile) {
     if (!container) return;
+    container.querySelector(".profile-social-icons")?.remove();
 
-    const section = make("section", "profile-detail-section");
-    section.append(make("h2", "detail-heading", "Official social media profiles"));
-
+    const section = make("div", "profile-social-icons");
+    const label = make("span", "social-icon-heading",
+      locale === "hi" ? "सोशल मीडिया प्रोफ़ाइल" : "SOCIAL PROFILES");
     const list = make("div", "social-profile-list");
     const domains = {
       linkedin: ["linkedin.com"],
@@ -118,45 +163,77 @@
       instagram: ["instagram.com"],
       x: ["x.com", "twitter.com"],
       twitter: ["x.com", "twitter.com"],
-      youtube: ["youtube.com"],
+      youtube: ["youtube.com", "youtu.be"],
       website: []
     };
+    const names = {
+      linkedin: "LinkedIn",
+      facebook: "Facebook",
+      instagram: "Instagram",
+      x: "X",
+      twitter: "X",
+      youtube: "YouTube",
+      website: locale === "hi" ? "वेबसाइट" : "Website"
+    };
+    let rendered = 0;
 
-    (Array.isArray(links) ? links : []).forEach(item => {
-      const href = safeHttps(item.url);
-      if (!href) return;
-
-      const platform = String(item.platform || "website").toLowerCase();
-      const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+    (Array.isArray(profile?.social_profiles) ? profile.social_profiles : []).forEach(item => {
+      const href = safeHttps(item && item.url);
+      const platform = String(item && item.platform || "").toLowerCase();
       const allowed = domains[platform];
+      if (!href || !allowed) return;
 
-      if (allowed && allowed.length && !allowed.some(domain => host === domain || host.endsWith("." + domain))) {
-        return;
-      }
+      const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
+      if (allowed.length && !allowed.some(domain => host === domain || host.endsWith("." + domain))) return;
+
+      const reference = Array.isArray(profile.public_reference_sources)
+        ? profile.public_reference_sources.find(source => source && source.platform === platform)
+        : null;
+      const evidenceUrl = safeHttps(item.evidence_url || reference?.evidence_url);
+      const verified = item.platform_verified === true && !!evidenceUrl && !!item.verification_checked_at;
+      const official = item.official === true;
+      const reported = !official || reference?.status === "reported";
+      const platformName = names[platform] || "Website";
+      const statusText = verified
+        ? (locale === "hi" ? "प्लेटफ़ॉर्म सत्यापित" : "Platform verified")
+        : official
+          ? (locale === "hi" ? "आधिकारिक लिंक" : "Official link")
+          : reported
+            ? (locale === "hi" ? "रिपोर्टेड · पुष्टि शेष" : "Reported · confirmation pending")
+            : (locale === "hi" ? "पहचान की पुष्टि शेष" : "Identity confirmation pending");
 
       const anchor = make("a", "social-profile-link");
       anchor.href = href;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer nofollow";
-      anchor.append(make("span", "social-name", item.label || item.platform || "Official profile"));
-
-      const evidence = safeHttps(item.evidence_url);
-      if (item.platform_verified === true && evidence && item.verification_checked_at) {
-        anchor.append(make("span", "verified-mark", "✓ Platform verified"));
-      } else if (item.official === true) {
-        anchor.append(make("span", "official-mark", "Official link"));
+      anchor.dataset.platform = platform;
+      anchor.title = platformName + " — " + statusText;
+      anchor.setAttribute("aria-label", platformName + " profile: " + statusText);
+      anchor.append(createSocialIcon(platform));
+      anchor.append(make("span", "social-link-caption", platformName));
+      if (verified) {
+        anchor.append(make("span", "social-link-status is-verified", "✓"));
+      } else if (official) {
+        anchor.append(make("span", "social-link-status is-official", "Official"));
+      } else {
+        anchor.append(make("span", "social-link-status is-reported",
+          locale === "hi" ? "पुष्टि शेष" : "Reported"));
       }
-
       list.append(anchor);
+      rendered++;
     });
 
-    if (!list.childNodes.length) {
-      section.append(make("p", "profile-meta", "No official social profile has been independently reviewed yet."));
-    } else {
+    section.append(label);
+    if (rendered) {
       section.append(list);
+    } else {
+      section.append(make("span", "social-icons-pending",
+        locale === "hi" ? "सोशल मीडिया लिंक की पुष्टि जारी है।" : "Social profile links are being verified."));
     }
 
-    container.append(section);
+    const attribution = container.querySelector("#photo-attribution");
+    if (attribution) attribution.insertAdjacentElement("afterend", section);
+    else container.append(section);
   }
 
   function renderPublicReferenceSources(profile) {
@@ -1319,9 +1396,14 @@
       "Achievements are being researched."
     );
 
-    addSocialProfiles(byId("profile-social"), profile.social_profiles);
     renderSources(byId("profile-sources"), profile.sources);
     }
+    const socialPlaceholder = byId("profile-social");
+    if (socialPlaceholder) {
+      socialPlaceholder.replaceChildren();
+      socialPlaceholder.classList.add("hidden");
+    }
+    addSocialProfiles(document.querySelector(".profile-photo-frame"), profile);
     renderPublicReferenceSources(profile);
     setupShare(displayName);
     loadFollowState();
@@ -1375,7 +1457,8 @@
         return {
           ...record,
           ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
-          ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {})
+          ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {}),
+          ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {})
         };
       });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
