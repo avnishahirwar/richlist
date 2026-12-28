@@ -54,3 +54,28 @@ CREATE INDEX IF NOT EXISTS idx_profile_suggestions_person
   ON profile_change_suggestions(person_slug,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_profile_suggestions_claim
   ON profile_change_suggestions(claim_id,created_at DESC);
+
+-- Append-only history for claimant and reviewer actions. Account deletion removes
+-- the claim/suggestion rows but leaves the event record with nullable references.
+CREATE TABLE IF NOT EXISTS profile_claim_audit (
+  event_id TEXT PRIMARY KEY,
+  claim_id TEXT REFERENCES profile_claims(claim_id) ON DELETE SET NULL,
+  suggestion_id TEXT REFERENCES profile_change_suggestions(suggestion_id) ON DELETE SET NULL,
+  actor_user_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  actor_role TEXT NOT NULL CHECK (actor_role IN ('claimant','reviewer','system')),
+  action TEXT NOT NULL CHECK (action IN (
+    'claim_started','proof_submitted','claim_expired',
+    'claim_approved','claim_rejected','claim_revoked',
+    'correction_submitted','correction_accepted_for_editorial_review','correction_rejected'
+  )),
+  entity_key TEXT NOT NULL,
+  summary TEXT NOT NULL DEFAULT '',
+  metadata_json TEXT NOT NULL DEFAULT '{}' CHECK (json_valid(metadata_json)),
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_profile_claim_audit_created
+  ON profile_claim_audit(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_profile_claim_audit_claim
+  ON profile_claim_audit(claim_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_profile_claim_audit_actor
+  ON profile_claim_audit(actor_user_id,created_at DESC);
