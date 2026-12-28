@@ -305,6 +305,33 @@
   }
 
 
+  async function mountClaimControls(profile) {
+    if (profile.profile_type === "family_wealth_group") return;
+    const actionRow = document.querySelector(".profile-action-row");
+    if (!actionRow || actionRow.querySelector("[data-profile-claim-action]")) return;
+    try {
+      const response = await fetch("/api/profile-claims?slug=" + encodeURIComponent(slug), {
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.verifiedPerson) {
+        const badge = make("span", "verified-mark", locale === "hi" ? "✓ सत्यापित व्यक्ति" : "✓ Verified Person");
+        badge.setAttribute("aria-label", locale === "hi" ? "RICHLIST द्वारा सत्यापित व्यक्ति" : "Person verified by RICHLIST");
+        actionRow.append(badge);
+      }
+      if (data.enabled) {
+        const link = make("a", "button button-outline", locale === "hi" ? "अपनी प्रोफ़ाइल Claim करें" : "Claim this profile");
+        link.href = "/claim-profile.html?slug=" + encodeURIComponent(slug) + "&lang=" + locale;
+        link.setAttribute("data-profile-claim-action", "true");
+        actionRow.append(link);
+      }
+    } catch {
+      // Claim status is optional; the public profile must remain available if it cannot be loaded.
+    }
+  }
+
   function profileHistory(profile) {
     const records = Array.isArray(profile.net_worth_history) ? profile.net_worth_history : [];
     const valid = records.filter(item =>
@@ -985,6 +1012,7 @@
     renderSources(byId("profile-sources"), profile.sources);
     }
     setupShare(displayName);
+    mountClaimControls(profile);
     loadFollowState();
     import("/assets/person-updates.js")
       .then(({ mountPersonUpdates }) => mountPersonUpdates({
