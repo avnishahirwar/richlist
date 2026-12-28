@@ -228,7 +228,7 @@ function syncProfileSources(html, profile, hindi) {
   if (!existingSection && !placeholder) return { html, added: 0 };
 
   const currentHtml = existingSection
-    ? existingSection[2].replace(/<div\\b[^>]*\\bid=["']profile-sources["'][^>]*>\\s*<\\/div>/gi, "")
+    ? existingSection[2].replace(/<div\b[^>]*\bid=["']profile-sources["'][^>]*>\s*<\/div>/gi, "")
     : placeholder[0];
   const existing = new Set([...currentHtml.matchAll(/\bhref=["']([^"']+)["']/gi)].map(item =>
     item[1].replace(/&amp;/g, "&")
