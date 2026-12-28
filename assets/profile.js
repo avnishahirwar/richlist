@@ -830,7 +830,7 @@
             const followerCount = byId("follower-count");
             profileActionRow.insertBefore(claimLink, followerCount || null);
           }
-          if (claimState.verifiedManager && claimState.ownClaim?.status === "verified" && profileActionRow) {
+          if (claimState.claimsEnabled && claimState.verifiedManager && claimState.ownClaim?.status === "verified" && profileActionRow) {
             const manageLink = make("a", "button button-outline profile-claim-link",
               locale === "hi" ? "प्रोफ़ाइल प्रबंधित करें" : "Manage verified profile");
             manageLink.href = rootPrefix + "claim-profile.html?slug=" + encodeURIComponent(slug) +
