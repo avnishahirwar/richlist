@@ -80,6 +80,11 @@ for (const profile of published) {
     assert.ok(fs.existsSync(absolute), "Missing published profile page: " + localePath);
     const html = fs.readFileSync(absolute, "utf8");
     assert.ok(html.includes('data-profile-slug="' + profile.slug + '"'), "Profile page slug does not match its data record: " + localePath);
+
+    assert.ok(!/<ol\\b[^>]*class=["']source-list["'][^>]*>[\\s\\S]*?<div\\b[^>]*id=["']profile-sources["']/i.test(html),
+      localePath + " must not retain an empty profile-sources placeholder inside its source list.");
+    assert.equal((html.match(/id=["']profile-sources["']/gi) || []).length, 1,
+      localePath + " must contain exactly one profile-sources ID.");
     const isPreRendered = html.includes('data-prerendered="true"');
     if (!isPreRendered) {
       assert.ok(html.includes('id="profile-name"') && html.includes('id="profile-content"'),
