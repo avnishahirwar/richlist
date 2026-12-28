@@ -63,7 +63,7 @@ export async function onRequestPost({ request, env }) {
         ).bind(
           crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
           "Reviewer rejected a profile edit proposal.",JSON.stringify({reviewNote}),now,
-          editId,"rejected",access.user.email,now
+          editId,access.user.email,now
         )
       ]);
       if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The edit request changed during review. Refresh the queue." },409);
@@ -146,7 +146,7 @@ export async function onRequestPost({ request, env }) {
         crypto.randomUUID(),edit.claim_id,editId,access.user.id,edit.person_slug,
         "Reviewer forwarded an accepted profile edit to the editorial draft queue.",
         JSON.stringify({editorialDraftId:draftId,reviewNote}),epoch,
-        editId,"sent_to_editorial",access.user.email,epoch
+        editId,access.user.email,epoch
       )
     ]);
     if (!Number(update.meta?.changes || 0)) return adminResponse({ error: "The edit request changed during review. Refresh the queue." },409);
