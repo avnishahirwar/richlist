@@ -54,21 +54,16 @@
     byId("claim-signin").querySelector("p").textContent = "प्रोफ़ाइल का दावा करने से पहले अपने RICHLIST अकाउंट में साइन इन करें। केवल लॉगिन करने से पहचान सत्यापित नहीं होती।";
     byId("claim-signin-link").textContent = "RICHLIST में साइन इन करें ↗";
     byId("claim-manager-active").querySelector("h2").textContent = "इस प्रोफ़ाइल का सत्यापित प्रबंधक पहले से मौजूद है";
-    byId("claim-manager-active").querySelector("p").textContent = "यह प्रोफ़ाइल पहले ही किसी सत्यापित व्यक्ति या अधिकृत प्रतिनिधि द्वारा प्रबंधित है। नया दावा स्वतः अधिकार नहीं ले सकता। सुधार या अधिकार-विवाद के लिए सार्वजनिक प्रमाण के साथ RICHLIST संपादकीय टीम से संपर्क करें।";
+    byId("claim-manager-active").querySelector("p").textContent = "इस प्रोफ़ाइल का दावा पहले ही सत्यापित व्यक्ति ने किया है। कोई दूसरा व्यक्ति स्वतः इसे अपने नियंत्रण में नहीं ले सकता। सुधार या विवाद के लिए सार्वजनिक प्रमाण के साथ RICHLIST संपादकीय टीम से संपर्क करें।";
     byId("claim-manager-active").querySelector("a").textContent = "संपादकीय नीति पढ़ें ↗";
     byId("claim-application").querySelector(".eyebrow").textContent = "चरण 1 · सत्यापन आवेदन";
-    byId("claim-application").querySelector("h2").textContent = "आप किस हैसियत से दावा कर रहे हैं?";
-    setLabel("claim-type","दावा करने का प्रकार");
-    byId("claim-type").options[0].textContent = "मैं इस प्रोफ़ाइल में उल्लिखित व्यक्ति हूँ";
-    byId("claim-type").options[1].textContent = "मैं अधिकृत प्रतिनिधि हूँ";
-    setLabel("representative-role","आपकी आधिकारिक भूमिका / संबंध");
-    byId("representative-role").placeholder = "उदाहरण: आधिकारिक संचार प्रतिनिधि";
+    byId("claim-application").querySelector("h2").textContent = "क्या आप इस प्रोफ़ाइल में उल्लिखित व्यक्ति हैं?";
     setLabel("claim-proof-url","आधिकारिक वेबसाइट या सार्वजनिक प्रोफ़ाइल URL");
     byId("claim-proof-url").placeholder = "https://…";
     byId("claim-application .claim-help".split(" ")[0])?.textContent;
     byId("claim-application").querySelector(".claim-help").textContent = "आपको इस पेज या अपने नियंत्रण वाले किसी अन्य आधिकारिक सार्वजनिक पेज पर एक बार उपयोग होने वाला सत्यापन कोड प्रकाशित करना होगा। RICHLIST reviewer दिए गए URL को खोलकर कोड जाँचेगा।";
-    setLabel("claim-reason","आप इस प्रोफ़ाइल को प्रबंधित करने के लिए अधिकृत क्यों हैं?");
-    byId("claim-reason").placeholder = "बताएँ कि आप स्वयं व्यक्ति हैं या अधिकृत प्रतिनिधि, और आधिकारिक संबंध का विवरण दें।";
+    setLabel("claim-reason","आप इस प्रोफ़ाइल में उल्लिखित व्यक्ति क्यों हैं?");
+    byId("claim-reason").placeholder = "बताएँ कि आधिकारिक सार्वजनिक पेज यह कैसे दिखाता है कि आप ही इस प्रोफ़ाइल में उल्लिखित व्यक्ति हैं।";
     byId("claim-application .claim-warning".split(" ")[0])?.textContent;
     byId("claim-application").querySelector(".claim-warning").textContent = "Aadhaar, passport, निजी फोन नंबर, घर का पता या गोपनीय दस्तावेज़ न भेजें। इस सुविधा में सार्वजनिक प्रमाण URL और one-time code का उपयोग होता है।";
     byId("claim-submit").textContent = "दावा आवेदन भेजें";
@@ -76,7 +71,7 @@
     byId("claim-copy-code").textContent = "कोड कॉपी करें";
     byId("verified-manager").querySelector(".eyebrow").textContent = "सत्यापित प्रोफ़ाइल प्रबंधक";
     byId("verified-manager").querySelector("h2").textContent = "प्रोफ़ाइल जानकारी में सुधार सुझाएँ";
-    byId("verified-manager").querySelector("p").textContent = "आपकी पहचान या प्रतिनिधि अधिकार सत्यापित है। फिर भी हर बदलाव RICHLIST संपादकीय जाँच से गुज़रेगा और मंजूरी से पहले सार्वजनिक नहीं होगा।";
+    byId("verified-manager").querySelector("p").textContent = "आपकी पहचान सत्यापित है। फिर भी हर बदलाव RICHLIST संपादकीय जाँच से गुज़रेगा और मंजूरी से पहले सार्वजनिक नहीं होगा।";
     setLabel("edit-name","सार्वजनिक नाम में सुधार (वैकल्पिक)");
     setLabel("edit-position","पद / पेशेवर भूमिका (वैकल्पिक)");
     setLabel("edit-organization","संस्था / कंपनी (वैकल्पिक)");
@@ -193,10 +188,6 @@
     show(byId("claim-application"), true);
   }
 
-  byId("claim-type").addEventListener("change", () => {
-    show(byId("representative-role-wrap"), byId("claim-type").value === "representative");
-  });
-
   byId("claim-form").addEventListener("submit", async event => {
     event.preventDefault();
     const submit = byId("claim-submit");
@@ -207,8 +198,7 @@
         method: "POST",
         body: {
           personSlug: slug,
-          claimType: byId("claim-type").value,
-          representativeRole: byId("representative-role").value.trim(),
+          claimType: "self",
           officialUrl: byId("claim-proof-url").value.trim(),
           claimReason: byId("claim-reason").value.trim()
         }
