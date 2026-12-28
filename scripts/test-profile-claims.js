@@ -60,6 +60,8 @@ const publicApi = fs.readFileSync(new URL("../functions/api/profile-claims.js", 
 const editApi = fs.readFileSync(new URL("../functions/api/profile-claims/edits.js", import.meta.url), "utf8");
 const adminApi = fs.readFileSync(new URL("../functions/api/admin/profile-claims.js", import.meta.url), "utf8");
 const adminEditApi = fs.readFileSync(new URL("../functions/api/admin/profile-edits.js", import.meta.url), "utf8");
+const adminAuditApi = fs.readFileSync(new URL("../functions/api/admin/audit.js", import.meta.url), "utf8");
+const claimMigration = fs.readFileSync(new URL("../migrations/0010_profile_claims.sql", import.meta.url), "utf8");
 const claimPage = fs.readFileSync(new URL("../claim-profile.html", import.meta.url), "utf8");
 
 assert.ok(profilePage.includes("Claim this profile"), "Public person profiles must expose the claim action.");
@@ -69,5 +71,12 @@ assert.ok(editApi.includes("status='verified'"), "Only a verified profile manage
 assert.ok(adminApi.includes("adminGuard") && adminApi.includes("challenge_code_hash"), "Claim approval must be admin-gated and code-checked.");
 assert.ok(adminEditApi.includes("intel_editor_drafts") && adminEditApi.includes("sent_to_editorial"), "Owner changes must be forwarded to the editorial draft queue, not published.");
 assert.match(claimPage, /name="robots" content="noindex,nofollow"/i, "Claim workflow pages must remain out of search results.");
+assert.ok(publicApi.includes('PROFILE_CLAIMS_ENABLED !== "true"') && publicApi.includes("claimsEnabled"), "Claim submission must stay disabled until an explicit feature flag is enabled.");
+assert.ok(editApi.includes('PROFILE_CLAIMS_ENABLED !== "true"'), "Profile edits must stay disabled until the feature flag is enabled.");
+assert.ok(profilePage.includes("claimState.claimsEnabled"), "The public claim CTA must be hidden while the workflow is disabled.");
+assert.ok(claimMigration.includes("CREATE TABLE IF NOT EXISTS profile_claim_audit"), "The RICHDB migration must add append-only claim audit history.");
+assert.ok(adminApi.includes("profile_claim_audit"), "Claim approval and revocation must be recorded in RICHDB audit history.");
+assert.ok(adminEditApi.includes("profile_claim_audit"), "Edit rejection and editorial forwarding must be audited.");
+assert.ok(adminAuditApi.includes("profile_claim_audit"), "The private admin audit feed must display claim and edit events.");
 
 console.log("RICHLIST verified profile claim and edit workflow tests passed.");
