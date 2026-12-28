@@ -153,7 +153,7 @@ function addExternalLink(parent, href, text, className = "text-link") {
 }
 
 function renderPreferences(follow, card) {
-  const preferences = { newsEnabled: true, eventsEnabled: true, browserEnabled: false, ...(follow.preferences || {}) };
+  const preferences = { newsEnabled: true, eventsEnabled: true, browserEnabled: false, pushEnabled: false, ...(follow.preferences || {}) };
   const panel = make("div", "my-updates-preferences");
   panel.append(make("h3", "", "Alert settings"));
 
@@ -163,7 +163,8 @@ function renderPreferences(follow, card) {
   const rows = [
     ["newsEnabled", "News alerts"],
     ["eventsEnabled", "Event alerts"],
-    ["browserEnabled", "Browser notifications"]
+    ["browserEnabled", "Browser notifications while RICHLIST is open"],
+    ["pushEnabled", "Background push alerts (also when the site is closed)"]
   ];
 
   rows.forEach(([key, label]) => {
@@ -175,6 +176,19 @@ function renderPreferences(follow, card) {
       const requested = input.checked;
       input.disabled = true;
       status.textContent = "";
+
+      if (key === "pushEnabled" && requested) {
+        try {
+          const { ensurePushSubscription } = await import("/assets/push-client.js");
+          await ensurePushSubscription();
+        } catch (error) {
+          input.checked = false;
+          preferences.pushEnabled = false;
+          status.textContent = error.message || "Background push could not be enabled.";
+          input.disabled = false;
+          return;
+        }
+      }
 
       if (key === "browserEnabled" && requested) {
         if (!("Notification" in window)) {
@@ -294,6 +308,7 @@ function render() {
   state.follows.forEach(follow => {
     const name = profileName(follow.slug);
     const card = make("section", "my-follow-card");
+    card.id = "update-" + follow.slug;
     const head = make("div", "my-follow-head");
     const titleGroup = make("div", "my-follow-title-group");
     titleGroup.append(make("div", "eyebrow", "FOLLOWING"), make("h2", "", name));
@@ -389,6 +404,8 @@ async function start() {
     state.follows = Array.isArray(data.follows) ? data.follows : [];
     detectNewItems(state.follows);
     render();
+    const targetSlug = new URLSearchParams(window.location.search).get("person");
+    if (targetSlug) document.getElementById("update-" + targetSlug)?.scrollIntoView({ behavior: "smooth", block: "start" });
     status.textContent = "Last checked " + dateLabel(data.checkedAt) + ". New items are checked every 15 minutes while this page is open.";
     state.polling = window.setInterval(() => {
       if (!document.hidden) refreshUpdates({ notify: true });
