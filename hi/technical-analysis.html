@@ -10,7 +10,32 @@
 <main class="directory-section ranking-page">
 <div class="eyebrow">प्रीमियम रिसर्च सुविधा</div><h1 class="membership-title">टेक्निकल <span class="gold-gradient">एनालिसिस</span></h1>
 <p class="hero-copy">कंपनी और बाजार का उन्नत तकनीकी विश्लेषण केवल सक्रिय RICHLIST Premium सदस्यों के लिए रखने की योजना है।</p>
-<section class="technical-locked"><div class="eyebrow">अभी उपलब्ध नहीं</div><h2>लाइसेंस प्राप्त डेटा स्रोत और सदस्य access तैयार किया जा रहा है।</h2><p class="profile-meta">इस पेज पर अभी कोई लाइव ट्रेडिंग संकेत, मूल्य लक्ष्य, चार्ट या तकनीकी संकेतक उपलब्ध नहीं है। सुविधा तभी सक्रिय होगी जब डेटा प्रदाता उसका उपयोग और प्रदर्शन अनुमत करे, तकनीकी पद्धति प्रकाशित हो और सदस्यता सत्यापित हो।</p><a class="button button-outline" href="./compare.html">निःशुल्क तुलना ↗</a></section>
+<section class="technical-locked"><div class="eyebrow">PREMIUM सदस्यता</div><h2>सक्रिय RICHLIST Premium सदस्यता से साइन इन करें।</h2><p class="profile-meta">Premium सुविधा चालू होने पर सदस्य अपनी अनुमति प्राप्त historical price CSV अपलोड कर सकेंगे। फ़ाइल का विश्लेषण इसी browser में होगा; RICHLIST अपलोड की गई कीमतें प्राप्त या संग्रहित नहीं करता। कोई लाइव भाव, मूल्य लक्ष्य या खरीद/बिक्री की सलाह नहीं दी जाती।</p><p id="technical-access-message" class="profile-meta" role="status">Premium पहुँच जाँची जा रही है…</p><a class="button button-outline" href="../membership.html">सदस्यता की स्थिति ↗</a><a class="text-link" href="./compare.html">निःशुल्क तुलना →</a></section>
+<section id="technical-analysis-tool" class="technical-tool" hidden>
+  <div class="technical-upload-card">
+    <div class="eyebrow">सदस्य का डेटा · केवल BROWSER में गणना</div>
+    <h2>ऐतिहासिक कीमतें अपलोड करें</h2>
+    <p class="profile-meta">CSV headers: Date, Close. वैकल्पिक: Open, High, Low और Volume। तारीखें क्रम में व्यवस्थित की जाएँगी। कम से कम 20 अलग-अलग तारीखें; अधिकतम 5,000 पंक्तियाँ और 2 MB।</p>
+    <form id="technical-analysis-form" class="technical-upload-form">
+      <label for="technical-csv-file">Historical price CSV</label>
+      <input id="technical-csv-file" name="file" type="file" accept=".csv,text/csv" required>
+      <button class="button" type="submit">विश्लेषण करें</button>
+    </form>
+    <p id="technical-upload-note" class="profile-meta"></p>
+    <p id="technical-analysis-status" class="profile-meta" role="status" aria-live="polite"></p>
+  </div>
+  <section id="technical-analysis-results" class="technical-results" hidden>
+    <h2>Indicator सारांश</h2>
+    <div id="technical-analysis-metrics" class="technical-metrics"></div>
+    <h3>Closing price और moving averages</h3>
+    <div id="technical-analysis-chart" class="technical-chart"></div>
+    <h3>हाल के observations</h3>
+    <div id="technical-analysis-table" class="technical-table-wrap"></div>
+    <p id="technical-analysis-notes" class="profile-meta"></p>
+    <button id="technical-analysis-download" class="button button-outline" type="button" disabled>Indicator CSV डाउनलोड करें</button>
+  </section>
+</section>
 </main>
 <footer class="site-footer"><a href="./">RICHLIST हिन्दी होम</a><div class="footer-links"><a href="../membership.html">Premium</a><a href="../methodology.html">कार्यप्रणाली</a><a href="../privacy.html">गोपनीयता</a></div></footer>
+<script type="module" src="../assets/technical-analysis.js"></script>
 </body></html>
