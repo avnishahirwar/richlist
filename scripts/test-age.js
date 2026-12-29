@@ -25,4 +25,17 @@ assert.equal(age.ageBand(70), "70-plus");
 assert.equal(age.ageBand(null), "undisclosed");
 assert.equal(age.formatAge({ date_of_birth: "1962-06-24" }, today), "64 years");
 assert.equal(age.formatAge({ date_of_birth_status: "conflicting" }, today), "Not disclosed — conflicting public dates");
+
+const profiles = JSON.parse(await import("node:fs").then(({ readFileSync }) =>
+  readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8")
+));
+const vinod = profiles.find(profile => profile.slug === "vinod-kumar-agarwal");
+assert.ok(vinod, "Vinod Kumar Agarwal profile must exist.");
+assert.equal(vinod.reported_age, 57);
+assert.equal(vinod.reported_age_as_of, "2021-10-28");
+assert.equal(vinod.date_of_birth_status, "age_reported_only");
+assert.equal(age.getAge(vinod, today), 57, "Historical age must not be converted to a present-day estimate.");
+assert.equal(age.formatAge(vinod, today), "57 years (reported as of 2021-10-28)");
+assert.equal(vinod.reported_age_source?.url, "https://hurun.net/en-us/info/detail?num=PVVW1DYHITVN");
+
 console.log("RICHLIST age calculation and age-range tests passed.");
