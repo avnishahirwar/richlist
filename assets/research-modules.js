@@ -87,7 +87,7 @@
     if (image && /^https:\/\//i.test(image.url || "")) {
       const portrait = document.createElement("img");
       portrait.className = "research-person-photo";
-      portrait.src = image.url;
+      portrait.src = image.thumbnail_url || image.url;
       portrait.alt = image.alt || name + " portrait";
       portrait.loading = "lazy";
       portrait.decoding = "async";
