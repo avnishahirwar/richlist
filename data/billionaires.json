@@ -18980,5 +18980,950 @@
       }
     ],
     "reviewed_at": "2026-12-29"
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "No reliable public age or date of birth was independently confirmed for this family or individual profile.",
+    "date_of_birth_status": "not_verified",
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "slug": "muthoot-family",
+    "name": "Muthoot Family",
+    "name_hi": "मुथूट परिवार",
+    "profile_type": "family_wealth_group",
+    "rank_india_2026": 24,
+    "gender": "Not publicly disclosed",
+    "country": "India",
+    "summary": "The Muthoot family controls The Muthoot Group, whose flagship company is Muthoot Finance. Forbes reported a combined family fortune of USD 9.2 billion in its 2026 India rich list; the estimate is attributable to a family group, not to one individual.",
+    "summary_hi": "मुथूट परिवार, The Muthoot Group और इसकी प्रमुख कंपनी Muthoot Finance से जुड़ा कारोबारी परिवार है। Forbes की 2026 India Rich List में परिवार की संयुक्त संपत्ति USD 9.2 बिलियन बताई गई; यह किसी एक सदस्य की व्यक्तिगत संपत्ति नहीं है।",
+    "position": "Jointly ranked family wealth group",
+    "organization": "The Muthoot Group / Muthoot Finance",
+    "source_of_wealth": "The Muthoot family's combined fortune is associated with financial services and the group's gold-loan and other businesses.",
+    "estimated_net_worth": "9.2 billion",
+    "wealth_estimate_value": 9.2,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Combined family fortune jointly reported in the 2026 India rich list; not attributable to one individual member.",
+    "industry": "Financial services, gold loans and diversified group businesses",
+    "industry_hi": "वित्तीय सेवाएँ, गोल्ड लोन और विविध कारोबारी गतिविधियाँ",
+    "companies": [
+      "The Muthoot Group",
+      "Muthoot Finance"
+    ],
+    "family_members": [
+      {
+        "name": "George Jacob Muthoot",
+        "relationship": "Group Chairman, The Muthoot Group",
+        "source_url": "https://www.muthootgroup.com/public/board-of-directors"
+      },
+      {
+        "name": "George Alexander Muthoot",
+        "relationship": "Executive Vice Chairman",
+        "source_url": "https://www.muthootgroup.com/public/board-of-directors"
+      },
+      {
+        "name": "George Thomas Muthoot",
+        "relationship": "Joint Managing Director",
+        "source_url": "https://www.muthootgroup.com/public/board-of-directors"
+      },
+      {
+        "name": "Alexander George Muthoot",
+        "relationship": "Managing Director",
+        "source_url": "https://www.muthootgroup.com/public/board-of-directors"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "The Muthoot Group traces its business origins to 1887",
+        "date": "1887",
+        "description": "Forbes' 2026 family profile describes the group's origins as a trading firm founded in 1887; the family's current group leadership is shown on the official board page.",
+        "source_url": "https://www.muthootgroup.com/public/board-of-directors"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Muthoot family — 2026 India's Richest profile and wealth estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/muthoot/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — Muthoot family at India rank 24",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Board of Directors — current Muthoot Group leadership",
+        "publisher": "The Muthoot Group",
+        "url": "https://www.muthootgroup.com/public/board-of-directors",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Muthoot Finance Annual Report 2024–25 — Board of Directors",
+        "publisher": "Muthoot Finance",
+        "url": "https://cdn.muthootfinance.com/sites/default/files/files/2025-07/ANNUALREPORTFORFY2024-25.pdf",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.muthootgroup.com/public/board-of-directors",
+        "evidence_url": "https://www.muthootgroup.com/public/board-of-directors",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": false
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "M.A. Yusuff Ali — 2026 India's Richest #47 and wealth estimate",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/ma-yusuff-ali/?list=india-billionaires",
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-30"
+    },
+    "slug": "ma-yusuff-ali",
+    "name": "M.A. Yusuff Ali",
+    "name_hi": "एम. ए. यूसुफ अली",
+    "rank_india_2026": 47,
+    "gender": "Male",
+    "country": "India",
+    "position": "Chairman and Managing Director, LuLu Group International; Chairman, Lulu Retail",
+    "organization": "LuLu Group International / Lulu Retail",
+    "summary": "M.A. Yusuff Ali is an Indian retail entrepreneur and Chairman of LuLu Group International. Forbes placed him at #47 in its 2026 India's Richest ranking with a published estimate of USD 5.75 billion; this is a dated third-party estimate, not audited personal assets or annual income.",
+    "summary_hi": "एम. ए. यूसुफ अली भारतीय रिटेल उद्यमी और LuLu Group International के Chairman हैं। Forbes की 2026 India Richest सूची में उन्हें #47 स्थान और USD 5.75 बिलियन का अनुमान दिया गया; यह तृतीय-पक्ष का दिनांकित अनुमान है, ऑडिटेड व्यक्तिगत संपत्ति या सालाना आय नहीं।",
+    "source_of_wealth": "Retail and business interests associated with LuLu Group International and Lulu Retail.",
+    "estimated_net_worth": "5.75 billion",
+    "wealth_estimate_value": 5.75,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate published for India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Retail, shopping malls and food distribution",
+    "industry_hi": "रिटेल, शॉपिंग मॉल और खाद्य वितरण",
+    "companies": [
+      "LuLu Group International",
+      "Lulu Retail"
+    ],
+    "achievements": [
+      {
+        "title": "Joined the family distribution business in Abu Dhabi",
+        "date": "1973",
+        "description": "Forbes' profile records that he moved to Abu Dhabi in 1973 to join his uncle's distribution business.",
+        "source_url": "https://tollbit.forbes.com/profile/ma-yusuff-ali/?list=india-billionaires"
+      },
+      {
+        "title": "Lulu Retail listed on the Abu Dhabi Securities Exchange",
+        "date": "2024",
+        "description": "Lulu Retail's board profile records Yusuff Ali's role as Chairman since July 2024; Forbes reports the retail business listed in 2024.",
+        "source_url": "https://www.luluretail.com/about-us/board-of-directors"
+      }
+    ],
+    "sources": [
+      {
+        "title": "M.A. Yusuff Ali — 2026 India's Richest #47 and wealth estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/ma-yusuff-ali/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — Yusuff Ali at #47 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Profile — Yusuff Ali M.A., Chairman and Managing Director",
+        "publisher": "Yusuff Ali Official Website",
+        "url": "https://www.yusuffali.com/profile/",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Board of Directors — Chairman M.A. Yusuff Ali",
+        "publisher": "Lulu Retail",
+        "url": "https://www.luluretail.com/about-us/board-of-directors",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.yusuffali.com/profile/",
+        "evidence_url": "https://www.yusuffali.com/profile/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 70,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Joy Alukkas — 2026 India's Richest #52 and wealth estimate",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/joy-alukkas/?list=india-billionaires",
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-30"
+    },
+    "slug": "joy-alukkas",
+    "name": "Joy Alukkas",
+    "name_hi": "जॉय अलुक्कास",
+    "rank_india_2026": 52,
+    "gender": "Male",
+    "country": "India",
+    "position": "Chairman and Managing Director",
+    "organization": "Joyalukkas Group / Joyalukkas India",
+    "summary": "Joy Alukkas is the Chairman and Managing Director of Joyalukkas, an international jewellery group. Forbes ranked him #52 in India's 2026 rich list with an estimated wealth of USD 5.4 billion as of the list's valuation date.",
+    "summary_hi": "जॉय अलुक्कास Joyalukkas के Chairman और Managing Director हैं, जो एक अंतरराष्ट्रीय ज्वेलरी समूह है। Forbes की 2026 India Rich List में उन्हें #52 स्थान और सूची की valuation date पर USD 5.4 बिलियन का अनुमान दिया गया।",
+    "source_of_wealth": "Jewellery retail and related business interests associated with the Joyalukkas group.",
+    "estimated_net_worth": "5.4 billion",
+    "wealth_estimate_value": 5.4,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate published for India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Jewellery retail",
+    "industry_hi": "ज्वेलरी रिटेल",
+    "companies": [
+      "Joyalukkas Group",
+      "Joyalukkas India"
+    ],
+    "achievements": [
+      {
+        "title": "Appointed the first Managing Director of Joyalukkas India",
+        "date": "2002",
+        "description": "The company's official board biography records his appointment as its first Managing Director on 22 April 2002.",
+        "source_url": "https://www.joyalukkas.in/about-us-board-members"
+      },
+      {
+        "title": "Expanded the family's jewellery business internationally",
+        "date": "1987",
+        "description": "Forbes' profile describes the opening of the family's first overseas store in Abu Dhabi in 1987.",
+        "source_url": "https://tollbit.forbes.com/profile/joy-alukkas/?list=india-billionaires"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Joy Alukkas — 2026 India's Richest #52 and wealth estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/joy-alukkas/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — Joy Alukkas at #52 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Board of Members — Chairman and Managing Director Dr. Joy Alukkas",
+        "publisher": "Joyalukkas",
+        "url": "https://www.joyalukkas.in/about-us-board-members",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "About Us — Chairman's message and company leadership",
+        "publisher": "Joyalukkas",
+        "url": "https://www.joyalukkas.in/about-us",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.joyalukkas.in/about-us-board-members",
+        "evidence_url": "https://www.joyalukkas.in/about-us-board-members",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Ravi Pillai — 2026 India's Richest #71 and wealth estimate",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/ravi-pillai/?list=india-billionaires",
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-30"
+    },
+    "slug": "ravi-pillai",
+    "name": "Ravi Pillai",
+    "name_hi": "रवि पिल्लई",
+    "rank_india_2026": 71,
+    "gender": "Male",
+    "country": "India",
+    "position": "Founder and Chairman",
+    "organization": "RP Group of Companies",
+    "summary": "Ravi Pillai is the founder and chairman of RP Group, a diversified construction and services business built from the Gulf region. Forbes ranked him #71 in India's 2026 rich list, reporting an estimated fortune of USD 4.1 billion.",
+    "summary_hi": "रवि पिल्लई RP Group के संस्थापक और Chairman हैं। उन्होंने Gulf क्षेत्र से निर्माण और विविध सेवाओं का कारोबार विकसित किया। Forbes की 2026 India Rich List में उन्हें #71 स्थान और USD 4.1 बिलियन का अनुमान दिया गया।",
+    "source_of_wealth": "Construction, industrial contracting and diversified business interests through RP Group.",
+    "estimated_net_worth": "4.1 billion",
+    "wealth_estimate_value": 4.1,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate published for India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Construction, infrastructure, hospitality and diversified services",
+    "industry_hi": "निर्माण, इंफ्रास्ट्रक्चर, हॉस्पिटैलिटी और विविध सेवाएँ",
+    "companies": [
+      "RP Group of Companies"
+    ],
+    "achievements": [
+      {
+        "title": "Established contracting operations that became RP Group",
+        "date": "1978",
+        "description": "Forbes and independent business profiles describe his move to Saudi Arabia and the growth of the contracting business from 1978.",
+        "source_url": "https://tollbit.forbes.com/profile/ravi-pillai/?list=india-billionaires"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Ravi Pillai — 2026 India's Richest #71 and wealth estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/ravi-pillai/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — Ravi Pillai at #71 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "B. Ravi Pillai — Founder and Chairman, RP Group",
+        "publisher": "Gulf Business",
+        "url": "https://gulfbusiness.com/en/2026/lists/meet-the-100-indian-business-leaders-shaping-the-gulfs-future/b-ravi-pillai/",
+        "published_date": "2026-11-17",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Interview: Ravi Pillai, RP Group founder and chairman",
+        "publisher": "The New Indian Express",
+        "url": "https://www.newindianexpress.com/amp/story/states/kerala/2026/Feb/08/interview-in-kerala-people-are-against-wealth-creators-just-the-opposite-in-gulf-ravi-pillai",
+        "published_date": "2026-02-08",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://gulfbusiness.com/en/2026/lists/meet-the-100-indian-business-leaders-shaping-the-gulfs-future/b-ravi-pillai/",
+        "evidence_url": "https://gulfbusiness.com/en/2026/lists/meet-the-100-indian-business-leaders-shaping-the-gulfs-future/b-ravi-pillai/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 69,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "Sunny Varkey — Forbes profile and 2026 wealth context",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/sunny-varkey/",
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-30"
+    },
+    "slug": "sunny-varkey",
+    "name": "Sunny Varkey",
+    "name_hi": "सनी वर्की",
+    "rank_india_2026": 75,
+    "gender": "Male",
+    "country": "India",
+    "position": "Founder and Chairman",
+    "organization": "GEMS Education / Varkey Foundation",
+    "summary": "Sunny Varkey is the founder and chairman of GEMS Education, a global private K–12 education provider. Forbes ranked him #75 in India's 2026 rich list with a reported estimate of USD 4.0 billion.",
+    "summary_hi": "सनी वर्की GEMS Education के संस्थापक और Chairman हैं, जो वैश्विक स्तर पर निजी K–12 शिक्षा संस्थान संचालित करता है। Forbes की 2026 India Rich List में उन्हें #75 स्थान और USD 4.0 बिलियन का अनुमान दिया गया।",
+    "source_of_wealth": "Education businesses and holdings associated with GEMS Education.",
+    "estimated_net_worth": "4.0 billion",
+    "wealth_estimate_value": 4,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate published for India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Private education and K–12 schools",
+    "industry_hi": "निजी शिक्षा और K–12 स्कूल",
+    "companies": [
+      "GEMS Education",
+      "Varkey Foundation"
+    ],
+    "achievements": [
+      {
+        "title": "Founded GEMS Education",
+        "date": null,
+        "description": "GEMS and the Varkey Foundation identify Sunny Varkey as the founder of GEMS Education.",
+        "source_url": "https://www.gemseducation.com/en/We-Are-GEMS/Our-Leadership/Corporate-Leadership"
+      },
+      {
+        "title": "Named UNESCO Goodwill Ambassador for Education Partnerships",
+        "date": "2012",
+        "description": "The Varkey Foundation biography records his appointment as UNESCO Goodwill Ambassador for Education Partnerships.",
+        "source_url": "https://www.varkeyfoundation.org/board-of-trustees/sunny-varkey"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Sunny Varkey — Forbes profile and 2026 wealth context",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/sunny-varkey/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — Sunny Varkey at #75 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Corporate Leadership — Sunny Varkey, Chairman and Founder",
+        "publisher": "GEMS Education",
+        "url": "https://www.gemseducation.com/en/We-Are-GEMS/Our-Leadership/Corporate-Leadership",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Sunny Varkey — Founder biography and public service",
+        "publisher": "Varkey Foundation",
+        "url": "https://www.varkeyfoundation.org/board-of-trustees/sunny-varkey",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.gemseducation.com/en/We-Are-GEMS/Our-Leadership/Corporate-Leadership",
+        "evidence_url": "https://www.gemseducation.com/en/We-Are-GEMS/Our-Leadership/Corporate-Leadership",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "No reliable public age or date of birth was independently confirmed for this family or individual profile.",
+    "date_of_birth_status": "not_verified",
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
+    "slug": "pnc-menon",
+    "name": "P.N.C. Menon",
+    "name_hi": "पी. एन. सी. मेनन",
+    "rank_india_2026": 79,
+    "gender": "Male",
+    "country": "Oman",
+    "position": "Founder of SOBHA Group; Chairman Emeritus",
+    "organization": "SOBHA Group / Sobha Ltd",
+    "summary": "P.N.C. Menon founded SOBHA after building an interior-decoration business in Oman and entering India's real-estate market. Forbes' 2026 India rich list placed him at #79 with a reported estimate of USD 3.8 billion; Forbes Middle East separately describes his Omani citizenship and Gulf business interests.",
+    "summary_hi": "पी. एन. सी. मेनन ने Oman में इंटीरियर-डेकोरेशन व्यवसाय के बाद SOBHA की स्थापना की और भारत के रियल-एस्टेट क्षेत्र में प्रवेश किया। Forbes की 2026 India Rich List में उन्हें #79 स्थान और USD 3.8 बिलियन का अनुमान दिया गया; Forbes Middle East उनकी Omani citizenship और Gulf कारोबारी उपस्थिति अलग से बताता है।",
+    "source_of_wealth": "Real estate development, construction and related business interests associated with SOBHA.",
+    "estimated_net_worth": "3.8 billion",
+    "wealth_estimate_value": 3.8,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate included in India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Real estate development and construction",
+    "industry_hi": "रियल एस्टेट विकास और निर्माण",
+    "companies": [
+      "SOBHA Group",
+      "Sobha Ltd",
+      "Sobha Realty"
+    ],
+    "achievements": [
+      {
+        "title": "Started an interior-decoration business in Oman",
+        "date": "1976",
+        "description": "His official biography traces the start of his business journey to an interior-decoration firm established in Oman in 1976.",
+        "source_url": "https://pncmenon.com/about"
+      },
+      {
+        "title": "Founded Sobha Developers in India",
+        "date": "1995",
+        "description": "The official biography records the founding of Sobha Developers in Bangalore in 1995.",
+        "source_url": "https://pncmenon.com/about"
+      }
+    ],
+    "sources": [
+      {
+        "title": "P.N.C. Menon — Forbes profile and real-estate wealth context",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/pnc-menon/?list=rtb",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — P.N.C. Menon at #79 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "P.N.C. Menon — Founder biography and business timeline",
+        "publisher": "P.N.C. Menon Official Website",
+        "url": "https://pncmenon.com/about",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Leadership transition — P.N.C. Menon continues as founder",
+        "publisher": "Sobha Realty",
+        "url": "https://sobharealty.com/media-center/press-releases/sobha-realty-elevates-ravi-menon-chairman-sobha-group-pnc-menon",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Richest Residents in the UAE 2026 — PNC Menon, age and citizenship",
+        "publisher": "Forbes Middle East",
+        "url": "https://www.forbesmiddleeast.com/lists/richest-residents-in-the-uae-2026/p-n-c-menon/",
+        "published_date": "2026-05-08",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://pncmenon.com/about",
+        "evidence_url": "https://pncmenon.com/about",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
+  },
+  {
+    "status": "published",
+    "rank_scope": "India",
+    "rank_global_2026": null,
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "religion": null,
+    "public_business_address": null,
+    "image": null,
+    "social_profiles": [],
+    "regional_rankings": {},
+    "reviewed_at": "2026-12-30",
+    "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
+    "date_of_birth": null,
+    "date_of_birth_source": null,
+    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 79,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "T.S. Kalyanaraman — 2026 India's Richest #87 and wealth estimate",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/ts-kalyanaraman/?list=india-billionaires",
+      "published_date": "2026-09-30",
+      "accessed_date": "2026-12-30"
+    },
+    "slug": "ts-kalyanaraman",
+    "name": "T.S. Kalyanaraman",
+    "name_hi": "टी. एस. कल्याणरमन",
+    "rank_india_2026": 87,
+    "gender": "Male",
+    "country": "India",
+    "position": "Managing Director",
+    "organization": "Kalyan Jewellers India Limited",
+    "summary": "T.S. Kalyanaraman is the Managing Director of Kalyan Jewellers and founded the jewellery business in Thrissur in 1993. Forbes ranked him #87 in India's 2026 rich list with a published estimate of USD 3.55 billion.",
+    "summary_hi": "टी. एस. कल्याणरमन Kalyan Jewellers के Managing Director हैं और उन्होंने 1993 में Thrissur में ज्वेलरी कारोबार शुरू किया। Forbes की 2026 India Rich List में उन्हें #87 स्थान और USD 3.55 बिलियन का अनुमान दिया गया।",
+    "source_of_wealth": "Jewellery retail and ownership interests in Kalyan Jewellers.",
+    "estimated_net_worth": "3.55 billion",
+    "wealth_estimate_value": 3.55,
+    "wealth_estimate_unit": "billion",
+    "wealth_scope": "Individual third-party estimate published for India's 2026 rich list; not an audited personal balance sheet or liquid cash.",
+    "industry": "Jewellery retail",
+    "industry_hi": "ज्वेलरी रिटेल",
+    "companies": [
+      "Kalyan Jewellers India Limited"
+    ],
+    "achievements": [
+      {
+        "title": "Entered jewellery retailing and opened the first Kalyan Jewellers showroom",
+        "date": "1993",
+        "description": "Kalyan Jewellers' official investor presentation records the launch of its first showroom in Thrissur under T.S. Kalyanaraman's leadership in 1993.",
+        "source_url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202026-2027/Earnings%20Presentation%202027/IP_signed-Q2.pdf#page=7"
+      },
+      {
+        "title": "Kalyan Jewellers listed on NSE and BSE",
+        "date": "2021",
+        "description": "The company's corporate timeline records its public listing in 2021.",
+        "source_url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202026-2027/Earnings%20Presentation%202027/IP_signed-Q2.pdf#page=7"
+      }
+    ],
+    "sources": [
+      {
+        "title": "T.S. Kalyanaraman — 2026 India's Richest #87 and wealth estimate",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/profile/ts-kalyanaraman/?list=india-billionaires",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Forbes 2026 rich list — T.S. Kalyanaraman at #87 in India",
+        "publisher": "Kerala Kaumudi",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Kalyan Jewellers — Board of Directors and T.S. Kalyanaraman's role",
+        "publisher": "Kalyan Jewellers",
+        "url": "https://www.kalyanjewellers.net/about-us/board-of-directors.php",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Kalyan Jewellers — investor presentation and company timeline",
+        "publisher": "Kalyan Jewellers",
+        "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/quarterly-results/FY%202026-2027/Earnings%20Presentation%202027/IP_signed-Q2.pdf#page=7",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A person-specific or family-specific Wikipedia page has not been independently reviewed for this profile; no link is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Facebook account has been independently matched to a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No official person-specific Instagram account has been independently matched to a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A Google Knowledge Panel was not directly inspected in this research pass."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.kalyanjewellers.net/about-us/board-of-directors.php",
+        "evidence_url": "https://www.kalyanjewellers.net/about-us/board-of-directors.php",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      }
+    ],
+    "compare_eligible": true
   }
 ]
