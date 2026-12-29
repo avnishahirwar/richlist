@@ -61,7 +61,7 @@ export function parseMoneyText(text) {
   const token = tokenValue.toUpperCase();
   const currency = SYMBOL_TO_CURRENCY[token] || SYMBOL_TO_CURRENCY[tokenValue] || token;
   const amount = Number(amountValue.replace(/,/g, ""));
-  const unit = unitValue.toLowerCase().replace(/\\s+/g, " ");
+  const unit = unitValue.toLowerCase().replace(/\s+/g, " ");
   const multiplier = UNIT_MULTIPLIERS[unit];
 
   if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(multiplier)) return null;
