@@ -259,7 +259,7 @@ for (const assetId of [
   assert.equal(car.verification_status, "reported");
   assert.equal(car.event_date, undefined, "Do not infer a sale or transfer date for an asset with unknown status.");
   assert.ok(car.sources.length >= 2, assetId + " must have at least two sources.");
-  assert.ok(/current ownership|present possession|current possession/i.test(car.ownership_basis),
+  assert.ok(/current ownership|present possession|current possession|present-day ownership/i.test(car.ownership_basis),
     assetId + " must distinguish historical reporting from present ownership.");
 }
 assert.equal(getUnconfirmedStatusPersonalAssets(azimCars).length, 3,
