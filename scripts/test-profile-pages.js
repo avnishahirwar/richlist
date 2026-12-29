@@ -181,6 +181,17 @@ for (const directory of [...directories, ...hindiDirectories]) {
 }
 
 
+
+const membershipHtml = fs.readFileSync(path.join(ROOT, "membership.html"), "utf8");
+assert.ok(membershipHtml.includes("CURRENT PUBLISHED PROFILE COVERAGE · " + published.length + " UNIQUE PROFILES"),
+  "Premium page must report the current published profile total.");
+for (const label of ["World", "India", "Madhya Pradesh", "Bhopal"]) {
+  assert.ok(membershipHtml.includes("<strong>" + label + ":</strong> " + coverage[label]),
+    "Premium page coverage for " + label + " must match the reviewed ranking directory.");
+}
+assert.ok(membershipHtml.includes("Regional directory counts overlap"),
+  "Premium page must explain that geographic directory coverage overlaps.");
+
 const indiaProfilesWithBilingualShell = [
   "radhakishan-damani-family",
   "bajaj-family",
