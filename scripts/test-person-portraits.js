@@ -80,7 +80,7 @@ for(const person of withPortraits){
     assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
       person.slug+" stored checksum must match.");
 
-    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\.webp$").test(image.thumbnail_path),
+    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\\.webp$").test(image.thumbnail_path),
       person.slug+" must have a dedicated 128px WebP thumbnail.");
     assert.match(image.thumbnail_sha256,/^[a-f0-9]{64}$/i,
       person.slug+" thumbnail must have a SHA-256 checksum.");
@@ -109,6 +109,35 @@ for(const person of withPortraits){
       person.slug+" thumbnail must not exceed 128px in either dimension.");
     assert.ok(thumbnailBytes.length<bytes.length,
       person.slug+" thumbnail should be smaller than the full-resolution portrait.");
+    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-320\\.webp$").test(image.card_path),
+      person.slug+" must have a dedicated 320px directory-card WebP.");
+    assert.match(image.card_sha256,/^[a-f0-9]{64}$/i,
+      person.slug+" card image must have a SHA-256 checksum.");
+    assert.equal(image.card_for_sha256,image.sha256,
+      person.slug+" card image must link to the exact full-resolution portrait version.");
+    assert.equal(image.card_max_dimension,320,
+      person.slug+" card image max dimension must be recorded as 320px.");
+    assert.equal(image.card_url,
+      "https://richlist.pages.dev/"+image.card_path+"?v="+image.card_sha256.slice(0,12),
+      person.slug+" card image URL must be content-versioned.");
+    const cardPath=path.join(root,image.card_path);
+    assert.ok(fs.existsSync(cardPath),person.slug+" card image file must exist.");
+    const cardBytes=fs.readFileSync(cardPath);
+    assert.equal(cardBytes.subarray(0,4).toString("ascii"),"RIFF",
+      person.slug+" card image must be WebP.");
+    assert.equal(cardBytes.subarray(8,12).toString("ascii"),"WEBP",
+      person.slug+" card image must be WebP.");
+    assert.equal(cardBytes.length,image.card_byte_size,
+      person.slug+" card image byte size must match.");
+    assert.equal(createHash("sha256").update(cardBytes).digest("hex"),image.card_sha256,
+      person.slug+" card image checksum must match.");
+    const cardDimensions=execFileSync("magick",[cardPath,"-format","%w %h","info:"],{encoding:"utf8"})
+      .trim().split(/\s+/).map(Number);
+    assert.equal(cardDimensions.length,2,person.slug+" card image must have valid dimensions.");
+    assert.ok(cardDimensions[0]>0&&cardDimensions[1]>0&&Math.max(...cardDimensions)<=320,
+      person.slug+" card image must not exceed 320px in either dimension.");
+    assert.ok(cardBytes.length<bytes.length,
+      person.slug+" card image should be smaller than the full-resolution portrait.");
     expectedSrc="/"+image.local_path+"?v="+image.sha256.slice(0,12);
   }else{
     assert.equal(image.local_path,undefined,person.slug+" external image must not claim local storage.");
@@ -149,8 +178,9 @@ for(const person of withPortraits){
       : image.transformation_note;
     assert.ok(html.includes(displayNote),page+" must show the image display/transformation note.");
   }
-  if(local && hasHomeDirectoryCard)assert.ok(homeHtml.includes(image.local_path),
-    person.slug+" featured homepage cards should use the portrait asset.");
+  if(local && hasHomeDirectoryCard)assert.ok(
+    homeHtml.includes(image.card_path) || homeHtml.includes(image.thumbnail_path) || homeHtml.includes(image.local_path),
+    person.slug+" featured homepage cards should use a verified first-party portrait derivative.");
 }
 
 const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
@@ -214,6 +244,15 @@ assert.ok(research.includes("research-dossier-identity"),"Dossiers must include 
 assert.ok(research.includes("research-ownership-person"),"Ownership relationships must include person portraits.");
 assert.ok(research.includes("loadProfilesBySlug"),"Research portraits must be matched from first-party records.");
 
+const homeHtml=read("index.html");
+const directoryPhotoTags=[...homeHtml.matchAll(/<img\b[^>]*class=["'][^"']*\bdirectory-photo\b[^"']*["'][^>]*>/gi)].map(match=>match[0]);
+assert.ok(directoryPhotoTags.length>0,"Homepage must keep its featured directory photo cards.");
+for(const tag of directoryPhotoTags){
+  assert.match(tag,/src=["'][^"']*portrait-320\.webp\?v=[a-f0-9]{12}["']/i,
+    "Featured homepage directory cards must load the 320px content-versioned WebP.");
+  assert.match(tag,/loading=["']lazy["']/i,
+    "Featured directory card images must remain lazy-loaded.");
+}
 const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
 assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
@@ -245,6 +284,8 @@ assert.ok(researchJs.includes("portrait.src = image.thumbnail_url || image.url")
 const staticSync=read("scripts/sync-profile-static-content.js");
 assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
   "Small inline person links must use the dedicated portrait variant.");
+assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
+  "Static content sync must refresh featured cards to use 320px portrait images.");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
 
 const css=read("styles.css");

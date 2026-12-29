@@ -7,6 +7,7 @@ on:
       - research/profile-public-sources-batch-01
       - fix/portrait-cache-performance-20261229
       - perf/portrait-thumbnails-20261229
+      - perf/homepage-card-images-20261229
       - main
     paths:
       - "scripts/materialize-portraits.js"
