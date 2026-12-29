@@ -464,7 +464,12 @@ function insertComparisonLink(html, profile, hindi) {
   const row = html.match(actionRowPattern);
   if (!row) return { html, added: false };
 
-  if (profile.compare_eligible === false) return { html, added: false };
+  if (profile.compare_eligible === false) {
+    const existingPattern = /<a\\b(?=[^>]*data-profile-comparison-link)[^>]*>[\\s\\S]*?<\\/a>/i;
+    const nextInner = row[2].replace(existingPattern, "");
+    if (nextInner === row[2]) return { html, added: false };
+    return { html: html.replace(actionRowPattern, row[1] + nextInner + row[3]), added: false };
+  }
 
   const href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
   const label = hindi ? "अपनी संपत्ति की तुलना करें" : "Compare your net worth";
