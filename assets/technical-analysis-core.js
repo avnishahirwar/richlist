@@ -206,12 +206,7 @@ export function parseOhlcvCsv(text) {
   }
 
   const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(line => line.trim() !== "");
-  if (lines.length < TECHNICAL_ANALYSIS_LIMITS.minRows + 1) {
-    throw new Error("At least 20 dated price rows are required for the indicators.");
-  }
-  if (lines.length - 1 > TECHNICAL_ANALYSIS_LIMITS.maxRows) {
-    throw new Error("The CSV contains more than 5,000 data rows. Split the file and try again.");
-  }
+  if (lines.length < 2) throw new Error("The CSV needs a header row and at least 20 dated price rows.");
 
   const delimiter = detectDelimiter(lines[0]);
   const headers = parseDelimitedLine(lines[0], delimiter).map(normalizeHeader);
@@ -220,6 +215,12 @@ export function parseOhlcvCsv(text) {
   );
   if (columns.date < 0 || columns.close < 0) {
     throw new Error("CSV needs a Date column and a Close (or Adj Close) column.");
+  }
+  if (lines.length - 1 < TECHNICAL_ANALYSIS_LIMITS.minRows) {
+    throw new Error("At least 20 dated price rows are required for the indicators.");
+  }
+  if (lines.length - 1 > TECHNICAL_ANALYSIS_LIMITS.maxRows) {
+    throw new Error("The CSV contains more than 5,000 data rows. Split the file and try again.");
   }
 
   const records = [];
