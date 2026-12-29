@@ -86,7 +86,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
     const image=matchedProfile?.image;
     if(image&&/^https:\/\//i.test(image.url||"")){
       const portrait=make("img","today-mover-photo");
-      portrait.src=image.url;
+      portrait.src=image.thumbnail_url||image.url;
       portrait.alt=image.alt||displayName+" portrait";
       portrait.loading="lazy";
       portrait.decoding="async";
