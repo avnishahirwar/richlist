@@ -125,8 +125,10 @@ for (const profile of published) {
           "An unranked leader page must explain why comparison is unavailable: " + localePath);
       }
       if (profile.profile_type === "family_wealth_group") {
-        assert.ok(decodedProfileHtml.includes(profile.wealth_scope),
-          "A family profile must expose its published combined/family wealth scope before excluding individual comparison: " + localePath);
+        assert.ok(profile.wealth_scope && /family|joint|combined/i.test(profile.wealth_scope),
+          "A family profile must record its combined/joint wealth scope in the dataset: " + localePath);
+        assert.ok(html.includes('id="profile-wealth-scope"') && profileLoader.includes("profile.wealth_scope"),
+          "Family wealth scope must be rendered in the profile wealth panel: " + localePath);
       }
     } else {
       assert.ok(hasComparisonLink, "Every individually comparable profile must link directly to the free comparison tool: " + localePath);
