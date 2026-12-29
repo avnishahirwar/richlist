@@ -307,6 +307,36 @@ for (const slug of jointAndFamilyProfiles) {
   }
 }
 
+const technicalSeoExpectations = {
+  "technical-analysis.html": [
+    "historical price CSV technical analysis",
+    "SMA EMA RSI MACD indicators",
+    "RICHLIST Premium CSV analysis",
+    "Bollinger Bands ATR"
+  ],
+  "hi/technical-analysis.html": [
+    "CSV टेक्निकल एनालिसिस",
+    "ऐतिहासिक कीमत CSV संकेतक",
+    "SMA EMA RSI MACD विश्लेषण",
+    "RICHLIST Premium"
+  ]
+};
+for (const [relative, expectedKeywords] of Object.entries(technicalSeoExpectations)) {
+  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  const record = metadata.pages[relative];
+  const keywords = findMeta(html, "name", "keywords").split(",").map(value => value.trim());
+  assert.deepEqual(record.meta_keywords, expectedKeywords,
+    relative + " SEO keyword plan must match the local CSV technical-analysis feature.");
+  assert.deepEqual(keywords, expectedKeywords,
+    relative + " HTML keywords must be generated from the technical-analysis keyword plan.");
+  assert.equal(record.focus_keyword, expectedKeywords[0],
+    relative + " must use its feature-specific primary keyword.");
+  assert.match(findMeta(html, "name", "description"), /CSV|csv/i,
+    relative + " page description must describe the CSV workflow.");
+  assert.match(findMeta(html, "name", "robots"), /noindex/i,
+    relative + " must remain noindex before Premium launch.");
+}
+
 console.log("RICHLIST page and image SEO checks passed.");
 console.log("HTML pages: " + htmlFiles.length + "; indexable: " + indexableCount + "; noindex: " + (htmlFiles.length - indexableCount));
 console.log("Unique titles and descriptions, clean canonicals, reciprocal hreflang, OG/Twitter, schema, sitemap and image metadata verified.");
