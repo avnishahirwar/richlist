@@ -51,7 +51,9 @@ const unchangedCases = [
   [new Response("api", { headers: { "content-type": "application/json" } }), "/api/intelligence/people", "GET"],
   [new Response("post", { headers: { "content-type": "image/webp" } }), "/assets/photo.webp", "POST"],
   [new Response("missing", { status: 404, headers: { "content-type": "image/webp" } }), "/assets/photo.webp", "GET"],
-  [new Response(null, { status: 304 }), "/assets/photo.webp", "GET"]
+  [new Response(null, { status: 304 }), "/assets/photo.webp", "GET"],
+  [new Response("private", { headers: { "content-type": "image/webp", "cache-control": "private, no-store" } }), "/assets/photo.webp", "GET"],
+  [new Response("cookie", { headers: { "content-type": "image/webp", "set-cookie": "session=secret; HttpOnly" } }), "/assets/photo.webp", "GET"]
 ];
 for (const [response, pathname, method] of unchangedCases) {
   assert.equal(
