@@ -217,4 +217,24 @@ for (const assetId of [
 assert.ok(!markCars.some(car => car.asset_id.includes("cayenne")),
   "The Cayenne built for Priscilla Chan must not be presented as Mark Zuckerberg's personal car.");
 
+
+const shiv = publishedPeople.find(person => person.slug === "shiv-nadar");
+assert.ok(shiv, "Shiv Nadar profile must exist.");
+const shivCars = (shiv.personal_assets || []).filter(asset =>
+  asset.asset_type === "car" && asset.verification_status === "reported"
+);
+for (const assetId of [
+  "shiv-nadar-rolls-royce-phantom-reported",
+  "shiv-nadar-bentley-mulsanne-reported"
+]) {
+  const car = shivCars.find(asset => asset.asset_id === assetId);
+  assert.ok(car, assetId + " must remain in the Shiv Nadar vehicle collection.");
+  assert.deepEqual(validatePersonalAsset(car), [], assetId + " must pass personal-asset validation.");
+  assert.equal(car.relationship, "personal_ownership");
+  assert.equal(car.lifecycle_status, "active");
+  assert.ok(car.sources.length >= 2, assetId + " must have two or more sources.");
+  assert.ok(/reported association/i.test(car.ownership_basis),
+    assetId + " must disclose the reported ownership basis.");
+}
+
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");

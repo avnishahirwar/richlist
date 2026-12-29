@@ -3858,6 +3858,72 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "shiv-nadar-rolls-royce-phantom-reported",
+        "asset_type": "car",
+        "public_name": "Rolls-Royce Phantom",
+        "manufacturer": "Rolls-Royce",
+        "model": "Phantom",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Shiv Nadar (reported)",
+        "ownership_basis": "Navbharat Times' 3 January 2023 vehicle feature lists a Rolls-Royce Phantom among Nadar's cars; a separate CarToq feature also identifies him as an owner of a Phantom. RICHLIST records a reported association only; it does not assert current registration, model generation or legal title.",
+        "description": "A Rolls-Royce Phantom reported in two automotive features as part of Shiv Nadar's car collection. The generation, model year and present-day ownership status are not independently established.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "भारत के 10 सबसे अमीर आदमी कौन सी कार चढ़ते हैं, रतन टाटा से लेकर अंबानी-अदानी तक की फेवरेट कार देखें",
+            "publisher": "Navbharat Times",
+            "url": "https://navbharattimes.indiatimes.com/auto/car-bikes/indian-bussinessman-mukesh-ambani-gautam-adani-ratan-tata-anand-mahindra-laxmi-mittal-favourite-cars-photos/articleshow/96702910.cms",
+            "published_date": "2023-01-03",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Richest Indian businessmen and their most expensive cars",
+            "publisher": "CarToq",
+            "url": "https://www.cartoq.com/car-news/archive/richest-indian-businessmen-and-their-most-expensive-cars-mukesh-ambanis-mercedes-s-guard-to-kumarmangalam-birlas-rolls-royce/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "asset_id": "shiv-nadar-bentley-mulsanne-reported",
+        "asset_type": "car",
+        "public_name": "Bentley Mulsanne",
+        "manufacturer": "Bentley",
+        "model": "Mulsanne",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Shiv Nadar (reported)",
+        "ownership_basis": "Navbharat Times' 3 January 2023 vehicle feature lists the Bentley Mulsanne among Nadar's cars; CarToq independently also names the Mulsanne in his collection. RICHLIST records a reported association only; no current registration or legal-title evidence was reviewed.",
+        "description": "A Bentley Mulsanne identified in two automotive features as part of Shiv Nadar's collection. The exact model year, ownership entity and present-day status have not been independently confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "भारत के 10 सबसे अमीर आदमी कौन सी कार चढ़ते हैं, रतन टाटा से लेकर अंबानी-अदानी तक की फेवरेट कार देखें",
+            "publisher": "Navbharat Times",
+            "url": "https://navbharattimes.indiatimes.com/auto/car-bikes/indian-bussinessman-mukesh-ambani-gautam-adani-ratan-tata-anand-mahindra-laxmi-mittal-favourite-cars-photos/articleshow/96702910.cms",
+            "published_date": "2023-01-03",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Richest Indian businessmen and their most expensive cars",
+            "publisher": "CarToq",
+            "url": "https://www.cartoq.com/car-news/archive/richest-indian-businessmen-and-their-most-expensive-cars-mukesh-ambanis-mercedes-s-guard-to-kumarmangalam-birlas-rolls-royce/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
     ]
   },
   {
