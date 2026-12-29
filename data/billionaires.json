@@ -178,6 +178,105 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "elon-musk-ford-model-t-reported",
+        "asset_type": "car",
+        "public_name": "Ford Model T",
+        "manufacturer": "Ford",
+        "model": "Model T",
+        "vehicle_category": "classic_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Elon Musk (self-reported)",
+        "ownership_basis": "Musk's public post of 12 October 2017 said he owned a Ford Model T gifted by a friend; he repeated in interviews in 2014 and 2019 that he owned it. Observer's 2026 retrospective reports that it remained in his collection as of 2024. RICHLIST records a reported personal-ownership association, not independent registration or title confirmation.",
+        "description": "A Ford Model T that Musk said a friend gave him. The latest supporting reporting reviewed says it remained in his collection as of 2024; its exact model year, current legal title and present-day location have not been independently established.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Interview with AUTO BILD — transcript",
+            "publisher": "Elon Musk Archive (recorded interview transcript)",
+            "url": "https://www.elonmuskarchive.org/video/interview-with-auto-bild-2014-04-15",
+            "published_date": "2014-04-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "interview_transcript"
+          },
+          {
+            "title": "Golden Steering Wheel Award — interview transcript",
+            "publisher": "Elon Musk Archive (recorded interview transcript)",
+            "url": "https://www.elonmuskarchive.org/video/golden-steering-wheel-award-2019-11-12",
+            "published_date": "2019-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "interview_transcript"
+          },
+          {
+            "title": "La variopinta colección de coches de Elon Musk: eléctricos y también de gasolina",
+            "publisher": "La Vanguardia",
+            "url": "https://www.lavanguardia.com/motor/actualidad/20220427/8224372/coleccion-coches-elon-musk-electricos-gasolina.html",
+            "published_date": "2022-04-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Every Iconic Car Owned by Elon Musk: From a Vintage Model T to a McLaren F1",
+            "publisher": "Observer",
+            "url": "https://observer.com/2026/08/elon-musk-car-collection/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "asset_id": "elon-musk-jaguar-e-type-series-1-reported",
+        "asset_type": "car",
+        "public_name": "1967 Jaguar E-Type Series 1 Roadster",
+        "manufacturer": "Jaguar",
+        "model": "E-Type Series 1 Roadster",
+        "vehicle_category": "classic_car",
+        "model_year": 1967,
+        "relationship": "personal_ownership",
+        "ownership_entity": "Elon Musk (self-reported)",
+        "ownership_basis": "Musk's public post of 12 October 2017 described a Series 1 '67 E-Type Roadster as one of two gasoline cars he owned; he reiterated ownership in the 2019 Golden Steering Wheel interview. La Vanguardia (2022) quotes the post, and Observer (2026) lists the 1967 E-Type among vehicles he owned. This is a reported association, not independent registration or title confirmation.",
+        "description": "Musk described the Jaguar E-Type as his first love and discussed buying it early in his career. The ownership statements reviewed date to 2014–2019; current legal title and whether he still owns it have not been independently confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Interview with AUTO BILD — transcript",
+            "publisher": "Elon Musk Archive (recorded interview transcript)",
+            "url": "https://www.elonmuskarchive.org/video/interview-with-auto-bild-2014-04-15",
+            "published_date": "2014-04-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "interview_transcript"
+          },
+          {
+            "title": "Golden Steering Wheel Award — interview transcript",
+            "publisher": "Elon Musk Archive (recorded interview transcript)",
+            "url": "https://www.elonmuskarchive.org/video/golden-steering-wheel-award-2019-11-12",
+            "published_date": "2019-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "interview_transcript"
+          },
+          {
+            "title": "La variopinta colección de coches de Elon Musk: eléctricos y también de gasolina",
+            "publisher": "La Vanguardia",
+            "url": "https://www.lavanguardia.com/motor/actualidad/20220427/8224372/coleccion-coches-elon-musk-electricos-gasolina.html",
+            "published_date": "2022-04-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Every Iconic Car Owned by Elon Musk: From a Vintage Model T to a McLaren F1",
+            "publisher": "Observer",
+            "url": "https://observer.com/2026/08/elon-musk-car-collection/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
     ]
   },
   {
