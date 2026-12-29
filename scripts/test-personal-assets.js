@@ -237,4 +237,15 @@ for (const assetId of [
     assetId + " must disclose the reported ownership basis.");
 }
 
+
+const profileRenderer = readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.match(profileRenderer, /async function renderProfile\\(profile\\)/,
+  "Profile rendering must be async so optional detail sections can complete before readiness.");
+assert.match(profileRenderer, /await Promise\\.all\\(\\[\\s*renderVehicleCollection\\(profile\\),\\s*renderPersonalAssets\\(profile\\)\\s*\\]\\)/,
+  "Vehicle and other personal-asset sections must be awaited before the profile is marked ready.");
+assert.match(profileRenderer, /\\.then\\(async records => \\{/,
+  "The profile-loading continuation must await asynchronous renderProfile.");
+assert.match(profileRenderer, /await renderProfile\\(profile\\);\\s*status\\.textContent = "";/,
+  "The loading status must clear only after all asynchronous profile sections have rendered.");
+
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");
