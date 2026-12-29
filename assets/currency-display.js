@@ -196,13 +196,13 @@ async function loadRates() {
 }
 
 async function loadCurrencies(rates) {
+  const supported = new Set(Object.keys(rates));
   const cached = readCache(CURRENCIES_CACHE_KEY, CURRENCY_CACHE_MS);
-  if (Array.isArray(cached)) return cached;
+  if (Array.isArray(cached)) return cached.filter(item => supported.has(item?.code));
 
   try {
     const rows = await fetchJson(CURRENCIES_URL);
     if (!Array.isArray(rows)) throw new Error("Currency names were not returned.");
-    const supported = new Set(Object.keys(rates));
     const list = rows
       .filter(item => item && supported.has(String(item.iso_code || "").toUpperCase()))
       .map(item => ({
@@ -394,15 +394,32 @@ function installNodeFormatter(rates, getTargetCurrency, getLocale) {
   return { refresh: () => scan(document.body) };
 }
 
+async function detectVisitorCurrency() {
+  try {
+    const response = await fetch("/api/geo", {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+    if (!response.ok) return null;
+    const data = await response.json();
+    const code = String(data?.suggestedCurrency || "").toUpperCase();
+    return /^[A-Z]{3}$/.test(code) ? code : currencyForCountry(data?.country);
+  } catch {
+    return null;
+  }
+}
+
 async function initializeCurrencyDisplay() {
   if (!document.body || !document.querySelector(".site-header")) return;
   installStyles();
 
-  const isHindiPage = document.documentElement.lang.toLowerCase().startsWith("hi") ||
-    location.pathname.toLowerCase().startsWith("/hi/");
-  const languages = [...(navigator.languages || []), navigator.language || ""];
-  const detectedCurrency = defaultCurrency(isHindiPage ? "IN" : "", languages);
-  let selectedCurrency = readPreferredCurrency() || detectedCurrency;
+  const languages = [...(navigator.languages || []), navigator.language || "", document.documentElement.lang || ""];
+  const browserCurrency = defaultCurrency("", languages);
+  const savedCurrency = readPreferredCurrency();
+  const detectedCurrency = savedCurrency || await detectVisitorCurrency() || browserCurrency;
+  let selectedCurrency = detectedCurrency;
 
   const ui = installControl(selectedCurrency);
   if (!ui) return;
