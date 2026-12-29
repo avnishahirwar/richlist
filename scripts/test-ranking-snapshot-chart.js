@@ -36,6 +36,9 @@ assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdM
   "The world chart must show the person's daily net-worth movement from the same Forbes snapshot.");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.05,
   "The daily movement percentage must belong to the person's net-worth estimate.");
+const changpengSnapshotRow = getComparableSnapshotRows(profiles, "world", 20).find(row => row.slug === "changpeng-zhao");
+assert.equal(changpengSnapshotRow.dailyChangeUsdMillion, null,
+  "Unavailable daily change must remain undisclosed rather than be rendered as zero.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD snapshots.");
 assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
