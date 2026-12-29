@@ -56,5 +56,36 @@ for (const page of ["membership.html", "account.html"]) {
     page + ": membership application must remain deferred and execute after the SDK.");
 }
 
+
+const homeHtml = read("index.html");
+const criticalStart = homeHtml.indexOf('<style id="critical-home-css">');
+const criticalEnd = homeHtml.indexOf("</style>", criticalStart);
+assert.ok(criticalStart >= 0 && criticalEnd > criticalStart,
+  "Homepage must inline critical above-the-fold CSS.");
+const criticalHomeCss = homeHtml.slice(criticalStart, criticalEnd);
+for (const selector of [":root", ".site-header", ".hero h1", ".hero-copy", ".hero-rule", ".principles", "@media(max-width:760px)"]) {
+  assert.ok(criticalHomeCss.includes(selector), "Critical homepage CSS must cover " + selector + ".");
+}
+const parseLinkAttributes = tag => Object.fromEntries(
+  [...tag.matchAll(/([\w:-]+)=["']([^"']*)["']/g)].map(match => [match[1].toLowerCase(), match[2]])
+);
+const homeLinkTags = [...homeHtml.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
+const stylesheetPreload = homeLinkTags.find(tag => {
+  const attrs = parseLinkAttributes(tag);
+  return attrs.rel === "preload" && attrs.as === "style" && attrs.href === "./styles.css";
+});
+assert.ok(stylesheetPreload, "Homepage full stylesheet must be preloaded without a blocking stylesheet link.");
+assert.match(stylesheetPreload, /onload="this\.onload=null;this\.rel='stylesheet'"/,
+  "Homepage stylesheet preload must attach the stylesheet after it has loaded.");
+const noScriptBlock = homeHtml.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || "";
+assert.ok(noScriptBlock.includes('<link rel="stylesheet" href="./styles.css">'),
+  "Homepage must keep a no-JavaScript stylesheet fallback.");
+const htmlWithoutNoScript = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/i, "");
+const blockingStylesheet = [...htmlWithoutNoScript.matchAll(/<link\b[^>]*>/gi)]
+  .map(match => parseLinkAttributes(match[0]))
+  .find(attrs => attrs.rel === "stylesheet" && attrs.href === "./styles.css");
+assert.equal(blockingStylesheet, undefined,
+  "Homepage must not leave a render-blocking stylesheet link outside noscript.");
+
 console.log("RICHLIST lightweight-delivery checks passed.");
 console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts and membership SDK order.");
