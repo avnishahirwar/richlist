@@ -82,9 +82,19 @@ function getPortraitSource(profile) {
       image.thumbnail_for_sha256 === checksum &&
       !!thumbnailVersion &&
       image.thumbnail_url === thumbnailUrl;
+    const expectedCardPath = "assets/library/people/" + profile.slug + "/portrait-320.webp";
+    const cardHash = String(image.card_sha256 || "").toLowerCase();
+    const cardVersion = /^[a-f0-9]{64}$/.test(cardHash) ? cardHash.slice(0, 12) : "";
+    const cardUrl = "https://richlist.pages.dev/" + expectedCardPath +
+      (cardVersion ? "?v=" + cardVersion : "");
+    const cardValid = image.card_path === expectedCardPath &&
+      image.card_for_sha256 === checksum &&
+      !!cardVersion &&
+      image.card_url === cardUrl;
     return {
       src: "/" + expectedPath + versionSuffix,
       thumbnailSrc: thumbnailValid ? "/" + expectedThumbnailPath + "?v=" + thumbnailVersion : "/" + expectedPath + versionSuffix,
+      cardSrc: cardValid ? "/" + expectedCardPath + "?v=" + cardVersion : "/" + expectedPath + versionSuffix,
       mimeType: "image/webp",
       local: true
     };
@@ -275,6 +285,24 @@ function insertInlinePersonPortraits(html, profilesBySlug) {
   return { html: updated, added };
 }
 
+function updateDirectoryCardPortraits(html, profilesBySlug) {
+  let updatedCount = 0;
+  const updated = html.replace(/<img\b[^>]*>/gi, tag => {
+    const classValue = tag.match(/\bclass=(["'])([^"']*)\1/i)?.[2] || "";
+    if (!/(?:^|\s)directory-photo(?:\s|$)/.test(classValue)) return tag;
+    const src = tag.match(/\bsrc=(["'])(.*?)\1/i)?.[2] || "";
+    const match = src.match(/(?:^|\/)assets\/library\/people\/([a-z0-9-]+)\/portrait\.webp(?:\?|$)/i);
+    if (!match) return tag;
+    const profile = profilesBySlug.get(match[1]);
+    const portrait = profile && getPortraitSource(profile);
+    if (!portrait?.cardSrc) return tag;
+    const next = setAttribute(tag, "src", portrait.cardSrc);
+    if (next !== tag) updatedCount++;
+    return next;
+  });
+  return { html: updated, updated: updatedCount };
+}
+
 function listPublicHtmlFiles(directory, output = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     if (entry.name.startsWith(".") || ["node_modules", "assets", "functions", "data"].includes(entry.name)) continue;
@@ -292,16 +320,19 @@ function syncInlinePersonPortraits(profiles) {
   let filesChanged = 0;
   let added = 0;
   const files = listPublicHtmlFiles(ROOT);
+  let directoryCardsUpdated = 0;
   for (const file of files) {
     const before = fs.readFileSync(file, "utf8");
-    const result = insertInlinePersonPortraits(before, profilesBySlug);
+    const cardResult = updateDirectoryCardPortraits(before, profilesBySlug);
+    const result = insertInlinePersonPortraits(cardResult.html, profilesBySlug);
+    directoryCardsUpdated += cardResult.updated;
     if (result.html !== before) {
       fs.writeFileSync(file, result.html);
       filesChanged++;
       added += result.added;
     }
   }
-  return { filesChecked: files.length, filesChanged, portraitsAdded: added };
+  return { filesChecked: files.length, filesChanged, portraitsAdded: added, directoryCardsUpdated };
 }
 
 function buildSocialMarkup(profile, hindi) {
@@ -472,6 +503,7 @@ function main() {
   console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
     " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
     inline.filesChanged + " pages.");
+  console.log("RICHLIST 320px homepage/directory portrait cards updated: " + inline.directoryCardsUpdated + ".");
 }
 
 main();
