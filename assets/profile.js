@@ -547,7 +547,9 @@
     const history = profileHistory(profile);
     const changes = profileChanges(history);
     const realtimeSnapshot = profile.global_realtime_snapshot;
-    if (realtimeSnapshot && Number.isFinite(Number(realtimeSnapshot.daily_change_usd_million))) {
+    if (realtimeSnapshot && realtimeSnapshot.daily_change_usd_million !== null &&
+        realtimeSnapshot.daily_change_usd_million !== undefined &&
+        Number.isFinite(Number(realtimeSnapshot.daily_change_usd_million))) {
       changes.last = {
         value: Number(realtimeSnapshot.daily_change_usd_million),
         unit: "million",
