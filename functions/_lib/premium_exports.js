@@ -6,7 +6,7 @@ export function dossierExportRows(items){return (items||[]).map(d=>({Person:d.na
 export function companyExportRows(items){return (items||[]).map(c=>({Company:c.name,Country:c.country,Industry:c.industry,"Listing status":c.listing,"Business model":c.business_model,"Ownership records":(c.connections||[]).length,Sources:sourceList(c.sources)}));}
 export function ownershipExportRows(items){return (items||[]).flatMap(c=>(c.connections||[]).map(x=>({Company:c.name,Industry:c.industry,Person:x.person_name,"Person profile":x.person_slug,Relationship:x.relationship,"Reported position":x.reported_position,Basis:x.basis,"As of":x.as_of,"Interpretation and limits":x.interpretation,"Underlying source":x.source_url})));}
 export function csvFromRows(rows){const data=Array.isArray(rows)?rows:[],cols=data.length?Object.keys(data[0]):[],cell=x=>'"'+safe(x).replace(/"/g,'""')+'"';return "\uFEFF"+[cols.map(cell).join(","),...data.map(r=>cols.map(k=>cell(r[k])).join(","))].join("\r\n");}
-function xml(x){return String(x??"").replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g,"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));}
+function xml(x){return Array.from(String(x??"")).filter(ch=>{const n=ch.charCodeAt(0);return n===9||n===10||n===13||n>=32;}).map(ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]||ch)).join("");}
 export function excelWorkbookXml(sheets){const content=(sheets||[]).map(s=>{const rows=s.rows||[],cols=rows.length?Object.keys(rows[0]):[],all=[Object.fromEntries(cols.map(k=>[k,k])),...rows],cells=all.map(r=>"<Row>"+cols.map(k=>'<Cell><Data ss:Type="String">'+xml(safe(r[k]))+"</Data></Cell>").join("")+"</Row>").join(""),name=String(s.name||"Data").replace(/[^A-Za-z0-9_]/g,"_").slice(0,31)||"Data";return '<Worksheet ss:Name="'+xml(name)+'"><Table>'+cells+"</Table></Worksheet>";}).join("");return '<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">'+content+"</Workbook>";}
 export function researchExportSheets(dossiers,companies){return [{name:"Dossiers",rows:dossierExportRows(dossiers)},{name:"Companies",rows:companyExportRows(companies)},{name:"Ownership",rows:ownershipExportRows(companies)}];}
 
@@ -104,7 +104,7 @@ function columnName(number) {
   return name || "A";
 }
 function safeSheetName(value, index, used) {
-  const base = String(value || "Data").replace(/[\\\\/?*\\[\\]:]/g, "_").slice(0, 31) || "Data";
+  const base = String(value || "Data").replace(/[:/\\?*\\[\\]]/g, "_").slice(0, 31) || "Data";
   let name = base, suffix = 2;
   while (used.has(name.toLowerCase())) {
     const tail = "_" + suffix++;
