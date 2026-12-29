@@ -31,7 +31,6 @@ try {
   const cssHash = digest(path.join(root, "styles.css"));
   const jsPath = path.join(root, "assets", "directory-tools.js");
   const jsHash = digest(jsPath);
-  const appHash = digest(path.join(root, "app.js"));
 
   const files = [path.join(root, "index.html")];
   const first = versionHtmlFiles(files, root);
