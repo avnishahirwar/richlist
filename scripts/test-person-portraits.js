@@ -25,8 +25,8 @@ function collectHtmlFiles(dir, out = []) {
 }
 function hasVersionedScriptReference(html, expectedSrc) {
   const expectedPath = "/" + String(expectedSrc).replace(/^(?:\.\.\/|\.\/)+/, "");
-  return [...String(html || "").matchAll(/<script\\b[^>]*>/gi)].some(([tag]) => {
-    const source = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+  return [...String(html || "").matchAll(/<script\b[^>]*>/gi)].some(([tag]) => {
+    const source = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
     return !!source && source.split(/[?#]/, 1)[0] === expectedPath;
   });
 }
