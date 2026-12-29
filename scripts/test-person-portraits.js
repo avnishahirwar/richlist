@@ -80,7 +80,7 @@ for(const person of withPortraits){
     assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
       person.slug+" stored checksum must match.");
 
-    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\.webp$").test(image.thumbnail_path),
+    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\\.webp$").test(image.thumbnail_path),
       person.slug+" must have a dedicated 128px WebP thumbnail.");
     assert.match(image.thumbnail_sha256,/^[a-f0-9]{64}$/i,
       person.slug+" thumbnail must have a SHA-256 checksum.");
@@ -132,7 +132,7 @@ for(const person of withPortraits){
     assert.equal(createHash("sha256").update(cardBytes).digest("hex"),image.card_sha256,
       person.slug+" card image checksum must match.");
     const cardDimensions=execFileSync("magick",[cardPath,"-format","%w %h","info:"],{encoding:"utf8"})
-      .trim().split(/\\s+/).map(Number);
+      .trim().split(/\s+/).map(Number);
     assert.equal(cardDimensions.length,2,person.slug+" card image must have valid dimensions.");
     assert.ok(cardDimensions[0]>0&&cardDimensions[1]>0&&Math.max(...cardDimensions)<=320,
       person.slug+" card image must not exceed 320px in either dimension.");
