@@ -104,7 +104,8 @@ function columnName(number) {
   return name || "A";
 }
 function safeSheetName(value, index, used) {
-  const base = String(value || "Data").replace(/[:/\\?*\\[\\]]/g, "_").slice(0, 31) || "Data";
+  const invalid = ":/\\\\?*[]";
+  const base = Array.from(String(value || "Data")).map(ch => invalid.includes(ch) ? "_" : ch).join("").slice(0, 31) || "Data";
   let name = base, suffix = 2;
   while (used.has(name.toLowerCase())) {
     const tail = "_" + suffix++;
