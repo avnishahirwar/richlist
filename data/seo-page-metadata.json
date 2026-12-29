@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:06:36.671Z",
+  "generated_at": "2026-12-29T13:09:54.938Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -854,6 +854,28 @@
           ]
         }
       ]
+    },
+    "embed.html": {
+      "language": "en",
+      "title": "Free list embed builder — RICHLIST",
+      "description": "Create a responsive iframe of a public wealth list. No paid account or API key required.",
+      "canonical": "https://richlist.pages.dev/embed",
+      "robots": "index,follow",
+      "focus_keyword": "RICHLIST Embed Builder",
+      "secondary_keywords": [
+        "RICHLIST Embed Builder RICHLIST",
+        "billionaire intelligence",
+        "business research"
+      ],
+      "meta_keywords": [
+        "RICHLIST Embed Builder",
+        "RICHLIST Embed Builder RICHLIST",
+        "billionaire intelligence",
+        "business research"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
     },
     "eric-schmidt.html": {
       "language": "en",
