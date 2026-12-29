@@ -56,5 +56,22 @@ for (const page of ["membership.html", "account.html"]) {
     page + ": membership application must remain deferred and execute after the SDK.");
 }
 
+
+const homeHtml = read("index.html");
+assert.match(homeHtml, /<style id="critical-home-css">[\\s\\S]*?<\\/style>/,
+  "Homepage must inline critical above-the-fold CSS.");
+const criticalHomeCss = homeHtml.match(/<style id="critical-home-css">([\\s\\S]*?)<\\/style>/)?.[1] || "";
+for (const selector of [":root", ".site-header", ".hero h1", ".hero-copy", ".hero-rule", ".principles", "@media(max-width:760px)"]) {
+  assert.ok(criticalHomeCss.includes(selector), "Critical homepage CSS must cover " + selector + ".");
+}
+const stylesheetPreload = homeHtml.match(/<link\\b[^>]*rel="preload"[^>]*as="style"[^>]*href="\\.\\/styles\\.css"[^>]*>/i)?.[0] || "";
+assert.ok(stylesheetPreload, "Homepage full stylesheet must be preloaded without a blocking stylesheet link.");
+assert.match(stylesheetPreload, /onload="this\\.onload=null;this\\.rel='stylesheet'"/,
+  "Homepage stylesheet preload must attach the stylesheet after it has loaded.");
+assert.match(homeHtml, /<noscript>\\s*<link rel="stylesheet" href="\\.\\/styles\\.css">\\s*<\\/noscript>/,
+  "Homepage must keep a no-JavaScript stylesheet fallback.");
+assert.doesNotMatch(homeHtml.replace(/<noscript>[\\s\\S]*?<\\/noscript>/i, ""), /<link\\b[^>]*rel="stylesheet"[^>]*href="\\.\\/styles\\.css"/i,
+  "Homepage must not leave a render-blocking stylesheet link outside noscript.");
+
 console.log("RICHLIST lightweight-delivery checks passed.");
 console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts and membership SDK order.");
