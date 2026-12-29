@@ -33,7 +33,7 @@ const api = [
   { slug: "person-one", name: "Person One", profile_type: "person", image: null },
   { slug: "person-two", name: "Person Two", profile_type: "person", date_of_birth: "1960-01-01", date_of_birth_status: "not_verified" },
   { slug: "family-one", name: "Family One", profile_type: "family_wealth_group" },
-  { slug: "person-three", name: "Person Three", profile_type: "person", image: licensedPortrait, date_of_birth: "1970-02-03", date_of_birth_status: "verified" }
+  { slug: "person-three", name: "Person Three", profile_type: "person", image: licensedPortrait, date_of_birth: "1970-02-03", date_of_birth_status: "verified", date_of_birth_source: { url: "https://example.com/official-date" } }
 ];
 const local = [
   { slug: "person-one", profile_type: "person", image: licensedPortrait, ...verifiedDob },
