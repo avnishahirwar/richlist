@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { onRequestGet as premiumExportsEndpoint } from "../functions/api/premium/exports.js";
 import {
   profileExportRows,
   dossierExportRows,
