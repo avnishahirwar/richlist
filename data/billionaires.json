@@ -1752,6 +1752,104 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "personal_assets": [
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "gautam-adani-rolls-royce-ghost-reported",
+        "asset_type": "car",
+        "public_name": "Rolls-Royce Ghost",
+        "manufacturer": "Rolls-Royce",
+        "model": "Ghost",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Gautam Adani (media-reported association)",
+        "ownership_basis": "car&bike reported the Ghost as a car Gautam Adani prefers for major events; CarToq also includes a Rolls-Royce Ghost in its reported collection. This is press-reported association, not a current registration/title record.",
+        "description": "Luxury sedan reported in automotive coverage as part of Gautam Adani's car collection; current ownership and exact vehicle identity have not been independently rechecked.",
+        "sources": [
+          {
+            "title": "India's Richest CEOs And Their Cars",
+            "publisher": "car&bike",
+            "url": "https://www.carandbike.com/news/indias-richest-ceos-and-their-cars-2642447",
+            "published_date": "2021-12-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Gautam Adani buys latest-gen Range Rover LWB; car collection coverage",
+            "publisher": "CarToq",
+            "url": "https://www.cartoq.com/car-news/archive/billionaire-gautam-adani-buys-latest-gen-land-rover-range-rover-lwb-luxury-suv-worth-rs-4-crore/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "gautam-adani-ferrari-california-reported",
+        "asset_type": "car",
+        "public_name": "Ferrari California",
+        "manufacturer": "Ferrari",
+        "model": "California",
+        "vehicle_category": "sports_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Gautam Adani (media-reported association)",
+        "ownership_basis": "car&bike and CarToq independently list a Ferrari California among vehicles associated with Gautam Adani. RICHLIST does not treat this as proof of current title or a current vehicle condition.",
+        "description": "Sports car named in published car-collection coverage; no model year, registration number or current condition is asserted.",
+        "sources": [
+          {
+            "title": "India's Richest CEOs And Their Cars",
+            "publisher": "car&bike",
+            "url": "https://www.carandbike.com/news/indias-richest-ceos-and-their-cars-2642447",
+            "published_date": "2021-12-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Gautam Adani buys latest-gen Range Rover LWB; car collection coverage",
+            "publisher": "CarToq",
+            "url": "https://www.cartoq.com/car-news/archive/billionaire-gautam-adani-buys-latest-gen-land-rover-range-rover-lwb-luxury-suv-worth-rs-4-crore/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "gautam-adani-bmw-7-series-reported",
+        "asset_type": "car",
+        "public_name": "BMW 7 Series",
+        "manufacturer": "BMW",
+        "model": "7 Series",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Gautam Adani (media-reported association)",
+        "ownership_basis": "car&bike and CarToq report a BMW 7 Series in Gautam Adani's vehicle collection/usage. Current registration and legal title have not been independently confirmed.",
+        "description": "Luxury sedan reported in multiple automotive publications; this entry is a reported association only.",
+        "sources": [
+          {
+            "title": "India's Richest CEOs And Their Cars",
+            "publisher": "car&bike",
+            "url": "https://www.carandbike.com/news/indias-richest-ceos-and-their-cars-2642447",
+            "published_date": "2021-12-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Gautam Adani buys latest-gen Range Rover LWB; car collection coverage",
+            "publisher": "CarToq",
+            "url": "https://www.cartoq.com/car-news/archive/billionaire-gautam-adani-buys-latest-gen-land-rover-range-rover-lwb-luxury-suv-worth-rs-4-crore/",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      }
     ]
   },
   {
@@ -2806,6 +2904,72 @@
             "evidence_type": "other"
           }
         ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "lakshmi-mittal-porsche-boxster-reported",
+        "asset_type": "car",
+        "public_name": "Porsche Boxster",
+        "manufacturer": "Porsche",
+        "model": "Boxster",
+        "vehicle_category": "sports_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Lakshmi N. Mittal (media-reported association)",
+        "ownership_basis": "car&bike identifies the Porsche Boxster as one of Lakshmi Mittal's prized vehicles; South China Morning Post also reports a Porsche Boxster among his cars. This is a reported association, not current-title evidence.",
+        "description": "Sports car reported in two automotive/lifestyle publications; current possession is not independently rechecked.",
+        "sources": [
+          {
+            "title": "India's Richest CEOs And Their Cars",
+            "publisher": "car&bike",
+            "url": "https://www.carandbike.com/news/indias-richest-ceos-and-their-cars-2642447",
+            "published_date": "2021-12-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "lakshmi-mittal-mercedes-maybach-s600-reported",
+        "asset_type": "car",
+        "public_name": "Mercedes-Maybach S600",
+        "manufacturer": "Mercedes-Benz",
+        "model": "Maybach S600",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Lakshmi N. Mittal (media-reported association)",
+        "ownership_basis": "car&bike reports that Mittal travels in a Mercedes-Maybach S600; South China Morning Post independently describes several Mercedes-Benz cars among his reported collection. The exact present vehicle and legal title are not independently verified.",
+        "description": "Luxury sedan reported in automotive coverage as associated with Lakshmi Mittal; no model year or current market value is asserted.",
+        "sources": [
+          {
+            "title": "India's Richest CEOs And Their Cars",
+            "publisher": "car&bike",
+            "url": "https://www.carandbike.com/news/indias-richest-ceos-and-their-cars-2642447",
+            "published_date": "2021-12-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
       }
     ]
   },
@@ -3226,6 +3390,104 @@
         "evidence_url": "https://www.cyruspoonawallagroup.com/",
         "reviewed_at": "2026-12-28",
         "notes": "The official group website has a named biography identifying Dr Cyrus S. Poonawalla as Chairman and Managing Director."
+      }
+    ],
+    "personal_assets": [
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "cyrus-poonawalla-ferrari-f430-family-reported",
+        "asset_type": "car",
+        "public_name": "Ferrari F430",
+        "manufacturer": "Ferrari",
+        "model": "F430",
+        "vehicle_category": "sports_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Poonawalla family collection (reported)",
+        "ownership_basis": "South China Morning Post reports Cyrus Poonawalla bought a Ferrari F430; GQ India's Poonawalla family collection gallery also identifies an F430. It is retained as a reported family/individual association, not verified title.",
+        "description": "Ferrari sports car associated with the Poonawalla collection in automotive reporting; current possession has not been independently verified.",
+        "sources": [
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Poonawallas' car collection",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/galleries/poonawallas-car-collection",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "cyrus-poonawalla-rolls-royce-phantom-family-reported",
+        "asset_type": "car",
+        "public_name": "Rolls-Royce Phantom",
+        "manufacturer": "Rolls-Royce",
+        "model": "Phantom",
+        "vehicle_category": "luxury_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Poonawalla family collection (reported)",
+        "ownership_basis": "South China Morning Post reports Cyrus Poonawalla bought several Rolls-Royces; GQ India's Poonawalla collection gallery identifies a Rolls-Royce Phantom. The publication does not assign a specific chassis or current title to Cyrus personally.",
+        "description": "A Rolls-Royce Phantom appears in reported Poonawalla family car-collection coverage; individual ownership and current status remain unverified.",
+        "sources": [
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Poonawallas' car collection",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/galleries/poonawallas-car-collection",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "cyrus-poonawalla-bentley-continental-gt-family-reported",
+        "asset_type": "car",
+        "public_name": "Bentley Continental GT",
+        "manufacturer": "Bentley",
+        "model": "Continental GT",
+        "vehicle_category": "luxury_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Poonawalla family collection (reported)",
+        "ownership_basis": "South China Morning Post reports Cyrus Poonawalla bought several Bentleys; GQ India's Poonawalla collection gallery identifies a Bentley Continental GT. The vehicle is attributed to the family collection rather than asserting a verified individual title.",
+        "description": "Bentley Continental GT identified in reporting on the Poonawalla family collection; current vehicle identity and title are not independently confirmed.",
+        "sources": [
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Poonawallas' car collection",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/galleries/poonawallas-car-collection",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
       }
     ]
   },
@@ -3781,6 +4043,74 @@
         "evidence_url": "https://www.adityabirla.com/our-story/leadership/mr-kumar-mangalam-birla/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "personal_assets": [
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "kumar-mangalam-birla-bmw-760li-bulletproof-reported",
+        "asset_type": "car",
+        "public_name": "BMW 760Li bulletproof sedan",
+        "manufacturer": "BMW",
+        "model": "760Li (armoured)",
+        "vehicle_category": "luxury_car",
+        "relationship": "associated_use_only",
+        "ownership_entity": "Hindalco Industries import permission; reported use by Kumar Mangalam Birla and family",
+        "ownership_basis": "A Press Trust of India report carried by NDTV records DGFT permission for Hindalco Industries to import one bulletproof BMW 760Li for use by Kumar Mangalam Birla and family. GQ India later described a bulletproof BMW 760Li as Birla's reported ride. The relationship is intentionally tagged as use-only rather than verified personal title.",
+        "description": "Armoured BMW sedan reported for use by Kumar Mangalam Birla and family. No registration, armouring specification, route or security details are included.",
+        "sources": [
+          {
+            "title": "Bullet proof BMW for Kumar Mangalam Birla",
+            "publisher": "NDTV (Press Trust of India)",
+            "url": "https://www.ndtv.com/india-news/bullet-proof-bmw-for-kumar-mangalam-birla-415673",
+            "published_date": "2010-04-18",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "7 expensive cars driven by Mumbai's elite, including the Ambanis",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/entertainment/content/expensive-cars-driven-by-mumbais-elite-including-the-ambanis",
+            "published_date": "2021-04-03",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "reviewed_at": "2026-12-29",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "asset_id": "kumar-mangalam-birla-bmw-5-series-custom-reported",
+        "asset_type": "car",
+        "public_name": "BMW 5 Series (customised)",
+        "manufacturer": "BMW",
+        "model": "5 Series",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Kumar Mangalam Birla (media-reported association)",
+        "ownership_basis": "GQ India cites Business Standard reporting that Birla owned a heavily customised BMW 5 Series; Business Standard separately described his customised 5 Series. This remains press-reported, not registration-verified.",
+        "description": "Customised BMW sedan reported in business and automotive coverage; model year and present-day possession are not asserted.",
+        "sources": [
+          {
+            "title": "7 expensive cars driven by Mumbai's elite, including the Ambanis",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/entertainment/content/expensive-cars-driven-by-mumbais-elite-including-the-ambanis",
+            "published_date": "2021-04-03",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Toys of the tycoons",
+            "publisher": "Business Standard",
+            "url": "https://www.business-standard.com/amp/article/billionaire-club/toys-of-the-tycoons-114022800584_1.html",
+            "published_date": "2014-02-28",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
       }
     ]
   },
