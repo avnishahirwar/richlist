@@ -81,7 +81,7 @@ assert.ok(stylesheetPreload, "Homepage full stylesheet must be preloaded without
 assert.match(stylesheetPreload, /onload="this\.onload=null;this\.rel='stylesheet'"/,
   "Homepage stylesheet preload must attach the stylesheet after it has loaded.");
 const noScriptBlock = homeHtml.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || "";
-assert.ok([...noScriptBlock.matchAll(/<link\\b[^>]*>/gi)].some(match => {
+assert.ok([...noScriptBlock.matchAll(/<link\b[^>]*>/gi)].some(match => {
   const attrs = parseLinkAttributes(match[0]);
   return attrs.rel === "stylesheet" && attrs.href?.split(/[?#]/, 1)[0].replace(/^\\.\\//, "/") === "/styles.css";
 }), "Homepage must keep a no-JavaScript stylesheet fallback.");
