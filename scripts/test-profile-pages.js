@@ -195,6 +195,18 @@ for (const label of ["World", "India", "Madhya Pradesh", "Bhopal"]) {
 assert.ok(membershipHtml.includes("Regional directory counts overlap"),
   "Premium page must explain that geographic directory coverage overlaps.");
 
+const companyRecords = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "companies.json"), "utf8"));
+assert.ok(companyRecords.every(company => company && company.name &&
+  Array.isArray(company.connections) && company.connections.length > 0 &&
+  Array.isArray(company.sources) && company.sources.length > 0),
+  "Every Premium company record must include at least one profile connection and source.");
+assert.ok(membershipHtml.includes("Company and ownership intelligence — implemented for " +
+  companyRecords.length + " source-linked company records; member release is gated"),
+  "Premium company-intelligence coverage must match the source-linked company dataset.");
+assert.ok(membershipHtml.includes("17 individual dossiers and " + companyRecords.length +
+  " source-linked company records."),
+  "Premium prepared-content summary must match company dataset coverage.");
+
 const indiaProfilesWithBilingualShell = [
   "radhakishan-damani-family",
   "bajaj-family",
