@@ -1,10 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { readFileSync } from "node:fs";
-
 const root = process.cwd();
-const people = JSON.parse(readFileSync(path.join(root, "data/billionaires.json"), "utf8"));
+const people = JSON.parse(fs.readFileSync(path.join(root, "data/billionaires.json"), "utf8"));
 const peopleBySlug = new Map(people.map(person => [person.slug, person]));
 const allowedGenders = new Set(["Male", "Female", "Not publicly disclosed"]);
 assert.ok(people.length > 0, "The published profile dataset must not be empty.");
@@ -23,7 +21,6 @@ const pages = [
   "hi/madhya-pradesh-top-100.html",
   "hi/bhopal-top-100.html"
 ];
-
 let totalItems = 0;
 for (const relativePath of pages) {
   const filePath = path.join(root, relativePath);
@@ -35,9 +32,9 @@ for (const relativePath of pages) {
     relativePath + " must have a canonical URL.");
   assert.match(html, /<meta name="description" content="[^"]{40,}"/i,
     relativePath + " must have a useful meta description.");
-  const genderSelect = html.match(/<select id="ranking-gender"[^>]*>([\\s\\S]*?)<\\/select>/i);
+  const genderSelect = html.match(/<select id="ranking-gender"[^>]*>([\s\S]*?)<\/select>/i);
   assert.ok(genderSelect, relativePath + " must expose the gender filter.");
-  const genderOptions = [...genderSelect[1].matchAll(/<option\\b([^>]*)>([\\s\\S]*?)<\\/option>/gi)]
+  const genderOptions = [...genderSelect[1].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)]
     .map(match => ({
       value: (match[1].match(/\\bvalue="([^"]*)"/i) || [])[1],
       label: match[2].replace(/<[^>]*>/g, "").trim()
@@ -58,23 +55,21 @@ for (const relativePath of pages) {
       ];
   assert.deepEqual(genderOptions, expectedGenderOptions,
     relativePath + " must offer all verified gender filter values with localized labels.");
-
-  const rowTags = [...html.matchAll(/<tr\\b([^>]*)class="ranking-row"([^>]*)>([\\s\\S]*?)<\\/tr>/gi)];
+  const rowTags = [...html.matchAll(/<tr\b([^>]*)class="ranking-row"([^>]*)>([\s\S]*?)<\/tr>/gi)];
   assert.equal(rowTags.length, rowCount, relativePath + " must keep one gender data record per ranking row.");
   for (const rowMatch of rowTags) {
     const attributes = rowMatch[1] + " " + rowMatch[2];
-    const rowGender = (attributes.match(/\\bdata-gender="([^"]+)"/i) || [])[1];
-    const href = (rowMatch[3].match(/<a\\b[^>]*class="person-link"[^>]*href="([^"]+)"/i) || [])[1];
+    const rowGender = (attributes.match(/\bdata-gender="([^"]+)"/i) || [])[1];
+    const href = (rowMatch[3].match(/<a\b[^>]*class="person-link"[^>]*href="([^"]+)"/i) || [])[1];
     assert.ok(rowGender, relativePath + " every ranking row must provide a gender filter value.");
     assert.ok(href, relativePath + " every ranking row must link to its profile.");
-    const slug = href.split(/[?#]/)[0].split("/").pop().replace(/\\.html$/i, "");
+    const slug = href.split(/[?#]/)[0].split("/").pop().replace(/\.html$/i, "");
     const person = peopleBySlug.get(slug);
     assert.ok(person, relativePath + " ranking row must link to a published profile: " + slug);
     assert.ok(allowedGenders.has(rowGender), relativePath + " row must not infer an unverified gender: " + slug);
     assert.equal(rowGender, person.gender,
       relativePath + " row gender must match the profile record: " + slug);
   }
-
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
     .map(match => JSON.parse(match[1]));
   const lists = schemas.filter(schema => schema && schema["@type"] === "ItemList");
@@ -99,6 +94,5 @@ for (const relativePath of pages) {
     relativePath + " must place its reserved ad slot beside the ranking content, not before it.");
   totalItems += rowCount;
 }
-
 console.log("RICHLIST regional ItemList schema checks passed for " + pages.length +
   " English/Hindi ranking pages and " + totalItems + " visible profile rows.");
