@@ -1232,7 +1232,7 @@
     if (heading) heading.textContent = locale === "hi" ? "जीवनी एवं व्यक्तिगत विवरण" : "Biography & Biodata";
   }
 
-  function renderProfile(profile) {
+  async function renderProfile(profile) {
     byId("profile-content").classList.remove("hidden");
     const isHindiProfile = locale === "hi";
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
@@ -1334,8 +1334,10 @@
     renderProfileBiodataHeading();
     renderHistoricalTimeline(profile);
     renderInvestigationReportAccess(profile);
-    renderVehicleCollection(profile);
-    renderPersonalAssets(profile);
+    await Promise.all([
+      renderVehicleCollection(profile),
+      renderPersonalAssets(profile)
+    ]);
 
     const photo = byId("profile-photo");
     const placeholder = byId("profile-photo-placeholder");
@@ -1563,14 +1565,14 @@
   }
 
   ensureAgeHelper().then(loadProfileRecords)
-    .then(records => {
+    .then(async records => {
       const profile = records.find(item => item && item.slug === slug && item.status === "published");
       if (!profile) {
         status.textContent = "This profile is not published yet. RICHLIST only displays profiles after source review.";
         return;
       }
 
-      renderProfile(profile);
+      await renderProfile(profile);
       status.textContent = "";
     })
     .catch(() => {
