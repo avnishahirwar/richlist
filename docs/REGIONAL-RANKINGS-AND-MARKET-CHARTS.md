@@ -25,8 +25,8 @@ A page labelled “Top 100” is a 100-slot research target, not evidence that a
 
 Useful public references:
 - Forbes real-time methodology: https://tollbit.forbes.com/real-time-billionaires/
-- Fortune India 2026 rich list: https://www.fortuneindia.com/long-reads/india-rich-list-2026-top-100-richest-indians-and-their-net-worth/128xxx (verify the canonical publisher URL before adding it to profile citations)
-- Hurun 2026 MP reporting: https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-becomes-richest-person-in-madhya-pradesh-hurun-india-rich-list-2026-xxxxxxx.html (replace this reference with the exact article URL stored on the source-backed profile before publication)
+- Fortune India 2026 rich list: https://www.fortuneindia.com/rankings/indias-top-billionaires/2026
+- Hurun 2026 MP reporting: https://navbharattimes.indiatimes.com/state/madhya-pradesh/indore/mp-richest-man-vinod-agarwal-on-top-in-madhya-pradesh-hurun-india-rich-list/amp_articleshow/134451328.cms
 
 ## Charts and market data
 
