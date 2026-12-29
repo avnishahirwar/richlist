@@ -115,15 +115,23 @@ for (const profile of published) {
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
-    const comparisonLink = html.match(/<a\b(?=[^>]*data-profile-comparison-link)[^>]*>[\s\S]*?<\/a>/i);
-    assert.ok(comparisonLink, "Every individual profile must link directly to the free comparison tool: " + localePath);
-    const comparisonHref = comparisonLink[0].match(/\bhref=["']([^"']+)["']/i)?.[1];
-    assert.equal(comparisonHref, "./compare.html?profile=" + profile.slug,
-      "Profile comparison link must preselect the correct person: " + localePath);
-    assert.ok(comparisonLink[0].includes(localePath.startsWith("hi" + path.sep)
-      ? "अपनी संपत्ति की तुलना करें"
-      : "Compare your net worth"),
-      "Profile comparison CTA must be localized: " + localePath);
+    const hasComparisonLink = html.includes("data-profile-comparison-link");
+    if (profile.directory_classification === "public_business_leader") {
+      assert.ok(!hasComparisonLink, "A profile without an individual net-worth estimate must not offer a wealth comparison: " + localePath);
+      assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
+        ? "व्यक्तिगत संपत्ति की तुलना उपलब्ध नहीं"
+        : "Personal wealth comparison unavailable"),
+        "An unranked leader page must explain why comparison is unavailable: " + localePath);
+    } else {
+      assert.ok(hasComparisonLink, "Every comparable profile must link directly to the free comparison tool: " + localePath);
+      assert.ok(html.includes('href="./compare.html?profile=' + profile.slug + '"'),
+        "Profile comparison link must preselect the correct person: " + localePath);
+      assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
+        ? "अपनी संपत्ति की तुलना करें"
+        : "Compare your net worth"),
+        "Profile comparison CTA must be localized: " + localePath);
+    }
+
   }
 
   assert.ok(sitemap.includes("<loc>" + BASE_URL + "/" + profile.slug + "</loc>"), "English profile missing from sitemap: " + profile.slug);
@@ -194,6 +202,38 @@ for (const label of ["World", "India", "Madhya Pradesh", "Bhopal"]) {
 }
 assert.ok(membershipHtml.includes("Regional directory counts overlap"),
   "Premium page must explain that geographic directory coverage overlaps.");
+
+
+const unrankedLocalLeaders = published.filter(profile => profile.directory_classification === "public_business_leader");
+assert.equal(unrankedLocalLeaders.length, 8, "The supplemental local business-leader directory must contain eight researched profiles.");
+for (const profile of unrankedLocalLeaders) {
+  assert.equal(profile.compare_eligible, false, "A profile without an individual wealth estimate must not enable a misleading wealth comparison: " + profile.slug);
+  assert.ok(!profile.estimated_net_worth && !profile.wealth_estimate_value, "Unranked business leaders must not receive an invented net-worth estimate: " + profile.slug);
+  assert.ok(!Number.isInteger(profile.rank_global_2026) && !Number.isInteger(profile.rank_india_2026), "Unranked business leaders must not receive global or India wealth ranks: " + profile.slug);
+  assert.ok(!profile.regional_rankings || (!Number.isInteger(profile.regional_rankings.madhya_pradesh_2026) && !Number.isInteger(profile.regional_rankings.bhopal_2026)), "Unranked business leaders must not receive regional wealth ranks: " + profile.slug);
+  assert.ok(profile.city && profile.state === "Madhya Pradesh", "Unranked leader needs a cited Madhya Pradesh business base: " + profile.slug);
+}
+const regionalUnrankedGroups = [
+  { file:"madhya-pradesh-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar","suresh-singh-bhadoria","govind-agrawal","arti-agrawal","siddharth-sethi","tapan-agarwal"] },
+  { file:"hi/madhya-pradesh-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar","suresh-singh-bhadoria","govind-agrawal","arti-agrawal","siddharth-sethi","tapan-agarwal"] },
+  { file:"bhopal-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar"] },
+  { file:"hi/bhopal-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar"] }
+];
+for (const group of regionalUnrankedGroups) {
+  const html = fs.readFileSync(path.join(ROOT,group.file),"utf8");
+  assert.ok(html.includes('id="additional-local-business-leaders"'), "Regional page must clearly separate supplemental local business leaders: " + group.file);
+  for (const slug of group.slugs) {
+    assert.ok(html.includes('data-regional-unranked-profile="' + slug + '"'), "Missing unranked local profile card: " + group.file + " / " + slug);
+    assert.ok(html.includes(slug + (group.file.startsWith("hi/") ? ".html" : "")), "Supplemental card must link to its published profile: " + group.file + " / " + slug);
+  }
+  const sectionStart = html.indexOf('id="additional-local-business-leaders"');
+  const sectionEnd = html.indexOf("</section>", sectionStart);
+  const section = html.slice(sectionStart, sectionEnd + 10);
+  assert.ok(section.includes(group.file.startsWith("hi/") ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed"), "Unranked cards must disclose unavailable personal wealth: " + group.file);
+  assert.doesNotMatch(section, /class="ranking-row"/, "Unranked profiles must remain outside wealth-ranked table rows: " + group.file);
+}
+assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT,"data","profile-schema.json"),"utf8")).properties.directory_classification,
+  "Profile schema must define the ranked/unranked directory classification.");
 
 const companyRecords = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "companies.json"), "utf8"));
 assert.ok(companyRecords.every(company => company && company.name &&

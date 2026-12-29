@@ -708,7 +708,12 @@
       compareLink.href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
       actions.append(compareLink);
     } else {
-      section.append(make("p","profile-meta",tr("notComparable")));
+      section.append(make("p","profile-meta",
+        profile.directory_classification === "public_business_leader"
+          ? (locale === "hi"
+            ? "इस प्रोफ़ाइल के लिए व्यक्तिगत नेट-वर्थ का विश्वसनीय सार्वजनिक अनुमान उपलब्ध नहीं है; इसलिए व्यक्तिगत संपत्ति की तुलना या रिपोर्ट कार्ड अभी उपलब्ध नहीं है।"
+            : "A reliable public estimate of this person's individual net worth is not available; a personal wealth comparison or report card is therefore unavailable.")
+          : tr("notComparable")));
     }
     const techLink = make("a","button button-outline",tr("technical"));
     techLink.href = "./technical-analysis.html?profile=" + encodeURIComponent(profile.slug);
@@ -1242,9 +1247,11 @@
     const displayPosition = isHindiProfile ? (profile.position_hi || profile.position) : profile.position;
     const displayIndustry = isHindiProfile ? (profile.industry_hi || profile.industry) : profile.industry;
     const profileEyebrow = document.querySelector(".profile-hero .eyebrow");
-    if (profileEyebrow) profileEyebrow.textContent = profile.profile_type === "family_wealth_group"
-      ? (isHindiProfile ? "परिवार की संयुक्त संपत्ति प्रोफ़ाइल" : "FAMILY WEALTH PROFILE")
-      : (isHindiProfile ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
+    if (profileEyebrow) profileEyebrow.textContent = profile.directory_classification === "public_business_leader"
+      ? (isHindiProfile ? "सार्वजनिक कारोबारी प्रोफ़ाइल · रैंक नहीं" : "PUBLIC BUSINESS PROFILE · UNRANKED")
+      : profile.profile_type === "family_wealth_group"
+        ? (isHindiProfile ? "परिवार की संयुक्त संपत्ति प्रोफ़ाइल" : "FAMILY WEALTH PROFILE")
+        : (isHindiProfile ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
     if (!isPrerendered) {
       document.title = displayName + (isHindiProfile ? " — प्रोफ़ाइल, कारोबार व संपत्ति | RICHLIST" : " — Net Worth, Business & Profile | RICHLIST");
       const canonical = document.querySelector('link[rel="canonical"]');

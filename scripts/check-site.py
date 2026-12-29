@@ -63,8 +63,11 @@ try:
                     report(f"Published profile {slug} needs a name and sources.")
 
                 scope = profile.get("rank_scope")
-                if scope not in published_counts:
+                is_unranked_business_profile = profile.get("directory_classification") == "public_business_leader"
+                if scope not in published_counts and not is_unranked_business_profile:
                     report(f"Published profile {slug} must have rank_scope India or Global.")
+                if is_unranked_business_profile and scope in published_counts:
+                    report(f"Unranked business profile {slug} must not declare a wealth-ranking scope.")
 
                 normalized_name = " ".join(str(profile.get("name") or "").casefold().split())
                 if normalized_name in published_names:
@@ -113,14 +116,16 @@ try:
                     if history and isinstance(history[-1], dict) and history[-1].get("as_of", "")[:10] != profile.get("as_of_date"):
                         report(f"Published profile {slug} latest history date must match as_of_date.")
 
-                rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026"
-                rank = profile.get(rank_key)
-                if rank is not None and (type(rank) is not int or rank < 1):
+                rank_key = "rank_india_2026" if scope == "India" else "rank_global_2026" if scope == "Global" else None
+                rank = profile.get(rank_key) if rank_key else None
+                if rank_key and rank is not None and (type(rank) is not int or rank < 1):
                     report(f"Published profile {slug} has an invalid {rank_key}.")
                 if scope in published_counts and type(rank) is int and 1 <= rank <= 100:
                     published_counts[scope] += 1
                     if published_counts[scope] > 100:
                         report(f"{scope} Top 100 directory exceeds its 100-profile limit.")
+                if is_unranked_business_profile and any(profile.get(key) is not None for key in ("rank_global_2026", "rank_india_2026")):
+                    report(f"Unranked business profile {slug} must not contain global or India wealth ranks.")
 
                 regional = profile.get("regional_rankings") or {}
                 if not isinstance(regional, dict):

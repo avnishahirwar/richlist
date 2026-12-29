@@ -464,6 +464,8 @@ function insertComparisonLink(html, profile, hindi) {
   const row = html.match(actionRowPattern);
   if (!row) return { html, added: false };
 
+  if (profile.compare_eligible === false) return { html, added: false };
+
   const href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
   const label = hindi ? "अपनी संपत्ति की तुलना करें" : "Compare your net worth";
   const ariaLabel = hindi
