@@ -132,3 +132,11 @@ The World, India, Madhya Pradesh and Bhopal ranking pages now include a source-d
 These charts are **not live market quotes or an intraday personal-net-worth feed**. The current dataset does not contain multi-date comparable net-worth history, so no synthetic line chart or interpolated historical series is shown. A true live feed requires permitted source access, public-display rights, a documented update cadence and auditable timestamped snapshots. No paid data service or new running cost was introduced.
 
 Current published directory coverage remains World 54/100, India 34/100, Madhya Pradesh 12/100 and Bhopal 6/100. These are evidence-backed profiles, not filler slots. Local MP/Bhopal research must be expanded from individually source-verified candidates before those directories can responsibly claim 100 ranked people.
+
+
+## Forbes Real-Time wealth snapshot — 29 December 2026
+
+- Added a separately preserved `global_realtime_snapshot` object to the 20 mapped profiles in Forbes Real-Time's top 20, last updated at 06:30 EST (17:00 IST) on 29 December 2026.
+- The snapshot stores source, rank, USD billion estimate, date/time and daily movement against the previous trading-day close. It does not overwrite the India annual estimate or older global estimate history.
+- The World ranking comparison chart prefers these timestamped values for the covered top 20. The other displayed profile rows retain their own individual estimate dates; they must not be described as simultaneously refreshed.
+- This is a source-attributed third-party snapshot, not a licensed streaming API or RICHLIST's own intraday feed. Further live updates require permitted source access and auditable scheduled snapshots.
