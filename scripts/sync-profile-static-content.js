@@ -72,7 +72,23 @@ function getPortraitSource(profile) {
     image.local_path === expectedPath &&
     !!version &&
     image.url === "https://richlist.pages.dev/" + expectedPath + versionSuffix;
-  if (local) return { src: "/" + expectedPath + versionSuffix, mimeType: "image/webp", local: true };
+  if (local) {
+    const expectedThumbnailPath = "assets/library/people/" + profile.slug + "/portrait-128.webp";
+    const thumbnailHash = String(image.thumbnail_sha256 || "").toLowerCase();
+    const thumbnailVersion = /^[a-f0-9]{64}$/.test(thumbnailHash) ? thumbnailHash.slice(0, 12) : "";
+    const thumbnailUrl = "https://richlist.pages.dev/" + expectedThumbnailPath +
+      (thumbnailVersion ? "?v=" + thumbnailVersion : "");
+    const thumbnailValid = image.thumbnail_path === expectedThumbnailPath &&
+      image.thumbnail_for_sha256 === checksum &&
+      !!thumbnailVersion &&
+      image.thumbnail_url === thumbnailUrl;
+    return {
+      src: "/" + expectedPath + versionSuffix,
+      thumbnailSrc: thumbnailValid ? "/" + expectedThumbnailPath + "?v=" + thumbnailVersion : "/" + expectedPath + versionSuffix,
+      mimeType: "image/webp",
+      local: true
+    };
+  }
 
   let remoteUrl;
   let originalUrl;
@@ -245,7 +261,7 @@ function insertInlinePersonPortraits(html, profilesBySlug) {
     const portrait = profile && getPortraitSource(profile);
     if (!portrait) return anchor;
     const title = [profile.image.credit, profile.image.license].filter(Boolean).join(" · ");
-    const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.src) +
+    const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.thumbnailSrc || portrait.src) +
       '" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
       (title ? ' title="' + escapeHtml(title) + '"' : "") + '>';
     added++;
