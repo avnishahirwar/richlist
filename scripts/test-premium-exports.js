@@ -74,3 +74,15 @@ assert.match(entries.get("xl/worksheets/sheet3.xml"), /'=HYPERLINK/);
 assert.match(entries.get("[Content_Types].xml"), /application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet\.main\+xml/);
 
 console.log("RICHLIST Premium export tests passed, including native XLSX ZIP/Open XML package checks.");
+
+for (const env of [
+  {PREMIUM_FEATURES_LIVE:"false",PREMIUM_REPORTS_LIVE:"false"},
+  {PREMIUM_FEATURES_LIVE:"true",PREMIUM_REPORTS_LIVE:"false"},
+  {PREMIUM_FEATURES_LIVE:"false",PREMIUM_REPORTS_LIVE:"true"}
+]) {
+  const response = await premiumExportsEndpoint({
+    request: new Request("https://richlist.pages.dev/api/premium/exports?dataset=profiles&format=xlsx"),
+    env
+  });
+  assert.equal(response.status, 503, "Both Premium release gates must remain required before download.");
+}
