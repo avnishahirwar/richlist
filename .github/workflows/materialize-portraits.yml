@@ -6,6 +6,8 @@ on:
       - feature/self-host-licensed-portraits
       - research/profile-public-sources-batch-01
       - fix/portrait-cache-performance-20261229
+      - perf/portrait-thumbnails-20261229
+      - main
     paths:
       - "scripts/materialize-portraits.js"
       - "scripts/sync-profile-static-content.js"
