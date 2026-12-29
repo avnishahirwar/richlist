@@ -22,11 +22,16 @@ const bhopal = getComparableSnapshotRows(profiles, "bhopal", 100);
 assert.ok(world.length >= 8, "World chart should show source-backed USD snapshots.");
 const liveTopTwenty = profiles.filter(profile => profile.global_realtime_snapshot);
 assert.equal(liveTopTwenty.length, 20, "Forbes snapshot should be present for the top twenty profiles.");
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.net_worth_usd_billion, 962.5);
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.as_of_time, "06:30 EST");
+const latestElonSnapshot = liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot;
+assert.ok(latestElonSnapshot.as_of_date && latestElonSnapshot.as_of_time,
+  "The current Forbes snapshot must have a date and time.");
+assert.equal(latestElonSnapshot.rank, 1,
+  "Elon Musk must occupy the top position in the stored Forbes snapshot.");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
   "The world chart must order by the latest available source snapshot.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962.5B");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label,
+  "USD " + Number(latestElonSnapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "B",
+  "The chart must display the value stored in the latest source snapshot.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD snapshots.");
 assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
