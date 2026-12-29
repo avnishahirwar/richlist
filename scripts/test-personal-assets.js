@@ -175,4 +175,24 @@ for (const [slug, minimum] of Object.entries(expectedReportedCarCounts)) {
     assert.ok(car.ownership_basis && /reported|report/i.test(car.ownership_basis));
   }
 }
+
+const elon = publishedPeople.find(person => person.slug === "elon-musk");
+assert.ok(elon, "Elon Musk profile must exist.");
+const elonCars = (elon.personal_assets || []).filter(asset =>
+  asset.asset_type === "car" && asset.verification_status === "reported"
+);
+for (const assetId of [
+  "elon-musk-ford-model-t-reported",
+  "elon-musk-jaguar-e-type-series-1-reported"
+]) {
+  const car = elonCars.find(asset => asset.asset_id === assetId);
+  assert.ok(car, assetId + " must remain in the Elon Musk vehicle collection.");
+  assert.deepEqual(validatePersonalAsset(car), [], assetId + " must pass personal-asset validation.");
+  assert.equal(car.relationship, "personal_ownership");
+  assert.equal(car.lifecycle_status, "active");
+  assert.ok(car.sources.length >= 2, assetId + " must have two or more sources.");
+  assert.ok(/self-reported|Musk's public post/i.test(car.ownership_basis),
+    assetId + " must disclose that the relationship is self-reported.");
+}
+
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");
