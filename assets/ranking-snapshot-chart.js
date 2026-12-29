@@ -113,10 +113,10 @@ function copyFor(region, hindi, count, profiles = []) {
   const snapshotTime = currentSnapshot?.as_of_time || "";
   const istTime = currentSnapshot?.as_of_time_ist || "";
   const worldSubtitle = hindi
-    ? "Forbes Real-Time Top-20 snapshot: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
-      (istTime ? " / " + istTime : "") + "। यह RICHLIST की streaming data feed नहीं है।"
-    : "Forbes Real-Time Top-20 snapshot: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
-      (istTime ? " / " + istTime : "") + ". This is not a RICHLIST streaming data feed.";
+    ? "Forbes Real-Time शीर्ष-20 व्यक्तिगत संपत्ति: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + "। दैनिक बदलाव व्यक्ति की अनुमानित कुल संपत्ति का है, कंपनी के शेयर भाव का नहीं।"
+    : "Forbes Real-Time top-20 personal net worth: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + ". Daily change is the person's estimated wealth movement, not the company's share price.";
   return {
     eyebrow: hindi ? "स्रोत-आधारित संपत्ति चार्ट" : "SOURCE-DATED WEALTH CHART",
     title: labels[region],
@@ -183,8 +183,8 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
       const positive = row.dailyChangeUsdMillion >= 0;
       const absolute = Math.abs(row.dailyChangeUsdMillion);
       const magnitude = absolute >= 1000
-        ? "$" + (absolute / 1000).toFixed(2).replace(/\\.00$/, "") + "B"
-        : "$" + absolute.toFixed(1).replace(/\\.0$/, "") + "M";
+        ? "$" + (absolute / 1000).toFixed(2) + "B"
+        : "$" + absolute.toFixed(1) + "M";
       const percent = row.dailyChangePercent === null || row.dailyChangePercent === undefined
         ? "" : " (" + (positive ? "+" : "") + row.dailyChangePercent.toFixed(2) + "%)";
       change.className = "ranking-snapshot-change " + (positive ? "is-positive" : "is-negative");
