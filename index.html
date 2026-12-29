@@ -12,7 +12,42 @@
   <link rel="alternate" hreflang="hi-IN" href="https://richlist.pages.dev/hi/">
   <link rel="alternate" hreflang="x-default" href="https://richlist.pages.dev/">
   <link rel="icon" href="https://richlist.pages.dev/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <style id="critical-home-css">
+:root{color-scheme:dark;--bg:#090d15;--panel:#111824;--panel2:#151e2b;--line:#283241;--text:#f3f0e8;--muted:#a6adba;--gold:#d9b66e;--gold2:#f2d89e;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2634 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.site-header{height:82px;padding:0 clamp(20px,6vw,92px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(217,182,110,.16);background:rgba(9,13,21,.88);position:sticky;top:0;z-index:20;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:.12em;line-height:1.05}
+.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.28em;margin-top:7px;font-weight:600}
+.brand-mark{width:38px;height:38px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:23px;font-weight:400}
+.gold{color:var(--gold)}
+.gold-gradient{background:linear-gradient(100deg,#f6e3b6,#c89d4c 60%,#f1d9a1);background-clip:text;color:transparent}
+nav{display:flex;gap:30px;color:#c4c9d1;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+nav a:hover,.footer-links a:hover{color:var(--gold)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 11px}
+.hero{padding:118px clamp(22px,9vw,140px) 65px;min-height:575px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(217,182,110,.13);border-radius:50%;right:-80px;top:10px;box-shadow:0 0 0 42px rgba(217,182,110,.025),0 0 0 90px rgba(217,182,110,.018);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+.pulse{display:inline-block;width:6px;height:6px;background:#79c6a0;border-radius:50%;margin:0 9px 1px 0;box-shadow:0 0 12px #79c6a0}
+.hero h1{font-family:var(--serif);font-size:clamp(48px,7.8vw,96px);line-height:1.03;font-weight:400;letter-spacing:-.045em;margin:26px 0;max-width:900px}
+.hero-copy{font-family:var(--serif);font-size:19px;line-height:1.6;color:#b6bfca;max-width:610px}
+.hero-actions{display:flex;align-items:center;gap:30px;margin-top:34px}
+.button{display:inline-flex;align-items:center;gap:18px;padding:13px 18px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+.button-gold{background:linear-gradient(110deg,#d8b36a,#f0d99f);color:#11151b}
+.button-outline{border:1px solid var(--gold);color:var(--gold)}
+.text-link{font-size:12px;color:var(--gold);font-weight:700}
+.hero-rule{display:flex;gap:36px;flex-wrap:wrap;margin-top:83px;padding-top:21px;border-top:1px solid var(--line);font-size:9px;color:#818b99;letter-spacing:.2em}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principles article{background:#0d131d;padding:32px clamp(20px,5vw,75px)}
+.principle-no{font-size:10px;color:var(--gold);letter-spacing:.2em}
+.principles h2{font:25px var(--serif);font-weight:400;margin:12px 0 5px}
+.principles p{font-size:12px;color:var(--muted);max-width:270px;margin:0}
+@media(max-width:760px){.site-header{height:70px}.menu-toggle{display:block}nav{display:none;position:absolute;top:69px;left:0;right:0;background:#101722;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;gap:18px}nav.open{display:flex}.hero{padding-top:82px;min-height:auto}.hero:after{right:-300px}.hero-rule{margin-top:55px;gap:15px}.principles{grid-template-columns:1fr}.principles article{padding:24px 28px}}
+</style>
+<link rel="preload" href="./styles.css" as="style" fetchpriority="high" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="./styles.css"></noscript>
   <meta property="og:title" content="RICHLIST — Billionaire Intelligence">
   <meta property="og:description" content="RICHLIST is a source-led billionaire intelligence platform exploring wealth origins, businesses and ownership across India and the world.">
   <meta property="og:type" content="website">
