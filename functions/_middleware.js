@@ -45,14 +45,7 @@ export async function onRequest(context) {
       return response;
     }
 
-    const edgeCountry = String(context.request.cf?.country || "").toUpperCase();
-    const country = /^[A-Z]{2}$/.test(edgeCountry) && edgeCountry !== "XX" ? edgeCountry : "";
     return new HTMLRewriter()
-      .on("html", {
-        element(element) {
-          if (country) element.setAttribute("data-richlist-country", country);
-        }
-      })
       .on("head", {
         element(element) {
           element.append('<script type="module" src="/assets/currency-display.js?v=1"></script>', { html: true });
