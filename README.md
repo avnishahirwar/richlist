@@ -140,3 +140,13 @@ Current published directory coverage remains World 54/100, India 34/100, Madhya 
 - The snapshot stores source, rank, USD billion estimate, date/time and daily movement against the previous trading-day close. It does not overwrite the India annual estimate or older global estimate history.
 - The World ranking comparison chart prefers these timestamped values for the covered top 20. The other displayed profile rows retain their own individual estimate dates; they must not be described as simultaneously refreshed.
 - This is a source-attributed third-party snapshot, not a licensed streaming API or RICHLIST's own intraday feed. Further live updates require permitted source access and auditable scheduled snapshots.
+
+
+## Free feeds, embeds and Premium bulk exports
+
+- Public RSS 2.0 feeds: /feed.xml?list=world, india, madhya-pradesh, bhopal or all.
+- Free responsive iframe builder: /embed.html.
+- Public English and Hindi ranking pages offer Share/Copy, print-friendly output, RSS and embed shortcuts.
+- Premium bulk export endpoint: /api/premium/exports supports CSV, Excel-compatible SpreadsheetML .xls and JSON for profiles, dossiers, ownership and the full multi-sheet research package. Each request uses the active-membership entitlement check and PREMIUM_REPORTS_LIVE.
+- Print-ready complete report opens the browser print dialog for PDF saving; it is not a server-generated binary PDF.
+- Important limitation: data/billionaires.json remains a public static asset used by directory filtering. Premium gates the export API, but does not make that existing public source file private. See docs/FEEDS-EMBEDS-AND-PREMIUM-EXPORTS.md.
