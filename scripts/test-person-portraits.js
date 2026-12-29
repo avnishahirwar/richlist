@@ -80,7 +80,7 @@ for(const person of withPortraits){
     assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
       person.slug+" stored checksum must match.");
 
-    assert.match(image.thumbnail_path,/^assets\\/library\\/people\\/[a-z0-9-]+\\/portrait-128\\.webp$/,
+    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\.webp$").test(image.thumbnail_path),
       person.slug+" must have a dedicated 128px WebP thumbnail.");
     assert.match(image.thumbnail_sha256,/^[a-f0-9]{64}$/i,
       person.slug+" thumbnail must have a SHA-256 checksum.");
@@ -103,7 +103,7 @@ for(const person of withPortraits){
     assert.equal(createHash("sha256").update(thumbnailBytes).digest("hex"),image.thumbnail_sha256,
       person.slug+" thumbnail checksum must match.");
     const dimensions=execFileSync("magick",[thumbnailPath,"-format","%w %h","info:"],{encoding:"utf8"})
-      .trim().split(/\\s+/).map(Number);
+      .trim().split(/\s+/).map(Number);
     assert.equal(dimensions.length,2,person.slug+" thumbnail must have valid dimensions.");
     assert.ok(dimensions[0]>0&&dimensions[1]>0&&Math.max(...dimensions)<=128,
       person.slug+" thumbnail must not exceed 128px in either dimension.");
