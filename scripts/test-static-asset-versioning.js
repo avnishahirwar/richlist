@@ -12,11 +12,13 @@ const root = fs.mkdtempSync(path.join(os.tmpdir(), "richlist-static-assets-"));
 try {
   fs.mkdirSync(path.join(root, "assets"), { recursive: true });
   fs.writeFileSync(path.join(root, "styles.css"), "body { color: #111; }");
+  fs.writeFileSync(path.join(root, "app.js"), "console.log('richlist');");
   fs.writeFileSync(path.join(root, "assets", "directory-tools.js"), "export const version = 1;");
   fs.writeFileSync(path.join(root, "index.html"), [
     '<link rel="preload" href="./styles.css" as="style">',
     '<noscript><link rel="stylesheet" href="./styles.css"></noscript>',
     '<script src="/assets/directory-tools.js?mode=compact"></script>',
+    '<script src="./app.js" defer></script>',
     '<script src="https://cdn.example.com/vendor.js"></script>',
     '<img src="/assets/logo.svg" alt="logo">'
   ].join("\n"));
@@ -25,16 +27,18 @@ try {
   const cssHash = digest(path.join(root, "styles.css"));
   const jsPath = path.join(root, "assets", "directory-tools.js");
   const jsHash = digest(jsPath);
+  const appHash = digest(path.join(root, "app.js"));
 
   const files = [path.join(root, "index.html")];
   const first = versionHtmlFiles(files, root);
   assert.equal(first.filesChecked, 1);
   assert.equal(first.filesChanged, 1);
-  assert.equal(first.assetReferencesVersioned, 3);
+  assert.equal(first.assetReferencesVersioned, 4);
 
   let html = fs.readFileSync(files[0], "utf8");
   assert.ok(html.includes('./styles.css?v=' + cssHash) || html.includes('/styles.css?v=' + cssHash));
   assert.ok(html.includes('/assets/directory-tools.js?mode=compact&amp;v=' + jsHash));
+  assert.ok(html.includes('/app.js?v=' + appHash));
   assert.ok(html.includes('https://cdn.example.com/vendor.js'));
   assert.ok(html.includes('/assets/logo.svg'));
   assert.equal((html.match(/styles\.css\?v=/g) || []).length, 2);
