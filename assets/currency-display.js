@@ -18,7 +18,7 @@ const COMMON_CURRENCIES = [
   "INR", "USD", "EUR", "GBP", "AED", "CAD", "AUD", "SGD", "JPY", "CNY",
   "CHF", "SAR", "QAR", "KWD", "HKD", "NZD", "KRW", "BRL", "MXN", "ZAR",
   "IDR", "MYR", "THB", "PHP", "TRY", "SEK", "NOK", "DKK", "PLN", "ILS",
-  "PKR", "BDT", "LKR", "NPR", "NGN", "EGP", "KES", "GHS", "TWD", "VND"
+  "PKR", "BDT", "LKR", "NPR", "NGN", "EGP", "KES", "GHS", "TWD", "VND", "BHD", "OMR", "ISK", "ARS", "CLP", "COP", "PEN", "UAH", "RON"
 ];
 
 const COUNTRY_CURRENCY = Object.freeze({
@@ -271,7 +271,8 @@ function installStyles() {
     .richlist-currency-control select:focus{outline:2px solid var(--gold,#d9b66e);outline-offset:2px}
     .richlist-currency-status{font-size:8px;line-height:1;color:var(--muted,#a6adba);white-space:nowrap}
     @media(max-width:1100px) and (min-width:761px){.site-header{padding-left:20px;padding-right:20px}nav{gap:10px;font-size:10px}.richlist-currency-control{margin-left:4px;margin-right:8px}.richlist-currency-control select{width:96px;font-size:10px}}
-    @media(max-width:760px){.richlist-currency-control{margin:0 8px 0 auto;min-width:0;gap:0}.richlist-currency-control>span,.richlist-currency-status{display:none}.richlist-currency-control select{width:92px;max-width:27vw;padding:8px 6px;font-size:10px}.site-header{gap:6px}}
+    @media(max-width:760px){.richlist-currency-control{margin:0 8px 0 auto;min-width:0;gap:0}.richlist-currency-control.richlist-currency-has-menu{position:absolute;right:60px;top:50%;transform:translateY(-50%);margin:0}.richlist-currency-control>span,.richlist-currency-status{display:none}.richlist-currency-control select{width:84px;max-width:none;padding:8px 6px;font-size:10px}.site-header{gap:6px}}
+    @media(max-width:360px){.richlist-currency-control.richlist-currency-has-menu select{width:76px}.richlist-currency-control.richlist-currency-has-menu{right:58px}}
   `;
   document.head.append(style);
 }
@@ -303,6 +304,7 @@ function installControl(initialCurrency) {
   control.append(label, select, status);
   const nav = header.querySelector("nav");
   const menu = header.querySelector(".menu-toggle");
+  if (menu) control.classList.add("richlist-currency-has-menu");
   const backLink = header.querySelector(".text-link");
   const anchor = menu || nav || backLink;
   if (anchor) header.insertBefore(control, anchor);
@@ -396,9 +398,10 @@ async function initializeCurrencyDisplay() {
   if (!document.body || !document.querySelector(".site-header")) return;
   installStyles();
 
-  const edgeCountry = document.documentElement.getAttribute("data-richlist-country");
+  const isHindiPage = document.documentElement.lang.toLowerCase().startsWith("hi") ||
+    location.pathname.toLowerCase().startsWith("/hi/");
   const languages = [...(navigator.languages || []), navigator.language || ""];
-  const detectedCurrency = defaultCurrency(edgeCountry, languages);
+  const detectedCurrency = defaultCurrency(isHindiPage ? "IN" : "", languages);
   let selectedCurrency = readPreferredCurrency() || detectedCurrency;
 
   const ui = installControl(selectedCurrency);
