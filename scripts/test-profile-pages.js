@@ -18,6 +18,8 @@ assert.ok(profileSchema.properties.historical_events, "Profile schema must defin
 assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
+assert.ok(profileLoader.includes("profile.global_realtime_snapshot"), "Profiles must render a separately dated Forbes real-time snapshot when available.");
+assert.ok(profileLoader.includes("Forbes Real-Time snapshot"), "The real-time snapshot source and time must be visible.");
 assert.ok(profileLoader.includes("getUnconfirmedStatusPersonalAssets"),
   "Historical asset reports with unknown current status must be displayed separately, not mislabeled as current or former.");
 

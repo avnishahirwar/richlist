@@ -20,6 +20,13 @@ const mp = getComparableSnapshotRows(profiles, "madhya-pradesh", 100);
 const bhopal = getComparableSnapshotRows(profiles, "bhopal", 100);
 
 assert.ok(world.length >= 8, "World chart should show source-backed USD snapshots.");
+const liveTopTwenty = profiles.filter(profile => profile.global_realtime_snapshot);
+assert.equal(liveTopTwenty.length, 20, "Forbes snapshot should be present for the top twenty profiles.");
+assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.net_worth_usd_billion, 962.5);
+assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.as_of_time, "06:30 EST");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
+  "The world chart must order by the latest available source snapshot.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962.5B");
 assert.ok(india.length >= 8, "India chart should show source-backed USD snapshots.");
 assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
@@ -40,6 +47,7 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
   assert.ok(row.slug);
   assert.ok(row.label);
 }
+assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
 console.log("RICHLIST snapshot charts: all four regions use source-backed values; family estimates are not double-counted and no synthetic history is plotted.");

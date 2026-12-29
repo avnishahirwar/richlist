@@ -120,6 +120,14 @@
         "url": "https://en.wikipedia.org/wiki/Elon_Musk",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -277,7 +285,20 @@
           }
         ]
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 1,
+      "net_worth_usd_billion": 962.5,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -6500,
+      "daily_change_percent": -0.67,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "jeff-bezos",
@@ -424,6 +445,14 @@
         "source_type": "reported_social_reference",
         "published_date": "2023-12-14",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -795,7 +824,20 @@
         "reviewed_at": "2026-12-28",
         "notes": "Person-specific Amazon Investor Relations profile identifies Jeff Bezos as Executive Chair and records his education at Princeton."
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 2,
+      "net_worth_usd_billion": 390.9,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -150.2,
+      "daily_change_percent": -0.04,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "mark-zuckerberg",
@@ -942,6 +984,14 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
         "source_type": "regulatory_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1188,7 +1238,20 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 3,
+      "net_worth_usd_billion": 250,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -2600,
+      "daily_change_percent": -1.04,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "larry-page",
@@ -1340,6 +1403,14 @@
         "url": "https://www.wikidata.org/wiki/Q4934",
         "source_type": "third_party_social_identity_candidate",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1425,7 +1496,20 @@
           }
         ]
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 4,
+      "net_worth_usd_billion": 239.7,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -2400,
+      "daily_change_percent": -1,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "sergey-brin",
@@ -1570,6 +1654,14 @@
         "url": "https://en.wikipedia.org/wiki/Sergey_Brin",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -1700,7 +1792,20 @@
           }
         ]
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 5,
+      "net_worth_usd_billion": 220.7,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -2200,
+      "daily_change_percent": -1,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "gautam-adani",
@@ -6587,6 +6692,14 @@
         "url": "https://achievement.org/achiever/michael-dell/",
         "source_type": "official_or_institutional_date_of_birth",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -6669,6 +6782,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:12.442Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 6,
+      "net_worth_usd_billion": 215.5,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -2600,
+      "daily_change_percent": -1.19,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -6760,6 +6886,14 @@
         "url": "https://achievement.org/achiever/larry-j-ellison/",
         "source_type": "official_or_institutional_date_of_birth",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -6882,7 +7016,20 @@
           }
         ]
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 7,
+      "net_worth_usd_billion": 158.4,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -2600,
+      "daily_change_percent": -1.64,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "steve-ballmer",
@@ -6961,6 +7108,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7046,6 +7201,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:12.858Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 10,
+      "net_worth_usd_billion": 147,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -733.2,
+      "daily_change_percent": -0.5,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -7161,6 +7329,14 @@
         "url": "https://robwaltonfoundation.org/",
         "source_type": "official_personal_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7242,6 +7418,19 @@
       "mime_type": "image/jpeg",
       "storage": "wikimedia_commons_remote",
       "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    },
+    "global_realtime_snapshot": {
+      "rank": 9,
+      "net_worth_usd_billion": 147.1,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -343.4,
+      "daily_change_percent": -0.23,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -7343,6 +7532,14 @@
         "source_type": "biographical_education_reporting",
         "published_date": "2020",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7400,7 +7597,20 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Inditex governance report contains a named biography of its founder and shareholder; not a personal website."
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 8,
+      "net_worth_usd_billion": 147.5,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": 315.2,
+      "daily_change_percent": 0.21,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "jim-walton-family",
@@ -7496,6 +7706,14 @@
         "published_date": "2026-12-27",
         "source_type": "reported_age",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7577,6 +7795,19 @@
       "mime_type": "image/jpeg",
       "storage": "wikimedia_commons_remote",
       "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    },
+    "global_realtime_snapshot": {
+      "rank": 11,
+      "net_worth_usd_billion": 143.9,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -342.6,
+      "daily_change_percent": -0.24,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -7662,6 +7893,14 @@
         "url": "https://alicelwaltonfoundation.org/about/",
         "source_type": "primary_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7747,6 +7986,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 4.0 International",
       "materialized_at": "2026-12-28T03:57:13.000Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 12,
+      "net_worth_usd_billion": 133.3,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -334.5,
+      "daily_change_percent": -0.25,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -7838,6 +8090,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -7923,6 +8183,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:13.127Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 13,
+      "net_worth_usd_billion": 124,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": 17,
+      "daily_change_percent": 0.01,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -8004,6 +8277,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8084,6 +8365,19 @@
       "mime_type": "image/jpeg",
       "storage": "wikimedia_commons_remote",
       "transformation_note": "Original public-domain Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    },
+    "global_realtime_snapshot": {
+      "rank": 14,
+      "net_worth_usd_billion": 121.7,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": 335.8,
+      "daily_change_percent": 0.28,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -8216,6 +8510,14 @@
         "source_type": "institutional_biography",
         "published_date": "2007-03-22",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8298,6 +8600,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:13.350Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 15,
+      "net_worth_usd_billion": 118.9,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": 142.5,
+      "daily_change_percent": 0.12,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -8377,6 +8692,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8462,6 +8785,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
       "materialized_at": "2026-12-28T04:03:04.174Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 16,
+      "net_worth_usd_billion": 114.6,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": null,
+      "daily_change_percent": null,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -8541,6 +8877,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8621,6 +8965,19 @@
       "mime_type": "image/jpeg",
       "storage": "wikimedia_commons_remote",
       "transformation_note": "Original Wikimedia Commons photograph displayed directly; no RICHLIST cropping, retouching or face alterations."
+    },
+    "global_realtime_snapshot": {
+      "rank": 17,
+      "net_worth_usd_billion": 109,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": 216.3,
+      "daily_change_percent": 0.2,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
@@ -8701,6 +9058,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8761,7 +9126,20 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company filing documents her long-running directorship and its expiry in 2025; this profile covers the family-linked fortune, not only Françoise."
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 18,
+      "net_worth_usd_billion": 101.5,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -894.5,
+      "daily_change_percent": -0.87,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "thomas-peterffy",
@@ -8847,6 +9225,14 @@
         "source_type": "publisher_reported_age",
         "published_date": "2026-03-10",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -8907,7 +9293,20 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Interactive Brokers executive profile names Thomas Peterffy as Founder and Chairman."
       }
-    ]
+    ],
+    "global_realtime_snapshot": {
+      "rank": 19,
+      "net_worth_usd_billion": 95.3,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": -1100,
+      "daily_change_percent": -1.19,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
+    }
   },
   {
     "slug": "michael-bloomberg",
@@ -9022,6 +9421,14 @@
         "url": "https://en.wikipedia.org/wiki/Michael_Bloomberg",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 06:30 EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-29",
+        "source_type": "global_rank_and_real_time_net_worth"
       }
     ],
     "regional_rankings": {},
@@ -9107,6 +9514,19 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
       "materialized_at": "2026-12-28T04:00:17.332Z"
+    },
+    "global_realtime_snapshot": {
+      "rank": 20,
+      "net_worth_usd_billion": 94.9,
+      "currency": "USD",
+      "as_of_date": "2026-12-29",
+      "as_of_time": "06:30 EST",
+      "as_of_time_ist": "17:00 IST",
+      "source_name": "Forbes Real-Time Billionaires",
+      "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
+      "daily_change_usd_million": null,
+      "daily_change_percent": null,
+      "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
   {
