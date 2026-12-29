@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { versionHtmlFiles } from "./lib/static-asset-versioning.js";
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
@@ -497,6 +498,7 @@ function main() {
     }
   }
   const inline = syncInlinePersonPortraits(people);
+  const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
     filesChanged + " updated; " + sourceLinksAdded + " source links added; " +
     socialBlocksAdded + " social icon blocks rendered.");
@@ -504,6 +506,8 @@ function main() {
     " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
     inline.filesChanged + " pages.");
   console.log("RICHLIST 320px homepage/directory portrait cards updated: " + inline.directoryCardsUpdated + ".");
+  console.log("RICHLIST CSS/JS content-hash URLs: " + cacheVersioning.assetReferencesVersioned +
+    " references versioned across " + cacheVersioning.filesChanged + " updated HTML pages.");
 }
 
 main();
