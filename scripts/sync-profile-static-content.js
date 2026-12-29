@@ -250,7 +250,6 @@ function profileSlugFromHref(href) {
 function insertInlinePersonPortraits(html, profilesBySlug) {
   let added = 0;
   const updated = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
-    if (/<img\b/i.test(anchor)) return anchor;
     const opening = anchor.match(/^<a\b[^>]*>/i)?.[0];
     if (!opening) return anchor;
     const classValue = opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2] || "";
@@ -260,6 +259,12 @@ function insertInlinePersonPortraits(html, profilesBySlug) {
     const profile = slug ? profilesBySlug.get(slug) : null;
     const portrait = profile && getPortraitSource(profile);
     if (!portrait) return anchor;
+    const existingInlinePortrait = anchor.match(/<img\b[^>]*class=["'][^"']*\brich-person-inline-photo\b[^"']*["'][^>]*>/i);
+    if (existingInlinePortrait) {
+      const updatedImage = setAttribute(existingInlinePortrait[0], "src", portrait.thumbnailSrc || portrait.src);
+      return anchor.replace(existingInlinePortrait[0], updatedImage);
+    }
+    if (/<img\b/i.test(anchor)) return anchor;
     const title = [profile.image.credit, profile.image.license].filter(Boolean).join(" · ");
     const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.thumbnailSrc || portrait.src) +
       '" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
