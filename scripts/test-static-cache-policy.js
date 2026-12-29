@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import { applyStaticAssetCachePolicy } from "../functions/_middleware.js";
+import {
+  applyStaticAssetCachePolicy,
+  STATIC_ASSET_CACHE_VERSION,
+  versionStaticAssetUrl
+} from "../functions/_middleware.js";
 
 const portraitResponse = new Response("portrait", {
   headers: { "content-type": "image/webp", etag: '"portrait-v1"' }
@@ -47,7 +51,52 @@ const cssResponse = new Response("css", { headers: { "content-type": "text/css" 
 assert.equal(
   applyStaticAssetCachePolicy(cssResponse, "/styles.css", "GET").headers.get("cache-control"),
   "public, max-age=86400, stale-while-revalidate=604800",
-  "The main stylesheet should use the one-day cache policy."
+  "Unversioned stylesheet URLs should keep the short revalidation policy."
+);
+
+const immutableCacheControl = "public, max-age=31536000, immutable";
+const versionedJs = applyStaticAssetCachePolicy(
+  new Response("script", { headers: { "content-type": "text/javascript" } }),
+  "/assets/directory-tools.js",
+  "GET",
+  "?v=" + STATIC_ASSET_CACHE_VERSION
+);
+assert.equal(
+  versionedJs.headers.get("cache-control"),
+  immutableCacheControl,
+  "Versioned JavaScript assets should receive a one-year immutable cache lifetime."
+);
+const versionedCss = applyStaticAssetCachePolicy(
+  new Response("css", { headers: { "content-type": "text/css" } }),
+  "/styles.css",
+  "GET",
+  "?v=" + STATIC_ASSET_CACHE_VERSION
+);
+assert.equal(
+  versionedCss.headers.get("cache-control"),
+  immutableCacheControl,
+  "Versioned stylesheets should receive a one-year immutable cache lifetime."
+);
+
+assert.equal(
+  versionStaticAssetUrl("./styles.css", "https://richlist.pages.dev/"),
+  "/styles.css?v=" + STATIC_ASSET_CACHE_VERSION,
+  "Relative stylesheet URLs should receive the current asset version."
+);
+assert.equal(
+  versionStaticAssetUrl("/assets/directory-tools.js?mode=compact", "https://richlist.pages.dev/"),
+  "/assets/directory-tools.js?mode=compact&v=" + STATIC_ASSET_CACHE_VERSION,
+  "Static script URLs should retain existing parameters and receive the current version."
+);
+assert.equal(
+  versionStaticAssetUrl("https://cdn.example.com/app.js", "https://richlist.pages.dev/"),
+  "https://cdn.example.com/app.js",
+  "External scripts should not be rewritten."
+);
+assert.equal(
+  versionStaticAssetUrl("./about.html", "https://richlist.pages.dev/"),
+  "./about.html",
+  "Non-static document links should not be rewritten."
 );
 
 const headResponse = new Response(null, { headers: { "content-type": "image/webp" } });
