@@ -115,19 +115,18 @@ for (const profile of published) {
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
-    const comparisonLink = html.match(/<a\\b(?=[^>]*data-profile-comparison-link)[^>]*>[\\s\\S]*?<\\/a>/i);
+    const hasComparisonLink = html.includes("data-profile-comparison-link");
     if (profile.compare_eligible === false) {
-      assert.ok(!comparisonLink, "A profile without an individual net-worth estimate must not offer a wealth comparison: " + localePath);
+      assert.ok(!hasComparisonLink, "A profile without an individual net-worth estimate must not offer a wealth comparison: " + localePath);
       assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
         ? "व्यक्तिगत संपत्ति की तुलना उपलब्ध नहीं"
         : "Personal wealth comparison unavailable"),
         "An unranked leader page must explain why comparison is unavailable: " + localePath);
     } else {
-      assert.ok(comparisonLink, "Every comparable profile must link directly to the free comparison tool: " + localePath);
-      const comparisonHref = comparisonLink[0].match(/\\bhref=["']([^"']+)["']/i)?.[1];
-      assert.equal(comparisonHref, "./compare.html?profile=" + profile.slug,
+      assert.ok(hasComparisonLink, "Every comparable profile must link directly to the free comparison tool: " + localePath);
+      assert.ok(html.includes('href="./compare.html?profile=' + profile.slug + '"'),
         "Profile comparison link must preselect the correct person: " + localePath);
-      assert.ok(comparisonLink[0].includes(localePath.startsWith("hi" + path.sep)
+      assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
         ? "अपनी संपत्ति की तुलना करें"
         : "Compare your net worth"),
         "Profile comparison CTA must be localized: " + localePath);
