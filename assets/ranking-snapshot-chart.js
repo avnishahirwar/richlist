@@ -22,8 +22,8 @@ function getValue(profile, region) {
       asOf: live?.as_of_date || profile.global_net_worth_as_of_date || profile.as_of_date || null,
       asOfTime: live?.as_of_time ? live.as_of_time + (live.as_of_time_ist ? " / " + live.as_of_time_ist : "") : null,
       sourceName: live?.source_name || "Profile estimate",
-      dailyChangeUsdMillion: live?.daily_change_usd_million ?? null,
-      dailyChangePercent: live?.daily_change_percent ?? null };
+      dailyChangeUsdMillion: Number.isFinite(Number(live?.daily_change_usd_million)) ? Number(live.daily_change_usd_million) : null,
+      dailyChangePercent: Number.isFinite(Number(live?.daily_change_percent)) ? Number(live.daily_change_percent) : null };
   }
   if (region === "india") {
     const amount = parseBillions(profile.estimated_net_worth);
@@ -178,6 +178,20 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
     amount.className = "ranking-snapshot-value";
     amount.textContent = row.label;
     header.append(link, amount);
+    if (row.dailyChangeUsdMillion !== null && row.dailyChangeUsdMillion !== undefined) {
+      const change = document.createElement("span");
+      const positive = row.dailyChangeUsdMillion >= 0;
+      const absolute = Math.abs(row.dailyChangeUsdMillion);
+      const magnitude = absolute >= 1000
+        ? "$" + (absolute / 1000).toFixed(2).replace(/\\.00$/, "") + "B"
+        : "$" + absolute.toFixed(1).replace(/\\.0$/, "") + "M";
+      const percent = row.dailyChangePercent === null || row.dailyChangePercent === undefined
+        ? "" : " (" + (positive ? "+" : "") + row.dailyChangePercent.toFixed(2) + "%)";
+      change.className = "ranking-snapshot-change " + (positive ? "is-positive" : "is-negative");
+      change.textContent = (positive ? "+" : "−") + magnitude + percent;
+      change.title = "Estimated change in this person's net worth versus the previous trading-day close; not a company share-price move.";
+      header.append(change);
+    }
 
     const track = document.createElement("div");
     track.className = "ranking-snapshot-track";
