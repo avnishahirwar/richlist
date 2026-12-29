@@ -145,7 +145,7 @@ function renderLeader(host, profile, regionKey) {
   host.replaceChildren();
   if (!profile) { host.append(make("p", "today-leader-empty", COPY.unavailable)); return; }
 
-  const imageUrl = profile.image?.url;
+  const imageUrl = profile.image?.thumbnail_url || profile.image?.url;
   if (imageUrl && /^https:\/\//i.test(imageUrl)) {
     const image = make("img", "today-leader-photo");
     image.src = imageUrl;
