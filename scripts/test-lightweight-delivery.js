@@ -21,9 +21,12 @@ function scripts(html) {
   return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 }
 function hasScriptTag(matches, src) {
+  const expectedPath = "/" + String(src).replace(/^(?:\.\.\/|\.\/)+/, "");
   return matches.some(([tag]) => {
     const source = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    return source === src && /\bdefer\b/i.test(tag);
+    if (!source || !/\bdefer\b/i.test(tag)) return false;
+    const actualPath = source.split(/[?#]/, 1)[0];
+    return source === src || actualPath === expectedPath;
   });
 }
 
