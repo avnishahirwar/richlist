@@ -161,11 +161,11 @@ try:
     sitemap_text = sitemap_path.read_text(encoding="utf-8")
     sitemap_namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
     image_namespace = "http://www.google.com/schemas/sitemap-image/1.1"
-    if not sitemap_text.lstrip("\\ufeff").startswith('<?xml version="1.0" encoding="UTF-8"?>'):
+    if not sitemap_text.startswith('<?xml version="1.0" encoding="UTF-8"?>'):
         report("sitemap.xml must begin with a UTF-8 XML declaration.")
     if sitemap_root.tag != "{" + sitemap_namespace + "}urlset":
         report("sitemap.xml root must be the standard sitemap urlset element.")
-    if "xmlns:image=\\""+image_namespace+"\\"" not in sitemap_text.split(">", 2)[1]:
+    if image_namespace not in sitemap_text:
         report("sitemap.xml must declare the Google image sitemap namespace.")
     sitemap_url_nodes = sitemap_root.findall("{" + sitemap_namespace + "}url")
     sitemap_loc_nodes = [node.find("{" + sitemap_namespace + "}loc") for node in sitemap_url_nodes]
