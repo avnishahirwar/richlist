@@ -54,8 +54,8 @@ export function versionHtmlAssetUrls(html, pageUrl, getVersionForPath) {
   };
 
   const updated = String(html || "")
-    .replace(/<script\\b[^>]*>/gi, tag => rewriteTagAttribute(tag, "src"))
-    .replace(/<link\\b[^>]*>/gi, tag => rewriteTagAttribute(tag, "href"));
+    .replace(/<script\b[^>]*>/gi, tag => rewriteTagAttribute(tag, "src"))
+    .replace(/<link\b[^>]*>/gi, tag => rewriteTagAttribute(tag, "href"));
 
   return { html: updated, referencesVersioned };
 }
