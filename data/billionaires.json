@@ -4968,6 +4968,14 @@
         "url": "https://www.cdgi.edu.in/about-us/overview",
         "source_type": "institutional_business_history",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "EdelGive Hurun India Philanthropy List 2021",
+        "publisher": "Hurun Research Institute",
+        "url": "https://hurun.net/en-us/info/detail?num=PVVW1DYHITVN",
+        "published_date": "2021-10-28",
+        "accessed_date": "2026-12-29",
+        "source_type": "age_evidence"
       }
     ],
     "public_reference_sources": [
@@ -5011,7 +5019,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
       }
-    ]
+    ],
+    "reported_age": 57,
+    "reported_age_as_of": "2021-10-28",
+    "reported_age_source": {
+      "title": "EdelGive Hurun India Philanthropy List 2021",
+      "publisher": "Hurun Research Institute",
+      "url": "https://hurun.net/en-us/info/detail?num=PVVW1DYHITVN",
+      "published_date": "2021-10-28",
+      "accessed_date": "2026-12-29"
+    },
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Hurun's 28 October 2021 list reported him as age 57. The exact date of birth was not published in that source, so RICHLIST displays only the historical age snapshot and does not calculate a current age."
   },
   {
     "slug": "anurag-mundhra",
