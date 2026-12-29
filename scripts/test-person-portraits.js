@@ -252,7 +252,6 @@ for(const tag of directoryPhotoTags){
   assert.match(tag,/loading=["']lazy["']/i,
     "Featured directory card images must remain lazy-loaded.");
 }
-const staticSync=read("scripts/sync-profile-static-content.js");
 assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
   "Static content sync must refresh featured cards to use 320px portrait images.");
 
