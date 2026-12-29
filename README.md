@@ -1,6 +1,6 @@
 # RICHLIST
 
-Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 93 published profiles.
+Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 108 published profiles: 100 wealth-ranked profiles across its overlapping global, India and Madhya Pradesh/Bhopal lists, plus 8 supplementary unranked local business-leadership profiles.
 
 ## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
@@ -30,7 +30,7 @@ Premium dossier, company-ownership, downloadable-report and private-watchlist co
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
 - Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 28 December 2026, 24 of 63 published profiles have either a reliable date of birth or a dated age disclosure; the remaining 39 are undisclosed.
 - Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
-- The list target is 100 per directory. Current published coverage is World 54/100, India 34/100, Madhya Pradesh 12/100 and Bhopal 6/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
+- The list target is 100 per directory. Current published coverage is World 54/100, India 41/100, Madhya Pradesh 12/100 and Bhopal 6/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
 - The active production intelligence release was verified on 28 December 2026 with 63 published people, 18 companies, 195 countries, 17 dossiers, 224 sources, 455 source links, 27 ownership relationships and 158 valuation records. The previous release is retained as superseded history.
 - The GitHub Actions automatic intelligence-sync workflow also requires repository Actions configuration: secret `CLOUDFLARE_API_TOKEN` and variables `CLOUDFLARE_ACCOUNT_ID` and `RICHLIST_INTELLIGENCE_DATABASE_ID`. The current active release was synchronized and verified directly; future automatic syncs will fail until these are configured.
 - Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass. The SEC issuer filing feed currently has no imported filings and is awaiting the configured contact identifier; it is not a live share-price or personal-wealth feed.
@@ -131,7 +131,7 @@ The World, India, Madhya Pradesh and Bhopal ranking pages now include a source-d
 
 These charts are **not live market quotes or an intraday personal-net-worth feed**. The current dataset does not contain multi-date comparable net-worth history, so no synthetic line chart or interpolated historical series is shown. A true live feed requires permitted source access, public-display rights, a documented update cadence and auditable timestamped snapshots. No paid data service or new running cost was introduced.
 
-Current published directory coverage remains World 54/100, India 34/100, Madhya Pradesh 12/100 and Bhopal 6/100. These are evidence-backed profiles, not filler slots. Local MP/Bhopal research must be expanded from individually source-verified candidates before those directories can responsibly claim 100 ranked people.
+Current published directory coverage remains World 54/100, India 41/100, Madhya Pradesh 12/100 and Bhopal 6/100. These are evidence-backed profiles, not filler slots. Local MP/Bhopal research must be expanded from individually source-verified candidates before those directories can responsibly claim 100 ranked people.
 
 
 ## Forbes Real-Time wealth snapshot — 29 December 2026

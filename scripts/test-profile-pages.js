@@ -116,14 +116,22 @@ for (const profile of published) {
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
     const hasComparisonLink = html.includes("data-profile-comparison-link");
-    if (profile.directory_classification === "public_business_leader") {
-      assert.ok(!hasComparisonLink, "A profile without an individual net-worth estimate must not offer a wealth comparison: " + localePath);
-      assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
-        ? "व्यक्तिगत संपत्ति की तुलना उपलब्ध नहीं"
-        : "Personal wealth comparison unavailable"),
-        "An unranked leader page must explain why comparison is unavailable: " + localePath);
+    if (profile.directory_classification === "public_business_leader" || profile.compare_eligible === false) {
+      assert.ok(!hasComparisonLink, "A profile without an individual comparison basis must not offer a personal wealth comparison: " + localePath);
+      if (profile.directory_classification === "public_business_leader") {
+        assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
+          ? "व्यक्तिगत संपत्ति की तुलना उपलब्ध नहीं"
+          : "Personal wealth comparison unavailable"),
+          "An unranked leader page must explain why comparison is unavailable: " + localePath);
+      }
+      if (profile.profile_type === "family_wealth_group") {
+        assert.ok(profile.wealth_scope && /family|joint|combined/i.test(profile.wealth_scope),
+          "A family profile must record its combined/joint wealth scope in the dataset: " + localePath);
+        assert.ok(html.includes('id="profile-wealth-scope"') && profileLoader.includes("profile.wealth_scope"),
+          "Family wealth scope must be rendered in the profile wealth panel: " + localePath);
+      }
     } else {
-      assert.ok(hasComparisonLink, "Every comparable profile must link directly to the free comparison tool: " + localePath);
+      assert.ok(hasComparisonLink, "Every individually comparable profile must link directly to the free comparison tool: " + localePath);
       assert.ok(html.includes('href="./compare.html?profile=' + profile.slug + '"'),
         "Profile comparison link must preselect the correct person: " + localePath);
       assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
