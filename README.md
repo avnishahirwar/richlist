@@ -123,3 +123,12 @@ Background push delivery is best-effort within the current Cloudflare Workers Fr
 - Official geography references: National Portal of India (states/UTs), Madhya Pradesh Pollution Control Board district plans, and MP SmartPDS ePOS district dashboard.
 - Geographic directory inclusion is not evidence of wealth, business ownership or billionaire status. Person/profile claims need their own source review.
 - No paid services, subscription, extra hosting, API billing or secret configuration is required for this static directory.
+
+## Free feeds, embeds and Premium bulk exports
+
+- Public RSS 2.0 feeds: /feed.xml?list=world, india, madhya-pradesh, bhopal or all.
+- Free responsive iframe builder: /embed.html.
+- Public English and Hindi ranking pages offer Share/Copy, print-friendly output, RSS and embed shortcuts.
+- Premium bulk export endpoint: /api/premium/exports supports CSV, Excel-compatible SpreadsheetML .xls and JSON for profiles, dossiers, ownership and a multi-sheet research package. Each request uses the active-membership entitlement check and PREMIUM_REPORTS_LIVE.
+- Print-ready complete report opens the browser print dialog for PDF saving; it is not a server-generated binary PDF.
+- Important limitation: data/billionaires.json remains a public static asset used by directory filtering. Premium gates the export API, but does not make that existing public source file private. See docs/FEEDS-EMBEDS-AND-PREMIUM-EXPORTS.md.
