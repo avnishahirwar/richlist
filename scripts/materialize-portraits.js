@@ -49,6 +49,7 @@ async function main() {
 
   let processed = 0;
   let skipped = 0;
+  let versioned = 0;
 
   for (const profile of profiles) {
     const image = profile && profile.image;
@@ -59,6 +60,11 @@ async function main() {
       if (fs.existsSync(existing)) {
         const bytes = fs.readFileSync(existing);
         if (image.sha256 && sha256(bytes) === image.sha256) {
+          const versionedUrl = PUBLIC_ORIGIN + "/" + image.local_path + "?v=" + image.sha256.slice(0, 12);
+          if (image.url !== versionedUrl) {
+            image.url = versionedUrl;
+            versioned++;
+          }
           skipped++;
           continue;
         }
@@ -158,11 +164,11 @@ async function main() {
     const webp = convertToWebp(sourceBytes, outputPath);
 
     image.original_url = originalUrl;
-    image.url = PUBLIC_ORIGIN + "/" + localPath;
     image.local_path = localPath;
     image.mime_type = "image/webp";
     image.byte_size = webp.length;
     image.sha256 = sha256(webp);
+    image.url = PUBLIC_ORIGIN + "/" + localPath + "?v=" + image.sha256.slice(0, 12);
     image.source_storage = image.storage;
     image.storage = "first_party_static_asset";
     image.transformation_note = isPibSource
@@ -179,7 +185,7 @@ async function main() {
   }
 
   fs.writeFileSync(DATA_PATH, JSON.stringify(profiles, null, 2) + "\n");
-  console.log("Materialized " + processed + " licensed portrait assets; already-local assets skipped: " + skipped + ".");
+  console.log("Materialized " + processed + " licensed portrait assets; already-local assets skipped: " + skipped + "; cache-busted portrait URLs updated: " + versioned + ".");
   console.log("RICHLIST first-party portrait import workflow completed.");
 }
 
