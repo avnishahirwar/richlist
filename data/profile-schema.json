@@ -1133,6 +1133,14 @@
         "source_name",
         "source_url"
       ]
+    },
+    "directory_classification": {
+      "type": "string",
+      "enum": [
+        "wealth_ranked",
+        "public_business_leader"
+      ],
+      "description": "Separates profiles included in a dated wealth ranking from additional public business-leadership profiles with no attributable net-worth estimate and no wealth rank."
     }
   }
 }
