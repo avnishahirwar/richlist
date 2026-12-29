@@ -207,6 +207,17 @@ assert.ok(membershipHtml.includes("17 individual dossiers and " + companyRecords
   " source-linked company records."),
   "Premium prepared-content summary must match company dataset coverage.");
 
+assert.ok(membershipHtml.includes("Historical CSV technical analysis remains locked until secure registration and paid member access are enabled."),
+  "Historical CSV analysis must be gated by account and Premium access, not a live-data licence.");
+assert.ok(membershipHtml.includes("Member-supplied historical data is processed locally in the browser; RICHLIST does not provide a live market-data feed."),
+  "Premium copy must distinguish member-supplied CSV analysis from a live market-data service.");
+assert.ok(membershipHtml.includes("Once checkout launches, Razorpay will show the authorisation and recurring payment terms before confirmation."),
+  "Billing terms must be clearly labelled as future launch behaviour.");
+assert.ok(membershipHtml.includes("After account and subscription launch, cancellation will be available through account settings."),
+  "Cancellation must not be described as available while accounts are disabled.");
+assert.ok(!membershipHtml.includes("lawful market-data licence"),
+  "Premium page must not incorrectly imply the user-supplied CSV feature requires a live market-data licence.");
+
 const indiaProfilesWithBilingualShell = [
   "radhakishan-damani-family",
   "bajaj-family",
