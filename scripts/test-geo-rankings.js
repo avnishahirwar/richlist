@@ -60,7 +60,7 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
-assert.equal(indiaTop100.length, 34, "The India Top 100 currently includes thirty-four source-reviewed profiles.");
+assert.equal(indiaTop100.length, 41, "The India Top 100 currently includes forty-one source-reviewed profiles.");
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -88,6 +88,40 @@ for (const [slug, rank] of Object.entries(newIndiaProfiles)) {
   assert.equal(person.compare_eligible, person.profile_type !== "family_wealth_group");
 }
 assert.equal(Object.keys(newIndiaProfiles).length, 10);
+
+const india2026Expansion = {
+  "muthoot-family": [24, 9.2, "family_wealth_group"],
+  "ma-yusuff-ali": [47, 5.75, "person"],
+  "joy-alukkas": [52, 5.4, "person"],
+  "ravi-pillai": [71, 4.1, "person"],
+  "sunny-varkey": [75, 4.0, "person"],
+  "pnc-menon": [79, 3.8, "person"],
+  "ts-kalyanaraman": [87, 3.55, "person"]
+};
+for (const [slug, [rank, wealth, type]] of Object.entries(india2026Expansion)) {
+  const profile = published.find(item => item.slug === slug);
+  assert.ok(profile, slug + " must be source-reviewed and published.");
+  assert.equal(profile.rank_scope, "India");
+  assert.equal(profile.rank_india_2026, rank);
+  assert.equal(profile.wealth_estimate_value, wealth);
+  assert.equal(profile.wealth_estimate_unit, "billion");
+  assert.equal(profile.currency, "USD");
+  assert.equal(profile.as_of_date, "2026-09-11");
+  assert.equal(profile.profile_type || "person", type);
+  assert.ok(profile.sources.length >= 4, slug + " must have independent ranking and role sources.");
+  assert.ok(profile.name_hi && profile.summary_hi);
+  assert.ok(fs.existsSync(new URL("../" + slug + ".html", import.meta.url)));
+  assert.ok(fs.existsSync(new URL("../hi/" + slug + ".html", import.meta.url)));
+  assert.equal(profile.compare_eligible, type !== "family_wealth_group");
+  if (profile.reported_age !== null) {
+    assert.ok(profile.reported_age_as_of);
+    assert.equal(profile.date_of_birth, null, "A reported age must not be converted into an inferred birth date: " + slug);
+  }
+}
+const muthoot = published.find(item => item.slug === "muthoot-family");
+assert.match(muthoot.wealth_scope, /combined family/i);
+assert.match(muthoot.wealth_scope, /not attributable to one individual/i);
+
 
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
@@ -224,11 +258,11 @@ assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages 
 
 const regionalPages = [
   ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 34, "Age"],
+  ["india-top-100.html", 41, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 34, "आयु"],
+  ["hi/india-top-100.html", 41, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
