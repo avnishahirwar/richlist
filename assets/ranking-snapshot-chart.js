@@ -181,6 +181,7 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
   });
 }
 
+if (typeof document !== "undefined") {
 const panel = document.querySelector("[data-ranking-snapshot-region]");
 if (panel) {
   const region = panel.dataset.rankingSnapshotRegion;
@@ -197,4 +198,5 @@ if (panel) {
       if (status) status.textContent = hindi ? "डेटा उपलब्ध नहीं" : "Data unavailable";
       if (host) host.textContent = hindi ? "स्रोत डेटा लोड नहीं हुआ।" : "Source data could not be loaded.";
     });
+}
 }
