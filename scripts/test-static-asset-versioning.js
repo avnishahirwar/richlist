@@ -14,6 +14,10 @@ try {
   fs.writeFileSync(path.join(root, "styles.css"), "body { color: #111; }");
   fs.writeFileSync(path.join(root, "app.js"), "console.log('richlist');");
   fs.writeFileSync(path.join(root, "assets", "directory-tools.js"), "export const version = 1;");
+  fs.writeFileSync(path.join(root, "assets", "profile-ranking-data.js"), "export const rows = [];");
+  fs.writeFileSync(path.join(root, "assets", "today-data.js"), "export const today = [];");
+  fs.writeFileSync(path.join(root, "assets", "today.js"), 'import { today } from "./today-data.js";\\nexport { today };');
+  fs.writeFileSync(path.join(root, "app.js"), 'import("/assets/profile-ranking-data.js");');
   fs.writeFileSync(path.join(root, "index.html"), [
     '<link rel="preload" href="./styles.css" as="style">',
     '<noscript><link rel="stylesheet" href="./styles.css"></noscript>',
@@ -38,6 +42,7 @@ try {
   let html = fs.readFileSync(files[0], "utf8");
   assert.ok(html.includes('./styles.css?v=' + cssHash) || html.includes('/styles.css?v=' + cssHash));
   assert.ok(html.includes('/assets/directory-tools.js?mode=compact&amp;v=' + jsHash));
+  const appHash = digest(path.join(root, "app.js"));
   assert.ok(html.includes('/app.js?v=' + appHash));
   assert.ok(html.includes('https://cdn.example.com/vendor.js'));
   assert.ok(html.includes('/assets/logo.svg'));
@@ -54,6 +59,15 @@ try {
   html = fs.readFileSync(files[0], "utf8");
   assert.ok(html.includes('mode=compact&amp;v=' + updatedJsHash));
   assert.ok(!html.includes('mode=compact&amp;v=' + jsHash));
+
+  const appSource = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const rankingHash = digest(path.join(root, "assets", "profile-ranking-data.js"));
+  assert.ok(appSource.includes('/assets/profile-ranking-data.js?v=' + rankingHash),
+    "Dynamic JavaScript imports must receive content-versioned URLs.");
+  const todaySource = fs.readFileSync(path.join(root, "assets", "today.js"), "utf8");
+  const todayDataHash = digest(path.join(root, "assets", "today-data.js"));
+  assert.ok(todaySource.includes('./today-data.js?v=' + todayDataHash),
+    "Static JavaScript module imports must receive content-versioned URLs.");
 
   const rewritten = versionHtmlAssetUrls(
     '<script src="../assets/directory-tools.js"></script>',
