@@ -507,7 +507,9 @@ function main() {
     inline.filesChanged + " pages.");
   console.log("RICHLIST 320px homepage/directory portrait cards updated: " + inline.directoryCardsUpdated + ".");
   console.log("RICHLIST CSS/JS content-hash URLs: " + cacheVersioning.assetReferencesVersioned +
-    " references versioned across " + cacheVersioning.filesChanged + " updated HTML pages.");
+    " HTML references versioned across " + cacheVersioning.filesChanged + " updated HTML pages.");
+  console.log("RICHLIST JavaScript module content-hash URLs: " + cacheVersioning.moduleReferencesVersioned +
+    " imports versioned across " + cacheVersioning.moduleFilesChanged + " updated JavaScript files.");
 }
 
 main();
