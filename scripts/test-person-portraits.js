@@ -23,6 +23,13 @@ function collectHtmlFiles(dir, out = []) {
   }
   return out;
 }
+function hasVersionedScriptReference(html, expectedSrc) {
+  const expectedPath = "/" + String(expectedSrc).replace(/^(?:\.\.\/|\.\/)+/, "");
+  return [...String(html || "").matchAll(/<script\\b[^>]*>/gi)].some(([tag]) => {
+    const source = tag.match(/\\bsrc=["']([^"']+)["']/i)?.[1];
+    return !!source && source.split(/[?#]/, 1)[0] === expectedPath;
+  });
+}
 function personSlugFromHref(href) {
   const value=String(href||"").replace(/&amp;/g,"&").trim();
   if(!value||value.startsWith("#")||/^(?:mailto:|tel:|javascript:)/i.test(value))return null;
@@ -217,7 +224,7 @@ for(const page of [
 ]){
   const html=read(page);
   const prefix=page.startsWith("hi/")?"../":"./";
-  assert.ok(html.includes(prefix+"assets/ranking-directory.js"),page+" must use the shared deferred ranking script.");
+  assert.ok(hasVersionedScriptReference(html,prefix+"assets/ranking-directory.js"),page+" must use the shared deferred ranking script.");
 }
 
 const countries=read("assets/countries.js");
