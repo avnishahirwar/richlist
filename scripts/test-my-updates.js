@@ -22,7 +22,7 @@ assert.ok(api.includes("safeHttpsUrl"), "External news and event links must be H
 assert.ok(!api.includes("api.gdeltproject.org") && !api.includes("api.newscatcher.com"), "The aggregate feed must not make paid or upstream news calls.");
 
 assert.ok(page.includes('name="robots" content="noindex,nofollow"'), "The personalised updates page must not be indexed.");
-assert.ok(page.includes("./assets/my-updates.js"), "The personalised updates page must load its controller.");
+assert.ok(/(?:\.\/|\/)assets\/my-updates\.js(?:\?[^"']*)?/.test(page), "The personalised updates page must load its controller, including when its URL is content-versioned.");
 assert.ok(page.includes("./assets/my-updates.css"), "The personalised updates page must load its stylesheet.");
 assert.ok(ui.includes("/api/follows/updates"), "The UI must load the authenticated aggregate feed.");
 assert.ok(ui.includes("/api/follows/preferences"), "The UI must save each person's alert preferences.");

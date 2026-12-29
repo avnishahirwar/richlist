@@ -21,9 +21,12 @@ function scripts(html) {
   return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 }
 function hasScriptTag(matches, src) {
+  const expectedPath = "/" + String(src).replace(/^(?:\.\.\/|\.\/)+/, "");
   return matches.some(([tag]) => {
     const source = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
-    return source === src && /\bdefer\b/i.test(tag);
+    if (!source || !/\bdefer\b/i.test(tag)) return false;
+    const actualPath = source.split(/[?#]/, 1)[0];
+    return source === src || actualPath === expectedPath;
   });
 }
 
@@ -72,18 +75,20 @@ const parseLinkAttributes = tag => Object.fromEntries(
 const homeLinkTags = [...homeHtml.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
 const stylesheetPreload = homeLinkTags.find(tag => {
   const attrs = parseLinkAttributes(tag);
-  return attrs.rel === "preload" && attrs.as === "style" && attrs.href === "./styles.css";
+  return attrs.rel === "preload" && attrs.as === "style" && attrs.href?.split(/[?#]/, 1)[0].replace(/^\.\//, "/") === "/styles.css";
 });
 assert.ok(stylesheetPreload, "Homepage full stylesheet must be preloaded without a blocking stylesheet link.");
 assert.match(stylesheetPreload, /onload="this\.onload=null;this\.rel='stylesheet'"/,
   "Homepage stylesheet preload must attach the stylesheet after it has loaded.");
 const noScriptBlock = homeHtml.match(/<noscript>([\s\S]*?)<\/noscript>/i)?.[1] || "";
-assert.ok(noScriptBlock.includes('<link rel="stylesheet" href="./styles.css">'),
-  "Homepage must keep a no-JavaScript stylesheet fallback.");
+assert.ok([...noScriptBlock.matchAll(/<link\b[^>]*>/gi)].some(match => {
+  const attrs = parseLinkAttributes(match[0]);
+  return attrs.rel === "stylesheet" && attrs.href?.split(/[?#]/, 1)[0].replace(/^\.\//, "/") === "/styles.css";
+}), "Homepage must keep a no-JavaScript stylesheet fallback.");
 const htmlWithoutNoScript = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/i, "");
 const blockingStylesheet = [...htmlWithoutNoScript.matchAll(/<link\b[^>]*>/gi)]
   .map(match => parseLinkAttributes(match[0]))
-  .find(attrs => attrs.rel === "stylesheet" && attrs.href === "./styles.css");
+  .find(attrs => attrs.rel === "stylesheet" && attrs.href?.split(/[?#]/, 1)[0].replace(/^\.\//, "/") === "/styles.css");
 assert.equal(blockingStylesheet, undefined,
   "Homepage must not leave a render-blocking stylesheet link outside noscript.");
 

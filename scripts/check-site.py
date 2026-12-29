@@ -213,8 +213,21 @@ try:
             "! cache-control",
             "cache-control: public, max-age=31536000, immutable",
         ),
+        "/assets/*.js": (
+            "! cache-control",
+            "cache-control: public, max-age=31536000, immutable",
+        ),
+        "/assets/*.mjs": (
+            "! cache-control",
+            "cache-control: public, max-age=31536000, immutable",
+        ),
         "/styles.css": (
-            "cache-control: public, max-age=86400, stale-while-revalidate=604800",
+            "! cache-control",
+            "cache-control: public, max-age=31536000, immutable",
+        ),
+        "/app.js": (
+            "! cache-control",
+            "cache-control: public, max-age=31536000, immutable",
         ),
         "/data/*": (
             "cache-control: public, max-age=300, stale-while-revalidate=600",
@@ -240,8 +253,9 @@ try:
     header_route_positions = {
         line.strip(): index for index, line in enumerate(headers_lines) if line.strip().startswith("/")
     }
-    if header_route_positions.get("/assets/library/people/*", -1) <= header_route_positions.get("/assets/*", -1):
-        report("The versioned portrait cache rule must follow /assets/* so it can detach and replace Cache-Control.")
+    for versioned_route in ("/assets/library/people/*", "/assets/*.js", "/assets/*.mjs"):
+        if header_route_positions.get(versioned_route, -1) <= header_route_positions.get("/assets/*", -1):
+            report(f"The versioned cache rule for {versioned_route} must follow /assets/* so it can detach and replace Cache-Control.")
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":

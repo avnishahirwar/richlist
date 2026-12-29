@@ -39,7 +39,11 @@ assert.ok(!bhopal.some(row => row.slug === "sudhir-agarwal"),
 for (const [path, region, script] of pages) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
   assert.ok(html.includes('data-ranking-snapshot-region="' + region + '"'), path + " needs a region-specific chart.");
-  assert.ok(html.includes('src="' + script + '"'), path + " needs the chart script.");
+  const expectedScriptPath = "/" + script.replace(/^(?:\.\.\/|\.\/)+/, "");
+  assert.ok([...html.matchAll(/<script\b[^>]*>/gi)].some(([tag]) => {
+    const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
+    return !!src && src.split(/[?#]/, 1)[0] === expectedScriptPath;
+  }), path + " needs the chart script.");
   assert.match(html, /ranking-snapshot-panel/);
 }
 for (const row of [...world, ...india, ...mp, ...bhopal]) {

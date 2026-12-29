@@ -5,8 +5,21 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.mjs
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 /styles.css
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
 
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=600
