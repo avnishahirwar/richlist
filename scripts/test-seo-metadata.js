@@ -171,8 +171,13 @@ for (const relative of htmlPaths) {
       relative + " meaningful image must have a descriptive title.");
     let target;
     if (/^https?:\/\//i.test(src)) target = fileForFirstPartyUrl(src);
-    else if (src.startsWith("/")) target = path.join(ROOT, decodeURIComponent(src).replace(/^\/+/, ""));
-    else target = path.resolve(path.dirname(htmlPath), src);
+    else if (src.startsWith("/")) {
+      const parsedSrc = new URL(src, ORIGIN);
+      assert.equal(parsedSrc.origin, ORIGIN, relative + " local image must stay on the first-party host.");
+      target = path.join(ROOT, decodeURIComponent(parsedSrc.pathname).replace(/^\/+/, ""));
+    } else {
+      target = path.resolve(path.dirname(htmlPath), decodeURIComponent(src.split(/[?#]/, 1)[0]));
+    }
     assert.ok(fs.existsSync(target), relative + " image file must exist: " + src);
   }
 
@@ -230,8 +235,10 @@ for (const person of portraits) {
     person.name + " portrait must retain alt, creator credit, licence and source attribution.");
   assert.ok(fs.existsSync(path.join(ROOT, image.local_path)),
     person.name + " first-party image file must exist.");
-  assert.equal(image.url, ORIGIN + "/" + image.local_path,
-    person.name + " image URL must be first-party.");
+  assert.match(image.sha256,/^[a-f0-9]{64}$/i,
+    person.name + " portrait must have a verified content hash.");
+  assert.equal(image.url, ORIGIN + "/" + image.local_path + "?v=" + image.sha256.slice(0,12),
+    person.name + " image URL must be first-party and content-versioned.");
 }
 
 for (const slug of ["sudhir-agarwal", "nitin-agrawal"]) {

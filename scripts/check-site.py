@@ -206,6 +206,19 @@ try:
         return block
 
     required_static_headers = {
+        "/assets/*": (
+            "cache-control: public, max-age=86400, stale-while-revalidate=604800",
+        ),
+        "/assets/library/people/*": (
+            "! cache-control",
+            "cache-control: public, max-age=31536000, immutable",
+        ),
+        "/styles.css": (
+            "cache-control: public, max-age=86400, stale-while-revalidate=604800",
+        ),
+        "/data/*": (
+            "cache-control: public, max-age=300, stale-while-revalidate=600",
+        ),
         "/sitemap.xml": (
             "content-type: application/xml; charset=utf-8",
             "cache-control: public, max-age=300, s-maxage=300",
@@ -224,6 +237,11 @@ try:
         for required_header in required_headers:
             if required_header not in actual_headers:
                 report(f"_headers {route} block is missing: {required_header}")
+    header_route_positions = {
+        line.strip(): index for index, line in enumerate(headers_lines) if line.strip().startswith("/")
+    }
+    if header_route_positions.get("/assets/library/people/*", -1) <= header_route_positions.get("/assets/*", -1):
+        report("The versioned portrait cache rule must follow /assets/* so it can detach and replace Cache-Control.")
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":

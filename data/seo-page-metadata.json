@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T13:41:34.578Z",
+  "generated_at": "2026-12-29T13:59:39.319Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -61,11 +61,11 @@
         "FMR LLC; Fidelity Investments",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp?v=ba245b136a3e",
       "image_alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
       "page_images": [
         {
-          "src": "/assets/library/people/abigail-johnson/portrait.webp",
+          "src": "/assets/library/people/abigail-johnson/portrait.webp?v=ba245b136a3e",
           "alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
           "title": "Abigail Johnson at the Boston Convention and Exhibition Center, 2012",
           "keywords": [
@@ -183,11 +183,11 @@
         "Walmart family interests; Crystal Bridges Museum of American Art",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp?v=d5c450539cd7",
       "image_alt": "Alice Walton in a public portrait in August 2021",
       "page_images": [
         {
-          "src": "/assets/library/people/alice-walton/portrait.webp",
+          "src": "/assets/library/people/alice-walton/portrait.webp?v=d5c450539cd7",
           "alt": "Alice Walton in a public portrait in August 2021",
           "title": "Alice Walton portrait, August 2021",
           "keywords": [
@@ -217,11 +217,11 @@
         "Dangote Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp?v=6ad12df7ffc1",
       "image_alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
       "page_images": [
         {
-          "src": "/assets/library/people/aliko-dangote/portrait.webp",
+          "src": "/assets/library/people/aliko-dangote/portrait.webp?v=6ad12df7ffc1",
           "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
           "title": "Aliko Dangote at WEF Africa 2011",
           "keywords": [
@@ -273,9 +273,32 @@
         "Arista Networks; Sun Microsystems",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+      "image_alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+          "alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+          "title": "Andreas von Bechtolsheim at Stanford, May 2012",
+          "keywords": [
+            "Andreas von Bechtolsheim & family",
+            "Andreas von Bechtolsheim & family portrait",
+            "Andreas von Bechtolsheim & family RICHLIST profile",
+            "Technology, networking equipment and investments portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+          "alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+          "title": "Andreas von Bechtolsheim at Stanford, May 2012",
+          "keywords": [
+            "Andreas von Bechtolsheim & family",
+            "Andreas von Bechtolsheim & family portrait",
+            "Andreas von Bechtolsheim & family RICHLIST profile",
+            "Technology, networking equipment and investments portrait"
+          ]
+        }
+      ]
     },
     "anil-agarwal.html": {
       "language": "en",
@@ -295,11 +318,11 @@
         "Vedanta Resources",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp?v=45d83403b6bd",
       "image_alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
       "page_images": [
         {
-          "src": "/assets/library/people/anil-agarwal/portrait.webp",
+          "src": "/assets/library/people/anil-agarwal/portrait.webp?v=45d83403b6bd",
           "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
           "title": "Anil Agarwal at 2017 FICCI–IIFA Global Business Forum",
           "keywords": [
@@ -373,11 +396,11 @@
         "Wipro",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp?v=f841526b3905",
       "image_alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/azim-premji/portrait.webp",
+          "src": "/assets/library/people/azim-premji/portrait.webp?v=f841526b3905",
           "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
           "title": "Azim H. Premji at WEF India Economic Summit 2008",
           "keywords": [
@@ -407,9 +430,32 @@
         "Bajaj Group",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+      "image_alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+          "alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+          "title": "Rahul Bajaj receives CII Lifetime Achievement Award, 2017",
+          "keywords": [
+            "Bajaj Family",
+            "Bajaj Family portrait",
+            "Bajaj Family RICHLIST profile",
+            "Diversified businesses, automotive and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+          "alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+          "title": "Rahul Bajaj receives CII Lifetime Achievement Award, 2017",
+          "keywords": [
+            "Bajaj Family",
+            "Bajaj Family portrait",
+            "Bajaj Family RICHLIST profile",
+            "Diversified businesses, automotive and financial services portrait"
+          ]
+        }
+      ]
     },
     "bernard-arnault-family.html": {
       "language": "en",
@@ -429,9 +475,21 @@
         "LVMH",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bernard-arnault-family/portrait.webp?v=339c1ee1cb79",
+      "image_alt": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris in 2009",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bernard-arnault-family/portrait.webp?v=339c1ee1cb79",
+          "alt": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris in 2009",
+          "title": "Bernard Arnault at a Paris haute couture show, 2009",
+          "keywords": [
+            "Bernard Arnault & family",
+            "Bernard Arnault & family portrait",
+            "Bernard Arnault & family RICHLIST profile",
+            "Luxury goods, fashion and retail portrait"
+          ]
+        }
+      ]
     },
     "bhopal-top-100.html": {
       "language": "en",
@@ -473,11 +531,11 @@
         "Gates Foundation; Microsoft",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp?v=6f87b17569f0",
       "image_alt": "Bill Gates in a 2015 portrait by DFID",
       "page_images": [
         {
-          "src": "/assets/library/people/bill-gates/portrait.webp",
+          "src": "/assets/library/people/bill-gates/portrait.webp?v=6f87b17569f0",
           "alt": "Bill Gates in a 2015 portrait by DFID",
           "title": "Bill Gates in June 2015",
           "keywords": [
@@ -507,9 +565,21 @@
         "Grupo Carso; América Móvil",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/carlos-slim-helu-family/portrait.webp?v=d1a25e82cc2b",
+      "image_alt": "Cropped portrait of Carlos Slim Helú, photographed in 2003",
+      "page_images": [
+        {
+          "src": "/assets/library/people/carlos-slim-helu-family/portrait.webp?v=d1a25e82cc2b",
+          "alt": "Cropped portrait of Carlos Slim Helú, photographed in 2003",
+          "title": "Carlos Slim Helú portrait, 2003",
+          "keywords": [
+            "Carlos Slim Helu & family",
+            "Carlos Slim Helu & family portrait",
+            "Carlos Slim Helu & family RICHLIST profile",
+            "Telecommunications, retail and diversified investments portrait"
+          ]
+        }
+      ]
     },
     "changpeng-zhao.html": {
       "language": "en",
@@ -529,11 +599,11 @@
         "Binance",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp?v=00fa7d70a22f",
       "image_alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
       "page_images": [
         {
-          "src": "/assets/library/people/changpeng-zhao/portrait.webp",
+          "src": "/assets/library/people/changpeng-zhao/portrait.webp?v=00fa7d70a22f",
           "alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
           "title": "Changpeng Zhao at Vietnam NFT Summit 2022",
           "keywords": [
@@ -563,9 +633,21 @@
         "Koch, Inc.",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/charles-koch-family/portrait.webp?v=56b3202a7d07",
+      "image_alt": "Portrait of Charles Koch photographed by Gavin Peters in 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/charles-koch-family/portrait.webp?v=56b3202a7d07",
+          "alt": "Portrait of Charles Koch photographed by Gavin Peters in 2019",
+          "title": "Charles Koch portrait, 2019",
+          "keywords": [
+            "Charles Koch & family",
+            "Charles Koch & family portrait",
+            "Charles Koch & family RICHLIST profile",
+            "Diversified industrials, manufacturing and investments portrait"
+          ]
+        }
+      ]
     },
     "compare.html": {
       "language": "en",
@@ -651,11 +733,22 @@
         "Serum Institute of India",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
       "image_alt": "Cyrus Poonawalla portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp",
+          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
+          "alt": "Cyrus Poonawalla portrait",
+          "title": "Cyrus Poonawalla portrait",
+          "keywords": [
+            "Cyrus S. Poonawalla",
+            "Cyrus S. Poonawalla portrait",
+            "Cyrus S. Poonawalla RICHLIST profile",
+            "Biotechnology and vaccines portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
           "alt": "Cyrus Poonawalla portrait",
           "title": "Cyrus Poonawalla portrait",
           "keywords": [
@@ -817,9 +910,32 @@
         "B Capital; Meta Platforms",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+      "image_alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+          "alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+          "title": "Eduardo Saverin at CHINICT, 2012",
+          "keywords": [
+            "Eduardo Saverin",
+            "Eduardo Saverin portrait",
+            "Eduardo Saverin RICHLIST profile",
+            "Technology, social media and venture capital portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+          "alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+          "title": "Eduardo Saverin at CHINICT, 2012",
+          "keywords": [
+            "Eduardo Saverin",
+            "Eduardo Saverin portrait",
+            "Eduardo Saverin RICHLIST profile",
+            "Technology, social media and venture capital portrait"
+          ]
+        }
+      ]
     },
     "elon-musk.html": {
       "language": "en",
@@ -839,11 +955,22 @@
         "Tesla, SpaceX",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
       "image_alt": "Elon Musk at a public event in 2019",
       "page_images": [
         {
-          "src": "/assets/library/people/elon-musk/portrait.webp",
+          "src": "/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
+          "alt": "Elon Musk at a public event in 2019",
+          "title": "Elon Musk at a public event in 2019",
+          "keywords": [
+            "Elon Musk",
+            "Elon Musk portrait",
+            "Elon Musk RICHLIST profile",
+            "Technology, electric vehicles and aerospace portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
           "alt": "Elon Musk at a public event in 2019",
           "title": "Elon Musk at a public event in 2019",
           "keywords": [
@@ -895,11 +1022,11 @@
         "Relativity Space",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait.webp?v=cf0cd702afc7",
       "image_alt": "Eric Schmidt at a public event in November 2006",
       "page_images": [
         {
-          "src": "/assets/library/people/eric-schmidt/portrait.webp",
+          "src": "/assets/library/people/eric-schmidt/portrait.webp?v=cf0cd702afc7",
           "alt": "Eric Schmidt at a public event in November 2006",
           "title": "Eric Schmidt at a public event, November 2006",
           "keywords": [
@@ -973,11 +1100,22 @@
         "Adani Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
       "image_alt": "Portrait of Gautam Adani",
       "page_images": [
         {
-          "src": "/assets/library/people/gautam-adani/portrait.webp",
+          "src": "/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
+          "alt": "Portrait of Gautam Adani",
+          "title": "Portrait of Gautam Adani",
+          "keywords": [
+            "Gautam Adani",
+            "Gautam Adani portrait",
+            "Gautam Adani RICHLIST profile",
+            "Infrastructure and diversified businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
           "alt": "Portrait of Gautam Adani",
           "title": "Portrait of Gautam Adani",
           "keywords": [
@@ -1117,11 +1255,11 @@
         "अबिगेल जॉनसन की प्रोफ़ाइल",
         "FMR LLC; Fidelity Investments"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait.webp?v=ba245b136a3e",
       "image_alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
       "page_images": [
         {
-          "src": "/assets/library/people/abigail-johnson/portrait.webp",
+          "src": "/assets/library/people/abigail-johnson/portrait.webp?v=ba245b136a3e",
           "alt": "Abigail Johnson at the Boston Convention and Exhibition Center in April 2012",
           "title": "Abigail Johnson at the Boston Convention and Exhibition Center, 2012",
           "keywords": [
@@ -1173,11 +1311,11 @@
         "ऐलिस वॉल्टन की प्रोफ़ाइल",
         "Walmart family interests; Crystal Bridges Museum of American Art"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait.webp?v=d5c450539cd7",
       "image_alt": "Alice Walton in a public portrait in August 2021",
       "page_images": [
         {
-          "src": "/assets/library/people/alice-walton/portrait.webp",
+          "src": "/assets/library/people/alice-walton/portrait.webp?v=d5c450539cd7",
           "alt": "Alice Walton in a public portrait in August 2021",
           "title": "Alice Walton portrait, August 2021",
           "keywords": [
@@ -1207,11 +1345,11 @@
         "अलीको डांगोटे की प्रोफ़ाइल",
         "Dangote Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait.webp?v=6ad12df7ffc1",
       "image_alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
       "page_images": [
         {
-          "src": "/assets/library/people/aliko-dangote/portrait.webp",
+          "src": "/assets/library/people/aliko-dangote/portrait.webp?v=6ad12df7ffc1",
           "alt": "Aliko Dangote at the World Economic Forum on Africa in 2011",
           "title": "Aliko Dangote at WEF Africa 2011",
           "keywords": [
@@ -1263,9 +1401,32 @@
         "Arista Networks; Sun Microsystems",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+      "image_alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+          "alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+          "title": "Andreas von Bechtolsheim at Stanford, May 2012",
+          "keywords": [
+            "Andreas von Bechtolsheim & family",
+            "Andreas von Bechtolsheim & family portrait",
+            "Andreas von Bechtolsheim & family RICHLIST profile",
+            "Technology, networking equipment and investments portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/andreas-von-bechtolsheim-family/portrait.webp?v=de5bbd657d26",
+          "alt": "Andreas von Bechtolsheim at Stanford during a lecture in May 2012",
+          "title": "Andreas von Bechtolsheim at Stanford, May 2012",
+          "keywords": [
+            "Andreas von Bechtolsheim & family",
+            "Andreas von Bechtolsheim & family portrait",
+            "Andreas von Bechtolsheim & family RICHLIST profile",
+            "Technology, networking equipment and investments portrait"
+          ]
+        }
+      ]
     },
     "hi/anil-agarwal.html": {
       "language": "hi",
@@ -1285,11 +1446,11 @@
         "अनिल अग्रवाल की प्रोफ़ाइल",
         "Vedanta Resources"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp?v=45d83403b6bd",
       "image_alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
       "page_images": [
         {
-          "src": "/assets/library/people/anil-agarwal/portrait.webp",
+          "src": "/assets/library/people/anil-agarwal/portrait.webp?v=45d83403b6bd",
           "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
           "title": "Anil Agarwal at 2017 FICCI–IIFA Global Business Forum",
           "keywords": [
@@ -1363,11 +1524,11 @@
         "अज़ीम प्रेमजी की प्रोफ़ाइल",
         "Wipro"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait.webp?v=f841526b3905",
       "image_alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/azim-premji/portrait.webp",
+          "src": "/assets/library/people/azim-premji/portrait.webp?v=f841526b3905",
           "alt": "Azim H. Premji speaking at the World Economic Forum India Economic Summit in 2008",
           "title": "Azim H. Premji at WEF India Economic Summit 2008",
           "keywords": [
@@ -1397,9 +1558,32 @@
         "Bajaj Group",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+      "image_alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+          "alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+          "title": "Rahul Bajaj receives CII Lifetime Achievement Award, 2017",
+          "keywords": [
+            "Bajaj Family",
+            "Bajaj Family portrait",
+            "Bajaj Family RICHLIST profile",
+            "Diversified businesses, automotive and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/bajaj-family/portrait.webp?v=24994e3bd46f",
+          "alt": "Rahul Bajaj receives the CII President's Award for Lifetime Achievement from President Pranab Mukherjee in New Delhi on 27 April 2017",
+          "title": "Rahul Bajaj receives CII Lifetime Achievement Award, 2017",
+          "keywords": [
+            "Bajaj Family",
+            "Bajaj Family portrait",
+            "Bajaj Family RICHLIST profile",
+            "Diversified businesses, automotive and financial services portrait"
+          ]
+        }
+      ]
     },
     "hi/bernard-arnault-family.html": {
       "language": "hi",
@@ -1419,9 +1603,21 @@
         "LVMH",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bernard-arnault-family/portrait.webp?v=339c1ee1cb79",
+      "image_alt": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris in 2009",
+      "page_images": [
+        {
+          "src": "/assets/library/people/bernard-arnault-family/portrait.webp?v=339c1ee1cb79",
+          "alt": "Bernard Arnault at the Jean-Paul Gaultier haute couture show in Paris in 2009",
+          "title": "Bernard Arnault at a Paris haute couture show, 2009",
+          "keywords": [
+            "Bernard Arnault & family",
+            "Bernard Arnault & family portrait",
+            "Bernard Arnault & family RICHLIST profile",
+            "Luxury goods, fashion and retail portrait"
+          ]
+        }
+      ]
     },
     "hi/bhopal-top-100.html": {
       "language": "hi",
@@ -1463,11 +1659,11 @@
         "बिल गेट्स की प्रोफ़ाइल",
         "Gates Foundation; Microsoft"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait.webp?v=6f87b17569f0",
       "image_alt": "Bill Gates in a 2015 portrait by DFID",
       "page_images": [
         {
-          "src": "/assets/library/people/bill-gates/portrait.webp",
+          "src": "/assets/library/people/bill-gates/portrait.webp?v=6f87b17569f0",
           "alt": "Bill Gates in a 2015 portrait by DFID",
           "title": "Bill Gates in June 2015",
           "keywords": [
@@ -1497,9 +1693,21 @@
         "Grupo Carso; América Móvil",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/carlos-slim-helu-family/portrait.webp?v=d1a25e82cc2b",
+      "image_alt": "Cropped portrait of Carlos Slim Helú, photographed in 2003",
+      "page_images": [
+        {
+          "src": "/assets/library/people/carlos-slim-helu-family/portrait.webp?v=d1a25e82cc2b",
+          "alt": "Cropped portrait of Carlos Slim Helú, photographed in 2003",
+          "title": "Carlos Slim Helú portrait, 2003",
+          "keywords": [
+            "Carlos Slim Helu & family",
+            "Carlos Slim Helu & family portrait",
+            "Carlos Slim Helu & family RICHLIST profile",
+            "Telecommunications, retail and diversified investments portrait"
+          ]
+        }
+      ]
     },
     "hi/changpeng-zhao.html": {
       "language": "hi",
@@ -1519,11 +1727,11 @@
         "चांगपेंग झाओ की प्रोफ़ाइल",
         "Binance"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait.webp?v=00fa7d70a22f",
       "image_alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
       "page_images": [
         {
-          "src": "/assets/library/people/changpeng-zhao/portrait.webp",
+          "src": "/assets/library/people/changpeng-zhao/portrait.webp?v=00fa7d70a22f",
           "alt": "Changpeng Zhao speaking at the Vietnam NFT Summit in June 2022",
           "title": "Changpeng Zhao at Vietnam NFT Summit 2022",
           "keywords": [
@@ -1553,9 +1761,21 @@
         "Koch, Inc.",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/charles-koch-family/portrait.webp?v=56b3202a7d07",
+      "image_alt": "Portrait of Charles Koch photographed by Gavin Peters in 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/charles-koch-family/portrait.webp?v=56b3202a7d07",
+          "alt": "Portrait of Charles Koch photographed by Gavin Peters in 2019",
+          "title": "Charles Koch portrait, 2019",
+          "keywords": [
+            "Charles Koch & family",
+            "Charles Koch & family portrait",
+            "Charles Koch & family RICHLIST profile",
+            "Diversified industrials, manufacturing and investments portrait"
+          ]
+        }
+      ]
     },
     "hi/compare.html": {
       "language": "hi",
@@ -1619,11 +1839,22 @@
         "साइरस पूनावाला की प्रोफ़ाइल",
         "Serum Institute of India"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
       "image_alt": "Cyrus Poonawalla portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp",
+          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
+          "alt": "Cyrus Poonawalla portrait",
+          "title": "Cyrus Poonawalla portrait",
+          "keywords": [
+            "Cyrus S. Poonawalla",
+            "Cyrus S. Poonawalla portrait",
+            "Cyrus S. Poonawalla RICHLIST profile",
+            "Biotechnology and vaccines portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/cyrus-poonawalla/portrait.webp?v=f1b58d6d6560",
           "alt": "Cyrus Poonawalla portrait",
           "title": "Cyrus Poonawalla portrait",
           "keywords": [
@@ -1763,9 +1994,32 @@
         "एडुआर्डो सेवरिन की प्रोफ़ाइल",
         "B Capital; Meta Platforms"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+      "image_alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+      "page_images": [
+        {
+          "src": "/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+          "alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+          "title": "Eduardo Saverin at CHINICT, 2012",
+          "keywords": [
+            "Eduardo Saverin",
+            "Eduardo Saverin portrait",
+            "Eduardo Saverin RICHLIST profile",
+            "Technology, social media and venture capital portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/eduardo-saverin/portrait.webp?v=51ce5f23109c",
+          "alt": "Eduardo Saverin at the CHINICT conference in Beijing in 2012",
+          "title": "Eduardo Saverin at CHINICT, 2012",
+          "keywords": [
+            "Eduardo Saverin",
+            "Eduardo Saverin portrait",
+            "Eduardo Saverin RICHLIST profile",
+            "Technology, social media and venture capital portrait"
+          ]
+        }
+      ]
     },
     "hi/elon-musk.html": {
       "language": "hi",
@@ -1785,11 +2039,22 @@
         "एलन मस्क की प्रोफ़ाइल",
         "Tesla, SpaceX"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
       "image_alt": "Elon Musk at a public event in 2019",
       "page_images": [
         {
-          "src": "/assets/library/people/elon-musk/portrait.webp",
+          "src": "/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
+          "alt": "Elon Musk at a public event in 2019",
+          "title": "Elon Musk at a public event in 2019",
+          "keywords": [
+            "Elon Musk",
+            "Elon Musk portrait",
+            "Elon Musk RICHLIST profile",
+            "Technology, electric vehicles and aerospace portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/elon-musk/portrait.webp?v=16c478b019ac",
           "alt": "Elon Musk at a public event in 2019",
           "title": "Elon Musk at a public event in 2019",
           "keywords": [
@@ -1819,11 +2084,11 @@
         "एरिक श्मिट की प्रोफ़ाइल",
         "Relativity Space"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait.webp?v=cf0cd702afc7",
       "image_alt": "Eric Schmidt at a public event in November 2006",
       "page_images": [
         {
-          "src": "/assets/library/people/eric-schmidt/portrait.webp",
+          "src": "/assets/library/people/eric-schmidt/portrait.webp?v=cf0cd702afc7",
           "alt": "Eric Schmidt at a public event in November 2006",
           "title": "Eric Schmidt at a public event, November 2006",
           "keywords": [
@@ -1897,11 +2162,22 @@
         "गौतम अडानी की प्रोफ़ाइल",
         "Adani Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
       "image_alt": "Portrait of Gautam Adani",
       "page_images": [
         {
-          "src": "/assets/library/people/gautam-adani/portrait.webp",
+          "src": "/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
+          "alt": "Portrait of Gautam Adani",
+          "title": "Portrait of Gautam Adani",
+          "keywords": [
+            "Gautam Adani",
+            "Gautam Adani portrait",
+            "Gautam Adani RICHLIST profile",
+            "Infrastructure and diversified businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/gautam-adani/portrait.webp?v=59c3e728df98",
           "alt": "Portrait of Gautam Adani",
           "title": "Portrait of Gautam Adani",
           "keywords": [
@@ -2041,9 +2317,21 @@
         "Hinduja Group",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/hinduja-family/portrait.webp?v=b4322d196ce5",
+      "image_alt": "Prakash Hinduja, Chairman Europe of Hinduja Group, at the Horasis Global Meeting in Cascais in April 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/hinduja-family/portrait.webp?v=b4322d196ce5",
+          "alt": "Prakash Hinduja, Chairman Europe of Hinduja Group, at the Horasis Global Meeting in Cascais in April 2019",
+          "title": "Prakash Hinduja at the Horasis Global Meeting, 2019",
+          "keywords": [
+            "Hinduja Family",
+            "Hinduja Family portrait",
+            "Hinduja Family RICHLIST profile",
+            "Diversified conglomerate, finance, automotive and energy portrait"
+          ]
+        }
+      ]
     },
     "hi/inder-jaisinghani-family.html": {
       "language": "hi",
@@ -2151,9 +2439,32 @@
         "Godrej Enterprises Group / Godrej & Boyce",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+      "image_alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+          "alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+          "title": "Jamshyd N. Godrej at the World Economic Forum on East Asia, 2008",
+          "keywords": [
+            "Jamshyd Godrej & Smita Godrej Crishna",
+            "Jamshyd Godrej & Smita Godrej Crishna portrait",
+            "Jamshyd Godrej & Smita Godrej Crishna RICHLIST profile",
+            "Consumer durables and diversified industrial businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+          "alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+          "title": "Jamshyd N. Godrej at the World Economic Forum on East Asia, 2008",
+          "keywords": [
+            "Jamshyd Godrej & Smita Godrej Crishna",
+            "Jamshyd Godrej & Smita Godrej Crishna portrait",
+            "Jamshyd Godrej & Smita Godrej Crishna RICHLIST profile",
+            "Consumer durables and diversified industrial businesses portrait"
+          ]
+        }
+      ]
     },
     "hi/jeff-bezos.html": {
       "language": "hi",
@@ -2173,11 +2484,22 @@
         "जेफ बेज़ोस की प्रोफ़ाइल",
         "Amazon"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
       "image_alt": "Jeff Bezos at a public event in October 2017",
       "page_images": [
         {
-          "src": "/assets/library/people/jeff-bezos/portrait.webp",
+          "src": "/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
+          "alt": "Jeff Bezos at a public event in October 2017",
+          "title": "Jeff Bezos at a public event in October 2017",
+          "keywords": [
+            "Jeff Bezos",
+            "Jeff Bezos portrait",
+            "Jeff Bezos RICHLIST profile",
+            "E-commerce, cloud computing and aerospace portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
           "alt": "Jeff Bezos at a public event in October 2017",
           "title": "Jeff Bezos at a public event in October 2017",
           "keywords": [
@@ -2229,11 +2551,11 @@
         "जेंसन हुआंग की प्रोफ़ाइल",
         "NVIDIA"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp?v=5d736a7dacd7",
       "image_alt": "Jensen Huang at GTC Japan in October 2016",
       "page_images": [
         {
-          "src": "/assets/library/people/jensen-huang/portrait.webp",
+          "src": "/assets/library/people/jensen-huang/portrait.webp?v=5d736a7dacd7",
           "alt": "Jensen Huang at GTC Japan in October 2016",
           "title": "Jensen Huang at GTC Japan 2016",
           "keywords": [
@@ -2263,9 +2585,21 @@
         "Walmart family interests",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jim-walton-family/portrait.webp?v=71dfe560c4b5",
+      "image_alt": "Jim Walton photographed at a Walmart Corporate event in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jim-walton-family/portrait.webp?v=71dfe560c4b5",
+          "alt": "Jim Walton photographed at a Walmart Corporate event in 2011",
+          "title": "Jim Walton portrait, 2011",
+          "keywords": [
+            "Jim Walton & family",
+            "Jim Walton & family portrait",
+            "Jim Walton & family RICHLIST profile",
+            "Retail, banking and family business holdings portrait"
+          ]
+        }
+      ]
     },
     "hi/john-mars.html": {
       "language": "hi",
@@ -2307,9 +2641,21 @@
         "Koch, Inc.",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/julia-koch-family/portrait.webp?v=8d90c7911762",
+      "image_alt": "Julia Koch in Vienna, Austria, in November 2023",
+      "page_images": [
+        {
+          "src": "/assets/library/people/julia-koch-family/portrait.webp?v=8d90c7911762",
+          "alt": "Julia Koch in Vienna, Austria, in November 2023",
+          "title": "Julia Koch in Vienna, November 2023",
+          "keywords": [
+            "Julia Koch & family",
+            "Julia Koch & family portrait",
+            "Julia Koch & family RICHLIST profile",
+            "Diversified industrials and investments portrait"
+          ]
+        }
+      ]
     },
     "hi/kapil-rahul-bhatia.html": {
       "language": "hi",
@@ -2351,9 +2697,21 @@
         "केन ग्रिफिन की प्रोफ़ाइल",
         "Citadel LLC; Citadel Securities"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/ken-griffin/portrait.webp?v=c7f9a8dcb14f",
+      "image_alt": "Portrait of Ken Griffin photographed by Paul Elledge in 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/ken-griffin/portrait.webp?v=c7f9a8dcb14f",
+          "alt": "Portrait of Ken Griffin photographed by Paul Elledge in 2017",
+          "title": "Ken Griffin portrait, 2017",
+          "keywords": [
+            "Ken Griffin",
+            "Ken Griffin portrait",
+            "Ken Griffin RICHLIST profile",
+            "Finance, hedge funds and market making portrait"
+          ]
+        }
+      ]
     },
     "hi/kiran-mazumdar-shaw.html": {
       "language": "hi",
@@ -2373,11 +2731,22 @@
         "किरण मजूमदार-शॉ की प्रोफ़ाइल",
         "Biocon and Syngene International"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
       "image_alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
       "page_images": [
         {
-          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp",
+          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
+          "alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
+          "title": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
+          "keywords": [
+            "Kiran Mazumdar-Shaw",
+            "Kiran Mazumdar-Shaw portrait",
+            "Kiran Mazumdar-Shaw RICHLIST profile",
+            "Biotechnology and biopharmaceuticals portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
           "alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
           "title": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
           "keywords": [
@@ -2407,9 +2776,21 @@
         "कृष्णा चिवुकुला की प्रोफ़ाइल",
         "Indo-MIM"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/krishna-chivukula/portrait.webp?v=e23cb8d13750",
+      "image_alt": "Dr. Krishna Chivukula speaking at the IIT Madras press conference for the Krishna Chivukula Block in August 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/krishna-chivukula/portrait.webp?v=e23cb8d13750",
+          "alt": "Dr. Krishna Chivukula speaking at the IIT Madras press conference for the Krishna Chivukula Block in August 2024",
+          "title": "Dr. Krishna Chivukula at IIT Madras, August 2024",
+          "keywords": [
+            "Krishna Chivukula",
+            "Krishna Chivukula portrait",
+            "Krishna Chivukula RICHLIST profile",
+            "Precision engineering and metal injection moulding portrait"
+          ]
+        }
+      ]
     },
     "hi/kumar-mangalam-birla.html": {
       "language": "hi",
@@ -2429,11 +2810,22 @@
         "कुमार मंगलम बिड़ला की प्रोफ़ाइल",
         "Aditya Birla Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
       "image_alt": "Kumar Mangalam Birla portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp",
+          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
+          "alt": "Kumar Mangalam Birla portrait",
+          "title": "Kumar Mangalam Birla portrait",
+          "keywords": [
+            "Kumar Mangalam Birla",
+            "Kumar Mangalam Birla portrait",
+            "Kumar Mangalam Birla RICHLIST profile",
+            "Metals, cement, chemicals, textiles and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
           "alt": "Kumar Mangalam Birla portrait",
           "title": "Kumar Mangalam Birla portrait",
           "keywords": [
@@ -2485,9 +2877,32 @@
         "कुशल पाल सिंह की प्रोफ़ाइल",
         "DLF Limited"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+      "image_alt": "Kushal Pal Singh photographed in November 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+          "alt": "Kushal Pal Singh photographed in November 2024",
+          "title": "Kushal Pal Singh portrait, November 2024",
+          "keywords": [
+            "Kushal Pal Singh",
+            "Kushal Pal Singh portrait",
+            "Kushal Pal Singh RICHLIST profile",
+            "Real estate portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+          "alt": "Kushal Pal Singh photographed in November 2024",
+          "title": "Kushal Pal Singh portrait, November 2024",
+          "keywords": [
+            "Kushal Pal Singh",
+            "Kushal Pal Singh portrait",
+            "Kushal Pal Singh RICHLIST profile",
+            "Real estate portrait"
+          ]
+        }
+      ]
     },
     "hi/lakshmi-mittal.html": {
       "language": "hi",
@@ -2507,11 +2922,22 @@
         "लक्ष्मी मित्तल की प्रोफ़ाइल",
         "ArcelorMittal"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
       "image_alt": "Lakshmi N. Mittal portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/lakshmi-mittal/portrait.webp",
+          "src": "/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
+          "alt": "Lakshmi N. Mittal portrait",
+          "title": "Lakshmi N. Mittal portrait",
+          "keywords": [
+            "Lakshmi N. Mittal",
+            "Lakshmi N. Mittal portrait",
+            "Lakshmi N. Mittal RICHLIST profile",
+            "Steel and mining portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
           "alt": "Lakshmi N. Mittal portrait",
           "title": "Lakshmi N. Mittal portrait",
           "keywords": [
@@ -2541,11 +2967,11 @@
         "लैरी एलिसन की प्रोफ़ाइल",
         "Oracle Corporation"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp?v=67281c651f6c",
       "image_alt": "Larry Ellison speaking at a public event in 2016",
       "page_images": [
         {
-          "src": "/assets/library/people/larry-ellison/portrait.webp",
+          "src": "/assets/library/people/larry-ellison/portrait.webp?v=67281c651f6c",
           "alt": "Larry Ellison speaking at a public event in 2016",
           "title": "Larry Ellison in 2016",
           "keywords": [
@@ -2575,11 +3001,22 @@
         "लैरी पेज की प्रोफ़ाइल",
         "Alphabet Inc."
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp?v=36429619936d",
       "image_alt": "Larry Page in a 2003 photograph",
       "page_images": [
         {
-          "src": "/assets/library/people/larry-page/portrait.webp",
+          "src": "/assets/library/people/larry-page/portrait.webp?v=36429619936d",
+          "alt": "Larry Page in a 2003 photograph",
+          "title": "Larry Page in a 2003 photograph",
+          "keywords": [
+            "Larry Page",
+            "Larry Page portrait",
+            "Larry Page RICHLIST profile",
+            "Internet search and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/larry-page/portrait.webp?v=36429619936d",
           "alt": "Larry Page in a 2003 photograph",
           "title": "Larry Page in a 2003 photograph",
           "keywords": [
@@ -2631,11 +3068,11 @@
         "ली का-शिंग की प्रोफ़ाइल",
         "CK Asset Holdings; CK Hutchison Holdings"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp?v=a80328439534",
       "image_alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
       "page_images": [
         {
-          "src": "/assets/library/people/li-ka-shing/portrait.webp",
+          "src": "/assets/library/people/li-ka-shing/portrait.webp?v=a80328439534",
           "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
           "title": "Li Ka-shing at Stanford EdTech 2010",
           "keywords": [
@@ -2731,9 +3168,32 @@
         "मा हुआतेंग की प्रोफ़ाइल",
         "Tencent Holdings"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+      "image_alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+          "alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+          "title": "Ma Huateng at a Tencent event, March 2019",
+          "keywords": [
+            "Ma Huateng",
+            "Ma Huateng portrait",
+            "Ma Huateng RICHLIST profile",
+            "Internet platforms, online gaming and digital services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+          "alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+          "title": "Ma Huateng at a Tencent event, March 2019",
+          "keywords": [
+            "Ma Huateng",
+            "Ma Huateng portrait",
+            "Ma Huateng RICHLIST profile",
+            "Internet platforms, online gaming and digital services portrait"
+          ]
+        }
+      ]
     },
     "hi/madhukar-parekh-family.html": {
       "language": "hi",
@@ -2819,11 +3279,22 @@
         "मार्क ज़करबर्ग की प्रोफ़ाइल",
         "Meta Platforms"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
       "image_alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
       "page_images": [
         {
-          "src": "/assets/library/people/mark-zuckerberg/portrait.webp",
+          "src": "/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
+          "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
+          "title": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
+          "keywords": [
+            "Mark Zuckerberg",
+            "Mark Zuckerberg portrait",
+            "Mark Zuckerberg RICHLIST profile",
+            "Social media and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
           "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
           "title": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
           "keywords": [
@@ -2853,11 +3324,11 @@
         "मासायोशी सोन की प्रोफ़ाइल",
         "SoftBank Group Corp."
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp?v=6f08f115e89e",
       "image_alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/masayoshi-son/portrait.webp",
+          "src": "/assets/library/people/masayoshi-son/portrait.webp?v=6f08f115e89e",
           "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
           "title": "Masayoshi Son at SoftBank Mobile Summit 2008",
           "keywords": [
@@ -2887,11 +3358,11 @@
         "माइकल ब्लूमबर्ग की प्रोफ़ाइल",
         "Bloomberg L.P.; Bloomberg Philanthropies"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait.webp?v=63d68187e8f6",
       "image_alt": "Michael Bloomberg at an event in September 2007",
       "page_images": [
         {
-          "src": "/assets/library/people/michael-bloomberg/portrait.webp",
+          "src": "/assets/library/people/michael-bloomberg/portrait.webp?v=63d68187e8f6",
           "alt": "Michael Bloomberg at an event in September 2007",
           "title": "Michael Bloomberg at a public event, September 2007",
           "keywords": [
@@ -2921,11 +3392,11 @@
         "माइकल डेल की प्रोफ़ाइल",
         "Dell Technologies"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp?v=7c5de4faae82",
       "image_alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
       "page_images": [
         {
-          "src": "/assets/library/people/michael-dell/portrait.webp",
+          "src": "/assets/library/people/michael-dell/portrait.webp?v=7c5de4faae82",
           "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
           "title": "Michael Dell at Oracle OpenWorld 2011",
           "keywords": [
@@ -2955,11 +3426,22 @@
         "मुकेश अंबानी की प्रोफ़ाइल",
         "Reliance Industries Limited"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
       "image_alt": "Portrait of Mukesh Ambani at the India Economic Summit",
       "page_images": [
         {
-          "src": "/assets/library/people/mukesh-ambani/portrait.webp",
+          "src": "/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
+          "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
+          "title": "Portrait of Mukesh Ambani at the India Economic Summit",
+          "keywords": [
+            "Mukesh Ambani",
+            "Mukesh Ambani portrait",
+            "Mukesh Ambani RICHLIST profile",
+            "Diversified conglomerate portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
           "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
           "title": "Portrait of Mukesh Ambani at the India Economic Summit",
           "keywords": [
@@ -3011,11 +3493,11 @@
         "एन. आर. नारायण मूर्ति की प्रोफ़ाइल",
         "Infosys"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait.webp?v=09905070373b",
       "image_alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
       "page_images": [
         {
-          "src": "/assets/library/people/narayana-murthy/portrait.webp",
+          "src": "/assets/library/people/narayana-murthy/portrait.webp?v=09905070373b",
           "alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
           "title": "N. R. Narayana Murthy in Ahmedabad, April 2015",
           "keywords": [
@@ -3067,9 +3549,32 @@
         "पंकज पटेल की प्रोफ़ाइल",
         "Zydus Lifesciences Limited"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+      "image_alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+          "alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+          "title": "Pankaj R. Patel receives the Industrial Research Award, 2017",
+          "keywords": [
+            "Pankaj Patel",
+            "Pankaj Patel portrait",
+            "Pankaj Patel RICHLIST profile",
+            "Pharmaceuticals and life sciences portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+          "alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+          "title": "Pankaj R. Patel receives the Industrial Research Award, 2017",
+          "keywords": [
+            "Pankaj Patel",
+            "Pankaj Patel portrait",
+            "Pankaj Patel RICHLIST profile",
+            "Pharmaceuticals and life sciences portrait"
+          ]
+        }
+      ]
     },
     "hi/radhakishan-damani-family.html": {
       "language": "hi",
@@ -3133,9 +3638,21 @@
         "Walmart family interests",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/rob-walton-family/portrait.webp?v=8b03b9f4d0a2",
+      "image_alt": "S. Robson Walton speaking at a Walmart shareholders meeting in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/rob-walton-family/portrait.webp?v=8b03b9f4d0a2",
+          "alt": "S. Robson Walton speaking at a Walmart shareholders meeting in 2011",
+          "title": "S. Robson Walton at Walmart shareholders meeting, 2011",
+          "keywords": [
+            "Rob Walton & family",
+            "Rob Walton & family portrait",
+            "Rob Walton & family RICHLIST profile",
+            "Retail and family business holdings portrait"
+          ]
+        }
+      ]
     },
     "hi/savitri-jindal.html": {
       "language": "hi",
@@ -3155,11 +3672,22 @@
         "सावित्री जिंदल की प्रोफ़ाइल",
         "JSW Group / O.P. Jindal Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
       "image_alt": "Portrait of Savitri Jindal in 2026",
       "page_images": [
         {
-          "src": "/assets/library/people/savitri-jindal/portrait.webp",
+          "src": "/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
+          "alt": "Portrait of Savitri Jindal in 2026",
+          "title": "Portrait of Savitri Jindal in 2026",
+          "keywords": [
+            "Savitri Jindal",
+            "Savitri Jindal portrait",
+            "Savitri Jindal RICHLIST profile",
+            "Steel, energy and industrial businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
           "alt": "Portrait of Savitri Jindal in 2026",
           "title": "Portrait of Savitri Jindal in 2026",
           "keywords": [
@@ -3189,11 +3717,22 @@
         "सर्गेई ब्रिन की प्रोफ़ाइल",
         "Alphabet Inc."
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
       "image_alt": "Sergey Brin at the 2008 BBC World Debate",
       "page_images": [
         {
-          "src": "/assets/library/people/sergey-brin/portrait.webp",
+          "src": "/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
+          "alt": "Sergey Brin at the 2008 BBC World Debate",
+          "title": "Sergey Brin at the 2008 BBC World Debate",
+          "keywords": [
+            "Sergey Brin",
+            "Sergey Brin portrait",
+            "Sergey Brin RICHLIST profile",
+            "Internet search and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
           "alt": "Sergey Brin at the 2008 BBC World Debate",
           "title": "Sergey Brin at the 2008 BBC World Debate",
           "keywords": [
@@ -3245,11 +3784,22 @@
         "शिव नाडर की प्रोफ़ाइल",
         "HCL Group and Shiv Nadar Foundation"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
       "image_alt": "Shiv Nadar portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/shiv-nadar/portrait.webp",
+          "src": "/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
+          "alt": "Shiv Nadar portrait",
+          "title": "Shiv Nadar portrait",
+          "keywords": [
+            "Shiv Nadar",
+            "Shiv Nadar portrait",
+            "Shiv Nadar RICHLIST profile",
+            "Information technology and software services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
           "alt": "Shiv Nadar portrait",
           "title": "Shiv Nadar portrait",
           "keywords": [
@@ -3279,9 +3829,21 @@
         "स्टीफन श्वार्ज़मैन की प्रोफ़ाइल",
         "Blackstone"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/stephen-schwarzman/portrait.webp?v=0df2edd4cda5",
+      "image_alt": "Stephen Schwarzman at a meeting at Magdalen College, Oxford, in March 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/stephen-schwarzman/portrait.webp?v=0df2edd4cda5",
+          "alt": "Stephen Schwarzman at a meeting at Magdalen College, Oxford, in March 2024",
+          "title": "Stephen Schwarzman at Magdalen College, Oxford, March 2024",
+          "keywords": [
+            "Stephen Schwarzman",
+            "Stephen Schwarzman portrait",
+            "Stephen Schwarzman RICHLIST profile",
+            "Private equity and alternative investments portrait"
+          ]
+        }
+      ]
     },
     "hi/steve-ballmer.html": {
       "language": "hi",
@@ -3301,11 +3863,11 @@
         "स्टीव बाल्मर की प्रोफ़ाइल",
         "LA Clippers; Microsoft"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp?v=a9e309b52e9a",
       "image_alt": "Steve Ballmer in a public portrait in April 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/steve-ballmer/portrait.webp",
+          "src": "/assets/library/people/steve-ballmer/portrait.webp?v=a9e309b52e9a",
           "alt": "Steve Ballmer in a public portrait in April 2008",
           "title": "Steve Ballmer in 2008",
           "keywords": [
@@ -3379,9 +3941,21 @@
         "Torrent Group",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sudhir-samir-mehta/portrait.webp?v=d3c14d0844c0",
+      "image_alt": "Sudhir Uttamlal Mehta, one of the brothers covered by the joint Sudhir & Samir Mehta profile",
+      "page_images": [
+        {
+          "src": "/assets/library/people/sudhir-samir-mehta/portrait.webp?v=d3c14d0844c0",
+          "alt": "Sudhir Uttamlal Mehta, one of the brothers covered by the joint Sudhir & Samir Mehta profile",
+          "title": "Sudhir U. Mehta portrait",
+          "keywords": [
+            "Sudhir & Samir Mehta",
+            "Sudhir & Samir Mehta portrait",
+            "Sudhir & Samir Mehta RICHLIST profile",
+            "Pharmaceuticals and power portrait"
+          ]
+        }
+      ]
     },
     "hi/sunil-bansal.html": {
       "language": "hi",
@@ -3423,11 +3997,22 @@
         "सुनील भारती मित्तल की प्रोफ़ाइल",
         "Bharti Enterprises"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
       "image_alt": "Sunil Bharti Mittal at a public event",
       "page_images": [
         {
-          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp",
+          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
+          "alt": "Sunil Bharti Mittal at a public event",
+          "title": "Sunil Bharti Mittal at a public event",
+          "keywords": [
+            "Sunil Bharti Mittal",
+            "Sunil Bharti Mittal portrait",
+            "Sunil Bharti Mittal RICHLIST profile",
+            "Telecommunications and digital infrastructure portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
           "alt": "Sunil Bharti Mittal at a public event",
           "title": "Sunil Bharti Mittal at a public event",
           "keywords": [
@@ -3479,9 +4064,21 @@
         "Fast Retailing Co., Ltd.",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/tadashi-yanai-family/portrait.webp?v=04fc96ae9721",
+      "image_alt": "Tadashi Yanai, Chairman and CEO of UNIQLO, at a meeting in Japan in May 2022",
+      "page_images": [
+        {
+          "src": "/assets/library/people/tadashi-yanai-family/portrait.webp?v=04fc96ae9721",
+          "alt": "Tadashi Yanai, Chairman and CEO of UNIQLO, at a meeting in Japan in May 2022",
+          "title": "Tadashi Yanai at a meeting in Japan, May 2022",
+          "keywords": [
+            "Tadashi Yanai & family",
+            "Tadashi Yanai & family portrait",
+            "Tadashi Yanai & family RICHLIST profile",
+            "Fashion retail and apparel portrait"
+          ]
+        }
+      ]
     },
     "hi/technical-analysis.html": {
       "language": "hi",
@@ -3523,9 +4120,32 @@
         "HCA Healthcare",
         "उम्र और सार्वजनिक जानकारी"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+      "image_alt": "Thomas F. Frist Jr. in May 2010",
+      "page_images": [
+        {
+          "src": "/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+          "alt": "Thomas F. Frist Jr. in May 2010",
+          "title": "Thomas F. Frist Jr. portrait, May 2010",
+          "keywords": [
+            "Thomas Frist, Jr. & family",
+            "Thomas Frist, Jr. & family portrait",
+            "Thomas Frist, Jr. & family RICHLIST profile",
+            "Healthcare services and hospitals portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+          "alt": "Thomas F. Frist Jr. in May 2010",
+          "title": "Thomas F. Frist Jr. portrait, May 2010",
+          "keywords": [
+            "Thomas Frist, Jr. & family",
+            "Thomas Frist, Jr. & family portrait",
+            "Thomas Frist, Jr. & family RICHLIST profile",
+            "Healthcare services and hospitals portrait"
+          ]
+        }
+      ]
     },
     "hi/thomas-peterffy.html": {
       "language": "hi",
@@ -3589,9 +4209,32 @@
         "उदय कोटक की प्रोफ़ाइल",
         "Kotak Mahindra Bank / Kotak Mahindra Group"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+      "image_alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+          "alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+          "title": "Uday Kotak at a public meeting, 2016",
+          "keywords": [
+            "Uday Kotak",
+            "Uday Kotak portrait",
+            "Uday Kotak RICHLIST profile",
+            "Banking and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+          "alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+          "title": "Uday Kotak at a public meeting, 2016",
+          "keywords": [
+            "Uday Kotak",
+            "Uday Kotak portrait",
+            "Uday Kotak RICHLIST profile",
+            "Banking and financial services portrait"
+          ]
+        }
+      ]
     },
     "hi/vikram-lal-family.html": {
       "language": "hi",
@@ -3699,9 +4342,21 @@
         "झांग यिमिंग की प्रोफ़ाइल",
         "ByteDance"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/zhang-yiming/portrait.webp?v=46753609aa06",
+      "image_alt": "Zhang Yiming at a meeting with Brazil's Ministry of Science, Technology and Innovation in 2025",
+      "page_images": [
+        {
+          "src": "/assets/library/people/zhang-yiming/portrait.webp?v=46753609aa06",
+          "alt": "Zhang Yiming at a meeting with Brazil's Ministry of Science, Technology and Innovation in 2025",
+          "title": "Zhang Yiming at a 2025 government meeting in Brasília",
+          "keywords": [
+            "Zhang Yiming",
+            "Zhang Yiming portrait",
+            "Zhang Yiming RICHLIST profile",
+            "Technology, social media and digital platforms portrait"
+          ]
+        }
+      ]
     },
     "hi/zhong-shanshan.html": {
       "language": "hi",
@@ -3743,9 +4398,21 @@
         "Hinduja Group",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/hinduja-family/portrait.webp?v=b4322d196ce5",
+      "image_alt": "Prakash Hinduja, Chairman Europe of Hinduja Group, at the Horasis Global Meeting in Cascais in April 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/hinduja-family/portrait.webp?v=b4322d196ce5",
+          "alt": "Prakash Hinduja, Chairman Europe of Hinduja Group, at the Horasis Global Meeting in Cascais in April 2019",
+          "title": "Prakash Hinduja at the Horasis Global Meeting, 2019",
+          "keywords": [
+            "Hinduja Family",
+            "Hinduja Family portrait",
+            "Hinduja Family RICHLIST profile",
+            "Diversified conglomerate, finance, automotive and energy portrait"
+          ]
+        }
+      ]
     },
     "inder-jaisinghani-family.html": {
       "language": "en",
@@ -4008,9 +4675,32 @@
         "Godrej Enterprises Group / Godrej & Boyce",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+      "image_alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+          "alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+          "title": "Jamshyd N. Godrej at the World Economic Forum on East Asia, 2008",
+          "keywords": [
+            "Jamshyd Godrej & Smita Godrej Crishna",
+            "Jamshyd Godrej & Smita Godrej Crishna portrait",
+            "Jamshyd Godrej & Smita Godrej Crishna RICHLIST profile",
+            "Consumer durables and diversified industrial businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait.webp?v=a62d133e4b86",
+          "alt": "Jamshyd N. Godrej, Chairman and Managing Director of Godrej & Boyce, during the World Economic Forum on East Asia in Kuala Lumpur in June 2008",
+          "title": "Jamshyd N. Godrej at the World Economic Forum on East Asia, 2008",
+          "keywords": [
+            "Jamshyd Godrej & Smita Godrej Crishna",
+            "Jamshyd Godrej & Smita Godrej Crishna portrait",
+            "Jamshyd Godrej & Smita Godrej Crishna RICHLIST profile",
+            "Consumer durables and diversified industrial businesses portrait"
+          ]
+        }
+      ]
     },
     "jeff-bezos.html": {
       "language": "en",
@@ -4030,11 +4720,22 @@
         "Amazon",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
       "image_alt": "Jeff Bezos at a public event in October 2017",
       "page_images": [
         {
-          "src": "/assets/library/people/jeff-bezos/portrait.webp",
+          "src": "/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
+          "alt": "Jeff Bezos at a public event in October 2017",
+          "title": "Jeff Bezos at a public event in October 2017",
+          "keywords": [
+            "Jeff Bezos",
+            "Jeff Bezos portrait",
+            "Jeff Bezos RICHLIST profile",
+            "E-commerce, cloud computing and aerospace portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/jeff-bezos/portrait.webp?v=550fb9acd31e",
           "alt": "Jeff Bezos at a public event in October 2017",
           "title": "Jeff Bezos at a public event in October 2017",
           "keywords": [
@@ -4086,11 +4787,11 @@
         "NVIDIA",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait.webp?v=5d736a7dacd7",
       "image_alt": "Jensen Huang at GTC Japan in October 2016",
       "page_images": [
         {
-          "src": "/assets/library/people/jensen-huang/portrait.webp",
+          "src": "/assets/library/people/jensen-huang/portrait.webp?v=5d736a7dacd7",
           "alt": "Jensen Huang at GTC Japan in October 2016",
           "title": "Jensen Huang at GTC Japan 2016",
           "keywords": [
@@ -4120,9 +4821,21 @@
         "Walmart family interests",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/jim-walton-family/portrait.webp?v=71dfe560c4b5",
+      "image_alt": "Jim Walton photographed at a Walmart Corporate event in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/jim-walton-family/portrait.webp?v=71dfe560c4b5",
+          "alt": "Jim Walton photographed at a Walmart Corporate event in 2011",
+          "title": "Jim Walton portrait, 2011",
+          "keywords": [
+            "Jim Walton & family",
+            "Jim Walton & family portrait",
+            "Jim Walton & family RICHLIST profile",
+            "Retail, banking and family business holdings portrait"
+          ]
+        }
+      ]
     },
     "john-mars.html": {
       "language": "en",
@@ -4164,9 +4877,21 @@
         "Koch, Inc.",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/julia-koch-family/portrait.webp?v=8d90c7911762",
+      "image_alt": "Julia Koch in Vienna, Austria, in November 2023",
+      "page_images": [
+        {
+          "src": "/assets/library/people/julia-koch-family/portrait.webp?v=8d90c7911762",
+          "alt": "Julia Koch in Vienna, Austria, in November 2023",
+          "title": "Julia Koch in Vienna, November 2023",
+          "keywords": [
+            "Julia Koch & family",
+            "Julia Koch & family portrait",
+            "Julia Koch & family RICHLIST profile",
+            "Diversified industrials and investments portrait"
+          ]
+        }
+      ]
     },
     "kapil-rahul-bhatia.html": {
       "language": "en",
@@ -4208,9 +4933,21 @@
         "Citadel LLC; Citadel Securities",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/ken-griffin/portrait.webp?v=c7f9a8dcb14f",
+      "image_alt": "Portrait of Ken Griffin photographed by Paul Elledge in 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/ken-griffin/portrait.webp?v=c7f9a8dcb14f",
+          "alt": "Portrait of Ken Griffin photographed by Paul Elledge in 2017",
+          "title": "Ken Griffin portrait, 2017",
+          "keywords": [
+            "Ken Griffin",
+            "Ken Griffin portrait",
+            "Ken Griffin RICHLIST profile",
+            "Finance, hedge funds and market making portrait"
+          ]
+        }
+      ]
     },
     "kiran-mazumdar-shaw.html": {
       "language": "en",
@@ -4230,11 +4967,22 @@
         "Biocon and Syngene International",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
       "image_alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
       "page_images": [
         {
-          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp",
+          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
+          "alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
+          "title": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
+          "keywords": [
+            "Kiran Mazumdar-Shaw",
+            "Kiran Mazumdar-Shaw portrait",
+            "Kiran Mazumdar-Shaw RICHLIST profile",
+            "Biotechnology and biopharmaceuticals portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kiran-mazumdar-shaw/portrait.webp?v=9ac46e60a020",
           "alt": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
           "title": "Kiran Mazumdar-Shaw at the St. Gallen Symposium",
           "keywords": [
@@ -4264,9 +5012,21 @@
         "Indo-MIM",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/krishna-chivukula/portrait.webp?v=e23cb8d13750",
+      "image_alt": "Dr. Krishna Chivukula speaking at the IIT Madras press conference for the Krishna Chivukula Block in August 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/krishna-chivukula/portrait.webp?v=e23cb8d13750",
+          "alt": "Dr. Krishna Chivukula speaking at the IIT Madras press conference for the Krishna Chivukula Block in August 2024",
+          "title": "Dr. Krishna Chivukula at IIT Madras, August 2024",
+          "keywords": [
+            "Krishna Chivukula",
+            "Krishna Chivukula portrait",
+            "Krishna Chivukula RICHLIST profile",
+            "Precision engineering and metal injection moulding portrait"
+          ]
+        }
+      ]
     },
     "kumar-mangalam-birla.html": {
       "language": "en",
@@ -4286,11 +5046,22 @@
         "Aditya Birla Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
       "image_alt": "Kumar Mangalam Birla portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp",
+          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
+          "alt": "Kumar Mangalam Birla portrait",
+          "title": "Kumar Mangalam Birla portrait",
+          "keywords": [
+            "Kumar Mangalam Birla",
+            "Kumar Mangalam Birla portrait",
+            "Kumar Mangalam Birla RICHLIST profile",
+            "Metals, cement, chemicals, textiles and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kumar-mangalam-birla/portrait.webp?v=9060c2520f0d",
           "alt": "Kumar Mangalam Birla portrait",
           "title": "Kumar Mangalam Birla portrait",
           "keywords": [
@@ -4342,9 +5113,32 @@
         "DLF Limited",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+      "image_alt": "Kushal Pal Singh photographed in November 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+          "alt": "Kushal Pal Singh photographed in November 2024",
+          "title": "Kushal Pal Singh portrait, November 2024",
+          "keywords": [
+            "Kushal Pal Singh",
+            "Kushal Pal Singh portrait",
+            "Kushal Pal Singh RICHLIST profile",
+            "Real estate portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/kushal-pal-singh/portrait.webp?v=39f09ff4326d",
+          "alt": "Kushal Pal Singh photographed in November 2024",
+          "title": "Kushal Pal Singh portrait, November 2024",
+          "keywords": [
+            "Kushal Pal Singh",
+            "Kushal Pal Singh portrait",
+            "Kushal Pal Singh RICHLIST profile",
+            "Real estate portrait"
+          ]
+        }
+      ]
     },
     "lakshmi-mittal.html": {
       "language": "en",
@@ -4364,11 +5158,22 @@
         "ArcelorMittal",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
       "image_alt": "Lakshmi N. Mittal portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/lakshmi-mittal/portrait.webp",
+          "src": "/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
+          "alt": "Lakshmi N. Mittal portrait",
+          "title": "Lakshmi N. Mittal portrait",
+          "keywords": [
+            "Lakshmi N. Mittal",
+            "Lakshmi N. Mittal portrait",
+            "Lakshmi N. Mittal RICHLIST profile",
+            "Steel and mining portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/lakshmi-mittal/portrait.webp?v=984bf38b850b",
           "alt": "Lakshmi N. Mittal portrait",
           "title": "Lakshmi N. Mittal portrait",
           "keywords": [
@@ -4398,11 +5203,11 @@
         "Oracle Corporation",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait.webp?v=67281c651f6c",
       "image_alt": "Larry Ellison speaking at a public event in 2016",
       "page_images": [
         {
-          "src": "/assets/library/people/larry-ellison/portrait.webp",
+          "src": "/assets/library/people/larry-ellison/portrait.webp?v=67281c651f6c",
           "alt": "Larry Ellison speaking at a public event in 2016",
           "title": "Larry Ellison in 2016",
           "keywords": [
@@ -4432,11 +5237,22 @@
         "Alphabet Inc.",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/larry-page/portrait.webp?v=36429619936d",
       "image_alt": "Larry Page in a 2003 photograph",
       "page_images": [
         {
-          "src": "/assets/library/people/larry-page/portrait.webp",
+          "src": "/assets/library/people/larry-page/portrait.webp?v=36429619936d",
+          "alt": "Larry Page in a 2003 photograph",
+          "title": "Larry Page in a 2003 photograph",
+          "keywords": [
+            "Larry Page",
+            "Larry Page portrait",
+            "Larry Page RICHLIST profile",
+            "Internet search and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/larry-page/portrait.webp?v=36429619936d",
           "alt": "Larry Page in a 2003 photograph",
           "title": "Larry Page in a 2003 photograph",
           "keywords": [
@@ -4488,11 +5304,11 @@
         "CK Asset Holdings; CK Hutchison Holdings",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait.webp?v=a80328439534",
       "image_alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
       "page_images": [
         {
-          "src": "/assets/library/people/li-ka-shing/portrait.webp",
+          "src": "/assets/library/people/li-ka-shing/portrait.webp?v=a80328439534",
           "alt": "Li Ka-shing in a 2010 Stanford University School of Medicine EdTech event",
           "title": "Li Ka-shing at Stanford EdTech 2010",
           "keywords": [
@@ -4588,9 +5404,32 @@
         "Tencent Holdings",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+      "image_alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+      "page_images": [
+        {
+          "src": "/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+          "alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+          "title": "Ma Huateng at a Tencent event, March 2019",
+          "keywords": [
+            "Ma Huateng",
+            "Ma Huateng portrait",
+            "Ma Huateng RICHLIST profile",
+            "Internet platforms, online gaming and digital services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/ma-huateng/portrait.webp?v=af878143cf49",
+          "alt": "Ma Huateng, also known as Pony Ma, at a Tencent event in March 2019",
+          "title": "Ma Huateng at a Tencent event, March 2019",
+          "keywords": [
+            "Ma Huateng",
+            "Ma Huateng portrait",
+            "Ma Huateng RICHLIST profile",
+            "Internet platforms, online gaming and digital services portrait"
+          ]
+        }
+      ]
     },
     "madhukar-parekh-family.html": {
       "language": "en",
@@ -4676,11 +5515,22 @@
         "Meta Platforms",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
       "image_alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
       "page_images": [
         {
-          "src": "/assets/library/people/mark-zuckerberg/portrait.webp",
+          "src": "/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
+          "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
+          "title": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
+          "keywords": [
+            "Mark Zuckerberg",
+            "Mark Zuckerberg portrait",
+            "Mark Zuckerberg RICHLIST profile",
+            "Social media and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/mark-zuckerberg/portrait.webp?v=737fb3b3877b",
           "alt": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
           "title": "Mark Zuckerberg in a 2025 portrait supplied by Meta",
           "keywords": [
@@ -4710,11 +5560,11 @@
         "SoftBank Group Corp.",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait.webp?v=6f08f115e89e",
       "image_alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/masayoshi-son/portrait.webp",
+          "src": "/assets/library/people/masayoshi-son/portrait.webp?v=6f08f115e89e",
           "alt": "Masayoshi Son speaking at the SoftBank Mobile Summit in 2008",
           "title": "Masayoshi Son at SoftBank Mobile Summit 2008",
           "keywords": [
@@ -4788,11 +5638,11 @@
         "Bloomberg L.P.; Bloomberg Philanthropies",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait.webp?v=63d68187e8f6",
       "image_alt": "Michael Bloomberg at an event in September 2007",
       "page_images": [
         {
-          "src": "/assets/library/people/michael-bloomberg/portrait.webp",
+          "src": "/assets/library/people/michael-bloomberg/portrait.webp?v=63d68187e8f6",
           "alt": "Michael Bloomberg at an event in September 2007",
           "title": "Michael Bloomberg at a public event, September 2007",
           "keywords": [
@@ -4822,11 +5672,11 @@
         "Dell Technologies",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait.webp?v=7c5de4faae82",
       "image_alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
       "page_images": [
         {
-          "src": "/assets/library/people/michael-dell/portrait.webp",
+          "src": "/assets/library/people/michael-dell/portrait.webp?v=7c5de4faae82",
           "alt": "Michael Dell speaking at Oracle OpenWorld in 2011",
           "title": "Michael Dell at Oracle OpenWorld 2011",
           "keywords": [
@@ -4856,11 +5706,22 @@
         "Reliance Industries Limited",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
       "image_alt": "Portrait of Mukesh Ambani at the India Economic Summit",
       "page_images": [
         {
-          "src": "/assets/library/people/mukesh-ambani/portrait.webp",
+          "src": "/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
+          "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
+          "title": "Portrait of Mukesh Ambani at the India Economic Summit",
+          "keywords": [
+            "Mukesh Ambani",
+            "Mukesh Ambani portrait",
+            "Mukesh Ambani RICHLIST profile",
+            "Diversified conglomerate portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/mukesh-ambani/portrait.webp?v=18e9bd8aa0e2",
           "alt": "Portrait of Mukesh Ambani at the India Economic Summit",
           "title": "Portrait of Mukesh Ambani at the India Economic Summit",
           "keywords": [
@@ -4934,11 +5795,11 @@
         "Infosys",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait.webp?v=09905070373b",
       "image_alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
       "page_images": [
         {
-          "src": "/assets/library/people/narayana-murthy/portrait.webp",
+          "src": "/assets/library/people/narayana-murthy/portrait.webp?v=09905070373b",
           "alt": "N. R. Narayana Murthy in Ahmedabad in April 2015",
           "title": "N. R. Narayana Murthy in Ahmedabad, April 2015",
           "keywords": [
@@ -4990,9 +5851,32 @@
         "Zydus Lifesciences Limited",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+      "image_alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+      "page_images": [
+        {
+          "src": "/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+          "alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+          "title": "Pankaj R. Patel receives the Industrial Research Award, 2017",
+          "keywords": [
+            "Pankaj Patel",
+            "Pankaj Patel portrait",
+            "Pankaj Patel RICHLIST profile",
+            "Pharmaceuticals and life sciences portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/pankaj-patel/portrait.webp?v=e3e59cc0f211",
+          "alt": "Dr. Pankaj R. Patel receiving the Industrial Research Award from Union Minister Suresh Prabhakar Prabhu in Mumbai in March 2017",
+          "title": "Pankaj R. Patel receives the Industrial Research Award, 2017",
+          "keywords": [
+            "Pankaj Patel",
+            "Pankaj Patel portrait",
+            "Pankaj Patel RICHLIST profile",
+            "Pharmaceuticals and life sciences portrait"
+          ]
+        }
+      ]
     },
     "premium.html": {
       "language": "en",
@@ -5144,9 +6028,21 @@
         "Walmart family interests",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/rob-walton-family/portrait.webp?v=8b03b9f4d0a2",
+      "image_alt": "S. Robson Walton speaking at a Walmart shareholders meeting in 2011",
+      "page_images": [
+        {
+          "src": "/assets/library/people/rob-walton-family/portrait.webp?v=8b03b9f4d0a2",
+          "alt": "S. Robson Walton speaking at a Walmart shareholders meeting in 2011",
+          "title": "S. Robson Walton at Walmart shareholders meeting, 2011",
+          "keywords": [
+            "Rob Walton & family",
+            "Rob Walton & family portrait",
+            "Rob Walton & family RICHLIST profile",
+            "Retail and family business holdings portrait"
+          ]
+        }
+      ]
     },
     "savitri-jindal.html": {
       "language": "en",
@@ -5166,11 +6062,22 @@
         "JSW Group / O.P. Jindal Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
       "image_alt": "Portrait of Savitri Jindal in 2026",
       "page_images": [
         {
-          "src": "/assets/library/people/savitri-jindal/portrait.webp",
+          "src": "/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
+          "alt": "Portrait of Savitri Jindal in 2026",
+          "title": "Portrait of Savitri Jindal in 2026",
+          "keywords": [
+            "Savitri Jindal",
+            "Savitri Jindal portrait",
+            "Savitri Jindal RICHLIST profile",
+            "Steel, energy and industrial businesses portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/savitri-jindal/portrait.webp?v=a7b9af30dd2a",
           "alt": "Portrait of Savitri Jindal in 2026",
           "title": "Portrait of Savitri Jindal in 2026",
           "keywords": [
@@ -5200,11 +6107,22 @@
         "Alphabet Inc.",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
       "image_alt": "Sergey Brin at the 2008 BBC World Debate",
       "page_images": [
         {
-          "src": "/assets/library/people/sergey-brin/portrait.webp",
+          "src": "/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
+          "alt": "Sergey Brin at the 2008 BBC World Debate",
+          "title": "Sergey Brin at the 2008 BBC World Debate",
+          "keywords": [
+            "Sergey Brin",
+            "Sergey Brin portrait",
+            "Sergey Brin RICHLIST profile",
+            "Internet search and technology portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/sergey-brin/portrait.webp?v=6ca7c349498d",
           "alt": "Sergey Brin at the 2008 BBC World Debate",
           "title": "Sergey Brin at the 2008 BBC World Debate",
           "keywords": [
@@ -5256,11 +6174,22 @@
         "HCL Group and Shiv Nadar Foundation",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
       "image_alt": "Shiv Nadar portrait",
       "page_images": [
         {
-          "src": "/assets/library/people/shiv-nadar/portrait.webp",
+          "src": "/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
+          "alt": "Shiv Nadar portrait",
+          "title": "Shiv Nadar portrait",
+          "keywords": [
+            "Shiv Nadar",
+            "Shiv Nadar portrait",
+            "Shiv Nadar RICHLIST profile",
+            "Information technology and software services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/shiv-nadar/portrait.webp?v=7e1f3d9e4d51",
           "alt": "Shiv Nadar portrait",
           "title": "Shiv Nadar portrait",
           "keywords": [
@@ -5290,9 +6219,21 @@
         "Blackstone",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/stephen-schwarzman/portrait.webp?v=0df2edd4cda5",
+      "image_alt": "Stephen Schwarzman at a meeting at Magdalen College, Oxford, in March 2024",
+      "page_images": [
+        {
+          "src": "/assets/library/people/stephen-schwarzman/portrait.webp?v=0df2edd4cda5",
+          "alt": "Stephen Schwarzman at a meeting at Magdalen College, Oxford, in March 2024",
+          "title": "Stephen Schwarzman at Magdalen College, Oxford, March 2024",
+          "keywords": [
+            "Stephen Schwarzman",
+            "Stephen Schwarzman portrait",
+            "Stephen Schwarzman RICHLIST profile",
+            "Private equity and alternative investments portrait"
+          ]
+        }
+      ]
     },
     "steve-ballmer.html": {
       "language": "en",
@@ -5312,11 +6253,11 @@
         "LA Clippers; Microsoft",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait.webp?v=a9e309b52e9a",
       "image_alt": "Steve Ballmer in a public portrait in April 2008",
       "page_images": [
         {
-          "src": "/assets/library/people/steve-ballmer/portrait.webp",
+          "src": "/assets/library/people/steve-ballmer/portrait.webp?v=a9e309b52e9a",
           "alt": "Steve Ballmer in a public portrait in April 2008",
           "title": "Steve Ballmer in 2008",
           "keywords": [
@@ -5390,9 +6331,21 @@
         "Torrent Group",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sudhir-samir-mehta/portrait.webp?v=d3c14d0844c0",
+      "image_alt": "Sudhir Uttamlal Mehta, one of the brothers covered by the joint Sudhir & Samir Mehta profile",
+      "page_images": [
+        {
+          "src": "/assets/library/people/sudhir-samir-mehta/portrait.webp?v=d3c14d0844c0",
+          "alt": "Sudhir Uttamlal Mehta, one of the brothers covered by the joint Sudhir & Samir Mehta profile",
+          "title": "Sudhir U. Mehta portrait",
+          "keywords": [
+            "Sudhir & Samir Mehta",
+            "Sudhir & Samir Mehta portrait",
+            "Sudhir & Samir Mehta RICHLIST profile",
+            "Pharmaceuticals and power portrait"
+          ]
+        }
+      ]
     },
     "sunil-bansal.html": {
       "language": "en",
@@ -5434,11 +6387,22 @@
         "Bharti Enterprises",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp",
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
       "image_alt": "Sunil Bharti Mittal at a public event",
       "page_images": [
         {
-          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp",
+          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
+          "alt": "Sunil Bharti Mittal at a public event",
+          "title": "Sunil Bharti Mittal at a public event",
+          "keywords": [
+            "Sunil Bharti Mittal",
+            "Sunil Bharti Mittal portrait",
+            "Sunil Bharti Mittal RICHLIST profile",
+            "Telecommunications and digital infrastructure portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/sunil-bharti-mittal/portrait.webp?v=31762b7f35d2",
           "alt": "Sunil Bharti Mittal at a public event",
           "title": "Sunil Bharti Mittal at a public event",
           "keywords": [
@@ -5490,9 +6454,21 @@
         "Fast Retailing Co., Ltd.",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/tadashi-yanai-family/portrait.webp?v=04fc96ae9721",
+      "image_alt": "Tadashi Yanai, Chairman and CEO of UNIQLO, at a meeting in Japan in May 2022",
+      "page_images": [
+        {
+          "src": "/assets/library/people/tadashi-yanai-family/portrait.webp?v=04fc96ae9721",
+          "alt": "Tadashi Yanai, Chairman and CEO of UNIQLO, at a meeting in Japan in May 2022",
+          "title": "Tadashi Yanai at a meeting in Japan, May 2022",
+          "keywords": [
+            "Tadashi Yanai & family",
+            "Tadashi Yanai & family portrait",
+            "Tadashi Yanai & family RICHLIST profile",
+            "Fashion retail and apparel portrait"
+          ]
+        }
+      ]
     },
     "technical-analysis.html": {
       "language": "en",
@@ -5556,9 +6532,32 @@
         "HCA Healthcare",
         "age and public information"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+      "image_alt": "Thomas F. Frist Jr. in May 2010",
+      "page_images": [
+        {
+          "src": "/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+          "alt": "Thomas F. Frist Jr. in May 2010",
+          "title": "Thomas F. Frist Jr. portrait, May 2010",
+          "keywords": [
+            "Thomas Frist, Jr. & family",
+            "Thomas Frist, Jr. & family portrait",
+            "Thomas Frist, Jr. & family RICHLIST profile",
+            "Healthcare services and hospitals portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/thomas-frist-jr-family/portrait.webp?v=33c14b9bfdb4",
+          "alt": "Thomas F. Frist Jr. in May 2010",
+          "title": "Thomas F. Frist Jr. portrait, May 2010",
+          "keywords": [
+            "Thomas Frist, Jr. & family",
+            "Thomas Frist, Jr. & family portrait",
+            "Thomas Frist, Jr. & family RICHLIST profile",
+            "Healthcare services and hospitals portrait"
+          ]
+        }
+      ]
     },
     "thomas-peterffy.html": {
       "language": "en",
@@ -5622,9 +6621,32 @@
         "Kotak Mahindra Bank / Kotak Mahindra Group",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+      "image_alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+      "page_images": [
+        {
+          "src": "/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+          "alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+          "title": "Uday Kotak at a public meeting, 2016",
+          "keywords": [
+            "Uday Kotak",
+            "Uday Kotak portrait",
+            "Uday Kotak RICHLIST profile",
+            "Banking and financial services portrait"
+          ]
+        },
+        {
+          "src": "/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
+          "alt": "Uday Kotak at a public meeting in New Delhi in November 2016",
+          "title": "Uday Kotak at a public meeting, 2016",
+          "keywords": [
+            "Uday Kotak",
+            "Uday Kotak portrait",
+            "Uday Kotak RICHLIST profile",
+            "Banking and financial services portrait"
+          ]
+        }
+      ]
     },
     "vikram-lal-family.html": {
       "language": "en",
@@ -5732,9 +6754,21 @@
         "ByteDance",
         "dated wealth estimate"
       ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
+      "open_graph_image": "https://richlist.pages.dev/assets/library/people/zhang-yiming/portrait.webp?v=46753609aa06",
+      "image_alt": "Zhang Yiming at a meeting with Brazil's Ministry of Science, Technology and Innovation in 2025",
+      "page_images": [
+        {
+          "src": "/assets/library/people/zhang-yiming/portrait.webp?v=46753609aa06",
+          "alt": "Zhang Yiming at a meeting with Brazil's Ministry of Science, Technology and Innovation in 2025",
+          "title": "Zhang Yiming at a 2025 government meeting in Brasília",
+          "keywords": [
+            "Zhang Yiming",
+            "Zhang Yiming portrait",
+            "Zhang Yiming RICHLIST profile",
+            "Technology, social media and digital platforms portrait"
+          ]
+        }
+      ]
     },
     "zhong-shanshan.html": {
       "language": "en",
