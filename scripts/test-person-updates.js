@@ -96,7 +96,7 @@ const preferencesApi = fs.readFileSync(path.join(root, "functions/api/follows/pr
 const updatesApi = fs.readFileSync(path.join(root, "functions/api/person-updates/[slug].js"), "utf8");
 const pushClient = fs.readFileSync(path.join(root, "assets/push-client.js"), "utf8");
 const newsCacheMigration = fs.readFileSync(path.join(root, "migrations/0008_person_news_cache.sql"), "utf8");
-assert.ok(profileLoader.includes('import("/assets/person-updates.js")'));
+assert.ok(/import\("\/assets\/person-updates\.js(?:\?[^"]*)?"\)/.test(profileLoader));
 assert.ok(ui.includes("Latest News") && ui.includes("Upcoming Events"));
 assert.ok(ui.includes("Notification.requestPermission"));
 assert.ok(ui.includes("15 * 60 * 1000"), "Followed profile alerts should use a moderate polling interval.");
