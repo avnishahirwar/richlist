@@ -33,7 +33,7 @@ for (const [relative, formLabel, description] of [
   ["hi/technical-analysis.html", "ऐतिहासिक कीमतें अपलोड करें", "CSV headers: Date, Close."]
 ]) {
   const html = fs.readFileSync(path.join(root, relative), "utf8");
-  assert.ok(html.includes('id="technical-analysis-tool" hidden'),
+  assert.match(html, /<section\\b[^>]*\\bid="technical-analysis-tool"[^>]*\\bhidden(?:\\s|>)/i,
     relative + " must keep the upload tool hidden before the access check succeeds.");
   assert.ok(html.includes('id="technical-analysis-form"'));
   assert.ok(html.includes('id="technical-csv-file"'));
