@@ -116,7 +116,7 @@ for (const profile of published) {
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
     const hasComparisonLink = html.includes("data-profile-comparison-link");
-    if (profile.compare_eligible === false) {
+    if (profile.directory_classification === "public_business_leader") {
       assert.ok(!hasComparisonLink, "A profile without an individual net-worth estimate must not offer a wealth comparison: " + localePath);
       assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
         ? "व्यक्तिगत संपत्ति की तुलना उपलब्ध नहीं"
