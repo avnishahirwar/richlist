@@ -19,6 +19,10 @@ assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.e
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
 assert.ok(profileLoader.includes("profile.global_realtime_snapshot"), "Profiles must render a separately dated Forbes real-time snapshot when available.");
+assert.ok(profileLoader.includes("realtimeSnapshot.daily_change_usd_million"),
+  "The profile performance panel must show an individual's estimated net-worth movement, not a company share price.");
+assert.ok(profileLoader.includes("previous trading-day close"),
+  "The profile daily-change value must identify its comparison basis.");
 assert.ok(profileLoader.includes("Forbes Real-Time snapshot"), "The real-time snapshot source and time must be visible.");
 assert.ok(profileLoader.includes("getUnconfirmedStatusPersonalAssets"),
   "Historical asset reports with unknown current status must be displayed separately, not mislabeled as current or former.");
