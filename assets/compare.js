@@ -205,7 +205,7 @@
   function createReportHtml(report) {
     const cards = report.comparisons.map(item => {
       const photo=item.image&&safeHttpsUrl(item.image.url)
-        ? '<img class="person-photo" src="' + escapeHtml(item.image.url) + '" alt="' + escapeHtml(item.image.alt||item.name) + '" loading="lazy" decoding="async">' +
+        ? '<img class="person-photo" src="' + escapeHtml(item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt||item.name) + '" loading="lazy" decoding="async">' +
           '<p class="meta">' + escapeHtml([item.image.credit,item.image.license,item.image.transformationNote].filter(Boolean).join(" · ")) + '</p>'
         : '';
       return '<section class="card">' + photo + '<h2>' + escapeHtml(item.name) + '</h2>' +
@@ -270,6 +270,7 @@
         name: name,
         image: profile.image && safeHttpsUrl(profile.image.url) ? {
           url: safeHttpsUrl(profile.image.url),
+          thumbnailUrl: safeHttpsUrl(profile.image.thumbnail_url),
           alt: profile.image.alt || name,
           credit: profile.image.credit || "",
           license: profile.image.license || "",
@@ -318,7 +319,7 @@
       if(item.image&&safeHttpsUrl(item.image.url)){
         const portrait=document.createElement("img");
         portrait.className="compare-result-person-photo";
-        portrait.src=item.image.url;
+        portrait.src=item.image.thumbnailUrl||item.image.url;
         portrait.alt=item.image.alt||item.name+" portrait";
         portrait.loading="lazy";
         portrait.decoding="async";
