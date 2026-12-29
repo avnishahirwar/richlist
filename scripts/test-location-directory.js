@@ -23,5 +23,5 @@ assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/locations<\/loc>/
 assert.match(home,/href="\.\/locations\.html"/);
 assert.match(hiHome,/href="\.\/locations\.html"/);
 assert.match(script,/location-search/);
-assert.match(script,/data-status/);
+assert.match(script,/dataset\\.status/);
 console.log("RICHLIST location directory: 28 states, 8 UTs, 55 MP districts in English and Hindi; sitemap and navigation checks passed.");
