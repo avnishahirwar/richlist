@@ -729,6 +729,7 @@
         getCurrentPersonalAssets,
         getReportedCurrentPersonalAssets,
         getArchivedPersonalAssets,
+        getUnconfirmedStatusPersonalAssets,
         isPropertyAsset,
         isReusableAssetImage
       } = await import("/assets/personal-assets.js");
@@ -736,7 +737,8 @@
       const verifiedAssets = getCurrentPersonalAssets(nonCarAssets);
       const reportedAssets = getReportedCurrentPersonalAssets(nonCarAssets);
       const formerAssets = getArchivedPersonalAssets(nonCarAssets);
-      if (!verifiedAssets.length && !reportedAssets.length && !formerAssets.length) return;
+      const unconfirmedAssets = getUnconfirmedStatusPersonalAssets(nonCarAssets);
+      if (!verifiedAssets.length && !reportedAssets.length && !formerAssets.length && !unconfirmedAssets.length) return;
 
       const section = make("section", "profile-detail-section personal-assets-section");
       section.append(make("h2", "detail-heading",
@@ -777,13 +779,15 @@
         associated_use_only: locale === "hi" ? "उपयोग-संबंध पुष्ट; स्वामित्व नहीं" : "Use confirmed; ownership not established"
       };
 
-      const addGroup = (title, assets, isReported = false, isHistorical = false) => {
+      const addGroup = (title, assets, isReported = false, isHistorical = false, isUnconfirmed = false) => {
         if (!assets.length) return;
-        const groupClass = isReported
-          ? "personal-assets-group personal-assets-reported"
-          : isHistorical
-            ? "personal-assets-group personal-assets-historical"
-            : "personal-assets-group";
+        const groupClass = isUnconfirmed
+          ? "personal-assets-group personal-assets-unconfirmed"
+          : isReported
+            ? "personal-assets-group personal-assets-reported"
+            : isHistorical
+              ? "personal-assets-group personal-assets-historical"
+              : "personal-assets-group";
         const group = make("div", groupClass);
         group.append(make("h3", "personal-assets-group-title", title));
         if (isReported) {
@@ -797,6 +801,12 @@
             locale === "hi"
               ? "ये पूर्व संपत्तियाँ हैं। बिक्री, हस्तांतरण या नष्ट होने के बाद इन्हें वर्तमान सूची से हटाकर ऐतिहासिक रिकॉर्ड में रखा जाता है।"
               : "These are former assets. After a documented sale, transfer or loss, they are removed from the current list and retained here as historical records."));
+        }
+        if (isUnconfirmed) {
+          group.append(make("p", "personal-assets-verification-note",
+            locale === "hi"
+              ? "स्रोत ऐतिहासिक संबंध बताते हैं, लेकिन वर्तमान स्वामित्व या उपयोग की पुष्टि नहीं करते। इन्हें वर्तमान संपत्ति के रूप में नहीं दिखाया जाता।"
+              : "Sources describe a historical association but do not establish current ownership or use. These records are not presented as current assets."));
         }
         const grid = make("div", "personal-assets-grid");
 
@@ -874,6 +884,10 @@
 
           if (asset.description) card.append(make("p", "personal-asset-description", asset.description));
           if (asset.ownership_basis) card.append(make("p", "personal-asset-description", asset.ownership_basis));
+          if (asset.lifecycle_status === "unknown") {
+            addFact(locale === "hi" ? "वर्तमान स्थिति" : "Current status",
+              locale === "hi" ? "सार्वजनिक स्रोतों से पुष्ट नहीं — ऐतिहासिक रिपोर्ट" : "Not publicly confirmed — historical reporting only");
+          }
           if (isHistorical) {
             const lifecycleLabels = {
               sold: locale === "hi" ? "बेचा गया" : "Sold",
@@ -925,6 +939,13 @@
         false,
         true
       );
+      addGroup(
+        locale === "hi" ? "ऐतिहासिक रिपोर्ट — वर्तमान स्थिति अपुष्ट" : "Historical reports — current status unconfirmed",
+        unconfirmedAssets,
+        false,
+        false,
+        true
+      );
 
       if (section.childElementCount) anchor.parentNode.insertBefore(section, anchor);
     } catch {
@@ -947,11 +968,13 @@
     let currentCars = [];
     let reportedCars = [];
     let formerCars = [];
+    let statusUnknownCars = [];
     try {
       const {
         getCurrentPersonalAssets,
         getReportedCurrentPersonalAssets,
         getArchivedPersonalAssets,
+        getUnconfirmedStatusPersonalAssets,
         isReusableAssetImage
       } = await import("/assets/personal-assets.js");
       const cars = Array.isArray(profile.personal_assets)
@@ -960,6 +983,7 @@
       currentCars = getCurrentPersonalAssets(cars);
       reportedCars = getReportedCurrentPersonalAssets(cars);
       formerCars = getArchivedPersonalAssets(cars);
+      statusUnknownCars = getUnconfirmedStatusPersonalAssets(cars);
       const relationships = {
         personal_ownership: locale === "hi" ? "व्यक्तिगत स्वामित्व" : "Personally owned",
         beneficial_ownership: locale === "hi" ? "लाभकारी स्वामित्व रिपोर्टेड" : "Reported beneficial ownership",
@@ -1034,9 +1058,16 @@
           if (asset.ownership_basis) card.append(make("p", "personal-asset-description", asset.ownership_basis));
           if (asset.verification_status === "reported") card.append(make("p", "personal-asset-verification-note",
             locale === "hi" ? "स्थिति: रिपोर्टेड — स्वतंत्र पुष्टि शेष" : "Status: reported — independent confirmation pending"));
-          if (asset.lifecycle_status !== "active") card.append(make("p", "personal-asset-verification-note",
-            (locale === "hi" ? "पूर्व वाहन स्थिति: " : "Former vehicle status: ") + asset.lifecycle_status +
-            (asset.event_date ? " · " + asset.event_date : "")));
+          if (asset.lifecycle_status === "unknown") {
+            card.append(make("p", "personal-asset-verification-note",
+              locale === "hi"
+                ? "वर्तमान स्थिति सार्वजनिक स्रोतों से पुष्ट नहीं; यह ऐतिहासिक रिपोर्ट है, मौजूदा कब्ज़े का दावा नहीं।"
+                : "Current status is not publicly confirmed; this is a historical report, not a claim of present possession."));
+          } else if (asset.lifecycle_status !== "active") {
+            card.append(make("p", "personal-asset-verification-note",
+              (locale === "hi" ? "पूर्व वाहन स्थिति: " : "Former vehicle status: ") + asset.lifecycle_status +
+              (asset.event_date ? " · " + asset.event_date : "")));
+          }
           const sources = make("ul", "personal-asset-sources");
           (asset.sources || []).forEach(source => {
             const href = safeHttps(source.url);
@@ -1073,11 +1104,18 @@
         locale === "hi" ? "पूर्व कारें — ऐतिहासिक रिकॉर्ड" : "Former cars — historical record",
         formerCars
       );
+      renderGroup(
+        locale === "hi" ? "ऐतिहासिक रिपोर्ट — वर्तमान स्थिति अपुष्ट" : "Historical reports — current status unconfirmed",
+        statusUnknownCars,
+        locale === "hi"
+          ? "स्रोत पुराने स्वामित्व या उपयोग का उल्लेख करते हैं, लेकिन वर्तमान स्वामित्व/कब्ज़े की पुष्टि नहीं करते।"
+          : "Sources describe historic ownership or use but do not establish current ownership or possession. These are not listed as current vehicles."
+      );
     } catch {
       // The biography and the rest of the profile stay available if the optional vehicle renderer fails.
     }
 
-    if (!currentCars.length && !reportedCars.length && !formerCars.length) {
+    if (!currentCars.length && !reportedCars.length && !formerCars.length && !statusUnknownCars.length) {
       section.append(make("p", "profile-meta",
         profile.profile_type === "family_wealth_group"
           ? (locale === "hi"

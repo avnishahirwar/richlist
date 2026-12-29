@@ -9426,7 +9426,117 @@
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
       "materialized_at": "2026-12-28T03:57:13.480Z"
-    }
+    },
+    "personal_assets": [
+      {
+        "asset_id": "azim-premji-ford-escort-reported",
+        "asset_type": "car",
+        "manufacturer": "Ford",
+        "model": "Escort",
+        "vehicle_category": "other",
+        "relationship": "personal_ownership",
+        "ownership_basis": "Stanford Magazine (May/June 2006) records that Premji had driven a Ford Escort until roughly two years earlier; Outlook Business (2 July 2015) describes him as having driven an Escort for a long time; DriveSpark (27 April 2016) also reports nine years of use. These are historical reports, not proof of current ownership or present possession.",
+        "description": "Historical personal vehicle association reported in public profiles. The sources reviewed do not establish the vehicle's later disposal or present-day ownership.",
+        "lifecycle_status": "unknown",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "The World According to Azim Premji",
+            "publisher": "Stanford Magazine",
+            "published_date": "May/June 2006",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://stanfordmag.org/contents/the-world-according-to-azim-premji"
+          },
+          {
+            "title": "Azim Premji",
+            "publisher": "Outlook Business",
+            "published_date": "2015-07-02",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://www.outlookbusiness.com/specials/the-boss/azim-premji-1254"
+          },
+          {
+            "title": "The Car Collection Of Azim Premji",
+            "publisher": "DriveSpark",
+            "published_date": "2016-04-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://www.drivespark.com/off-beat/azim-premji-car-collection-014652.html"
+          }
+        ]
+      },
+      {
+        "asset_id": "azim-premji-toyota-corolla-reported",
+        "asset_type": "car",
+        "manufacturer": "Toyota",
+        "model": "Corolla",
+        "vehicle_category": "other",
+        "relationship": "personal_ownership",
+        "ownership_basis": "Stanford Magazine (May/June 2006) says Premji had moved from the Ford Escort to a Toyota Corolla; Outlook Business (2 July 2015) independently describes that transition; DriveSpark (27 April 2016) reports the Corolla was his daily driver for almost a decade. The record documents historic reporting only and does not establish present-day ownership.",
+        "description": "Historical personal vehicle association reported in public profiles. The sources reviewed do not establish the vehicle's later disposal or present-day ownership.",
+        "lifecycle_status": "unknown",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "The World According to Azim Premji",
+            "publisher": "Stanford Magazine",
+            "published_date": "May/June 2006",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://stanfordmag.org/contents/the-world-according-to-azim-premji"
+          },
+          {
+            "title": "Azim Premji",
+            "publisher": "Outlook Business",
+            "published_date": "2015-07-02",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://www.outlookbusiness.com/specials/the-boss/azim-premji-1254"
+          },
+          {
+            "title": "The Car Collection Of Azim Premji",
+            "publisher": "DriveSpark",
+            "published_date": "2016-04-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://www.drivespark.com/off-beat/azim-premji-car-collection-014652.html"
+          }
+        ]
+      },
+      {
+        "asset_id": "azim-premji-mercedes-benz-e-class-reported",
+        "asset_type": "car",
+        "manufacturer": "Mercedes-Benz",
+        "model": "E-Class",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_basis": "DriveSpark (27 April 2016) reports that Premji bought a used Mercedes-Benz E-Class from a Wipro employee; Quartz also describes his second-hand Mercedes. The sources support a reported historical vehicle association, but do not establish current ownership, later disposal or present possession.",
+        "description": "A used Mercedes-Benz E-Class is described in historical reporting as a vehicle Premji acquired from a Wipro employee. Current ownership and the vehicle's subsequent status are not publicly confirmed.",
+        "lifecycle_status": "unknown",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Azim Premji: India’s second-richest man owns a second-hand car and a generous heart",
+            "publisher": "Quartz",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://qz.com/india/1637208/rishad-premji-to-take-over-from-azim-premji-at-indias-wipro"
+          },
+          {
+            "title": "The Car Collection Of Azim Premji",
+            "publisher": "DriveSpark",
+            "published_date": "2016-04-27",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting",
+            "url": "https://www.drivespark.com/off-beat/azim-premji-car-collection-014652.html"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "anil-agarwal",
