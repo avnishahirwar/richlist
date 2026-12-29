@@ -32,6 +32,10 @@ assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-mus
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label,
   "USD " + Number(latestElonSnapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "B",
   "The chart must display the value stored in the latest source snapshot.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, -475.8,
+  "The world chart must show the person's daily net-worth movement from the same Forbes snapshot.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.05,
+  "The daily movement percentage must belong to the person's net-worth estimate.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD snapshots.");
 assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
@@ -59,4 +63,6 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
 assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
-console.log("RICHLIST snapshot charts: all four regions use source-backed values; family estimates are not double-counted and no synthetic history is plotted.");
+assert.ok(scriptContent.includes("not the company's share price"),
+  "The World wealth chart must clarify that daily movement is personal wealth, not a company share-price return.");
+console.log("RICHLIST snapshot charts: person-level net worth, sourced daily changes, family safeguards and no synthetic history passed.");
