@@ -459,6 +459,28 @@ function syncProfileSources(html, profile, hindi) {
   return { html: html.replace(placeholder[0], section), added: additions.length };
 }
 
+function insertComparisonLink(html, profile, hindi) {
+  const actionRowPattern = /(<div\b[^>]*class=["'][^"']*\bprofile-action-row\b[^"']*["'][^>]*>)([\s\S]*?)(<\/div>)/i;
+  const row = html.match(actionRowPattern);
+  if (!row) return { html, added: false };
+
+  const href = "./compare.html?profile=" + encodeURIComponent(profile.slug);
+  const label = hindi ? "अपनी संपत्ति की तुलना करें" : "Compare your net worth";
+  const ariaLabel = hindi
+    ? "इस प्रोफ़ाइल के साथ अपनी संपत्ति की तुलना करें: " + profile.name
+    : "Compare your net worth with " + profile.name;
+  const markup = '<a class="button button-outline profile-compare-link" data-profile-comparison-link href="' +
+    escapeHtml(href) + '" aria-label="' + escapeHtml(ariaLabel) + '">' +
+    escapeHtml(label) + ' ↗</a>';
+
+  const existingPattern = /<a\b(?=[^>]*data-profile-comparison-link)[^>]*>[\s\S]*?<\/a>/i;
+  const nextInner = existingPattern.test(row[2])
+    ? row[2].replace(existingPattern, markup)
+    : row[2] + markup;
+  if (nextInner === row[2]) return { html, added: false };
+  return { html: html.replace(actionRowPattern, row[1] + nextInner + row[3]), added: true };
+}
+
 function insertSocialIcons(html, profile, hindi) {
   const markup = buildSocialMarkup(profile, hindi);
   if (!markup) return { html, added: false };
@@ -475,7 +497,7 @@ function insertSocialIcons(html, profile, hindi) {
 function main() {
   const people = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(people)) throw new Error("data/billionaires.json must contain an array.");
-  let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0;
+  let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0, comparisonLinksAdded = 0;
   for (const profile of people.filter(person => person && person.status === "published")) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
       throw new Error("Invalid published profile slug: " + String(profile.slug));
@@ -488,11 +510,13 @@ function main() {
       const portraitResult = insertProfilePortrait(before, profile, hindi);
       const sourceResult = syncProfileSources(portraitResult.html, profile, hindi);
       const socialResult = insertSocialIcons(sourceResult.html, profile, hindi);
+      const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);
       sourceLinksAdded += sourceResult.added;
       if (socialResult.added) socialBlocksAdded++;
+      if (comparisonResult.added) comparisonLinksAdded++;
       checked++;
-      if (socialResult.html !== before) {
-        fs.writeFileSync(file, socialResult.html);
+      if (comparisonResult.html !== before) {
+        fs.writeFileSync(file, comparisonResult.html);
         filesChanged++;
       }
     }
@@ -501,7 +525,8 @@ function main() {
   const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
     filesChanged + " updated; " + sourceLinksAdded + " source links added; " +
-    socialBlocksAdded + " social icon blocks rendered.");
+    socialBlocksAdded + " social icon blocks rendered; " + comparisonLinksAdded +
+    " profile comparison links added/updated.");
   console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
     " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
     inline.filesChanged + " pages.");
