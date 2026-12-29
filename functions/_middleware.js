@@ -15,6 +15,9 @@ export function applyStaticAssetCachePolicy(response, pathname, method) {
   const requestMethod = String(method || "GET").toUpperCase();
   if (requestMethod !== "GET" && requestMethod !== "HEAD") return response;
   if (response.status !== 200) return response;
+  if (response.headers.has("set-cookie")) return response;
+  const existingCacheControl = String(response.headers.get("cache-control") || "").toLowerCase();
+  if (/(?:^|,)\\s*(?:private|no-store)\\b/.test(existingCacheControl)) return response;
 
   const assetPath = String(pathname || "/").split("?")[0];
   const contentType = String(response.headers.get("content-type") || "").toLowerCase();
