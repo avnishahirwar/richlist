@@ -112,3 +112,14 @@ RICHLIST uses the browser's standard Web Push API and the existing Cloudflare D1
 The scheduler source is `workers/richlist-push-alerts.js`, with its free-first Cron and D1 binding configuration in `wrangler-richlist-push-alerts.jsonc`. It uses the existing `RICHDB` database and the existing first-party person-news endpoint; it does not add a paid news API or paid push provider. The private VAPID key must exist only as the Cloudflare Worker secret `VAPID_PRIVATE_JWK`. The public key and subject are non-secret configuration values.
 
 Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
+
+
+## Global, India and Madhya Pradesh location directory — 29 December 2026
+
+- New bilingual geographic hub: `/locations.html` and `/hi/locations.html`.
+- The hub links to the existing 195-country directory and lists India's 28 states, 8 union territories, and all 55 Madhya Pradesh districts.
+- State and district cards distinguish profile references from research-pending areas. Madhya Pradesh has 12 existing regional profiles associated with Bhopal and Indore; this is not a complete district ranking. The other 53 MP districts remain pending for district-specific evidence.
+- Country evidence status remains 91/195 source-backed and 104/195 pending in the published country directory. Do not describe all 195 countries as fully researched.
+- Official geography references: National Portal of India (states/UTs), Madhya Pradesh Pollution Control Board district plans, and MP SmartPDS ePOS district dashboard.
+- Geographic directory inclusion is not evidence of wealth, business ownership or billionaire status. Person/profile claims need their own source review.
+- No paid services, subscription, extra hosting, API billing or secret configuration is required for this static directory.
