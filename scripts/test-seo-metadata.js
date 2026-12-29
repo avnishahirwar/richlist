@@ -171,8 +171,13 @@ for (const relative of htmlPaths) {
       relative + " meaningful image must have a descriptive title.");
     let target;
     if (/^https?:\/\//i.test(src)) target = fileForFirstPartyUrl(src);
-    else if (src.startsWith("/")) target = path.join(ROOT, decodeURIComponent(src).replace(/^\/+/, ""));
-    else target = path.resolve(path.dirname(htmlPath), src);
+    else if (src.startsWith("/")) {
+      const parsedSrc = new URL(src, ORIGIN);
+      assert.equal(parsedSrc.origin, ORIGIN, relative + " local image must stay on the first-party host.");
+      target = path.join(ROOT, decodeURIComponent(parsedSrc.pathname).replace(/^\/+/, ""));
+    } else {
+      target = path.resolve(path.dirname(htmlPath), decodeURIComponent(src.split(/[?#]/, 1)[0]));
+    }
     assert.ok(fs.existsSync(target), relative + " image file must exist: " + src);
   }
 
