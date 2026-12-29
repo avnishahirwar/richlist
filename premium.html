@@ -75,6 +75,24 @@
     <div id="report-list" class="report-list"></div>
     <p class="report-footnote">Reports are generated from the date-stamped RICHLIST research dataset with source links embedded. Use your browser's print option to save a report as PDF.</p>
   </section>
+
+  <section id="premium-export-centre" class="research-panel hidden" aria-labelledby="premium-export-title">
+    <div class="eyebrow">MEMBER DOWNLOAD CENTRE</div>
+    <h2 id="premium-export-title" class="membership-title">Complete list & report exports</h2>
+    <p class="profile-meta">Download complete published profile data and full research datasets in CSV, Excel-compatible XLS or JSON. Every request is verified against your active Premium subscription on the server.</p>
+    <div class="comparison-actions">
+      <button class="button button-outline" type="button" data-export="profiles" data-format="csv">Full list · CSV</button>
+      <button class="button button-outline" type="button" data-export="profiles" data-format="xls">Full list · Excel (XLS)</button>
+      <button class="button button-outline" type="button" data-export="profiles" data-format="json">Full list · JSON</button>
+      <button class="button button-outline" type="button" data-export="dossiers" data-format="csv">Dossiers · CSV</button>
+      <button class="button button-outline" type="button" data-export="ownership" data-format="csv">Ownership · CSV</button>
+      <button class="button button-gold" type="button" data-export="research" data-format="xls">Full research package · Excel</button>
+      <button class="button button-outline" type="button" data-export="research" data-format="json">Full research package · JSON</button>
+      <button id="premium-print-pdf" class="button button-outline" type="button">Print / Save full package as PDF</button>
+    </div>
+    <div id="premium-export-message" class="membership-message" role="status" aria-live="polite"></div>
+    <p class="report-footnote">The research workbook includes Dossiers, Companies and Ownership worksheets. The PDF option opens a print-ready report; choose Save as PDF in your browser print dialog. Free RSS, embed, print and share options on public lists do not unlock bulk downloads.</p>
+  </section>
   <section id="watchlists-section" class="research-panel hidden">
     <div class="eyebrow">PERSONAL RESEARCH</div><h2 class="membership-title">My watchlists</h2>
     <p class="profile-meta">Your watchlists are private to your signed-in account. Add published billionaire and company records for follow-up research.</p>
@@ -97,5 +115,6 @@
 </footer>
 <script src="./assets/premium.js" defer></script>
 <script src="./assets/research-modules.js" defer></script>
+<script src="./assets/premium-exports.js" defer></script>
 </body>
 </html>
