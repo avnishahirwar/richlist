@@ -18,6 +18,8 @@ assert.ok(profileSchema.properties.historical_events, "Profile schema must defin
 assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
+assert.ok(profileLoader.includes("getUnconfirmedStatusPersonalAssets"),
+  "Historical asset reports with unknown current status must be displayed separately, not mislabeled as current or former.");
 
 assert.ok(profileLoader.includes("function createSocialIcon"), "Every profile must have accessible platform icon rendering.");
 assert.ok(profileLoader.includes("social-icon-svg"), "Social profile links must use platform icon artwork.");
