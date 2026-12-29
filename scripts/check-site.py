@@ -310,6 +310,7 @@ for required in (
     ".github/workflows/sec-filings-refresh.yml",
     "global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html",
     "compare.html", "assets/compare.js", "technical-analysis.html",
+    "assets/technical-analysis.js", "assets/technical-analysis-core.js", "scripts/test-technical-analysis.js",
     "today.html", "hi/today.html", "assets/today.js", "assets/today-data.js", "data/today-movers.json", "scripts/test-today-dashboard.js",
     "countries.html", "hi/countries.html", "assets/countries.js", "data/countries-195.json", "scripts/test-country-directory.js",
     "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
