@@ -465,7 +465,7 @@ function insertComparisonLink(html, profile, hindi) {
   if (!row) return { html, added: false };
 
   if (profile.compare_eligible === false) {
-    const existingPattern = /<a\\b(?=[^>]*data-profile-comparison-link)[^>]*>[\\s\\S]*?<\\/a>/i;
+    const existingPattern = /<a\b(?=[^>]*data-profile-comparison-link)[^>]*>[\s\S]*?<\/a>/i;
     const nextInner = row[2].replace(existingPattern, "");
     if (nextInner === row[2]) return { html, added: false };
     return { html: html.replace(actionRowPattern, row[1] + nextInner + row[3]), added: false };
