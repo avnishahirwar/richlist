@@ -112,3 +112,14 @@ RICHLIST uses the browser's standard Web Push API and the existing Cloudflare D1
 The scheduler source is `workers/richlist-push-alerts.js`, with its free-first Cron and D1 binding configuration in `wrangler-richlist-push-alerts.jsonc`. It uses the existing `RICHDB` database and the existing first-party person-news endpoint; it does not add a paid news API or paid push provider. The private VAPID key must exist only as the Cloudflare Worker secret `VAPID_PRIVATE_JWK`. The public key and subject are non-secret configuration values.
 
 Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
+
+
+## Geographic launch — 29 December 2026
+
+- Global directory: `/countries.html` lists the baseline 195 countries (193 UN Member States plus the Holy See and the State of Palestine). A country card is not the same as a fully verified richest-person research record; the page must keep its sourced/unverified coverage labels.
+- India geographic directory: `/india-regional-directory.html` and `/hi/india-regional-directory.html` list all 28 States and 8 Union Territories, using the Government of India's NIC / Integrated Government Online Directory (IGOD) index.
+- Madhya Pradesh district directory: `/madhya-pradesh-districts.html` and its Hindi counterpart list all 55 districts, using the MP District Portal and IGOD district directory.
+- Bhopal and Indore link to the six published regional entries each in the existing MP research list. Other districts are present as geographic directory entries and remain marked for local person research; no missing wealth values, profiles or rankings are invented.
+- Bilingual pages are pre-rendered in HTML, have canonical/hreflang/CollectionPage metadata and are included in `sitemap.xml`. Search and type/coverage filters progressively enhance the static cards.
+- Sources: [NIC / IGOD state and UT directory](https://igod.gov.in/sg/states), [NIC / IGOD MP district directory](https://igod.gov.in/sg/MP/E042/organizations), [Madhya Pradesh District Portal](https://mpdistricts.nic.in/).
+- Run `node scripts/test-location-directory.js` (also part of `npm run check`) to verify 28 states, 8 UTs, 55 districts, the bilingual routes and sitemap entries.
