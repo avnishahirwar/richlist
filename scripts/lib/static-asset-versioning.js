@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 export const STATIC_ASSET_ORIGIN = "https://richlist.pages.dev";
 
 export function isVersionableStaticAsset(pathname) {
-  return pathname === "/styles.css" ||
+  return pathname === "/styles.css" || pathname === "/app.js" ||
     (/^\/assets\/.+\.(?:m?js)$/i.test(String(pathname || "")));
 }
 
