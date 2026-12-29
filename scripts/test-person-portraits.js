@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const root=process.cwd();
 const read=file=>fs.readFileSync(path.join(root,file),"utf8");
@@ -78,6 +79,36 @@ for(const person of withPortraits){
     assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
     assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
       person.slug+" stored checksum must match.");
+
+    assert.ok(new RegExp("^assets/library/people/[a-z0-9-]+/portrait-128\.webp$").test(image.thumbnail_path),
+      person.slug+" must have a dedicated 128px WebP thumbnail.");
+    assert.match(image.thumbnail_sha256,/^[a-f0-9]{64}$/i,
+      person.slug+" thumbnail must have a SHA-256 checksum.");
+    assert.equal(image.thumbnail_for_sha256,image.sha256,
+      person.slug+" thumbnail must be linked to the exact full-resolution portrait version.");
+    assert.equal(image.thumbnail_max_dimension,128,
+      person.slug+" thumbnail max dimension must be recorded as 128px.");
+    assert.equal(image.thumbnail_url,
+      "https://richlist.pages.dev/"+image.thumbnail_path+"?v="+image.thumbnail_sha256.slice(0,12),
+      person.slug+" thumbnail URL must be content-versioned.");
+    const thumbnailPath=path.join(root,image.thumbnail_path);
+    assert.ok(fs.existsSync(thumbnailPath),person.slug+" thumbnail file must exist.");
+    const thumbnailBytes=fs.readFileSync(thumbnailPath);
+    assert.equal(thumbnailBytes.subarray(0,4).toString("ascii"),"RIFF",
+      person.slug+" thumbnail must be WebP.");
+    assert.equal(thumbnailBytes.subarray(8,12).toString("ascii"),"WEBP",
+      person.slug+" thumbnail must be WebP.");
+    assert.equal(thumbnailBytes.length,image.thumbnail_byte_size,
+      person.slug+" thumbnail byte size must match.");
+    assert.equal(createHash("sha256").update(thumbnailBytes).digest("hex"),image.thumbnail_sha256,
+      person.slug+" thumbnail checksum must match.");
+    const dimensions=execFileSync("magick",[thumbnailPath,"-format","%w %h","info:"],{encoding:"utf8"})
+      .trim().split(/\s+/).map(Number);
+    assert.equal(dimensions.length,2,person.slug+" thumbnail must have valid dimensions.");
+    assert.ok(dimensions[0]>0&&dimensions[1]>0&&Math.max(...dimensions)<=128,
+      person.slug+" thumbnail must not exceed 128px in either dimension.");
+    assert.ok(thumbnailBytes.length<bytes.length,
+      person.slug+" thumbnail should be smaller than the full-resolution portrait.");
     expectedSrc="/"+image.local_path+"?v="+image.sha256.slice(0,12);
   }else{
     assert.equal(image.local_path,undefined,person.slug+" external image must not claim local storage.");
@@ -188,6 +219,32 @@ assert.ok(profileJs.includes("Portrait not yet available from a verified reusabl
 assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
 assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
 const homeJs=read("app.js");
+assert.ok(homeJs.includes("profile.image.thumbnail_url || profile.image.url"),
+  "Homepage 48px avatars must use the dedicated portrait thumbnail.");
+const rankingJs=read("assets/ranking-directory.js");
+assert.ok(rankingJs.includes("image.thumbnail_url||image.url"),
+  "Ranking row portraits must use the dedicated thumbnail.");
+const countriesJs=read("assets/countries.js");
+assert.ok(countriesJs.includes("image.thumbnail_url||image.url"),
+  "Country directory portraits must use the dedicated thumbnail.");
+const todayJs=read("assets/today.js");
+assert.ok(todayJs.includes("image.thumbnail_url||image.url") &&
+  todayJs.includes("profile.image?.thumbnail_url || profile.image?.url"),
+  "Today dashboard thumbnails must use the dedicated portrait variant.");
+const compareJs=read("assets/compare.js");
+assert.ok(compareJs.includes("thumbnailUrl: safeHttpsUrl(profile.image.thumbnail_url)") &&
+  compareJs.includes("item.image.thumbnailUrl||item.image.url"),
+  "Comparison views and reports must use the dedicated portrait variant.");
+const premiumJs=read("assets/premium.js");
+assert.ok(premiumJs.includes("portrait.src=image.thumbnail_url||image.url"),
+  "Premium comparison thumbnails must use the dedicated portrait variant.");
+const researchJs=read("assets/research-modules.js");
+assert.ok(researchJs.includes("portrait.src = image.thumbnail_url || image.url") &&
+  researchJs.includes("portrait.thumbnail_url || portrait.url"),
+  "Research identities and reports must use the dedicated portrait variant.");
+const staticSync=read("scripts/sync-profile-static-content.js");
+assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
+  "Small inline person links must use the dedicated portrait variant.");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
 
 const css=read("styles.css");

@@ -181,7 +181,7 @@
     photo.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
     if (profile.image && /^https:\/\//i.test(profile.image.url || "")) {
       const image = document.createElement("img");
-      image.src = profile.image.url;
+      image.src = profile.image.thumbnail_url || profile.image.url;
       image.alt = profile.image.alt || profile.name + " portrait";
       image.loading = "lazy";
       image.decoding = "async";

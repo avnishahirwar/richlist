@@ -86,7 +86,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
     const image=matchedProfile?.image;
     if(image&&/^https:\/\//i.test(image.url||"")){
       const portrait=make("img","today-mover-photo");
-      portrait.src=image.url;
+      portrait.src=image.thumbnail_url||image.url;
       portrait.alt=image.alt||displayName+" portrait";
       portrait.loading="lazy";
       portrait.decoding="async";
@@ -145,7 +145,7 @@ function renderLeader(host, profile, regionKey) {
   host.replaceChildren();
   if (!profile) { host.append(make("p", "today-leader-empty", COPY.unavailable)); return; }
 
-  const imageUrl = profile.image?.url;
+  const imageUrl = profile.image?.thumbnail_url || profile.image?.url;
   if (imageUrl && /^https:\/\//i.test(imageUrl)) {
     const image = make("img", "today-leader-photo");
     image.src = imageUrl;

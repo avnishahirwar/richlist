@@ -70,7 +70,7 @@
           if(image && /^https:\/\//i.test(image.url||"")) {
             portrait=document.createElement("img");
             portrait.className="ranking-person-portrait";
-            portrait.src=image.url;
+            portrait.src=image.thumbnail_url||image.url;
             portrait.alt=image.alt || profile.name + " portrait";
             portrait.loading="lazy";
             portrait.decoding="async";

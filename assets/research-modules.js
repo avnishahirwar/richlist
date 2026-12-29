@@ -87,7 +87,7 @@
     if (image && /^https:\/\//i.test(image.url || "")) {
       const portrait = document.createElement("img");
       portrait.className = "research-person-photo";
-      portrait.src = image.url;
+      portrait.src = image.thumbnail_url || image.url;
       portrait.alt = image.alt || name + " portrait";
       portrait.loading = "lazy";
       portrait.decoding = "async";
@@ -129,7 +129,7 @@
 
   function reportTemplate(title, intro, sections, sources, date, portrait = null) {
     const portraitHtml = portrait && /^https:\/\//i.test(portrait.url || "")
-      ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
+      ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.thumbnail_url || portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
       : "";
     const portraitCredit = portrait ? [portrait.credit,portrait.license,portrait.transformation_note].filter(Boolean).join(" · ") : "";
     const sectionHtml = sections.map(section =>
