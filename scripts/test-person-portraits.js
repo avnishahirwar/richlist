@@ -65,8 +65,9 @@ for(const person of withPortraits){
   if(local){
     assert.match(image.local_path,/^assets\/library\/people\/[a-z0-9-]+\/portrait\.webp$/,
       person.slug+" portrait must use the first-party asset library.");
-    assert.equal(image.url,"https://richlist.pages.dev/"+image.local_path,
-      person.slug+" portrait must be served from the RICHLIST host.");
+    assert.match(image.sha256,/^[a-f0-9]{64}$/i,person.slug+" first-party portrait must have a SHA-256 content hash.");
+    assert.equal(image.url,"https://richlist.pages.dev/"+image.local_path+"?v="+image.sha256.slice(0,12),
+      person.slug+" portrait URL must be content-versioned for immutable caching.");
     assert.equal(image.mime_type,"image/webp",person.slug+" first-party portrait must be WebP.");
     assert.equal(image.derivative_license,image.license,person.slug+" derivative must retain the source licence.");
     const assetPath=path.join(root,image.local_path);
@@ -77,7 +78,7 @@ for(const person of withPortraits){
     assert.equal(bytes.length,image.byte_size,person.slug+" stored byte size must match.");
     assert.equal(createHash("sha256").update(bytes).digest("hex"),image.sha256,
       person.slug+" stored checksum must match.");
-    expectedSrc="/"+image.local_path;
+    expectedSrc="/"+image.local_path+"?v="+image.sha256.slice(0,12);
   }else{
     assert.equal(image.local_path,undefined,person.slug+" external image must not claim local storage.");
     assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.url),
