@@ -1071,6 +1071,68 @@
         ],
         "additionalProperties": false
       }
+    },
+    "global_realtime_snapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "A source-attributed, dated third-party real-time billionaire snapshot. It is not an audited personal financial statement or a RICHLIST streaming feed.",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "net_worth_usd_billion": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "const": "USD"
+        },
+        "as_of_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "as_of_time": {
+          "type": "string"
+        },
+        "as_of_time_ist": {
+          "type": "string"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "daily_change_usd_million": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "daily_change_percent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "comparison_basis": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rank",
+        "net_worth_usd_billion",
+        "currency",
+        "as_of_date",
+        "as_of_time",
+        "source_name",
+        "source_url"
+      ]
     }
   }
 }
