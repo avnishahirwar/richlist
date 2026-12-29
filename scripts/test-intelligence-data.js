@@ -43,6 +43,13 @@ const nitin = data.people.find(person => person.slug === "nitin-agrawal");
 assert.ok(nitin && nitin.estimated_net_worth === null);
 assert.ok(snapshot.ownerships.some(item => item.person_slug === "nitin-agrawal" && item.company_slug === "path-ltd"));
 
+const unrankedLeaders = data.people.filter(person => person.directory_classification === "public_business_leader");
+assert.equal(unrankedLeaders.length, 8, "Eight supplemental MP business leaders must remain represented in the source dataset.");
+assert.ok(unrankedLeaders.every(person => person.compare_eligible === false && !person.rank_scope &&
+  person.estimated_net_worth == null && person.rank_global_2026 == null && person.rank_india_2026 == null &&
+  !person.regional_rankings?.madhya_pradesh_2026 && !person.regional_rankings?.bhopal_2026),
+  "Unranked local business leaders must not be included in wealth estimates, scopes or rank positions.");
+
 
 console.log("RICHLIST first-party data checks passed.");
 console.log(JSON.stringify(snapshot.manifest.counts));
