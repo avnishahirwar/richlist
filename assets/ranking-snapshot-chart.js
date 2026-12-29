@@ -12,12 +12,18 @@ function parseBillions(value) {
 
 function getValue(profile, region) {
   if (region === "world") {
-    const amount = parseBillions(profile.global_estimated_net_worth || profile.estimated_net_worth);
-    const currency = profile.global_net_worth_currency || profile.currency || "USD";
+    const live = profile.global_realtime_snapshot;
+    const amount = positiveNumber(live?.net_worth_usd_billion) ??
+      parseBillions(profile.global_estimated_net_worth || profile.estimated_net_worth);
+    const currency = live?.currency || profile.global_net_worth_currency || profile.currency || "USD";
     if (!amount || currency !== "USD") return null;
     return { amount, unit: "billion", currency,
       label: "USD " + amount.toLocaleString("en-US", { maximumFractionDigits: 2 }) + "B",
-      asOf: profile.global_net_worth_as_of_date || profile.as_of_date || null };
+      asOf: live?.as_of_date || profile.global_net_worth_as_of_date || profile.as_of_date || null,
+      asOfTime: live?.as_of_time ? live.as_of_time + (live.as_of_time_ist ? " / " + live.as_of_time_ist : "") : null,
+      sourceName: live?.source_name || "Profile estimate",
+      dailyChangeUsdMillion: live?.daily_change_usd_million ?? null,
+      dailyChangePercent: live?.daily_change_percent ?? null };
   }
   if (region === "india") {
     const amount = parseBillions(profile.estimated_net_worth);
@@ -37,7 +43,7 @@ function getValue(profile, region) {
 }
 
 function getRegionalRank(profile, region) {
-  if (region === "world") return Number(profile.rank_global_2026) || null;
+  if (region === "world") return Number(profile.global_realtime_snapshot?.rank || profile.rank_global_2026) || null;
   if (region === "india") return Number(profile.rank_india_2026) || null;
   const field = region === "madhya-pradesh" ? "madhya_pradesh_2026" : "bhopal_2026";
   return Number(profile.regional_rankings?.[field]) || null;
@@ -103,8 +109,12 @@ function copyFor(region, hindi, count) {
   return {
     eyebrow: hindi ? "स्रोत-आधारित संपत्ति चार्ट" : "SOURCE-DATED WEALTH CHART",
     title: labels[region],
-    subtitle: hindi ? "प्रकाशित अनुमान की तुलना — यह शेयर का भाव या लाइव ट्रेडिंग स्क्रीन नहीं है।" :
-      "Comparison of published estimates — this is not a stock quote or a live trading screen.",
+    subtitle: region === "world"
+      ? (hindi
+        ? "Forbes Real-Time Top-20 snapshot: 29 दिसंबर 2026, 06:30 EST / 17:00 IST। यह RICHLIST की streaming data feed नहीं है।"
+        : "Forbes Real-Time Top-20 snapshot: 29 Dec 2026, 06:30 EST / 17:00 IST. This is not a RICHLIST streaming data feed.")
+      : (hindi ? "प्रकाशित अनुमान की तुलना — यह शेयर का भाव या लाइव ट्रेडिंग स्क्रीन नहीं है।" :
+        "Comparison of published estimates — this is not a stock quote or a live trading screen."),
     count: hindi ? count + " तुलनीय सार्वजनिक अनुमान" : count + " comparable public estimates",
     history: hindi ? "ऐतिहासिक लाइन चार्ट अभी उपलब्ध नहीं: इस समय प्रकाशित profiles में कई तारीखों वाले तुलनीय net-worth snapshots नहीं हैं। वास्तविक history उपलब्ध होने पर ही trend line दिखाई जाएगी।" :
       "Historical line chart unavailable: published profiles do not yet contain comparable net-worth snapshots across multiple dates. A trend line will appear only after source-backed history is available.",
@@ -172,7 +182,8 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
     const meta = document.createElement("div");
     meta.className = "ranking-snapshot-meta";
     const date = document.createElement("span");
-    date.textContent = (hindi ? "मूल्यांकन: " : "As of: ") + formatDate(row.asOf, hindi);
+    date.textContent = (hindi ? "मूल्यांकन: " : "As of: ") + formatDate(row.asOf, hindi) +
+      (row.asOfTime ? " · " + row.asOfTime : "");
     const scope = document.createElement("span");
     if (row.familyGroup) scope.textContent = hindi ? "संयुक्त पारिवारिक अनुमान" : "Combined family estimate";
     meta.append(date, scope);
