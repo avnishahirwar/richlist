@@ -33,7 +33,7 @@ const COUNTRY_CURRENCY = Object.freeze({
   GH: "GHS", ID: "IDR", MY: "MYR", TH: "THB", PH: "PHP", VN: "VND",
   PK: "PKR", BD: "BDT", LK: "LKR", NP: "NPR", TR: "TRY", IL: "ILS",
   RU: "RUB", SE: "SEK", NO: "NOK", DK: "DKK", IS: "ISK", PL: "PLN",
-  CZ: "CZK", HU: "HUF", RO: "RON", BG: "BGN", UA: "UAH", AR: "ARS",
+  CZ: "CZK", HU: "HUF", RO: "RON", BG: "EUR", UA: "UAH", AR: "ARS",
   CL: "CLP", CO: "COP", PE: "PEN"
 });
 
@@ -48,7 +48,7 @@ const CURRENCY_CACHE_MS = 7 * 24 * 60 * 60 * 1000;
 export function parseMoneyText(text) {
   if (typeof text !== "string") return null;
   const value = text.replace(/\u00a0/g, " ").trim();
-  const match = value.match(/^([+\-−]?)\s*(US\$|CA\$|AU\$|NZ\$|SG\$|HK\$|USD|INR|EUR|GBP|JPY|CNY|CHF|CAD|AUD|NZD|SGD|HKD|AED|SAR|QAR|KWD|BHD|OMR|ZAR|BRL|MXN|TRY|RUB|SEK|NOK|DKK|PLN|CZK|HUF|IDR|MYR|THB|PHP|KRW|TWD|ILS|PKR|BDT|LKR|NPR|NGN|KES|EGP|GHS|ARS|CLP|COP|PEN|VND|₹|€|£|¥|₩|₺|₽|\$)\s*([\d,]+(?:\.\d+)?)\s*(lakh\s+crore|trillion|billion|million|crore|lakh|thousand|T|B|M|Cr|L|K)$/i);
+  const match = value.match(/^([+\-−]?)\s*(US\$|CA\$|AU\$|NZ\$|SG\$|HK\$|[A-Z]{3}|₹|€|£|¥|₩|₺|₽|\$)\s*([\d,]+(?:\.\d+)?)\s*(lakh\s+crore|trillion|billion|million|crore|lakh|thousand|T|B|M|Cr|L|K)$/i);
   if (!match) return null;
 
   const token = match[2].toUpperCase();
@@ -343,7 +343,8 @@ function installNodeFormatter(rates, getTargetCurrency, getLocale) {
       state.source = current;
     }
 
-    const result = convertMoneyText(state.source, getTargetCurrency(), rates, getLocale());
+    const currentRates = typeof rates === "function" ? rates() : rates;
+    const result = convertMoneyText(state.source, getTargetCurrency(), currentRates, getLocale());
     const parent = node.parentElement;
     if (!result) {
       state.rendered = current;
