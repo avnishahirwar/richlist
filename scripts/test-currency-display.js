@@ -6,6 +6,7 @@ import {
   formatCurrencyValue,
   currencyForCountry
 } from "../assets/currency-display.js";
+import { onRequestGet as getVisitorGeo } from "../functions/api/geo.js";
 
 const rates = {
   EUR: { rate: 1, date: "2026-12-28" },
@@ -71,4 +72,12 @@ assert.equal(currencyForCountry("AE"), "AED");
 assert.equal(currencyForCountry("DE"), "EUR");
 assert.equal(currencyForCountry("unknown"), null);
 
-console.log("RICHLIST visitor currency parsing and conversion tests passed.");
+const indiaGeo = await getVisitorGeo({ request: { cf: { country: "IN" } } });
+assert.equal(indiaGeo.status, 200);
+assert.equal(indiaGeo.headers.get("cache-control"), "no-store");
+assert.deepEqual(await indiaGeo.json(), { country: "IN", suggestedCurrency: "INR" });
+
+const unsupportedGeo = await getVisitorGeo({ request: { cf: { country: "XX" } } });
+assert.deepEqual(await unsupportedGeo.json(), { country: null, suggestedCurrency: null });
+
+console.log("RICHLIST visitor currency parsing, conversion and country detection tests passed.");
