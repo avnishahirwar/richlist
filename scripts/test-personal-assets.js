@@ -195,4 +195,26 @@ for (const assetId of [
     assetId + " must disclose that the relationship is self-reported.");
 }
 
+
+const mark = publishedPeople.find(person => person.slug === "mark-zuckerberg");
+assert.ok(mark, "Mark Zuckerberg profile must exist.");
+const markCars = (mark.personal_assets || []).filter(asset =>
+  asset.asset_type === "car" && asset.verification_status === "reported"
+);
+for (const assetId of [
+  "mark-zuckerberg-cadillac-ct5-v-blackwing-reported",
+  "mark-zuckerberg-porsche-911-gt3-touring-reported"
+]) {
+  const car = markCars.find(asset => asset.asset_id === assetId);
+  assert.ok(car, assetId + " must remain in the Mark Zuckerberg vehicle collection.");
+  assert.deepEqual(validatePersonalAsset(car), [], assetId + " must pass personal-asset validation.");
+  assert.equal(car.relationship, "personal_ownership");
+  assert.equal(car.lifecycle_status, "active");
+  assert.ok(car.sources.length >= 2, assetId + " must have two or more sources.");
+  assert.ok(/self-reported|Zuckerberg said|Zuckerberg described/i.test(car.ownership_basis),
+    assetId + " must disclose that the relationship is self-reported.");
+}
+assert.ok(!markCars.some(car => car.asset_id.includes("cayenne")),
+  "The Cayenne built for Priscilla Chan must not be presented as Mark Zuckerberg's personal car.");
+
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");

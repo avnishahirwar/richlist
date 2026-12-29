@@ -1071,6 +1071,80 @@
             "published_date": "2026-10-31"
           }
         ]
+      },
+      {
+        "asset_id": "mark-zuckerberg-cadillac-ct5-v-blackwing-reported",
+        "asset_type": "car",
+        "public_name": "Cadillac CT5-V Blackwing",
+        "manufacturer": "Cadillac",
+        "model": "CT5-V Blackwing",
+        "vehicle_category": "luxury_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Mark Zuckerberg (self-reported)",
+        "ownership_basis": "In an October 2024 Instagram reply, Zuckerberg said he mostly drove a Cadillac CT5-V Blackwing. Motor1 and The Drive independently reported this self-disclosed daily-driver association. RICHLIST records it as reported; no registration or current legal-title record was reviewed.",
+        "description": "Zuckerberg said in October 2024 that he drove a Cadillac CT5-V Blackwing most of the time. The record reflects that dated self-report, not confirmation that the vehicle remains in his possession today.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Mark Zuckerberg Drives a CT5-V Blackwing, Believe It or Not",
+            "publisher": "Motor1",
+            "url": "https://www.motor1.com/news/736039/marck-zuckerberg-car-cadillac-ct5v-blackwing/",
+            "published_date": "2024-10-03",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Mark Zuckerberg Drives a Cadillac CT5-V Blackwing",
+            "publisher": "The Drive",
+            "url": "https://www.thedrive.com/news/mark-zuckerberg-drives-a-cadillac-ct5-v-blackwing",
+            "published_date": "2024-10-04",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "asset_id": "mark-zuckerberg-porsche-911-gt3-touring-reported",
+        "asset_type": "car",
+        "public_name": "Porsche 911 GT3 Touring",
+        "manufacturer": "Porsche",
+        "model": "911 GT3 Touring",
+        "vehicle_category": "sports_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Mark Zuckerberg (self-reported)",
+        "ownership_basis": "In an October 2024 Instagram post, Zuckerberg described the manual 911 GT3 Touring as his car, part of a 'his and hers' pair with a separate Cayenne minivan built for his wife. India Today and evo India report the distinction. RICHLIST records only the GT3 as his reported car; the Cayenne is excluded from his personal-asset list.",
+        "description": "A manual Porsche 911 GT3 Touring Zuckerberg described as his in October 2024. The customized Cayenne shown in the same post was for Priscilla Chan and is not attributed to him as a personal car. Current registration/title has not been independently confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Mark Zuckerberg flaunts ‘his and her’ Porsches, designs minivan for wife",
+            "publisher": "India Today",
+            "url": "https://www.indiatoday.in/business/story/meta-ceo-mark-zuckerberg-designs-minivan-for-wife-shows-off-his-his-and-hers-porsches-2612527-2024-10-07",
+            "published_date": "2024-10-07",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Porsche Cayenne Turbo GT limousine: Mark Zuckerberg's latest custom ride!",
+            "publisher": "evo India",
+            "url": "https://www.evoindia.com/article/mark-zuckerbergs-porsches",
+            "published_date": "2024-10-07",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Mark Zuckerberg Redesigns Porsche Cayenne Turbo GT Into A Minivan For Wife Priscilla Chan, Gets A 911 GT3 For Himself",
+            "publisher": "Benzinga",
+            "url": "https://www.benzinga.com/news/24/10/41201568/mark-zuckerberg-redesigns-porsche-cayenne-turbo-gt-into-a-minivan-for-wife-priscilla-chan-gets-a-911",
+            "published_date": "2024-10-07",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
       }
     ],
     "public_reference_sources": [
