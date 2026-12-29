@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T15:56:34.921Z",
+  "generated_at": "2026-12-29T16:10:20.571Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -3948,20 +3948,20 @@
     "hi/technical-analysis.html": {
       "language": "hi",
       "title": "टेक्निकल एनालिसिस — RICHLIST Premium",
-      "description": "सदस्य की historical price CSV पर browser में SMA, EMA, RSI, MACD, Bollinger Bands और ATR का विश्लेषण; कोई live price feed नहीं दिया जाता।",
+      "description": "RICHLIST Premium का टेक्निकल एनालिसिस अनुभाग। अभी डेटा लाइसेंस और सदस्यता पहुँच तैयार की जा रही है।",
       "canonical": "https://richlist.pages.dev/hi/technical-analysis",
       "robots": "noindex,nofollow",
-      "focus_keyword": "CSV टेक्निकल एनालिसिस",
+      "focus_keyword": "कंपनी टेक्निकल एनालिसिस",
       "secondary_keywords": [
-        "ऐतिहासिक कीमत CSV संकेतक",
-        "SMA EMA RSI MACD विश्लेषण",
-        "RICHLIST Premium"
+        "शेयर बाजार विश्लेषण",
+        "RICHLIST Premium रिसर्च",
+        "मार्केट एनालिसिस"
       ],
       "meta_keywords": [
-        "CSV टेक्निकल एनालिसिस",
-        "ऐतिहासिक कीमत CSV संकेतक",
-        "SMA EMA RSI MACD विश्लेषण",
-        "RICHLIST Premium"
+        "कंपनी टेक्निकल एनालिसिस",
+        "शेयर बाजार विश्लेषण",
+        "RICHLIST Premium रिसर्च",
+        "मार्केट एनालिसिस"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -6183,20 +6183,20 @@
     "technical-analysis.html": {
       "language": "en",
       "title": "Technical Analysis — RICHLIST Premium",
-      "description": "Member-only technical analysis of authorised historical price CSV files with local SMA, EMA, RSI, MACD, Bollinger Bands and ATR calculations; no live price feed is supplied.",
+      "description": "Technical company and market analysis is a planned RICHLIST Premium feature. Public billionaire profiles and free comparison reports remain available.",
       "canonical": "https://richlist.pages.dev/technical-analysis",
       "robots": "noindex,nofollow",
-      "focus_keyword": "CSV technical analysis",
+      "focus_keyword": "company technical analysis",
       "secondary_keywords": [
-        "historical price CSV indicators",
-        "SMA EMA RSI MACD analysis",
-        "RICHLIST Premium technical analysis"
+        "market technical analysis",
+        "RICHLIST Premium research",
+        "stock market analysis"
       ],
       "meta_keywords": [
-        "CSV technical analysis",
-        "historical price CSV indicators",
-        "SMA EMA RSI MACD analysis",
-        "RICHLIST Premium technical analysis"
+        "company technical analysis",
+        "market technical analysis",
+        "RICHLIST Premium research",
+        "stock market analysis"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
