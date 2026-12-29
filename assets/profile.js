@@ -727,7 +727,8 @@
 
   async function renderPersonalAssets(profile) {
     const anchor = byId("profile-education");
-    if (!anchor || !Array.isArray(profile.personal_assets)) return;
+    if (!anchor) return;
+    const profileAssets = Array.isArray(profile.personal_assets) ? profile.personal_assets : [];
 
     try {
       const {
@@ -738,12 +739,11 @@
         isPropertyAsset,
         isReusableAssetImage
       } = await import("/assets/personal-assets.js");
-      const nonCarAssets = profile.personal_assets.filter(asset => asset && asset.asset_type !== "car");
+      const nonCarAssets = profileAssets.filter(asset => asset && asset.asset_type !== "car");
       const verifiedAssets = getCurrentPersonalAssets(nonCarAssets);
       const reportedAssets = getReportedCurrentPersonalAssets(nonCarAssets);
       const formerAssets = getArchivedPersonalAssets(nonCarAssets);
       const unconfirmedAssets = getUnconfirmedStatusPersonalAssets(nonCarAssets);
-      if (!verifiedAssets.length && !reportedAssets.length && !formerAssets.length && !unconfirmedAssets.length) return;
 
       const section = make("section", "profile-detail-section personal-assets-section");
       section.append(make("h2", "detail-heading",
@@ -754,6 +754,19 @@
         locale === "hi"
           ? "सार्वजनिक स्रोतों से पुष्ट संपत्ति और उपयोग-संबंध दिखाए जाते हैं। निजी पते, लाइव लोकेशन और सुरक्षा से जुड़ी जानकारी प्रकाशित नहीं की जाती।"
           : "Publicly sourced asset and use relationships are shown. Private street addresses, live locations and security-sensitive details are not published."));
+
+      if (!verifiedAssets.length && !reportedAssets.length && !formerAssets.length && !unconfirmedAssets.length) {
+        section.append(make("p", "profile-meta",
+          profile.profile_type === "family_wealth_group"
+            ? (locale === "hi"
+              ? "यह परिवार/समूह प्रोफ़ाइल है। किसी सदस्य का जेट, यॉट, क्रूज़ शिप या अन्य वेसल तभी जोड़ा जाएगा जब सार्वजनिक स्रोत उस सदस्य और स्वामित्व/उपयोग संबंध की पुष्टि करें।"
+              : "This is a family/group profile. A member's aircraft, yacht, cruise ship or other vessel is listed only when public sources confirm the person and the ownership/use relationship.")
+            : (locale === "hi"
+              ? "इस प्रोफ़ाइल से जुड़े प्राइवेट जेट, हेलीकॉप्टर, यॉट, क्रूज़ शिप या अन्य वेसल का स्रोत-समीक्षित रिकॉर्ड अभी प्रकाशित नहीं है। इसका अर्थ यह नहीं है कि ऐसी संपत्ति मौजूद नहीं है।"
+              : "No source-reviewed private jet, helicopter, yacht, cruise ship or other vessel record is published for this profile yet. This does not mean that no such asset exists.")));
+        anchor.parentNode.insertBefore(section, anchor);
+        return;
+      }
 
       const assetLabels = {
         private_jet: locale === "hi" ? "प्राइवेट जेट" : "Private jet",
@@ -1415,7 +1428,18 @@
     addField(facts, "Post / position", profile.position);
     addField(facts, "Organization", profile.organization);
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
-    addField(facts, "Date of birth", profile.date_of_birth);
+    const familyGroup = profile.profile_type === "family_wealth_group";
+    addField(facts, locale === "hi" ? "जन्मतिथि" : "Date of birth", profile.date_of_birth,
+      familyGroup
+        ? (locale === "hi" ? "परिवार/समूह प्रोफ़ाइल पर लागू नहीं" : "Not applicable to a family/group profile")
+        : (locale === "hi" ? "सत्यापित सार्वजनिक स्रोत उपलब्ध नहीं" : "Not publicly disclosed in verified sources"));
+    const ageValue = !familyGroup && window.RICHLIST_AGE?.formatAge
+      ? window.RICHLIST_AGE.formatAge(profile)
+      : "";
+    addField(facts, locale === "hi" ? "आयु" : "Age", ageValue,
+      familyGroup
+        ? (locale === "hi" ? "परिवार/समूह प्रोफ़ाइल पर लागू नहीं" : "Not applicable to a family/group profile")
+        : (locale === "hi" ? "सत्यापित सार्वजनिक स्रोत उपलब्ध नहीं" : "Not publicly disclosed in verified sources"));
     addField(facts, "Country", profile.country);
     const formatPublishedRank = value =>
       Number.isInteger(Number(value)) && Number(value) > 0 ? "#" + Number(value) : "";
@@ -1541,6 +1565,12 @@
         mergedRecords = mergePersonalAssetsFromLocal(mergedRecords, localRecords);
       } catch {
         // The first-party profile data remains available if optional asset enrichment fails.
+      }
+      try {
+        const { mergeMissingProfileFieldsFromLocal } = await import("/assets/profile-enrichment.js");
+        mergedRecords = mergeMissingProfileFieldsFromLocal(mergedRecords, localRecords);
+      } catch {
+        // Missing verified enrichment must not break the first-party profile API.
       }
       try {
         const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
