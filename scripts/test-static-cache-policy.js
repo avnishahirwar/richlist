@@ -20,6 +20,19 @@ assert.equal(
   "The original ETag should be preserved when cache headers are added."
 );
 
+for (const variant of ["portrait-128.webp", "portrait-320.webp"]) {
+  const cachedVariant = applyStaticAssetCachePolicy(
+    new Response("portrait derivative", { headers: { "content-type": "image/webp" } }),
+    "/assets/library/people/julia-koch-family/" + variant,
+    "GET"
+  );
+  assert.equal(
+    cachedVariant.headers.get("cache-control"),
+    "public, max-age=31536000, immutable",
+    variant + " must receive the same one-year immutable cache lifetime as the original portrait."
+  );
+}
+
 const jsResponse = new Response("script", {
   headers: { "content-type": "text/javascript" }
 });
