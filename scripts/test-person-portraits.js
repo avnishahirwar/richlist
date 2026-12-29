@@ -253,9 +253,6 @@ for(const tag of directoryPhotoTags){
   assert.match(tag,/loading=["']lazy["']/i,
     "Featured directory card images must remain lazy-loaded.");
 }
-assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
-  "Static content sync must refresh featured cards to use 320px portrait images.");
-
 const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
 assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
@@ -287,6 +284,8 @@ assert.ok(researchJs.includes("portrait.src = image.thumbnail_url || image.url")
 const staticSync=read("scripts/sync-profile-static-content.js");
 assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
   "Small inline person links must use the dedicated portrait variant.");
+assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
+  "Static content sync must refresh featured cards to use 320px portrait images.");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
 
 const css=read("styles.css");
