@@ -109,8 +109,88 @@ function publicUrlForHtmlFile(root, file) {
   return STATIC_ASSET_ORIGIN + "/" + relative;
 }
 
+
+function rewriteJavaScriptModuleSpecifiers(source, sourceUrl, getVersionForPath) {
+  let referencesVersioned = 0;
+  const rewrite = (whole, prefix, quote, specifier, suffix) => {
+    const next = versionStaticAssetUrl(specifier, sourceUrl, getVersionForPath);
+    if (next === specifier) return whole;
+    referencesVersioned++;
+    return prefix + quote + next + suffix;
+  };
+
+  const updated = String(source || "")
+    .replace(/(\bimport\s*\(\s*)(["'])([^"']+)(\2\s*\))/g, rewrite)
+    .replace(/(\bimport\s+)(["'])([^"']+)(\2)/g, rewrite)
+    .replace(/(\bfrom\s*)(["'])([^"']+)(\2)/g, rewrite);
+
+  return { source: updated, referencesVersioned };
+}
+
+function listPublicJavaScriptFiles(root) {
+  const files = [];
+  const rootScript = path.join(root, "app.js");
+  if (fs.existsSync(rootScript) && fs.statSync(rootScript).isFile()) files.push(rootScript);
+
+  const assetsDirectory = path.join(root, "assets");
+  if (!fs.existsSync(assetsDirectory)) return files;
+
+  const visit = directory => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.name.startsWith(".")) continue;
+      const absolute = path.join(directory, entry.name);
+      if (entry.isDirectory()) visit(absolute);
+      else if (entry.isFile() && /\.(?:m?js)$/i.test(entry.name)) files.push(absolute);
+    }
+  };
+  visit(assetsDirectory);
+  return files;
+}
+
+export function versionJavaScriptModuleImports(root) {
+  const rootPath = path.resolve(root);
+  const states = new Map();
+  const versions = new Map();
+  let filesChanged = 0;
+  let referencesVersioned = 0;
+
+  const processModule = file => {
+    const absoluteFile = path.resolve(file);
+    if (versions.has(absoluteFile)) return versions.get(absoluteFile);
+    const state = states.get(absoluteFile);
+    if (state === "processing") {
+      throw new Error("Circular public JavaScript module import prevents content fingerprinting: " +
+        path.relative(rootPath, absoluteFile));
+    }
+
+    states.set(absoluteFile, "processing");
+    const relative = path.relative(rootPath, absoluteFile).split(path.sep).join("/");
+    const sourceUrl = STATIC_ASSET_ORIGIN + "/" + relative;
+    const before = fs.readFileSync(absoluteFile, "utf8");
+    const result = rewriteJavaScriptModuleSpecifiers(before, sourceUrl, pathname => {
+      if (!isVersionableStaticAsset(pathname) || !/\.(?:m?js)$/i.test(pathname)) return null;
+      const dependency = resolveAssetPath(rootPath, pathname);
+      return dependency ? processModule(dependency) : null;
+    });
+
+    if (result.source !== before) {
+      fs.writeFileSync(absoluteFile, result.source);
+      filesChanged++;
+    }
+    referencesVersioned += result.referencesVersioned;
+    const version = createHash("sha256").update(result.source).digest("hex").slice(0, 16);
+    versions.set(absoluteFile, version);
+    states.set(absoluteFile, "done");
+    return version;
+  };
+
+  for (const file of listPublicJavaScriptFiles(rootPath)) processModule(file);
+  return { filesChanged, referencesVersioned };
+}
+
 export function versionHtmlFiles(files, root) {
   const rootPath = path.resolve(root);
+  const moduleVersioning = versionJavaScriptModuleImports(rootPath);
   const getVersionForPath = createAssetVersionResolver(rootPath);
   let filesChanged = 0;
   let assetReferencesVersioned = 0;
@@ -131,6 +211,8 @@ export function versionHtmlFiles(files, root) {
   return {
     filesChecked: files.length,
     filesChanged,
-    assetReferencesVersioned
+    assetReferencesVersioned,
+    moduleFilesChanged: moduleVersioning.filesChanged,
+    moduleReferencesVersioned: moduleVersioning.referencesVersioned
   };
 }
