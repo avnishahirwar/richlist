@@ -114,6 +114,16 @@ for (const profile of published) {
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
+
+    const comparisonLink = html.match(/<a\b(?=[^>]*data-profile-comparison-link)[^>]*>[\s\S]*?<\/a>/i);
+    assert.ok(comparisonLink, "Every individual profile must link directly to the free comparison tool: " + localePath);
+    const comparisonHref = comparisonLink[0].match(/\bhref=["']([^"']+)["']/i)?.[1];
+    assert.equal(comparisonHref, "./compare.html?profile=" + profile.slug,
+      "Profile comparison link must preselect the correct person: " + localePath);
+    assert.ok(comparisonLink[0].includes(localePath.startsWith("hi" + path.sep)
+      ? "अपनी संपत्ति की तुलना करें"
+      : "Compare your net worth"),
+      "Profile comparison CTA must be localized: " + localePath);
   }
 
   assert.ok(sitemap.includes("<loc>" + BASE_URL + "/" + profile.slug + "</loc>"), "English profile missing from sitemap: " + profile.slug);
@@ -148,6 +158,13 @@ for (const directory of [...directories, ...hindiDirectories]) {
     .map(profile => profile.slug);
   assert.equal(actual.length, expected.length, directory.label + " directory row count does not match reviewed Top 100 data.");
   assert.deepEqual([...actual].sort(), [...expected].sort(), directory.label + " directory does not match the reviewed Top 100 profile set.");
+
+  const genderSelect = html.match(/<select id="ranking-gender"[^>]*>[\s\S]*?<\/select>/i);
+  assert.ok(genderSelect, "Directory must expose a gender filter: " + directory.file);
+  for (const value of ["Male", "Female", "Not publicly disclosed"]) {
+    assert.ok(genderSelect[0].includes('value="' + value + '"'),
+      "Directory gender filter must preserve the " + value + " data value: " + directory.file);
+  }
 
   const itemListBlock = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
   assert.ok(itemListBlock, "Directory is missing its structured ItemList: " + directory.file);
@@ -231,5 +248,14 @@ assert.ok(hindiRankingScript.includes("genderLabels[profile.gender]"), "Hindi ra
 assert.ok(hindiRankingScript.includes("profile.position_hi"), "Hindi ranking must use reviewed Hindi role labels where available.");
 assert.ok(hindiRankingScript.includes("profile.industry_hi"), "Hindi ranking must use reviewed Hindi industry labels where available.");
 
+for (const file of ["compare.html", "hi/compare.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, file), "utf8");
+  const genderSelect = html.match(/<select id="comparison-gender"[^>]*>[\s\S]*?<\/select>/i);
+  assert.ok(genderSelect, "Comparison page must include its gender filter: " + file);
+  for (const value of ["Male", "Female", "Not publicly disclosed"]) {
+    assert.ok(genderSelect[0].includes('value="' + value + '"'),
+      "Comparison gender filter must preserve the " + value + " data value: " + file);
+  }
+}
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
