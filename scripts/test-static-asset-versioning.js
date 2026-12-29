@@ -16,7 +16,7 @@ try {
   fs.writeFileSync(path.join(root, "assets", "directory-tools.js"), "export const version = 1;");
   fs.writeFileSync(path.join(root, "assets", "profile-ranking-data.js"), "export const rows = [];");
   fs.writeFileSync(path.join(root, "assets", "today-data.js"), "export const today = [];");
-  fs.writeFileSync(path.join(root, "assets", "today.js"), 'import { today } from "./today-data.js";\\nexport { today };');
+  fs.writeFileSync(path.join(root, "assets", "today.js"), 'import { today } from "./today-data.js"; export { today };');
   fs.writeFileSync(path.join(root, "app.js"), 'import("/assets/profile-ranking-data.js");');
   fs.writeFileSync(path.join(root, "index.html"), [
     '<link rel="preload" href="./styles.css" as="style">',
