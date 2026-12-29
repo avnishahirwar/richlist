@@ -246,13 +246,13 @@ function firstPartySocialImage(person) {
     } catch {}
   }
 
-  localPath = decode(localPath.split("?")[0]).replace(/^\\/+/, "");
+  localPath = decode(localPath.split("?")[0]).replace(/^\/+/, "");
   if (localPath) {
     const absolutePath = path.resolve(ROOT, localPath);
     const insideRoot = absolutePath.startsWith(ROOT + path.sep);
     if (insideRoot && fs.existsSync(absolutePath) && fs.statSync(absolutePath).isFile()) {
       return {
-        url: ORIGIN + "/" + localPath.replace(/\\\\/g, "/"),
+        url: ORIGIN + "/" + localPath.split(path.sep).join("/"),
         alt: (image && (image.alt || image.title)) || (person.name + " portrait"),
         mimeType: path.extname(localPath).toLowerCase() === ".png" ? "image/png"
           : path.extname(localPath).toLowerCase() === ".jpg" || path.extname(localPath).toLowerCase() === ".jpeg" ? "image/jpeg"
