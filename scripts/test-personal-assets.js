@@ -4,6 +4,7 @@ import {
   getCurrentPersonalAssets,
   getReportedCurrentPersonalAssets,
   getArchivedPersonalAssets,
+  getUnconfirmedStatusPersonalAssets,
   isReusableAssetImage,
   mergePersonalAssetsFromLocal,
   validatePersonalAsset
@@ -24,6 +25,7 @@ const verifiedActive = {
 const sold = {...verifiedActive, asset_id:"jet-02", lifecycle_status:"sold", event_date:"2026-01-01"};
 const destroyed = {...verifiedActive, asset_id:"jet-03", lifecycle_status:"destroyed", event_date:"2026-02-01"};
 const reported = {...verifiedActive, asset_id:"jet-04", verification_status:"reported"};
+const statusUnknown = {...verifiedActive, asset_id:"jet-unknown", lifecycle_status:"unknown", verification_status:"reported"};
 const missingEvidence = {...verifiedActive, asset_id:"jet-05", sources:[]};
 const verifiedCar = {
   ...verifiedActive,
@@ -37,6 +39,10 @@ const verifiedCar = {
 
 assert.deepEqual(validatePersonalAsset(verifiedActive), []);
 assert.deepEqual(validatePersonalAsset(verifiedCar), []);
+assert.deepEqual(validatePersonalAsset(statusUnknown), [],
+  "An unknown lifecycle state must not require an invented event date.");
+assert.deepEqual(getUnconfirmedStatusPersonalAssets([statusUnknown]).map(x=>x.asset_id), ["jet-unknown"]);
+assert.deepEqual(getUnconfirmedStatusPersonalAssets([verifiedActive, sold, reported]).map(x=>x.asset_id), []);
 assert.deepEqual(validatePersonalAsset({...sold,event_date:"2015"}), []);
 assert.deepEqual(validatePersonalAsset({...sold,event_date:"2024-10"}), []);
 assert.ok(validatePersonalAsset({...sold,event_date:"2024-13"}).some(x=>x.includes("event date")));
@@ -236,5 +242,27 @@ for (const assetId of [
   assert.ok(/reported association/i.test(car.ownership_basis),
     assetId + " must disclose the reported ownership basis.");
 }
+
+const azim = publishedPeople.find(person => person.slug === "azim-premji");
+assert.ok(azim, "Azim Premji profile must exist.");
+const azimCars = (azim.personal_assets || []).filter(asset => asset.asset_type === "car");
+for (const assetId of [
+  "azim-premji-ford-escort-reported",
+  "azim-premji-toyota-corolla-reported",
+  "azim-premji-mercedes-benz-e-class-reported"
+]) {
+  const car = azimCars.find(asset => asset.asset_id === assetId);
+  assert.ok(car, assetId + " must remain in Azim Premji's vehicle record.");
+  assert.deepEqual(validatePersonalAsset(car), [], assetId + " must pass personal-asset validation.");
+  assert.equal(car.relationship, "personal_ownership");
+  assert.equal(car.lifecycle_status, "unknown");
+  assert.equal(car.verification_status, "reported");
+  assert.equal(car.event_date, undefined, "Do not infer a sale or transfer date for an asset with unknown status.");
+  assert.ok(car.sources.length >= 2, assetId + " must have at least two sources.");
+  assert.ok(/current ownership|present possession|current possession/i.test(car.ownership_basis),
+    assetId + " must distinguish historical reporting from present ownership.");
+}
+assert.equal(getUnconfirmedStatusPersonalAssets(azimCars).length, 3,
+  "All Azim Premji historic cars with unknown current status must appear in the status-unconfirmed group.");
 
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");
