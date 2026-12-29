@@ -129,7 +129,7 @@
 
   function reportTemplate(title, intro, sections, sources, date, portrait = null) {
     const portraitHtml = portrait && /^https:\/\//i.test(portrait.url || "")
-      ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
+      ? '<img class="report-person-portrait" src="' + escapeHtml(portrait.thumbnail_url || portrait.url) + '" alt="' + escapeHtml(portrait.alt || title) + '" loading="lazy" decoding="async">'
       : "";
     const portraitCredit = portrait ? [portrait.credit,portrait.license,portrait.transformation_note].filter(Boolean).join(" · ") : "";
     const sectionHtml = sections.map(section =>
