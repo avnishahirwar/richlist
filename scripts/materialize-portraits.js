@@ -43,6 +43,69 @@ function convertToWebp(source, outputPath) {
   return output;
 }
 
+
+const THUMBNAIL_SIZE = 128;
+
+function convertThumbnailToWebp(source, outputPath) {
+  const result = spawnSync("magick", [
+    "-", "-auto-orient", "-thumbnail", THUMBNAIL_SIZE + "x" + THUMBNAIL_SIZE + ">",
+    "-strip", "-quality", "72", outputPath
+  ], {
+    input: source,
+    encoding: "utf8",
+    maxBuffer: 4 * 1024 * 1024
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) {
+    throw new Error("Thumbnail ImageMagick conversion failed: " +
+      String(result.stderr || result.stdout || ""));
+  }
+  const output = fs.readFileSync(outputPath);
+  if (output.length < 16 ||
+      output.toString("ascii", 0, 4) !== "RIFF" ||
+      output.toString("ascii", 8, 12) !== "WEBP") {
+    throw new Error("Portrait thumbnail is not a valid WebP file: " + outputPath);
+  }
+  return output;
+}
+
+function ensurePortraitThumbnail(profile, fullResolutionBytes, image) {
+  assertSlug(profile.slug);
+  const expectedFullHash = sha256(fullResolutionBytes);
+  if (image.sha256 !== expectedFullHash) {
+    throw new Error("Cannot create a thumbnail from an unverified portrait: " + profile.slug);
+  }
+
+  const thumbnailPath = "assets/library/people/" + profile.slug + "/portrait-128.webp";
+  const outputPath = path.join(ROOT, thumbnailPath);
+  const expectedVersionedUrl = PUBLIC_ORIGIN + "/" + thumbnailPath;
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+
+  if (fs.existsSync(outputPath) &&
+      image.thumbnail_path === thumbnailPath &&
+      image.thumbnail_for_sha256 === expectedFullHash &&
+      /^[a-f0-9]{64}$/i.test(String(image.thumbnail_sha256 || ""))) {
+    const existing = fs.readFileSync(outputPath);
+    const existingHash = sha256(existing);
+    const expectedUrl = expectedVersionedUrl + "?v=" + existingHash.slice(0, 12);
+    if (existingHash === image.thumbnail_sha256 &&
+        image.thumbnail_url === expectedUrl &&
+        existing.length === image.thumbnail_byte_size) {
+      return false;
+    }
+  }
+
+  const thumbnailBytes = convertThumbnailToWebp(fullResolutionBytes, outputPath);
+  const thumbnailHash = sha256(thumbnailBytes);
+  image.thumbnail_path = thumbnailPath;
+  image.thumbnail_sha256 = thumbnailHash;
+  image.thumbnail_byte_size = thumbnailBytes.length;
+  image.thumbnail_max_dimension = THUMBNAIL_SIZE;
+  image.thumbnail_for_sha256 = expectedFullHash;
+  image.thumbnail_url = expectedVersionedUrl + "?v=" + thumbnailHash.slice(0, 12);
+  return true;
+}
+
 async function main() {
   const profiles = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(profiles)) throw new Error("billionaires.json must be an array.");
@@ -50,6 +113,8 @@ async function main() {
   let processed = 0;
   let skipped = 0;
   let versioned = 0;
+  let thumbnailsGenerated = 0;
+  let thumbnailsSkipped = 0;
 
   for (const profile of profiles) {
     const image = profile && profile.image;
@@ -65,6 +130,8 @@ async function main() {
             image.url = versionedUrl;
             versioned++;
           }
+          if (ensurePortraitThumbnail(profile, bytes, image)) thumbnailsGenerated++;
+          else thumbnailsSkipped++;
           skipped++;
           continue;
         }
@@ -169,6 +236,8 @@ async function main() {
     image.byte_size = webp.length;
     image.sha256 = sha256(webp);
     image.url = PUBLIC_ORIGIN + "/" + localPath + "?v=" + image.sha256.slice(0, 12);
+    if (ensurePortraitThumbnail(profile, webp, image)) thumbnailsGenerated++;
+    else thumbnailsSkipped++;
     image.source_storage = image.storage;
     image.storage = "first_party_static_asset";
     image.transformation_note = isPibSource
@@ -186,6 +255,7 @@ async function main() {
 
   fs.writeFileSync(DATA_PATH, JSON.stringify(profiles, null, 2) + "\n");
   console.log("Materialized " + processed + " licensed portrait assets; already-local assets skipped: " + skipped + "; cache-busted portrait URLs updated: " + versioned + ".");
+  console.log("Generated " + thumbnailsGenerated + " small 128px WebP portrait thumbnails; verified existing thumbnails: " + thumbnailsSkipped + ".");
   console.log("RICHLIST first-party portrait import workflow completed.");
 }
 
