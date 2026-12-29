@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { getComparableSnapshotRows } from "../assets/ranking-snapshot-chart.js";
 
 const profiles = JSON.parse(fs.readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
+const chartSource = fs.readFileSync(new URL("../assets/ranking-snapshot-chart.js", import.meta.url), "utf8");
 const pages = [
   ["global-top-100.html", "world", "./assets/ranking-snapshot-chart.js"],
   ["india-top-100.html", "india", "./assets/ranking-snapshot-chart.js"],
@@ -66,6 +67,6 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
 assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
-assert.ok(scriptContent.includes("not the company's share price"),
+assert.ok(chartSource.includes("not the company's share price"),
   "The World wealth chart must clarify that daily movement is personal wealth, not a company share-price return.");
 console.log("RICHLIST snapshot charts: person-level net worth, sourced daily changes, family safeguards and no synthetic history passed.");
