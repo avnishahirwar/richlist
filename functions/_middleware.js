@@ -11,7 +11,31 @@ function routeGroup(pathname) {
   return "/api/" + root;
 }
 
-export function applyStaticAssetCachePolicy(response, pathname, method) {
+// Bump this token whenever a public static JS/CSS asset changes. HTML responses
+// automatically receive URLs carrying this value, so only immutable URLs get a one-year TTL.
+export const STATIC_ASSET_CACHE_VERSION = "20261229-1";
+
+export function versionStaticAssetUrl(assetUrl, baseUrl) {
+  const value = String(assetUrl || "").trim();
+  if (!value) return value;
+
+  try {
+    const parsed = new URL(value, baseUrl);
+    const base = new URL(baseUrl);
+    if (parsed.origin !== base.origin) return value;
+
+    const isStylesheet = parsed.pathname === "/styles.css";
+    const isAssetScript = parsed.pathname.startsWith("/assets/") && /\.(?:m?js)$/i.test(parsed.pathname);
+    if (!isStylesheet && !isAssetScript) return value;
+
+    parsed.searchParams.set("v", STATIC_ASSET_CACHE_VERSION);
+    return parsed.pathname + parsed.search + parsed.hash;
+  } catch {
+    return value;
+  }
+}
+
+export function applyStaticAssetCachePolicy(response, pathname, method, search = "") {
   const requestMethod = String(method || "GET").toUpperCase();
   if (requestMethod !== "GET" && requestMethod !== "HEAD") return response;
   if (response.status !== 200) return response;
@@ -23,12 +47,17 @@ export function applyStaticAssetCachePolicy(response, pathname, method) {
   const contentType = String(response.headers.get("content-type") || "").toLowerCase();
   if (contentType.includes("text/html")) return response;
 
+  const query = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  const hasCurrentAssetVersion = query.get("v") === STATIC_ASSET_CACHE_VERSION;
+
   let cacheControl = null;
   if (assetPath.startsWith("/assets/library/people/")) {
-    // Keep this in sync with the one-year portrait rule in the Cloudflare Pages _headers file.
+    // Portrait URLs are independently content-versioned by their SHA-256 query value.
+    cacheControl = "public, max-age=31536000, immutable";
+  } else if ((assetPath.startsWith("/assets/") || assetPath === "/styles.css") && hasCurrentAssetVersion) {
     cacheControl = "public, max-age=31536000, immutable";
   } else if (assetPath.startsWith("/assets/") || assetPath === "/styles.css") {
-    // Static assets without content-hashed filenames use a shorter revalidation window.
+    // Unversioned asset URLs retain a short revalidation window.
     cacheControl = "public, max-age=86400, stale-while-revalidate=604800";
   }
 
@@ -75,13 +104,30 @@ export async function onRequest(context) {
     const response = await context.next();
     if (method !== "GET" ||
         !String(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
-      return applyStaticAssetCachePolicy(response, url.pathname, method);
+      return applyStaticAssetCachePolicy(response, url.pathname, method, url.search);
     }
 
     return new HTMLRewriter()
+      .on("script[src]", {
+        element(element) {
+          const original = element.getAttribute("src");
+          if (!original) return;
+          const versioned = versionStaticAssetUrl(original, url.href);
+          if (versioned !== original) element.setAttribute("src", versioned);
+        }
+      })
+      .on("link[href]", {
+        element(element) {
+          const original = element.getAttribute("href");
+          if (!original) return;
+          const versioned = versionStaticAssetUrl(original, url.href);
+          if (versioned !== original) element.setAttribute("href", versioned);
+        }
+      })
       .on("head", {
         element(element) {
-          element.append('<script type="module" src="/assets/currency-display.js?v=1"></script>', { html: true });
+          const currencyScript = versionStaticAssetUrl("/assets/currency-display.js", url.href);
+          element.append('<script type="module" src="' + currencyScript + '"></script>', { html: true });
         }
       })
       .transform(response);
