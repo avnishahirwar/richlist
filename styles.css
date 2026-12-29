@@ -676,3 +676,38 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .ranking-snapshot-history{margin:14px 0 0;padding:10px 12px;border-left:2px solid rgba(217,182,110,.45);background:rgba(217,182,110,.045);color:#b7c1ce;font-size:9px;line-height:1.7}
 .ranking-snapshot-disclaimer{margin:8px 0 0;color:#7f8d9d;font-size:8px;line-height:1.6}
 @media(max-width:540px){.ranking-snapshot-panel{padding:15px 13px}.ranking-snapshot-row-head{align-items:flex-start}.ranking-snapshot-value{font-size:12px}.ranking-snapshot-person{font-size:10px}.ranking-snapshot-meta{display:grid;gap:2px}}
+
+/* Premium local technical-analysis workspace */
+.technical-tool{margin:28px 0;display:grid;gap:18px}
+.technical-upload-card,.technical-results{padding:22px;border:1px solid rgba(213,185,128,.22);border-radius:14px;background:rgba(255,255,255,.025)}
+.technical-upload-card h2,.technical-results h2,.technical-results h3{margin:8px 0 12px;font-family:Georgia,serif;font-weight:400}
+.technical-upload-form{display:grid;gap:10px;max-width:560px;margin:18px 0}
+.technical-upload-form label{font-size:12px;color:#c4ced9}
+.technical-upload-form input[type=file]{width:100%;padding:12px;border:1px solid rgba(213,185,128,.25);border-radius:8px;background:#0d1520;color:#dbe3ed}
+.technical-upload-form .button{justify-self:start}
+.technical-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 24px}
+.technical-metric{min-width:0;padding:13px;border:1px solid rgba(213,185,128,.16);border-radius:10px;background:rgba(255,255,255,.025);display:grid;gap:6px}
+.technical-metric-label{font-size:10px;color:#91a0b1;line-height:1.4}
+.technical-metric-value{font-size:18px;color:#f0d9a5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.technical-metric small{font-size:9px;color:#8090a2}
+.technical-chart{min-height:180px;padding:10px;border:1px solid rgba(213,185,128,.12);border-radius:10px;background:#0b121c}
+.technical-chart-svg{display:block;width:100%;height:auto;min-height:150px}
+.technical-chart-grid{stroke:rgba(148,163,184,.14);stroke-width:1}
+.technical-chart-price{stroke:#e5c88a;stroke-width:2.2}
+.technical-chart-sma20{stroke:#66b8a6;stroke-width:1.6}
+.technical-chart-sma50{stroke:#8eaaf0;stroke-width:1.6}
+.technical-chart-legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 4px 0;color:#9aa8b8;font-size:10px}
+.technical-chart-legend-item{display:inline-flex;gap:7px;align-items:center}
+.technical-chart-legend-item i{display:inline-block;width:17px;height:2px}
+.technical-table-wrap{overflow-x:auto;margin:12px 0 18px}
+.technical-results-table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+.technical-results-table th,.technical-results-table td{padding:10px;border-bottom:1px solid rgba(148,163,184,.14);text-align:right;font-variant-numeric:tabular-nums}
+.technical-results-table th:first-child,.technical-results-table td:first-child{text-align:left}
+.technical-results-table th{color:#d5bd8d;font-weight:600}
+#technical-analysis-status{min-height:20px}
+#technical-analysis-status.is-error{color:#ff9a9a}
+@media(max-width:720px){.technical-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.technical-upload-card,.technical-results{padding:16px}}
+@media(max-width:380px){.technical-metric-value{font-size:15px}}
+
+/* Never let component display styles override the HTML hidden state. */
+.technical-tool[hidden],.technical-results[hidden]{display:none!important}
