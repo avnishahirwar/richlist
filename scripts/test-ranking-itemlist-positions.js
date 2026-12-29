@@ -36,7 +36,7 @@ for (const relativePath of pages) {
   assert.ok(genderSelect, relativePath + " must expose the gender filter.");
   const genderOptions = [...genderSelect[1].matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option>/gi)]
     .map(match => ({
-      value: (match[1].match(/\\bvalue="([^"]*)"/i) || [])[1],
+      value: (match[1].match(/\bvalue="([^"]*)"/i) || [])[1],
       label: match[2].replace(/<[^>]*>/g, "").trim()
     }));
   const isHindi = relativePath.startsWith("hi/");
