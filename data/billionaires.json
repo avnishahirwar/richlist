@@ -19514,11 +19514,11 @@
       },
       {
         "platform": "official_website",
-        "status": "verified",
-        "url": "https://gulfbusiness.com/en/2026/lists/meet-the-100-indian-business-leaders-shaping-the-gulfs-future/b-ravi-pillai/",
-        "evidence_url": "https://gulfbusiness.com/en/2026/lists/meet-the-100-indian-business-leaders-shaping-the-gulfs-future/b-ravi-pillai/",
-        "reviewed_at": "2026-12-30",
-        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official RP Group biography page was not independently located in this research pass; third-party leadership and interview sources are listed separately."
       }
     ],
     "compare_eligible": true
@@ -19918,10 +19918,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://www.kalyanjewellers.net/about-us/board-of-directors.php",
-        "evidence_url": "https://www.kalyanjewellers.net/about-us/board-of-directors.php",
+        "url": "https://www.kalyanjewellers.net/images/investors-new/pdf/annual-report/annual-report/Annual%20Report%202025.pdf#page=28",
+        "evidence_url": "https://www.kalyanjewellers.net/images/investors-new/pdf/annual-report/annual-report/Annual%20Report%202025.pdf#page=28",
         "reviewed_at": "2026-12-30",
-        "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+        "notes": "Official Kalyan Jewellers annual report lists T.S. Kalyanaraman as Managing Director; the report does not verify personal wealth."
       }
     ],
     "compare_eligible": true
