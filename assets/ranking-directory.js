@@ -9,6 +9,10 @@
   const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
   const root=hindi?"../":"./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
+  const genderLabels={Male:"पुरुष",Female:"महिला","Not publicly disclosed":undisclosed};
+  const countryLabels={"India":"भारत","United States":"अमेरिका","China":"चीन","France":"फ्रांस","Mexico":"मेक्सिको","Italy":"इटली","Japan":"जापान","Germany":"जर्मनी","Canada":"कनाडा","Nigeria":"नाइजीरिया","Hong Kong":"हांगकांग","Spain":"स्पेन","United Kingdom":"यूनाइटेड किंगडम"};
+  const stateLabels={"Madhya Pradesh":"मध्य प्रदेश","Maharashtra":"महाराष्ट्र","Delhi":"दिल्ली","Gujarat":"गुजरात","Telangana":"तेलंगाना"};
+  const cityLabels={"Bhopal":"भोपाल","Indore":"इंदौर","Mumbai":"मुंबई","Ahmedabad":"अहमदाबाद","Delhi":"दिल्ली","Pune":"पुणे","Hyderabad":"हैदराबाद","New Delhi":"नई दिल्ली","London":"लंदन"};
   function getBand(value) {
     if(value===null||value===undefined||String(value).trim()==="")return "undisclosed";
     const age=Number(value);
@@ -63,6 +67,24 @@
         const profile=bySlug.get(slug);
         const cell=row.querySelector(".ranking-age");
         if(!profile||!cell)return;
+
+        if(hindi) {
+          const genderCell=row.querySelector("td:nth-child(4)");
+          if(genderCell) genderCell.textContent=genderLabels[profile.gender]||undisclosed;
+          const position=row.querySelector(".person-sub");
+          if(position && profile.position_hi) position.textContent=profile.position_hi;
+          const industry=row.querySelector("td:nth-child(7)");
+          if(industry && profile.industry_hi) industry.textContent=profile.industry_hi;
+          const location=row.querySelector("td:nth-child(6)");
+          if(location) {
+            const city=cityLabels[profile.city]||profile.city;
+            const state=stateLabels[profile.state]||profile.state;
+            const country=countryLabels[profile.country]||profile.country;
+            const parts=profile.city ? [city,state||country] : [state||country];
+            const localized=parts.filter(Boolean).join(", ");
+            if(localized) location.textContent=localized;
+          }
+        }
 
         if(link && !link.querySelector(".ranking-person-portrait")) {
           const image=profile.image;
