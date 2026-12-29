@@ -65,10 +65,14 @@ function getPortraitSource(profile) {
       !safeHttps(image.license_url) || !safeHttps(image.source_url)) return null;
 
   const expectedPath = "assets/library/people/" + profile.slug + "/portrait.webp";
+  const checksum = String(image.sha256 || "").toLowerCase();
+  const version = /^[a-f0-9]{64}$/.test(checksum) ? checksum.slice(0, 12) : "";
+  const versionSuffix = version ? "?v=" + version : "";
   const local = image.storage === "first_party_static_asset" &&
     image.local_path === expectedPath &&
-    image.url === "https://richlist.pages.dev/" + expectedPath;
-  if (local) return { src: "/" + expectedPath, mimeType: "image/webp", local: true };
+    !!version &&
+    image.url === "https://richlist.pages.dev/" + expectedPath + versionSuffix;
+  if (local) return { src: "/" + expectedPath + versionSuffix, mimeType: "image/webp", local: true };
 
   let remoteUrl;
   let originalUrl;
