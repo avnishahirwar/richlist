@@ -99,20 +99,29 @@ function formatDate(value, hindi) {
   }).format(parsed);
 }
 
-function copyFor(region, hindi, count) {
+function copyFor(region, hindi, count, profiles = []) {
   const labels = {
     world: hindi ? "विश्व संपत्ति स्नैपशॉट" : "World wealth snapshot",
     india: hindi ? "भारत संपत्ति स्नैपशॉट" : "India wealth snapshot",
     "madhya-pradesh": hindi ? "मध्य प्रदेश संपत्ति स्नैपशॉट" : "Madhya Pradesh wealth snapshot",
     bhopal: hindi ? "भोपाल संपत्ति स्नैपशॉट" : "Bhopal wealth snapshot"
   };
+  const currentSnapshot = region === "world"
+    ? profiles.find(profile => profile?.global_realtime_snapshot)?.global_realtime_snapshot
+    : null;
+  const snapshotDate = currentSnapshot?.as_of_date ? formatDate(currentSnapshot.as_of_date, hindi) : "";
+  const snapshotTime = currentSnapshot?.as_of_time || "";
+  const istTime = currentSnapshot?.as_of_time_ist || "";
+  const worldSubtitle = hindi
+    ? "Forbes Real-Time Top-20 snapshot: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + "। यह RICHLIST की streaming data feed नहीं है।"
+    : "Forbes Real-Time Top-20 snapshot: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + ". This is not a RICHLIST streaming data feed.";
   return {
     eyebrow: hindi ? "स्रोत-आधारित संपत्ति चार्ट" : "SOURCE-DATED WEALTH CHART",
     title: labels[region],
     subtitle: region === "world"
-      ? (hindi
-        ? "Forbes Real-Time Top-20 snapshot: 29 दिसंबर 2026, 06:30 EST / 17:00 IST। यह RICHLIST की streaming data feed नहीं है।"
-        : "Forbes Real-Time Top-20 snapshot: 29 Dec 2026, 06:30 EST / 17:00 IST. This is not a RICHLIST streaming data feed.")
+      ? worldSubtitle
       : (hindi ? "प्रकाशित अनुमान की तुलना — यह शेयर का भाव या लाइव ट्रेडिंग स्क्रीन नहीं है।" :
         "Comparison of published estimates — this is not a stock quote or a live trading screen."),
     count: hindi ? count + " तुलनीय सार्वजनिक अनुमान" : count + " comparable public estimates",
@@ -129,7 +138,7 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
   const host = panel.querySelector("[data-snapshot-rows]");
   const status = panel.querySelector("[data-snapshot-status]");
   const rows = getComparableSnapshotRows(profiles, region, 10);
-  const copy = copyFor(region, hindi, rows.length);
+  const copy = copyFor(region, hindi, rows.length, profiles);
   panel.querySelector("[data-snapshot-eyebrow]").textContent = copy.eyebrow;
   panel.querySelector("[data-snapshot-title]").textContent = copy.title;
   panel.querySelector("[data-snapshot-subtitle]").textContent = copy.subtitle;
