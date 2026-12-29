@@ -35,6 +35,8 @@ assert.equal(mergedMukesh.global_estimated_net_worth, globalCandidate.global_est
   "The dated global estimate must be available on the profile.");
 assert.equal(mergedMukesh.global_net_worth_as_of_date, globalCandidate.global_net_worth_as_of_date);
 assert.deepEqual(mergedMukesh.regional_rankings, globalCandidate.regional_rankings);
+assert.deepEqual(mergedMukesh.global_realtime_snapshot, globalCandidate.global_realtime_snapshot,
+  "The new third-party real-time snapshot must supplement the static profile data.");
 
 const apiWithoutNewPerson = [{ slug: "existing-api-person", status: "published", name: "Keep this API record" }];
 const mergedWithNewPerson = mergeProfileRankingFieldsFromLocal(apiWithoutNewPerson, records);
