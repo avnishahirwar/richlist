@@ -65,7 +65,7 @@ try {
     "Dynamic JavaScript imports must receive content-versioned URLs.");
   const todaySource = fs.readFileSync(path.join(root, "assets", "today.js"), "utf8");
   const todayDataHash = digest(path.join(root, "assets", "today-data.js"));
-  assert.ok(todaySource.includes('./today-data.js?v=' + todayDataHash),
+  assert.ok(todaySource.includes('/assets/today-data.js?v=' + todayDataHash),
     "Static JavaScript module imports must receive content-versioned URLs.");
 
   const rewritten = versionHtmlAssetUrls(
