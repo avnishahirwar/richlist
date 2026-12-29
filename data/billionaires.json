@@ -85,11 +85,11 @@
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to equity and business interests in Tesla, SpaceX and other ventures.",
-    "estimated_net_worth": "969 billion",
+    "estimated_net_worth": "963.9 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "05:20 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "industry": "Technology, electric vehicles and aerospace",
     "companies": [
@@ -100,6 +100,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
         "publisher": "Forbes",
@@ -300,17 +308,18 @@
     ],
     "global_realtime_snapshot": {
       "rank": 1,
-      "net_worth_usd_billion": 962.5,
+      "net_worth_usd_billion": 963.9,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -6500,
-      "daily_change_percent": -0.67,
+      "daily_change_usd_million": 1400,
+      "daily_change_percent": 0.15,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "rank_global_as_of_date": "2026-12-29"
   },
   {
     "slug": "jeff-bezos",
@@ -401,11 +410,11 @@
       }
     ],
     "source_of_wealth": "Publicly attributed to Amazon equity and business interests, alongside other private investments.",
-    "estimated_net_worth": "391 billion",
+    "estimated_net_worth": "390.7 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "05:20 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "industry": "E-commerce, cloud computing and aerospace",
     "companies": [
@@ -415,6 +424,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
         "publisher": "Forbes",
@@ -851,17 +868,18 @@
     ],
     "global_realtime_snapshot": {
       "rank": 2,
-      "net_worth_usd_billion": 390.9,
+      "net_worth_usd_billion": 390.7,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -150.2,
+      "daily_change_usd_million": -167.9,
       "daily_change_percent": -0.04,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "rank_global_as_of_date": "2026-12-29"
   },
   {
     "slug": "mark-zuckerberg",
@@ -968,11 +986,11 @@
       }
     ],
     "source_of_wealth": "Publicly attributed to Meta Platforms equity and related business interests.",
-    "estimated_net_worth": "252.6 billion",
+    "estimated_net_worth": "247.7 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "05:20 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "industry": "Social media and technology",
     "companies": [
@@ -981,6 +999,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
         "publisher": "Forbes",
@@ -1277,17 +1303,18 @@
     ],
     "global_realtime_snapshot": {
       "rank": 3,
-      "net_worth_usd_billion": 250,
+      "net_worth_usd_billion": 247.7,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -2600,
-      "daily_change_percent": -1.04,
+      "daily_change_usd_million": -2300,
+      "daily_change_percent": -0.9,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "rank_global_as_of_date": "2026-12-29"
   },
   {
     "slug": "larry-page",
@@ -1385,11 +1412,11 @@
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
-    "estimated_net_worth": "242.1 billion",
+    "estimated_net_worth": "236.7 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "05:20 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "industry": "Internet search and technology",
     "companies": [
@@ -1398,6 +1425,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
         "publisher": "Forbes",
@@ -1547,17 +1582,18 @@
     ],
     "global_realtime_snapshot": {
       "rank": 4,
-      "net_worth_usd_billion": 239.7,
+      "net_worth_usd_billion": 236.7,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -2400,
-      "daily_change_percent": -1,
+      "daily_change_usd_million": -3000,
+      "daily_change_percent": -1.24,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "rank_global_as_of_date": "2026-12-29"
   },
   {
     "slug": "sergey-brin",
@@ -1655,11 +1691,11 @@
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
-    "estimated_net_worth": "222.9 billion",
+    "estimated_net_worth": "217.9 billion",
     "wealth_scope": "Third-party real-time estimate, not a personal financial statement or liquid-cash figure.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "05:20 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "industry": "Internet search and technology",
     "companies": [
@@ -1668,6 +1704,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — updated 27 December 2026 at 05:20 EST",
         "publisher": "Forbes",
@@ -1855,17 +1899,18 @@
     ],
     "global_realtime_snapshot": {
       "rank": 5,
-      "net_worth_usd_billion": 220.7,
+      "net_worth_usd_billion": 217.9,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -2200,
-      "daily_change_percent": -1,
+      "daily_change_usd_million": -2700,
+      "daily_change_percent": -1.24,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "rank_global_as_of_date": "2026-12-29"
   },
   {
     "slug": "gautam-adani",
@@ -6791,13 +6836,13 @@
       }
     ],
     "source_of_wealth": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer.",
-    "estimated_net_worth": "218.1 billion",
-    "wealth_estimate_value": 218.1,
+    "estimated_net_worth": "215.1 billion",
+    "wealth_estimate_value": 215.1,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Technology and IT infrastructure",
     "companies": [
@@ -6805,6 +6850,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -6880,10 +6933,10 @@
       "url": "https://achievement.org/achiever/michael-dell/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 218.1 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 215.1 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -6965,15 +7018,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 6,
-      "net_worth_usd_billion": 215.5,
+      "net_worth_usd_billion": 215.1,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -2600,
-      "daily_change_percent": -1.19,
+      "daily_change_usd_million": -396.3,
+      "daily_change_percent": -0.18,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -7012,13 +7065,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Larry Ellison co-founded Oracle and serves as its executive chairman and chief technology officer.",
-    "estimated_net_worth": "161 billion",
-    "wealth_estimate_value": 161,
+    "estimated_net_worth": "155.7 billion",
+    "wealth_estimate_value": 155.7,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Enterprise software and cloud technology",
     "companies": [
@@ -7026,6 +7079,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -7086,10 +7147,10 @@
       "url": "https://achievement.org/achiever/larry-j-ellison/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 161 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 155.7 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -7211,15 +7272,15 @@
     ],
     "global_realtime_snapshot": {
       "rank": 7,
-      "net_worth_usd_billion": 158.4,
+      "net_worth_usd_billion": 155.7,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -2600,
-      "daily_change_percent": -1.64,
+      "daily_change_usd_million": -2700,
+      "daily_change_percent": -1.71,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -7230,7 +7291,7 @@
     "status": "published",
     "profile_type": "person",
     "rank_scope": "Global",
-    "rank_global_2026": 8,
+    "rank_global_2026": 10,
     "rank_india_2026": null,
     "summary": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers. Forbes ranked this profile #8 on its 27 December 2026 real-time snapshot with an estimated fortune of USD 147.7 billion. This is a third-party estimate, not an audited personal financial statement.",
     "summary_hi": "स्टीव बाल्मर Microsoft के पूर्व CEO और LA Clippers के चेयरमैन हैं। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 147.7 बिलियन के अनुमान के साथ 8वाँ स्थान मिला। यह तृतीय-पक्ष अनुमान है, निजी वित्तीय विवरण नहीं।",
@@ -7253,13 +7314,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers.",
-    "estimated_net_worth": "147.7 billion",
-    "wealth_estimate_value": 147.7,
+    "estimated_net_worth": "146.4 billion",
+    "wealth_estimate_value": 146.4,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Technology, software and sports",
     "companies": [
@@ -7267,6 +7328,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -7323,10 +7392,10 @@
       "url": "https://www.forbes.com/profile/steve-ballmer/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 147.7 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 146.4 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -7408,15 +7477,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 10,
-      "net_worth_usd_billion": 147,
+      "net_worth_usd_billion": 146.4,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -733.2,
-      "daily_change_percent": -0.5,
+      "daily_change_usd_million": -591.6,
+      "daily_change_percent": -0.4,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -7427,7 +7496,7 @@
     "status": "published",
     "profile_type": "family_wealth_group",
     "rank_scope": "Global",
-    "rank_global_2026": 9,
+    "rank_global_2026": 8,
     "rank_india_2026": null,
     "summary": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone. Forbes ranked this profile #9 on its 27 December 2026 real-time snapshot with an estimated fortune of USD 147.5 billion. This is a third-party estimate, not an audited personal financial statement.",
     "summary_hi": "Forbes ने Rob Walton एवं परिवार की संयुक्त संपत्ति दर्ज की है; इसे केवल Rob Walton की व्यक्तिगत संपत्ति नहीं माना जाना चाहिए। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 147.5 बिलियन के अनुमान के साथ 9वाँ स्थान मिला। यह तृतीय-पक्ष अनुमान है, निजी वित्तीय विवरण नहीं।",
@@ -7457,13 +7526,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Rob Walton and family with combined wealth; the estimate is not attributable to Rob Walton alone.",
-    "estimated_net_worth": "147.5 billion",
-    "wealth_estimate_value": 147.5,
+    "estimated_net_worth": "147.3 billion",
+    "wealth_estimate_value": 147.3,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Combined family or jointly ranked fortune; not attributable to one individual.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Retail and family business holdings",
     "companies": [
@@ -7471,6 +7540,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -7557,10 +7634,10 @@
       "published_date": "2026-12-26",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 147.5 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 147.3 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -7642,16 +7719,16 @@
       "card_url": "https://richlist.pages.dev/assets/library/people/rob-walton-family/portrait-320.webp?v=3e7a0590cf14"
     },
     "global_realtime_snapshot": {
-      "rank": 9,
-      "net_worth_usd_billion": 147.1,
+      "rank": 8,
+      "net_worth_usd_billion": 147.3,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -343.4,
-      "daily_change_percent": -0.23,
+      "daily_change_usd_million": 162.7,
+      "daily_change_percent": 0.11,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -7662,7 +7739,7 @@
     "status": "published",
     "profile_type": "person",
     "rank_scope": "Global",
-    "rank_global_2026": 10,
+    "rank_global_2026": 9,
     "rank_india_2026": null,
     "summary": "Amancio Ortega founded Inditex, the global fashion retail group behind Zara and other brands. Forbes ranked this profile #10 on its 27 December 2026 real-time snapshot with an estimated fortune of USD 147.2 billion. This is a third-party estimate, not an audited personal financial statement.",
     "summary_hi": "अमान्सियो ओर्टेगा ने Inditex की स्थापना की, जो Zara सहित वैश्विक फैशन रिटेल ब्रांडों का समूह है। Forbes के 27 दिसंबर 2026 के रियल-टाइम स्नैपशॉट में USD 147.2 बिलियन के अनुमान के साथ 10वाँ स्थान मिला। यह तृतीय-पक्ष अनुमान है, निजी वित्तीय विवरण नहीं।",
@@ -7685,13 +7762,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Amancio Ortega founded Inditex, the global fashion retail group behind Zara and other brands.",
-    "estimated_net_worth": "147.2 billion",
-    "wealth_estimate_value": 147.2,
+    "estimated_net_worth": "147.1 billion",
+    "wealth_estimate_value": 147.1,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Fashion retail and apparel",
     "companies": [
@@ -7699,6 +7776,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -7774,10 +7859,10 @@
       "url": "https://www.cnmv.es/webservices/verdocumento/ver?e=cxl261wz899%2FgdVkpBY%2BxLpPnVeIVnvzBXWOLHN98d1RkTbOJDSVgXYoK%2BQzluTA#page=23",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 147.2 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 147.1 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -7821,16 +7906,16 @@
       }
     ],
     "global_realtime_snapshot": {
-      "rank": 8,
-      "net_worth_usd_billion": 147.5,
+      "rank": 9,
+      "net_worth_usd_billion": 147.1,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": 315.2,
-      "daily_change_percent": 0.21,
+      "daily_change_usd_million": -40.4,
+      "daily_change_percent": -0.03,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -7865,13 +7950,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Jim Walton and family with combined wealth; the published value refers to family-linked holdings, not a standalone personal valuation.",
-    "estimated_net_worth": "144.2 billion",
-    "wealth_estimate_value": 144.2,
+    "estimated_net_worth": "144 billion",
+    "wealth_estimate_value": 144,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Combined family or jointly ranked fortune; not attributable to one individual.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Retail, banking and family business holdings",
     "companies": [
@@ -7879,6 +7964,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -7952,10 +8045,10 @@
       "published_date": "2026-12-27",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 144.2 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 144 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -8038,15 +8131,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 11,
-      "net_worth_usd_billion": 143.9,
+      "net_worth_usd_billion": 144,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -342.6,
-      "daily_change_percent": -0.24,
+      "daily_change_usd_million": 162.3,
+      "daily_change_percent": 0.11,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -8087,13 +8180,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Alice Walton is a philanthropist and arts patron who founded Crystal Bridges Museum of American Art.",
-    "estimated_net_worth": "133.7 billion",
-    "wealth_estimate_value": 133.7,
+    "estimated_net_worth": "133.5 billion",
+    "wealth_estimate_value": 133.5,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Retail investments, philanthropy and arts",
     "companies": [
@@ -8101,6 +8194,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -8156,10 +8257,10 @@
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 133.7 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 133.5 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -8241,15 +8342,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 12,
-      "net_worth_usd_billion": 133.3,
+      "net_worth_usd_billion": 133.5,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -334.5,
-      "daily_change_percent": -0.25,
+      "daily_change_usd_million": 158.5,
+      "daily_change_percent": 0.12,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -8288,13 +8389,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer.",
-    "estimated_net_worth": "124 billion",
-    "wealth_estimate_value": 124,
+    "estimated_net_worth": "122.5 billion",
+    "wealth_estimate_value": 122.5,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Semiconductors, accelerated computing and AI",
     "companies": [
@@ -8302,6 +8403,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -8365,10 +8474,10 @@
       "url": "https://www.forbes.com/profile/jensen-huang/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 124 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 122.5 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -8450,15 +8559,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 13,
-      "net_worth_usd_billion": 124,
+      "net_worth_usd_billion": 122.5,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": 17,
-      "daily_change_percent": 0.01,
+      "daily_change_usd_million": -1600,
+      "daily_change_percent": -1.25,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -8493,13 +8602,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Carlos Slim Helu and family with a combined estimate; the published amount is family-linked wealth, not a separate personal valuation.",
-    "estimated_net_worth": "121.3 billion",
-    "wealth_estimate_value": 121.3,
+    "estimated_net_worth": "121.7 billion",
+    "wealth_estimate_value": 121.7,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Combined family or jointly ranked fortune; not attributable to one individual.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Telecommunications, retail and diversified investments",
     "companies": [
@@ -8507,6 +8616,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -8564,10 +8681,10 @@
       "url": "https://www.forbes.com/profile/carlos-slim-helu/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 121.3 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 121.7 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -8653,12 +8770,12 @@
       "net_worth_usd_billion": 121.7,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": 335.8,
-      "daily_change_percent": 0.28,
+      "daily_change_usd_million": 278,
+      "daily_change_percent": 0.23,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -8716,13 +8833,13 @@
       }
     ],
     "source_of_wealth": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation.",
-    "estimated_net_worth": "118.8 billion",
-    "wealth_estimate_value": 118.8,
+    "estimated_net_worth": "119 billion",
+    "wealth_estimate_value": 119,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Software, technology and philanthropy",
     "companies": [
@@ -8730,6 +8847,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -8812,10 +8937,10 @@
       "url": "https://www.govinfo.gov/content/pkg/CHRG-110hhrg41066/html/CHRG-110hhrg41066.htm",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 118.8 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 119 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -8897,15 +9022,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 15,
-      "net_worth_usd_billion": 118.9,
+      "net_worth_usd_billion": 119,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": 142.5,
-      "daily_change_percent": 0.12,
+      "daily_change_usd_million": 39.3,
+      "daily_change_percent": 0.03,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -8944,8 +9069,8 @@
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Digital asset exchange and blockchain",
     "companies": [
@@ -8953,6 +9078,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -9009,10 +9142,10 @@
       "url": "https://www.forbes.com/profile/changpeng-zhao/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
     "global_estimated_net_worth": "USD 114.6 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -9097,8 +9230,8 @@
       "net_worth_usd_billion": 114.6,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
       "daily_change_usd_million": null,
@@ -9136,13 +9269,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Bernard Arnault and family with a combined estimate. LVMH identifies Bernard Arnault as its chairman and chief executive officer.",
-    "estimated_net_worth": "108.8 billion",
-    "wealth_estimate_value": 108.8,
+    "estimated_net_worth": "108.2 billion",
+    "wealth_estimate_value": 108.2,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Combined family or jointly ranked fortune; not attributable to one individual.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Luxury goods, fashion and retail",
     "companies": [
@@ -9150,6 +9283,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -9206,10 +9347,10 @@
       "url": "https://www.forbes.com/profile/bernard-arnault/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 108.8 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 108.2 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -9292,15 +9433,15 @@
     },
     "global_realtime_snapshot": {
       "rank": 17,
-      "net_worth_usd_billion": 109,
+      "net_worth_usd_billion": 108.2,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": 216.3,
-      "daily_change_percent": 0.2,
+      "daily_change_usd_million": -848.7,
+      "daily_change_percent": -0.78,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -9328,13 +9469,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Forbes lists Françoise Bettencourt Meyers and family with combined wealth; L'Oréal's ownership disclosure identifies the family's shareholding.",
-    "estimated_net_worth": "102.4 billion",
-    "wealth_estimate_value": 102.4,
+    "estimated_net_worth": "101.3 billion",
+    "wealth_estimate_value": 101.3,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Combined family or jointly ranked fortune; not attributable to one individual.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Beauty, cosmetics and family investments",
     "companies": [
@@ -9342,6 +9483,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -9405,10 +9554,10 @@
       "url": "https://www.forbes.com/profile/francoise-bettencourt-meyers/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 102.4 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 101.3 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -9453,15 +9602,15 @@
     ],
     "global_realtime_snapshot": {
       "rank": 18,
-      "net_worth_usd_billion": 101.5,
+      "net_worth_usd_billion": 101.3,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -894.5,
-      "daily_change_percent": -0.87,
+      "daily_change_usd_million": -981.5,
+      "daily_change_percent": -0.96,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -9495,13 +9644,13 @@
     "achievements": [],
     "social_profiles": [],
     "source_of_wealth": "Thomas Peterffy founded Interactive Brokers and serves as chairman of its board.",
-    "estimated_net_worth": "96.4 billion",
-    "wealth_estimate_value": 96.4,
+    "estimated_net_worth": "95.2 billion",
+    "wealth_estimate_value": 95.2,
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Financial technology and brokerage",
     "companies": [
@@ -9509,6 +9658,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -9572,10 +9729,10 @@
       "url": "https://www.forbes.com/profile/thomas-peterffy/",
       "accessed_date": "2026-12-28"
     },
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "USD 96.4 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
+    "global_estimated_net_worth": "USD 95.2 billion",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -9620,15 +9777,15 @@
     ],
     "global_realtime_snapshot": {
       "rank": 19,
-      "net_worth_usd_billion": 95.3,
+      "net_worth_usd_billion": 95.2,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
-      "daily_change_usd_million": -1100,
-      "daily_change_percent": -1.19,
+      "daily_change_usd_million": -64.6,
+      "daily_change_percent": -0.07,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     }
   },
@@ -9691,8 +9848,8 @@
     "wealth_estimate_unit": "billion",
     "wealth_scope": "Forbes Real-Time estimate as of 27 December 2026, 12:25pm EST.",
     "currency": "USD",
-    "as_of_date": "2026-12-27",
-    "as_of_time": "12:25 EST",
+    "as_of_date": "2026-12-29",
+    "as_of_time": "03:50pm EST",
     "income_status": "Personal annual income is not separately disclosed in the cited ranking source.",
     "industry": "Financial technology, media and philanthropy",
     "companies": [
@@ -9700,6 +9857,14 @@
     ],
     "reviewed_at": "2026-12-27",
     "sources": [
+      {
+        "title": "Forbes Real-Time Billionaires — 29 December 2026 03:50pm EST snapshot",
+        "publisher": "Forbes",
+        "url": "https://tollbit.forbes.com/real-time-billionaires/",
+        "source_type": "global_rank_and_real_time_net_worth",
+        "published_date": "2026-12-29",
+        "accessed_date": "2026-12-30"
+      },
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
         "publisher": "Forbes",
@@ -9768,10 +9933,10 @@
     "reported_age": null,
     "reported_age_as_of": null,
     "reported_age_source": null,
-    "rank_global_as_of_date": "2026-12-27",
-    "global_net_worth_as_of_date": "2026-12-27",
+    "rank_global_as_of_date": "2026-12-29",
+    "global_net_worth_as_of_date": "2026-12-29",
     "global_estimated_net_worth": "USD 94.9 billion",
-    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires",
+    "global_net_worth_source_url": "https://tollbit.forbes.com/real-time-billionaires/",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -9856,8 +10021,8 @@
       "net_worth_usd_billion": 94.9,
       "currency": "USD",
       "as_of_date": "2026-12-29",
-      "as_of_time": "06:30 EST",
-      "as_of_time_ist": "17:00 IST",
+      "as_of_time": "03:50pm EST",
+      "as_of_time_ist": "02:20 IST (30 Dec 2026)",
       "source_name": "Forbes Real-Time Billionaires",
       "source_url": "https://tollbit.forbes.com/real-time-billionaires/",
       "daily_change_usd_million": null,
