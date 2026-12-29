@@ -8,7 +8,7 @@
       "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
       "loading":"स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है…",
       "netWorth":"अनुमानित कुल संपत्ति",
-      "lastChange":"पिछला बदलाव",
+      "lastChange":"दैनिक परिवर्तन",
       "yearChange":"वर्ष-दर-वर्ष बदलाव",
       "wealthPerformance":"संपत्ति का प्रदर्शन",
       "movement":"कुल संपत्ति में बदलाव",
@@ -23,7 +23,7 @@
     }
   };
   const tr = key => translations[locale]?.[key] || ({
-    netWorth:"ESTIMATED NET WORTH",lastChange:"LAST CHANGE",yearChange:"YEAR-OVER-YEAR",
+    netWorth:"ESTIMATED NET WORTH",lastChange:"DAILY CHANGE",yearChange:"YEAR-OVER-YEAR",
     wealthPerformance:"WEALTH PERFORMANCE",movement:"Net worth movement",history:"Historical net worth",
     awaiting:"Awaiting verified snapshots",compare:"Compare your wealth",
     compareCopy:"Compare with this profile free and download your personal report card.",
@@ -546,6 +546,17 @@
     if (!overview || document.getElementById("profile-wealth-history")) return;
     const history = profileHistory(profile);
     const changes = profileChanges(history);
+    const realtimeSnapshot = profile.global_realtime_snapshot;
+    if (realtimeSnapshot && Number.isFinite(Number(realtimeSnapshot.daily_change_usd_million))) {
+      changes.last = {
+        value: Number(realtimeSnapshot.daily_change_usd_million),
+        unit: "million",
+        currency: "USD",
+        reference: "previous trading-day close",
+        percent: Number.isFinite(Number(realtimeSnapshot.daily_change_percent))
+          ? Number(realtimeSnapshot.daily_change_percent) : null
+      };
+    }
     const panel = make("section","wealth-panel profile-detail-section");
     panel.id = "profile-wealth-history";
     const heading = make("div","wealth-panel-heading");
@@ -564,8 +575,17 @@
     };
     const currency = profile.currency || "USD";
     addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
-    addMetric(tr("lastChange"),changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
-      changes.last ? "vs "+profileDateLabel(changes.last.reference) : tr("awaiting"),
+    const dailyChangeLabel = changes.last
+      ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) +
+        (changes.last.percent === null || changes.last.percent === undefined ? "" :
+          " (" + (changes.last.percent > 0 ? "+" : "") + changes.last.percent.toFixed(2) + "%)")
+      : "—";
+    const dailyChangeNote = changes.last
+      ? (changes.last.reference === "previous trading-day close"
+        ? (locale === "hi" ? "पिछले कारोबारी दिन के बंद भाव की तुलना में" : "vs previous trading-day close")
+        : "vs " + profileDateLabel(changes.last.reference))
+      : tr("awaiting");
+    addMetric(tr("lastChange"),dailyChangeLabel,dailyChangeNote,
       changes.last ? changes.last.value>=0 : null);
     addMetric(tr("yearChange"),changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
       changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
