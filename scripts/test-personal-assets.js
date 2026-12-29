@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   getCurrentPersonalAssets,
@@ -139,4 +140,39 @@ assert.equal(isReusableAssetImage(reusable), true);
 assert.equal(isReusableAssetImage({...reusable,license_url:"http://example.com/license"}), false);
 assert.ok(validatePersonalAsset({...verifiedActive,image:{url:"https://example.com/image.webp"}}).some(x=>x.includes("Image")));
 
+const publishedPeople = JSON.parse(readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
+const mukesh = publishedPeople.find(person => person.slug === "mukesh-ambani");
+assert.ok(mukesh, "Mukesh Ambani profile must exist.");
+const reportedCars = (mukesh.personal_assets || []).filter(asset =>
+  asset.asset_type === "car" && asset.verification_status === "reported"
+);
+assert.ok(reportedCars.length >= 5, "Mukesh Ambani's reported car collection must retain the five sourced records.");
+for (const car of reportedCars) {
+  assert.deepEqual(validatePersonalAsset(car), [], car.asset_id + " must pass personal-asset validation.");
+  assert.ok(car.sources.length >= 2, car.asset_id + " must have two or more supporting sources.");
+  assert.ok(car.ownership_basis && /reported|report/i.test(car.ownership_basis),
+    car.asset_id + " must disclose its reported ownership basis.");
+}
+assert.ok(reportedCars.some(car => car.asset_id === "mukesh-ambani-rolls-royce-cullinan-reliance" && car.relationship === "company_owned"),
+  "The Cullinan bought and registered by Reliance must remain classified as a company-owned record.");
+assert.ok(reportedCars.some(car => car.asset_id === "mukesh-ambani-rolls-royce-phantom-viii-reported" && car.relationship === "company_owned"),
+  "The Phantom guest-transport cars must not be presented as Mukesh Ambani's personal property.");
+
+const expectedReportedCarCounts = {
+  "gautam-adani": 3,
+  "cyrus-poonawalla": 3,
+  "kumar-mangalam-birla": 2,
+  "lakshmi-mittal": 2
+};
+for (const [slug, minimum] of Object.entries(expectedReportedCarCounts)) {
+  const person = publishedPeople.find(item => item.slug === slug);
+  assert.ok(person, slug + " profile must exist.");
+  const cars = (person.personal_assets || []).filter(asset => asset.asset_type === "car" && asset.verification_status === "reported");
+  assert.ok(cars.length >= minimum, slug + " must retain its source-backed reported car records.");
+  for (const car of cars) {
+    assert.deepEqual(validatePersonalAsset(car), [], car.asset_id + " must pass validation.");
+    assert.ok(car.sources.length >= 2, car.asset_id + " must have at least two source links.");
+    assert.ok(car.ownership_basis && /reported|report/i.test(car.ownership_basis));
+  }
+}
 console.log("RICHLIST personal asset lifecycle and evidence checks passed.");
