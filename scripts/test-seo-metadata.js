@@ -211,6 +211,15 @@ assert.equal(png.readUInt32BE(16), 1200);
 assert.equal(png.readUInt32BE(20), 630);
 
 const people = JSON.parse(fs.readFileSync(path.join(ROOT, "data/billionaires.json"), "utf8"));
+const defaultSocialImage = metadata.social_card.url;
+for (const person of people.filter(item => item.image && item.image.url && !item.image.local_path)) {
+  for (const relative of [person.slug + ".html", "hi/" + person.slug + ".html"]) {
+    const page = metadata.pages[relative];
+    assert.ok(page, relative + " must retain its metadata entry.");
+    assert.equal(page.open_graph_image, defaultSocialImage,
+      relative + " must use the first-party social card when its portrait is not stored locally.");
+  }
+}
 const portraits = people.filter(person => person.image && person.image.local_path);
 assert.ok(portraits.length >= 14, "At least the 14 rights-reviewed first-party portraits must remain present.");
 for (const person of portraits) {
