@@ -36,6 +36,12 @@ assert.ok(rupeeSymbol, "Compact INR symbol values should be parsed.");
 assert.equal(rupeeSymbol.currency, "INR");
 assert.equal(rupeeSymbol.multiplier, 1e7);
 
+const suffixValue = parseMoneyText("+ 0.85 USD billion");
+assert.ok(suffixValue, "Currency-after amount style from the daily dashboard should be parsed.");
+assert.equal(suffixValue.currency, "USD");
+assert.equal(suffixValue.amount, 0.85);
+assert.equal(suffixValue.sign, "+");
+
 assert.equal(parseMoneyText("₹999"), null, "Amounts without a wealth unit should not be rewritten.");
 assert.equal(parseMoneyText("Not publicly disclosed"), null);
 
