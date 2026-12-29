@@ -48,18 +48,25 @@ const CURRENCY_CACHE_MS = 7 * 24 * 60 * 60 * 1000;
 export function parseMoneyText(text) {
   if (typeof text !== "string") return null;
   const value = text.replace(/\u00a0/g, " ").trim();
-  const match = value.match(/^([+\-−]?)\s*(US\$|CA\$|AU\$|NZ\$|SG\$|HK\$|[A-Z]{3}|₹|€|£|¥|₩|₺|₽|\$)\s*([\d,]+(?:\.\d+)?)\s*(lakh\s+crore|trillion|billion|million|crore|lakh|thousand|T|B|M|Cr|L|K)$/i);
-  if (!match) return null;
+  const unitPattern = "(lakh\\s+crore|trillion|billion|million|crore|lakh|thousand|T|B|M|Cr|L|K)";
+  const currencyPattern = "(US\\$|CA\\$|AU\\$|NZ\\$|SG\\$|HK\\$|[A-Z]{3}|₹|€|£|¥|₩|₺|₽|\\$)";
+  const prefix = value.match(new RegExp("^([+\\-−]?)\\s*" + currencyPattern + "\\s*([\\d,]+(?:\\.[\\d]+)?)\\s*" + unitPattern + "$", "i"));
+  const suffix = prefix ? null : value.match(new RegExp("^([+\\-−]?)\\s*([\\d,]+(?:\\.[\\d]+)?)\\s*" + currencyPattern + "\\s*" + unitPattern + "$", "i"));
+  const sign = prefix ? prefix[1] : suffix?.[1];
+  const tokenValue = prefix ? prefix[2] : suffix?.[3];
+  const amountValue = prefix ? prefix[3] : suffix?.[2];
+  const unitValue = prefix ? prefix[4] : suffix?.[4];
+  if (!tokenValue || !amountValue || !unitValue) return null;
 
-  const token = match[2].toUpperCase();
-  const currency = SYMBOL_TO_CURRENCY[token] || SYMBOL_TO_CURRENCY[match[2]] || token;
-  const amount = Number(match[3].replace(/,/g, ""));
-  const unit = match[4].toLowerCase().replace(/\s+/g, " ");
+  const token = tokenValue.toUpperCase();
+  const currency = SYMBOL_TO_CURRENCY[token] || SYMBOL_TO_CURRENCY[tokenValue] || token;
+  const amount = Number(amountValue.replace(/,/g, ""));
+  const unit = unitValue.toLowerCase().replace(/\\s+/g, " ");
   const multiplier = UNIT_MULTIPLIERS[unit];
 
   if (!Number.isFinite(amount) || amount < 0 || !Number.isFinite(multiplier)) return null;
   return {
-    sign: match[1] === "+" ? "+" : (match[1] === "-" || match[1] === "−" ? "−" : ""),
+    sign: sign === "+" ? "+" : (sign === "-" || sign === "−" ? "−" : ""),
     currency,
     amount,
     unit,
