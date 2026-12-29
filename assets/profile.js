@@ -555,7 +555,9 @@
         unit: "million",
         currency: "USD",
         reference: "previous trading-day close",
-        percent: Number.isFinite(Number(realtimeSnapshot.daily_change_percent))
+        percent: realtimeSnapshot.daily_change_percent !== null &&
+          realtimeSnapshot.daily_change_percent !== undefined &&
+          Number.isFinite(Number(realtimeSnapshot.daily_change_percent))
           ? Number(realtimeSnapshot.daily_change_percent) : null
       };
     }
