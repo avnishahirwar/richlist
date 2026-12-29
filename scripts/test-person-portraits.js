@@ -244,10 +244,10 @@ assert.ok(research.includes("research-ownership-person"),"Ownership relationship
 assert.ok(research.includes("loadProfilesBySlug"),"Research portraits must be matched from first-party records.");
 
 const homeHtml=read("index.html");
-const directoryPhotoTags=[...homeHtml.matchAll(/<img\\b[^>]*class=["'][^"']*\\bdirectory-photo\\b[^"']*["'][^>]*>/gi)].map(match=>match[0]);
+const directoryPhotoTags=[...homeHtml.matchAll(/<img\b[^>]*class=["'][^"']*\bdirectory-photo\b[^"']*["'][^>]*>/gi)].map(match=>match[0]);
 assert.ok(directoryPhotoTags.length>0,"Homepage must keep its featured directory photo cards.");
 for(const tag of directoryPhotoTags){
-  assert.match(tag,/src=["'][^"']*portrait-320\\.webp\\?v=[a-f0-9]{12}["']/i,
+  assert.match(tag,/src=["'][^"']*portrait-320\.webp\?v=[a-f0-9]{12}["']/i,
     "Featured homepage directory cards must load the 320px content-versioned WebP.");
   assert.match(tag,/loading=["']lazy["']/i,
     "Featured directory card images must remain lazy-loaded.");
