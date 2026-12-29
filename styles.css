@@ -708,3 +708,6 @@ button:disabled{opacity:.48;cursor:not-allowed}
 #technical-analysis-status.is-error{color:#ff9a9a}
 @media(max-width:720px){.technical-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.technical-upload-card,.technical-results{padding:16px}}
 @media(max-width:380px){.technical-metric-value{font-size:15px}}
+
+/* Never let component display styles override the HTML hidden state. */
+.technical-tool[hidden],.technical-results[hidden]{display:none!important}
