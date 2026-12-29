@@ -70,8 +70,7 @@ export function mergeMissingProfileFieldsFromLocal(apiRecords, localRecords) {
       record.profile_type === "family_wealth_group" ||
       local.profile_type === "family_wealth_group";
 
-    if (!isFamilyGroup && hasVerifiedDob(local) &&
-        (!hasVerifiedDob(record) || record.date_of_birth !== local.date_of_birth)) {
+    if (!isFamilyGroup && hasVerifiedDob(local) && !hasVerifiedDob(record)) {
       patch.date_of_birth = local.date_of_birth;
       patch.date_of_birth_status = local.date_of_birth_status;
       patch.date_of_birth_source = local.date_of_birth_source;
