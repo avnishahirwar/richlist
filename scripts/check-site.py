@@ -157,6 +157,73 @@ for json_file in (ROOT / "data/profile-schema.json", ROOT / "data/dossiers.json"
 
 try:
     sitemap_root = ET.parse(ROOT / "sitemap.xml").getroot()
+    sitemap_path = ROOT / "sitemap.xml"
+    sitemap_text = sitemap_path.read_text(encoding="utf-8")
+    sitemap_namespace = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    image_namespace = "http://www.google.com/schemas/sitemap-image/1.1"
+    if not sitemap_text.startswith('<?xml version="1.0" encoding="UTF-8"?>'):
+        report("sitemap.xml must begin with a UTF-8 XML declaration.")
+    if sitemap_root.tag != "{" + sitemap_namespace + "}urlset":
+        report("sitemap.xml root must be the standard sitemap urlset element.")
+    if image_namespace not in sitemap_text:
+        report("sitemap.xml must declare the Google image sitemap namespace.")
+    sitemap_url_nodes = sitemap_root.findall("{" + sitemap_namespace + "}url")
+    sitemap_loc_nodes = [node.find("{" + sitemap_namespace + "}loc") for node in sitemap_url_nodes]
+    all_sitemap_locs = [node.text.strip() for node in sitemap_loc_nodes if node is not None and node.text and node.text.strip()]
+    if len(all_sitemap_locs) != len(sitemap_loc_nodes):
+        report("Every sitemap url entry must contain a non-empty loc element.")
+    if len(all_sitemap_locs) != len(set(all_sitemap_locs)):
+        report("sitemap.xml must not contain duplicate loc URLs.")
+    if len(all_sitemap_locs) > 50000:
+        report("sitemap.xml exceeds the 50,000 URL limit.")
+    if sitemap_path.stat().st_size > 50 * 1024 * 1024:
+        report("sitemap.xml exceeds the 50 MB uncompressed size limit.")
+    for sitemap_url in all_sitemap_locs:
+        parsed_sitemap_url = urlparse(sitemap_url)
+        if parsed_sitemap_url.scheme != "https" or parsed_sitemap_url.netloc != "richlist.pages.dev" or parsed_sitemap_url.query or parsed_sitemap_url.fragment:
+            report(f"sitemap.xml contains a non-canonical or off-host URL: {sitemap_url}")
+
+    robots_path = ROOT / "robots.txt"
+    robots_lines = [line.strip() for line in robots_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not any(line.lower() == "allow: /" for line in robots_lines):
+        report("robots.txt must allow crawling of the site root.")
+    if not any(line.lower() == "sitemap: https://richlist.pages.dev/sitemap.xml" for line in robots_lines):
+        report("robots.txt must declare the canonical RICHLIST sitemap URL.")
+    if any(line.lower() == "disallow: /sitemap.xml" for line in robots_lines):
+        report("robots.txt must not block the sitemap URL.")
+
+    headers_lines = (ROOT / "_headers").read_text(encoding="utf-8").splitlines()
+    def get_static_header_block(route):
+        try:
+            start = next(index for index, line in enumerate(headers_lines) if line.strip() == route)
+        except StopIteration:
+            return []
+        block = []
+        for line in headers_lines[start + 1:]:
+            if not line.strip():
+                break
+            block.append(line.strip().lower())
+        return block
+
+    required_static_headers = {
+        "/sitemap.xml": (
+            "content-type: application/xml; charset=utf-8",
+            "cache-control: public, max-age=300, s-maxage=300",
+            "x-content-type-options: nosniff"
+        ),
+        "/robots.txt": (
+            "content-type: text/plain; charset=utf-8",
+            "cache-control: public, max-age=300, s-maxage=300",
+            "x-content-type-options: nosniff"
+        )
+    }
+    for route, required_headers in required_static_headers.items():
+        actual_headers = get_static_header_block(route)
+        if not actual_headers:
+            report(f"_headers is missing an explicit static response header block for {route}.")
+        for required_header in required_headers:
+            if required_header not in actual_headers:
+                report(f"_headers {route} block is missing: {required_header}")
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":
@@ -230,4 +297,4 @@ if ERRORS:
     print("\n".join("ERROR: " + item for item in ERRORS))
     sys.exit(1)
 
-print(f"Site check passed: {len(html_files)} HTML pages, profile records, licences, local links, JSON and sitemap are valid.")
+print(f"Site check passed: {len(html_files)} HTML pages, profile records, licences, local links, JSON, sitemap XML, robots.txt and delivery headers are valid.")
