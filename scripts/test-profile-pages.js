@@ -214,18 +214,18 @@ const hindiRankingPages = [
 for (const relative of hindiRankingPages) {
   const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
   assert.match(html, /<html lang="hi-IN">/, relative + " must declare Hindi locale.");
-  assert.match(html, /<option value="Male">पुरुष<\\/option>/, relative + " must localize Male without changing the filter value.");
-  assert.match(html, /<option value="Female">महिला<\\/option>/, relative + " must localize Female without changing the filter value.");
-  assert.match(html, /<option value="Not publicly disclosed">सार्वजनिक रूप से उपलब्ध नहीं<\\/option>/,
+  assert.match(html, /<option value="Male">पुरुष<\/option>/, relative + " must localize Male without changing the filter value.");
+  assert.match(html, /<option value="Female">महिला<\/option>/, relative + " must localize Female without changing the filter value.");
+  assert.match(html, /<option value="Not publicly disclosed">सार्वजनिक रूप से उपलब्ध नहीं<\/option>/,
     relative + " must localize undisclosed gender without changing the filter value.");
-  assert.doesNotMatch(html, /<td>(?:Male|Female|Not publicly disclosed)<\\/td>/,
+  assert.doesNotMatch(html, /<td>(?:Male|Female|Not publicly disclosed)<\/td>/,
     relative + " must not expose English gender values in rendered ranking rows.");
-  assert.match(html, /<div class="eyebrow" data-snapshot-eyebrow>स्रोत और तारीख सहित संपत्ति चार्ट<\\/div>/,
+  assert.match(html, /<div class="eyebrow" data-snapshot-eyebrow>स्रोत और तारीख सहित संपत्ति चार्ट<\/div>/,
     relative + " must localize the wealth chart label.");
 }
 const hindiCompare = fs.readFileSync(path.join(ROOT, "hi", "compare.html"), "utf8");
-assert.match(hindiCompare, /<option value="Male">पुरुष<\\/option>/);
-assert.match(hindiCompare, /<option value="Female">महिला<\\/option>/);
+assert.match(hindiCompare, /<option value="Male">पुरुष<\/option>/);
+assert.match(hindiCompare, /<option value="Female">महिला<\/option>/);
 const hindiRankingScript = fs.readFileSync(path.join(ROOT, "assets", "ranking-directory.js"), "utf8");
 assert.ok(hindiRankingScript.includes("genderLabels[profile.gender]"), "Hindi ranking must localize gender values using the original filter keys.");
 assert.ok(hindiRankingScript.includes("profile.position_hi"), "Hindi ranking must use reviewed Hindi role labels where available.");
