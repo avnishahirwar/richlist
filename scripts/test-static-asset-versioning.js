@@ -52,7 +52,7 @@ try {
   assert.ok(!html.includes('mode=compact&amp;v=' + jsHash));
 
   const rewritten = versionHtmlAssetUrls(
-    '<script src="./assets/directory-tools.js"></script>',
+    '<script src="../assets/directory-tools.js"></script>',
     "https://richlist.pages.dev/hi/profile.html",
     pathname => pathname === "/assets/directory-tools.js" ? "0123456789abcdef" : null
   );
