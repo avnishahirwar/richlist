@@ -22,8 +22,10 @@ function getValue(profile, region) {
       asOf: live?.as_of_date || profile.global_net_worth_as_of_date || profile.as_of_date || null,
       asOfTime: live?.as_of_time ? live.as_of_time + (live.as_of_time_ist ? " / " + live.as_of_time_ist : "") : null,
       sourceName: live?.source_name || "Profile estimate",
-      dailyChangeUsdMillion: Number.isFinite(Number(live?.daily_change_usd_million)) ? Number(live.daily_change_usd_million) : null,
-      dailyChangePercent: Number.isFinite(Number(live?.daily_change_percent)) ? Number(live.daily_change_percent) : null };
+      dailyChangeUsdMillion: live?.daily_change_usd_million !== null && live?.daily_change_usd_million !== undefined && Number.isFinite(Number(live.daily_change_usd_million))
+        ? Number(live.daily_change_usd_million) : null,
+      dailyChangePercent: live?.daily_change_percent !== null && live?.daily_change_percent !== undefined && Number.isFinite(Number(live.daily_change_percent))
+        ? Number(live.daily_change_percent) : null };
   }
   if (region === "india") {
     const amount = parseBillions(profile.estimated_net_worth);
