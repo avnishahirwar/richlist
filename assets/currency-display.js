@@ -136,6 +136,19 @@ export function convertMoneyText(text, targetCurrency, rates, locale = "en-IN") 
   };
 }
 
+export function filterCurrencyOptions(rows, supportedCodes) {
+  const supported = supportedCodes instanceof Set ? supportedCodes : new Set(supportedCodes || []);
+  if (!Array.isArray(rows)) return [];
+  return rows
+    .filter(item => item && item.type === "currency" &&
+      supported.has(String(item.iso_code || "").toUpperCase()))
+    .map(item => ({
+      code: String(item.iso_code).toUpperCase(),
+      name: String(item.name || item.iso_code),
+      symbol: String(item.symbol || "")
+    }));
+}
+
 export function currencyForCountry(country) {
   return COUNTRY_CURRENCY[String(country || "").toUpperCase()] || null;
 }
@@ -210,13 +223,7 @@ async function loadCurrencies(rates) {
   try {
     const rows = await fetchJson(CURRENCIES_URL);
     if (!Array.isArray(rows)) throw new Error("Currency names were not returned.");
-    const list = rows
-      .filter(item => item && supported.has(String(item.iso_code || "").toUpperCase()))
-      .map(item => ({
-        code: String(item.iso_code).toUpperCase(),
-        name: String(item.name || item.iso_code),
-        symbol: String(item.symbol || "")
-      }));
+    const list = filterCurrencyOptions(rows, supported);
     safeLocalSet(CURRENCIES_CACHE_KEY, { savedAt: Date.now(), value: list });
     return list;
   } catch {

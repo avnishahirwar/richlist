@@ -4,7 +4,8 @@ import {
   calculateConvertedAmount,
   convertMoneyText,
   formatCurrencyValue,
-  currencyForCountry
+  currencyForCountry,
+  filterCurrencyOptions
 } from "../assets/currency-display.js";
 import { onRequestGet as getVisitorGeo } from "../functions/api/geo.js";
 
@@ -71,6 +72,15 @@ assert.equal(currencyForCountry("GB"), "GBP");
 assert.equal(currencyForCountry("AE"), "AED");
 assert.equal(currencyForCountry("DE"), "EUR");
 assert.equal(currencyForCountry("unknown"), null);
+
+const options = filterCurrencyOptions([
+  { iso_code: "INR", name: "Indian Rupee", symbol: "₹", type: "currency" },
+  { iso_code: "USD", name: "United States Dollar", symbol: "$", type: "currency" },
+  { iso_code: "BTC", name: "Bitcoin", symbol: "₿", type: "crypto" },
+  { iso_code: "XAU", name: "Gold", symbol: "oz t", type: "metal" }
+], new Set(["INR", "USD", "BTC", "XAU"]));
+assert.deepEqual(options.map(item => item.code), ["INR", "USD"],
+  "The selector must include only fiat currency records, not crypto or metal instruments.");
 
 const indiaGeo = await getVisitorGeo({ request: { cf: { country: "IN" } } });
 assert.equal(indiaGeo.status, 200);
