@@ -48,7 +48,7 @@ export function validatePersonalAsset(asset) {
   const eventDate = String(asset.event_date || "");
   const eventDateShape = /^(?:\d{4}|\d{4}-(?:0[1-9]|1[0-2])|\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01]))$/.test(eventDate);
   const eventDateValid = eventDateShape && (eventDate.length < 10 || (() => { const parsed = new Date(eventDate + "T00:00:00Z"); return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0,10) === eventDate; })());
-  if (asset.lifecycle_status !== "active" && !eventDateValid) errors.push("A lifecycle event date or year/month precision is required for non-active assets.");
+  if (asset.lifecycle_status !== "active" && asset.lifecycle_status !== "unknown" && !eventDateValid) errors.push("A lifecycle event date or year/month precision is required for documented non-active lifecycle events.");
   if (asset.verification_status === "verified" && (!Array.isArray(asset.sources) || !asset.sources.length)) errors.push("Verified assets need source evidence.");
   const privateVehicleAndLocationFields = ["license_plate","registration_number","vehicle_registration","vin","vehicle_identification_number","garage_address","storage_location","exact_location","live_location","tracking_url","security_details"];
   for (const key of privateVehicleAndLocationFields) if (Object.hasOwn(asset,key)) errors.push("Sensitive vehicle/location field is not allowed: " + key + ".");
@@ -81,6 +81,15 @@ export function getReportedCurrentPersonalAssets(assets) {
     validatePersonalAsset(asset).length === 0 &&
     asset.verification_status === "reported" &&
     asset.lifecycle_status === "active"
+  );
+}
+
+export function getUnconfirmedStatusPersonalAssets(assets) {
+  if (!Array.isArray(assets)) return [];
+  return assets.filter(asset =>
+    validatePersonalAsset(asset).length === 0 &&
+    ["verified", "reported"].includes(asset.verification_status) &&
+    asset.lifecycle_status === "unknown"
   );
 }
 
