@@ -178,8 +178,9 @@ for(const person of withPortraits){
       : image.transformation_note;
     assert.ok(html.includes(displayNote),page+" must show the image display/transformation note.");
   }
-  if(local && hasHomeDirectoryCard)assert.ok(homeHtml.includes(image.local_path),
-    person.slug+" featured homepage cards should use the portrait asset.");
+  if(local && hasHomeDirectoryCard)assert.ok(
+    homeHtml.includes(image.card_path) || homeHtml.includes(image.thumbnail_path) || homeHtml.includes(image.local_path),
+    person.slug+" featured homepage cards should use a verified first-party portrait derivative.");
 }
 
 const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
