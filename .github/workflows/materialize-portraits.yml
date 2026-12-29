@@ -1,4 +1,4 @@
-name: Materialize licensed RICHLIST portraits
+name: Materialize and cache-version licensed RICHLIST portraits
 
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y imagemagick
 
-      - name: Download and materialize licensed portraits
+      - name: Download, optimize and cache-version licensed portraits
         run: node scripts/materialize-portraits.js
       - name: Regenerate bilingual static profiles and image metadata
         run: |
