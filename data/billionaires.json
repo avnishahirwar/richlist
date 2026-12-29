@@ -69,7 +69,13 @@
         "Elon Musk portrait",
         "Elon Musk RICHLIST profile",
         "Technology, electric vehicles and aerospace portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/elon-musk/portrait-128.webp",
+      "thumbnail_sha256": "f574da0b062cab8e827ab52eb8fef8600673d98f72c4ad0e72396851d5dcad76",
+      "thumbnail_byte_size": 1302,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "16c478b019acfee68a8bde5c09ee480c81377e0b4aa15e6ced20de751f993512",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/elon-musk/portrait-128.webp?v=f574da0b062c"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to equity and business interests in Tesla, SpaceX and other ventures.",
@@ -366,7 +372,13 @@
         "Jeff Bezos portrait",
         "Jeff Bezos RICHLIST profile",
         "E-commerce, cloud computing and aerospace portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/jeff-bezos/portrait-128.webp",
+      "thumbnail_sha256": "c59720219c2a5c44382d84c26a9568955419aad2f4e5180106574de614071cff",
+      "thumbnail_byte_size": 2710,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "550fb9acd31e1c8abd69d690e08d600636be9219b5896b5b8c7abca2b44a0835",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/jeff-bezos/portrait-128.webp?v=c59720219c2a"
     },
     "social_profiles": [
       {
@@ -909,7 +921,13 @@
         "Mark Zuckerberg portrait",
         "Mark Zuckerberg RICHLIST profile",
         "Social media and technology portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/mark-zuckerberg/portrait-128.webp",
+      "thumbnail_sha256": "2a9455068ca8eee4b823f83e5b27e7f09c5eef52fa8b3af18a48813957ec6fb5",
+      "thumbnail_byte_size": 1006,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "737fb3b3877b950fd9d6c98c216f8746a17017b77f744436e1dedc08fcb556f8",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/mark-zuckerberg/portrait-128.webp?v=2a9455068ca8"
     },
     "social_profiles": [
       {
@@ -1333,7 +1351,13 @@
         "Larry Page portrait",
         "Larry Page RICHLIST profile",
         "Internet search and technology portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/larry-page/portrait-128.webp",
+      "thumbnail_sha256": "830df97d7b59320a9a2e9ffdc1d0837a49284802ad7709fa746963af7669f4b1",
+      "thumbnail_byte_size": 1354,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "36429619936df3a748333e47d6bfb5a0bdaf7118a8e64e02eadf7712e972724c",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/larry-page/portrait-128.webp?v=830df97d7b59"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
@@ -1591,7 +1615,13 @@
         "Sergey Brin portrait",
         "Sergey Brin RICHLIST profile",
         "Internet search and technology portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/sergey-brin/portrait-128.webp",
+      "thumbnail_sha256": "6e2a3a5ae993ebdfd9b113a7eac6b3c397e8e157572c13bcf486e5d604d601eb",
+      "thumbnail_byte_size": 1954,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "6ca7c349498d9d1a518ab8ef1ec4ffcfcd27970d4036c15ac62d20f342bfa6da",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/sergey-brin/portrait-128.webp?v=6e2a3a5ae993"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to Google/Alphabet equity and related technology investments.",
@@ -1880,7 +1910,13 @@
         "Gautam Adani portrait",
         "Gautam Adani RICHLIST profile",
         "Infrastructure and diversified businesses portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/gautam-adani/portrait-128.webp",
+      "thumbnail_sha256": "a3678b507f3660f00e3d382676a6607d4303e16870b64412ebefe88592c4638c",
+      "thumbnail_byte_size": 1408,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "59c3e728df9817a2e59ee1b12428fa9df1a66d1f519a4bfdbf63abbd3281107b",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/gautam-adani/portrait-128.webp?v=a3678b507f36"
     },
     "social_profiles": [
       {
@@ -2223,7 +2259,13 @@
         "Mukesh Ambani portrait",
         "Mukesh Ambani RICHLIST profile",
         "Diversified conglomerate portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/mukesh-ambani/portrait-128.webp",
+      "thumbnail_sha256": "2c8beab9eb0cbfeac0c35cc7315e69917402cc3e12e2ac24b879ad6b3e34b061",
+      "thumbnail_byte_size": 1392,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "18e9bd8aa0e2b59ae501494a1ddf4727fd97a60ecf2080712bfb690f60ae15f7",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/mukesh-ambani/portrait-128.webp?v=2c8beab9eb0c"
     },
     "social_profiles": [],
     "source_of_wealth": "Reliance Industries businesses across energy, petrochemicals, retail, telecom and digital services.",
@@ -2775,7 +2817,13 @@
         "Savitri Jindal portrait",
         "Savitri Jindal RICHLIST profile",
         "Steel, energy and industrial businesses portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/savitri-jindal/portrait-128.webp",
+      "thumbnail_sha256": "40dd93ee85a3726dea69689251b358dcc5dd8d006ea7cececbc0c1cbcc0b3065",
+      "thumbnail_byte_size": 1894,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "a7b9af30dd2af59423eb0977ff7745a125d5cf4ccc954ce69631dfb3e06f4314",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/savitri-jindal/portrait-128.webp?v=40dd93ee85a3"
     },
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to business and family holding interests associated with the O.P. Jindal Group.",
@@ -2985,7 +3033,13 @@
         "Lakshmi N. Mittal portrait",
         "Lakshmi N. Mittal RICHLIST profile",
         "Steel and mining portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/lakshmi-mittal/portrait-128.webp",
+      "thumbnail_sha256": "7ad5551132816e8646f6bb73924f0a3c750d64478954a4c49b592e8aea5e9a25",
+      "thumbnail_byte_size": 1504,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "984bf38b850b992d9ed7a5ec3d5d516d003661c5a6e3f243bac01e0d9a62f980",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/lakshmi-mittal/portrait-128.webp?v=7ad555113281"
     },
     "social_profiles": [],
     "source_of_wealth": "Steelmaking and mining business interests, including his holdings associated with ArcelorMittal.",
@@ -3322,7 +3376,13 @@
         "Sunil Bharti Mittal portrait",
         "Sunil Bharti Mittal RICHLIST profile",
         "Telecommunications and digital infrastructure portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/sunil-bharti-mittal/portrait-128.webp",
+      "thumbnail_sha256": "ec664b6eb1bfed44a11a613393d7dada5373c9fa2bb6d62fc48929d33a1fd95e",
+      "thumbnail_byte_size": 2108,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "31762b7f35d2c052a8faa609642e3acb00500faf110b42537e22593b6b52a07e",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/sunil-bharti-mittal/portrait-128.webp?v=ec664b6eb1bf"
     },
     "social_profiles": [],
     "source_of_wealth": "Telecommunications and diversified business interests associated with Bharti Enterprises and its investments.",
@@ -3519,7 +3579,13 @@
         "Cyrus S. Poonawalla portrait",
         "Cyrus S. Poonawalla RICHLIST profile",
         "Biotechnology and vaccines portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/cyrus-poonawalla/portrait-128.webp",
+      "thumbnail_sha256": "d97bc73e33f20665160968140595ae05262f657dac0d364c98f4f13c989d73dc",
+      "thumbnail_byte_size": 2690,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "f1b58d6d656023d218ad10ce486458f53a8ded3870fae893d35d67dedb705000",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/cyrus-poonawalla/portrait-128.webp?v=d97bc73e33f2"
     },
     "social_profiles": [],
     "source_of_wealth": "Vaccine manufacturing and biotechnology businesses, principally Serum Institute of India and associated Poonawalla business interests.",
@@ -3828,7 +3894,13 @@
         "Shiv Nadar portrait",
         "Shiv Nadar RICHLIST profile",
         "Information technology and software services portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/shiv-nadar/portrait-128.webp",
+      "thumbnail_sha256": "e2076a7c1d501f524482b3c33d93c9d7c7b660d5e07329977b72964f4f162b13",
+      "thumbnail_byte_size": 1276,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "7e1f3d9e4d5105a1469fa7cb3d5e1c0a50dde5e1fa13d37be6fc5970bf42f4e1",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/shiv-nadar/portrait-128.webp?v=e2076a7c1d50"
     },
     "social_profiles": [],
     "source_of_wealth": "Equity and business interests associated with HCL Group and technology services.",
@@ -4259,7 +4331,13 @@
         "Kumar Mangalam Birla portrait",
         "Kumar Mangalam Birla RICHLIST profile",
         "Metals, cement, chemicals, textiles and financial services portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/kumar-mangalam-birla/portrait-128.webp",
+      "thumbnail_sha256": "d3adcf9e2fb6b7a9fb79a1b2687c97be9c9f2272dffdf88114defb3b45f2a150",
+      "thumbnail_byte_size": 2180,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "9060c2520f0d2e19b45737abefc6fd275b549dd6e4e7e4cb70754a45e95b3f31",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/kumar-mangalam-birla/portrait-128.webp?v=d3adcf9e2fb6"
     },
     "social_profiles": [],
     "source_of_wealth": "Diversified business and investment interests associated with Aditya Birla Group and its listed companies.",
@@ -4845,7 +4923,13 @@
         "Kiran Mazumdar-Shaw portrait",
         "Kiran Mazumdar-Shaw RICHLIST profile",
         "Biotechnology and biopharmaceuticals portrait"
-      ]
+      ],
+      "thumbnail_path": "assets/library/people/kiran-mazumdar-shaw/portrait-128.webp",
+      "thumbnail_sha256": "94f41212e9d8d61da99d9f08f2c7c0d463a8ee1e22f80632166ac852dbd8cd95",
+      "thumbnail_byte_size": 1208,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "9ac46e60a020857ebdbb447e84f76d1f700a95ac27aa9086a64f23db06919b41",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait-128.webp?v=94f41212e9d8"
     },
     "social_profiles": [],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
@@ -6781,7 +6865,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:12.442Z"
+      "materialized_at": "2026-12-28T03:57:12.442Z",
+      "thumbnail_path": "assets/library/people/michael-dell/portrait-128.webp",
+      "thumbnail_sha256": "dae15ffee9662eb3fe9426aa6cac0ab8c9b094aa608f9c58a315166038008a0a",
+      "thumbnail_byte_size": 1100,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "7c5de4faae822fc0a758433978a7bab3ea9b8138515f19002dab7141c0b45ecc",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/michael-dell/portrait-128.webp?v=dae15ffee966"
     },
     "global_realtime_snapshot": {
       "rank": 6,
@@ -6975,7 +7065,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:12.702Z"
+      "materialized_at": "2026-12-28T03:57:12.702Z",
+      "thumbnail_path": "assets/library/people/larry-ellison/portrait-128.webp",
+      "thumbnail_sha256": "4cc2baa25938d98a3545f560f475b7ed0abbb31b353d3e957abf95ba776f110c",
+      "thumbnail_byte_size": 1864,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "67281c651f6ceb31d3f17a2346997a916c428c5dc340ab3d800285098962b482",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/larry-ellison/portrait-128.webp?v=4cc2baa25938"
     },
     "personal_assets": [
       {
@@ -7200,7 +7296,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:12.858Z"
+      "materialized_at": "2026-12-28T03:57:12.858Z",
+      "thumbnail_path": "assets/library/people/steve-ballmer/portrait-128.webp",
+      "thumbnail_sha256": "1484f2fb0c1e42be81bba83d2c585835be3fcdbc2edf6158d5221972cc55f5d1",
+      "thumbnail_byte_size": 1742,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "a9e309b52e9aaea8af7baacebbe10432ddd230d2f161d99c080eab02252eeb5c",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/steve-ballmer/portrait-128.webp?v=1484f2fb0c1e"
     },
     "global_realtime_snapshot": {
       "rank": 10,
@@ -7423,7 +7525,13 @@
       "sha256": "8b03b9f4d0a2f5260310b693e1b6bf10c8ca9e01e026184ec9018e91ebd93834",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:31.397Z"
+      "materialized_at": "2026-12-29T13:59:31.397Z",
+      "thumbnail_path": "assets/library/people/rob-walton-family/portrait-128.webp",
+      "thumbnail_sha256": "56c50bf837d498bc4778d1cf7df21940ed697c20aadd55cc1209a9d5bd16d948",
+      "thumbnail_byte_size": 1514,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "8b03b9f4d0a2f5260310b693e1b6bf10c8ca9e01e026184ec9018e91ebd93834",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/rob-walton-family/portrait-128.webp?v=56c50bf837d4"
     },
     "global_realtime_snapshot": {
       "rank": 9,
@@ -7806,7 +7914,13 @@
       "sha256": "71dfe560c4b576d2cb8fa91e400bb3ca44332ecc511db19341691d747bb193ec",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:32.110Z"
+      "materialized_at": "2026-12-29T13:59:32.110Z",
+      "thumbnail_path": "assets/library/people/jim-walton-family/portrait-128.webp",
+      "thumbnail_sha256": "69b5814926305d702700f5f140d9c8e2dc76c1e82c465593eac807ba0f956883",
+      "thumbnail_byte_size": 2008,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "71dfe560c4b576d2cb8fa91e400bb3ca44332ecc511db19341691d747bb193ec",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/jim-walton-family/portrait-128.webp?v=69b581492630"
     },
     "global_realtime_snapshot": {
       "rank": 11,
@@ -7997,7 +8111,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 4.0 International",
-      "materialized_at": "2026-12-28T03:57:13.000Z"
+      "materialized_at": "2026-12-28T03:57:13.000Z",
+      "thumbnail_path": "assets/library/people/alice-walton/portrait-128.webp",
+      "thumbnail_sha256": "0e18bbf67275f4d02bd5fdbc6d8ad16a35ef58c5418d2648d6316227ec864898",
+      "thumbnail_byte_size": 2378,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "d5c450539cd7aedf698fd327aca0c02145207d0acb85d5a9afcc973490d2301f",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/alice-walton/portrait-128.webp?v=0e18bbf67275"
     },
     "global_realtime_snapshot": {
       "rank": 12,
@@ -8194,7 +8314,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:13.127Z"
+      "materialized_at": "2026-12-28T03:57:13.127Z",
+      "thumbnail_path": "assets/library/people/jensen-huang/portrait-128.webp",
+      "thumbnail_sha256": "0764d8ef6a1a3ac5e61134021a80b9993a5b8a1d53872a82ef20762326d2a631",
+      "thumbnail_byte_size": 3140,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "5d736a7dacd7b198553d772177ab9f4df6aeb49cb28d1c25a95015c5a1832670",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/jensen-huang/portrait-128.webp?v=0764d8ef6a1a"
     },
     "global_realtime_snapshot": {
       "rank": 13,
@@ -8382,7 +8508,13 @@
       "sha256": "d1a25e82cc2b111640ec04a5241cc827bbcc0fd6e0c28a4688c0cc962426a355",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Public domain",
-      "materialized_at": "2026-12-29T13:59:32.191Z"
+      "materialized_at": "2026-12-29T13:59:32.191Z",
+      "thumbnail_path": "assets/library/people/carlos-slim-helu-family/portrait-128.webp",
+      "thumbnail_sha256": "2f4416280f91492da10369d79da6f9f651b764868a6098e8a7ffb40a53957d8d",
+      "thumbnail_byte_size": 2562,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "d1a25e82cc2b111640ec04a5241cc827bbcc0fd6e0c28a4688c0cc962426a355",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/carlos-slim-helu-family/portrait-128.webp?v=2f4416280f91"
     },
     "global_realtime_snapshot": {
       "rank": 14,
@@ -8617,7 +8749,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:13.350Z"
+      "materialized_at": "2026-12-28T03:57:13.350Z",
+      "thumbnail_path": "assets/library/people/bill-gates/portrait-128.webp",
+      "thumbnail_sha256": "72bb8834b67dfedad5790e395521a11395ddc99ac14e19d692ba2a988ecbcaf0",
+      "thumbnail_byte_size": 2164,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "6f87b17569f08f775e43669b23773a146a1ecf1f6680271e939292187280f52a",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/bill-gates/portrait-128.webp?v=72bb8834b67d"
     },
     "global_realtime_snapshot": {
       "rank": 15,
@@ -8802,7 +8940,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-28T04:03:04.174Z"
+      "materialized_at": "2026-12-28T04:03:04.174Z",
+      "thumbnail_path": "assets/library/people/changpeng-zhao/portrait-128.webp",
+      "thumbnail_sha256": "7efee254abc5ffb416e83940ef54841b02f101e40f67e4dc1ab313d2d5c5abbf",
+      "thumbnail_byte_size": 3192,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "00fa7d70a22f4e4c1e0bd4700dfa06713ceff6911755361c04b97c29858422b9",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/changpeng-zhao/portrait-128.webp?v=7efee254abc5"
     },
     "global_realtime_snapshot": {
       "rank": 16,
@@ -8988,7 +9132,13 @@
       "sha256": "339c1ee1cb798854327ccf45dd9cf1bda14cf3da69e8b6d83ef9f6839a655e71",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:32.288Z"
+      "materialized_at": "2026-12-29T13:59:32.288Z",
+      "thumbnail_path": "assets/library/people/bernard-arnault-family/portrait-128.webp",
+      "thumbnail_sha256": "f1daaff403b4476c75cd99d19aa641733c21d2662bb9afbcb69f85cbe4a40c0e",
+      "thumbnail_byte_size": 1694,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "339c1ee1cb798854327ccf45dd9cf1bda14cf3da69e8b6d83ef9f6839a655e71",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/bernard-arnault-family/portrait-128.webp?v=f1daaff403b4"
     },
     "global_realtime_snapshot": {
       "rank": 17,
@@ -9537,7 +9687,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T04:00:17.332Z"
+      "materialized_at": "2026-12-28T04:00:17.332Z",
+      "thumbnail_path": "assets/library/people/michael-bloomberg/portrait-128.webp",
+      "thumbnail_sha256": "122d5203d3c3a2e5797611ef40adf007b21ef9544f62f74096c8a4e6baac6b46",
+      "thumbnail_byte_size": 1808,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "63d68187e8f6bc8185926cdcbb07d91b55dfd4b1df48501b550c9d57bd4f4666",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/michael-bloomberg/portrait-128.webp?v=122d5203d3c3"
     },
     "global_realtime_snapshot": {
       "rank": 20,
@@ -9720,7 +9876,13 @@
       "sha256": "b4322d196ce549f59471cea842eb679f2c998ec340849872ace8e0b44a4422ed",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:32.682Z"
+      "materialized_at": "2026-12-29T13:59:32.682Z",
+      "thumbnail_path": "assets/library/people/hinduja-family/portrait-128.webp",
+      "thumbnail_sha256": "c1c0fb62bbaa52f9a2f16c9b1a1ceeb9ece05f49a6fedf3e12caa47fc1046974",
+      "thumbnail_byte_size": 2106,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "b4322d196ce549f59471cea842eb679f2c998ec340849872ace8e0b44a4422ed",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/hinduja-family/portrait-128.webp?v=c1c0fb62bbaa"
     }
   },
   {
@@ -9874,7 +10036,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:13.480Z"
+      "materialized_at": "2026-12-28T03:57:13.480Z",
+      "thumbnail_path": "assets/library/people/azim-premji/portrait-128.webp",
+      "thumbnail_sha256": "5ffc130e02eaa9e73d9e389071b66b31d37295f865ee77ba0203c53bc8304efb",
+      "thumbnail_byte_size": 2208,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "f841526b3905dadbeb8f800919d2ccc4508c7508b5d41a40b52dce3f3c70eee6",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/azim-premji/portrait-128.webp?v=5ffc130e02ea"
     },
     "personal_assets": [
       {
@@ -10195,7 +10363,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-28T03:57:14.087Z"
+      "materialized_at": "2026-12-28T03:57:14.087Z",
+      "thumbnail_path": "assets/library/people/anil-agarwal/portrait-128.webp",
+      "thumbnail_sha256": "5ce21038b4d908cd3750439ded506d9690473b95d65273439b0fc365a373fe71",
+      "thumbnail_byte_size": 1516,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "45d83403b6bd22f770ccf4d349021bea91b56dcb9f29342cc56cce9db34f8251",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait-128.webp?v=5ce21038b4d9"
     }
   },
   {
@@ -10381,7 +10555,13 @@
       "sha256": "e23cb8d13750baf1c55603763afbeabed0727b3b6e2d54c2c665733799ebcebf",
       "source_storage": "pib_free_reproduction",
       "derivative_license": "PIB Copyright Policy: free reproduction of PIB-owned material; third-party materials excluded",
-      "materialized_at": "2026-12-29T13:59:33.570Z"
+      "materialized_at": "2026-12-29T13:59:33.570Z",
+      "thumbnail_path": "assets/library/people/krishna-chivukula/portrait-128.webp",
+      "thumbnail_sha256": "dc927a3bbe44b09141ad474e69d5fc7e6f5e1c17ca331f71be0c5d5abaed7861",
+      "thumbnail_byte_size": 2570,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "e23cb8d13750baf1c55603763afbeabed0727b3b6e2d54c2c665733799ebcebf",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/krishna-chivukula/portrait-128.webp?v=dc927a3bbe44"
     }
   },
   {
@@ -10664,7 +10844,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-28T04:00:17.559Z"
+      "materialized_at": "2026-12-28T04:00:17.559Z",
+      "thumbnail_path": "assets/library/people/narayana-murthy/portrait-128.webp",
+      "thumbnail_sha256": "db7aeb7e160dbdf1b67a6b626ce02c6dd8c3b631e258f83455b6295009454711",
+      "thumbnail_byte_size": 1562,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "09905070373b821d8a8cc4779a19ca3e71a21304e7eb0276110403e74b863642",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait-128.webp?v=db7aeb7e160d"
     }
   },
   {
@@ -10935,7 +11121,13 @@
       "sha256": "d3c14d0844c039565086bd826421164932fed6e5076c20554f8d5154870bd104",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-29T13:59:33.623Z"
+      "materialized_at": "2026-12-29T13:59:33.623Z",
+      "thumbnail_path": "assets/library/people/sudhir-samir-mehta/portrait-128.webp",
+      "thumbnail_sha256": "c96e7cfea69cd32bcd5628d11de12573983f5f159d00e70a022360646fe6c8bd",
+      "thumbnail_byte_size": 2288,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "d3c14d0844c039565086bd826421164932fed6e5076c20554f8d5154870bd104",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/sudhir-samir-mehta/portrait-128.webp?v=c96e7cfea69c"
     },
     "social_profiles": [],
     "source_of_wealth": "Pharmaceuticals, power and related Torrent Group businesses.",
@@ -11816,7 +12008,13 @@
       "sha256": "8d90c7911762e18f781eb3e5a5cbad950bb10e9f61ecf29b13006f42900ca6b1",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Public domain",
-      "materialized_at": "2026-12-29T13:59:33.810Z"
+      "materialized_at": "2026-12-29T13:59:33.810Z",
+      "thumbnail_path": "assets/library/people/julia-koch-family/portrait-128.webp",
+      "thumbnail_sha256": "a08817f2a44d0db38b7d62bbb427ca3a58dcd6ff12234589d1d2bb73d731d689",
+      "thumbnail_byte_size": 1458,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "8d90c7911762e18f781eb3e5a5cbad950bb10e9f61ecf29b13006f42900ca6b1",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/julia-koch-family/portrait-128.webp?v=a08817f2a44d"
     }
   },
   {
@@ -11992,7 +12190,13 @@
       "sha256": "46753609aa06faf4d8a80053ad7dc16b42842a1204ebe888c6d63c51abb4aa48",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:34.329Z"
+      "materialized_at": "2026-12-29T13:59:34.329Z",
+      "thumbnail_path": "assets/library/people/zhang-yiming/portrait-128.webp",
+      "thumbnail_sha256": "2400bdbd243ea2825781b2898b49ba2218d04adf9bc91ba40db0c8181dbc90e4",
+      "thumbnail_byte_size": 1606,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "46753609aa06faf4d8a80053ad7dc16b42842a1204ebe888c6d63c51abb4aa48",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/zhang-yiming/portrait-128.webp?v=2400bdbd243e"
     }
   },
   {
@@ -12327,7 +12531,13 @@
       "sha256": "56b3202a7d07ebd97a254b32167786fcaf644d1df9f115c926995f1d9883860d",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
-      "materialized_at": "2026-12-29T13:59:34.598Z"
+      "materialized_at": "2026-12-29T13:59:34.598Z",
+      "thumbnail_path": "assets/library/people/charles-koch-family/portrait-128.webp",
+      "thumbnail_sha256": "fc84b29cbd55849d34dd16b21eb7805483d4c4511581ec1936678ec3d21acffa",
+      "thumbnail_byte_size": 2410,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "56b3202a7d07ebd97a254b32167786fcaf644d1df9f115c926995f1d9883860d",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/charles-koch-family/portrait-128.webp?v=fc84b29cbd55"
     }
   },
   {
@@ -12644,7 +12854,13 @@
       "sha256": "04fc96ae9721d701ac0df2d3ef8e210a1e74d4175d523031d83a53a2c6a88cd7",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Government Open Data License - India (GODL-India)",
-      "materialized_at": "2026-12-29T13:59:34.682Z"
+      "materialized_at": "2026-12-29T13:59:34.682Z",
+      "thumbnail_path": "assets/library/people/tadashi-yanai-family/portrait-128.webp",
+      "thumbnail_sha256": "24d06d1a15990d1482ac74370e1e35a6652c91b0a936dc2b96a53e824403dce3",
+      "thumbnail_byte_size": 1572,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "04fc96ae9721d701ac0df2d3ef8e210a1e74d4175d523031d83a53a2c6a88cd7",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/tadashi-yanai-family/portrait-128.webp?v=24d06d1a1599"
     }
   },
   {
@@ -12930,7 +13146,13 @@
       "sha256": "24994e3bd46f8dc9edbcf8411542949e306d1d3f30e99c44ce9d7936dd50cc22",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Government Open Data License - India (GODL-India)",
-      "materialized_at": "2026-12-29T13:59:34.820Z"
+      "materialized_at": "2026-12-29T13:59:34.820Z",
+      "thumbnail_path": "assets/library/people/bajaj-family/portrait-128.webp",
+      "thumbnail_sha256": "34960ff11afb18689223ff124ec445c56e8e506de522a99e427af0579356e088",
+      "thumbnail_byte_size": 2220,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "24994e3bd46f8dc9edbcf8411542949e306d1d3f30e99c44ce9d7936dd50cc22",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/bajaj-family/portrait-128.webp?v=34960ff11afb"
     },
     "net_worth_history": [],
     "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
@@ -13110,7 +13332,13 @@
       "sha256": "585b967b4de5270021e91b5d727b153a8b688adafe6d1c4be1ff4c2def653bdf",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Government Open Data License - India (GODL-India)",
-      "materialized_at": "2026-12-29T13:59:34.893Z"
+      "materialized_at": "2026-12-29T13:59:34.893Z",
+      "thumbnail_path": "assets/library/people/uday-kotak/portrait-128.webp",
+      "thumbnail_sha256": "faddf033aea5f536ffb0bdd371ac7541bacab825cc7ef0ceccf6a481ca27daf0",
+      "thumbnail_byte_size": 2020,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "585b967b4de5270021e91b5d727b153a8b688adafe6d1c4be1ff4c2def653bdf",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait-128.webp?v=faddf033aea5"
     },
     "net_worth_history": [],
     "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
@@ -13419,7 +13647,13 @@
       "sha256": "39f09ff4326df0aa71d1eb7125d9f3a4f16c436bf19c506417fa59ceb3932f9d",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-29T13:59:35.344Z"
+      "materialized_at": "2026-12-29T13:59:35.344Z",
+      "thumbnail_path": "assets/library/people/kushal-pal-singh/portrait-128.webp",
+      "thumbnail_sha256": "29447db4d87c50ab904457806818cc242def9ba776ef30dd32c77fb8ce14cf73",
+      "thumbnail_byte_size": 2304,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "39f09ff4326df0aa71d1eb7125d9f3a4f16c436bf19c506417fa59ceb3932f9d",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/kushal-pal-singh/portrait-128.webp?v=29447db4d87c"
     },
     "net_worth_history": [],
     "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
@@ -13719,7 +13953,13 @@
       "sha256": "a62d133e4b860e70144603b80fa85202acecc55f540af7b6efa37c8d9b7773fc",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:35.652Z"
+      "materialized_at": "2026-12-29T13:59:35.652Z",
+      "thumbnail_path": "assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait-128.webp",
+      "thumbnail_sha256": "9967e55542dcad5f3716041582fa99982350d452b5315ba491d72c19b0591ec0",
+      "thumbnail_byte_size": 2570,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "a62d133e4b860e70144603b80fa85202acecc55f540af7b6efa37c8d9b7773fc",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/jamshyd-godrej-smita-godrej-crishna/portrait-128.webp?v=9967e55542dc"
     },
     "net_worth_history": [],
     "date_of_birth_note": "No reliable exact birth date or age was confirmed in the sources reviewed.",
@@ -14191,7 +14431,13 @@
       "sha256": "e3e59cc0f2110914621a469af3fc173bf258c9f2d2897488b313394f2f9293a6",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Government Open Data License - India (GODL-India)",
-      "materialized_at": "2026-12-29T13:59:35.786Z"
+      "materialized_at": "2026-12-29T13:59:35.786Z",
+      "thumbnail_path": "assets/library/people/pankaj-patel/portrait-128.webp",
+      "thumbnail_sha256": "36fb317063ae4588d4cb91063ae80f4a86cb79d0090e1fcf00dbcbdc904d42e6",
+      "thumbnail_byte_size": 2580,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "e3e59cc0f2110914621a469af3fc173bf258c9f2d2897488b313394f2f9293a6",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/pankaj-patel/portrait-128.webp?v=36fb317063ae"
     },
     "net_worth_history": [],
     "date_of_birth_note": "Added from a primary institutional, official or government source reviewed on 28 December 2026.",
@@ -14428,7 +14674,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T04:00:17.764Z"
+      "materialized_at": "2026-12-28T04:00:17.764Z",
+      "thumbnail_path": "assets/library/people/eric-schmidt/portrait-128.webp",
+      "thumbnail_sha256": "6515de846edc42ba364a838a80e0465f6f66d03fc6270e049608ddbf10196e51",
+      "thumbnail_byte_size": 1506,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "cf0cd702afc71d86200a95648d4c555363010983a0f74bb78c3ac177bd2906fd",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/eric-schmidt/portrait-128.webp?v=6515de846edc"
     },
     "personal_assets": [
       {
@@ -14635,7 +14887,13 @@
       "sha256": "c7f9a8dcb14fe571f85166b90c5afe89c17f5c62de5b1fbabb067a879adf28dc",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-29T13:59:35.977Z"
+      "materialized_at": "2026-12-29T13:59:35.977Z",
+      "thumbnail_path": "assets/library/people/ken-griffin/portrait-128.webp",
+      "thumbnail_sha256": "ba37953110f9800c4dd05452540455cae8bf22a8fa015cd2f838f9b3a6cb2856",
+      "thumbnail_byte_size": 1468,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "c7f9a8dcb14fe571f85166b90c5afe89c17f5c62de5b1fbabb067a879adf28dc",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/ken-griffin/portrait-128.webp?v=ba37953110f9"
     },
     "personal_assets": [
       {
@@ -14858,7 +15116,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:14.259Z"
+      "materialized_at": "2026-12-28T03:57:14.259Z",
+      "thumbnail_path": "assets/library/people/aliko-dangote/portrait-128.webp",
+      "thumbnail_sha256": "6ce76a6937481d01043b9841be22d6c0e6958ebb80bfdcc0d5e651dd69c3e26f",
+      "thumbnail_byte_size": 1944,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "6ad12df7ffc1894be7a735da82a7bcd850ab33cd34ac777acd3ab799fde6a6f7",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait-128.webp?v=6ce76a693748"
     }
   },
   {
@@ -15023,7 +15287,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:14.589Z"
+      "materialized_at": "2026-12-28T03:57:14.589Z",
+      "thumbnail_path": "assets/library/people/masayoshi-son/portrait-128.webp",
+      "thumbnail_sha256": "1ac8b6afa615e143d891e488a31f91412cf3cedbd5127e8fc82e8b4e29105092",
+      "thumbnail_byte_size": 1234,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "6f08f115e89e527d85b0ddf959e827513efe5d89c3d72af347945e6c402ceed8",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait-128.webp?v=1ac8b6afa615"
     }
   },
   {
@@ -15196,7 +15466,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution 2.0 Generic",
-      "materialized_at": "2026-12-28T03:57:14.876Z"
+      "materialized_at": "2026-12-28T03:57:14.876Z",
+      "thumbnail_path": "assets/library/people/li-ka-shing/portrait-128.webp",
+      "thumbnail_sha256": "7e0a54e3cd8607a0b36e354f79a55a886f28a4a5072bf6d2c9db888543b72f12",
+      "thumbnail_byte_size": 2802,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "a80328439534dfd5c151890dded33b65a7be480efea300bb170f7401d9fab371",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait-128.webp?v=7e0a54e3cd86"
     }
   },
   {
@@ -15824,7 +16100,13 @@
       "storage": "first_party_static_asset",
       "transformation_note": "Resized proportionally to a maximum 640 × 640 pixels and converted to WebP. No content edits or face alterations.",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-28T04:01:03.048Z"
+      "materialized_at": "2026-12-28T04:01:03.048Z",
+      "thumbnail_path": "assets/library/people/abigail-johnson/portrait-128.webp",
+      "thumbnail_sha256": "7fc97779402a69ac5c7cb9bc43a4bef72f6fd669fb99695456f377e253b4e276",
+      "thumbnail_byte_size": 1566,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "ba245b136a3e17bb83f4b78a5c1a547cd9d14cfbc4f16530bc6014ae10faf8df",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait-128.webp?v=7fc97779402a"
     }
   },
   {
@@ -15989,7 +16271,13 @@
       "sha256": "0df2edd4cda529f93f8ecde7095e9c913b34db90f5a411e76e6fe0a3bc35b976",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
-      "materialized_at": "2026-12-29T13:59:36.115Z"
+      "materialized_at": "2026-12-29T13:59:36.115Z",
+      "thumbnail_path": "assets/library/people/stephen-schwarzman/portrait-128.webp",
+      "thumbnail_sha256": "c6ae5f7639469874650cdef83d4649dcdf0da0693bc31ca876979ea35490deb2",
+      "thumbnail_byte_size": 1716,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "0df2edd4cda529f93f8ecde7095e9c913b34db90f5a411e76e6fe0a3bc35b976",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/stephen-schwarzman/portrait-128.webp?v=c6ae5f763946"
     }
   },
   {
@@ -16736,7 +17024,13 @@
       "sha256": "de5bbd657d26600daf055efc42ecc32014c1e193331e3d4ed09cdaee5b763667",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
-      "materialized_at": "2026-12-29T13:59:36.199Z"
+      "materialized_at": "2026-12-29T13:59:36.199Z",
+      "thumbnail_path": "assets/library/people/andreas-von-bechtolsheim-family/portrait-128.webp",
+      "thumbnail_sha256": "641607ac71510e9862d12205ddb3e94e07a7a0ff923374d00cf881063b23af08",
+      "thumbnail_byte_size": 1608,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "de5bbd657d26600daf055efc42ecc32014c1e193331e3d4ed09cdaee5b763667",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/andreas-von-bechtolsheim-family/portrait-128.webp?v=641607ac7151"
     }
   },
   {
@@ -17086,7 +17380,13 @@
       "sha256": "33c14b9bfdb410678c6bf00b90a7a3ca6b32a6c78fb9a9ec7fc59885aa7cbf63",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 4.0 International",
-      "materialized_at": "2026-12-29T13:59:36.251Z"
+      "materialized_at": "2026-12-29T13:59:36.251Z",
+      "thumbnail_path": "assets/library/people/thomas-frist-jr-family/portrait-128.webp",
+      "thumbnail_sha256": "3fd310b01a9ef6a59c8726e5aa014dced1106404ac3e2bba7ee69fb5f4b3b6e5",
+      "thumbnail_byte_size": 1846,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "33c14b9bfdb410678c6bf00b90a7a3ca6b32a6c78fb9a9ec7fc59885aa7cbf63",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/thomas-frist-jr-family/portrait-128.webp?v=3fd310b01a9e"
     }
   },
   {
@@ -17263,7 +17563,13 @@
       "sha256": "51ce5f23109c0606ea7dfb1c64607c6cee3eb6aa39d42477992dd00a1a8a4652",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
-      "materialized_at": "2026-12-29T13:59:36.360Z"
+      "materialized_at": "2026-12-29T13:59:36.360Z",
+      "thumbnail_path": "assets/library/people/eduardo-saverin/portrait-128.webp",
+      "thumbnail_sha256": "e6e34bcc71f9ab131c20a8fbe302a3b19cf16836952a39752a8b484c86d58a61",
+      "thumbnail_byte_size": 1796,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "51ce5f23109c0606ea7dfb1c64607c6cee3eb6aa39d42477992dd00a1a8a4652",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/eduardo-saverin/portrait-128.webp?v=e6e34bcc71f9"
     }
   },
   {
@@ -17581,7 +17887,13 @@
       "sha256": "af878143cf496d169ba1867c98f10b27ad1332180b70f0324e2d2028b7309041",
       "source_storage": "wikimedia_commons_remote",
       "derivative_license": "Creative Commons Attribution 3.0 Unported",
-      "materialized_at": "2026-12-29T13:59:36.443Z"
+      "materialized_at": "2026-12-29T13:59:36.443Z",
+      "thumbnail_path": "assets/library/people/ma-huateng/portrait-128.webp",
+      "thumbnail_sha256": "ccdbb1a6abbdebd23acedf563e0e51f504925f931a7bca3dd1e55ffa347db1ed",
+      "thumbnail_byte_size": 2046,
+      "thumbnail_max_dimension": 128,
+      "thumbnail_for_sha256": "af878143cf496d169ba1867c98f10b27ad1332180b70f0324e2d2028b7309041",
+      "thumbnail_url": "https://richlist.pages.dev/assets/library/people/ma-huateng/portrait-128.webp?v=ccdbb1a6abbd"
     }
   }
 ]
