@@ -71,7 +71,7 @@ assert.ok(entries.has("xl/worksheets/sheet3.xml"));
 assert.match(entries.get("xl/workbook.xml"), /name="Dossiers"/);
 assert.match(entries.get("xl/workbook.xml"), /name="Companies"/);
 assert.match(entries.get("xl/workbook.xml"), /name="Ownership_Control"/);
-assert.match(entries.get("xl/worksheets/sheet3.xml"), /'=HYPERLINK/);
+assert.match(entries.get("xl/worksheets/sheet3.xml"), /&apos;=HYPERLINK/);
 assert.match(entries.get("[Content_Types].xml"), /application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet\.main\+xml/);
 
 console.log("RICHLIST Premium export tests passed, including native XLSX ZIP/Open XML package checks.");
