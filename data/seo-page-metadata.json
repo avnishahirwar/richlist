@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:26:36.162Z",
+  "generated_at": "2026-12-29T05:35:10.247Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -2647,6 +2647,28 @@
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
       "page_images": []
     },
+    "hi/locations.html": {
+      "language": "hi",
+      "title": "195 देश, भारत के राज्य और मध्य प्रदेश के जिले | RICHLIST",
+      "description": "RICHLIST की वैश्विक और भारत की भौगोलिक निर्देशिका: 195 देश, 28 राज्य, 8 केंद्रशासित प्रदेश और मध्य प्रदेश के 55 जिले।",
+      "canonical": "https://richlist.pages.dev/hi/locations",
+      "robots": "index,follow",
+      "focus_keyword": "देश, राज्य और जिले के अनुसार RICHLIST",
+      "secondary_keywords": [
+        "देश, राज्य और जिले के अनुसार RICHLIST सूची",
+        "धन-संपत्ति जानकारी",
+        "RICHLIST हिन्दी"
+      ],
+      "meta_keywords": [
+        "देश, राज्य और जिले के अनुसार RICHLIST",
+        "देश, राज्य और जिले के अनुसार RICHLIST सूची",
+        "धन-संपत्ति जानकारी",
+        "RICHLIST हिन्दी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
     "hi/lukas-walton.html": {
       "language": "hi",
       "title": "लुकास वॉल्टन की संपत्ति, कारोबार और प्रोफ़ाइल | RICHLIST हिन्दी",
@@ -4477,6 +4499,28 @@
         "Liang Wenfeng business profile",
         "DeepSeek; High-Flyer Capital Management",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "locations.html": {
+      "language": "en",
+      "title": "RICHLIST Locations — 195 Countries, Indian States and MP Districts",
+      "description": "Explore RICHLIST's geographic coverage: a 195-country directory, all 28 Indian states, 8 union territories and all 55 Madhya Pradesh districts.",
+      "canonical": "https://richlist.pages.dev/locations",
+      "robots": "index,follow",
+      "focus_keyword": "Explore RICHLIST by Country, State and District",
+      "secondary_keywords": [
+        "Explore RICHLIST by Country, State and District RICHLIST",
+        "billionaire intelligence",
+        "business research"
+      ],
+      "meta_keywords": [
+        "Explore RICHLIST by Country, State and District",
+        "Explore RICHLIST by Country, State and District RICHLIST",
+        "billionaire intelligence",
+        "business research"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
