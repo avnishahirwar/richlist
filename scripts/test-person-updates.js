@@ -97,7 +97,9 @@ const updatesApi = fs.readFileSync(path.join(root, "functions/api/person-updates
 const pushClient = fs.readFileSync(path.join(root, "assets/push-client.js"), "utf8");
 const newsCacheMigration = fs.readFileSync(path.join(root, "migrations/0008_person_news_cache.sql"), "utf8");
 assert.ok(/import\("\/assets\/person-updates\.js(?:\?[^"]*)?"\)/.test(profileLoader));
-assert.ok(ui.includes("Latest News") && ui.includes("Upcoming Events"));
+assert.ok(ui.includes("Media Mentions & Public Coverage") && ui.includes("Upcoming Public Events"));
+assert.ok(ui.includes("मीडिया उल्लेख एवं सार्वजनिक कवरेज"));
+assert.ok(ui.includes("Older coverage may exist."));
 assert.ok(ui.includes("Notification.requestPermission"));
 assert.ok(ui.includes("15 * 60 * 1000"), "Followed profile alerts should use a moderate polling interval.");
 assert.ok(migration.includes("CREATE TABLE IF NOT EXISTS person_events"));
