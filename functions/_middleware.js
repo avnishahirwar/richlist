@@ -11,9 +11,38 @@ function routeGroup(pathname) {
   return "/api/" + root;
 }
 
+export function applyStaticAssetCachePolicy(response, pathname, method) {
+  const requestMethod = String(method || "GET").toUpperCase();
+  if (requestMethod !== "GET" && requestMethod !== "HEAD") return response;
+  if (response.status !== 200) return response;
+
+  const assetPath = String(pathname || "/").split("?")[0];
+  const contentType = String(response.headers.get("content-type") || "").toLowerCase();
+  if (contentType.includes("text/html")) return response;
+
+  let cacheControl = null;
+  if (assetPath.startsWith("/assets/library/people/")) {
+    // Keep this in sync with the one-year portrait rule in the Cloudflare Pages _headers file.
+    cacheControl = "public, max-age=31536000, immutable";
+  } else if (assetPath.startsWith("/assets/") || assetPath === "/styles.css") {
+    // Static assets without content-hashed filenames use a shorter revalidation window.
+    cacheControl = "public, max-age=86400, stale-while-revalidate=604800";
+  }
+
+  if (!cacheControl) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set("cache-control", cacheControl);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers
+  });
+}
+
 function applyCachePolicy(response, pathname, method) {
   const headers = new Headers(response.headers);
-  const isPrivate = /^\/api\/(admin|auth|billing|follows|premium|config)(\/|$)/.test(pathname);
+  const isPrivate = /^\\/api\\/(admin|auth|billing|follows|premium|config)(\\/|$)/.test(pathname);
   if (isPrivate || method !== "GET") {
     headers.set("cache-control", "no-store");
   } else if (!headers.has("cache-control")) {
@@ -39,10 +68,11 @@ async function recordMetric(env, minuteStart, route, method, status, duration) {
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (!url.pathname.startsWith("/api/")) {
+    const method = context.request.method.toUpperCase();
     const response = await context.next();
-    if (context.request.method.toUpperCase() !== "GET" ||
+    if (method !== "GET" ||
         !String(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
-      return response;
+      return applyStaticAssetCachePolicy(response, url.pathname, method);
     }
 
     return new HTMLRewriter()
