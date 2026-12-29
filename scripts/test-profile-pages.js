@@ -125,10 +125,8 @@ for (const profile of published) {
           "An unranked leader page must explain why comparison is unavailable: " + localePath);
       }
       if (profile.profile_type === "family_wealth_group") {
-        assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
-          ? "किसी एक सदस्य की व्यक्तिगत नेट-वर्थ नहीं"
-          : "not the personal net worth of one individual member"),
-          "A combined family fortune must be explicitly excluded from individual comparisons: " + localePath);
+        assert.ok(decodedProfileHtml.includes(profile.wealth_scope),
+          "A family profile must expose its published combined/family wealth scope before excluding individual comparison: " + localePath);
       }
     } else {
       assert.ok(hasComparisonLink, "Every individually comparable profile must link directly to the free comparison tool: " + localePath);
