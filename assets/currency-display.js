@@ -434,21 +434,9 @@ async function initializeCurrencyDisplay() {
   }
 
   try {
-    const [loadedRates, loadedCurrencies] = await Promise.all([
-      loadRates(),
-      (async () => {
-        const cached = readCache(CURRENCY_CACHE_KEY, RATE_CACHE_MS);
-        if (cached?.rates) return loadCurrencies(cached.rates);
-        const response = await fetchJson(RATES_URL);
-        if (!Array.isArray(response) || !response.length) throw new Error("FX rates were not returned.");
-        const map = { EUR: { rate: 1, date: response[0].date || null } };
-        for (const row of response) if (row?.quote && Number.isFinite(row.rate)) map[row.quote] = { rate: row.rate, date: row.date || null };
-        return loadCurrencies(map);
-      })()
-    ]);
-
-    rateData = loadedRates;
-    currencyList = loadedCurrencies.length ? loadedCurrencies : currencyList;
+    rateData = await loadRates();
+    currencyList = await loadCurrencies(rateData.rates);
+    currencyList = currencyList.length ? currencyList : currencyList;
     const supported = new Set(Object.keys(rateData.rates));
     if (!supported.has(selectedCurrency)) {
       selectedCurrency = supported.has(detectedCurrency) ? detectedCurrency : "USD";
