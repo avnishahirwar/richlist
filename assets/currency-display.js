@@ -436,7 +436,6 @@ async function initializeCurrencyDisplay() {
   try {
     rateData = await loadRates();
     currencyList = await loadCurrencies(rateData.rates);
-    currencyList = currencyList.length ? currencyList : currencyList;
     const supported = new Set(Object.keys(rateData.rates));
     if (!supported.has(selectedCurrency)) {
       selectedCurrency = supported.has(detectedCurrency) ? detectedCurrency : "USD";
