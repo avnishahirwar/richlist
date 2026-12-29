@@ -2085,6 +2085,195 @@
           "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
           "source_url": "https://commons.wikimedia.org/wiki/File:Antilia.JPG"
         }
+      },
+      {
+        "asset_id": "mukesh-ambani-rolls-royce-cullinan-reliance",
+        "asset_type": "car",
+        "public_name": "Rolls-Royce Cullinan",
+        "manufacturer": "Rolls-Royce",
+        "model": "Cullinan",
+        "vehicle_category": "luxury_car",
+        "relationship": "company_owned",
+        "ownership_entity": "Reliance Industries Limited (reported purchaser/registrant)",
+        "ownership_basis": "Press reports citing regional transport officials state that Reliance Industries Limited purchased and registered a Rolls-Royce Cullinan in Mumbai in January 2022. South China Morning Post separately reports multiple Cullinans in the Ambani family garage. This record preserves the reported corporate purchaser/registration distinction and does not describe the vehicle as Mukesh Ambani's personally registered property.",
+        "description": "A company-linked luxury SUV reported in 2022 and listed in later automotive coverage. Its current legal title and present-day use have not been independently rechecked.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Mukesh Ambani's latest buy: A Rolls Royce costing Rs 13.14 crore",
+            "publisher": "Business Standard (Press Trust of India)",
+            "url": "https://www.business-standard.com/amp/article/current-affairs/mukesh-ambani-s-latest-buy-a-rolls-royce-costing-rs-13-14-crore-122020401624_1.html",
+            "published_date": "2022-02-04",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "A garage like no other: 216 cars, 18 aircraft in the Ambani collection",
+            "publisher": "Team-BHP",
+            "url": "https://www.team-bhp.com/news/garage-no-other-216-cars-18-aircraft-ambani-collection",
+            "published_date": "2026-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "mukesh-ambani-bentley-bentayga-reported",
+        "asset_type": "car",
+        "public_name": "Bentley Bentayga",
+        "manufacturer": "Bentley",
+        "model": "Bentayga",
+        "vehicle_category": "luxury_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Ambani family garage (reported)",
+        "ownership_basis": "GQ India identified a Bentley Bentayga among cars shown in the Antilia garage and described it as owned by Mukesh Ambani. South China Morning Post also listed a Bentayga in the Ambani garage. RICHLIST marks the relationship reported because public reporting is not a vehicle-title or registration record.",
+        "description": "Luxury SUV repeatedly associated with the Ambani family garage in reputable media coverage; exact current vehicle identity and legal owner are not independently confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Inside Mukesh Ambani's garage in Antilia",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/entertainment/content/inside-mukesh-ambanis-garage-in-antilia-porsche-bentleys-bmw-mercedes-other-luxury-cars",
+            "published_date": "2020-10-06",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "A garage like no other: 216 cars, 18 aircraft in the Ambani collection",
+            "publisher": "Team-BHP",
+            "url": "https://www.team-bhp.com/news/garage-no-other-216-cars-18-aircraft-ambani-collection",
+            "published_date": "2026-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "mukesh-ambani-mercedes-maybach-s600-guard-reported",
+        "asset_type": "car",
+        "public_name": "Mercedes-Maybach S600 Guard",
+        "manufacturer": "Mercedes-Benz",
+        "model": "Maybach S600 Guard (armoured)",
+        "vehicle_category": "luxury_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Ambani family motorcade / garage (reported)",
+        "ownership_basis": "South China Morning Post reports an armoured Mercedes-Maybach S600 Guard among the Ambani family's vehicles. GQ India separately reported an armoured Mercedes-Benz S-Guard in the Antilia garage. The exact individual vehicle and present legal owner are not independently established.",
+        "description": "Armoured luxury sedan reported in the Ambani family garage and motorcade; no registration, security configuration or location details are published.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Ambani's Rolls-Royce Cullinan, Tata's Ferrari California or Murthy's Skoda",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/week-asia/people/article/3167117/ambanis-rolls-royce-cullinan-tatas-ferrari-california-or-murthys",
+            "published_date": "2022-02-15",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "Inside Mukesh Ambani's garage in Antilia",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/entertainment/content/inside-mukesh-ambanis-garage-in-antilia-porsche-bentleys-bmw-mercedes-other-luxury-cars",
+            "published_date": "2020-10-06",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "A garage like no other: 216 cars, 18 aircraft in the Ambani collection",
+            "publisher": "Team-BHP",
+            "url": "https://www.team-bhp.com/news/garage-no-other-216-cars-18-aircraft-ambani-collection",
+            "published_date": "2026-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "mukesh-ambani-bmw-i8-reported",
+        "asset_type": "car",
+        "public_name": "BMW i8",
+        "manufacturer": "BMW",
+        "model": "i8",
+        "vehicle_category": "sports_car",
+        "relationship": "family_owned",
+        "ownership_entity": "Antilia / Ambani family garage (reported)",
+        "ownership_basis": "GQ India reported the BMW i8 as part of the Antilia garage and described it as owned by Mukesh Ambani. A later Team-BHP inventory includes an i8 in the Ambani collection. Neither source supplies a current registration/title record.",
+        "description": "Plug-in hybrid sports car reported in Antilia's garage; current legal owner and continued possession are not independently verified.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Inside Mukesh Ambani's garage in Antilia",
+            "publisher": "GQ India",
+            "url": "https://www.gqindia.com/entertainment/content/inside-mukesh-ambanis-garage-in-antilia-porsche-bentleys-bmw-mercedes-other-luxury-cars",
+            "published_date": "2020-10-06",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "A garage like no other: 216 cars, 18 aircraft in the Ambani collection",
+            "publisher": "Team-BHP",
+            "url": "https://www.team-bhp.com/news/garage-no-other-216-cars-18-aircraft-ambani-collection",
+            "published_date": "2026-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "other"
+          }
+        ]
+      },
+      {
+        "asset_id": "mukesh-ambani-rolls-royce-phantom-viii-reported",
+        "asset_type": "car",
+        "public_name": "Rolls-Royce Phantom VIII",
+        "manufacturer": "Rolls-Royce",
+        "model": "Phantom VIII",
+        "vehicle_category": "luxury_car",
+        "relationship": "company_owned",
+        "ownership_entity": "Reliance / Ambani corporate guest transport (reported)",
+        "ownership_basis": "South China Morning Post reported two new Rolls-Royce Phantom vehicles acquired for company guest transport in October 2022. It is therefore recorded as a reported company-use vehicle, not Mukesh Ambani's personal car. Team-BHP's November 2026 community inventory also lists Phantom VIII models in the Ambani collection.",
+        "description": "Reported corporate guest-transport vehicle associated with Reliance/Ambani events. The exact current fleet count and legal title are not confirmed.",
+        "lifecycle_status": "active",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-29",
+        "sources": [
+          {
+            "title": "Inside Mukesh Ambani's latest extravagant car splurge",
+            "publisher": "South China Morning Post",
+            "url": "https://www.scmp.com/magazines/style/celebrity/article/3196258/inside-mukesh-ambanis-latest-extravagant-car-splurge",
+            "published_date": "2022-10-18",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "reputable_reporting"
+          },
+          {
+            "title": "A garage like no other: 216 cars, 18 aircraft in the Ambani collection",
+            "publisher": "Team-BHP",
+            "url": "https://www.team-bhp.com/news/garage-no-other-216-cars-18-aircraft-ambani-collection",
+            "published_date": "2026-11-12",
+            "accessed_date": "2026-12-29",
+            "evidence_type": "other"
+          }
+        ]
       }
     ],
     "rank_global_2026": 22,
