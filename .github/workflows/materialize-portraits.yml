@@ -5,6 +5,7 @@ on:
     branches:
       - feature/self-host-licensed-portraits
       - research/profile-public-sources-batch-01
+      - fix/portrait-cache-performance-20261229
     paths:
       - "scripts/materialize-portraits.js"
       - "scripts/sync-profile-static-content.js"
