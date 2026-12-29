@@ -38,7 +38,21 @@ async function recordMetric(env, minuteStart, route, method, status, duration) {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (!url.pathname.startsWith("/api/")) return context.next();
+  if (!url.pathname.startsWith("/api/")) {
+    const response = await context.next();
+    if (context.request.method.toUpperCase() !== "GET" ||
+        !String(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+      return response;
+    }
+
+    return new HTMLRewriter()
+      .on("head", {
+        element(element) {
+          element.append('<script type="module" src="/assets/currency-display.js?v=1"></script>', { html: true });
+        }
+      })
+      .transform(response);
+  }
 
   const started = Date.now();
   const method = context.request.method.toUpperCase();
