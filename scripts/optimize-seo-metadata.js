@@ -153,8 +153,8 @@ const specialKeywords = {
   "privacy.html": ["RICHLIST privacy policy", "account data privacy", "personal information practices", "website privacy"],
   "terms.html": ["RICHLIST terms of use", "public research terms", "website use policy", "Premium service terms"],
   "refund-cancellation.html": ["RICHLIST refund policy", "Premium cancellation policy", "subscription refund information", "membership cancellation"],
-  "technical-analysis.html": ["company technical analysis", "market technical analysis", "RICHLIST Premium research", "stock market analysis"],
-  "hi/technical-analysis.html": ["कंपनी टेक्निकल एनालिसिस", "शेयर बाजार विश्लेषण", "RICHLIST Premium रिसर्च", "मार्केट एनालिसिस"]
+  "technical-analysis.html": ["historical price CSV technical analysis", "SMA EMA RSI MACD indicators", "RICHLIST Premium CSV analysis", "Bollinger Bands ATR"],
+  "hi/technical-analysis.html": ["CSV टेक्निकल एनालिसिस", "ऐतिहासिक कीमत CSV संकेतक", "SMA EMA RSI MACD विश्लेषण", "RICHLIST Premium"]
 };
 
 const pageDescriptions = {
@@ -175,8 +175,8 @@ const pageDescriptions = {
   "account.html": "Manage your RICHLIST account and view account-related sign-in and profile settings.",
   "admin.html": "RICHLIST's private editorial administration workspace for authorised content review and publishing tasks.",
   "profile.html": "View the RICHLIST public profile page for a selected account, where account access and public information are available.",
-  "technical-analysis.html": "Technical company and market analysis is a planned RICHLIST Premium feature. Public billionaire profiles and free comparison reports remain available.",
-  "hi/technical-analysis.html": "RICHLIST Premium में कंपनी और बाजार का टेक्निकल एनालिसिस प्रस्तावित सुविधा है। सार्वजनिक अरबपति प्रोफ़ाइल और निःशुल्क तुलना रिपोर्ट उपलब्ध हैं।"
+  "technical-analysis.html": "A Premium-only workspace for analysing member-uploaded historical price CSV files with SMA, EMA, RSI, MACD, Bollinger Bands and ATR, calculated locally in the browser. No live quotes or trading signals.",
+  "hi/technical-analysis.html": "Premium सदस्यों के लिए historical price CSV का browser में स्थानीय विश्लेषण—SMA, EMA, RSI, MACD, Bollinger Bands और ATR। कोई live भाव या trading signal नहीं दिया जाता।"
 };
 
 function focusKeywords(relative, title, h1, person, isHindi) {
