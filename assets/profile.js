@@ -1297,19 +1297,31 @@
     setText("profile-position", displayPosition);
     setText("profile-organization", profile.organization);
     setText("profile-summary", displaySummary, isHindiProfile ? "यह स्रोत-समीक्षित सार्वजनिक प्रोफ़ाइल है।" : "This profile contains public information reviewed by the RICHLIST editorial team.");
+    const realtime = profile.global_realtime_snapshot;
+    const hasRealtime = realtime && Number.isFinite(Number(realtime.net_worth_usd_billion));
     setText("profile-networth",
-      profile.estimated_net_worth
-        ? (profile.currency || "USD") + " " + profile.estimated_net_worth
-        : "",
+      hasRealtime
+        ? "USD " + Number(realtime.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " billion"
+        : (profile.estimated_net_worth ? (profile.currency || "USD") + " " + profile.estimated_net_worth : ""),
       "Not published"
     );
     setText("profile-worth-date",
-      profile.as_of_date
-        ? "Estimate as of " + profile.as_of_date + (profile.as_of_time ? " · " + profile.as_of_time : "")
-        : "",
+      hasRealtime
+        ? (locale === "hi" ? "Forbes Real-Time अनुमान: " : "Forbes Real-Time snapshot: ") +
+          realtime.as_of_date + " · " + realtime.as_of_time +
+          (realtime.as_of_time_ist ? " (" + realtime.as_of_time_ist + ")" : "")
+        : (profile.as_of_date
+          ? "Estimate as of " + profile.as_of_date + (profile.as_of_time ? " · " + profile.as_of_time : "")
+          : ""),
       "No valuation date published"
     );
-    setText("profile-wealth-scope", profile.wealth_scope, "Estimate scope not confirmed");
+    setText("profile-wealth-scope",
+      hasRealtime
+        ? (locale === "hi"
+          ? "Forbes का तृतीय-पक्ष संपत्ति अनुमान; audited personal balance sheet या liquid cash नहीं।"
+          : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash.")
+        : profile.wealth_scope,
+      "Estimate scope not confirmed");
     setText("profile-source-wealth", profile.source_of_wealth);
     setText("profile-income-status", profile.income_status, "Personal annual income not publicly disclosed");
     setText("profile-reviewed",
@@ -1410,8 +1422,13 @@
       addField(facts, locale === "hi" ? "वैश्विक संपत्ति अनुमान" : "Global wealth estimate",
         (profile.global_net_worth_currency || "USD") + " " + profile.global_estimated_net_worth);
     }
+    if (profile.global_realtime_snapshot) {
+      addField(facts, locale === "hi" ? "Forbes Real-Time snapshot" : "Forbes Real-Time snapshot",
+        "USD " + Number(profile.global_realtime_snapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
+          " billion · " + profile.global_realtime_snapshot.as_of_date + " · " + profile.global_realtime_snapshot.as_of_time);
+    }
     if (profile.global_net_worth_as_of_date) {
-      addField(facts, locale === "hi" ? "वैश्विक अनुमान की तारीख" : "Global estimate as of",
+      addField(facts, locale === "hi" ? "पिछले वैश्विक अनुमान की तारीख" : "Earlier global estimate as of",
         profile.global_net_worth_as_of_date);
     }
     addField(facts, "Religion", profile.religion, "Not publicly disclosed / not confirmed");
