@@ -39,3 +39,44 @@ assert.ok(setup.includes("Google Search Console"), "The setup must require owner
 assert.ok(setup.includes("no Google client secret is required") || setup.includes("A client secret is not required"), "The direct Google ID-token flow must not ask for a client secret.");
 
 console.log("RICHLIST first-party Google sign-in checks passed.");
+
+
+for (const page of ["account.html", "membership.html"]) {
+  const html = read(page);
+  const panel = html.match(/<section class="personal-billing-profile"[\s\S]*?<\/section>/)?.[0] || "";
+  assert.ok(panel, page + " must show a personal recharge profile panel.");
+  for (const field of ["data-personal-name", "data-personal-email", "data-personal-type",
+    "data-personal-membership", "data-personal-plan", "data-personal-payment"]) {
+    assert.ok(panel.includes(field), page + " personal recharge panel must include " + field + ".");
+  }
+  assert.match(panel, /INDIVIDUAL ACCOUNT HOLDER/);
+  assert.doesNotMatch(panel, /company|organisation|organization|ticker|share class/i,
+    page + " personal recharge details must not use company information as account identity.");
+}
+
+assert.match(membership, /renderPersonalBillingProfiles\(\)/,
+  "Membership UI must populate the personal billing panel from the signed-in account.");
+assert.match(membership, /data-personal-name/);
+assert.match(membership, /currentUser\.name/);
+assert.match(membership, /currentUser\.email/);
+assert.match(membership, /data-personal-membership/);
+assert.match(membership, /data-personal-payment/);
+assert.match(membership, /prefill:[\s\S]*email: currentUser\.email,[\s\S]*name: currentUser\.name/,
+  "Razorpay checkout must prefill the actual member's name and email.");
+assert.match(membershipPageCopy(), /Person-linked holdings evidence/);
+const membershipPage = membershipPageCopy();
+const benefitStart = membershipPage.indexOf('<ul class="plan-benefits">');
+const benefitEnd = membershipPage.indexOf("</ul>", benefitStart);
+const benefitList = benefitStart >= 0 && benefitEnd > benefitStart
+  ? membershipPage.slice(benefitStart, benefitEnd)
+  : "";
+assert.ok(benefitList, "Premium plan must retain a clearly defined capabilities list.");
+assert.ok(!benefitList.includes("Company and ownership intelligence"),
+  "Primary Premium capabilities must be framed around individuals rather than company products.");
+assert.ok(membershipPage.includes("Supporting ownership research:") &&
+  membershipPage.includes("18 source-linked company records"),
+  "Company and ownership intelligence may remain as supporting, source-linked evidence beneath individual research.");
+
+function membershipPageCopy() {
+  return read("membership.html");
+}
