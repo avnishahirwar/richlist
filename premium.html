@@ -34,6 +34,51 @@
 .watchlist-item{padding:8px 0;border-bottom:1px solid var(--line)}
 .watchlist-item button{border:0;background:none;color:var(--gold2);text-decoration:underline}
 @media(max-width:760px){.comparison-controls,.research-grid,.report-list,.watchlist-list,.watchlist-controls{grid-template-columns:1fr}.comparison-controls select{min-height:220px}}
+
+.wealth-terminal-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 190px 190px;gap:12px;align-items:end;margin:20px 0 10px}
+.wealth-terminal-toolbar label{display:grid;gap:7px;color:var(--muted);font-size:12px}
+.wealth-terminal-toolbar input,.wealth-terminal-toolbar select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#080e16;color:#eef2f7}
+.wealth-terminal-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px;color:var(--muted);font-size:12px}
+.wealth-terminal-grid,.wealth-holdings-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:14px}
+.wealth-terminal-card,.wealth-holdings-person-card{min-width:0;border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(145deg,#101b29 0%,#0a111a 72%)}
+.wealth-terminal-header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.wealth-terminal-person{display:flex;align-items:center;gap:13px;min-width:0}
+.wealth-terminal-person .research-person-photo{width:62px;height:62px;flex-basis:62px;border-radius:12px}
+.wealth-terminal-person .research-person-name{font-size:23px;overflow-wrap:anywhere}
+.wealth-terminal-tags{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:7px}
+.wealth-terminal-tag{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid rgba(216,184,120,.24);border-radius:999px;color:var(--gold2);font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.wealth-terminal-quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,auto);gap:18px;align-items:center;margin-top:16px;padding:16px 18px;border:1px solid rgba(216,184,120,.18);border-radius:12px;background:#070d15}
+.wealth-terminal-quote-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wealth-terminal-value{font:32px/1.15 var(--serif);color:var(--text);margin:5px 0}
+.wealth-terminal-change{display:grid;gap:5px;justify-items:end;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.wealth-terminal-change.is-up{color:#7fd5a2}
+.wealth-terminal-change.is-down{color:#ff8a82}
+.wealth-terminal-change.is-flat{color:var(--muted)}
+.wealth-terminal-asof,.wealth-terminal-basis{color:var(--muted);font-size:11px;line-height:1.55}
+.wealth-terminal-basis{margin-top:5px}
+.wealth-terminal-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px;margin-top:16px}
+.wealth-terminal-fact{min-width:0;padding:12px 0;border-top:1px solid rgba(255,255,255,.08)}
+.wealth-terminal-fact-label{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.wealth-terminal-fact-value{display:block;color:var(--text);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.wealth-terminal-story{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.wealth-terminal-story h3{font-size:14px;margin:0 0 7px;color:var(--gold2)}
+.wealth-terminal-story p{font-size:13px;line-height:1.65;color:var(--text)}
+.wealth-terminal-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.wealth-terminal-note{color:var(--muted);font-size:11px;line-height:1.55}
+.wealth-terminal-link{color:var(--gold2);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.wealth-holdings-person-card{background:#0a111a}
+.wealth-holdings-person-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.wealth-holdings-person-head .research-person-photo{width:44px;height:44px;flex-basis:44px}
+.wealth-holding-row{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,2fr);gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.wealth-holding-label{color:var(--gold2);font-size:12px;font-weight:600}
+.wealth-holding-detail{font-size:12px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+.wealth-holding-detail p{margin:4px 0}
+.wealth-holding-kind{display:inline-block;margin:0 0 6px;padding:3px 7px;border-radius:999px;background:rgba(216,184,120,.09);color:var(--gold2);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.wealth-associated-businesses{margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6}
+.wealth-associated-businesses strong{color:var(--text)}
+.wealth-report-summary{color:var(--muted);font-size:12px;line-height:1.6;margin:8px 0 12px}
+@media(max-width:760px){.wealth-terminal-toolbar{grid-template-columns:1fr}.wealth-terminal-quote{grid-template-columns:1fr}.wealth-terminal-change{justify-items:start;text-align:left}.wealth-terminal-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.wealth-holding-row{grid-template-columns:1fr;gap:6px}.wealth-terminal-value{font-size:28px}.wealth-terminal-card,.wealth-holdings-person-card{padding:14px}}
+
 </style>
 <meta name="description" content="Explore the RICHLIST Premium research workspace and see which advanced billionaire, company and ownership intelligence features are currently available."><meta name="keywords" content="Advanced intelligence., Advanced intelligence. RICHLIST, billionaire intelligence, business research"><meta property="og:title" content="Premium research workspace — RICHLIST"><meta property="og:description" content="Explore the RICHLIST Premium research workspace and see which advanced billionaire, company and ownership intelligence features are currently available."><meta property="og:type" content="website"><meta property="og:site_name" content="RICHLIST"><meta property="og:locale" content="en_IN"><meta property="og:url" content="https://richlist.pages.dev/premium"><meta property="og:image" content="https://richlist.pages.dev/assets/seo/richlist-social-card.png"><meta property="og:image:alt" content="RICHLIST — Global Billionaire Intelligence"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Premium research workspace — RICHLIST"><meta name="twitter:description" content="Explore the RICHLIST Premium research workspace and see which advanced billionaire, company and ownership intelligence features are currently available."><meta name="twitter:image" content="https://richlist.pages.dev/assets/seo/richlist-social-card.png"><meta name="twitter:image:alt" content="RICHLIST — Global Billionaire Intelligence"><meta name="author" content="RICHLIST Editorial"><link rel="icon" href="https://richlist.pages.dev/assets/favicon.svg"><script type="application/ld+json" data-seo-webpage="true">{"@context":"https://schema.org","@type":"WebPage","name":"Premium research workspace — RICHLIST","description":"Explore the RICHLIST Premium research workspace and see which advanced billionaire, company and ownership intelligence features are currently available.","url":"https://richlist.pages.dev/premium","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"RICHLIST","url":"https://richlist.pages.dev"},"publisher":{"@type":"Organization","name":"RICHLIST","url":"https://richlist.pages.dev"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://richlist.pages.dev/assets/seo/richlist-social-card.png"}}</script></head>
 <body class="premium-body">
@@ -63,15 +108,39 @@
   </section>
 
   <section id="dossier-section" class="research-panel hidden">
-    <div class="eyebrow">PREMIUM RESEARCH</div><h2 class="membership-title">Extended research dossiers</h2>
-    <div id="dossier-list" class="research-grid"></div>
+    <div class="eyebrow">INDIVIDUAL WEALTH INTELLIGENCE · SOURCE-DATED</div>
+    <h2 class="membership-title">Personal Wealth Terminal</h2>
+    <p class="profile-meta">Research is organised around each individual. The headline figure is a dated third-party wealth estimate, not live portfolio value, liquid cash or personal income. Daily movement appears only where a dated public snapshot supplies it.</p>
+    <div class="wealth-terminal-toolbar">
+      <label for="wealth-search">Find an individual
+        <input id="wealth-search" type="search" autocomplete="off" placeholder="Name, country, role or industry">
+      </label>
+      <label for="wealth-region-filter">Region
+        <select id="wealth-region-filter">
+          <option value="all">All researched individuals</option>
+          <option value="global">Global</option>
+          <option value="india">India</option>
+        </select>
+      </label>
+      <label for="wealth-sort">Sort by
+        <select id="wealth-sort">
+          <option value="rank">Published rank</option>
+          <option value="daily-move">Daily wealth movement</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div id="wealth-terminal-summary" class="wealth-terminal-summary" role="status"></div>
+    <div id="dossier-list" class="wealth-terminal-grid"></div>
   </section>
   <section id="ownership-section" class="research-panel hidden">
-    <div class="eyebrow">OWNERSHIP INTELLIGENCE</div><h2 class="membership-title">Companies, stakes and control</h2>
-    <div id="ownership-list" class="research-grid"></div>
+    <div class="eyebrow">PERSONAL PORTFOLIO CONTEXT</div>
+    <h2 class="membership-title">Disclosed holdings by individual</h2>
+    <p class="profile-meta">A person is the primary record. Company names, share classes, governance roles and ownership findings appear only as supporting evidence under that person. A leadership role is not presented as an equity stake.</p>
+    <div id="ownership-list" class="wealth-holdings-grid"></div>
   </section>
   <section id="reports-section" class="research-panel hidden">
-    <div class="eyebrow">DOWNLOAD CENTRE</div><h2 class="membership-title">Research reports</h2>
+    <div class="eyebrow">INDIVIDUAL REPORTS · DOWNLOAD CENTRE</div><h2 class="membership-title">Personal research reports</h2>
     <div id="report-list" class="report-list"></div>
     <p class="report-footnote">Reports are generated from the date-stamped RICHLIST research dataset with source links embedded. Use your browser's print option to save a report as PDF.</p>
   </section>
@@ -99,12 +168,12 @@
   </section>
   <section id="watchlists-section" class="research-panel hidden">
     <div class="eyebrow">PERSONAL RESEARCH</div><h2 class="membership-title">My watchlists</h2>
-    <p class="profile-meta">Your watchlists are private to your signed-in account. Add published billionaire and company records for follow-up research.</p>
+    <p class="profile-meta">Your watchlists are private to your signed-in account. Add an individual; any source-disclosed business interests are shown within that person's research record.</p>
     <div class="watchlist-controls">
       <label for="watchlist-name">New watchlist name<input id="watchlist-name" type="text" maxlength="60" placeholder="e.g. India infrastructure"></label>
       <button id="watchlist-create" class="button button-outline" type="button">Create watchlist</button>
       <label for="watchlist-select">Choose a watchlist<select id="watchlist-select" disabled></select></label>
-      <label for="watchlist-record">Add a research record<select id="watchlist-record"></select></label>
+      <label for="watchlist-record">Add an individual<select id="watchlist-record"></select></label>
       <button id="watchlist-add" class="button button-gold" type="button">Add record</button>
       <button id="watchlist-delete" class="button button-outline" type="button" disabled>Delete selected list</button>
     </div>

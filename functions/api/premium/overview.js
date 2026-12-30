@@ -17,12 +17,12 @@ export async function onRequestGet({ request, env }) {
     membership: { status: subscription.status, currentEnd: subscription.current_end, cancelAtCycleEnd: Boolean(subscription.cancel_at_cycle_end) },
     modules: [
       { id: "comparison", title: "Billionaire Comparison Lab", status: env.PREMIUM_COMPARE_LIVE === "true" ? "available" : "building" },
-      { id: "dossiers", title: "Extended billionaire research dossiers", status: researchReady ? "available" : "building" },
-      { id: "ownership", title: "Company ownership intelligence", status: researchReady ? "available" : "building" },
-      { id: "research", title: "Research library and source dossiers", status: researchReady ? "available" : "building" },
+      { id: "dossiers", title: "Individual wealth research dossiers", status: researchReady ? "available" : "building" },
+      { id: "ownership", title: "Individual portfolios and disclosed holdings", status: researchReady ? "available" : "building" },
+      { id: "research", title: "Personal wealth research library", status: researchReady ? "available" : "building" },
       { id: "reports", title: "Downloadable research reports", status: reportsReady ? "available" : "building" },
       { id: "technical-analysis", title: "Technical analysis and market indicators", status: env.PREMIUM_TECH_ANALYSIS_LIVE === "true" && env.PREMIUM_MARKET_DATA_LICENSED === "true" ? "available" : "building" },
-      { id: "watchlists", title: "Personal research watchlists", status: watchlistsReady ? "available" : "building" }
+      { id: "watchlists", title: "Individual research watchlists", status: watchlistsReady ? "available" : "building" }
     ]
   });
 }

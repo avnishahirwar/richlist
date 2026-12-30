@@ -144,78 +144,275 @@
       "<h2>Sources and evidence</h2><ul>" + sourceHtml + "</ul><footer>Research is based on public information and dated disclosures. Reported ownership is not the same as personal net worth, liquid cash or annual income. This document is informational, not investment, legal, tax or financial advice. Values and relationships may change after the stated review date.</footer></body></html>";
   }
 
-  function renderDossiers(showDossiers, showReports) {
-    dossierHost.replaceChildren();
-    reportHost.replaceChildren();
-    (research.dossiers || []).forEach(dossier => {
-      if (!showDossiers && !showReports) return;
-      if (showDossiers) {
-      const card = el("article", null, "research-card");
-      card.append(el("div", "RESEARCH DOSSIER", "eyebrow"));
-      const dossierIdentity=personIdentity(dossier.slug,dossier.name,"research-person-identity research-dossier-identity");
-      dossierIdentity.querySelector("strong").className="research-person-name";
-      card.append(dossierIdentity);
-      card.append(el("p", dossier.headline, "research-lede"));
-      if (dossier.estimated_net_worth) {
-        card.append(el("p", "Published estimate: " + (dossier.currency || "USD") + " " + dossier.estimated_net_worth + " · Valuation date: " + (dossier.valuation_date || "not stated") + ". Not liquid cash or annual income.", "profile-meta"));
-      }
-      card.append(el("p", dossier.executive_snapshot));
-      const firstSections = (dossier.research_sections || []).slice(0, 3);
-      firstSections.forEach(section => {
-        card.append(el("h4", section.title));
-        card.append(el("p", section.body));
-      });
-      if (dossier.limitations?.length) {
-        card.append(el("h4", "Scope and limitations"));
-        const ul = document.createElement("ul");
-        dossier.limitations.forEach(item => ul.append(el("li", item)));
-        card.append(ul);
-      }
-      card.append(linkList(dossier.sources));
-      dossierHost.append(card);
-      }
+  let personalRecords = [];
+  let wealthTerminal = null;
+  let enabledModules = new Set();
 
-      if (showReports) {
-      const report = el("article", null, "report-card");
-      const reportIdentity=personIdentity(dossier.slug,dossier.name,"research-person-identity research-report-person");
-      reportIdentity.querySelector("strong").className="research-person-name";
-      report.append(reportIdentity);
-      report.append(el("p", "Research Brief · Reviewed " + dossier.reviewed_at + " · " + (dossier.sources || []).length + " sources"));
-      const button = el("button", "Download HTML report", "button button-outline");
-      button.type = "button";
-      button.addEventListener("click", () => downloadHtml(
-        "richlist-" + dossier.slug + "-research-report.html",
-        reportTemplate(dossier.name + " — Research Dossier", dossier.executive_snapshot, dossier.research_sections || [], dossier.sources || [], dossier.reviewed_at, profilesBySlug.get(dossier.slug)?.image || null)
-      ));
-      report.append(button);
-      reportHost.append(report);
-      }
-    });
+  function appendFact(host, label, value) {
+    const fact = el("div", null, "wealth-terminal-fact");
+    fact.append(el("span", label, "wealth-terminal-fact-label"));
+    fact.append(el("strong", value || "Not publicly disclosed", "wealth-terminal-fact-value"));
+    host.append(fact);
   }
 
-  function renderOwnership() {
-    ownershipHost.replaceChildren();
-    (research.companies || []).forEach(company => {
-      const card = el("article", null, "research-card");
-      card.append(el("div", "COMPANY OWNERSHIP INTELLIGENCE", "eyebrow"));
-      card.append(el("h3", company.name));
-      card.append(el("p", company.industry + " · " + company.listing));
-      card.append(el("p", company.business_model));
-      const list = document.createElement("div");
-      list.className = "ownership-relationship-list";
-      (company.connections || []).forEach(connection => {
-        const relation = el("section", null, "ownership-relationship");
-        relation.append(personIdentity(connection.person_slug,connection.person_name,"research-person-identity research-ownership-person"));
-        relation.append(el("p", connection.relationship));
-        relation.append(el("p", connection.reported_position + " · As of " + connection.as_of));
-        relation.append(el("p", connection.interpretation));
-        relation.append(linkList([{ title: "Underlying disclosure", url: connection.source_url, publisher: "Source filing" }]));
-        list.append(relation);
+  function renderPersonCard(record) {
+    const card = el("article", null, "wealth-terminal-card");
+    const header = el("div", null, "wealth-terminal-header");
+    const identity = personIdentity(record.slug, record.name, "research-person-identity wealth-terminal-person research-dossier-identity");
+    const name = identity.querySelector("strong");
+    if (name) name.className = "research-person-name";
+    header.append(identity);
+
+    const tags = el("div", null, "wealth-terminal-tags");
+    tags.append(el("span", record.rank.label, "wealth-terminal-tag"));
+    tags.append(el("span", record.region, "wealth-terminal-tag"));
+    if (record.profileType === "family_wealth_group") tags.append(el("span", "Family wealth group", "wealth-terminal-tag"));
+    header.append(tags);
+    card.append(header);
+
+    const quote = el("div", null, "wealth-terminal-quote");
+    const quoteMain = el("div");
+    quoteMain.append(el("div", "LATEST PUBLISHED WEALTH ESTIMATE", "wealth-terminal-quote-label"));
+    quoteMain.append(el("div", record.netWorth.display, "wealth-terminal-value"));
+    const dateLine = record.netWorth.asOf
+      ? "Valuation date · " + record.netWorth.asOf + (record.netWorth.time ? " · " + record.netWorth.time : "")
+      : "Valuation date not stated";
+    quoteMain.append(el("div", dateLine, "wealth-terminal-asof"));
+    quoteMain.append(el("div", record.netWorth.basis, "wealth-terminal-basis"));
+    if (record.netWorth.sourceUrl) {
+      const source = el("a", "Open estimate source ↗", "wealth-terminal-link");
+      source.href = record.netWorth.sourceUrl;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer nofollow";
+      quoteMain.append(source);
+    }
+    quote.append(quoteMain);
+
+    const change = record.netWorth.dailyChange;
+    const quoteChange = el("div", null, "wealth-terminal-change " +
+      (change?.direction === "up" ? "is-up" : change?.direction === "down" ? "is-down" : "is-flat"));
+    if (change) {
+      quoteChange.append(el("div", "DAILY SNAPSHOT CHANGE", "wealth-terminal-quote-label"));
+      quoteChange.append(el("strong", change.percentLabel));
+      quoteChange.append(el("span", change.amountUsd));
+      quoteChange.append(el("small", "As of " + change.asOf));
+    } else {
+      quoteChange.append(el("div", "DAILY MOVEMENT", "wealth-terminal-quote-label"));
+      quoteChange.append(el("strong", "Not published"));
+      quoteChange.append(el("small", "No comparable daily snapshot is available for this estimate."));
+    }
+    quote.append(quoteChange);
+    card.append(quote);
+
+    const facts = el("div", null, "wealth-terminal-facts");
+    appendFact(facts, "Age", record.age.label);
+    appendFact(facts, "Date of birth", record.age.dateOfBirth || "Not publicly disclosed in verified sources");
+    appendFact(facts, "Gender", record.gender);
+    appendFact(facts, "Country", record.country);
+    appendFact(facts, "Location", record.location);
+    appendFact(facts, "Public position", record.position);
+    appendFact(facts, "Organisation", record.organization);
+    appendFact(facts, "Industry", record.industry);
+    appendFact(facts, "Personal income", record.incomeStatus);
+    card.append(facts);
+
+    if (record.sourceOfWealth) {
+      const wealth = el("section", null, "wealth-terminal-story");
+      wealth.append(el("h3", "Source of wealth"));
+      wealth.append(el("p", record.sourceOfWealth));
+      card.append(wealth);
+    }
+    if (record.executiveSnapshot) {
+      const snapshot = el("section", null, "wealth-terminal-story");
+      snapshot.append(el("h3", "Individual wealth brief"));
+      snapshot.append(el("p", record.executiveSnapshot));
+      card.append(snapshot);
+    }
+    if (record.wealthCreation) {
+      const creation = el("section", null, "wealth-terminal-story");
+      creation.append(el("h3", "Wealth creation context"));
+      creation.append(el("p", record.wealthCreation));
+      card.append(creation);
+    }
+    if (record.researchSections.length) {
+      const detail = document.createElement("details");
+      detail.className = "wealth-terminal-story wealth-research-details";
+      detail.append(el("summary", "Read detailed personal research"));
+      record.researchSections.forEach(section => {
+        detail.append(el("h3", section.title));
+        detail.append(el("p", section.body));
       });
-      card.append(list);
-      card.append(linkList(company.sources));
+      card.append(detail);
+    }
+    if (record.associatedBusinesses.length) {
+      const related = document.createElement("details");
+      related.className = "wealth-associated-businesses";
+      related.append(el("summary", "Publicly associated businesses · context only"));
+      related.append(el("p", record.associatedBusinesses.join(" · ")));
+      related.append(el("p", "Business association, title or leadership does not by itself establish personal share ownership or control."));
+      card.append(related);
+    }
+    if (record.limitations.length) {
+      const limitations = document.createElement("details");
+      limitations.className = "wealth-associated-businesses";
+      limitations.append(el("summary", "Research limitations and unknowns"));
+      const list = document.createElement("ul");
+      record.limitations.forEach(item => list.append(el("li", item)));
+      limitations.append(list);
+      card.append(limitations);
+    }
+
+    const footer = el("div", null, "wealth-terminal-bottom");
+    footer.append(el("span", "Reviewed " + (record.reviewedAt || "date not stated") +
+      " · " + record.sources.length + " cited sources", "wealth-terminal-note"));
+    const link = el("a", "Open individual profile ↗", "wealth-terminal-link");
+    link.href = record.profileUrl;
+    footer.append(link);
+    card.append(footer);
+    return card;
+  }
+
+  function reportSectionsFor(record) {
+    const personal = [
+      {
+        title: "Personal details",
+        body: [
+          "Country: " + record.country,
+          "Location: " + record.location,
+          "Gender: " + record.gender,
+          "Age: " + record.age.label,
+          "Position: " + record.position,
+          "Organisation: " + record.organization,
+          "Industry: " + record.industry
+        ].join(" · ")
+      },
+      {
+        title: "Wealth estimate and date",
+        body: record.netWorth.display + " · Valuation date: " +
+          (record.netWorth.asOf || "not stated") + ". " + record.netWorth.basis
+      },
+      { title: "Source of wealth", body: record.sourceOfWealth },
+      { title: "Personal income disclosure", body: record.incomeStatus }
+    ];
+    if (record.holdings.length) {
+      personal.push({
+        title: "Disclosed holdings and public relationships",
+        body: record.holdings.map(item =>
+          [item.companyName || item.scope, item.asOf ? "as of " + item.asOf : "", item.finding, item.interpretation]
+            .filter(Boolean).join(" — ")
+        ).join("\n")
+      });
+    }
+    return personal.concat(record.researchSections || []);
+  }
+
+  function renderDossiers(records, showDossiers, showReports) {
+    dossierHost.replaceChildren();
+    reportHost.replaceChildren();
+    (records || []).forEach(record => {
+      if (showDossiers) dossierHost.append(renderPersonCard(record));
+      if (showReports) {
+        const report = el("article", null, "report-card");
+        const reportIdentity = personIdentity(record.slug, record.name,
+          "research-person-identity research-report-person");
+        const reportName = reportIdentity.querySelector("strong");
+        if (reportName) reportName.className = "research-person-name";
+        report.append(reportIdentity);
+        report.append(el("p", "Personal Wealth Brief · " + record.netWorth.display +
+          " · Valuation date " + (record.netWorth.asOf || "not stated") +
+          " · Reviewed " + (record.reviewedAt || "date not stated") +
+          " · " + record.sources.length + " sources", "wealth-report-summary"));
+        const button = el("button", "Download personal research report", "button button-outline");
+        button.type = "button";
+        button.addEventListener("click", () => downloadHtml(
+          "richlist-" + record.slug + "-personal-wealth-report.html",
+          reportTemplate(record.name + " — Personal Wealth Report",
+            record.executiveSnapshot,
+            reportSectionsFor(record),
+            record.sources,
+            record.reviewedAt,
+            record.image
+          )
+        ));
+        report.append(button);
+        reportHost.append(report);
+      }
+    });
+    if (showDossiers && !records.length) {
+      dossierHost.append(el("p", "No individual dossiers match these filters."));
+    }
+    if (showReports && !records.length) {
+      reportHost.append(el("p", "No individual reports match these filters."));
+    }
+  }
+
+  function renderOwnership(records) {
+    ownershipHost.replaceChildren();
+    (records || []).forEach(record => {
+      const card = el("article", null, "wealth-holdings-person-card");
+      const heading = el("div", null, "wealth-holdings-person-head");
+      const identity = personIdentity(record.slug, record.name, "research-person-identity research-ownership-person");
+      const name = identity.querySelector("strong");
+      if (name) name.className = "research-person-name";
+      heading.append(identity);
+      heading.append(el("span", record.netWorth.display, "wealth-terminal-tag"));
+      card.append(heading);
+
+      if (!record.holdings.length) {
+        card.append(el("p", "No individually attributable holding or public-company relationship was identified in this reviewed dossier. This is not proof that no holdings exist.", "wealth-terminal-note"));
+      }
+      record.holdings.forEach(item => {
+        const row = el("section", null, "wealth-holding-row");
+        const label = el("div", null, "wealth-holding-label");
+        label.append(el("strong", item.companyName || "Company relationship not separately identified"));
+        if (item.ticker) label.append(el("p", item.ticker));
+        if (item.industry) label.append(el("p", item.industry));
+        row.append(label);
+
+        const detail = el("div", null, "wealth-holding-detail");
+        detail.append(el("span", item.kind === "disclosed_holding"
+          ? "Source-backed holding disclosure"
+          : "Public role / relationship · no quantified stake implied", "wealth-holding-kind"));
+        detail.append(el("p", item.finding));
+        detail.append(el("p", (item.scope || "Public relationship") +
+          (item.asOf ? " · As of " + item.asOf : "")));
+        if (item.interpretation) detail.append(el("p", item.interpretation));
+        if (item.sourceUrl) {
+          const source = el("a", "Underlying disclosure ↗", "wealth-terminal-link");
+          source.href = item.sourceUrl;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer nofollow";
+          detail.append(source);
+        }
+        row.append(detail);
+        card.append(row);
+      });
+
+      if (record.associatedBusinesses.length) {
+        card.append(el("p", "Associated businesses: " + record.associatedBusinesses.join(" · ") +
+          ". This list is contextual, not a verified personal ownership schedule.", "wealth-associated-businesses"));
+      }
       ownershipHost.append(card);
     });
+    if (!records?.length) ownershipHost.append(el("p", "No individual holdings match these filters."));
+  }
+
+  function renderFilteredResearch() {
+    if (!wealthTerminal || !personalRecords.length) return;
+    const records = wealthTerminal.filterPersonalWealthRecords(personalRecords, {
+      query: $("wealth-search")?.value || "",
+      region: $("wealth-region-filter")?.value || "all",
+      sort: $("wealth-sort")?.value || "rank"
+    });
+    const summary = $("wealth-terminal-summary");
+    if (summary) {
+      const regions = new Set(records.map(record => record.region));
+      summary.textContent = "Showing " + records.length + " of " + personalRecords.length +
+        " researched individuals · " + regions.size + " region" + (regions.size === 1 ? "" : "s") +
+        " · source-dated personal wealth records";
+    }
+    renderDossiers(records, enabledModules.has("dossiers"), enabledModules.has("reports"));
+    if (enabledModules.has("ownership")) renderOwnership(records);
   }
 
   function renderWatchlists() {
@@ -253,8 +450,8 @@
       const data = await api("/api/premium/watchlists/" + encodeURIComponent(id) + "/items");
       const host = el("div", null, "watchlist-items");
       const recordNames = new Map();
-      (research.dossiers || []).forEach(item => recordNames.set("billionaire:" + item.slug, item.name));
-      (research.companies || []).forEach(item => recordNames.set("company:" + item.slug, item.name));
+      profilesBySlug.forEach(item => recordNames.set("billionaire:" + item.slug, item.name));
+      (research?.companies || []).forEach(item => recordNames.set("company:" + item.slug, item.name));
       (data.items || []).forEach(item => {
         const row = el("div", null, "watchlist-item");
         const recordName=recordNames.get(item.item_type + ":" + item.item_slug) || item.item_slug;
@@ -311,7 +508,7 @@
   async function addToWatchlist() {
     const listId = watchSelect.value;
     const [itemType, slug] = (recordSelect.value || "").split(":");
-    if (!listId || !itemType || !slug) return say("Choose a watchlist and a research record.", true);
+    if (!listId || itemType !== "billionaire" || !slug) return say("Choose a watchlist and an individual profile.", true);
     addButton.disabled = true;
     try {
       await api("/api/premium/watchlists/" + encodeURIComponent(listId) + "/items", {
@@ -346,47 +543,76 @@
     createButton.addEventListener("click", createWatchlist);
     addButton.addEventListener("click", addToWatchlist);
     removeListButton.addEventListener("click", deleteWatchlist);
+    $("wealth-search")?.addEventListener("input", renderFilteredResearch);
+    $("wealth-region-filter")?.addEventListener("change", renderFilteredResearch);
+    $("wealth-sort")?.addEventListener("change", renderFilteredResearch);
 
     try {
       const access = await api("/api/premium/overview");
-      const ready = new Set((access.modules || []).filter(item => item.status === "available").map(item => item.id));
+      enabledModules = new Set((access.modules || [])
+        .filter(item => item.status === "available")
+        .map(item => item.id));
 
-      if (ready.has("dossiers") || ready.has("ownership") || ready.has("reports")) {
-        const [researchData,profileMap]=await Promise.all([
-          api("/api/premium/research"),
-          loadProfilesBySlug()
-        ]);
-        research = researchData;
-        profilesBySlug = profileMap;
+      const needsResearch = enabledModules.has("dossiers") ||
+        enabledModules.has("ownership") || enabledModules.has("reports");
+      const needsPeople = needsResearch || enabledModules.has("watchlists");
+
+      if (needsPeople) {
+        const profileMapPromise = loadProfilesBySlug();
+        if (needsResearch) {
+          const [researchData, profileMap] = await Promise.all([
+            api("/api/premium/research"),
+            profileMapPromise
+          ]);
+          research = researchData;
+          profilesBySlug = profileMap;
+          const module = await import("/assets/personal-wealth-terminal.js");
+          wealthTerminal = module;
+          personalRecords = (research.dossiers || [])
+            .map(dossier => wealthTerminal.buildPersonalWealthRecord(
+              dossier,
+              profilesBySlug.get(dossier.slug),
+              research.companies || []
+            ))
+            .filter(Boolean);
+
+          if (enabledModules.has("dossiers")) $("dossier-section").classList.remove("hidden");
+          if (enabledModules.has("ownership")) $("ownership-section").classList.remove("hidden");
+          if (enabledModules.has("reports")) $("reports-section").classList.remove("hidden");
+          renderFilteredResearch();
+        } else {
+          profilesBySlug = await profileMapPromise;
+        }
+
         const records = $("watchlist-record");
-        (research.dossiers || []).forEach(item => {
-          const option = document.createElement("option");
-          option.value = "billionaire:" + item.slug;
-          option.textContent = "Billionaire · " + item.name;
-          records.append(option);
-        });
-        (research.companies || []).forEach(item => {
-          const option = document.createElement("option");
-          option.value = "company:" + item.slug;
-          option.textContent = "Company · " + item.name;
-          records.append(option);
-        });
-        if (ready.has("dossiers")) $("dossier-section").classList.remove("hidden");
-        if (ready.has("ownership")) $("ownership-section").classList.remove("hidden");
-        if (ready.has("reports")) $("reports-section").classList.remove("hidden");
-        if (ready.has("dossiers") || ready.has("reports")) renderDossiers(ready.has("dossiers"), ready.has("reports"));
-        if (ready.has("ownership")) renderOwnership();
+        if (records) {
+          records.replaceChildren();
+          [...profilesBySlug.values()]
+            .filter(profile => profile && profile.status === "published" &&
+              profile.profile_type !== "family_wealth_group")
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .forEach(profile => {
+              const option = document.createElement("option");
+              option.value = "billionaire:" + profile.slug;
+              const rank = profile.rank_global_2026
+                ? "Global #" + profile.rank_global_2026
+                : profile.rank_india_2026
+                  ? "India #" + profile.rank_india_2026
+                  : "Individual profile";
+              option.textContent = profile.name + " · " + rank;
+              records.append(option);
+            });
+        }
       }
 
-      if (ready.has("watchlists")) {
+      if (enabledModules.has("watchlists")) {
         $("watchlists-section").classList.remove("hidden");
         await refreshWatchlists();
       }
-      say("Premium access verified. Research data remains date-stamped and source-linked.");
+      say("Premium access verified. Individual wealth records are source-linked and date-stamped.");
     } catch (error) {
       say(error.message, true);
     }
   }
-
   init();
 })();
