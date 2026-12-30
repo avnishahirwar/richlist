@@ -21898,7 +21898,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21939,6 +21947,14 @@
         "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn public profile identifies Pradeep Karambelkar, Bhopal, and FICCI-CMSME for Madhya Pradesh; the profile also describes founder and entrepreneurship ecosystem roles. The LinkedIn platform badge was not independently confirmed; this is published as a reported public professional profile, not a platform-verified account."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22446,7 +22462,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/agarwaltapan"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22487,6 +22511,14 @@
         "evidence_url": "https://emeralddevelopers.com/team/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "evidence_url": "https://in.linkedin.com/in/agarwaltapan",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn public profile identifies Tapan Agarwal, Indore, Emerald Developers, and Indian School of Business education; the account identity and company match the existing profile record. The LinkedIn platform badge was not independently confirmed; this is published as a reported public professional profile, not a platform-verified account."
       }
     ],
     "reviewed_at": "2026-12-29",
