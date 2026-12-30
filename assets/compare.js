@@ -1252,10 +1252,22 @@ import {
     notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
-    status.textContent = copy.generated;
-    imageButton.disabled = false;
-    shareButton.disabled = false;
+    status.textContent = copy.preparingImage;
+    imageButton.disabled = true;
+    shareButton.disabled = true;
     printButton.disabled = false;
+    const reportSnapshot=latestReport;
+    createLatestReportImage().then(()=>{
+      if(latestReport!==reportSnapshot)return;
+      imageButton.disabled=false;
+      shareButton.disabled=false;
+      status.textContent=copy.generated;
+    }).catch(()=>{
+      if(latestReport!==reportSnapshot)return;
+      imageButton.disabled=false;
+      shareButton.disabled=false;
+      status.textContent=copy.generated+" "+copy.imageError;
+    });
     if (typeof output.scrollIntoView === "function") {
       output.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1265,8 +1277,9 @@ import {
     if(!latestReport) return null;
     if(latestReportImageBlob) return latestReportImageBlob;
     if(reportImagePromise) return reportImagePromise;
-    reportImagePromise=(async()=>{
-      const model=buildReportImageModel(latestReport,{
+    const reportSnapshot=latestReport;
+    const pending=(async()=>{
+      const model=buildReportImageModel(reportSnapshot,{
         locale,
         eyebrow:"WEALTH INTELLIGENCE",
         reportTitle:copy.report,
@@ -1294,11 +1307,13 @@ import {
       if(!(blob instanceof Blob)||blob.type!=="image/png"||blob.size<1000){
         throw new Error("The generated PNG is empty or invalid.");
       }
+      if(latestReport!==reportSnapshot) throw new Error("The report changed while the image was being prepared.");
       latestReportImageBlob=blob;
       return blob;
     })();
-    try{return await reportImagePromise;}
-    finally{reportImagePromise=null;}
+    reportImagePromise=pending;
+    try{return await pending;}
+    finally{if(reportImagePromise===pending)reportImagePromise=null;}
   }
 
   function downloadBlob(blob,filename){
@@ -1323,38 +1338,59 @@ import {
     }catch{
       status.textContent=copy.imageError;
     }finally{
-      imageButton.disabled=false;
+      if(latestReport){
+        imageButton.disabled=false;
+        shareButton.disabled=false;
+      }
     }
   }
 
   async function shareReport(){
     if(!latestReport)return;
     shareButton.disabled=true;
-    status.textContent=copy.preparingImage;
+    const reportSnapshot=latestReport;
+    const shareUrl=window.location.origin+window.location.pathname;
+    const filename="richlist-comparison-report.png";
     try{
-      const blob=await createLatestReportImage();
-      const filename="richlist-comparison-report.png";
-      const file=typeof File==="function"?new File([blob],filename,{type:"image/png"}):null;
-      const shareUrl=window.location.origin+window.location.pathname;
-      const fileShareSupported=Boolean(file&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]}));
+      const blob=latestReportImageBlob;
+      const file=blob&&typeof File==="function"
+        ?new File([blob],filename,{type:"image/png"})
+        :null;
+      const fileShareSupported=Boolean(
+        file&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]})
+      );
       if(fileShareSupported&&typeof navigator.share==="function"){
-        await navigator.share({files:[file],title:copy.shareTitle,text:copy.shareText});
+        const sharePromise=navigator.share({files:[file],title:copy.shareTitle,text:copy.shareText});
+        await sharePromise;
         status.textContent=copy.shareComplete;
       }else if(typeof navigator.share==="function"){
-        await navigator.share({title:copy.shareTitle,text:copy.shareText,url:shareUrl});
+        const sharePromise=navigator.share({title:copy.shareTitle,text:copy.shareText,url:shareUrl});
+        await sharePromise;
         status.textContent=copy.shareComplete;
       }else if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
-        await navigator.clipboard.writeText(shareUrl);
-        downloadBlob(blob,filename);
-        status.textContent=copy.linkCopied+" "+copy.shareFallback;
+        const copyPromise=navigator.clipboard.writeText(shareUrl);
+        await copyPromise;
+        if(blob)downloadBlob(blob,filename);
+        status.textContent=blob?copy.linkCopied+" "+copy.shareFallback:copy.linkCopied;
       }else{
-        downloadBlob(blob,filename);
+        if(blob)downloadBlob(blob,filename);
         status.textContent=copy.shareFallback;
       }
     }catch(error){
-      status.textContent=error&&error.name==="AbortError"?copy.shareCancelled:copy.imageError;
+      if(error&&error.name==="AbortError"){
+        status.textContent=copy.shareCancelled;
+      }else{
+        try{
+          await navigator.clipboard.writeText(shareUrl);
+          if(latestReportImageBlob)downloadBlob(latestReportImageBlob,filename);
+          status.textContent=copy.linkCopied+" "+copy.shareFallback;
+        }catch{
+          if(latestReportImageBlob)downloadBlob(latestReportImageBlob,filename);
+          status.textContent=copy.shareFallback;
+        }
+      }
     }finally{
-      shareButton.disabled=false;
+      if(latestReport===reportSnapshot)shareButton.disabled=false;
     }
   }
 
@@ -1396,6 +1432,8 @@ import {
   function refreshOptions() {
     renderOptions();
     latestReport = null;
+    latestReportImageBlob=null;
+    reportImagePromise=null;
     output.classList.add("hidden");
     imageButton.disabled = true;
     shareButton.disabled = true;
@@ -1415,6 +1453,8 @@ import {
   });
   profilesInput.addEventListener("change", () => {
     latestReport = null;
+    latestReportImageBlob=null;
+    reportImagePromise=null;
     output.classList.add("hidden");
     imageButton.disabled = true;
     shareButton.disabled = true;
@@ -1423,6 +1463,8 @@ import {
   [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
     control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
       latestReport=null;
+      latestReportImageBlob=null;
+      reportImagePromise=null;
       output.classList.add("hidden");
       imageButton.disabled=true;
       shareButton.disabled=true;
