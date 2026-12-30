@@ -462,7 +462,8 @@ const homepageRankBindings = [
 assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
   "Homepage directory must centralise the four reviewed geographic rank fields.");
 for (const [scope, label, field] of homepageRankBindings) {
-  assert.ok(homepageDirectoryRenderer.includes(scope + ": profile => " + field),
+  const property = scope === "madhya-pradesh" ? '"madhya-pradesh"' : scope;
+  assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
     "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
 assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
