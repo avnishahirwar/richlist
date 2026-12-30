@@ -68,7 +68,7 @@ export function getComparableSnapshotRows(profiles, region, limit = 10) {
     rows.push({
       slug: profile.slug, name: profile.name, rank, ...value,
       scopeNote: profile.wealth_scope || "",
-      familyGroup: /family|joint/i.test(profile.wealth_scope || "") || /family/i.test(profile.name || "")
+      familyGroup: profile.profile_type === "family_wealth_group"
     });
   }
   return rows
