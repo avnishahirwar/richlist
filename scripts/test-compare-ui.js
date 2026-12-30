@@ -6,7 +6,8 @@ import {
   wealthValue,
   rankInfo,
   isIndividuallyComparable,
-  comparisonMetrics
+  comparisonMetrics,
+  publishedReferenceEstimates
 } from "../assets/compare-core.js";
 import {
   userNetWorthToBase,
@@ -156,6 +157,45 @@ const searchable = published.find(profile => profile.name);
 const searched = filterProfiles(profiles, { scope: "all", query: searchable.name });
 assert.ok(searched.some(profile => profile.slug === searchable.slug), "Search must find a published person by name.");
 
+const vimal = published.find(profile => profile.slug === "vimal-todi");
+assert.ok(vimal && !isIndividuallyComparable(vimal));
+const vimalReference = publishedReferenceEstimates(vimal).find(reference => reference.currency === "INR");
+assert.ok(vimalReference && vimalReference.value === 1500);
+assert.equal(vimalReference.individual,false,
+  "Vimal Todi's published ₹1,500 crore estimate must remain a family-linked reference, not a personal target.");
+
+const sudhir = published.find(profile => profile.slug === "sudhir-agarwal");
+const sudhirReference = publishedReferenceEstimates(sudhir).find(reference => reference.publisher === "The Sootr");
+assert.ok(sudhirReference && sudhirReference.value === 1800,
+  "The Sootr's 2026 Sudhir Agarwal estimate must be surfaced as a published reference.");
+assert.equal(sudhirReference.individual,false,
+  "The article does not establish an individual-only allocation.");
+
+const nitin = published.find(profile => profile.slug === "nitin-agrawal");
+const nitinReference = publishedReferenceEstimates(nitin).find(reference => reference.publisher === "360 ONE");
+assert.ok(nitinReference && nitinReference.value === 427 && nitinReference.currency === "INR");
+assert.equal(nitinReference.individual,true,
+  "360 ONE labels Nitin Agrawal's estimate as an individual estimate.");
+
+const annualIndividual = published.find(profile =>
+  (profile.third_party_wealth_estimates || []).some(reference => reference.wealth_scope === "individual estimate")
+);
+assert.ok(annualIndividual);
+assert.ok(publishedReferenceEstimates(annualIndividual).some(reference => reference.individual),
+  "Annual third-party individual estimates must be exposed separately from live wealth.");
+const annualFamily = published.find(profile =>
+  (profile.third_party_wealth_estimates || []).some(reference => /family|combined/i.test(reference.wealth_scope || ""))
+);
+assert.ok(annualFamily);
+assert.ok(publishedReferenceEstimates(annualFamily).every(reference => !reference.individual || reference.referenceType === "profile"),
+  "Combined-family annual estimates must not be promoted to individual reference targets.");
+
+const referenceTimeline = financialTimeline({target:427,current:2,monthlySalary:0.2,monthlySavings:0.1});
+assert.equal(referenceTimeline.gap,425);
+assert.ok(Math.abs(referenceTimeline.progressPercent - (2/427*100)) < 1e-9);
+assert.equal(referenceTimeline.grossMonthsFromZero,2135);
+assert.equal(referenceTimeline.savingsMonthsForGap,4250);
+
 const byGender = published.find(profile => profile.gender && profile.gender !== "Not publicly disclosed");
 assert.ok(filterProfiles(profiles, { scope: "all", gender: byGender.gender }).every(profile => profile.gender === byGender.gender));
 
@@ -207,6 +247,12 @@ assert.ok(ui.includes("incomeRateBreakdown") && ui.includes("createIncomeRateTab
 assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
   ui.includes("comparisons.map(()=>savingsRateFormatted)"),
   "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
+assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.referenceEstimateTitle") &&
+  ui.includes("referenceFinance") && ui.includes("copy.referenceProgress") &&
+  ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime"),
+  "The report must surface separately published estimates and calculate same-currency individual benchmarks without mixing them into current rankings.");
+assert.ok(ui.includes("item.references.map(reference") && ui.includes("report.financeTableHtml"),
+  "Published reference values and source details must be included in the HTML export and financial table.");
 assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
