@@ -19,6 +19,7 @@ on:
       - "assets/profile.js"
       - "styles.css"
       - "data/billionaires.json"
+      - "data/portrait-overrides.json"
       - ".github/workflows/materialize-portraits.yml"
   workflow_dispatch:
 

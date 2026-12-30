@@ -13,6 +13,22 @@ assert.ok(materializer.includes("const maxAttempts = 5"),"Portrait importer must
 assert.ok(materializer.includes('response.headers.get("retry-after")'),"Portrait importer must honour Retry-After headers.");
 assert.ok(materializer.includes("[429, 500, 502, 503, 504]"),"Portrait importer must retry common rate-limit and transient server responses.");
 const withPortraits=people.filter(person=>person.image?.url);
+const portraitOverrides=JSON.parse(read("data/portrait-overrides.json"));
+assert.ok(Array.isArray(portraitOverrides)&&portraitOverrides.length===7,
+  "The reviewed portrait override batch must contain exactly seven named profiles.");
+for(const override of portraitOverrides){
+  const profile=people.find(person=>person.slug===override.slug);
+  assert.ok(profile,"Portrait override must reference a published profile: "+override.slug);
+  assert.equal(profile.status,"published",override.slug+" must remain published.");
+  assert.equal(profile.image?.source_url,override.image.source_url,
+    override.slug+" must retain the exact reviewed source page.");
+  assert.equal(profile.image?.license_url,override.image.license_url,
+    override.slug+" must retain its reuse licence URL.");
+  assert.equal(profile.image?.storage,"first_party_static_asset",
+    override.slug+" portrait must be materialized into the first-party asset library.");
+  assert.ok(profile.image?.local_path&&profile.image?.sha256,
+    override.slug+" portrait must have a local path and content checksum.");
+}
 
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
 const worldPortrait = {

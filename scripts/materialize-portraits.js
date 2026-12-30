@@ -173,6 +173,43 @@ async function main() {
   const profiles = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(profiles)) throw new Error("billionaires.json must be an array.");
 
+  // Keep newly reviewed portrait metadata in a small source file. Merge it into
+  // the master people array at materialization time so the large data file is
+  // updated only after the image is downloaded, checked and self-hosted.
+  const overridesPath = path.join(ROOT, "data", "portrait-overrides.json");
+  if (fs.existsSync(overridesPath)) {
+    const overrides = JSON.parse(fs.readFileSync(overridesPath, "utf8"));
+    if (!Array.isArray(overrides)) throw new Error("portrait-overrides.json must contain an array.");
+    const seenOverrides = new Set();
+    for (const override of overrides) {
+      const slug = override && override.slug;
+      assertSlug(slug);
+      if (seenOverrides.has(slug)) throw new Error("Duplicate portrait override for " + slug);
+      seenOverrides.add(slug);
+      const profile = profiles.find(item => item && item.slug === slug);
+      if (!profile || profile.status !== "published") {
+        throw new Error("Portrait override does not match a published profile: " + slug);
+      }
+      const candidate = override.image;
+      if (!candidate || !candidate.url || !candidate.original_url ||
+          !candidate.alt || !candidate.credit || !candidate.license ||
+          !candidate.license_url || !candidate.source_url ||
+          candidate.storage !== "wikimedia_commons_remote") {
+        throw new Error("Portrait override is missing required source/licence metadata: " + slug);
+      }
+      if (profile.image && profile.image.url) {
+        if (profile.image.source_url !== candidate.source_url ||
+            profile.image.license_url !== candidate.license_url) {
+          throw new Error("Portrait override conflicts with an existing profile image: " + slug);
+        }
+        // Preserve the materialized first-party path, hashes and thumbnails.
+        continue;
+      }
+      profile.image = { ...candidate };
+    }
+    console.log("Merged " + overrides.length + " reviewed portrait override records.");
+  }
+
   let processed = 0;
   let skipped = 0;
   let versioned = 0;
