@@ -114,28 +114,43 @@ for (const relativePath of pages) {
   totalItems += rowCount;
 }
 
-// Additional global candidates are displayed separately from ranked profile data.
-const normaliseCandidateName = value => String(value || "").normalize("NFKD")
-  .replace(/[\u0300-\u036f]/g, "").toLowerCase()
-  .replace(/&\s*family|family/g, "").replace(/[^a-z0-9]/g, "");
-const existingPersonNames = new Set(people.map(person => normaliseCandidateName(person.name)));
-for (const [relativePath, expectedCount] of [["global-top-100.html", 47], ["hi/global-top-100.html", 47]]) {
-  const html = fs.readFileSync(path.join(root, relativePath), "utf8");
-  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\s\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
-  assert.ok(section, relativePath + " must include the additional global profile section.");
-  const names = [...section[1].matchAll(/<article class="additional-profile-item"><strong>(.*?)<\/strong>/g)]
-    .map(match => match[1].replace(/&amp;/g, "&").trim());
-  assert.equal(names.length, expectedCount, relativePath + " must include every deduplicated screenshot candidate.");
-  const normalized = names.map(normaliseCandidateName);
-  assert.equal(new Set(normalized).size, normalized.length, relativePath + " must not repeat a candidate.");
-  for (const name of normalized) {
-    assert.ok(!existingPersonNames.has(name), relativePath + " must not duplicate an existing RICHLIST profile: " + name);
-  }
-  assert.match(section[1], /Unranked/i, relativePath + " must label new candidates as unranked.");
-  assert.doesNotMatch(section[1], /USD\s*[\d,.]+|\$\s*[\d,.]+|#\s*\d+|\b\d+\s*years?\b/i,
-    relativePath + " must not invent ranking, net-worth or age data for pending candidates.");
+// Global candidates from the prior screenshot review must now have source-backed, non-duplicate profiles.
+const annualForbesProfiles = people.filter(person =>
+  (person.sources || []).some(source => source.source_type === "forbes_annual_global_wealth_list")
+);
+assert.equal(annualForbesProfiles.length, 47,
+  "All 47 researched global candidates must now have published Forbes-source-backed profiles.");
+for (const person of annualForbesProfiles) {
+  assert.ok(Number.isInteger(person.rank_global_2026) && person.rank_global_2026 >= 1 && person.rank_global_2026 <= 100,
+    person.slug + " must retain the Forbes annual source rank.");
+  assert.equal(person.as_of_date, "2026-03-01",
+    person.slug + " must preserve the annual-list valuation date.");
+  assert.equal(person.reported_age_as_of, "2026-03-01",
+    person.slug + " must preserve the age snapshot date.");
+  assert.ok((person.sources || []).some(source => source.publisher === "Forbes" &&
+    source.url === "https://tollbit.forbes.com/sites/chasewithorn/2026/03/10/forbes-worlds-billionaires-list-2026-the-top-200/"),
+    person.slug + " must retain the official Forbes annual-list source.");
 }
-
+const familyForbesProfiles = annualForbesProfiles.filter(person => person.profile_type === "family_wealth_group");
+assert.ok(familyForbesProfiles.length >= 10,
+  "Family-linked Forbes entries must remain separate family wealth profiles.");
+for (const family of familyForbesProfiles) {
+  assert.equal(family.compare_eligible, false,
+    family.slug + " combined family wealth must not enter personal wealth comparison.");
+  assert.equal(family.rank_global_personal_2026, null,
+    family.slug + " must not claim an individual personal rank.");
+  assert.match(family.wealth_scope || "", /family|combined|joint/i,
+    family.slug + " must disclose the combined-family wealth scope.");
+}
+for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
+  const html = fs.readFileSync(path.join(root, relativePath), "utf8");
+  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\\s\\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
+  assert.ok(section, relativePath + " must keep the additional profile coverage note.");
+  assert.doesNotMatch(section[1], /<article class="additional-profile-item">/i,
+    relativePath + " must not leave researched candidates in an unranked duplicate list.");
+  assert.match(section[1], /47/i,
+    relativePath + " must disclose that all 47 previously identified candidates now have source-backed profiles.");
+}
 const moverSnapshot = buildWorldMovers(people, 5);
 assert.ok(moverSnapshot.availableCount > 0, "The mover panel must use source-backed daily personal-wealth records.");
 assert.ok(moverSnapshot.asOfDate, "The mover panel must show its snapshot date.");
