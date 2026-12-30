@@ -18,6 +18,10 @@ assert.match(english.header, /href="\/hi\/"/);
 assert.match(hindi.header, /href="\/hi\/today\.html"/);
 assert.match(hindi.header, /href="\/hi\/global-top-100\.html" aria-current="page"/);
 assert.match(hindi.header, /href="\/hi\/compare\.html"/);
+assert.match(english.header, /href="\\/hi\\/elon-musk\\.html"/) === false;
+assert.match(buildSiteHeader("/elon-musk.html"), /href="\\/hi\\/elon-musk\\.html"/);
+assert.match(buildSiteHeader("/hi/elon-musk.html"), /href="\\/elon-musk\\.html"/);
+assert.match(buildSiteHeader("/about.html"), /href="\\/hi\\/"/);
 assert.match(english.footer, /data-site-shell="footer"/);
 assert.match(hindi.footer, /data-site-shell="footer"/);
 
