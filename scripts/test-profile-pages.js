@@ -514,7 +514,7 @@ for (const [slug,expectedName,expectedWealth,expectedRank] of [
   assert.ok(profile?.status === "published", slug + " must remain published.");
   assert.equal(profile.estimated_net_worth, expectedWealth.replace(/^USD /,""),
     slug + " static profile must preserve the source-backed wealth estimate.");
-  assert.equal(profile.rank_india_2026, Number(expectedRank.match(/#(\\d+)/)?.[1]),
+  assert.equal(profile.rank_india_2026, Number(expectedRank.match(/#(\d+)/)?.[1]),
     slug + " static profile must preserve its India rank.");
   for (const relative of [slug + ".html", path.join("hi", slug + ".html")]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
