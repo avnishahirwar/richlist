@@ -1037,9 +1037,10 @@
               "google_knowledge_panel",
               "official_website",
               "linkedin",
-              "x"
+              "x",
+              "youtube"
             ],
-            "description": "One of the five mandatory reference categories, or an optional LinkedIn/X/YouTube identity-matched public profile."
+            "description": "Mandatory five reference categories plus optional identity-matched LinkedIn, X and YouTube profile references."
           },
           "status": {
             "type": "string",
@@ -1366,6 +1367,15 @@
           "wealth_scope"
         ]
       }
+    },
+    "forbes_annual_rank_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Separate Forbes World's Billionaires 2026 annual-list source rank, valued 1 March 2026. Do not copy into rank_global_2026 or rank_global_personal_2026, which represent RICHLIST's separate current/global rank model."
     }
   }
 }

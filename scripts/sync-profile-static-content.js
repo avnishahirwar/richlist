@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { versionHtmlFiles } from "./lib/static-asset-versioning.js";
+import { syncPublishedProfilePagesAndWorldDirectory } from "./sync-published-global-profiles.js";
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
@@ -795,6 +796,11 @@ function insertSocialIcons(html, profile, hindi) {
 function main() {
   const people = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(people)) throw new Error("data/billionaires.json must contain an array.");
+  const publicationSync = syncPublishedProfilePagesAndWorldDirectory(people);
+  console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " bilingual profile pages created.");
+  for (const page of publicationSync.worldPages) {
+    console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " real-time rows, " + page.finalRows + " real-time total, " + page.annualRows + " separate annual profiles.");
+  }
   let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0, comparisonLinksAdded = 0;
   for (const profile of people.filter(person => person && person.status === "published")) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
@@ -811,7 +817,9 @@ function main() {
       const educationResult = syncProfileEducation(factsResult, profile, hindi);
       const timelineResult = syncProfileTimeline(educationResult, profile, hindi);
       const sourceResult = syncProfileSources(timelineResult, profile, hindi);
-      const wealthResult = syncProfileNetWorth(sourceResult.html, profile, hindi);
+      // Remove only an empty legacy placeholder if a generated profile already has a source section.
+      const cleanedSourceHtml = sourceResult.html.replace(/<div\b(?=[^>]*\bid=["']profile-sources["'])[^>]*>\s*<\/div>/gi, "");
+      const wealthResult = syncProfileNetWorth(cleanedSourceHtml, profile, hindi);
       const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
       const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
       const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);

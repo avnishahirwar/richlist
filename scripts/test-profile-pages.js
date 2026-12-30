@@ -97,8 +97,10 @@ for (const profile of published) {
     const html = fs.readFileSync(absolute, "utf8");
     assert.ok(html.includes('data-profile-slug="' + profile.slug + '"'), "Profile page slug does not match its data record: " + localePath);
 
-    assert.ok(!/<ol\b[^>]*class=["']source-list["'][^>]*>[\s\S]*?<div\b[^>]*id=["']profile-sources["']/i.test(html),
-      localePath + " must not retain an empty profile-sources placeholder inside its source list.");
+    assert.ok(/<section\b(?=[^>]*id=["']profile-sources["'])[^>]*>[\s\S]*?<ol\b[^>]*class=["']source-list["']/i.test(html),
+      localePath + " must render the public sources in a dedicated section and list.");
+    assert.ok(!/<div\b[^>]*id=["']profile-sources["']/i.test(html),
+      localePath + " must not retain the old empty profile-sources div placeholder.");
     assert.equal((html.match(/id=["']profile-sources["']/gi) || []).length, 1,
       localePath + " must contain exactly one profile-sources ID.");
     const isPreRendered = html.includes('data-prerendered="true"');
