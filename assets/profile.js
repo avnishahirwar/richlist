@@ -1334,15 +1334,24 @@
     const host = byId("profile-achievements");
     if (!host) return;
     const explicitEvents = Array.isArray(profile.historical_events) ? profile.historical_events : [];
-    const sourceEvents = explicitEvents.length
-      ? explicitEvents
-      : (Array.isArray(profile.achievements) ? profile.achievements.map(item => ({
-          date: item.date || "",
-          title: item.title || "",
-          description: item.description || "",
-          source_url: item.source_url || "",
-          category: "career_milestone"
-        })) : []);
+    const sourceEvents = explicitEvents.slice();
+    const eventKeys = new Set(sourceEvents.map(item =>
+      String(item.title || "").trim().toLowerCase() + "|" + String(item.date || item.event_date || "")
+    ));
+    (Array.isArray(profile.achievements) ? profile.achievements : []).forEach(item => {
+      const event = {
+        date: item.date || "",
+        title: item.title || "",
+        description: item.description || "",
+        category: "career",
+        sources: item.source_url ? [{ title: "Achievement evidence", url: item.source_url }] : []
+      };
+      const key = String(event.title).trim().toLowerCase() + "|" + String(event.date);
+      if (event.title && !eventKeys.has(key)) {
+        sourceEvents.push(event);
+        eventKeys.add(key);
+      }
+    });
     const events = sourceEvents.slice().sort((a, b) => {
       const key = item => {
         const match = String(item.date || item.event_date || "").match(/\d{4}(?:-\d{2})?(?:-\d{2})?/);
