@@ -798,3 +798,16 @@ button:disabled{opacity:.48;cursor:not-allowed}
   .personal-billing-profile { padding: 14px; }
   .personal-billing-facts { grid-template-columns: 1fr; }
 }
+
+/* Independent publisher wealth estimates */
+.wealth-source-comparison{margin-top:22px;padding:22px;border:1px solid var(--line);background:linear-gradient(145deg,#141e2c,#0d141f)}
+.wealth-source-comparison h3{margin:0 0 8px;color:#ede4d1;font:22px var(--serif);font-weight:400}
+.wealth-estimate-table-wrap{width:100%;overflow-x:auto;margin-top:14px}
+.wealth-estimate-table{width:100%;min-width:680px;border-collapse:collapse}
+.wealth-estimate-table th,.wealth-estimate-table td{padding:12px 11px;border-bottom:1px solid rgba(144,157,174,.18);text-align:left;vertical-align:top;font-size:11px;line-height:1.5}
+.wealth-estimate-table th{color:#aeb9c6;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.wealth-estimate-table td{color:#e7dfd0}
+.wealth-estimate-table td:nth-child(2){color:#f0dfbd;font-weight:750;white-space:nowrap}
+.wealth-estimate-table .profile-meta{margin:4px 0 0}
+.wealth-estimate-table .source-link{white-space:nowrap}
+@media(max-width:760px){.wealth-source-comparison{padding:16px}.wealth-estimate-table{min-width:620px}}
