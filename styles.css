@@ -1060,3 +1060,13 @@ button:disabled{opacity:.48;cursor:not-allowed}
 }
 @media(max-width:640px){.compare-money-grid{grid-template-columns:1fr}.compare-pie-panel{grid-template-columns:1fr}.compare-pie-svg{margin-inline:auto}}
 @media print{.compare-money-stat,.compare-pie-panel{background:#fff!important;border-color:#bbb!important}.compare-money-stat strong,.finance-table td:first-child{color:#111!important}.compare-pie-center{fill:#111!important}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8797a8}}
+
+
+/* RICHLIST shareable report controls */
+.report-toolbar[hidden]{display:none!important}
+.report-toolbar{align-items:center;gap:10px;flex-wrap:wrap}
+.report-toolbar button{min-height:44px}
+#download-report-image{border-color:var(--gold);font-weight:700}
+#share-report{border-color:rgba(217,182,110,.55)}
+.compare-result-reference{overflow-wrap:anywhere}
+.compare-result-reference p{margin:7px 0;line-height:1.6}
