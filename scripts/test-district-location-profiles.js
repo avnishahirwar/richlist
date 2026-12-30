@@ -52,6 +52,17 @@ for(const lang of ["","hi/"]) {
   assert.match(html,/amaltasuniversity\.in\/leadership\/founder-chairman/);
   assert.match(html,/ugc\.gov\.in/);
 }
+const consolidated=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
+assert.equal(consolidated.states.length,28);
+assert.equal(consolidated.districts.length,55);
+assert.equal(consolidated.districts.filter(r=>r.person).length,3);
+assert.equal(consolidated.districts.filter(r=>r.status==="leader").length,2);
+assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,1);
+assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,52);
+for(const r of consolidated.districts) {
+ assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending");
+ if(r.person) assert.ok(r.person.name && r.person.basis_en && r.person.basis_hi);
+}
 const en=readFileSync("madhya-pradesh-districts.html","utf8"), hi=readFileSync("hi/madhya-pradesh-districts.html","utf8");
 for(const path of [
   "https://richlist.pages.dev/indore-rich-person-profiles",
