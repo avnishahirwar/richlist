@@ -505,8 +505,8 @@
     },
     "bhopal-top-100.html": {
       "language": "en",
-      "title": "Top 100 Richest People in Bhopal | RICHLIST",
-      "description": "Bhopal's wealthiest business leaders, profiles, dated third-party wealth estimates and local business context.",
+      "title": "Bhopal Personal Net Worth Ranking | RICHLIST",
+      "description": "Source-linked individual wealth estimates for Bhopal; joint family wealth and company valuations are excluded from personal ranks.",
       "canonical": "https://richlist.pages.dev/bhopal-top-100",
       "robots": "index,follow",
       "focus_keyword": "richest people in Bhopal",
@@ -1187,8 +1187,8 @@
     },
     "global-top-100.html": {
       "language": "en",
-      "title": "Top 100 Richest People in the World | RICHLIST",
-      "description": "Explore the world's richest people with source-reviewed profiles, dated net-worth estimates, business information and gender filters.",
+      "title": "World Personal Net Worth Rankings | RICHLIST",
+      "description": "A sourced ranking of individuals by estimated personal net worth. Joint family fortunes and company valuations are excluded from personal ranks.",
       "canonical": "https://richlist.pages.dev/global-top-100",
       "robots": "index,follow",
       "focus_keyword": "top 100 richest people in the world",
@@ -1669,8 +1669,8 @@
     },
     "hi/bhopal-top-100.html": {
       "language": "hi",
-      "title": "भोपाल के 100 सबसे अमीर लोग | RICHLIST",
-      "description": "भोपाल के प्रमुख धनाढ्य कारोबारी, उनकी प्रोफ़ाइल, तारीख सहित संपत्ति अनुमान और स्थानीय कारोबार की जानकारी।",
+      "title": "भोपाल व्यक्तिगत संपत्ति रैंकिंग | RICHLIST",
+      "description": "भोपाल के लोगों की स्रोत-सहित व्यक्तिगत संपत्ति; संयुक्त पारिवारिक संपत्ति और कंपनी का मूल्य व्यक्तिगत रैंक में शामिल नहीं है।",
       "canonical": "https://richlist.pages.dev/hi/bhopal-top-100",
       "robots": "index,follow",
       "focus_keyword": "भोपाल के सबसे अमीर लोग",
@@ -2285,8 +2285,8 @@
     },
     "hi/global-top-100.html": {
       "language": "hi",
-      "title": "दुनिया के 100 सबसे अमीर लोग | RICHLIST",
-      "description": "दुनिया के सबसे अमीर लोगों की सूची, स्रोत-समीक्षित प्रोफ़ाइल, अनुमानित संपत्ति, कारोबार और जेंडर फ़िल्टर के साथ।",
+      "title": "विश्व व्यक्तिगत संपत्ति रैंकिंग | RICHLIST",
+      "description": "स्रोत-सहित व्यक्तिगत संपत्ति अनुमानों पर आधारित विश्व रैंकिंग। संयुक्त पारिवारिक संपत्ति और कंपनी मूल्यांकन व्यक्तिगत रैंक से अलग रखे जाते हैं।",
       "canonical": "https://richlist.pages.dev/hi/global-top-100",
       "robots": "index,follow",
       "focus_keyword": "दुनिया के 100 सबसे अमीर लोग",
@@ -2451,21 +2451,21 @@
     },
     "hi/india-top-100.html": {
       "language": "hi",
-      "title": "भारत के 100 सबसे अमीर लोग | RICHLIST",
-      "description": "भारत के सबसे अमीर लोगों की सूची, स्रोत-समीक्षित प्रोफ़ाइल, संपत्ति अनुमान, कारोबार की जानकारी और जेंडर फ़िल्टर के साथ।",
+      "title": "भारत व्यक्तिगत संपत्ति रैंकिंग | RICHLIST",
+      "description": "Forbes India 2026 पर आधारित 60 व्यक्ति-स्तरीय संपत्ति प्रोफ़ाइल। संयुक्त पारिवारिक संपत्ति और कंपनी valuation को व्यक्तिगत संपत्ति नहीं माना गया है।",
       "canonical": "https://richlist.pages.dev/hi/india-top-100",
       "robots": "index,follow",
-      "focus_keyword": "भारत के 100 सबसे अमीर लोग",
+      "focus_keyword": "भारत व्यक्तिगत संपत्ति रैंकिंग",
       "secondary_keywords": [
-        "भारतीय अरबपति सूची",
-        "भारत की संपत्ति रैंकिंग",
-        "भारतीय कारोबारी"
+        "भारत के सबसे अमीर व्यक्ति 2026",
+        "व्यक्तिगत net worth India",
+        "Forbes India 2026 wealth"
       ],
       "meta_keywords": [
-        "भारत के 100 सबसे अमीर लोग",
-        "भारतीय अरबपति सूची",
-        "भारत की संपत्ति रैंकिंग",
-        "भारतीय कारोबारी"
+        "भारत व्यक्तिगत संपत्ति रैंकिंग",
+        "भारत के सबसे अमीर व्यक्ति 2026",
+        "व्यक्तिगत net worth India",
+        "Forbes India 2026 wealth"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -3295,8 +3295,8 @@
     },
     "hi/madhya-pradesh-top-100.html": {
       "language": "hi",
-      "title": "मध्य प्रदेश के 100 सबसे अमीर लोग | RICHLIST",
-      "description": "मध्य प्रदेश के प्रमुख धनाढ्य कारोबारी, उनकी प्रोफ़ाइल, अनुमानित संपत्ति, उद्योग और स्रोतों सहित।",
+      "title": "मध्य प्रदेश व्यक्तिगत संपत्ति रैंकिंग | RICHLIST",
+      "description": "मध्य प्रदेश के लोगों की स्रोत-सहित व्यक्तिगत संपत्ति; संयुक्त पारिवारिक संपत्ति और कंपनी का मूल्य व्यक्तिगत रैंक में शामिल नहीं है।",
       "canonical": "https://richlist.pages.dev/hi/madhya-pradesh-top-100",
       "robots": "index,follow",
       "focus_keyword": "मध्य प्रदेश के सबसे अमीर लोग",
@@ -4814,21 +4814,21 @@
     },
     "india-top-100.html": {
       "language": "en",
-      "title": "Top 100 Richest People in India | RICHLIST",
-      "description": "India's richest people ranked with source-reviewed profiles, dated wealth estimates, business context and gender filters.",
+      "title": "India Personal Net Worth Ranking | RICHLIST",
+      "description": "60 source-reviewed individual personal net-worth profiles from Forbes India 2026. Joint family estimates and company valuations are not treated as personal wealth.",
       "canonical": "https://richlist.pages.dev/india-top-100",
       "robots": "index,follow",
-      "focus_keyword": "top 100 richest people in India",
+      "focus_keyword": "India personal net worth ranking",
       "secondary_keywords": [
-        "Indian billionaires list",
-        "India wealth rankings",
-        "richest Indian business people"
+        "richest individuals India 2026",
+        "individual net worth India",
+        "Forbes India 2026 personal wealth"
       ],
       "meta_keywords": [
-        "top 100 richest people in India",
-        "Indian billionaires list",
-        "India wealth rankings",
-        "richest Indian business people"
+        "India personal net worth ranking",
+        "richest individuals India 2026",
+        "individual net worth India",
+        "Forbes India 2026 personal wealth"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -5658,8 +5658,8 @@
     },
     "madhya-pradesh-top-100.html": {
       "language": "en",
-      "title": "Top 100 Richest People in Madhya Pradesh | RICHLIST",
-      "description": "Madhya Pradesh's wealthiest business leaders, with individual profiles, estimated fortunes, industries and source-linked evidence.",
+      "title": "Madhya Pradesh Personal Net Worth Ranking | RICHLIST",
+      "description": "Source-linked individual wealth estimates for people in Madhya Pradesh; joint family wealth and company valuations are excluded from personal ranks.",
       "canonical": "https://richlist.pages.dev/madhya-pradesh-top-100",
       "robots": "index,follow",
       "focus_keyword": "richest people in Madhya Pradesh",
@@ -5777,18 +5777,18 @@
     "membership.html": {
       "language": "en",
       "title": "RICHLIST Premium — ₹999/month",
-      "description": "RICHLIST Premium is an individual wealth research membership with source-linked billionaire profiles, personal dossiers, watchlists and reports.",
+      "description": "One RICHLIST Premium membership for advanced billionaire intelligence, company research and curated wealth analysis.",
       "canonical": "https://richlist.pages.dev/membership",
       "robots": "index,follow",
-      "focus_keyword": "Research the people behind the wealth.",
+      "focus_keyword": "Go deeper into the business behind wealth.",
       "secondary_keywords": [
-        "Research the people behind the wealth. RICHLIST",
+        "Go deeper into the business behind wealth. RICHLIST",
         "billionaire intelligence",
         "business research"
       ],
       "meta_keywords": [
-        "Research the people behind the wealth.",
-        "Research the people behind the wealth. RICHLIST",
+        "Go deeper into the business behind wealth.",
+        "Go deeper into the business behind wealth. RICHLIST",
         "billionaire intelligence",
         "business research"
       ],
