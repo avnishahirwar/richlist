@@ -531,9 +531,12 @@ for (const [slug,expectedName,expectedWealth,expectedRank] of [
     slug + " static profile must preserve its India rank.");
   for (const relative of [slug + ".html", path.join("hi", slug + ".html")]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
-    assert.ok(html.includes(expectedName), relative + " must render the correct profile name.");
+    const hindi = relative.startsWith("hi" + path.sep);
+    const localizedName = hindi ? (profile.name_hi || expectedName) : expectedName;
+    const localizedRank = hindi ? "भारत रैंक #" + profile.rank_india_2026 : expectedRank;
+    assert.ok(html.includes(localizedName), relative + " must render the correct localized profile name.");
     assert.ok(html.includes(expectedWealth), relative + " must render the dated wealth estimate.");
-    assert.ok(html.includes(expectedRank), relative + " must render the source-backed rank in its profile hero.");
+    assert.ok(html.includes(localizedRank), relative + " must render the source-backed rank in its profile hero.");
     const nameId = html.indexOf('id="profile-name"');
     const nameOpen = html.lastIndexOf("<h1", nameId);
     const nameOpenEnd = html.indexOf(">", nameOpen);
