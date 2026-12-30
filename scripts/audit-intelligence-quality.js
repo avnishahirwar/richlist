@@ -81,7 +81,7 @@ export function auditDatasets(data) {
       issue("error", "published_person_without_sources", "Published person record needs at least one source.", { slug: person.slug });
     }
     const requiredReferencePlatforms = ["wikipedia","facebook","instagram","google_knowledge_panel","official_website"];
-    const optionalReferencePlatforms = ["linkedin","x"]; 
+    const optionalReferencePlatforms = ["linkedin","x","youtube"]; 
     const supportedReferencePlatforms = new Set([...requiredReferencePlatforms, ...optionalReferencePlatforms]);
     const references = Array.isArray(person.public_reference_sources) ? person.public_reference_sources : [];
     const referenceCounts = new Map();

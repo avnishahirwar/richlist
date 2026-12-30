@@ -64,7 +64,7 @@ const bySlug = new Map();
 for (const profile of published) {
   assert.ok(profile.slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug), "Published profile needs a valid stable slug.");
   const requiredReferences = ["wikipedia","facebook","instagram","google_knowledge_panel","official_website"];
-  const optionalReferences = ["linkedin","x"];
+  const optionalReferences = ["linkedin","x","youtube"];
   assert.ok(Array.isArray(profile.public_reference_sources), "Published profile needs five public reference records: " + profile.slug);
   const referenceCounts = new Map();
   for (const reference of profile.public_reference_sources) {
