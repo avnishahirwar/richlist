@@ -17,7 +17,7 @@ assert.match(html, /company names, share classes, governance roles and ownership
 assert.match(renderer, /buildPersonalWealthRecord\(/);
 assert.match(renderer, /renderPersonCard\(record\)/);
 assert.match(renderer, /function renderOwnership\(records\)/);
-assert.match(renderer, /records\.forEach\(record => \{/);
+assert.match(renderer, /\(records \|\| \[\]\)\.forEach\(record => \{/);
 assert.match(renderer, /personIdentity\(record\.slug, record\.name/);
 assert.match(renderer, /companyName \|\| "Company relationship not separately identified"/);
 assert.match(renderer, /Business association, title or leadership does not by itself establish personal share ownership or control/);
