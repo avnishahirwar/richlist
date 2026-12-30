@@ -94,8 +94,8 @@ function copyFor(region, hindi, count) {
     title: labels[region],
     subtitle: region === "world"
       ? (hindi
-        ? "Forbes Real-Time Top-20 snapshot: 29 दिसंबर 2026, 06:30 EST / 17:00 IST। यह RICHLIST की streaming data feed नहीं है।"
-        : "Forbes Real-Time Top-20 snapshot: 29 Dec 2026, 06:30 EST / 17:00 IST. This is not a RICHLIST streaming data feed.")
+        ? "Forbes Real-Time के व्यक्ति-स्तरीय संपत्ति अनुमान की दिनांकित snapshot है; यह streaming quote नहीं। प्रकाशित दैनिक बदलाव व्यक्ति की अनुमानित संपत्ति का है, कंपनी के शेयर का return नहीं।"
+        : "Dated Forbes Real-Time snapshots of each person's estimated wealth; this is not a streaming quote. Published daily movement is the person's estimated wealth change, not the company's share-price return.")
       : (hindi ? "प्रकाशित अनुमान की तुलना — यह शेयर का भाव या लाइव ट्रेडिंग स्क्रीन नहीं है।" :
         "Comparison of published estimates — this is not a stock quote or a live trading screen."),
     count: hindi ? count + " तुलनीय सार्वजनिक अनुमान" : count + " comparable public estimates",
