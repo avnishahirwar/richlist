@@ -6000,6 +6000,13 @@
         "url": "https://in.linkedin.com/in/kmazumdarshaw",
         "official": false,
         "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/kiranshaw",
+        "official": false,
+        "evidence_url": "https://x.com/kiranshaw"
       }
     ],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
@@ -6104,6 +6111,13 @@
         "url": "https://in.linkedin.com/in/kmazumdarshaw",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/kiranshaw",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
@@ -6173,6 +6187,14 @@
         "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
         "reviewed_at": "2026-12-30",
         "notes": "Public LinkedIn search result matches Kiran Mazumdar-Shaw, Biocon Group, and her biotechnology leadership biography. An ISB institutional profile also lists this LinkedIn URL. No LinkedIn verification badge was independently checked; account status is reported."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/kiranshaw",
+        "evidence_url": "https://x.com/kiranshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Biocon's own press note identifies the handle @kiranshaw and explicitly says to follow her on Twitter; X search results show the account bio as Executive Chairperson of Biocon Limited. The X platform verification badge was not independently inspected, so status remains reported rather than platform-verified."
       }
     ],
     "media_mentions": [
@@ -6591,7 +6613,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6607,7 +6629,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps"
+      }
+    ],
     "sources": [
       {
         "title": "Chairman & Managing Director — Dinesh Patidar",
@@ -6635,6 +6665,13 @@
         "url": "https://stage.shaktipumps.com/wp-content/uploads/2025/04/Shakti_Placement-Document_20240322203143.pdf#page=122",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -6677,6 +6714,14 @@
         "evidence_url": "https://shaktipumps.com/cmd/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company biography names Dinesh Patidar and confirms his company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn search result matches Dinesh Patidar, Shakti Pumps (India) Ltd., Indore and the Chairman & Whole-Time Director role. Shakti Pumps' official chairman page independently confirms that role and biography. No LinkedIn verification badge was independently checked; status remains reported."
       }
     ],
     "date_of_birth_status": "verified",
