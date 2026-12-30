@@ -136,7 +136,7 @@ assert.match(muthoot.wealth_scope, /not attributable to one individual/i);
 
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
-assert.equal(madhyaPradeshPersonal.length, 8, "MP personal ranks must exclude joint family and unvalued business profiles.");
+assert.equal(madhyaPradeshPersonal.length, 5, "MP personal ranks must exclude family-linked estimates, joint family and unvalued business profiles.");
 assert.equal(bhopalPersonal.length, 3, "Bhopal personal ranks must exclude joint family and unvalued business profiles.");
 
 for (const profile of published) {
