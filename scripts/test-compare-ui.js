@@ -164,12 +164,17 @@ assert.ok(vimalReference && vimalReference.value === 1500);
 assert.equal(vimalReference.individual,false,
   "Vimal Todi's published ₹1,500 crore estimate must remain a family-linked reference, not a personal target.");
 
-const sudhir = published.find(profile => profile.slug === "sudhir-agarwal");
-const sudhirReference = publishedReferenceEstimates(sudhir).find(reference => reference.publisher === "The Sootr");
-assert.ok(sudhirReference && sudhirReference.value === 1800,
-  "The Sootr's 2026 Sudhir Agarwal estimate must be surfaced as a published reference.");
-assert.equal(sudhirReference.individual,false,
-  "The article does not establish an individual-only allocation.");
+const dbCorpSudhir = published.find(profile => profile.slug === "sudhir-agarwal");
+assert.ok(dbCorpSudhir && dbCorpSudhir.organization === "D.B. Corp Ltd.");
+assert.equal(publishedReferenceEstimates(dbCorpSudhir).some(reference => reference.publisher === "The Sootr"),false,
+  "The Sootr's Sudhir Kumar Agrawal estimate must not be attached to the separate D.B. Corp director.");
+
+const sagarGroupSudhir = published.find(profile => profile.slug === "sudhir-kumar-agarwal");
+assert.ok(sagarGroupSudhir && /Sagar Group/.test(sagarGroupSudhir.organization || ""));
+assert.equal(wealthValue(sagarGroupSudhir).value,1800,
+  "The ₹1,800 crore Hurun reference belongs to Sudhir Kumar Agrawal of Sagar Group.");
+assert.equal(isIndividuallyComparable(sagarGroupSudhir),true,
+  "The Sagar Group founder's existing separately reviewed personal estimate remains on his own profile.");
 
 const nitin = published.find(profile => profile.slug === "nitin-agrawal");
 const nitinReference = publishedReferenceEstimates(nitin).find(reference => reference.publisher === "360 ONE");
