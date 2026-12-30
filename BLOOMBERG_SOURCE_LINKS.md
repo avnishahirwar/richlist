@@ -35,6 +35,10 @@ Bloomberg describes the Billionaires Index as a daily ranking whose values are u
 - Bloomberg Terms of Service: https://www.bloomberg.com/notices/tos/
 - Bloomberg DATA Terms of Service: https://data.bloomberg.com/tos/
 
+## Official index link on RICHLIST
+
+The English and Hindi home-page directory shortcuts now provide one external link to Bloomberg's original Billionaires Index. This is a publisher link-out only: no Bloomberg index rows, names, rank values, estimated wealth, daily changes or biography text are copied into RICHLIST. The link is kept separate from RICHLIST's own Global Top 100 so that one person does not create another profile record.
+
 ## Ongoing policy
 
 If RICHLIST later wants Bloomberg net-worth figures, index ranks, or structured profile data stored or redistributed, obtain written permission or a suitable Bloomberg data licence first. Until then, keep Bloomberg as a clickable external source reference and maintain independent, properly licensed wealth datasets separately.
