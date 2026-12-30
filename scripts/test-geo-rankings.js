@@ -50,7 +50,7 @@ const globalTop100 = published.filter(profile =>
   Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
 );
 const indiaTop100 = published.filter(profile =>
-  profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
+  Number.isInteger(profile.rank_india_personal_2026) && profile.rank_india_personal_2026 > 0 && profile.rank_india_personal_2026 <= 100
 );
 const madhyaPradesh = published.filter(profile =>
   Number(profile.regional_rankings?.madhya_pradesh_2026) > 0
@@ -60,7 +60,7 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
-assert.equal(indiaTop100.length, 41, "The India Top 100 currently includes forty-one source-reviewed profiles.");
+assert.equal(indiaTop100.length, 60, "The India personal-wealth directory includes sixty individually attributable source-reviewed profiles.");
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -406,17 +406,17 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
   { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: 60, labels: ["World Rank", "India Personal Rank", "MP Rank", "Bhopal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
   { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
-  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: 60, labels: ["विश्व रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
 ];
 const rankFieldForTest = {
   world: profile => profile.rank_global_2026,
-  india: profile => profile.rank_india_2026,
+  india: profile => profile.rank_india_personal_2026,
   "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
   bhopal: profile => profile.regional_rankings?.bhopal_2026
 };
@@ -438,7 +438,8 @@ for (const item of fourRankDirectoryCases) {
     for (const key of rankKeysForTest) {
       const cell = byKey.get(key);
       assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-      const numeric = Number(rankFieldForTest[key](person));
+      const rankValue = key === "india" ? person.rank_india_personal_2026 : rankFieldForTest[key](person);
+      const numeric = Number(rankValue);
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
       assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
@@ -455,10 +456,11 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const homepageRankBindings = [
   ["world", "World Rank", "profile.rank_global_2026"],
-  ["india", "India Rank", "profile.rank_india_2026"],
+  ["india", "India Personal Rank", "profile.rank_india_personal_2026"],
   ["madhya-pradesh", "MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
   ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
 ];
+assert.ok(homepageDirectoryRenderer.includes("isIndividualWealthProfile"), "Homepage ranking views must exclude family/group fortunes from personal wealth ranks.");
 assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
   "Homepage directory must centralise the four reviewed geographic rank fields.");
 for (const [scope, label, field] of homepageRankBindings) {
@@ -472,7 +474,7 @@ assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numer
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
 assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व रैंक" : "World Rank"') &&
-  homepageDirectoryRenderer.includes('india: hindi ? "भारत रैंक" : "India Rank"') &&
+  homepageDirectoryRenderer.includes('india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank"') &&
   homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank"') &&
   homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"'),
   "Homepage directory must localise all four geographic rank headers.");
@@ -481,7 +483,7 @@ assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व �
 const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const rankViewOptions = [
   ["world", "World Wise", "profile.rank_global_2026"],
-  ["india", "India Wise", "profile.rank_india_2026"],
+  ["india", "India Personal Net Worth", "profile.rank_india_personal_2026"],
   ["madhya-pradesh", "Madhya Pradesh Wise", "profile.regional_rankings?.madhya_pradesh_2026"],
   ["bhopal", "Bhopal Wise", "profile.regional_rankings?.bhopal_2026"]
 ];
