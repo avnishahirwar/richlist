@@ -96,8 +96,16 @@ function formatDailyChange(snapshot) {
   };
 }
 
+function isFamilyWealthEstimate(profile) {
+  const scope = String(profile?.wealth_scope || "");
+  return profile?.profile_type === "family_wealth_group" ||
+    profile?.compare_eligible === false ||
+    /family-linked estimate|joint family estimate|combined family estimate|not attributable to a single individual/i.test(scope);
+}
+
 function getNetWorth(profile, dossier) {
-  const snapshot = profile?.global_realtime_snapshot;
+  const familyEstimate = isFamilyWealthEstimate(profile);
+  const snapshot = familyEstimate ? null : profile?.global_realtime_snapshot;
   if (
     snapshot &&
     Number.isFinite(Number(snapshot.net_worth_usd_billion)) &&
@@ -120,6 +128,21 @@ function getNetWorth(profile, dossier) {
       basis: "Dated third-party estimate. Not audited personal assets or liquid cash.",
       dailyChange: formatDailyChange(snapshot),
       kind: "daily_snapshot"
+    };
+  }
+
+  if (familyEstimate) {
+    return {
+      display: "Family/group wealth — not attributable to one individual",
+      amount: null,
+      currency: null,
+      asOf: validDate(profile?.as_of_date) ? profile.as_of_date : null,
+      time: null,
+      sourceName: null,
+      sourceUrl: null,
+      basis: profile?.wealth_scope || "Combined family/group estimate. Not an individual personal net-worth figure.",
+      dailyChange: null,
+      kind: "family_estimate"
     };
   }
 
@@ -166,11 +189,11 @@ function buildPersonalWealthRecord(dossier, profile, companies = [], now = new D
       .filter(item => item && typeof item.slug === "string")
       .map(item => [item.slug, item])
   );
-  const rank = Number.isInteger(Number(profile.rank_global_2026)) && Number(profile.rank_global_2026) > 0
+  const rank = !isFamilyWealthEstimate(profile) && Number.isInteger(Number(profile.rank_global_2026)) && Number(profile.rank_global_2026) > 0
     ? { scope: "Global", value: Number(profile.rank_global_2026), label: "Global #" + Number(profile.rank_global_2026) }
-    : Number.isInteger(Number(profile.rank_india_2026)) && Number(profile.rank_india_2026) > 0
-      ? { scope: "India", value: Number(profile.rank_india_2026), label: "India #" + Number(profile.rank_india_2026) }
-      : { scope: null, value: null, label: "Not ranked in the published lists" };
+    : !isFamilyWealthEstimate(profile) && Number.isInteger(Number(profile.rank_india_personal_2026)) && Number(profile.rank_india_personal_2026) > 0
+      ? { scope: "India Personal Wealth", value: Number(profile.rank_india_personal_2026), label: "India Personal #" + Number(profile.rank_india_personal_2026) }
+      : { scope: null, value: null, label: isFamilyWealthEstimate(profile) ? "Family/group estimate — not individually ranked" : "Not ranked in the published individual-wealth lists" };
 
   const holdings = (Array.isArray(dossier.ownership_findings) ? dossier.ownership_findings : [])
     .map(item => {
