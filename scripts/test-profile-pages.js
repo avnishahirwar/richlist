@@ -492,6 +492,57 @@ for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html"
   assert.doesNotMatch(html, /bloomberg-index\.html|bloomberg-publisher-panel|https:\/\/www\.bloomberg\.com\/billionaires\//i,
     relativePath + " must not promote a third-party publisher or its index page.");
 }
+
+const kiranProfile = data.find(person => person.slug === "kiran-mazumdar-shaw");
+assert.ok(kiranProfile?.education?.some(item =>
+  /Keck Graduate Institute/i.test(item.institution || "") &&
+  /Honorary Doctor of Philosophy/i.test(item.qualification || "") &&
+  item.year === "2026" && /^https:\/\//i.test(item.source_url || "")),
+  "Kiran Mazumdar-Shaw's 2026 KGI honorary doctorate must remain source-backed.");
+const joyProfile = data.find(person => person.slug === "joy-alukkas");
+assert.ok(joyProfile?.historical_events?.some(event =>
+  event.date === "2026-11-12" && /100 crore/i.test(event.title || "") &&
+  /Group charitable allocation/i.test(event.description || "") === false &&
+  /Group/i.test(event.description || "") &&
+  (event.sources || []).some(source => /302937521/.test(source.url || ""))),
+  "Joy Alukkas's dated Joyalukkas Group philanthropy announcement must remain a dated, sourced event.");
+for (const [slug,expectedName,expectedWealth,expectedRank] of [
+  ["mangal-prabhat-lodha","Mangal Prabhat Lodha","USD 6.5 billion","INDIA RANK #39"],
+  ["anil-agarwal","Anil Agarwal","USD 6.4 billion","INDIA RANK #41"]
+]) {
+  const profile = data.find(person => person.slug === slug);
+  assert.ok(profile?.status === "published", slug + " must remain published.");
+  assert.equal(profile.estimated_net_worth, expectedWealth.replace(/^USD /,""),
+    slug + " static profile must preserve the source-backed wealth estimate.");
+  assert.equal(profile.rank_india_2026, Number(expectedRank.match(/#(\\d+)/)?.[1]),
+    slug + " static profile must preserve its India rank.");
+  for (const relative of [slug + ".html", path.join("hi", slug + ".html")]) {
+    const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+    assert.ok(html.includes(expectedName), relative + " must render the correct profile name.");
+    assert.ok(html.includes(expectedWealth), relative + " must render the dated wealth estimate.");
+    assert.ok(html.includes(expectedRank), relative + " must render the source-backed rank in its profile hero.");
+    assert.doesNotMatch(html, /<h1[^>]*id=["']profile-name["'][^>]*>Profile<\\/h1>/i,
+      relative + " must not remain a generic Profile shell.");
+    assert.doesNotMatch(html, /<h3[^>]*id=["']profile-networth["'][^>]*>Not published<\\/h3>/i,
+      relative + " must not show Not published when a sourced estimate exists.");
+  }
+}
+for (const relative of ["kiran-mazumdar-shaw.html","hi/kiran-mazumdar-shaw.html"]) {
+  const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
+  const education = html.match(/<(?:section|div)\\b[^>]*id=["']profile-education["'][^>]*>[\\s\\S]*?<\\/(?:section|div)>/i)?.[0] || "";
+  assert.ok(education.includes("Honorary Doctor of Philosophy in Applied Life Sciences") &&
+    education.includes("Keck Graduate Institute") && education.includes("2026"),
+    relative + " must pre-render Kiran's source-backed 2026 honorary doctorate in Education.");
+}
+for (const relative of ["joy-alukkas.html","hi/joy-alukkas.html"]) {
+  const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
+  const timeline = html.match(/<(?:section|div)\\b[^>]*id=["']profile-achievements["'][^>]*>[\\s\\S]*?<\\/(?:section|div)>/i)?.[0] || "";
+  assert.ok(timeline.includes("Announced a ₹100 crore charitable allocation") &&
+    timeline.includes("2026-11-12") &&
+    timeline.includes("302937521"),
+    relative + " must pre-render Joy Alukkas's dated Joyalukkas Group philanthropy event and evidence link.");
+}
+
 const publisherGatewaySitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.doesNotMatch(publisherGatewaySitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
   "Retired third-party promotional landing URLs must not remain in the sitemap.");
