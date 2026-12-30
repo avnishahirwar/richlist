@@ -43,7 +43,7 @@ console.log("RICHLIST first-party Google sign-in checks passed.");
 
 for (const page of ["account.html", "membership.html"]) {
   const html = read(page);
-  const panel = html.match(/<section class="personal-billing-profile"[\\s\\S]*?<\\/section>/)?.[0] || "";
+  const panel = html.match(/<section class="personal-billing-profile"[\s\S]*?<\/section>/)?.[0] || "";
   assert.ok(panel, page + " must show a personal recharge profile panel.");
   for (const field of ["data-personal-name", "data-personal-email", "data-personal-type",
     "data-personal-membership", "data-personal-plan", "data-personal-payment"]) {
@@ -54,14 +54,14 @@ for (const page of ["account.html", "membership.html"]) {
     page + " personal recharge details must not use company information as account identity.");
 }
 
-assert.match(membership, /renderPersonalBillingProfiles\\(\\)/,
+assert.match(membership, /renderPersonalBillingProfiles\(\)/,
   "Membership UI must populate the personal billing panel from the signed-in account.");
 assert.match(membership, /data-personal-name/);
-assert.match(membership, /currentUser\\.name/);
-assert.match(membership, /currentUser\\.email/);
+assert.match(membership, /currentUser\.name/);
+assert.match(membership, /currentUser\.email/);
 assert.match(membership, /data-personal-membership/);
 assert.match(membership, /data-personal-payment/);
-assert.match(membership, /prefill:[\\s\\S]*email: currentUser\\.email,[\\s\\S]*name: currentUser\\.name/,
+assert.match(membership, /prefill:[\s\S]*email: currentUser\.email,[\s\S]*name: currentUser\.name/,
   "Razorpay checkout must prefill the actual member's name and email.");
 assert.match(membershipPageCopy(), /Person-linked holdings evidence/);
 assert.doesNotMatch(membershipPageCopy(), /Company and ownership intelligence/,
