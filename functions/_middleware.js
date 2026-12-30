@@ -1,3 +1,5 @@
+import { buildSiteShell } from "./_lib/site-shell.js";
+
 function routeGroup(pathname) {
   const parts = pathname.split("/").filter(Boolean);
   if (parts.length < 2 || parts[0] !== "api") return "/api/other";
@@ -13,7 +15,7 @@ function routeGroup(pathname) {
 
 // Bump this token whenever a public static JS/CSS asset changes. HTML responses
 // automatically receive URLs carrying this value, so only immutable URLs get a one-year TTL.
-export const STATIC_ASSET_CACHE_VERSION = "20261229-1";
+export const STATIC_ASSET_CACHE_VERSION = "20261230-2";
 
 export function versionStaticAssetUrl(assetUrl, baseUrl) {
   const value = String(assetUrl || "").trim();
@@ -25,8 +27,9 @@ export function versionStaticAssetUrl(assetUrl, baseUrl) {
     if (parsed.origin !== base.origin) return value;
 
     const isStylesheet = parsed.pathname === "/styles.css";
+    const isAssetStylesheet = parsed.pathname.startsWith("/assets/") && /\.css$/i.test(parsed.pathname);
     const isAssetScript = parsed.pathname.startsWith("/assets/") && /\.(?:m?js)$/i.test(parsed.pathname);
-    if (!isStylesheet && !isAssetScript) return value;
+    if (!isStylesheet && !isAssetStylesheet && !isAssetScript) return value;
 
     parsed.searchParams.set("v", STATIC_ASSET_CACHE_VERSION);
     return parsed.pathname + parsed.search + parsed.hash;
@@ -107,6 +110,7 @@ export async function onRequest(context) {
       return applyStaticAssetCachePolicy(response, url.pathname, method, url.search);
     }
 
+    const shell = buildSiteShell(url.pathname);
     return new HTMLRewriter()
       .on("script[src]", {
         element(element) {
@@ -124,10 +128,33 @@ export async function onRequest(context) {
           if (versioned !== original) element.setAttribute("href", versioned);
         }
       })
+      .on("header.site-header", {
+        element(element) {
+          element.remove();
+        }
+      })
+      .on("footer.site-footer", {
+        element(element) {
+          element.remove();
+        }
+      })
       .on("head", {
         element(element) {
           const currencyScript = versionStaticAssetUrl("/assets/currency-display.js", url.href);
-          element.append('<script type="module" src="' + currencyScript + '"></script>', { html: true });
+          const shellStyles = versionStaticAssetUrl("/assets/site-shell.css", url.href);
+          const shellScript = versionStaticAssetUrl("/assets/site-shell.js", url.href);
+          element.append(
+            '<link rel="stylesheet" href="' + shellStyles + '">' +
+            '<script type="module" src="' + currencyScript + '"></script>' +
+            '<script type="module" src="' + shellScript + '"></script>',
+            { html: true }
+          );
+        }
+      })
+      .on("body", {
+        element(element) {
+          element.prepend(shell.header, { html: true });
+          element.append(shell.footer, { html: true });
         }
       })
       .transform(response);
