@@ -69,21 +69,36 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/billionaires.json assets/library/people '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
-          # Static generation also cache-versions tracked JS module imports.
-          # Stage all tracked generated changes before attempting a rebase.
-          git add -u
-          if git diff --cached --quiet; then
-            echo "No new portrait assets required." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git commit -m "Self-host licensed portrait assets"
           for attempt in 1 2 3; do
-            git fetch origin "${GITHUB_REF_NAME}"
-            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
-              git rebase --abort || true
-              echo "Concurrent updates overlap generated portrait files; refusing to force-push." >&2
-              exit 1
+            # Generated HTML/SEO files are shared with the SEO workflow. Start
+            # each attempt from the latest main and regenerate on top of it;
+            # do not rebase stale generated HTML over concurrent updates.
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then
+              sleep "$((attempt * 2))"
+              continue
+            fi
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            node scripts/materialize-portraits.js
+            node scripts/sync-profile-static-content.js
+            node scripts/optimize-seo-metadata.js
+            node scripts/test-profile-pages.js
+            node scripts/test-person-portraits.js
+            node scripts/test-seo-metadata.js
+            git add data/billionaires.json assets/library/people '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
+            # Static generation also cache-versions tracked JavaScript imports.
+            git add -u
+            if git diff --cached --quiet; then
+              echo "No new portrait assets required." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git commit -m "Self-host licensed portrait assets"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo "Portrait asset update could not be published after three safe refresh attempts." >&2
+          exit 1
             fi
             if git push origin "HEAD:${GITHUB_REF_NAME}"; then
               exit 0
