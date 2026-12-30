@@ -390,3 +390,64 @@ for (const [slug, url] of Object.entries(bloombergProfileSources)) {
   assert.match(source.title || "", /^Bloomberg Billionaires Index (?:individual )?profile/,
     "Bloomberg links must be labelled as external source references, not copied ranking fields: " + slug);
 }
+
+
+assert.ok(profileSchema.properties.third_party_wealth_estimates,
+  "Profile schema must define independently dated third-party wealth estimates.");
+assert.ok(profileLoader.includes("profile.third_party_wealth_estimates"),
+  "Profile renderer must display separate publisher estimates.");
+assert.ok(profileLoader.includes("profile-independent-estimates"),
+  "Independent estimates must have a distinct comparison section.");
+const currentForbesSnapshots = data.filter(person =>
+  person.global_realtime_snapshot?.as_of_date === "2026-12-30" &&
+  person.global_realtime_snapshot?.as_of_time === "00:50 EST");
+assert.equal(currentForbesSnapshots.length, 20,
+  "The 20 displayed Forbes Real-Time profiles must use the dated 30 December snapshot.");
+assert.ok(currentForbesSnapshots.every(person =>
+  person.global_realtime_snapshot.as_of_time_ist === "11:20 IST" &&
+  person.sources?.some(source => source.publisher === "Forbes" &&
+    source.published_date === "2026-12-30" &&
+    source.url === "https://tollbit.forbes.com/real-time-billionaires")),
+  "Each current Forbes snapshot must include its matching source URL and IST time.");
+const hurunEstimates = {
+  "elon-musk": 792,
+  "jeff-bezos": 300,
+  "larry-page": 271,
+  "jensen-huang": 172,
+  "mark-zuckerberg": 234,
+  "bill-gates": 115,
+  "mukesh-ambani": 109,
+  "gautam-adani": 83,
+  "cyrus-poonawalla": 33,
+  "bernard-arnault-family": 178
+};
+for (const [slug, expectedValue] of Object.entries(hurunEstimates)) {
+  const profile = data.find(person => person.slug === slug);
+  assert.ok(profile, "Hurun estimate must target a published profile: " + slug);
+  const estimate = (profile.third_party_wealth_estimates || []).find(item =>
+    item.publisher === "Hurun Research Institute" &&
+    item.list_name === "Hurun Global Rich List 2026");
+  assert.ok(estimate, "Profile must have a separately stored Hurun estimate: " + slug);
+  assert.equal(estimate.estimate_usd_billion, expectedValue, "Hurun estimate must match the source: " + slug);
+  assert.equal(estimate.valuation_date, "2026-01-15", "Hurun valuation date must be explicit: " + slug);
+  assert.equal(estimate.published_date, "2026-03-05", "Hurun publication date must be explicit: " + slug);
+  assert.ok(/^https:\\/\\//.test(estimate.source_url), "Hurun estimate must have an HTTPS source: " + slug);
+  assert.ok((profile.sources || []).some(source =>
+    source.publisher === "Hurun Research Institute" &&
+    source.source_type === "third_party_wealth_estimate" &&
+    source.url === estimate.source_url),
+    "Hurun estimate must also appear in the profile source register: " + slug);
+  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+    const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+    assert.match(html, /id="profile-independent-estimates"/,
+      relative + " must pre-render independent wealth estimates for search engines.");
+    assert.ok(html.includes("Hurun Global Rich List 2026"),
+      relative + " must identify the exact Hurun list.");
+    assert.ok(html.includes(String(expectedValue) + " billion"),
+      relative + " must render the sourced Hurun estimate.");
+  }
+}
+const arnaultHurun = data.find(person => person.slug === "bernard-arnault-family")
+  .third_party_wealth_estimates.find(item => item.publisher === "Hurun Research Institute");
+assert.match(arnaultHurun.wealth_scope, /family-linked|scope is not identical/i,
+  "The Hurun estimate on a family-linked RICHLIST profile must retain the scope caveat.");
