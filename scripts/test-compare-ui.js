@@ -114,6 +114,13 @@ assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.in
   "The report must include pie charts, a comparison table and a savings-rate percentage.");
 assert.ok(ui.includes("function createInputTable") && ui.includes("report.inputTableHtml"),
   "Personal inputs must be shown in a table and included in the exported HTML report.");
+assert.ok(ui.includes("companies: Array.isArray(profile.companies)") && ui.includes("item.companies.join(", ")"),
+  "Comparison cards must show a person's verified company names when available.");
+assert.ok(ui.includes("compare-result-person-photo") && ui.includes("compare-result-rank") &&
+  ui.includes("compare-result-worth") && ui.includes("copy.profileResults"),
+  "Selected profiles must render clear portrait, rank, name and net-worth cards.");
+assert.ok(ui.includes("report.comparisons.map(item =>") && ui.includes("<div class=\"compare-result-grid\">"),
+  "Downloaded reports must retain the visual profile-card grid.");
 assert.ok(ui.includes("const headers=[copy.particular,...comparisons.map(item=>item.name)]"),
   "The comparison report must use an EMI-style particulars-by-profile table.");
 assert.ok(ui.includes('salaryRaw === "" ? null : numberValue(salaryRaw)') &&
@@ -138,6 +145,8 @@ assert.ok(ui.includes("monthly-salary") && ui.includes("monthly-savings") && ui.
   "The comparison flow must collect salary, monthly savings and the net-worth unit.");
 assert.ok(ui.includes("report.financeTableHtml") && ui.includes("report.chartsHtml"),
   "Both charts and the financial comparison table must be included in downloaded HTML.");
+assert.ok(ui.includes("output.append(profilesHeading)") && ui.includes("output.append(tableHeading,financeTable)"),
+  "The profile cards should appear before the chart and EMI-style comparison table.");
 
 for (const path of ["../compare.html", "../hi/compare.html"]) {
   const html = readFileSync(new URL(path, import.meta.url), "utf8");
