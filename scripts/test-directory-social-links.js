@@ -37,4 +37,35 @@ for (const [slug, institution] of [
     slug + " must retain its sourced education record.");
 }
 
+
+const reportedXProfiles = [
+  ["uday-kotak", "https://x.com/udaykotak", "https://blog.x.com/en/company/the-2014-yearontwitter-in-india"],
+  ["anand-mahindra", "https://x.com/anandmahindra", "https://blog.x.com/en/events/brands-on-2018"]
+];
+for (const [slug, url, evidence] of reportedXProfiles) {
+  const person = people.find(item => item.slug === slug);
+  const social = (person?.social_profiles || []).find(item => item.platform === "x" && item.url === url);
+  const reference = (person?.public_reference_sources || []).find(item => item.platform === "x" && item.url === url);
+  assert.ok(social && reference, slug + " must retain the X account reference.");
+  assert.equal(social.official, false);
+  assert.notEqual(social.platform_verified, true);
+  assert.equal(reference.status, "reported");
+  assert.equal(reference.evidence_url, evidence);
+}
+for (const [slug, title] of [
+  ["satyanarayan-nuwal", "Entered the explosives supply trade"],
+  ["sudhir-kumar-agarwal", "Founded Sagar Group"],
+  ["sanjeev-agrawal", "Spearheaded SAGE University Bhopal's establishment"],
+  ["govind-goyal", "Started BVPPL's local FMCG business with Bhaskar Salt"],
+  ["dilip-suryavanshi", "Served as President of the Madhya Pradesh Builders Association"],
+  ["devendra-jain", "Joined Dilip Builders as an engineering graduate"],
+  ["anurag-mundhra", "Joined Ujaas Energy"]
+]) {
+  const person = people.find(item => item.slug === slug);
+  assert.ok(person?.achievements?.some(item => item.title === title),
+    slug + " must include the newly researched achievement.");
+}
+assert.ok(people.find(item => item.slug === "satyanarayan-nuwal")?.education?.some(item => item.qualification === "Matriculation completed in 1967"),
+  "Satyanarayan Nuwal's matriculation should be sourced to the Government of India citation.");
+
 console.log("Directory social-link checks passed: "+count+" links ("+v+" verified, "+r+" reported) across "+people.length+" profiles.");
