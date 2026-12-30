@@ -38,9 +38,10 @@
 <label for="comparison-search">Search profiles
 <input id="comparison-search" type="search" placeholder="Type a name or company">
 </label>
-<label class="span-2" for="comparison-profiles">Select 1–4 profiles to compare
-<select id="comparison-profiles" name="profiles" multiple size="9" disabled></select>
+<label class="span-2" for="comparison-profiles">Select 1–4 published profiles to compare
+<select id="comparison-profiles" name="profiles" multiple size="12" disabled></select>
 </label>
+<p id="comparison-profiles-count" class="profile-meta span-2" aria-live="polite">Loading the published profile directory…</p>
 <div class="span-2"><button class="button button-gold" type="submit">Create free report card</button></div>
 </form>
 <p id="comparison-status" class="membership-message" role="status">Loading…</p>
@@ -56,5 +57,5 @@
 </div>
 </main>
 <footer class="site-footer"><a href="./">RICHLIST home</a><div class="footer-links"><a href="./methodology.html">Methodology</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
-<script src="/assets/compare.js?v=1f6654591d99fdb7" defer></script>
+<script type="module" src="/assets/compare.js?v=compare-charts-20261230"></script>
 </body></html>
