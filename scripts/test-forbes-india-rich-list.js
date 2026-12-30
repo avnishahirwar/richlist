@@ -20,6 +20,7 @@ for (const entry of snapshot.entries) {
   assert.ok(profile && profile.status === "published", "Each rank must link to a published profile: " + entry.rank);
   assert.equal(profile.rank_india_2026, entry.rank);
   assert.equal(profile.rank_scope, "India");
+  assert.notEqual(profile.name_hi, profile.name, "Hindi India profile must have a localized name: " + entry.profile_slug);
   assert.ok(profile.sources.some(source => source.url === sourceUrl),
     "Profile must retain Forbes source attribution: " + entry.profile_slug);
   if (entry.wealth_scope === "family_or_joint") {
@@ -82,6 +83,19 @@ assert.ok(rankingScriptForAge.includes("const reportedAge=forbesEntry.age_filter
   "Forbes age snapshot must preserve null as undisclosed instead of converting it to zero.");
 assert.ok(!rankingScriptForAge.includes("const reportedAge=Number(forbesEntry.age_filter_value);"),
   "Number(null) must not fabricate a zero-year age for a family wealth profile.");
+
+
+const hindiDirectory = fs.readFileSync(path.join(ROOT, "hi", "india-top-100.html"), "utf8");
+for (const entry of snapshot.entries) {
+  const profile = bySlug.get(entry.profile_slug);
+  assert.ok(hindiDirectory.includes('>'+profile.name_hi+'</a>'),
+    "Hindi directory must render each profile's localized name: " + entry.profile_slug);
+}
+const hindiItemListStart = hindiDirectory.indexOf('<script type="application/ld+json">') + '<script type="application/ld+json">'.length;
+const hindiItemListEnd = hindiDirectory.indexOf("</script>", hindiItemListStart);
+const hindiItemList = JSON.parse(hindiDirectory.slice(hindiItemListStart, hindiItemListEnd));
+assert.deepEqual(hindiItemList.itemListElement.map(item=>item.name), snapshot.entries.map(entry=>bySlug.get(entry.profile_slug).name_hi),
+  "Hindi ItemList structured data must use the localized person/family names.");
 
 console.log("Forbes India Rich List 2026 full-coverage checks passed.");
 console.log(JSON.stringify({ranks:snapshot.entries.length,publishedIndiaProfiles:ranked.length,bilingualPages:snapshot.entries.length*2},null,2));
