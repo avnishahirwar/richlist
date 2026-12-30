@@ -22483,7 +22483,17 @@
     "as_of_time": null,
     "religion": null,
     "public_business_address": null,
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/M._A._Yusuff_Ali.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/M._A._Yusuff_Ali.jpg",
+      "alt": "Portrait of M. A. Yusuff Ali",
+      "credit": "KM Adhil / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:M._A._Yusuff_Ali.jpg",
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote"
+    },
     "social_profiles": [],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
@@ -22668,7 +22678,17 @@
     "as_of_time": null,
     "religion": null,
     "public_business_address": null,
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Joy_Alukkas.jpg/640px-Joy_Alukkas.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+      "alt": "Portrait of Joy Alukkas",
+      "credit": "Ratook / Wikimedia Commons",
+      "license": "CC0 1.0 Universal Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote"
+    },
     "social_profiles": [],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
@@ -24817,7 +24837,18 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Venu Srinivasan at source rank #35. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Venu_Srinivasan.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Venu_Srinivasan.jpg",
+      "alt": "Portrait of Venu Srinivasan at the World Economic Forum India Economic Summit, 2009",
+      "credit": "World Economic Forum / Photo Matthew Jordaan / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 2.0 Generic",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan.jpg",
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote"
+    }
   },
   {
     "slug": "adi-nadir-godrej",
@@ -29441,7 +29472,18 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
+      "alt": "Portrait of Anand Mahindra",
+      "credit": "Nikitamnm / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+      "mime_type": "image/jpeg",
+      "storage": "wikimedia_commons_remote"
+    }
   },
   {
     "slug": "harish-ahuja",
