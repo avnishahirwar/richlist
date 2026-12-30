@@ -53,7 +53,7 @@
 <label for="comparison-search">Search profiles
 <input id="comparison-search" type="search" placeholder="Type a name or company">
 </label>
-<label class="span-2" for="comparison-profiles">Select 1–4 published profiles to compare
+<label class="span-2" for="comparison-profiles">Select 1–4 eligible profiles with a published estimate or reference
 <select id="comparison-profiles" name="profiles" multiple size="12" disabled></select>
 </label>
 <p id="comparison-profiles-count" class="profile-meta span-2" aria-live="polite">Loading the published profile directory…</p>
@@ -61,7 +61,7 @@
 </form>
 <p id="comparison-status" class="membership-message" role="status">Loading…</p>
 <section id="comparison-output" class="compare-result hidden" aria-live="polite"></section>
-<div class="report-toolbar" aria-label="Report actions">
+<div class="report-toolbar" aria-label="Report actions" hidden>
 <button id="download-report-image" class="button button-outline" type="button" disabled>Download PNG image</button>
 <button id="share-report" class="button button-outline" type="button" disabled>Share report</button>
 <button id="print-report-pdf" class="button button-outline" type="button" disabled>Print / Save as PDF</button>
