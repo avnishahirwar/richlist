@@ -231,9 +231,72 @@
     }
   }
 
+  function renderPersonalBillingProfiles() {
+    const profiles = document.querySelectorAll("[data-personal-billing-profile]");
+    profiles.forEach(profile => {
+      const guest = profile.querySelector("[data-personal-billing-guest]");
+      const userPanel = profile.querySelector("[data-personal-billing-user]");
+      if (guest) guest.classList.toggle("hidden", Boolean(currentUser));
+      if (userPanel) userPanel.classList.toggle("hidden", !currentUser);
+      if (!currentUser || !userPanel) return;
+
+      const name = String(currentUser.name || "").trim();
+      const email = String(currentUser.email || "").trim();
+      const displayName = name || "Name not provided";
+      const initialsSource = name || email.split("@")[0] || "RL";
+      const initials = initialsSource.split(/[\\s._-]+/).filter(Boolean).slice(0, 2)
+        .map(part => part.charAt(0).toUpperCase()).join("") || "RL";
+      const setText = (selector, value) => {
+        const node = profile.querySelector(selector);
+        if (node) node.textContent = value;
+      };
+
+      setText("[data-personal-avatar]", initials);
+      setText("[data-personal-name]", displayName);
+      setText("[data-personal-email]", email || "Email address not available");
+      setText("[data-personal-type]", "Individual member");
+
+      const statusLabels = {
+        free: "Free member",
+        created: "Checkout created",
+        authenticated: "Authorisation submitted",
+        pending: "Payment pending",
+        halted: "Payment halted",
+        paused: "Subscription paused",
+        cancelled: "Cancelled",
+        completed: "Completed"
+      };
+      const paymentLabels = {
+        free: "No payment collected",
+        created: "Checkout not completed",
+        authenticated: "Awaiting verified payment",
+        pending: "Awaiting verified payment",
+        halted: "Payment needs attention",
+        paused: "Subscription paused",
+        cancelled: "No active recharge",
+        completed: "Billing cycle completed"
+      };
+      const membershipStatus = membership.active
+        ? "Premium active" + (membership.currentEnd
+          ? " · paid through " + new Date(membership.currentEnd * 1000).toLocaleDateString()
+          : "")
+        : (statusLabels[String(membership.status || "free").toLowerCase()] || "Free member");
+      const paymentStatus = membership.active
+        ? "Paid access active"
+        : (paymentLabels[String(membership.status || "free").toLowerCase()] || "No payment collected");
+
+      setText("[data-personal-membership]", membershipStatus);
+      setText("[data-personal-payment]", paymentStatus);
+      setText("[data-personal-plan]", membership.active
+        ? "RICHLIST Premium · ₹999/month"
+        : "RICHLIST Premium · ₹999/month (planned)");
+    });
+  }
+
   function renderAccount(data) {
     currentUser = data.user;
     membership = data.membership || { active: false };
+    renderPersonalBillingProfiles();
 
     if (authPanel) authPanel.classList.toggle("hidden", Boolean(currentUser));
     if (accountDetails) accountDetails.classList.toggle("hidden", !currentUser);
@@ -449,7 +512,7 @@
         key: created.keyId,
         subscription_id: created.subscriptionId,
         name: "RICHLIST",
-        description: "RICHLIST Premium — ₹999 per month",
+        description: "RICHLIST Premium — individual wealth research membership · ₹999 per month",
         prefill: {
           email: currentUser.email,
           name: currentUser.name || ""
