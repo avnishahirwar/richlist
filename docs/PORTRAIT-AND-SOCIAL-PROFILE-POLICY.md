@@ -28,6 +28,10 @@ Use `verified` only with direct official/primary evidence and a dated review. Us
 
 Family/group profiles must not inherit one member's personal social account as an account for every family member.
 
+## Separate reference registries
+
+The five mandatory discovery categories (Wikipedia, Facebook, Instagram, Google Knowledge Panel and official website) stay in `public_reference_sources`. Individual social-account URLs and account-level identity evidence belong in `social_reference_sources`. Do not mix LinkedIn or X account URLs into the five-category registry. Every clickable `social_profiles` entry must match an account-level record by exact platform and URL. Use `reported` until the account identity is supported but the platform badge itself has not been independently checked; never infer platform verification from a name, follower count or search snippet.
+
 ## Build and quality controls
 
 The static sync script updates both English and Hindi profile pages. It adds reviewed source links, renders available social icons beneath portraits, preserves photo credit/licence links, and places first-party image URLs into Open Graph, Twitter and JSON-LD metadata.
