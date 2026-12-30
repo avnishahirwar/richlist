@@ -55,4 +55,38 @@ assert.equal(api[0].image, null, "The source API array must not be mutated.");
 assert.equal(mergeMissingProfileFieldsFromLocal(api, null), api);
 assert.equal(mergeMissingProfileFieldsFromLocal(null, local), local);
 
+const {
+  getPublicBirthPresentation
+} = await import("../assets/profile-enrichment.js");
+const unverifiedDob = {
+  profile_type: "person",
+  date_of_birth: "1970-01-01",
+  date_of_birth_status: "not_verified",
+  date_of_birth_source: { url: "https://example.com/weak-source" }
+};
+const safeUnverified = getPublicBirthPresentation(unverifiedDob);
+assert.equal(safeUnverified.dateOfBirth, null, "An unverified raw DOB must not be displayed.");
+assert.equal(safeUnverified.ageProfile.date_of_birth, null);
+assert.equal(safeUnverified.ageProfile.reported_age, null);
+
+const reportedOnly = {
+  profile_type: "person",
+  date_of_birth: "1970-01-01",
+  date_of_birth_status: "not_verified",
+  ...reportedAge
+};
+const safeReported = getPublicBirthPresentation(reportedOnly);
+assert.equal(safeReported.dateOfBirth, null, "A reported age must not be converted into an invented DOB.");
+assert.equal(safeReported.ageProfile.date_of_birth, null);
+assert.equal(safeReported.ageProfile.date_of_birth_status, "age_reported_only");
+assert.equal(safeReported.ageProfile.reported_age, 69);
+
+const familyBirth = getPublicBirthPresentation({
+  profile_type: "family_wealth_group",
+  ...verifiedDob,
+  ...reportedAge
+});
+assert.equal(familyBirth.dateOfBirth, null, "Family/group profiles never display a member's DOB.");
+assert.equal(familyBirth.ageProfile, null, "Family/group profiles never display one member's age.");
+
 console.log("RICHLIST profile enrichment tests passed.");
