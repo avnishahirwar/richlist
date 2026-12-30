@@ -310,7 +310,8 @@
       "daily_change_usd_million": -6500,
       "daily_change_percent": -0.67,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "jeff-bezos",
@@ -861,7 +862,8 @@
       "daily_change_usd_million": -150.2,
       "daily_change_percent": -0.04,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "mark-zuckerberg",
@@ -1287,7 +1289,8 @@
       "daily_change_usd_million": -2600,
       "daily_change_percent": -1.04,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "larry-page",
@@ -1557,7 +1560,8 @@
       "daily_change_usd_million": -2400,
       "daily_change_percent": -1,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "sergey-brin",
@@ -1865,7 +1869,8 @@
       "daily_change_usd_million": -2200,
       "daily_change_percent": -1,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "gautam-adani",
@@ -2199,6 +2204,18 @@
             "evidence_type": "reputable_reporting"
           }
         ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "gautam-adani-1",
+        "publisher": "Forbes",
+        "title": "2026 India rich-list release — valuation date and family-linked estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -2784,6 +2801,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "mukesh-ambani-1",
+        "publisher": "Forbes",
+        "title": "2026 India rich-list release — valuation date and estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -3019,6 +3048,28 @@
         "evidence_url": "https://www.jswsteel.in/our-leadership",
         "reviewed_at": "2026-12-28",
         "notes": "Official JSW Steel leadership page has a named biography and records her Chairperson Emeritus role."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "savitri-jindal-2",
+        "publisher": "Amar Ujala",
+        "title": "Delegation met Savitri Jindal in Hisar on 24 December 2026",
+        "url": "https://www.amarujala.com/haryana/jind/the-delegation-met-with-savitri-jindal-jind-news-c-199-1-sroh1006-165923-2026-12-24",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-24"
+      },
+      {
+        "mention_id": "savitri-jindal-1",
+        "publisher": "Forbes",
+        "title": "2026 India rich-list release — valuation date and estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -3357,6 +3408,18 @@
           }
         ]
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "lakshmi-mittal-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -3562,6 +3625,18 @@
         "evidence_url": "https://www.bharti.com/leadership.html",
         "reviewed_at": "2026-12-28",
         "notes": "Official Bharti Enterprises leadership page identifies the Founder and Chairman."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "sunil-bharti-mittal-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -3899,6 +3974,37 @@
           }
         ]
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "cyrus-poonawalla-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "cyrus-poonawalla-3",
+        "publisher": "The Times of India",
+        "title": "Will work for equitable health, says Dr Poonawalla",
+        "url": "https://timesofindia.indiatimes.com/city/pune/will-work-for-equitable-health-says-dr-poonawalla/articleshow/89129964.cms",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2022-01-26"
+      },
+      {
+        "mention_id": "cyrus-poonawalla-2",
+        "publisher": "The Financial Express",
+        "title": "How a Pune horse breeder built a $20 bn global vaccine empire",
+        "url": "https://www.financialexpress.com/business/news/how-a-pune-horse-breeder-built-a-20-bn-global-vaccine-empire/4249554/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27"
+      }
     ]
   },
   {
@@ -4173,6 +4279,27 @@
           }
         ]
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "shiv-nadar-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "shiv-nadar-2",
+        "publisher": "The Indian Express",
+        "title": "Shiv Nadar — Biography",
+        "url": "https://indianexpress.com/about/shiv-nadar/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27"
+      }
     ]
   },
   {
@@ -4331,6 +4458,27 @@
         "evidence_url": "https://sunpharma.com/board-of-directors/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "dilip-shanghvi-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "dilip-shanghvi-2",
+        "publisher": "The Economic Times",
+        "title": "Dilip Shanghvi — Birth Details",
+        "url": "https://economictimes.indiatimes.com/panache/panache-people-101/dilip-shanghvi/profileshow/79679876.cms",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27"
       }
     ]
   },
@@ -4612,6 +4760,28 @@
           }
         ]
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "kumar-mangalam-birla-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "kumar-mangalam-birla-2",
+        "publisher": "Moneycontrol",
+        "title": "Ananya Birla says her father has a private Instagram account; no public handle disclosed",
+        "url": "https://www.moneycontrol.com/news/trends/ananya-birla-reveals-father-kumar-mangalam-birla-has-a-secret-instagram-account-11643391.html",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2023-11-01"
+      }
     ]
   },
   {
@@ -4769,7 +4939,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "leena-tewari",
@@ -4919,7 +5090,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -5161,7 +5333,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -5302,7 +5475,29 @@
       "accessed_date": "2026-12-29"
     },
     "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Hurun's 28 October 2021 list reported him as age 57. The exact date of birth was not published in that source, so RICHLIST displays only the historical age snapshot and does not calculate a current age."
+    "date_of_birth_note": "Hurun's 28 October 2021 list reported him as age 57. The exact date of birth was not published in that source, so RICHLIST displays only the historical age snapshot and does not calculate a current age.",
+    "media_mentions": [
+      {
+        "mention_id": "vinod-kumar-agarwal-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      },
+      {
+        "mention_id": "vinod-kumar-agarwal-2",
+        "publisher": "Jagran",
+        "title": "Hurun Rich List 2026 — Vinod Agarwal profile and estimate",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-23"
+      }
+    ]
   },
   {
     "slug": "anurag-mundhra",
@@ -5434,7 +5629,19 @@
       "publisher": "Ujaas Energy Limited / BSE",
       "url": "https://www.bseindia.com/bseplus/AnnualReport/533644/5336440314.pdf#page=11",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "anurag-mundhra-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "dinesh-patidar",
@@ -5568,7 +5775,19 @@
       "url": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/%5Cc399f5f4-595d-46dd-b876-01d8a9eca91f.pdf#page=62",
       "accessed_date": "2026-12-28"
     },
-    "date_of_birth_note": "Exact date taken from a public company / stock-exchange filing reviewed on 28 December 2026."
+    "date_of_birth_note": "Exact date taken from a public company / stock-exchange filing reviewed on 28 December 2026.",
+    "media_mentions": [
+      {
+        "mention_id": "dinesh-patidar-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "sunil-chordia",
@@ -5708,7 +5927,19 @@
       "publisher": "Rajratan Global Wire Limited / NSE",
       "url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "sunil-chordia-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "vimal-todi",
@@ -5838,7 +6069,19 @@
       "publisher": "Jaideep Ispat and Alloys Private Limited",
       "url": "https://moira.in/wp-content/uploads/2022/12/Annual-Report-Jaideep-21-22.pdf#page=48",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "vimal-todi-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "dilip-suryavanshi",
@@ -5979,7 +6222,19 @@
       "publisher": "Dilip Buildcon Limited",
       "url": "https://dilipbuildcon.com/wp-content/uploads/2023/06/Q4FY22-23_Corporate_Governance.pdf#page=1",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "dilip-suryavanshi-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "devendra-jain",
@@ -6108,7 +6363,19 @@
       "publisher": "Dilip Buildcon Limited / NSE",
       "url": "https://nsearchives.nseindia.com/corporate/DBL_29072025191553_Finaloutcome.pdf#page=3",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "devendra-jain-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
+    ]
   },
   {
     "slug": "anil-bansal",
@@ -6224,6 +6491,18 @@
         "evidence_url": "https://bansalgroup.in/Leadership.php",
         "reviewed_at": "2026-12-28",
         "notes": "Official Bansal Group leadership page lists Anil Bansal; role and company match the Rich Person record."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "anil-bansal-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
       }
     ]
   },
@@ -6355,6 +6634,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Bansal One leadership page identifies Sunil Bansal as Managing Director."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "sunil-bansal-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
+      }
     ]
   },
   {
@@ -6470,6 +6761,18 @@
         "evidence_url": "https://www.thesagar.in/about-sagar-group",
         "reviewed_at": "2026-12-28",
         "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "sudhir-kumar-agarwal-1",
+        "publisher": "The Sootr",
+        "title": "Hurun India Rich List 2026 — regional wealth report",
+        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-24"
       }
     ]
   },
@@ -6611,6 +6914,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Dainik Bhaskar Group leadership page identifies Sudhir Agarwal as Managing Director."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "sudhir-agarwal-1",
+        "publisher": "Dainik Jagran",
+        "title": "Hurun Rich List 2026: Madhya Pradesh and Bhopal business rankings",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-23"
+      }
     ]
   },
   {
@@ -6745,6 +7060,18 @@
         "evidence_url": "https://www.pathltd.com/about-us/management/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company management page lists Nitin Agrawal; identity and title match the profile record."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "nitin-agrawal-1",
+        "publisher": "Dainik Jagran",
+        "title": "Hurun Rich List 2026 — Madhya Pradesh and Indore rankings",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-27",
+        "published_date": "2026-09-23"
       }
     ]
   },
@@ -6975,7 +7302,19 @@
       "daily_change_usd_million": -2600,
       "daily_change_percent": -1.19,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "michael-dell-1",
+        "publisher": "Forbes",
+        "title": "Michael Dell — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/michael-dell/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "larry-ellison",
@@ -7221,7 +7560,19 @@
       "daily_change_usd_million": -2600,
       "daily_change_percent": -1.64,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "larry-ellison-1",
+        "publisher": "Forbes",
+        "title": "Larry Ellison — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/larry-ellison/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "steve-ballmer",
@@ -7418,7 +7769,19 @@
       "daily_change_usd_million": -733.2,
       "daily_change_percent": -0.5,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "steve-ballmer-1",
+        "publisher": "Forbes",
+        "title": "Steve Ballmer — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/steve-ballmer/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "rob-walton-family",
@@ -7653,7 +8016,19 @@
       "daily_change_usd_million": -343.4,
       "daily_change_percent": -0.23,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "rob-walton-family-1",
+        "publisher": "Forbes",
+        "title": "Rob Walton — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/rob-walton/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "amancio-ortega",
@@ -7832,7 +8207,19 @@
       "daily_change_usd_million": 315.2,
       "daily_change_percent": 0.21,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "amancio-ortega-1",
+        "publisher": "Forbes",
+        "title": "Amancio Ortega — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/amancio-ortega/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "jim-walton-family",
@@ -8048,7 +8435,19 @@
       "daily_change_usd_million": -342.6,
       "daily_change_percent": -0.24,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "jim-walton-family-1",
+        "publisher": "Forbes",
+        "title": "Jim Walton — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/jim-walton/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "alice-walton",
@@ -8251,7 +8650,8 @@
       "daily_change_usd_million": -334.5,
       "daily_change_percent": -0.25,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "jensen-huang",
@@ -8460,7 +8860,19 @@
       "daily_change_usd_million": 17,
       "daily_change_percent": 0.01,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "jensen-huang-1",
+        "publisher": "Forbes",
+        "title": "Jensen Huang — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/jensen-huang/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "carlos-slim-helu-family",
@@ -8660,7 +9072,19 @@
       "daily_change_usd_million": 335.8,
       "daily_change_percent": 0.28,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "carlos-slim-helu-family-1",
+        "publisher": "Forbes",
+        "title": "Carlos Slim Helú — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/carlos-slim-helu/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "bill-gates",
@@ -8907,7 +9331,19 @@
       "daily_change_usd_million": 142.5,
       "daily_change_percent": 0.12,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "bill-gates-1",
+        "publisher": "Forbes",
+        "title": "Bill Gates — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/bill-gates/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "changpeng-zhao",
@@ -9104,7 +9540,19 @@
       "daily_change_usd_million": null,
       "daily_change_percent": null,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "changpeng-zhao-1",
+        "publisher": "Forbes",
+        "title": "Changpeng Zhao — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/changpeng-zhao/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "bernard-arnault-family",
@@ -9302,7 +9750,19 @@
       "daily_change_usd_million": 216.3,
       "daily_change_percent": 0.2,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "bernard-arnault-family-1",
+        "publisher": "Forbes",
+        "title": "Bernard Arnault — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/bernard-arnault/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "francoise-bettencourt-meyers-family",
@@ -9463,7 +9923,19 @@
       "daily_change_usd_million": -894.5,
       "daily_change_percent": -0.87,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "francoise-bettencourt-meyers-family-1",
+        "publisher": "Forbes",
+        "title": "Françoise Bettencourt Meyers — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/francoise-bettencourt-meyers/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "thomas-peterffy",
@@ -9630,7 +10102,19 @@
       "daily_change_usd_million": -1100,
       "daily_change_percent": -1.19,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "thomas-peterffy-1",
+        "publisher": "Forbes",
+        "title": "Thomas Peterffy — Forbes 2026 World’s Billionaires list age",
+        "url": "https://www.forbes.com/profile/thomas-peterffy/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-10"
+      }
+    ]
   },
   {
     "slug": "michael-bloomberg",
@@ -9863,7 +10347,8 @@
       "daily_change_usd_million": null,
       "daily_change_percent": null,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "hinduja-family",
@@ -10045,7 +10530,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "b4322d196ce549f59471cea842eb679f2c998ec340849872ace8e0b44a4422ed",
       "card_url": "https://richlist.pages.dev/assets/library/people/hinduja-family/portrait-320.webp?v=6c487c2bb799"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "azim-premji",
@@ -10062,7 +10548,7 @@
     "position_hi": "Founder Chairman and Non-Executive Director",
     "organization": "Wipro",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1945-07-24",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -10122,17 +10608,17 @@
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
-    "reported_age": 81,
-    "reported_age_as_of": "2026-12-26",
-    "reported_age_source": {
-      "title": "Azim Premji — Forbes Personal Stats",
-      "publisher": "Forbes",
-      "url": "https://tollbit.forbes.com/profile/azim-premji/?list=billionaires",
-      "accessed_date": "2026-12-28"
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Wipro Limited — 80th AGM notice, Annexure A (Director DOB disclosure)",
+      "publisher": "Wipro Limited / U.S. SEC filing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1123799/000119312526281741/d118550dex992.htm",
+      "accessed_date": "2026-12-30"
     },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -10321,7 +10807,8 @@
           }
         ]
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "anil-agarwal",
@@ -10544,7 +11031,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "45d83403b6bd22f770ccf4d349021bea91b56dcb9f29342cc56cce9db34f8251",
       "card_url": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait-320.webp?v=79d4837c8cec"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "anil-agarwal-1",
+        "publisher": "Hindustan Times",
+        "title": "Anil Agarwal — Instagram post and handle cited by Hindustan Times",
+        "url": "https://www.hindustantimes.com/trending/indian-billionaire-reveals-he-loves-working-with-gen-z-despite-having-very-little-in-common-101773812779942.html",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-03-18"
+      }
+    ]
   },
   {
     "slug": "krishna-chivukula",
@@ -10749,7 +11248,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "e23cb8d13750baf1c55603763afbeabed0727b3b6e2d54c2c665733799ebcebf",
       "card_url": "https://richlist.pages.dev/assets/library/people/krishna-chivukula/portrait-320.webp?v=7964fbc2f400"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -10881,7 +11381,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "narayana-murthy",
@@ -11052,7 +11553,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "09905070373b821d8a8cc4779a19ca3e71a21304e7eb0276110403e74b863642",
       "card_url": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait-320.webp?v=751135e33fe9"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "aditya-khemka-family",
@@ -11177,7 +11679,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Aditya Infotech board page is associated with the company named in Forbes' family profile; the wealth record is family-linked, so this does not establish each family member's ownership."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "virani-brothers-family",
@@ -11296,7 +11799,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company history documents the Virani family's founding journey but not each member's ownership share."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "sudhir-samir-mehta",
@@ -11479,6 +11983,28 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company page provides group context; the profile combines two brothers and this URL is not a personal website."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "sudhir-samir-mehta-1",
+        "publisher": "Forbes",
+        "title": "Sudhir & Samir Mehta — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/sudhir-samir-mehta/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "sudhir-samir-mehta-2",
+        "publisher": "Forbes",
+        "title": "Forbes India 2026 list — valuation basis and methodology",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -11652,6 +12178,37 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official historical annual report documents promoter/family ownership context; it is not evidence of current shareholding or every family member's wealth."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "vikram-lal-family-1",
+        "publisher": "Forbes",
+        "title": "Vikram Lal & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/vikram-lal/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "vikram-lal-family-2",
+        "publisher": "Forbes",
+        "title": "Forbes India 2026 list — valuation basis and methodology",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "vikram-lal-family-3",
+        "publisher": "YourStory",
+        "title": "Vikram Lal — education and profile",
+        "url": "https://yourstory.com/people/vikram-lal",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28"
+      }
     ]
   },
   {
@@ -11809,6 +12366,28 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "kapil-rahul-bhatia-1",
+        "publisher": "Forbes",
+        "title": "Kapil & Rahul Bhatia — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/kapil-rahul-bhatia/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "kapil-rahul-bhatia-2",
+        "publisher": "Forbes",
+        "title": "Forbes India 2026 list — valuation basis and methodology",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -11939,6 +12518,28 @@
         "evidence_url": "https://polycab.com/about-us/key-people",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "inder-jaisinghani-family-1",
+        "publisher": "Forbes",
+        "title": "Inder Jaisinghani & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/inder-jaisinghani/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "inder-jaisinghani-family-2",
+        "publisher": "Forbes",
+        "title": "Forbes India 2026 list — valuation basis and methodology",
+        "url": "https://www.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -12085,7 +12686,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Tether about/leadership page identifies Giancarlo Devasini as Chairman. This is an official company biography reference, not a personal website."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "julia-koch-family",
@@ -12259,7 +12861,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "8d90c7911762e18f781eb3e5a5cbad950bb10e9f61ecf29b13006f42900ca6b1",
       "card_url": "https://richlist.pages.dev/assets/library/people/julia-koch-family/portrait-320.webp?v=9556b8c3d3b2"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "zhang-yiming",
@@ -12447,7 +13050,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "46753609aa06faf4d8a80053ad7dc16b42842a1204ebe888c6d63c51abb4aa48",
       "card_url": "https://richlist.pages.dev/assets/library/people/zhang-yiming/portrait-320.webp?v=96b34ebb3103"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "jeff-yass",
@@ -12600,7 +13204,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company website provides company background but does not contain a full named personal biography; the linked Carnegie Council/Forbes sources support Jeff Yass's role."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "charles-koch-family",
@@ -12794,7 +13399,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "56b3202a7d07ebd97a254b32167786fcaf644d1df9f115c926995f1d9883860d",
       "card_url": "https://richlist.pages.dev/assets/library/people/charles-koch-family/portrait-320.webp?v=95f4b44f6204"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "zhong-shanshan",
@@ -12941,7 +13547,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "tadashi-yanai-family",
@@ -13123,7 +13730,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "04fc96ae9721d701ac0df2d3ef8e210a1e74d4175d523031d83a53a2c6a88cd7",
       "card_url": "https://richlist.pages.dev/assets/library/people/tadashi-yanai-family/portrait-320.webp?v=8a42effd337a"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "radhakishan-damani-family",
@@ -13272,6 +13880,18 @@
         "evidence_url": "https://www.bseindia.com/bseplus/AnnualReport/540376/69056540376.pdf#page=5",
         "reviewed_at": "2026-12-28",
         "notes": "Official company annual report discusses Damani as founder and the origin of DMart; this wealth record is family-linked, not a personal asset statement."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "radhakishan-damani-family-1",
+        "publisher": "Forbes",
+        "title": "Radhakishan Damani & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/radhakishan-damani/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -13464,6 +14084,18 @@
         "evidence_url": "https://www.bajajgroup.company/bajaj-group/bajaj-heritage/",
         "reviewed_at": "2026-12-28",
         "notes": "Company heritage source covers selected family history; not a complete genealogy or beneficial-ownership register."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "bajaj-family-1",
+        "publisher": "Forbes",
+        "title": "Bajaj Family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/bajaj-family/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -13663,7 +14295,19 @@
       "publisher": "IIM Calcutta Archives",
       "url": "https://iimc-archives.iimcal.ac.in/items/show/3269",
       "accessed_date": "2026-12-28"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "uday-kotak-1",
+        "publisher": "Forbes",
+        "title": "Uday Kotak — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/uday-kotak/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "murali-divi-family",
@@ -13799,6 +14443,18 @@
         "evidence_url": "https://www.divislabs.com/api-manufacturing-company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Company leadership bio covers Dr. Murali Divi; this profile is family-linked, not an individual net-worth statement."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "murali-divi-family-1",
+        "publisher": "Forbes",
+        "title": "Murali Divi & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/murali-divi/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -13978,6 +14634,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official DLF profile identifies Dr. Kushal Pal Singh as Chairman Emeritus and provides public career recognition."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "kushal-pal-singh-1",
+        "publisher": "Forbes",
+        "title": "Kushal Pal Singh — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/kushal-pal-singh/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -14118,6 +14786,18 @@
         "evidence_url": "https://www.pidilite.com/about/leadership-team",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "madhukar-parekh-family-1",
+        "publisher": "Forbes",
+        "title": "Madhukar Parekh & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/madhukar-parekh/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -14290,6 +14970,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "jamshyd-godrej-smita-godrej-crishna-1",
+        "publisher": "Forbes",
+        "title": "Jamshyd Godrej & Smita Godrej Crishna — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/jamshyd-godrej-smita-godrej-crishna/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -14442,6 +15134,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "ravi-jaipuria-1",
+        "publisher": "Forbes",
+        "title": "Ravi Jaipuria — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/ravi-jaipuria/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
+      }
     ]
   },
   {
@@ -14590,6 +15294,18 @@
         "evidence_url": "https://shapoorji.in/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official group leadership page is a company reference; the profile represents a family-linked fortune and should not be read as a personal biography for every member."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "shapoor-mistry-family-1",
+        "publisher": "Forbes",
+        "title": "Shapoor Mistry & family — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/shapoor-mistry/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -14781,6 +15497,18 @@
         "evidence_url": "https://www.zyduslife.com/public/pdf/board-of-director-profile/Profile-Pankaj-Patel.pdf",
         "reviewed_at": "2026-12-28",
         "notes": "Official Zydus board profile is the direct company biography. Government award citations remain a separate supporting reference."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "pankaj-patel-1",
+        "publisher": "Forbes",
+        "title": "Pankaj Patel — Forbes 2026 India's Richest profile",
+        "url": "https://www.forbes.com/profile/pankaj-patel/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -15012,7 +15740,8 @@
           }
         ]
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "ken-griffin",
@@ -15231,7 +15960,8 @@
           }
         ]
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "aliko-dangote",
@@ -15248,7 +15978,7 @@
     "position_hi": "संस्थापक एवं ग्रुप प्रेसिडेंट / मुख्य कार्यकारी अधिकारी",
     "organization": "Dangote Group",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1957-04-10",
     "country": "Nigeria",
     "religion": null,
     "public_business_address": null,
@@ -15337,18 +16067,17 @@
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
-    "reported_age": 69,
-    "reported_age_as_of": "2026-12-27",
-    "reported_age_source": {
-      "title": "Aliko Dangote — Forbes Personal Stats",
-      "publisher": "Forbes",
-      "url": "https://tollbit.forbes.com/profile/aliko-dangote/?list=rtb/",
-      "published_date": "2026-12-27",
-      "accessed_date": "2026-12-28"
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Dangote Global Services Limited — Companies House director filing",
+      "publisher": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/06614238/filing-history/MjAwNjc5MTMxOGFkaXF6a2N4/document",
+      "accessed_date": "2026-12-30"
     },
+    "reported_age": null,
+    "reported_age_as_of": null,
+    "reported_age_source": null,
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 53.6 billion",
     "global_net_worth_currency": "USD",
@@ -15433,7 +16162,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "6ad12df7ffc1894be7a735da82a7bcd850ab33cd34ac777acd3ab799fde6a6f7",
       "card_url": "https://richlist.pages.dev/assets/library/people/aliko-dangote/portrait-320.webp?v=80f269214f9a"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "aliko-dangote-1",
+        "publisher": "BellaNaija",
+        "title": "Aliko Dangote Joins Instagram!",
+        "url": "https://www.bellanaija.com/2018/07/aliko-dangote-joins-instagram/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2018-07-04"
+      }
+    ]
   },
   {
     "slug": "masayoshi-son",
@@ -15610,7 +16351,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "6f08f115e89e527d85b0ddf959e827513efe5d89c3d72af347945e6c402ceed8",
       "card_url": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait-320.webp?v=2ab488c3951a"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "li-ka-shing",
@@ -15795,7 +16537,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "a80328439534dfd5c151890dded33b65a7be480efea300bb170f7401d9fab371",
       "card_url": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait-320.webp?v=390bb55dee6b"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "liang-wenfeng",
@@ -15944,6 +16687,17 @@
         "evidence_url": null,
         "reviewed_at": "2026-12-28",
         "notes": "No person-specific official website or DeepSeek founder biography was located in this review. DeepSeek's company site is not treated as a personal website; Reuters/Forbes remain secondary reporting sources."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "liang-wenfeng-1",
+        "publisher": "Reuters",
+        "title": "High-Flyer, the AI quant fund behind China's DeepSeek",
+        "url": "https://www.reuters.com/technology/artificial-intelligence/high-flyer-ai-quant-fund-behind-chinas-deepseek-2025-01-29/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28"
       }
     ]
   },
@@ -16095,7 +16849,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official corporate page provides group context for the business associated with Dieter Schwarz; not a personal biography."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "giovanni-ferrero",
@@ -16249,7 +17004,8 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official Ferrero leadership team lists Giovanni Ferrero as President of Ferrero Group."
       }
-    ]
+    ],
+    "media_mentions": []
   },
   {
     "slug": "abigail-johnson",
@@ -16435,7 +17191,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "ba245b136a3e17bb83f4b78a5c1a547cd9d14cfbc4f16530bc6014ae10faf8df",
       "card_url": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait-320.webp?v=19b1fd83d32c"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "stephen-schwarzman",
@@ -16612,7 +17369,8 @@
       "card_max_dimension": 320,
       "card_for_sha256": "0df2edd4cda529f93f8ecde7095e9c913b34db90f5a411e76e6fe0a3bc35b976",
       "card_url": "https://richlist.pages.dev/assets/library/people/stephen-schwarzman/portrait-320.webp?v=3b7dd81de230"
-    }
+    },
+    "media_mentions": []
   },
   {
     "slug": "german-larrea-mota-velasco-family",
@@ -16750,6 +17508,18 @@
         "evidence_url": "https://southerncoppercorp.com/eng/management%20team/german-larrea-mota-velasco/",
         "reviewed_at": "2026-12-28",
         "notes": "Official source reviewed; it directly covers the named family member(s)/group context noted in the citation, not every family member or all beneficial ownership."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "german-larrea-mota-velasco-family-1",
+        "publisher": "Forbes",
+        "title": "Germán Larrea Mota Velasco & family — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/german-larrea-mota-velasco/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
       }
     ]
   },
@@ -16895,6 +17665,18 @@
         "reviewed_at": "2026-12-28",
         "notes": "Official corporate history names Jacqueline Badger Mars among the family leaders; this is group history, not a person-specific current bio."
       }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "jacqueline-mars-1",
+        "publisher": "Forbes",
+        "title": "Jacqueline Mars — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/jacqueline-mars/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
+      }
     ]
   },
   {
@@ -17038,6 +17820,18 @@
         "evidence_url": "https://www.mars.com/about/history",
         "reviewed_at": "2026-12-28",
         "notes": "Official corporate history names John F. Mars among the family leaders; this is group history, not a person-specific current bio."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "john-mars-1",
+        "publisher": "Forbes",
+        "title": "John Mars — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/john-mars/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
       }
     ]
   },
@@ -17186,6 +17980,18 @@
         "evidence_url": "https://www.buildersvision.com/who-we-are/lukas-walton/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "lukas-walton-1",
+        "publisher": "Forbes",
+        "title": "Lukas Walton — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/lukas-walton/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
       }
     ]
   },
@@ -17371,7 +18177,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "de5bbd657d26600daf055efc42ecc32014c1e193331e3d4ed09cdaee5b763667",
       "card_url": "https://richlist.pages.dev/assets/library/people/andreas-von-bechtolsheim-family/portrait-320.webp?v=e6ca15b3792d"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "andreas-von-bechtolsheim-family-1",
+        "publisher": "Forbes",
+        "title": "Andreas von Bechtolsheim & family — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/andreas-von-bechtolsheim/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
+      }
+    ]
   },
   {
     "slug": "mark-mateschitz",
@@ -17509,6 +18327,18 @@
         "evidence_url": null,
         "reviewed_at": "2026-12-28",
         "notes": "No person-specific official website or Red Bull biography page was located in this review. A company homepage alone is not treated as his official personal website."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "mark-mateschitz-1",
+        "publisher": "Forbes",
+        "title": "Mark Mateschitz — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/mark-mateschitz/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
       }
     ]
   },
@@ -17733,7 +18563,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "33c14b9bfdb410678c6bf00b90a7a3ca6b32a6c78fb9a9ec7fc59885aa7cbf63",
       "card_url": "https://richlist.pages.dev/assets/library/people/thomas-frist-jr-family/portrait-320.webp?v=40c4f5340ef7"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "thomas-frist-jr-family-1",
+        "publisher": "Forbes",
+        "title": "Thomas Frist, Jr. & family — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/thomas-frist-jr/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
+      }
+    ]
   },
   {
     "slug": "eduardo-saverin",
@@ -17922,7 +18764,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "51ce5f23109c0606ea7dfb1c64607c6cee3eb6aa39d42477992dd00a1a8a4652",
       "card_url": "https://richlist.pages.dev/assets/library/people/eduardo-saverin/portrait-320.webp?v=e860bc364cd0"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "eduardo-saverin-1",
+        "publisher": "Forbes",
+        "title": "Eduardo Saverin — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/eduardo-saverin/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
+      }
+    ]
   },
   {
     "slug": "he-xiangjian-family",
@@ -18059,6 +18913,18 @@
         "evidence_url": "https://heprize.org/en/About/Founder",
         "reviewed_at": "2026-12-28",
         "notes": "Foundation founder biography describes He Xiangjian and the origin of Midea; not a biography of every member of the family."
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "he-xiangjian-family-1",
+        "publisher": "Forbes",
+        "title": "He Xiangjian & family — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/he-xiangjian/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
       }
     ]
   },
@@ -18252,7 +19118,19 @@
       "card_max_dimension": 320,
       "card_for_sha256": "af878143cf496d169ba1867c98f10b27ad1332180b70f0324e2d2028b7309041",
       "card_url": "https://richlist.pages.dev/assets/library/people/ma-huateng/portrait-320.webp?v=836cfe8ba979"
-    }
+    },
+    "media_mentions": [
+      {
+        "mention_id": "ma-huateng-1",
+        "publisher": "Forbes",
+        "title": "Ma Huateng — Forbes Real-Time Billionaires profile",
+        "url": "https://www.forbes.com/profile/ma-huateng/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-28",
+        "published_date": "2026-12-27"
+      }
+    ]
   },
   {
     "slug": "sanjeev-agrawal",
@@ -18344,7 +19222,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "govind-goyal",
@@ -18429,7 +19308,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "pradeep-karambelkar",
@@ -18530,7 +19410,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "suresh-singh-bhadoria",
@@ -18622,7 +19503,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "govind-agrawal",
@@ -18713,7 +19595,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "arti-agrawal",
@@ -18804,7 +19687,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "siddharth-sethi",
@@ -18894,7 +19778,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "slug": "tapan-agarwal",
@@ -18979,7 +19864,8 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29"
+    "reviewed_at": "2026-12-29",
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19124,7 +20010,8 @@
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
       }
     ],
-    "compare_eligible": false
+    "compare_eligible": false,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19258,7 +20145,8 @@
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19392,7 +20280,8 @@
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19521,7 +20410,8 @@
         "notes": "An official RP Group biography page was not independently located in this research pass; third-party leadership and interview sources are listed separately."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19655,7 +20545,8 @@
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19791,7 +20682,8 @@
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   },
   {
     "status": "published",
@@ -19924,6 +20816,7 @@
         "notes": "Official Kalyan Jewellers annual report lists T.S. Kalyanaraman as Managing Director; the report does not verify personal wealth."
       }
     ],
-    "compare_eligible": true
+    "compare_eligible": true,
+    "media_mentions": []
   }
 ]
