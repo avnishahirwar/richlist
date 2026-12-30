@@ -364,6 +364,10 @@ assert.ok(ui.includes("buildReportImageModel") && ui.includes("createReportPngBl
 assert.ok(ui.includes("navigator.canShare") && ui.includes("navigator.share") &&
   ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport"),
   "The share action must support native image sharing and a link/download fallback.");
+assert.ok(ui.includes("createLatestReportImage().then") &&
+  ui.includes("const sharePromise=navigator.share") &&
+  ui.includes("imageButton.disabled = true") && ui.includes("shareButton.disabled = true"),
+  "Prebuilding the PNG before enabling Share must preserve browser user activation for the native share sheet.");
 assert.equal(ui.includes("createReportHtml"),false);
 assert.equal(ui.includes("download-report-html"),false);
 assert.equal(ui.includes("richlist-personal-report-card.html"),false);
