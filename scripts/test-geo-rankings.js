@@ -455,10 +455,10 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const homepageRankBindings = [
-  ["world", "World Rank", "profile.rank_global_2026"],
+  ["world", "World Personal Rank", "profile.rank_global_2026"],
   ["india", "India Personal Rank", "profile.rank_india_personal_2026"],
-  ["madhya-pradesh", "MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
+  ["madhya-pradesh", "MP Personal Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["bhopal", "Bhopal Personal Rank", "profile.regional_rankings?.bhopal_2026"]
 ];
 assert.ok(homepageDirectoryRenderer.includes("isIndividualWealthProfile"), "Homepage ranking views must exclude family/group fortunes from personal wealth ranks.");
 assert.ok(homepageDirectoryRenderer.includes("if (!isIndividualWealthProfile(profile))"),
@@ -469,7 +469,7 @@ assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
   "Homepage directory must centralise the four reviewed geographic rank fields.");
 for (const [scope, label, field] of homepageRankBindings) {
   const property = scope === "madhya-pradesh" ? '"madhya-pradesh"' : scope;
-  assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
+  assert.ok(homepageDirectoryRenderer.includes(property + ": profile => isIndividualWealthProfile(profile) ? " + field),
     "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
 assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
@@ -477,19 +477,19 @@ assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
-assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व रैंक" : "World Rank"') &&
+assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank"') &&
   homepageDirectoryRenderer.includes('india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank"') &&
-  homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank"') &&
-  homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"'),
+  homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank"') &&
+  homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"'),
   "Homepage directory must localise all four geographic rank headers.");
 
 
 const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const rankViewOptions = [
-  ["world", "World Wise", "profile.rank_global_2026"],
+  ["world", "World Personal Wealth", "profile.rank_global_2026"],
   ["india", "India Personal Net Worth", "profile.rank_india_personal_2026"],
-  ["madhya-pradesh", "Madhya Pradesh Wise", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["bhopal", "Bhopal Wise", "profile.regional_rankings?.bhopal_2026"]
+  ["madhya-pradesh", "Madhya Pradesh Personal Wealth", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["bhopal", "Bhopal Personal Wealth", "profile.regional_rankings?.bhopal_2026"]
 ];
 assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world"'),
   "World Rank must be the default homepage ranking view.");
