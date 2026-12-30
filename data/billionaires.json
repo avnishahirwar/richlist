@@ -6168,14 +6168,6 @@
         "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
       },
       {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://kiranshaw.blog/home/",
-        "evidence_url": "https://kiranshaw.blog/home/",
-        "reviewed_at": "2026-12-28",
-        "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
-      },
-      {
         "platform": "x",
         "status": "reported",
         "url": "https://x.com/kiranshaw",
@@ -6197,7 +6189,7 @@
         "url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
         "evidence_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
         "reviewed_at": "2026-12-30",
-        "notes": "Biocon's official board profile identifies Kiran Mazumdar-Shaw as Executive Chairperson and records her biotech career."
+        "notes": "Biocon's official board profile identifies Kiran Mazumdar-Shaw as Executive Chairperson and records her biotechnology career."
       }
     ],
     "media_mentions": [
@@ -6692,14 +6684,6 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "The actual Google Search Knowledge Panel was not directly inspectable in this research environment. Standard search results do not prove that a panel exists. Manual Google Search result inspection is required before changing this status."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://shaktipumps.com/cmd/",
-        "evidence_url": "https://shaktipumps.com/cmd/",
-        "reviewed_at": "2026-12-28",
-        "notes": "Official company biography names Dinesh Patidar and confirms his company role."
       },
       {
         "platform": "linkedin",
@@ -7753,18 +7737,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://www.thesagar.in/about-sagar-group",
-        "evidence_url": "https://www.thesagar.in/about-sagar-group",
-        "reviewed_at": "2026-12-28",
-        "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
         "url": "https://www.thesagar.in/our-team",
         "evidence_url": "https://www.thesagar.in/our-team",
         "reviewed_at": "2026-12-30",
-        "notes": "Sagar Group's official team page identifies Sudhir Kumar Agrawal as Founder and Chairman; this supports role and company association, not independently audited personal wealth."
+        "notes": "Sagar Group's official team page identifies Sudhir Kumar Agrawal as Founder and Chairman."
       }
     ],
     "media_mentions": [
@@ -21732,18 +21708,10 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://thesage.co.in/about-us/",
-        "evidence_url": "https://thesage.co.in/about-us/",
-        "reviewed_at": "2026-12-29",
-        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
         "url": "https://thesage.co.in/core-member",
         "evidence_url": "https://thesage.co.in/core-member",
         "reviewed_at": "2026-12-30",
-        "notes": "The SAGE Group's official leadership page identifies Er. Sanjeev Agrawal as Founder Chairman and Managing Director; this supports role and institutional association, not personal wealth."
+        "notes": "The SAGE Group's official leadership page identifies Er. Sanjeev Agrawal as Founder Chairman and Managing Director."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -21960,28 +21928,20 @@
         "notes": "No identity-matched public source was verified during this research pass."
       },
       {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://pradeepkarambelkar.com/index.php/about-us/",
-        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
-        "reviewed_at": "2026-12-29",
-        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://ylc.aima.in/mentors/pradeep-k.php",
-        "evidence_url": "https://ylc.aima.in/mentors/pradeep-k.php",
-        "reviewed_at": "2026-12-30",
-        "notes": "AIMA's Young Leaders Council mentor profile provides a public professional biography and education details; it is not a wealth source."
-      },
-      {
         "platform": "linkedin",
         "status": "reported",
         "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
         "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
         "reviewed_at": "2026-12-30",
         "notes": "A LinkedIn result matched Pradeep Karambelkar in Bhopal and his public professional/business development roles. The platform badge was not checked; status remains reported."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's official personal website provides a public professional biography."
       }
     ],
     "reviewed_at": "2026-12-29",
