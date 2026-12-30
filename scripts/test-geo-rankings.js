@@ -157,6 +157,8 @@ assert.equal(vinod.currency, "INR");
 assert.equal(vinod.wealth_estimate_unit, "crore");
 assert.equal(vinod.wealth_estimate_value, 10200);
 assert.equal(vinod.regional_rankings.madhya_pradesh_2026, 1);
+assert.equal(vinod.rank_madhya_pradesh_personal_2026, null,
+  "Vinod Kumar Agarwal's estimate may include family/group-linked interests, so it is not a personal-only MP rank.");
 
 const dilip = published.find(profile => profile.slug === "dilip-suryavanshi");
 assert.equal(dilip.regional_rankings.bhopal_2026, 1);
@@ -169,10 +171,17 @@ assert.equal(sudhirAgarwal.regional_rankings.bhopal_2026, 6);
 assert.equal(sudhirAgarwal.estimated_net_worth, null, "Do not infer individual wealth from family or company holdings.");
 assert.equal(sudhirAgarwal.date_of_birth, "1967-07-20");
 assert.equal(sudhirAgarwal.date_of_birth_source.publisher, "D.B. Corp Ltd.");
-for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"]) {
+for (const path of ["madhya-pradesh-top-100.html","hi/madhya-pradesh-top-100.html"]) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
-  assert.ok(html.includes('data-age="59" data-age-band="50-59"'), path + " must show the officially disclosed age.");
-  assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
+  assert.doesNotMatch(html, /href="\.\/vinod-kumar-agarwal(?:\.html)?"/,
+    path + " must not rank a family/group-linked estimate as personal wealth.");
+  assert.doesNotMatch(html, /href="\.\/sudhir-agarwal(?:\.html)?"/,
+    path + " must not assign a personal wealth rank when no individual estimate is published.");
+}
+for (const path of ["bhopal-top-100.html","hi/bhopal-top-100.html"]) {
+  const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  assert.doesNotMatch(html, /href="\.\/sudhir-agarwal(?:\.html)?"/,
+    path + " must not rank an individual without a published personal wealth estimate.");
 }
 assert.equal(sudhirAgarwal.compare_eligible, false);
 
