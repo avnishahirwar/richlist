@@ -1284,6 +1284,112 @@
     "bhopal_personal_rank_as_of": {
       "type": "string",
       "description": "Methodology and valuation date for the source-reviewed personal-wealth rank."
+    },
+    "social_reference_sources": {
+      "type": "array",
+      "description": "Per-account social-media attribution records. Separate from the mandatory five-category public_reference_sources register. Include one item for each account link with platform, identity evidence, review date and status. Only verified and reported accounts may be rendered as links.",
+      "items": {
+        "type": "object",
+        "required": [
+          "platform",
+          "status"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "enum": [
+              "linkedin",
+              "facebook",
+              "instagram",
+              "x",
+              "twitter",
+              "youtube"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "reported",
+              "not_found",
+              "not_verified",
+              "research_pending"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "reviewed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 1200
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "verified",
+                    "reported"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "url",
+                "evidence_url",
+                "reviewed_at"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "research_pending"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "url": {
+                  "type": "null"
+                },
+                "reviewed_at": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
     }
   }
 }
