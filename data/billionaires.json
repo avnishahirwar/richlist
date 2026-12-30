@@ -6437,6 +6437,14 @@
         "evidence_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
         "reviewed_at": "2026-12-30",
         "notes": "Biocon's official board profile identifies Kiran Mazumdar-Shaw as Executive Chairperson and records her biotechnology career."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://kiranshaw.blog/home/",
+        "evidence_url": "https://kiranshaw.blog/home/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
       }
     ],
     "media_mentions": [
@@ -6538,6 +6546,12 @@
         "date": "2024",
         "description": "Agarwal Coal Corporation's CMD profile states that Vinod Agarwal received a Lifetime Achievement Award at the India Coal Conference 2024.",
         "source_url": "https://www.agarwalcoal.com/cmd-corner"
+      },
+      {
+        "title": "Received the Lifetime Achievement Award at India Coal Conference",
+        "date": "2024",
+        "description": "Agarwal Coal Corporation's official leadership profile states that Vinod Agarwal received a Lifetime Achievement Award at the India Coal Conference 2024.",
+        "source_url": "https://www.agarwalcoal.com/cmd-corner"
       }
     ],
     "social_profiles": [
@@ -6596,6 +6610,13 @@
         "title": "CMD Corner — Vinod K. Agarwal and public achievements",
         "publisher": "Agarwal Coal Corporation",
         "url": "https://www.agarwalcoal.com/cmd-corner",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -6741,7 +6762,14 @@
         "source_url": "https://www.ujaas.com/board-of-directors/"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Ujaas Energy",
+        "date": "1998",
+        "description": "Ujaas Energy's official board biography records Anurag Mundhra joining the company in 1998 and describes his finance and corporate-finance leadership.",
+        "source_url": "https://www.ujaas.com/board-of-directors/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -6982,6 +7010,14 @@
         "evidence_url": "https://shaktipumps.com/our-chairman/",
         "reviewed_at": "2026-12-30",
         "notes": "Shakti Pumps' official chairman page identifies Dinesh Patidar as Chairman cum Whole-Time Director and gives his professional biography."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://shaktipumps.com/cmd/",
+        "evidence_url": "https://shaktipumps.com/cmd/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official company biography names Dinesh Patidar and confirms his company role."
       }
     ],
     "date_of_birth_status": "verified",
@@ -8000,6 +8036,12 @@
         "date": "1983",
         "description": "Sagar Group's official company history states that the group came into existence in 1983 under the leadership of its founder and chairman, Sudhir Kumar Agrawal.",
         "source_url": "https://www.thesagar.in/about-sagar-group"
+      },
+      {
+        "title": "Expanded Sagar Group across healthcare, industry, education and real estate",
+        "date": "Group development timeline",
+        "description": "The Group's official history describes operations across healthcare, textile and food-processing industries, education and real estate; this is a group milestone and not a personal wealth valuation.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
       }
     ],
     "social_profiles": [],
@@ -8072,6 +8114,14 @@
         "evidence_url": "https://www.thesagar.in/our-team",
         "reviewed_at": "2026-12-30",
         "notes": "Sagar Group's official team page identifies Sudhir Kumar Agrawal as Founder and Chairman."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.thesagar.in/about-sagar-group",
+        "evidence_url": "https://www.thesagar.in/about-sagar-group",
+        "reviewed_at": "2026-12-28",
+        "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
       }
     ],
     "media_mentions": [
@@ -8445,6 +8495,12 @@
         "url": "https://x.com/MichaelDell",
         "official": false,
         "evidence_url": "https://linktr.ee/michaeldell"
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook — reported account",
+        "url": "https://www.facebook.com/michaeldell",
+        "official": false
       }
     ],
     "source_of_wealth": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer.",
@@ -8605,6 +8661,14 @@
         "evidence_url": "https://linktr.ee/michaeldell",
         "reviewed_at": "2026-12-30",
         "notes": "The person's Linktree page titled @michaeldell directly links this platform URL; Linktree identifies the account as a technology executive and links Dell.com and his public professional channels. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
+      },
+      {
+        "platform": "facebook",
+        "status": "reported",
+        "url": "https://www.facebook.com/michaeldell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
       }
     ],
     "image": {
@@ -10705,6 +10769,24 @@
         "platform_verified": true,
         "verification_checked_at": "2026-12-30",
         "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "x",
+        "label": "X — verified account",
+        "url": "https://x.com/BillGates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "youtube",
+        "label": "YouTube — verified channel",
+        "url": "https://www.youtube.com/@BillGates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw"
       }
     ],
     "source_of_wealth": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation.",
@@ -10808,6 +10890,12 @@
         "published_date": "2026-03-05",
         "accessed_date": "2026-12-30",
         "source_type": "third_party_wealth_estimate"
+      },
+      {
+        "publisher": "YouTube",
+        "title": "YouTube — verified channel — official verified account listing",
+        "url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw",
+        "source_type": "official_verified_social_reference"
       }
     ],
     "regional_rankings": {},
@@ -16739,6 +16827,19 @@
         "publisher": "Government of India, Padma Awards",
         "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/202615.pdf#page=1",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/udaykotak",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -22316,6 +22417,12 @@
         "url": "https://thesage.co.in/core-member",
         "source_type": "official_biography",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -22384,6 +22491,14 @@
         "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
         "reviewed_at": "2026-12-30",
         "notes": "A public LinkedIn search result matched the individual's name and the profile's stated employer, role or professional location. The search result matches Bhopal, SAGE Group and his university/hospital leadership roles. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://thesage.co.in/about-us/",
+        "evidence_url": "https://thesage.co.in/about-us/",
+        "reviewed_at": "2026-12-29",
+        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22422,6 +22537,25 @@
         "date": "2023",
         "description": "The SAGE Group's official leadership timeline records the launch of Apollo SAGE Hospitals in Bhopal in 2023.",
         "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Spearheaded SAGE University Bhopal's establishment",
+        "date": "2017",
+        "description": "The SAGE Group's leadership timeline attributes the establishment of SAGE University Bhopal to its institution-building timeline led by Dr. Sanjeev Agrawal.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Expanded the SAGE education footprint to Indore",
+        "date": "2020",
+        "description": "The SAGE Group timeline records the Indore campus expansion, adding AI, computing, design and business incubation centres.",
+        "source_url": "https://thesage.co.in/core-member"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Institution listed on public professional profile; qualification and study dates not stated",
+        "institution": "Maulana Azad National Institute of Technology (MANIT), Bhopal",
+        "source_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
       }
     ]
   },
@@ -22544,8 +22678,21 @@
         "date": "2018",
         "description": "The published founder interview records the introduction of Big Boss Spices in 2018 as an expansion of the BVPPL product range.",
         "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Started BVPPL's local FMCG business with Bhaskar Salt",
+        "date": "2006",
+        "description": "A first-person interview on the company's official brand website describes the BVPPL journey as beginning in 2006 with the launch of Bhaskar Salt; the About Us page separately describes an earlier one-person operating history from 1969, so the dates refer to different stages rather than a single incorporation claim.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Expanded BVPPL into detergent and spice product categories",
+        "date": "2008 and 2018",
+        "description": "The company-published founder interview records expansion into detergents in 2008 and launch of Big Boss Spices in 2018. This describes business development, not personal wealth.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
       }
-    ]
+    ],
+    "education": []
   },
   {
     "slug": "pradeep-karambelkar",
@@ -22688,7 +22835,9 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "education": [],
+    "achievements": []
   },
   {
     "slug": "suresh-singh-bhadoria",
@@ -22791,7 +22940,9 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "education": [],
+    "achievements": []
   },
   {
     "slug": "govind-agrawal",
@@ -22893,7 +23044,9 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "education": [],
+    "achievements": []
   },
   {
     "slug": "arti-agrawal",
@@ -23004,7 +23157,9 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "education": [],
+    "achievements": []
   },
   {
     "slug": "siddharth-sethi",
@@ -23131,7 +23286,9 @@
       "publisher": "InfoBeans Technologies Limited",
       "url": "https://infobeans.ai/wp-content/uploads/2026/07/Infobeans-AR26.pdf",
       "accessed_date": "2026-12-30"
-    }
+    },
+    "education": [],
+    "achievements": []
   },
   {
     "slug": "tapan-agarwal",
@@ -23288,7 +23445,9 @@
           }
         ]
       }
-    ]
+    ],
+    "education": [],
+    "achievements": []
   },
   {
     "status": "published",
@@ -23481,7 +23640,8 @@
           }
         ]
       }
-    ]
+    ],
+    "education": []
   },
   {
     "status": "published",
@@ -23615,6 +23775,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Yusuff Ali — honorary academic awards documented by LuLu Group",
+        "publisher": "LuLu Group / Yusuff Ali official website",
+        "url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -23703,6 +23869,20 @@
           }
         ]
       }
+    ],
+    "education": [
+      {
+        "qualification": "Doctor of Letters (D.Litt.), honorary degree",
+        "institution": "Aligarh Muslim University",
+        "year": "2014",
+        "source_url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony"
+      },
+      {
+        "qualification": "Honorary doctorate",
+        "institution": "Middlesex University",
+        "year": "2018",
+        "source_url": "https://www.luluretail.com/media/news/lulu-group-chairman-and-managing-director-yusuff-ali-ma-receives-honorary-doctorate-from-sheikh-nahyan-bin-mubarak-al-nahyan-at-middlesex-university"
+      }
     ]
   },
   {
@@ -23752,7 +23932,15 @@
         "Jewellery retail portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/drjoyalukkas",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/drjoyalukkas"
+      }
+    ],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
@@ -23848,6 +24036,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported profile — reported identity-matched profile; badge not checked",
+        "url": "https://in.linkedin.com/in/drjoyalukkas",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Joy Alukkas portrait — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -23935,6 +24135,19 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Formal education not completed; joined the family business before completing college",
+        "institution": "Not stated",
+        "source_url": "https://www.joyalukkas.in/about-us-board-members"
+      },
+      {
+        "qualification": "Doctor of Literature (D.Litt.), honorary degree",
+        "institution": "Chitkara University",
+        "year": "2025",
+        "source_url": "https://www.prnewswire.com/in/news-releases/chitkara-university-confers-honorary-doctorate-on-joy-alukkas-for-entrepreneurial-excellence-302416935.html"
       }
     ]
   },
@@ -24127,7 +24340,8 @@
           }
         ]
       }
-    ]
+    ],
+    "education": []
   },
   {
     "status": "published",
@@ -24312,7 +24526,8 @@
           }
         ]
       }
-    ]
+    ],
+    "education": []
   },
   {
     "status": "published",
@@ -24561,7 +24776,8 @@
           }
         ]
       }
-    ]
+    ],
+    "education": []
   },
   {
     "status": "published",
@@ -24745,7 +24961,8 @@
           }
         ]
       }
-    ]
+    ],
+    "education": []
   },
   {
     "slug": "satyanarayan-nuwal",
@@ -24779,6 +24996,18 @@
         "institution": "School not identified in the Government of India citation",
         "year": "1967",
         "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      },
+      {
+        "qualification": "Matriculation completed",
+        "institution": "Institution not named in the Government of India Padma Awards citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf"
+      },
+      {
+        "qualification": "Matriculation completed in 1967",
+        "institution": "School not identified in the Government of India Padma Shri citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
       }
     ],
     "achievements": [
@@ -24798,6 +25027,12 @@
         "title": "Conferred the Padma Shri",
         "date": "2026",
         "description": "The Government of India’s Padma Shri citation recognises Satyanarayan Nandlal Nuwal for his contribution to trade and industry.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      },
+      {
+        "title": "Established the Solar Group's first explosives manufacturing unit",
+        "date": "1995",
+        "description": "The Government of India Padma Shri citation records that he established the Solar Group's first explosives manufacturing unit in 1995.",
         "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
       }
     ],
@@ -24829,6 +25064,18 @@
         "publisher": "Government of India, Padma Awards",
         "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Padma Shri 2026 citation — Satyanarayan Nuwal biography",
+        "publisher": "Government of India, Padma Awards",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported profile — reported identity-matched profile; badge not checked",
+        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -24908,6 +25155,15 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Satyanarayan Nuwal at source rank #25. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
+    ],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426"
+      }
     ]
   },
   {
@@ -24936,7 +25192,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Commerce (B.Com.)",
+        "institution": "Chinai College of Commerce, Mumbai",
+        "source_url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Rare Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.1 billion",
@@ -24959,6 +25221,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Rekha Jhunjhunwala — company director appointment filing and education disclosure",
+        "publisher": "Rare Equity Private Limited",
+        "url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -25039,7 +25307,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Rekha Jhunjhunwala at source rank #26. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vivek-chaand-sehgal",
@@ -25170,7 +25439,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vivek Chaand Sehgal at source rank #27. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "hasmukh-chudgar",
@@ -25301,7 +25571,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Hasmukh Chudgar at source rank #29. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "shiv-kishan-agarwal-manohar-lal-madhusudan-agarwal",
@@ -25424,7 +25695,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Shiv Kishan Agarwal, Manohar Lal & Madhusudan Agarwal at source rank #30. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vijay-chauhan",
@@ -25555,7 +25827,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vijay Chauhan at source rank #31. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "nithin-nikhil-kamath",
@@ -25678,7 +25951,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Nithin & Nikhil Kamath at source rank #33. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "ramesh-rajeev-juneja",
@@ -25801,7 +26075,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Ramesh & Rajeev Juneja at source rank #34. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "venu-srinivasan",
@@ -25840,6 +26115,32 @@
         "institution": "Purdue University, USA",
         "year": "1977",
         "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-in-science-by-university-of-warwick-united-kingdom"
+      },
+      {
+        "qualification": "Engineering degree (discipline not specified in the cited company biography)",
+        "institution": "University of Madras",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Purdue University, USA",
+        "year": "1977",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      },
+      {
+        "qualification": "Master's degree in Management (MBA)",
+        "institution": "Purdue University, USA",
+        "source_url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan"
+      },
+      {
+        "qualification": "Engineering degree",
+        "institution": "Institution not specified in the official TVS biography",
+        "source_url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Purdue University, USA",
+        "source_url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan"
       }
     ],
     "achievements": [
@@ -25853,6 +26154,18 @@
         "title": "Received the CII President’s Award for Lifetime Achievement",
         "date": "2026-05-11",
         "description": "The Confederation of Indian Industry records that Union Minister Ashwini Vaishnaw presented Venu Srinivasan with the CII President’s Award for Lifetime Achievement at the 2026 CII Annual Business Summit.",
+        "source_url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D"
+      },
+      {
+        "title": "Honorary Doctorate of Management from Purdue University",
+        "date": "2014",
+        "description": "Purdue University conferred an honorary Doctorate of Management in recognition of his contributions to management.",
+        "source_url": "https://www.tvsmotor.com/media/press-release/purdue-university-usa-honours-mr-venu-srinivasan"
+      },
+      {
+        "title": "Received the CII President's Award for Lifetime Achievement",
+        "date": "2026-05-11",
+        "description": "The Confederation of Indian Industry recorded that the Government of India conferred the CII President's Award for Lifetime Achievement on Venu Srinivasan, Chairman Emeritus of TVS Motor Company.",
         "source_url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D"
       }
     ],
@@ -25899,6 +26212,28 @@
         "url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D",
         "published_date": "2026-05-11",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Venu Srinivasan — education and Purdue alumni details",
+        "publisher": "TVS Motor Company",
+        "url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "TVS Motor Company",
+        "title": "Venu Srinivasan — official board biography",
+        "url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Venu Srinivasan TVS Motor Chairman — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -26016,7 +26351,8 @@
         "Venu Srinivasan RICHLIST profile",
         "Automotive portrait"
       ]
-    }
+    },
+    "social_profiles": []
   },
   {
     "slug": "adi-nadir-godrej",
@@ -26139,7 +26475,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Adi & Nadir Godrej at source rank #36. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "harsh-mariwala-family",
@@ -26267,7 +26604,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Harsh Mariwala & Family at source rank #37. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "girdhari-lal-bawri-banwari-lal-bawri-rajendra-agarwal",
@@ -26390,7 +26728,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Girdhari Lal Bawri, Banwari Lal Bawri & Rajendra Agarwal at source rank #38. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "mangal-prabhat-lodha",
@@ -26521,7 +26860,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Mangal Prabhat Lodha at source rank #39. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "murugappa-family",
@@ -26644,7 +26984,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Murugappa Family at source rank #40. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "kailashchandra-nuwal",
@@ -26775,7 +27116,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Kailashchandra Nuwal at source rank #42. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "burman-family",
@@ -26898,7 +27240,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Burman Family at source rank #43. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "renuka-jagtiani",
@@ -27029,7 +27372,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Renuka Jagtiani at source rank #44. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "balkrishan-goenka",
@@ -27160,7 +27504,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Balkrishan Goenka at source rank #45. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "sridhar-vembu-siblings",
@@ -27288,7 +27633,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Sridhar Vembu & Siblings at source rank #46. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "chandru-raheja",
@@ -27419,7 +27765,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Chandru Raheja at source rank #48. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "singh-family",
@@ -27542,7 +27889,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Singh Family at source rank #49. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "benu-gopal-bangur",
@@ -27673,7 +28021,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Benu Gopal Bangur at source rank #50. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "dani-family",
@@ -27796,7 +28145,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Dani Family at source rank #53. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "pawan-munjal-family",
@@ -27924,7 +28274,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Pawan Munjal & Family at source rank #54. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "doshi-siblings",
@@ -28047,7 +28398,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Doshi Siblings at source rank #55. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "kuldip-singh-gurbachan-singh-dhingra",
@@ -28170,7 +28522,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Kuldip Singh & Gurbachan Singh Dhingra at source rank #56. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vikas-oberoi",
@@ -28301,7 +28654,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vikas Oberoi at source rank #57. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "baba-kalyani",
@@ -28432,7 +28786,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Baba Kalyani at source rank #58. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "b-partha-saradhi-reddy",
@@ -28460,7 +28815,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Master of Science (M.Sc.) in Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Synthetic Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Hetero Labs, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.95 billion",
@@ -28483,6 +28849,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. B. Partha Saradhi Reddy — official leadership and education biography",
+        "publisher": "Hetero Group",
+        "url": "https://www.hetero.com/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28563,7 +28935,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes B. Partha Saradhi Reddy at source rank #59. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "abhay-firodia",
@@ -28694,7 +29067,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Abhay Firodia at source rank #60. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vinod-anil-rai-gupta",
@@ -28817,7 +29191,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vinod & Anil Rai Gupta at source rank #61. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "nusli-wadia",
@@ -28954,7 +29329,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Nusli Wadia at source rank #62. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "gupta-family",
@@ -29077,7 +29453,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Gupta Family at source rank #63. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "ajay-piramal",
@@ -29105,7 +29482,26 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (Honours)",
+        "institution": "University of Bombay",
+        "year": "1975",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Master in Management Studies (MMS)",
+        "institution": "Jamnalal Bajaj Institute of Management Studies, University of Bombay",
+        "year": "1977",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Advanced Management Programme",
+        "institution": "Harvard Business School",
+        "year": "1992",
+        "source_url": "https://piramalfoundation.org/people"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Piramal Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.4 billion",
@@ -29128,6 +29524,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Ajay Piramal — official biography and education",
+        "publisher": "Piramal Foundation",
+        "url": "https://piramalfoundation.org/people",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29208,7 +29610,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Ajay Piramal at source rank #64. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "yusuf-hamied",
@@ -29236,7 +29639,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Graduated with honours (degree title not specified in the cited fellowship biography)",
+        "institution": "University of Cambridge",
+        "year": "1957",
+        "source_url": "https://royalsociety.org/people/yusuf-hamied-14095/"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Organic Chemistry",
+        "institution": "University of Cambridge, Christ's College",
+        "year": "1960",
+        "source_url": "https://www.christs.cam.ac.uk/college/people/fellows/dr-yusuf-hamied"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Cipla, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.36 billion",
@@ -29259,6 +29675,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Yusuf Hamied — Royal Society and Christ's College academic biography",
+        "publisher": "Royal Society / Christ's College, University of Cambridge",
+        "url": "https://www.royalsociety.org/people/yusuf-hamied-14095/",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29339,7 +29761,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Yusuf Hamied at source rank #65. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "nirmal-minda",
@@ -29367,7 +29790,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (B.Sc.)",
+        "institution": "Institution not stated in the company's director qualification disclosure",
+        "source_url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Uno Minda, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.3 billion",
@@ -29390,6 +29819,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Nirmal Kumar Minda — AGM notice and director qualification disclosure",
+        "publisher": "UNO Minda Limited",
+        "url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29470,7 +29905,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Nirmal Minda at source rank #67. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "irfan-razack-siblings",
@@ -29598,7 +30034,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Irfan Razack & Siblings at source rank #68. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "mahendra-choksi",
@@ -29729,7 +30166,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Mahendra Choksi at source rank #70. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "ranjan-pai",
@@ -29757,7 +30195,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Medical graduate",
+        "institution": "Kasturba Medical College, Manipal",
+        "source_url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Manipal Health Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.07 billion",
@@ -29780,6 +30224,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Ranjan Pai — official leadership biography",
+        "publisher": "Manipal Academy of Higher Education",
+        "url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29860,7 +30310,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Ranjan Pai at source rank #72. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vivek-jain",
@@ -29991,7 +30442,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vivek Jain at source rank #73. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "karsanbhai-patel",
@@ -30122,7 +30574,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Karsanbhai Patel at source rank #74. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "p-v-ramprasad-reddy",
@@ -30253,7 +30706,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes P.V. Ramprasad Reddy at source rank #76. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "prathap-reddy",
@@ -30281,7 +30735,23 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree (field not specified in the cited oral history)",
+        "institution": "Madras Christian College",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Doctor of Medicine (MD)",
+        "institution": "Stanley Medical College, Chennai",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Cardiology fellowship training",
+        "institution": "Massachusetts General Hospital, Boston",
+        "source_url": "https://www.apolloclinic.com/our-chairmans-profile"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Apollo Hospitals Enterprise, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.98 billion",
@@ -30304,6 +30774,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Prathap C. Reddy — academic background and medical training",
+        "publisher": "Harvard Business School Baker Library / Apollo Clinic",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -30384,7 +30860,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Prathap Reddy at source rank #77. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "sanjiv-goenka",
@@ -30412,7 +30889,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Completed education; the cited institutional profile does not specify the degree title",
+        "institution": "St. Xavier's College, Kolkata",
+        "source_url": "https://sxuk.edu.in/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with RP-Sanjiv Goenka Group, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.7 billion",
@@ -30435,6 +30918,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Sanjiv Goenka — institutional biography",
+        "publisher": "St. Xavier's University, Kolkata",
+        "url": "https://sxuk.edu.in/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -30515,7 +31004,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Sanjiv Goenka at source rank #80. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "anand-mahindra",
@@ -30543,7 +31033,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts, magna cum laude",
+        "institution": "Harvard College",
+        "year": "1977",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Harvard Business School",
+        "year": "1981",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Mahindra & Mahindra, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.65 billion",
@@ -30567,6 +31070,29 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/anandmahindra",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.mahindra.com/annual-report-FY2026/512/",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/events/brands-on-2018",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Anand Mahindra portrait — CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -30684,7 +31210,16 @@
         "Anand Mahindra RICHLIST profile",
         "Diversified portrait"
       ]
-    }
+    },
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/anandmahindra",
+        "official": false,
+        "evidence_url": "https://x.com/anandmahindra"
+      }
+    ]
   },
   {
     "slug": "harish-ahuja",
@@ -30815,7 +31350,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Harish Ahuja at source rank #82. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "vakil-family",
@@ -30938,7 +31474,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Vakil Family at source rank #84. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "anurang-jain-family",
@@ -31066,7 +31603,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anurang Jain & Family at source rank #85. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "g-m-rao",
@@ -31197,7 +31735,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes G.M.Rao at source rank #86. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "alpana-dangi",
@@ -31328,7 +31867,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Alpana Dangi at source rank #88. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "shyam-hari-bhartia",
@@ -31451,7 +31991,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Shyam & Hari Bhartia at source rank #91. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "glenn-saldanha",
@@ -31479,7 +32020,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Pharmacy",
+        "institution": "University of Mumbai",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Leonard N. Stern School of Business, New York University",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Glenmark Pharmaceuticals, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.3 billion",
@@ -31502,6 +32054,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Glenn Saldanha — official board biography and education",
+        "publisher": "Glenmark Pharmaceuticals",
+        "url": "https://glenmarkpharma.com/board-of-directors/",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -31582,7 +32140,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Glenn Saldanha at source rank #92. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "lachhman-das-mittal",
@@ -31713,7 +32272,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Lachhman Das Mittal at source rank #93. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "rajan-raheja",
@@ -31844,7 +32404,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Rajan Raheja at source rank #95. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "amalgamations-family",
@@ -31967,7 +32528,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Amalgamations Family at source rank #96. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "p-p-reddy-p-v-krishna-reddy",
@@ -32090,7 +32652,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes P.P. Reddy & P.V. Krishna Reddy at source rank #97. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "satish-mehta",
@@ -32221,7 +32784,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Satish Mehta at source rank #98. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "k-p-ramasamy-family",
@@ -32349,7 +32913,8 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes K.P. Ramasamy & Family at source rank #99. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
-    ]
+    ],
+    "social_profiles": []
   },
   {
     "slug": "mahima-datla",
@@ -32480,6 +33045,7 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Mahima Datla at source rank #100. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": []
   }
 ]
