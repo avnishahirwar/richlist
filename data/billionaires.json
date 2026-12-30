@@ -22214,6 +22214,13 @@
         "publisher": "Agarwal Coal Corporation",
         "url": "https://www.agarwalcoal.com/about-leadership",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Hurun India Under-35 List 2026: Mr. Tapan Agarwal Among India's Top Young Entrepreneurs",
+        "publisher": "Agarwal Coal Corporation",
+        "url": "https://www.agarwalcoal.com/news",
+        "published_date": "2026-10-19",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -22278,6 +22285,44 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "tapan-agarwal-hurun-under35-2026",
+        "publisher": "Agarwal Coal Corporation",
+        "title": "Hurun India Under-35 List 2026: Mr. Tapan Agarwal Among India's Top Young Entrepreneurs",
+        "url": "https://www.agarwalcoal.com/news",
+        "published_date": "2026-10-19",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "summary": "The company's published announcement reports Tapan Agarwal's inclusion in the Avendus Wealth–Hurun India Under-35 List 2026 at age 31. It does not disclose an individually attributable net-worth estimate."
+      }
+    ],
+    "reported_age": 31,
+    "reported_age_as_of": "2026-10-19",
+    "reported_age_source": {
+      "title": "Hurun India Under-35 List 2026: Mr. Tapan Agarwal Among India's Top Young Entrepreneurs",
+      "publisher": "Agarwal Coal Corporation",
+      "url": "https://www.agarwalcoal.com/news",
+      "accessed_date": "2026-12-30"
+    },
+    "date_of_birth_status": "age_reported_only",
+    "historical_events": [
+      {
+        "date": "2026-10-19",
+        "title": "Named in Hurun India Under-35 List 2026",
+        "description": "Agarwal Coal Corporation reported that Tapan Agarwal, aged 31 at the time of publication, was included in the Avendus Wealth–Hurun India Under-35 List 2026 in the Next-Gen category. The company described him as President (Corporate) of Agarwal Coal Corporation and CEO of Emerald Developers. This is a recognition and age report, not a personal wealth valuation.",
+        "category": "public_record",
+        "evidence_status": "reported",
+        "sources": [
+          {
+            "title": "Hurun India Under-35 List 2026: Mr. Tapan Agarwal Among India's Top Young Entrepreneurs",
+            "publisher": "Agarwal Coal Corporation",
+            "url": "https://www.agarwalcoal.com/news",
+            "published_date": "2026-10-19",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
