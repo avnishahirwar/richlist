@@ -39,6 +39,18 @@ assert.equal(timeline.savingsMonthsForGap,37.5);
 assert.equal(timeline.requiredMonthlySavings.oneYear,6.25);
 assert.equal(timeline.requiredMonthlySavings.fiveYears,1.25);
 assert.equal(timeline.requiredMonthlySavings.tenYears,0.625);
+const salaryOnlyTimeline = financialTimeline({target:100,current:25,monthlySalary:5,monthlySavings:null});
+assert.equal(salaryOnlyTimeline.grossMonthsForGap,15);
+assert.equal(salaryOnlyTimeline.savingsMonthsForGap,null);
+assert.equal(salaryOnlyTimeline.savingsRatePercent,null);
+const savingsOnlyTimeline = financialTimeline({target:100,current:25,monthlySalary:null,monthlySavings:2});
+assert.equal(savingsOnlyTimeline.grossMonthsFromZero,null);
+assert.equal(savingsOnlyTimeline.savingsMonthsForGap,37.5);
+assert.equal(savingsOnlyTimeline.savingsRatePercent,null);
+const noMonthlyInputsTimeline = financialTimeline({target:100,current:25,monthlySalary:null,monthlySavings:null});
+assert.equal(noMonthlyInputsTimeline.gap,75);
+assert.equal(noMonthlyInputsTimeline.requiredMonthlySavings.oneYear,6.25);
+assert.equal(noMonthlyInputsTimeline.savingsMonthsForGap,null);
 assert.deepEqual(durationBreakdown(12),{days:366,months:12,years:1});
 assert.equal(financialTimeline({target:10,current:10,monthlySalary:0,monthlySavings:0}).savingsMonthsForGap,0);
 
@@ -100,6 +112,13 @@ assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
 
 assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.includes("savingsRatePercent"),
   "The report must include pie charts, a comparison table and a savings-rate percentage.");
+assert.ok(ui.includes("function createInputTable") && ui.includes("report.inputTableHtml"),
+  "Personal inputs must be shown in a table and included in the exported HTML report.");
+assert.ok(ui.includes("const headers=[copy.particular,...comparisons.map(item=>item.name)]"),
+  "The comparison report must use an EMI-style particulars-by-profile table.");
+assert.ok(ui.includes('salaryRaw === "" ? null : numberValue(salaryRaw)') &&
+  ui.includes('savingsRaw === "" ? null : numberValue(savingsRaw)'),
+  "Monthly salary and savings must be independently optional.");
 assert.ok(ui.includes("copy.grossTime") && ui.includes("copy.grossGapTime") && ui.includes("copy.savingsTime"),
   "The report must distinguish total salary time, salary time for the remaining gap and savings time.");
 assert.ok(ui.includes("copy.saveOneYear") && ui.includes("copy.saveFiveYears") && ui.includes("copy.saveTenYears"),
@@ -126,7 +145,10 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
-  assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
+  const salaryInput = html.match(/<input\\b[^>]*id="monthly-salary"[^>]*>/);
+  const savingsInput = html.match(/<input\\b[^>]*id="monthly-savings"[^>]*>/);
+  assert.ok(salaryInput && !/\\brequired\\b/.test(salaryInput[0]), path + " monthly salary must be optional.");
+  assert.ok(savingsInput && !/\\brequired\\b/.test(savingsInput[0]), path + " monthly savings must be optional.");
 }
 
 console.log("RICHLIST comparison directory and chart tests passed.");
