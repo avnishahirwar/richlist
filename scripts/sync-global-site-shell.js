@@ -167,7 +167,7 @@ function createFooter(root, relativePath, hindi) {
 }
 
 function removeShellElement(html, tagName, className) {
-  const matcher = new RegExp("<" + tagName + "\\b[^>]*>[\\\\s\\\\S]*?<\\/" + tagName + ">", "gi");
+  const matcher = new RegExp("<" + tagName + "\\b[^>]*>[\\s\\S]*?<\\/" + tagName + ">", "gi");
   return html.replace(matcher, element => {
     const classMatch = element.match(/\bclass=["']([^"']*)["']/i);
     return classMatch && classMatch[1].split(/\s+/).includes(className) ? "" : element;
