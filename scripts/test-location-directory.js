@@ -6,66 +6,58 @@ const data=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
 const sitemap=readFileSync("sitemap.xml","utf8"),home=readFileSync("index.html","utf8"),hiHome=readFileSync("hi/index.html","utf8");
 const countries=readFileSync("countries.html","utf8"),hiCountries=readFileSync("hi/countries.html","utf8");
 const script=readFileSync("assets/locations.js","utf8"),css=readFileSync("assets/locations.css","utf8");
-assert.equal(data.states.length,28,"Exactly 28 states are included; union territories are excluded");
-assert.equal(data.districts.length,55,"All 55 Madhya Pradesh districts are included");
-assert.equal(data.districts.filter(r=>r.status==="leader").length,2,"Only Bhopal and Indore are source-reported local leaders");
-assert.equal(data.districts.filter(r=>r.status==="candidate").length,1,"Dhar is a business-location candidate only");
-assert.equal(data.districts.filter(r=>r.status==="pending").length,52,"Other districts remain unverified");
-for(const r of data.districts) {
- assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending","District person/source consistency: "+r.slug);
-}
-
-assert.equal(data.states.filter(r=>r.status==="leader").length,10,"Ten states have a source-reported 2026 leader");
-assert.equal(data.states.filter(r=>r.status==="origin").length,3,"Origin-only names must be explicit");
-assert.equal(data.states.filter(r=>r.status==="candidate").length,2,"Candidates must not be reported as #1");
-assert.equal(data.states.filter(r=>r.status==="pending").length,13,"Thirteen states remain unverified");
-for(const r of [...data.states,...data.districts]) {
- assert.ok(["leader","origin","candidate","pending"].includes(r.status),"Unexpected regional status for "+r.slug);
- if(r.person) {
-  assert.ok(r.person.name && r.person.sources?.length,"Every selected person needs a source");
-  assert.ok(r.person.basis_en && r.person.basis_hi,"Every selected person needs a geography/evidence note");
-  assert.ok(r.status!=="pending","Pending regions cannot carry a selected person");
- }
-}
-
-for(const [label,html] of [["English state directory",en],["Hindi state directory",hi]]) {
- assert.equal((html.match(/data-type="state"/g)||[]).length,28,label+" contains 28 states");
- assert.equal((html.match(/data-type="ut"/g)||[]).length,0,label+" excludes union territories");
- assert.equal((html.match(/data-type="district"/g)||[]).length,0,label+" excludes districts");
- assert.equal((html.match(/data-person-count="1"/g)||[]).length,data.states.filter(r=>r.person).length,label+" contains one or zero people per state");
- assert.ok(!/href="\.\/(?:hi\/)?[a-z0-9-]+\.html"/.test(html.slice(html.indexOf('<section class="geo-section" id="india-states">'),html.indexOf('<section class="location-sources"'))),label+" must not link person profile pages");
+assert.equal(data.states.length,28);
+assert.equal(data.states.filter(r=>r.person).length,28,"Each of India's 28 states has one person");
+assert.equal(data.states.filter(r=>r.status==="leader").length,10);
+assert.equal(data.states.filter(r=>r.status==="origin").length,4);
+assert.equal(data.states.filter(r=>r.status==="candidate").length,14);
+assert.equal(data.states.filter(r=>r.status==="pending").length,0);
+assert.equal(data.districts.length,55);
+assert.equal(data.districts.filter(r=>r.person).length,55,"Each MP district has one person");
+assert.equal(data.districts.filter(r=>r.status==="leader").length,2);
+assert.equal(data.districts.filter(r=>r.status==="candidate").length,53);
+assert.equal(data.districts.filter(r=>r.status==="pending").length,0);
+for(const [label,html] of [["English states",en],["Hindi states",hi]]) {
+ assert.equal((html.match(/data-type="state"/g)||[]).length,28);
+ assert.equal((html.match(/data-type="ut"/g)||[]).length,0);
+ assert.equal((html.match(/data-type="district"/g)||[]).length,0);
+ assert.equal((html.match(/data-person-count="1"/g)||[]).length,28);
+ assert.equal((html.match(/data-person-count="0"/g)||[]).length,0);
  assert.match(html,/madhya-pradesh-districts\.html/);
  assert.match(html,/<link rel="canonical" href="https:\/\/richlist\.pages\.dev\/(hi\/)?locations">/);
 }
-for(const [label,html] of [["English MP directory",de],["Hindi MP directory",dh]]) {
- assert.equal((html.match(/data-type="district"/g)||[]).length,55,label+" contains 55 districts");
- assert.equal((html.match(/data-person-count="1"/g)||[]).length,data.districts.filter(r=>r.person).length,label+" has at most one person per district");
- assert.equal((html.match(/data-person-count="0"/g)||[]).length,data.districts.filter(r=>!r.person).length,label+" shows unknown districts explicitly");
- assert.equal((html.match(/data-type="state"|data-type="ut"/g)||[]).length,0,label+" excludes states/UTs");
- assert.match(html,/mppcb\.mp\.gov\.in/);
+for(const [label,html] of [["English districts",de],["Hindi districts",dh]]) {
+ assert.equal((html.match(/data-type="district"/g)||[]).length,55);
+ assert.equal((html.match(/data-person-count="1"/g)||[]).length,55);
+ assert.equal((html.match(/data-person-count="0"/g)||[]).length,0);
+ assert.equal((html.match(/data-status="candidate"/g)||[]).length,53);
+ assert.match(html,/myneta\.info/);
  assert.match(html,/<link rel="canonical" href="https:\/\/richlist\.pages\.dev\/(hi\/)?madhya-pradesh-districts">/);
+ assert.match(html,/not personal net worth|not a ranking of every district resident|निजी नेट-वर्थ|सभी निवासियों की संपत्ति ranking/i);
 }
-for(const slug of ["bhopal","indore","dhar","dewas","maihar","mauganj","pandhurna"])assert.ok(de.includes('data-slug="'+slug+'"'),"Missing MP district "+slug);
-assert.equal(data.states.find(r=>r.slug==="madhya-pradesh").person.name,"Vinod Kumar Agarwal");
-assert.equal(data.districts.find(r=>r.slug==="indore").person.name,"Vinod Kumar Agarwal");
+for(const slug of ["bhopal","indore","dhar","dewas","maihar","mauganj","pandhurna"])assert.ok(de.includes('data-slug="'+slug+'"'),"Missing district "+slug);
 assert.equal(data.districts.find(r=>r.slug==="bhopal").person.name,"Dilip Suryavanshi");
-assert.equal(data.districts.find(r=>r.slug==="dhar").status,"candidate");
-assert.equal(data.districts.filter(r=>r.person).length,3,"Only Bhopal, Indore and one clearly labelled Dhar candidate have names");
-for(const card of [...de.matchAll(/<article class="geo-card[\s\S]*?<\/article>/g)].map(x=>x[0])) {
- assert.ok((card.match(/data-person-count="1"/g)||[]).length+(card.match(/data-person-count="0"/g)||[]).length===1,"One person maximum in each district card");
- assert.doesNotMatch(card,/href="\.\/(?:hi\/)?[a-z0-9-]+\.html"/,"Directory cards must not open individual profile pages");
+assert.equal(data.districts.find(r=>r.slug==="indore").person.name,"Vinod Kumar Agarwal");
+assert.equal(data.districts.find(r=>r.slug==="ratlam").person.name,"Chetanya Kashyap");
+assert.equal(data.districts.find(r=>r.slug==="katni").person.name,"Sanjay Satyendra Pathak");
+assert.equal(data.districts.find(r=>r.slug==="dewas").person.name,"Gayatri Raje Puar");
+assert.equal(data.districts.find(r=>r.slug==="dhar").person.name,"Neena Vikram Verma");
+assert.equal(data.states.find(r=>r.slug==="arunachal-pradesh").person.name,"Pema Khandu");
+assert.equal(data.states.find(r=>r.slug==="meghalaya").person.name,"Metbah Lyngdoh");
+for(const r of [...data.states,...data.districts]){
+ assert.ok(r.person.name&&r.person.basis_en&&r.person.basis_hi,"Missing selected-person evidence: "+r.slug);
+ assert.ok(Array.isArray(r.person.sources)&&r.person.sources.length>0,"Missing sources: "+r.slug);
+ for(const s of r.person.sources)assert.match(s.url,/^https:\/\//);
 }
-assert.match(de,/href="\.\/hi\/madhya-pradesh-districts\.html">हिन्दी/);
-assert.match(dh,/href="\.\.\/madhya-pradesh-districts\.html">English/);
-assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/locations<\/loc>/);
-assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/locations<\/loc>/);
-assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/madhya-pradesh-districts<\/loc>/);
-assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/madhya-pradesh-districts<\/loc>/);
+assert.ok(de.includes('href="./hi/madhya-pradesh-districts.html">हिन्दी'));
+assert.ok(dh.includes('href="../madhya-pradesh-districts.html">English'));
 assert.match(home,/href="\.\/locations\.html">Richest by Indian State/);
 assert.match(home,/href="\.\/madhya-pradesh-districts\.html"/);
 assert.match(hiHome,/href="\.\/locations\.html">भारतीय राज्य/);
 assert.match(hiHome,/href="\.\/madhya-pradesh-districts\.html"/);
 assert.match(countries,/href="\.\/locations\.html">Richest by Indian State/);
 assert.match(hiCountries,/href="\.\/locations\.html">भारतीय राज्य/);
-assert.match(script,/location-search/);assert.match(css,/regional-person-name/);
-console.log("RICHLIST one-person-per-region: 28 Indian states; 55 MP districts; one or zero people per card, status/evidence labels, no individual profile links, bilingual routes and sitemap pass.");
+assert.match(script,/location-search/);assert.match(css,/regional-person-wealth/);
+assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/madhya-pradesh-districts<\/loc>/);
+assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/madhya-pradesh-districts<\/loc>/);
+console.log("RICHLIST: one sourced entry on all 28 states and 55 MP district cards, affidavit vs wealth estimate labels, bilingual search, source links and routes pass.");

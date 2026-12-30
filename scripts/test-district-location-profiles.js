@@ -55,10 +55,10 @@ for(const lang of ["","hi/"]) {
 const consolidated=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
 assert.equal(consolidated.states.length,28);
 assert.equal(consolidated.districts.length,55);
-assert.equal(consolidated.districts.filter(r=>r.person).length,3);
+assert.equal(consolidated.districts.filter(r=>r.person).length,55);
 assert.equal(consolidated.districts.filter(r=>r.status==="leader").length,2);
-assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,1);
-assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,52);
+assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,53);
+assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,0);
 for(const r of consolidated.districts) {
  assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending");
  if(r.person) assert.ok(r.person.name && r.person.basis_en && r.person.basis_hi);
@@ -72,10 +72,10 @@ for(const path of [
   "https://richlist.pages.dev/dewas-rich-person-profiles",
   "https://richlist.pages.dev/hi/dewas-rich-person-profiles"
 ]) assert.ok(readFileSync("sitemap.xml","utf8").includes("<loc>"+path+"</loc>"),"Missing sitemap URL "+path);
-assert.equal((en.match(/data-person-count="1"/g)||[]).length,3);
-assert.match(en,/data-status="candidate"/);
-assert.match(en,/Dinesh Patidar/);
+assert.equal((en.match(/data-person-count="1"/g)||[]).length,55);
+assert.equal((en.match(/data-status="candidate"/g)||[]).length,53);
+assert.match(en,/Neena Vikram Verma/);
 assert.match(en,/Vinod Kumar Agarwal/);
 assert.match(en,/Dilip Suryavanshi/);
 assert.doesNotMatch(en,/regional-person-name[^<]*Suresh Singh Bhadoria/);
-console.log("District source-profile dataset remains valid; consolidated district directory exposes no more than one sourced person per district.");
+console.log("District research associations remain preserved; consolidated directory exposes one affidavit/wealth record for each of the 55 districts.");

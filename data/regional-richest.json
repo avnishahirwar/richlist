@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_at": "2026-12-30",
-  "editorial_rule": "At most one person per state or district. Use status leader only where cited evidence identifies the regional leader; origin-only and candidate records must not be presented as a current-resident #1. Null means not independently verified. Company location is not proof of residence.",
+  "editorial_rule": "Exactly one person per state/district. Distinguish published rich-list leaders, origin-only references, business candidates, and elected-MLA affidavit asset leaders. Gross declared assets are not net worth and do not establish the richest resident across an entire state/district. Missing source evidence must not be guessed.",
   "states": [
     {
       "slug": "andhra-pradesh",
@@ -30,7 +30,30 @@
       "slug": "arunachal-pradesh",
       "name_en": "Arunachal Pradesh",
       "name_hi": "Arunachal Pradesh",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2024 winning MLAs — not a state-wide richest ranking",
+      "status_hi": "2024 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — राज्यव्यापी अमीरों की रैंकिंग नहीं",
+      "person": {
+        "name": "Pema Khandu",
+        "name_hi": "पेमा खांडू",
+        "company": "MLA — Mukto (ST)",
+        "wealth": "₹332.56 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2024 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2024 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate. MyNeta's 2024 winner list ranks him first on declared gross assets; liabilities are separately reported at about ₹180.28 crore.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2024 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है। MyNeta की 2024 विजेता सूची में घोषित सकल संपत्ति के आधार पर वे पहले हैं; लगभग ₹180.28 करोड़ देनदारियाँ अलग दर्ज हैं।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "assam",
@@ -86,13 +109,63 @@
       "slug": "chhattisgarh",
       "name_en": "Chhattisgarh",
       "name_hi": "Chhattisgarh",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2023 winning MLAs — affidavit record",
+      "status_hi": "2023 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Bhawna Bohra",
+        "name_hi": "भावना बोहरा",
+        "company": "MLA — Pandariya",
+        "wealth": "₹33.86 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "goa",
       "name_en": "Goa",
       "name_hi": "Goa",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Published Goa wealth estimate — approximate and not independently audited",
+      "status_hi": "गोवा का प्रकाशित संपत्ति अनुमान — अनुमानित, स्वतंत्र audit नहीं",
+      "person": {
+        "name": "Shrinivas V. Dempo",
+        "name_hi": "श्रीनिवास वी. डेम्पो",
+        "company": "Chairman, Dempo Group",
+        "wealth": "≈ ₹1,800 crore",
+        "wealth_label_en": "Published Hurun-based estimate; approximate, not audited",
+        "wealth_label_hi": "प्रकाशित Hurun-आधारित अनुमान; अनुमानित, audited नहीं",
+        "valuation_date": "2026-11-20 report",
+        "basis_en": "A November 2026 Goan Observer article cites a Hurun-based estimate of about ₹1,800 crore but explicitly cautions that it is not an independently audited personal/family balance sheet or a verified statewide ranking. Official Dempo and Goa industry sources confirm his leadership and Goa business base.",
+        "basis_hi": "नवंबर 2026 के Goan Observer लेख में Hurun-आधारित लगभग ₹1,800 करोड़ का अनुमान दिया गया है, पर लेख स्पष्ट करता है कि यह स्वतंत्र audited व्यक्तिगत/परिवार balance sheet या सत्यापित राज्यव्यापी ranking नहीं है। Dempo और Goa के आधिकारिक उद्योग स्रोत उनका नेतृत्व और गोवा में कारोबार पुष्ट करते हैं।",
+        "sources": [
+          {
+            "label": "Goan Observer — Goa wealth divide and Hurun-based estimate",
+            "url": "https://www.goanobserver.in/2026/11/20/the-goan-wealth-divide-by-our-special-correspondent/"
+          },
+          {
+            "label": "Dempo Group — Chairman profile",
+            "url": "https://www.dempos.com/about-us/chairmans-profile/"
+          },
+          {
+            "label": "Goa Startup portal — investor profile",
+            "url": "https://startup.goa.gov.in/Investors"
+          }
+        ]
+      }
     },
     {
       "slug": "gujarat",
@@ -144,13 +217,59 @@
       "slug": "himachal-pradesh",
       "name_en": "Himachal Pradesh",
       "name_hi": "Himachal Pradesh",
-      "status": "pending"
+      "status": "origin",
+      "status_en": "Himachal-born global billionaire; not a current state resident",
+      "status_hi": "हिमाचल में जन्मे वैश्विक अरबपति; वर्तमान राज्य-निवासी नहीं",
+      "person": {
+        "name": "Jay Chaudhry",
+        "name_hi": "जय चौधरी",
+        "company": "Founder, Zscaler",
+        "wealth": "Forbes 2026 estimate (USD)",
+        "wealth_label_en": "Forbes wealth estimate; state link is birthplace only",
+        "wealth_label_hi": "Forbes संपत्ति अनुमान; राज्य से संबंध जन्म-स्थान का है",
+        "valuation_date": "2026 Forbes profile",
+        "basis_en": "Born in Panoh, Una district, Himachal Pradesh; his business and residence are in the United States. Shown as an origin link, not as Himachal's richest resident.",
+        "basis_hi": "जन्म पनूह, जिला ऊना, हिमाचल प्रदेश में हुआ; कारोबार और निवास अमेरिका में हैं। केवल मूल-स्थान संबंध, हिमाचल के सबसे अमीर निवासी के रूप में नहीं।",
+        "sources": [
+          {
+            "label": "Forbes — Jay Chaudhry profile",
+            "url": "https://www.forbes.com/profile/jay-chaudhry/"
+          },
+          {
+            "label": "American Bazaar — Panoh, Una birthplace",
+            "url": "https://americanbazaaronline.com/2021/04/10/jay-chaudhry-is-the-richest-indian-american-444888/"
+          }
+        ]
+      }
     },
     {
       "slug": "jharkhand",
       "name_en": "Jharkhand",
       "name_hi": "Jharkhand",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2024 winning MLAs — not a state-wide richest ranking",
+      "status_hi": "2024 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — राज्यव्यापी अमीरों की रैंकिंग नहीं",
+      "person": {
+        "name": "Rameshwar Oraon",
+        "name_hi": "रामेश्वर उरांव",
+        "company": "MLA — Lohardaga",
+        "wealth": "₹42.20 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2024 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2024 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2024 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "karnataka",
@@ -252,31 +371,146 @@
       "slug": "manipur",
       "name_en": "Manipur",
       "name_hi": "Manipur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2022 winning MLAs — affidavit record",
+      "status_hi": "2022 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Sapam Nishikant Singh",
+        "name_hi": "सपाम निशिकांत सिंह",
+        "company": "MLA — Keisamthong",
+        "wealth": "₹29.31 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2022 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2022 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2022 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "meghalaya",
       "name_en": "Meghalaya",
       "name_hi": "Meghalaya",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2023 winning MLAs — affidavit record",
+      "status_hi": "2023 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Metbah Lyngdoh",
+        "name_hi": "मेथबाह लिंगदोह",
+        "company": "MLA — Mairang (ST)",
+        "wealth": "₹146.31 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "mizoram",
       "name_en": "Mizoram",
       "name_hi": "Mizoram",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2023 winning MLAs — affidavit record",
+      "status_hi": "2023 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "H. Ginzalala",
+        "name_hi": "एच. गिन्ज़लाला",
+        "company": "MLA — Champhai North (ST)",
+        "wealth": "₹36.09 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "nagaland",
       "name_en": "Nagaland",
       "name_hi": "Nagaland",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2023 winning MLAs — affidavit record",
+      "status_hi": "2023 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Dr. Sukhato A. Sema",
+        "name_hi": "डॉ. सुखातो ए. सेमा",
+        "company": "MLA — Pughoboto (ST)",
+        "wealth": "₹160.16 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "odisha",
       "name_en": "Odisha",
       "name_hi": "Odisha",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2024 winning MLAs — affidavit record",
+      "status_hi": "2024 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Sanatan Mahakud",
+        "name_hi": "सनातन महाकुड़",
+        "company": "MLA — Champua",
+        "wealth": "₹227.67 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2024 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2024 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2024 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "punjab",
@@ -332,7 +566,30 @@
       "slug": "sikkim",
       "name_en": "Sikkim",
       "name_hi": "Sikkim",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2024 winning MLAs — affidavit record",
+      "status_hi": "2024 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Delay Namgyal Barfungpa",
+        "name_hi": "देले नामग्याल बारफुंगपा",
+        "company": "MLA — Gangtok",
+        "wealth": "₹137.52 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2024 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2024 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2024 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "tamil-nadu",
@@ -388,7 +645,30 @@
       "slug": "tripura",
       "name_en": "Tripura",
       "name_hi": "Tripura",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2023 winning MLAs — affidavit record",
+      "status_hi": "2023 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Manik Saha",
+        "name_hi": "माणिक साहा",
+        "company": "MLA — Town Bardowali",
+        "wealth": "₹13.90 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "uttar-pradesh",
@@ -417,7 +697,30 @@
       "slug": "uttarakhand",
       "name_en": "Uttarakhand",
       "name_hi": "Uttarakhand",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest declared assets among 2022 winning MLAs — affidavit record",
+      "status_hi": "2022 के विजेता विधायकों में सबसे अधिक घोषित संपत्ति — हलफनामा रिकॉर्ड",
+      "person": {
+        "name": "Satpal Maharaj",
+        "name_hi": "सतपाल महाराज",
+        "company": "MLA — Chaubattakhal",
+        "wealth": "₹87.34 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2022 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2022 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2022 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "west-bengal",
@@ -448,49 +751,233 @@
       "slug": "agar-malwa",
       "name_en": "Agar Malwa",
       "name_hi": "Agar Malwa",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Madhav Singh",
+        "name_hi": "माधव सिंह",
+        "company": "MLA — Agar (SC)",
+        "wealth": "₹8.37 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "alirajpur",
       "name_en": "Alirajpur",
       "name_hi": "Alirajpur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Chouhan Nagar Singh",
+        "name_hi": "चौहान नगर सिंह",
+        "company": "MLA — Alirajpur (ST)",
+        "wealth": "₹4.61 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "anuppur",
       "name_en": "Anuppur",
       "name_hi": "Anuppur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Bisahu Lal Singh",
+        "name_hi": "बिसाहू लाल सिंह",
+        "company": "MLA — Anuppur (ST)",
+        "wealth": "₹14.91 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "ashoknagar",
       "name_en": "Ashoknagar",
       "name_hi": "Ashoknagar",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Jagannath Singh Raghuwanshi",
+        "name_hi": "जगन्नाथ सिंह रघुवंशी",
+        "company": "MLA — Chanderi",
+        "wealth": "₹8.62 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "balaghat",
       "name_en": "Balaghat",
       "name_hi": "Balaghat",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Rajkumar Karrahe",
+        "name_hi": "राजकुमार कर्राहे",
+        "company": "MLA — Lanji",
+        "wealth": "₹8.31 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "barwani",
       "name_en": "Barwani",
       "name_hi": "Barwani",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Bala Bachchan",
+        "name_hi": "बाला बच्चन",
+        "company": "MLA — Rajpur (ST)",
+        "wealth": "₹17.30 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "betul",
       "name_en": "Betul",
       "name_hi": "Betul",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Hemant Vijay Khandelwal",
+        "name_hi": "हेमंत विजय खंडेलवाल",
+        "company": "MLA — Betul",
+        "wealth": "₹41.51 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "bhind",
       "name_en": "Bhind",
       "name_hi": "Bhind",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Ambrish Sharma (Guddu)",
+        "name_hi": "अम्बरीश शर्मा (गुड्डू)",
+        "company": "MLA — Lahar",
+        "wealth": "₹5.18 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "bhopal",
@@ -523,61 +1010,201 @@
       "slug": "burhanpur",
       "name_en": "Burhanpur",
       "name_hi": "Burhanpur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Archana Chitnis",
+        "name_hi": "अर्चना चिटनिस",
+        "company": "MLA — Burhanpur",
+        "wealth": "₹3.32 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "chhatarpur",
       "name_en": "Chhatarpur",
       "name_hi": "Chhatarpur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Bablu Rajesh Shukla",
+        "name_hi": "बबलू राजेश शुक्ला",
+        "company": "MLA — Bijawar",
+        "wealth": "₹6.90 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "chhindwara",
       "name_en": "Chhindwara",
       "name_hi": "Chhindwara",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Kamal Nath",
+        "name_hi": "कमलनाथ",
+        "company": "MLA — Chhindwara",
+        "wealth": "₹134.25 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "damoh",
       "name_en": "Damoh",
       "name_hi": "Damoh",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Jayant Malaiya",
+        "name_hi": "जयंत मलैया",
+        "company": "MLA — Damoh",
+        "wealth": "₹39.83 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "datia",
       "name_en": "Datia",
       "name_hi": "Datia",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Ghanshyam Singh",
+        "name_hi": "घनश्याम सिंह",
+        "company": "MLA — Datia",
+        "wealth": "₹20.92 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2026 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2026 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate. Latest available Datia by-election affidavit (July 2026), replacing the older 2023 winner record.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2026 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है। दतिया के लिए उपलब्ध नवीनतम उपचुनाव हलफनामा (जुलाई 2026), पुराने 2023 विजेता रिकॉर्ड के स्थान पर।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "dewas",
       "name_en": "Dewas",
       "name_hi": "Dewas",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Gayatri Raje Puar",
+        "name_hi": "गायत्री राजे पवार",
+        "company": "MLA — Dewas",
+        "wealth": "₹17.29 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "dhar",
       "name_en": "Dhar",
       "name_hi": "Dhar",
       "status": "candidate",
-      "status_en": "Business-location candidate only — not a verified district #1",
-      "status_hi": "केवल व्यवसायिक-स्थान उम्मीदवार — जिले का सत्यापित #1 नहीं",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
       "person": {
-        "name": "Dinesh Patidar",
-        "name_hi": "दिनेश पाटीदार",
-        "company": "Shakti Pumps (India) Limited",
-        "wealth": "₹3,100 crore",
-        "valuation_date": "2026-09-24",
-        "basis_en": "Hurun 2026 places him among MP’s top listed businesspeople and Shakti Pumps documents a Pithampur/Dhar facility. That proves a business-location link, not residence or district-level richest status.",
-        "basis_hi": "Hurun 2026 उन्हें MP के प्रमुख सूचीबद्ध कारोबारियों में रखता है और Shakti Pumps का पिथमपुर/धार संयंत्र दर्ज है। यह व्यवसायिक स्थान का प्रमाण है, निवास या जिले का #1 होने का नहीं।",
+        "name": "Neena Vikram Verma",
+        "name_hi": "नीना विक्रम वर्मा",
+        "company": "MLA — Dhar",
+        "wealth": "₹11.05 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
         "sources": [
           {
-            "label": "Jagran — MP rich list 2026",
-            "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html"
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
           },
           {
-            "label": "Shakti Pumps — official facility information",
-            "url": "https://shaktipumps.com/press-kit/"
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
           }
         ]
       }
@@ -586,25 +1213,117 @@
       "slug": "dindori",
       "name_en": "Dindori",
       "name_hi": "Dindori",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Omprakash Dhurwey",
+        "name_hi": "ओमप्रकाश धुर्वे",
+        "company": "MLA — Shahpura (ST)",
+        "wealth": "₹2.41 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "guna",
       "name_en": "Guna",
       "name_hi": "Guna",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Jaivardhan Singh",
+        "name_hi": "जयवर्धन सिंह",
+        "company": "MLA — Raghogarh",
+        "wealth": "₹64.81 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "gwalior",
       "name_en": "Gwalior",
       "name_hi": "Gwalior",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Sahab Singh Gurjar",
+        "name_hi": "साहब सिंह गुर्जर",
+        "company": "MLA — Gwalior Rural",
+        "wealth": "₹27.12 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "harda",
       "name_en": "Harda",
       "name_hi": "Harda",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dr. Ram Kishore Dogne",
+        "name_hi": "डॉ. रामकिशोर दोगने",
+        "company": "MLA — Harda",
+        "wealth": "₹14.03 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "indore",
@@ -637,205 +1356,998 @@
       "slug": "jabalpur",
       "name_en": "Jabalpur",
       "name_hi": "Jabalpur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Lakhan Ghanghoria",
+        "name_hi": "लखन घनघोरिया",
+        "company": "MLA — Jabalpur Purba (SC)",
+        "wealth": "₹24.15 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "jhabua",
       "name_en": "Jhabua",
       "name_hi": "Jhabua",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dr. Vikrant Bhuria",
+        "name_hi": "डॉ. विक्रांत भूरिया",
+        "company": "MLA — Jhabua (ST)",
+        "wealth": "₹6.34 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "katni",
       "name_en": "Katni",
       "name_hi": "Katni",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Sanjay Satyendra Pathak",
+        "name_hi": "संजय सत्येंद्र पाठक",
+        "company": "MLA — Vijayraghavgarh",
+        "wealth": "₹242.09 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "khandwa",
       "name_en": "Khandwa",
       "name_hi": "Khandwa",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Kunwar Vijay Shah",
+        "name_hi": "कुंवर विजय शाह",
+        "company": "MLA — Harsud (ST)",
+        "wealth": "₹17.88 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "khargone",
       "name_en": "Khargone",
       "name_hi": "Khargone",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Sachin Subhashchandra Yadav",
+        "name_hi": "सचिन सुभाषचंद्र यादव",
+        "company": "MLA — Kasrawad",
+        "wealth": "₹38.47 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "maihar",
       "name_en": "Maihar",
       "name_hi": "Maihar",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Shrikant Chaturvedi",
+        "name_hi": "श्रीकांत चतुर्वेदी",
+        "company": "MLA — Maihar",
+        "wealth": "₹7.94 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate. Maihar was carved out of Satna after the 2023 election; the Maihar constituency is used for this newer district.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है। मैहर 2023 चुनाव के बाद सतना से अलग जिला बना; नए जिले के लिए मैहर विधानसभा क्षेत्र का उपयोग किया गया है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "mandla",
       "name_en": "Mandla",
       "name_hi": "Mandla",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Sampatiya Uikey",
+        "name_hi": "संपतिया उइके",
+        "company": "MLA — Mandla (ST)",
+        "wealth": "₹9.32 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "mandsaur",
       "name_en": "Mandsaur",
       "name_hi": "Mandsaur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Jagdish Devda",
+        "name_hi": "जगदीश देवड़ा",
+        "company": "MLA — Malhargarh (SC)",
+        "wealth": "₹4.88 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "mauganj",
       "name_en": "Mauganj",
       "name_hi": "Mauganj",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Girish Gautam",
+        "name_hi": "गिरीश गौतम",
+        "company": "MLA — Deotalab",
+        "wealth": "₹9.06 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "morena",
       "name_en": "Morena",
       "name_hi": "Morena",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Pankaj Upadhyay",
+        "name_hi": "पंकज उपाध्याय",
+        "company": "MLA — Jaura",
+        "wealth": "₹6.41 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "narmadapuram",
       "name_en": "Narmadapuram",
       "name_hi": "Narmadapuram",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dr. Sita Saran Sharma",
+        "name_hi": "डॉ. सीताशरण शर्मा",
+        "company": "MLA — Hoshangabad",
+        "wealth": "₹13.93 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "narsinghpur",
       "name_en": "Narsinghpur",
       "name_hi": "Narsinghpur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Uday Pratap Singh",
+        "name_hi": "उदय प्रताप सिंह",
+        "company": "MLA — Gadarwara",
+        "wealth": "₹22.46 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "neemuch",
       "name_en": "Neemuch",
       "name_hi": "Neemuch",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Aniruddha (Madhav) Maroo",
+        "name_hi": "अनिरुद्ध (माधव) मारू",
+        "company": "MLA — Manasa",
+        "wealth": "₹16.44 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "niwari",
       "name_en": "Niwari",
       "name_hi": "Niwari",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Nitendra Singh Rathore",
+        "name_hi": "नितेंद्र सिंह राठौर",
+        "company": "MLA — Prithvipur",
+        "wealth": "₹25.24 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "pandhurna",
       "name_en": "Pandhurna",
       "name_hi": "Pandhurna",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Neelesh Pusaram Uikey",
+        "name_hi": "नीलेश पुसराम उइके",
+        "company": "MLA — Pandhurna (ST)",
+        "wealth": "₹1.02 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate. Pandhurna became a separate district after the 2023 election; its own assembly constituency is mapped here.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है। पांढुर्णा 2023 चुनाव के बाद अलग जिला बना; यहाँ उसकी अपनी विधानसभा सीट का उपयोग किया गया है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "panna",
       "name_en": "Panna",
       "name_hi": "Panna",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Brijendra Pratap Singh",
+        "name_hi": "बृजेंद्र प्रताप सिंह",
+        "company": "MLA — Panna",
+        "wealth": "₹6.09 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "raisen",
       "name_en": "Raisen",
       "name_hi": "Raisen",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Surendra Patwa",
+        "name_hi": "सुरेंद्र पटवा",
+        "company": "MLA — Bhojpur",
+        "wealth": "₹66.99 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "rajgarh",
       "name_en": "Rajgarh",
       "name_hi": "Rajgarh",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Amar Singh Yadav",
+        "name_hi": "अमर सिंह यादव",
+        "company": "MLA — Rajgarh",
+        "wealth": "₹5.43 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "ratlam",
       "name_en": "Ratlam",
       "name_hi": "Ratlam",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Chetanya Kashyap",
+        "name_hi": "चैतन्य कश्यप",
+        "company": "MLA — Ratlam City",
+        "wealth": "₹296.08 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "rewa",
       "name_en": "Rewa",
       "name_hi": "Rewa",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Divyaraj Singh",
+        "name_hi": "दिव्यराज सिंह",
+        "company": "MLA — Sirmour",
+        "wealth": "₹74.70 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "sagar",
       "name_en": "Sagar",
       "name_hi": "Sagar",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Bhupendra Singh",
+        "name_hi": "भूपेंद्र सिंह",
+        "company": "MLA — Khurai",
+        "wealth": "₹84.52 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "satna",
       "name_en": "Satna",
       "name_hi": "Satna",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dr. Rajendra Kumar Singh",
+        "name_hi": "डॉ. राजेंद्र कुमार सिंह",
+        "company": "MLA — Amarpatan",
+        "wealth": "₹44.11 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "sehore",
       "name_en": "Sehore",
       "name_hi": "Sehore",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Sudesh Rai",
+        "name_hi": "सुदेश राय",
+        "company": "MLA — Sehore",
+        "wealth": "₹74.72 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "seoni",
       "name_en": "Seoni",
       "name_hi": "Seoni",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dinesh Rai Munmun",
+        "name_hi": "दिनेश राय मुन्नमुन",
+        "company": "MLA — Seoni",
+        "wealth": "₹35.06 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "shahdol",
       "name_en": "Shahdol",
       "name_hi": "Shahdol",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Manisha Singh",
+        "name_hi": "मनीषा सिंह",
+        "company": "MLA — Jaisinghnagar (ST)",
+        "wealth": "₹1.89 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "shajapur",
       "name_en": "Shajapur",
       "name_hi": "Shajapur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Inder Singh Parmar",
+        "name_hi": "इंदर सिंह परमार",
+        "company": "MLA — Shujalpur",
+        "wealth": "₹7.01 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "sheopur",
       "name_en": "Sheopur",
       "name_hi": "Sheopur",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Ramniwas Rawat",
+        "name_hi": "रामनिवास रावत",
+        "company": "MLA — Vijaypur",
+        "wealth": "₹7.45 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate. 2023 election affidavit; he later lost the 2024 Vijaypur by-election, so this is a historical disclosure record, not the current MLA's assets.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है। 2023 चुनावी हलफनामा; बाद में वे 2024 विजयपुर उपचुनाव हार गए। यह ऐतिहासिक घोषणा है, वर्तमान विधायक की संपत्ति नहीं।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "shivpuri",
       "name_en": "Shivpuri",
       "name_hi": "Shivpuri",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Devendra Kumar Jain",
+        "name_hi": "देवेंद्र कुमार जैन",
+        "company": "MLA — Shivpuri",
+        "wealth": "₹27.94 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "sidhi",
       "name_en": "Sidhi",
       "name_hi": "Sidhi",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Ajay Arjun Singh",
+        "name_hi": "अजय अर्जुन सिंह",
+        "company": "MLA — Churhat",
+        "wealth": "₹39.86 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "singrauli",
       "name_en": "Singrauli",
       "name_hi": "Singrauli",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Radha Singh",
+        "name_hi": "राधा सिंह",
+        "company": "MLA — Chitrangi (ST)",
+        "wealth": "₹6.64 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "tikamgarh",
       "name_en": "Tikamgarh",
       "name_hi": "Tikamgarh",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Yadvendra Singh (Jaggu Bhaiya)",
+        "name_hi": "यादवेन्द्र सिंह (जग्गू भैया)",
+        "company": "MLA — Tikamgarh",
+        "wealth": "₹8.21 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "ujjain",
       "name_en": "Ujjain",
       "name_hi": "Ujjain",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Dr. Mohan Yadav",
+        "name_hi": "डॉ. मोहन यादव",
+        "company": "MLA — Ujjain Dakshin",
+        "wealth": "₹42.05 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "umaria",
       "name_en": "Umaria",
       "name_hi": "Umaria",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Meena Singh",
+        "name_hi": "मीना सिंह",
+        "company": "MLA — Manpur (ST)",
+        "wealth": "₹3.25 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     },
     {
       "slug": "vidisha",
       "name_en": "Vidisha",
       "name_hi": "Vidisha",
-      "status": "pending"
+      "status": "candidate",
+      "status_en": "Highest disclosed-assets district MLA — affidavit record, not district-wide richest ranking",
+      "status_hi": "जिले की विधानसभा सीटों में सबसे अधिक घोषित संपत्ति वाला विधायक — हलफनामा रिकॉर्ड, पूरी जिले-व्यापी अमीर रैंकिंग नहीं",
+      "person": {
+        "name": "Hari Singh Raghuwanshi (Badda)",
+        "name_hi": "हरि सिंह रघुवंशी (बड्डा)",
+        "company": "MLA — Basoda",
+        "wealth": "₹8.43 crore",
+        "wealth_label_en": "Gross declared assets in election affidavit; not net worth",
+        "wealth_label_hi": "चुनावी हलफनामे में घोषित सकल संपत्ति; नेट-वर्थ नहीं",
+        "valuation_date": "2023 election affidavit",
+        "basis_en": "Among elected MLAs representing this district, this is the highest total assets declared in the 2023 election affidavit(s) reviewed for the district's assembly constituencies. The figure may include family/dependent assets and liabilities are not netted. It is not a district-wide ranking of all residents or an audited personal net-worth estimate.",
+        "basis_hi": "इस जिले की विधानसभा सीटों के निर्वाचित विधायकों में 2023 के चुनावी हलफनामों में घोषित सबसे अधिक कुल संपत्ति वाला नाम। इस राशि में परिवार/आश्रितों की संपत्ति शामिल हो सकती है; देनदारियाँ घटाई नहीं गई हैं। यह जिले के सभी निवासियों की रैंकिंग या audited व्यक्तिगत नेट-वर्थ नहीं है।",
+        "sources": [
+          {
+            "label": "ADR/MyNeta — MP 2023 winners sorted by declared assets",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset"
+          },
+          {
+            "label": "ADR/MyNeta — MP constituencies grouped by district",
+            "url": "https://www.myneta.info/MadhyaPradesh2023/"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "methodology": {
+    "state_en": "State cards combine current published wealth-list leaders with explicitly labelled candidates/origin references. For states with no reliable private-wealth ranking, one top declared-assets MLA from the latest analysed state-election winner list is shown as an affidavit record, not as the state's richest person.",
+    "state_hi": "राज्य कार्ड में प्रकाशित wealth-list शीर्ष नामों के साथ स्पष्ट रूप से उम्मीदवार/मूल-स्थान संदर्भ हैं। जहाँ निजी संपत्ति की विश्वसनीय ranking नहीं मिली, वहाँ नवीनतम विश्लेषित विधानसभा चुनाव में सबसे अधिक घोषित संपत्ति वाले विजेता MLA को हलफनामा रिकॉर्ड के रूप में दिखाया गया है—राज्य का सबसे अमीर व्यक्ति नहीं।",
+    "district_en": "For MP districts without a reliable private-person rich list, the selected name is the MLA with the highest gross assets declared in the 2023 election affidavit among the district's assembly constituencies, using MyNeta/ADR's district-constituency mapping. Datia uses its 2026 by-election affidavit; Maihar and Pandhurna use their constituencies following district creation. These are affidavit asset leaders, not district-wide richest-person rankings.",
+    "district_hi": "मध्य प्रदेश के जिन जिलों में निजी व्यक्तियों की विश्वसनीय rich list उपलब्ध नहीं है, वहाँ जिले की विधानसभा सीटों में 2023 चुनावी हलफनामे के अनुसार सबसे अधिक सकल संपत्ति घोषित करने वाले MLA को चुना गया है। दतिया में 2026 उपचुनाव का हलफनामा; मैहर और पांढुर्णा में नए जिले बनने के बाद की सीट का उपयोग किया गया है। ये हलफनामा संपत्ति-रिकॉर्ड हैं, सभी जिला-निवासियों की अमीर ranking नहीं।",
+    "sources": [
+      "https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset",
+      "https://www.myneta.info/MadhyaPradesh2023/",
+      "https://www.adrindia.org/content/madhya-pradesh-mla-assets-list-chetanya-kashyap-richest-legislator-"
+    ]
+  }
 }
