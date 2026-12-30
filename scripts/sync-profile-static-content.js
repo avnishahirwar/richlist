@@ -478,7 +478,7 @@ function syncProfileNetWorth(html, profile, hindi) {
   const date = snapshot.as_of_date;
   const time = snapshot.as_of_time || "";
   const ist = snapshot.as_of_time_ist ? " (" + snapshot.as_of_time_ist + ")" : "";
-  const dateLabel = (hindi ? "Forbes Real-Time snapshot: " : "Forbes Real-Time snapshot: ") +
+  const dateLabel = (hindi ? "Forbes Real-Time अनुमान: " : "Forbes Real-Time snapshot: ") +
     date + (time ? " · " + time : "") + ist;
   const defaultScope = hindi
     ? "Forbes का तृतीय-पक्ष अनुमान; ऑडिटेड व्यक्तिगत बैलेंस शीट या नकद राशि नहीं।"
