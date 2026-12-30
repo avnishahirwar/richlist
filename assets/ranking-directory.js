@@ -2,6 +2,8 @@
   const search=document.getElementById("ranking-search");
   const gender=document.getElementById("ranking-gender");
   const ageFilter=document.getElementById("ranking-age");
+  const countryFilter=document.getElementById("ranking-country");
+  const industryFilter=document.getElementById("ranking-industry");
   const sort=document.getElementById("ranking-sort");
   const rows=[...document.querySelectorAll(".ranking-row")];
   const body=document.getElementById("ranking-table-body");
@@ -26,33 +28,83 @@
   }
   function compareRows(a,b) {
     const mode=sort.value;
-    const hasA=a.dataset.age!==""&&Number.isFinite(Number(a.dataset.age));
-    const hasB=b.dataset.age!==""&&Number.isFinite(Number(b.dataset.age));
-    const aa=hasA?Number(a.dataset.age):null;
-    const bb=hasB?Number(b.dataset.age):null;
+    const rankA=Number(a.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    const rankB=Number(b.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    if(mode==="daily-gain"||mode==="daily-loss"||mode==="daily-move") {
+      const key=mode==="daily-move"?"dailyPercent":"dailyChange";
+      const rawA=Number(a.dataset[key]),rawB=Number(b.dataset[key]);
+      const hasA=a.dataset[key]!==""&&Number.isFinite(rawA);
+      const hasB=b.dataset[key]!==""&&Number.isFinite(rawB);
+      if(hasA!==hasB)return hasA?-1:1;
+      if(hasA) {
+        if(mode==="daily-gain"&&rawA!==rawB)return rawB-rawA;
+        if(mode==="daily-loss"&&rawA!==rawB)return rawA-rawB;
+        if(mode==="daily-move"&&Math.abs(rawA)!==Math.abs(rawB))return Math.abs(rawB)-Math.abs(rawA);
+      }
+      return rankA-rankB;
+    }
     if(mode==="age-asc"||mode==="age-desc") {
+      const hasA=a.dataset.age!==""&&Number.isFinite(Number(a.dataset.age));
+      const hasB=b.dataset.age!==""&&Number.isFinite(Number(b.dataset.age));
+      const aa=hasA?Number(a.dataset.age):null;
+      const bb=hasB?Number(b.dataset.age):null;
       if(hasA!==hasB)return hasA?-1:1;
       if(hasA&&aa!==bb)return mode==="age-asc"?aa-bb:bb-aa;
     } else if(mode==="name") {
       return (a.dataset.name||"").localeCompare(b.dataset.name||"",hindi?"hi":"en");
     }
-    const rankA=Number(a.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
-    const rankB=Number(b.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
     return rankA-rankB;
   }
   function filter() {
     const q=(search.value||"").trim().toLowerCase(),g=gender.value,a=ageFilter.value;
+    const country=countryFilter?.value||"",industry=industryFilter?.value||"";
     let visible=0;
     rows.forEach(row=>{
       const band=getBand(row.dataset.age);
       row.dataset.ageBand=band;
       const ok=(!q||(row.dataset.name||"").includes(q))&&
-        (!g||row.dataset.gender===g)&&(!a||band===a);
+        (!g||row.dataset.gender===g)&&(!a||band===a)&&
+        (!country||row.dataset.countryKey===country)&&
+        (!industry||row.dataset.industryKey===industry);
       row.hidden=!ok;
       if(ok)visible++;
     });
     rows.sort(compareRows).forEach(row=>body.append(row));
     count.textContent=visible+(hindi?" प्रोफ़ाइल":" profiles");
+  }
+  function populateFilter(select, options) {
+    if(!select)return;
+    const selected=select.value;
+    while(select.options.length>1)select.remove(1);
+    options.forEach(item=>{
+      const option=document.createElement("option");
+      option.value=item.value;
+      option.textContent=item.label;
+      select.append(option);
+    });
+    if(options.some(item=>item.value===selected))select.value=selected;
+  }
+  function populateWorldFilters(records, latestMovementDate) {
+    const byCountry=new Map(),byIndustry=new Map();
+    rows.forEach(row=>{
+      const link=row.querySelector(".person-link");
+      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\.html?$/i,""));
+      const profile=records.find(item=>item.slug===slug);
+      if(!profile)return;
+      row.dataset.countryKey=profile.country||"";
+      row.dataset.industryKey=profile.industry||"";
+      const snapshot=profile.global_realtime_snapshot||{};
+      const change=Number(snapshot.daily_change_usd_million);
+      const percent=Number(snapshot.daily_change_percent);
+      const directionConsistent=Number.isFinite(change)&&Number.isFinite(percent)&&change!==0&&percent!==0&&Math.sign(change)===Math.sign(percent);
+      const validSnapshot=snapshot.currency==="USD"&&snapshot.as_of_date===latestMovementDate&&/^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\/\//i.test(snapshot.source_url||"");
+      row.dataset.dailyChange=directionConsistent&&validSnapshot?String(change):"";
+      row.dataset.dailyPercent=directionConsistent&&validSnapshot?String(percent):"";
+      if(profile.country)byCountry.set(profile.country,countryLabels[profile.country]||profile.country);
+      if(profile.industry)byIndustry.set(profile.industry,hindi?(profile.industry_hi||profile.industry):profile.industry);
+    });
+    populateFilter(countryFilter,[...byCountry].sort((a,b)=>a[1].localeCompare(b[1],hindi?"hi":"en")).map(([value,label])=>({value,label})));
+    populateFilter(industryFilter,[...byIndustry].sort((a,b)=>a[1].localeCompare(b[1],hindi?"hi":"en")).map(([value,label])=>({value,label})));
   }
   async function updateAges() {
     try {
@@ -63,6 +115,18 @@
       if(!profileResponse.ok)throw new Error("Profile data unavailable");
       const records=await profileResponse.json();
       const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
+      const latestMovementDate = records.reduce((latest, profile) => {
+        const snapshot = profile?.global_realtime_snapshot || {};
+        const change = Number(snapshot.daily_change_usd_million);
+        const percent = Number(snapshot.daily_change_percent);
+        const eligible = snapshot.currency === "USD" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date || "") &&
+          /^https:\/\//i.test(snapshot.source_url || "") &&
+          Number.isFinite(change) && Number.isFinite(percent) &&
+          change !== 0 && percent !== 0 && Math.sign(change) === Math.sign(percent);
+        return eligible && (!latest || snapshot.as_of_date > latest) ? snapshot.as_of_date : latest;
+      }, null);
+      populateWorldFilters(records, latestMovementDate);
       let forbesBySlug=new Map();
       if(forbesResponse && forbesResponse.ok) {
         const snapshot=await forbesResponse.json();
@@ -71,7 +135,7 @@
       rows.forEach(row=>{
         const link=row.querySelector(".person-link");
         const href=link?.getAttribute("href")||"";
-        const slug=decodeURIComponent(href.split("/").pop().replace(/\\.html?$/i,""));
+      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\.html?$/i,""));
         const profile=bySlug.get(slug);
         const cell=row.querySelector(".ranking-age");
         if(!profile||!cell)return;
@@ -160,7 +224,7 @@
     filter();
   }
   search.addEventListener("input",filter);
-  [gender,ageFilter,sort].forEach(control=>control.addEventListener("change",filter));
+  [gender,ageFilter,countryFilter,industryFilter,sort].filter(Boolean).forEach(control=>control.addEventListener("change",filter));
   const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
   if(toggle&&nav)toggle.addEventListener("click",()=>{
     const open=toggle.getAttribute("aria-expanded")!=="true";

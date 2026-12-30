@@ -1,0 +1,24 @@
+.wealth-movers-panel{margin:24px 0 30px;padding:22px;border:1px solid rgba(217,182,110,.25);border-radius:14px;background:linear-gradient(145deg,#121e2b,#0c141e);color:var(--text)}
+.wealth-movers-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.wealth-movers-heading h2{margin:5px 0 6px;color:#f0e7d5;font:clamp(24px,3vw,32px) var(--serif);font-weight:400}
+.wealth-movers-heading p{max-width:650px;margin:0;color:#aab5c3;font-size:12px;line-height:1.65}
+.wealth-movers-status{padding:7px 11px;border:1px solid rgba(217,182,110,.28);border-radius:999px;color:var(--gold2);font-size:11px}
+.wealth-movers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wealth-movers-column{padding:15px 16px;border:1px solid rgba(144,157,174,.14);border-radius:10px;background:rgba(7,12,19,.42);min-width:0}
+.wealth-movers-column h3{margin:0 0 10px;color:#e6d6b7;font-size:13px;font-weight:700}
+.wealth-movers-column ol{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.wealth-mover-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(144,157,174,.12)}
+.wealth-mover-item:first-child{border-top:0}
+.wealth-mover-person{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.wealth-mover-person:hover strong{color:var(--gold2)}
+.wealth-mover-rank{display:grid;place-items:center;flex:0 0 28px;height:28px;border:1px solid rgba(217,182,110,.24);border-radius:7px;color:var(--gold2);font-size:10px;font-weight:800}
+.wealth-mover-identity{display:grid;min-width:0;gap:2px}
+.wealth-mover-identity strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f2f4f7;font-size:12px}
+.wealth-mover-identity small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8d9aaa;font-size:10px}
+.wealth-mover-change{display:grid;flex:0 0 auto;gap:2px;text-align:right;font-variant-numeric:tabular-nums}
+.wealth-mover-change strong{color:#83c79c;font-size:12px}
+.wealth-movers-decliners .wealth-mover-change strong{color:#e38a82}
+.wealth-mover-change small{color:#9aa7b5;font-size:10px}
+.wealth-mover-empty{padding:15px 0;color:#8d9aaa;font-size:11px}
+.wealth-movers-note{margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(144,157,174,.12);color:#8693a2;font-size:10px;line-height:1.6}
+@media(max-width:760px){.wealth-movers-panel{padding:16px}.wealth-movers-grid{grid-template-columns:1fr}.wealth-movers-heading{gap:10px}.wealth-movers-status{white-space:normal}.wealth-mover-item{gap:8px}.wealth-mover-identity small{max-width:190px}}

@@ -801,28 +801,6 @@
         }
       ]
     },
-    "bloomberg-index.html": {
-      "language": "en",
-      "title": "Bloomberg Billionaires Index — Official Source | RICHLIST",
-      "description": "Open Bloomberg's official Billionaires Index from RICHLIST. This is an external publisher source, not a duplicated RICHLIST ranking or mirrored dataset.",
-      "canonical": "https://richlist.pages.dev/bloomberg-index",
-      "robots": "index,follow",
-      "focus_keyword": "Bloomberg Billionaires Index",
-      "secondary_keywords": [
-        "Bloomberg Billionaires Index RICHLIST",
-        "billionaire intelligence",
-        "business research"
-      ],
-      "meta_keywords": [
-        "Bloomberg Billionaires Index",
-        "Bloomberg Billionaires Index RICHLIST",
-        "billionaire intelligence",
-        "business research"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
-    },
     "burman-family.html": {
       "language": "en",
       "title": "Burman Family Profile & Business | RICHLIST",
@@ -2470,28 +2448,6 @@
           ]
         }
       ]
-    },
-    "hi/bloomberg-index.html": {
-      "language": "hi",
-      "title": "Bloomberg Billionaires Index — आधिकारिक स्रोत | RICHLIST",
-      "description": "RICHLIST से Bloomberg की आधिकारिक Billionaires Index सूची खोलें। यह बाहरी स्रोत है; इसका डेटा RICHLIST में कॉपी या डुप्लिकेट नहीं किया जाता।",
-      "canonical": "https://richlist.pages.dev/hi/bloomberg-index",
-      "robots": "index,follow",
-      "focus_keyword": "Bloomberg Billionaires Index",
-      "secondary_keywords": [
-        "Bloomberg Billionaires Index सूची",
-        "धन-संपत्ति जानकारी",
-        "RICHLIST हिन्दी"
-      ],
-      "meta_keywords": [
-        "Bloomberg Billionaires Index",
-        "Bloomberg Billionaires Index सूची",
-        "धन-संपत्ति जानकारी",
-        "RICHLIST हिन्दी"
-      ],
-      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
-      "image_alt": "RICHLIST — Global Billionaire Intelligence",
-      "page_images": []
     },
     "hi/burman-family.html": {
       "language": "hi",
