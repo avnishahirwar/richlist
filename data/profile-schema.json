@@ -163,6 +163,37 @@
         "source_url": {
           "type": "string",
           "format": "uri"
+        },
+        "storage": {
+          "type": "string",
+          "enum": [
+            "first_party_static_asset",
+            "wikimedia_commons_remote",
+            "pib_free_reproduction"
+          ],
+          "description": "Storage mode for a licensed or first-party portrait."
+        },
+        "source_storage": {
+          "type": "string",
+          "enum": [
+            "wikimedia_commons_remote",
+            "pib_free_reproduction"
+          ],
+          "description": "Original source storage before local first-party materialization."
+        },
+        "original_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Original source file URL."
+        },
+        "mime_type": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "description": "Image MIME type."
         }
       },
       "required": [
