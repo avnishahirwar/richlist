@@ -38,6 +38,12 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: true
+          fetch-depth: 0
+
+      - name: Refresh the current branch tip before asset processing
+        run: |
+          git fetch origin "${GITHUB_REF_NAME}"
+          git reset --hard "origin/${GITHUB_REF_NAME}"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -69,4 +75,17 @@ jobs:
             exit 0
           fi
           git commit -m "Self-host licensed portrait assets"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_REF_NAME}"
+            if ! git rebase "origin/${GITHUB_REF_NAME}"; then
+              git rebase --abort || true
+              echo "Concurrent updates overlap generated portrait files; refusing to force-push." >&2
+              exit 1
+            fi
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo "Portrait asset push was rejected after three safe retries." >&2
+          exit 1

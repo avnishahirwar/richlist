@@ -1,6 +1,6 @@
 # RICHLIST
 
-Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The reviewed dataset currently contains 108 published profiles: 100 wealth-ranked profiles across its overlapping global, India and Madhya Pradesh/Bhopal lists, plus 8 supplementary unranked local business-leadership profiles.
+Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The source-backed dataset currently contains 167 published profile records. Published directory coverage is World 54/100, India 100/100, Madhya Pradesh 12/100 and Bhopal 6/100; these are overlapping directories, not 167 separate ranked individuals.
 
 ## Hosting and architecture
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
@@ -18,7 +18,7 @@ Social OAuth providers are read from the connected Supabase Auth settings and on
 Supabase email OTP/magic links require a verified custom SMTP sender. SMS sign-in is not enabled because third-party SMS can be chargeable. See [AUTH_SETUP.md](./AUTH_SETUP.md).
 
 ## Premium research tools
-Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers covering 17 of 63 published profiles and 18 company records. The D1 database has the required membership, session, follow, password and watchlist tables; the watchlist schema is present in production. Current user, subscription, follow and watchlist counts are all zero. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
+Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers covering 17 of 167 published profiles and 18 company records. The production D1 database has the required membership, session, follow, password and watchlist tables. Live checks on 30 December 2026 found zero registered users, subscriptions, watchlists and watchlist items. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
 
 ## One paid membership
 - Single plan only: ₹999 INR/month.
@@ -28,11 +28,11 @@ Premium dossier, company-ownership, downloadable-report and private-watchlist co
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
-- Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 28 December 2026, 24 of 63 published profiles have either a reliable date of birth or a dated age disclosure; the remaining 39 are undisclosed.
+- Each reviewed person has an individual profile in English and Hindi. All four English and four Hindi regional tables show source-based age, an age-range filter and age sorting. Age is shown only where the public date of birth or a dated age disclosure is supported by evidence; conflicting dates are withheld. As of 30 December 2026, 127 of 167 published profiles have either a verified date of birth or a dated reported-age disclosure; the remaining 40 are undisclosed.
 - Free comparison creates a downloadable HTML report card locally in the visitor's browser, with a print-to-PDF option. The comparison ignores a joint family estimate when individual ownership is not disclosed; the same family wealth must never be double-counted.
-- The list target is 100 per directory. Current published coverage is World 54/100, India 41/100, Madhya Pradesh 12/100 and Bhopal 6/100. Show actual reviewed coverage clearly and do not invent profiles, valuations or rank positions to fill gaps.
-- The active production intelligence release was verified on 28 December 2026 with 63 published people, 18 companies, 195 countries, 17 dossiers, 224 sources, 455 source links, 27 ownership relationships and 158 valuation records. The previous release is retained as superseded history.
-- The GitHub Actions automatic intelligence-sync workflow also requires repository Actions configuration: secret `CLOUDFLARE_API_TOKEN` and variables `CLOUDFLARE_ACCOUNT_ID` and `RICHLIST_INTELLIGENCE_DATABASE_ID`. The current active release was synchronized and verified directly; future automatic syncs will fail until these are configured.
+- The list target is 100 per directory. Current published coverage is World 54/100, India 100/100, Madhya Pradesh 12/100 and Bhopal 6/100. Individually attributable personal-wealth ranks are narrower: World 41, India 60, Madhya Pradesh 8 and Bhopal 3. Show these two coverage measures separately; never invent profiles, valuations or rank positions to fill gaps.
+- The active production intelligence release was imported at 12:17 IST and activated at 12:20 IST on 30 December 2026. Its manifest records 167 people, 18 companies, 195 countries, 3 additional areas, 17 dossiers, 505 records, 761 sources, 1,178 source links, 27 ownership relationships and 254 valuation records. The later GitHub `main` changes made after that release have not yet been mirrored into D1: the automatic sync failed because repository Actions configuration is missing `CLOUDFLARE_API_TOKEN` (secret), `CLOUDFLARE_ACCOUNT_ID` and `RICHLIST_INTELLIGENCE_DATABASE_ID` (variables). The previous release remains available as superseded history.
+- The GitHub Actions intelligence-sync workflow requires the repository secret `CLOUDFLARE_API_TOKEN` and variables `CLOUDFLARE_ACCOUNT_ID` and `RICHLIST_INTELLIGENCE_DATABASE_ID`. They must be configured before the next sync run; then rerun the workflow and verify the new active release.
 - Premium technical analysis remains unavailable until entitlement, lawful market-data licensing and release checks pass. The SEC issuer filing feed currently has no imported filings and is awaiting the configured contact identifier; it is not a live share-price or personal-wealth feed.
 
 ## Follow / share
@@ -64,7 +64,7 @@ Portraits require a suitable licence or documented permission. Record credit, li
 - Sources include YachtBuyer, Lürssen, Feadship, Port Nikau Marine, Forbes, Business Insider, Fox Business, SuperYacht Times, Wikimedia Commons and specialist vessel databases. Each record stores its supporting links and review date.
 
 ## SEO and source handling
-The current 2026 directories show 34 source-reviewed Global Top 100 entries, 24 India Top 100 entries, 12 Madhya Pradesh regional entries and 6 Bhopal entries. These are current coverage counts, not a claim that all 100 places in each directory have been researched. National, state and city rankings remain separate. The global wealth snapshot is dated 27 December 2026 at 05:20 EST; Indian estimates carry their own 11 September 2026 valuation date; Madhya Pradesh regional estimates carry 24 September 2026. Figures with different valuation dates must not be compared as a real-time synchronized dataset. All net-worth numbers are third-party estimates, not verified personal financial statements.
+The current 2026 directories show 54 source-reviewed Global Top 100 entries, 100 India Top 100 entries, 12 Madhya Pradesh regional entries and 6 Bhopal entries. Individual personal-wealth ranks remain narrower at 41, 60, 8 and 3 respectively. National, state and city rankings remain separate. Wealth estimates retain their own publisher valuation dates; the site is not a synchronized live quote feed. All net-worth numbers are third-party estimates, not verified personal financial statements.
 Homepage cards and individual public profiles are pre-rendered in HTML for crawling. Each profile has a clean URL, canonical, social-preview metadata, Person JSON-LD and source citations. Only source-reviewed profiles belong in the sitemap. Wealth-list sources are factual research references only; do not reproduce third-party compiled rankings, articles, photos, layouts or promotional placements.
 
 ## AdSense strategy
@@ -131,7 +131,7 @@ The World, India, Madhya Pradesh and Bhopal ranking pages now include a source-d
 
 These charts are **not live market quotes or an intraday personal-net-worth feed**. The current dataset does not contain multi-date comparable net-worth history, so no synthetic line chart or interpolated historical series is shown. A true live feed requires permitted source access, public-display rights, a documented update cadence and auditable timestamped snapshots. No paid data service or new running cost was introduced.
 
-Current published directory coverage remains World 54/100, India 41/100, Madhya Pradesh 12/100 and Bhopal 6/100. These are evidence-backed profiles, not filler slots. Local MP/Bhopal research must be expanded from individually source-verified candidates before those directories can responsibly claim 100 ranked people.
+Current published directory coverage remains World 54/100, India 100/100, Madhya Pradesh 12/100 and Bhopal 6/100. Individual personal-wealth ranks remain World 41, India 60, Madhya Pradesh 8 and Bhopal 3. These are evidence-backed profiles, not filler slots. Local MP/Bhopal research must be expanded from individually source-verified candidates before those directories can responsibly claim 100 individually ranked people.
 
 
 ## Forbes Real-Time wealth snapshot — 29 December 2026
