@@ -8048,12 +8048,6 @@
       },
       {
         "platform": "facebook",
-        "label": "Facebook — reported account",
-        "url": "https://www.facebook.com/michaeldell",
-        "official": false
-      },
-      {
-        "platform": "facebook",
         "label": "Facebook — public account linked from Michael Dell's Linktree",
         "url": "https://www.facebook.com/MichaelSDell",
         "official": false,
@@ -8179,11 +8173,11 @@
       },
       {
         "platform": "facebook",
-        "status": "reported",
-        "url": "https://www.facebook.com/michaeldell",
+        "status": "not_verified",
+        "url": null,
         "evidence_url": "https://linktr.ee/michaeldell",
-        "reviewed_at": "2026-12-28",
-        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
+        "reviewed_at": "2026-12-30",
+        "notes": "A later review of the person's self-managed Linktree lists a different Facebook destination (@MichaelSDell). This earlier @michaeldell URL is not being presented as the same account."
       },
       {
         "platform": "instagram",
