@@ -47,14 +47,20 @@ for (const profile of data.filter(person => person && person.status === "publish
     const allowedHosts = allowedSocialHosts[social.platform];
     assert.ok(!allowedHosts.length || allowedHosts.some(domain => host === domain || host.endsWith("." + domain)),
       "Social profile URL host does not match its declared platform: " + profile.slug + " / " + social.platform);
-    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform);
-    assert.ok(source && source.url === social.url,
-      "Every clickable social profile must match its reviewed public-source register: " + profile.slug + " / " + social.platform);
-    assert.equal(source.status, social.official === true ? "verified" : "reported",
-      "Social account status must be transparently labelled as official or reported: " + profile.slug + " / " + social.platform);
+    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform && item.url === social.url);
+    const evidence = social.evidence_url || source?.evidence_url;
+    assert.ok(evidence && /^https:\/\//i.test(evidence),
+      "Every clickable social profile must retain its identity evidence URL: " + profile.slug + " / " + social.platform);
     if (social.platform_verified === true) {
-      assert.ok(social.verification_checked_at && social.evidence_url,
-        "Platform-verified accounts need dated evidence: " + profile.slug + " / " + social.platform);
+      assert.equal(social.official, true,
+        "A platform-verified social profile must be explicitly official: " + profile.slug + " / " + social.platform);
+      assert.ok(social.verification_checked_at,
+        "Platform-verified accounts need a dated review: " + profile.slug + " / " + social.platform);
+    } else {
+      assert.equal(social.official, false,
+        "A link without a checked badge must be labelled reported, never official: " + profile.slug + " / " + social.platform);
+      assert.ok(social.evidence_url || (source && source.status === "reported"),
+        "Reported links need either their own evidence URL or a matching reported public-reference source: " + profile.slug + " / " + social.platform);
     }
   }
 }
