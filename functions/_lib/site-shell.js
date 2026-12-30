@@ -120,7 +120,7 @@ export function buildSiteHeader(pathname = "/") {
 }
 
 export function buildSiteFooter(pathname = "/") {
-  const isHindi = /^\/hi(?:\/|$)/i.test(pathname);
+  const isHindi = isHindiPath(pathname);
   const links = isHindi ? HI_FOOTER_LINKS : FOOTER_LINKS;
   const home = isHindi ? "/hi/" : "/";
   const brand = '<a class="brand" href="' + home + '" aria-label="RICHLIST home">' +
