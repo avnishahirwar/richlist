@@ -23284,8 +23284,8 @@
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
     "date_of_birth": null,
     "date_of_birth_source": null,
-    "date_of_birth_note": "No reliable public age or date of birth was independently confirmed for this family or individual profile.",
-    "date_of_birth_status": "not_verified",
+    "date_of_birth_note": "Exact date of birth is not verified; age is reported as published in Forbes India 2026 and is displayed only as a dated age snapshot.",
+    "date_of_birth_status": "age_reported_only",
     "reported_age": 77,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
