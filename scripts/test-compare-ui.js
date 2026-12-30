@@ -202,10 +202,10 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
   assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include optional return and inflation assumptions.");
-  const returnInput = html.match(/<input\\b[^>]*id="annual-return-rate"[^>]*>/);
-  const inflationInput = html.match(/<input\\b[^>]*id="annual-inflation-rate"[^>]*>/);
-  assert.ok(returnInput && !/\\brequired\\b/.test(returnInput[0]), path + " annual return must be optional.");
-  assert.ok(inflationInput && !/\\brequired\\b/.test(inflationInput[0]), path + " annual inflation must be optional.");
+  const returnInput = html.match(/<input\b[^>]*id="annual-return-rate"[^>]*>/);
+  const inflationInput = html.match(/<input\b[^>]*id="annual-inflation-rate"[^>]*>/);
+  assert.ok(returnInput && !/\brequired\b/.test(returnInput[0]), path + " annual return must be optional.");
+  assert.ok(inflationInput && !/\brequired\b/.test(inflationInput[0]), path + " annual inflation must be optional.");
   const salaryInput = html.match(/<input\b[^>]*id="monthly-salary"[^>]*>/);
   const savingsInput = html.match(/<input\b[^>]*id="monthly-savings"[^>]*>/);
   assert.ok(salaryInput && !/\brequired\b/.test(salaryInput[0]), path + " monthly salary must be optional.");
