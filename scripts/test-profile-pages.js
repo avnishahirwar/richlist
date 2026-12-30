@@ -109,9 +109,9 @@ for (const profile of published) {
         "Dynamic profile page has no first-party profile renderer: " + localePath);
     }
     assert.ok(/<meta name="robots" content="index,follow">/i.test(html),
+      "Published profile must be indexable: " + localePath);
     assert.doesNotMatch(html, /Loading source-reviewed profile|स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है/u,
       localePath + " must not expose a stale loading banner over a fully prerendered profile.");
-      "Published profile must be indexable: " + localePath);
 
     const decodedProfileHtml = html.replace(/&amp;/g, "&");
     assert.ok((profile.sources || []).every(source => decodedProfileHtml.includes(source.url)),
