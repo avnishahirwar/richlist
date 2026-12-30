@@ -99,7 +99,6 @@ function formatDailyChange(snapshot) {
 function getNetWorth(profile, dossier) {
   const scope = String(profile?.wealth_scope || dossier?.wealth_scope || "");
   const familyLinked = profile?.profile_type === "family_wealth_group" ||
-    profile?.compare_eligible === false ||
     /family-linked estimate|joint family estimate|combined family estimate|not attributable to one individual|not attributable to a single individual|family\/group-linked interests may be included|may include family-linked interests/i.test(scope);
   if (familyLinked) {
     return {
