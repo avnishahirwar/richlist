@@ -1284,6 +1284,94 @@
     "bhopal_personal_rank_as_of": {
       "type": "string",
       "description": "Methodology and valuation date for the source-reviewed personal-wealth rank."
+    },
+    "rank_global_annual_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Forbes World's Billionaires 2026 annual source-list rank; not the live or RICHLIST personal-wealth rank."
+    },
+    "global_annual_snapshot": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Forbes World's Billionaires annual estimate with its own valuation date. It is never merged with a separately dated real-time snapshot.",
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "net_worth_value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "net_worth_unit": {
+          "type": "string",
+          "enum": [
+            "million",
+            "billion",
+            "trillion"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "const": "USD"
+        },
+        "as_of_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "source_name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "published_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "country": {
+          "type": "string"
+        },
+        "industry": {
+          "type": "string"
+        },
+        "reported_age": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 124
+        },
+        "wealth_scope": {
+          "type": "string",
+          "enum": [
+            "individual",
+            "family_or_joint"
+          ]
+        },
+        "age_scope_note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "rank",
+        "net_worth_value",
+        "net_worth_unit",
+        "currency",
+        "as_of_date",
+        "source_url",
+        "wealth_scope"
+      ],
+      "additionalProperties": true
     }
   }
 }
