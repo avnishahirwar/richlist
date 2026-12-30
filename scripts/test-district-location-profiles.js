@@ -72,10 +72,10 @@ for(const path of [
   "https://richlist.pages.dev/dewas-rich-person-profiles",
   "https://richlist.pages.dev/hi/dewas-rich-person-profiles"
 ]) assert.ok(readFileSync("sitemap.xml","utf8").includes("<loc>"+path+"</loc>"),"Missing sitemap URL "+path);
-assert.equal((en.match(/data-person-count="1"/g)||[]).length,3);
-assert.match(en,/data-status="candidate"/);
-assert.match(en,/Dinesh Patidar/);
+assert.equal((en.match(/data-person-count="1"/g)||[]).length,55);
+assert.equal((en.match(/data-status="candidate"/g)||[]).length,53);
+assert.match(en,/Neena Vikram Verma/);
 assert.match(en,/Vinod Kumar Agarwal/);
 assert.match(en,/Dilip Suryavanshi/);
 assert.doesNotMatch(en,/regional-person-name[^<]*Suresh Singh Bhadoria/);
-console.log("District source-profile dataset remains valid; consolidated district directory exposes no more than one sourced person per district.");
+console.log("District research associations remain preserved; consolidated directory exposes one affidavit/wealth record for each of the 55 districts.");
