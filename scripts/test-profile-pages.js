@@ -131,6 +131,29 @@ for (const profile of published) {
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
+    assert.match(String(profile.reviewed_at || ""), /^\d{4}-\d{2}-\d{2}$/,
+      "Every published profile must have a real editorial review date: " + profile.slug);
+    const reviewedLabel = localePath.startsWith("hi" + path.sep)
+      ? "समीक्षित " + profile.reviewed_at
+      : "Reviewed " + profile.reviewed_at;
+    assert.ok(html.includes(reviewedLabel),
+      localePath + " must visibly distinguish the editorial review date.");
+    const webpageSchema = [...html.matchAll(/<script\b(?=[^>]*data-seo-webpage=["']true["'])[^>]*>([\s\S]*?)<\/script>/gi)]
+      .map(match => JSON.parse(match[1]))
+      .find(schema => schema.url === expectedUrl);
+    assert.ok(webpageSchema, localePath + " must expose its WebPage structured data.");
+    assert.equal(webpageSchema.dateModified, profile.reviewed_at,
+      localePath + " WebPage dateModified must match the profile's editorial review date.");
+
+    const sitemapLoc = "<loc>" + expectedUrl + "</loc>";
+    const sitemapLocIndex = sitemap.indexOf(sitemapLoc);
+    assert.ok(sitemapLocIndex >= 0, localePath + " must have a sitemap URL entry.");
+    const sitemapEntryStart = sitemap.lastIndexOf("<url>", sitemapLocIndex);
+    const sitemapEntryEnd = sitemap.indexOf("</url>", sitemapLocIndex);
+    const sitemapEntry = sitemap.slice(sitemapEntryStart, sitemapEntryEnd);
+    assert.ok(sitemapEntry.includes("<lastmod>" + profile.reviewed_at + "</lastmod>"),
+      localePath + " sitemap lastmod must match the editorial review date, not the build date.");
+
     const hasComparisonLink = html.includes("data-profile-comparison-link");
     if (profile.directory_classification === "public_business_leader" || profile.compare_eligible === false) {
       assert.ok(!hasComparisonLink, "A profile without an individual comparison basis must not offer a personal wealth comparison: " + localePath);
