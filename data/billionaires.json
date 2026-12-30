@@ -21069,7 +21069,7 @@
     "estimated_net_worth": "9.2 billion",
     "wealth_estimate_value": 9.2,
     "wealth_estimate_unit": "billion",
-    "wealth_scope": "Combined family or jointly ranked fortune reported by Forbes India; not attributable to one person's individual net worth.",
+    "wealth_scope": "Combined family or jointly ranked fortune reported by Forbes India; not attributable to one individual and not an audited personal balance sheet or liquid-cash figure.",
     "industry": "Financial services, gold loans and diversified group businesses",
     "industry_hi": "वित्तीय सेवाएँ, गोल्ड लोन और विविध कारोबारी गतिविधियाँ",
     "companies": [
@@ -22284,7 +22284,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Satyanarayan Nuwal"
   },
   {
     "slug": "rekha-jhunjhunwala",
@@ -22380,7 +22381,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Rekha Jhunjhunwala"
   },
   {
     "slug": "vivek-chaand-sehgal",
@@ -22476,7 +22478,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vivek Chaand Sehgal"
   },
   {
     "slug": "hasmukh-chudgar",
@@ -22572,7 +22575,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Hasmukh Chudgar"
   },
   {
     "slug": "shiv-kishan-agarwal-manohar-lal-madhusudan-agarwal",
@@ -22663,7 +22667,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Shiv Kishan Agarwal, Manohar Lal & Madhusudan Agarwal"
   },
   {
     "slug": "vijay-chauhan",
@@ -22759,7 +22764,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vijay Chauhan"
   },
   {
     "slug": "nithin-nikhil-kamath",
@@ -22850,7 +22856,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Nithin & Nikhil Kamath"
   },
   {
     "slug": "ramesh-rajeev-juneja",
@@ -22941,7 +22948,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Ramesh & Rajeev Juneja"
   },
   {
     "slug": "venu-srinivasan",
@@ -23037,7 +23045,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Venu Srinivasan"
   },
   {
     "slug": "adi-nadir-godrej",
@@ -23128,7 +23137,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Adi & Nadir Godrej"
   },
   {
     "slug": "harsh-mariwala-family",
@@ -23224,7 +23234,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Harsh Mariwala & Family"
   },
   {
     "slug": "girdhari-lal-bawri-banwari-lal-bawri-rajendra-agarwal",
@@ -23315,7 +23326,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Girdhari Lal Bawri, Banwari Lal Bawri & Rajendra Agarwal"
   },
   {
     "slug": "mangal-prabhat-lodha",
@@ -23411,7 +23423,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Mangal Prabhat Lodha"
   },
   {
     "slug": "murugappa-family",
@@ -23502,7 +23515,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Murugappa Family"
   },
   {
     "slug": "kailashchandra-nuwal",
@@ -23598,7 +23612,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Kailashchandra Nuwal"
   },
   {
     "slug": "burman-family",
@@ -23689,7 +23704,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Burman Family"
   },
   {
     "slug": "renuka-jagtiani",
@@ -23785,7 +23801,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Renuka Jagtiani"
   },
   {
     "slug": "balkrishan-goenka",
@@ -23881,7 +23898,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Balkrishan Goenka"
   },
   {
     "slug": "sridhar-vembu-siblings",
@@ -23977,7 +23995,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Sridhar Vembu & Siblings"
   },
   {
     "slug": "chandru-raheja",
@@ -24073,7 +24092,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Chandru Raheja"
   },
   {
     "slug": "singh-family",
@@ -24164,7 +24184,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Singh Family"
   },
   {
     "slug": "benu-gopal-bangur",
@@ -24260,7 +24281,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Benu Gopal Bangur"
   },
   {
     "slug": "dani-family",
@@ -24351,7 +24373,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Dani Family"
   },
   {
     "slug": "pawan-munjal-family",
@@ -24447,7 +24470,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Pawan Munjal & Family"
   },
   {
     "slug": "doshi-siblings",
@@ -24538,7 +24562,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Doshi Siblings"
   },
   {
     "slug": "kuldip-singh-gurbachan-singh-dhingra",
@@ -24629,7 +24654,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Kuldip Singh & Gurbachan Singh Dhingra"
   },
   {
     "slug": "vikas-oberoi",
@@ -24725,7 +24751,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vikas Oberoi"
   },
   {
     "slug": "baba-kalyani",
@@ -24821,7 +24848,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Baba Kalyani"
   },
   {
     "slug": "b-partha-saradhi-reddy",
@@ -24917,7 +24945,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "B. Partha Saradhi Reddy"
   },
   {
     "slug": "abhay-firodia",
@@ -25013,7 +25042,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Abhay Firodia"
   },
   {
     "slug": "vinod-anil-rai-gupta",
@@ -25104,7 +25134,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vinod & Anil Rai Gupta"
   },
   {
     "slug": "nusli-wadia",
@@ -25200,7 +25231,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Nusli Wadia"
   },
   {
     "slug": "gupta-family",
@@ -25291,7 +25323,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Gupta Family"
   },
   {
     "slug": "ajay-piramal",
@@ -25387,7 +25420,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Ajay Piramal"
   },
   {
     "slug": "yusuf-hamied",
@@ -25483,7 +25517,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Yusuf Hamied"
   },
   {
     "slug": "nirmal-minda",
@@ -25579,7 +25614,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Nirmal Minda"
   },
   {
     "slug": "irfan-razack-siblings",
@@ -25675,7 +25711,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Irfan Razack & Siblings"
   },
   {
     "slug": "mahendra-choksi",
@@ -25771,7 +25808,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Mahendra Choksi"
   },
   {
     "slug": "ranjan-pai",
@@ -25867,7 +25905,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Ranjan Pai"
   },
   {
     "slug": "vivek-jain",
@@ -25963,7 +26002,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vivek Jain"
   },
   {
     "slug": "karsanbhai-patel",
@@ -26059,7 +26099,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Karsanbhai Patel"
   },
   {
     "slug": "p-v-ramprasad-reddy",
@@ -26155,7 +26196,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "P.V. Ramprasad Reddy"
   },
   {
     "slug": "prathap-reddy",
@@ -26251,7 +26293,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Prathap Reddy"
   },
   {
     "slug": "sanjiv-goenka",
@@ -26347,7 +26390,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Sanjiv Goenka"
   },
   {
     "slug": "anand-mahindra",
@@ -26443,7 +26487,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Anand Mahindra"
   },
   {
     "slug": "harish-ahuja",
@@ -26539,7 +26584,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Harish Ahuja"
   },
   {
     "slug": "vakil-family",
@@ -26630,7 +26676,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Vakil Family"
   },
   {
     "slug": "anurang-jain-family",
@@ -26726,7 +26773,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Anurang Jain & Family"
   },
   {
     "slug": "g-m-rao",
@@ -26822,7 +26870,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "G.M.Rao"
   },
   {
     "slug": "alpana-dangi",
@@ -26918,7 +26967,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Alpana Dangi"
   },
   {
     "slug": "shyam-hari-bhartia",
@@ -27009,7 +27059,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Shyam & Hari Bhartia"
   },
   {
     "slug": "glenn-saldanha",
@@ -27105,7 +27156,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Glenn Saldanha"
   },
   {
     "slug": "lachhman-das-mittal",
@@ -27201,7 +27253,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Lachhman Das Mittal"
   },
   {
     "slug": "rajan-raheja",
@@ -27297,7 +27350,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Rajan Raheja"
   },
   {
     "slug": "amalgamations-family",
@@ -27388,7 +27442,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Amalgamations Family"
   },
   {
     "slug": "p-p-reddy-p-v-krishna-reddy",
@@ -27479,7 +27534,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "P.P. Reddy & P.V. Krishna Reddy"
   },
   {
     "slug": "satish-mehta",
@@ -27575,7 +27631,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Satish Mehta"
   },
   {
     "slug": "k-p-ramasamy-family",
@@ -27671,7 +27728,8 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "K.P. Ramasamy & Family"
   },
   {
     "slug": "mahima-datla",
@@ -27767,6 +27825,7 @@
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
       }
     ],
-    "reviewed_at": "2026-12-30"
+    "reviewed_at": "2026-12-30",
+    "name_hi": "Mahima Datla"
   }
 ]
