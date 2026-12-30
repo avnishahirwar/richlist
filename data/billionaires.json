@@ -960,7 +960,17 @@
     ],
     "rank_global_personal_2026": 2,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/jeffbezos/",
+        "evidence_url": "https://lexfridman.com/jeff-bezos/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Lex Fridman's official episode page explicitly labels instagram.com/jeffbezos as 'Jeff's Instagram'. This is strong third-party attribution but not a first-party Amazon/Blue Origin link or platform identity verification, so the account remains reported rather than verified."
+      }
+    ]
   },
   {
     "slug": "mark-zuckerberg",
@@ -1400,7 +1410,25 @@
     ],
     "rank_global_personal_2026": 3,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/zuck",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/zuck/",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
+      }
+    ]
   },
   {
     "slug": "larry-page",
@@ -2146,7 +2174,7 @@
       "Adani Ports"
     ],
     "rank_india_2026": 1,
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "2026 India rich-list release — valuation date and family-linked estimate",
@@ -2227,6 +2255,20 @@
         "title": "Gautam Adani — LinkedIn profile search result",
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/adanigautam",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported profile — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/gautam_adani",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
@@ -2458,6 +2500,32 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/gautam.adani/",
+        "evidence_url": "https://qoruz.com/gautam.adani/instagram",
+        "reviewed_at": "2026-12-28",
+        "notes": "Qoruz lists @gautam.adani as an Instagram profile for Gautam Adani and provides the matching public biography. This is third-party account attribution; no direct Adani Group website link or platform verification was confirmed, so status remains reported."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "evidence_url": "https://in.linkedin.com/in/adanigautam",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result identifies Gautam Adani, Adani Group, and the Chairman/Founder biography. The profile was matched against Adani Group's official leadership page. No LinkedIn verification badge was independently checked; account status is reported, not verified."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/gautam_adani",
+        "evidence_url": "https://x.com/gautam_adani",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile @gautam_adani describes its owner as Chairman, Adani Group, lists adani.com and matches the person's public name. The profile's platform badge/status was not independently confirmed; account status is reported."
       }
     ]
   },
@@ -5493,7 +5561,7 @@
       "Nykaa",
       "FSN E-Commerce Ventures"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -5552,6 +5620,13 @@
       },
       {
         "title": "Falguni Nayar — LinkedIn profile search result",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
         "source_type": "reported_social_reference",
@@ -5680,6 +5755,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Falguni Nayar, Nykaa.com and IIM Ahmedabad. Nykaa's official leadership page independently confirms her identity and CEO/founder role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ]
   },
@@ -6016,7 +6101,7 @@
       "Biocon Biologics",
       "Syngene International"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -6111,6 +6196,20 @@
         "title": "Kiran Mazumdar-Shaw — LinkedIn profile search result",
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/kiranshaw",
         "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
@@ -6235,6 +6334,24 @@
           }
         ]
       }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Kiran Mazumdar-Shaw, Biocon Group, and her biotechnology leadership biography. An ISB institutional profile also lists this LinkedIn URL. No LinkedIn verification badge was independently checked; account status is reported."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/kiranshaw",
+        "evidence_url": "https://x.com/kiranshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Biocon's own press note identifies the handle @kiranshaw and explicitly says to follow her on Twitter; X search results show the account bio as Executive Chairperson of Biocon Limited. The X platform verification badge was not independently inspected, so status remains reported rather than platform-verified."
+      }
     ]
   },
   {
@@ -6275,12 +6392,20 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1"
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6323,6 +6448,13 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -6400,7 +6532,17 @@
       }
     ],
     "rank_madhya_pradesh_personal_2026": 1,
-    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh. The company's official biography independently identifies Vinod K. Agarwal as Chairman and Managing Director. No LinkedIn verification badge was independently checked; account status is reported."
+      }
+    ]
   },
   {
     "slug": "anurag-mundhra",
@@ -6585,7 +6727,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6649,6 +6791,13 @@
         "publisher": "Shakti Pumps",
         "url": "https://shaktipumps.com/our-chairman/",
         "source_type": "official_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -6733,7 +6882,17 @@
       }
     ],
     "rank_madhya_pradesh_personal_2026": 4,
-    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn search result matches Dinesh Patidar, Shakti Pumps (India) Ltd., Indore and the Chairman & Whole-Time Director role. Shakti Pumps' official chairman page independently confirms that role and biography. No LinkedIn verification badge was independently checked; status remains reported."
+      }
+    ]
   },
   {
     "slug": "sunil-chordia",
@@ -7070,7 +7229,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -7131,6 +7290,13 @@
       },
       {
         "title": "Dilip Suryavanshi — LinkedIn profile search result",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
         "source_type": "reported_social_reference",
@@ -7210,7 +7376,17 @@
     "rank_madhya_pradesh_personal_2026": 3,
     "rank_bhopal_personal_2026": 1,
     "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
-    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal, Madhya Pradesh. Dilip Buildcon's official leadership page independently confirms his company leadership role. No LinkedIn verification badge was independently checked; account status is reported."
+      }
+    ]
   },
   {
     "slug": "devendra-jain",
@@ -8301,7 +8477,25 @@
     ],
     "rank_global_personal_2026": 6,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/michaeldell/",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "A Linktree page titled @michaeldell lists the Instagram account together with Michael Dell's official Dell website and other professional links. Linktree is a self-managed link hub but no platform badge was independently checked; status remains reported."
+      },
+      {
+        "platform": "facebook",
+        "status": "reported",
+        "url": "https://www.facebook.com/michaeldell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
+      }
+    ]
   },
   {
     "slug": "larry-ellison",
@@ -10436,7 +10630,25 @@
     ],
     "rank_global_personal_2026": 12,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/BillGates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists Bill Gates on Facebook."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/thisisbillgates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists @thisisbillgates on Instagram."
+      }
+    ]
   },
   {
     "slug": "changpeng-zhao",
@@ -11480,7 +11692,25 @@
     ],
     "rank_global_personal_2026": 15,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/mikebloomberg",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Facebook page."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/mikebloomberg/",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Instagram account."
+      }
+    ]
   },
   {
     "slug": "hinduja-family",
@@ -12332,6 +12562,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/anilagarwal_vedanta/",
+        "evidence_url": "https://www.hindustantimes.com/trending/indian-billionaire-reveals-he-loves-working-with-gen-z-despite-having-very-little-in-common-101773812779942.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Two independent published reports identify this handle as Anil Agarwal's account and embed/link a post from it (Kalinga Voice, 23 February 2023; Hindustan Times, 18 March 2026). The account itself and platform verification badge were not independently inspected, so it remains reported rather than verified."
       }
     ]
   },
@@ -16023,7 +16263,7 @@
     "currency": "USD",
     "as_of_date": "2026-09-11",
     "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
-    "reviewed_at": "2026-12-28",
+    "reviewed_at": "2026-12-30",
     "regional_rankings": {},
     "compare_eligible": true,
     "achievements": [
@@ -16088,6 +16328,13 @@
         "url": "https://www.boomlive.in/fact-check/fake-linkedin-profile-uday-kotak-fact-check-21877",
         "source_type": "reported_social_reference",
         "published_date": "2023-10-07",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/udaykotak",
+        "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -16252,6 +16499,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/udaykotak",
+        "evidence_url": "https://x.com/udaykotak",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X search results show the @udaykotak profile and recent posts describing Uday Kotak as Founder & Director, Kotak Mahindra Bank. BOOM's fact-check records that Kotak used this verified X account to warn that an impersonating LinkedIn profile was fake; current platform verification badge was not independently inspected, so status remains reported."
       }
     ]
   },
@@ -18465,7 +18722,17 @@
     ],
     "rank_global_personal_2026": 25,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-27"
+    "global_personal_rank_as_of": "2026-12-27",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/aliko_dangotegcon/",
+        "evidence_url": "https://www.bellanaija.com/2018/07/aliko-dangote-joins-instagram/",
+        "reviewed_at": "2026-12-28",
+        "notes": "BellaNaija reported on 4 July 2018 that Aliko Dangote joined Instagram using @aliko_dangotegcon and reproduced an embedded post. This is a historical media attribution, not direct platform verification; current ownership/activity should be rechecked."
+      }
+    ]
   },
   {
     "slug": "masayoshi-son",
@@ -22793,6 +23060,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Yusuff Ali — honorary academic awards documented by LuLu Group",
+        "publisher": "LuLu Group / Yusuff Ali official website",
+        "url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -22880,6 +23153,20 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Doctor of Letters (D.Litt.), honorary degree",
+        "institution": "Aligarh Muslim University",
+        "year": "2014",
+        "source_url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony"
+      },
+      {
+        "qualification": "Honorary doctorate",
+        "institution": "Middlesex University",
+        "year": "2018",
+        "source_url": "https://www.luluretail.com/media/news/lulu-group-chairman-and-managing-director-yusuff-ali-ma-receives-honorary-doctorate-from-sheikh-nahyan-bin-mubarak-al-nahyan-at-middlesex-university"
       }
     ]
   },
@@ -23076,6 +23363,19 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Formal education not completed; joined the family business before completing college",
+        "institution": "Not stated",
+        "source_url": "https://www.joyalukkas.in/about-us-board-members"
+      },
+      {
+        "qualification": "Doctor of Literature (D.Litt.), honorary degree",
+        "institution": "Chitkara University",
+        "year": "2025",
+        "source_url": "https://www.prnewswire.com/in/news-releases/chitkara-university-confers-honorary-doctorate-on-joy-alukkas-for-entrepreneurial-excellence-302416935.html"
       }
     ]
   },
@@ -23914,7 +24214,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Matriculation completed",
+        "institution": "Institution not named in the Government of India Padma Awards citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Solar Industries India, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.15 billion",
@@ -23937,6 +24244,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Padma Shri 2026 citation — Satyanarayan Nuwal biography",
+        "publisher": "Government of India, Padma Awards",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -24045,7 +24358,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Commerce (B.Com.)",
+        "institution": "Chinai College of Commerce, Mumbai",
+        "source_url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Rare Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.1 billion",
@@ -24068,6 +24387,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Rekha Jhunjhunwala — company director appointment filing and education disclosure",
+        "publisher": "Rare Equity Private Limited",
+        "url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -24938,7 +25263,19 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Engineering degree (discipline not specified in the cited company biography)",
+        "institution": "University of Madras",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Purdue University, USA",
+        "year": "1977",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with TVS Motor Company, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "7.2 billion",
@@ -24961,6 +25298,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Venu Srinivasan — education and Purdue alumni details",
+        "publisher": "TVS Motor Company",
+        "url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -27485,7 +27828,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Master of Science (M.Sc.) in Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Synthetic Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Hetero Labs, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.95 billion",
@@ -27508,6 +27862,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. B. Partha Saradhi Reddy — official leadership and education biography",
+        "publisher": "Hetero Group",
+        "url": "https://www.hetero.com/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28124,7 +28484,26 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (Honours)",
+        "institution": "University of Bombay",
+        "year": "1975",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Master in Management Studies (MMS)",
+        "institution": "Jamnalal Bajaj Institute of Management Studies, University of Bombay",
+        "year": "1977",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Advanced Management Programme",
+        "institution": "Harvard Business School",
+        "year": "1992",
+        "source_url": "https://piramalfoundation.org/people"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Piramal Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.4 billion",
@@ -28147,6 +28526,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Ajay Piramal — official biography and education",
+        "publisher": "Piramal Foundation",
+        "url": "https://piramalfoundation.org/people",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28255,7 +28640,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Graduated with honours (degree title not specified in the cited fellowship biography)",
+        "institution": "University of Cambridge",
+        "year": "1957",
+        "source_url": "https://royalsociety.org/people/yusuf-hamied-14095/"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Organic Chemistry",
+        "institution": "University of Cambridge, Christ's College",
+        "year": "1960",
+        "source_url": "https://www.christs.cam.ac.uk/college/people/fellows/dr-yusuf-hamied"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Cipla, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.36 billion",
@@ -28278,6 +28676,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Yusuf Hamied — Royal Society and Christ's College academic biography",
+        "publisher": "Royal Society / Christ's College, University of Cambridge",
+        "url": "https://www.royalsociety.org/people/yusuf-hamied-14095/",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28386,7 +28790,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (B.Sc.)",
+        "institution": "Institution not stated in the company's director qualification disclosure",
+        "source_url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Uno Minda, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.3 billion",
@@ -28409,6 +28819,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Nirmal Kumar Minda — AGM notice and director qualification disclosure",
+        "publisher": "UNO Minda Limited",
+        "url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28776,7 +29192,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Medical graduate",
+        "institution": "Kasturba Medical College, Manipal",
+        "source_url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Manipal Health Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.07 billion",
@@ -28799,6 +29221,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Ranjan Pai — official leadership biography",
+        "publisher": "Manipal Academy of Higher Education",
+        "url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29300,7 +29728,23 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree (field not specified in the cited oral history)",
+        "institution": "Madras Christian College",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Doctor of Medicine (MD)",
+        "institution": "Stanley Medical College, Chennai",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Cardiology fellowship training",
+        "institution": "Massachusetts General Hospital, Boston",
+        "source_url": "https://www.apolloclinic.com/our-chairmans-profile"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Apollo Hospitals Enterprise, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.98 billion",
@@ -29323,6 +29767,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Prathap C. Reddy — academic background and medical training",
+        "publisher": "Harvard Business School Baker Library / Apollo Clinic",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29431,7 +29881,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Completed education; the cited institutional profile does not specify the degree title",
+        "institution": "St. Xavier's College, Kolkata",
+        "source_url": "https://sxuk.edu.in/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with RP-Sanjiv Goenka Group, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.7 billion",
@@ -29454,6 +29910,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Sanjiv Goenka — institutional biography",
+        "publisher": "St. Xavier's University, Kolkata",
+        "url": "https://sxuk.edu.in/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29586,6 +30048,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/anandmahindra",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -29664,6 +30133,25 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/anandmahindra",
+        "official": false,
+        "evidence_url": "https://x.com/anandmahindra"
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/anandmahindra",
+        "evidence_url": "https://x.com/anandmahindra",
+        "reviewed_at": "2026-12-30",
+        "notes": "Mahindra's official biography identifies Anand Mahindra as Chairman of Mahindra Group; X/Twitter's own blog historically identifies @anandmahindra as the account of Mahindra Group's Executive Chairman, and recent public posts use that account. The current platform verification badge was not independently inspected; status remains reported."
       }
     ]
   },
@@ -30460,7 +30948,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Pharmacy",
+        "institution": "University of Mumbai",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Leonard N. Stern School of Business, New York University",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Glenmark Pharmaceuticals, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.3 billion",
@@ -30483,6 +30982,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Glenn Saldanha — official board biography and education",
+        "publisher": "Glenmark Pharmaceuticals",
+        "url": "https://glenmarkpharma.com/board-of-directors/",
         "accessed_date": "2026-12-30"
       }
     ],
