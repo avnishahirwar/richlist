@@ -10,7 +10,7 @@
   const root=hindi?"../":"./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
   const genderLabels={Male:"पुरुष",Female:"महिला","Not publicly disclosed":undisclosed};
-  const countryLabels={"India":"भारत","United States":"अमेरिका","China":"चीन","France":"फ्रांस","Mexico":"मेक्सिको","Italy":"इटली","Japan":"जापान","Germany":"जर्मनी","Canada":"कनाडा","Nigeria":"नाइजीरिया","Hong Kong":"हांगकांग","Spain":"स्पेन","United Kingdom":"यूनाइटेड किंगडम"};
+  const countryLabels={"India":"भारत","United States":"अमेरिका","China":"चीन","France":"फ्रांस","Mexico":"मेक्सिको","Italy":"इटली","Japan":"जापान","Germany":"जर्मनी","Canada":"कनाडा","Nigeria":"नाइजीरिया","Hong Kong":"हांगकांग","Spain":"स्पेन","United Kingdom":"यूनाइटेड किंगडम","Not publicly disclosed":"सार्वजनिक रूप से उपलब्ध नहीं"};
   const stateLabels={"Madhya Pradesh":"मध्य प्रदेश","Maharashtra":"महाराष्ट्र","Delhi":"दिल्ली","Gujarat":"गुजरात","Telangana":"तेलंगाना"};
   const cityLabels={"Bhopal":"भोपाल","Indore":"इंदौर","Mumbai":"मुंबई","Ahmedabad":"अहमदाबाद","Delhi":"दिल्ली","Pune":"पुणे","Hyderabad":"हैदराबाद","New Delhi":"नई दिल्ली","London":"लंदन"};
   function getBand(value) {
