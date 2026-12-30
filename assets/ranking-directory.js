@@ -8,6 +8,10 @@
   const rows=[...document.querySelectorAll(".ranking-row")];
   const body=document.getElementById("ranking-table-body");
   const count=document.getElementById("ranking-result-count");
+  const rankScopeFilter=document.getElementById("ranking-rank-filter");
+  const rankScopeButtons=[...document.querySelectorAll("[data-rank-scope]")];
+  const emptyState=document.getElementById("ranking-empty-state");
+  let selectedRankScope=rankScopeFilter?"all":"";
   const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
   const root=hindi?"../":"./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
@@ -26,10 +30,20 @@
     if(age<70)return "60-69";
     return "70-plus";
   }
+  function getRankValue(row,scope) {
+    const entry=row.querySelector('.rank-entry[data-rank-key="' + scope + '"], .rank-cell[data-rank-key="' + scope + '"]');
+    const value=Number(entry?.dataset.rankValue);
+    return Number.isInteger(value)&&value>0?value:null;
+  }
+  function getSortRank(row) {
+    const scope=selectedRankScope&&selectedRankScope!=="all"?selectedRankScope:(rankScopeFilter?.dataset.defaultScope||"");
+    if(scope)return getRankValue(row,scope)??99999;
+    return Number(row.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+  }
   function compareRows(a,b) {
     const mode=sort.value;
-    const rankA=Number(a.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
-    const rankB=Number(b.querySelector(".rank-number")?.textContent.replace(/[^0-9]/g,""))||99999;
+    const rankA=getSortRank(a);
+    const rankB=getSortRank(b);
     if(mode==="daily-gain"||mode==="daily-loss"||mode==="daily-move") {
       const key=mode==="daily-move"?"dailyPercent":"dailyChange";
       const rawA=Number(a.dataset[key]),rawB=Number(b.dataset[key]);
@@ -62,7 +76,8 @@
     rows.forEach(row=>{
       const band=getBand(row.dataset.age);
       row.dataset.ageBand=band;
-      const ok=(!q||(row.dataset.name||"").includes(q))&&
+      const rankOk=!rankScopeFilter||selectedRankScope==="all"||getRankValue(row,selectedRankScope)!==null;
+      const ok=rankOk&&(!q||(row.dataset.name||"").includes(q))&&
         (!g||row.dataset.gender===g)&&(!a||band===a)&&
         (!country||row.dataset.countryKey===country)&&
         (!industry||row.dataset.industryKey===industry);
@@ -70,6 +85,7 @@
       if(ok)visible++;
     });
     rows.sort(compareRows).forEach(row=>body.append(row));
+    if(emptyState){emptyState.hidden=visible>0;body.append(emptyState);}
     count.textContent=visible+(hindi?" प्रोफ़ाइल":" profiles");
   }
   function populateFilter(select, options) {
@@ -224,6 +240,14 @@
     filter();
   }
   search.addEventListener("input",filter);
+  if(rankScopeButtons.length){
+    rankScopeButtons.forEach(button=>button.addEventListener("click",()=>{
+      selectedRankScope=button.dataset.rankScope||"all";
+      rankScopeButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      if(sort)sort.value="rank";
+      filter();
+    }));
+  }
   [gender,ageFilter,countryFilter,industryFilter,sort].filter(Boolean).forEach(control=>control.addEventListener("change",filter));
   const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
   if(toggle&&nav){
