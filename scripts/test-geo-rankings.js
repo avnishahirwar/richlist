@@ -401,3 +401,52 @@ for (const [age, label] of batchTwoAgeChecks) {
   assert.ok(globalHtmlHi.includes('data-age="' + age + '"'), "Hindi World directory must expose age " + age + ".");
   assert.ok(globalHtmlHi.includes(age + " वर्ष"), "Hindi World directory must display " + age + " वर्ष.");
 }
+
+
+// Every regional directory publishes all four person-level rank columns.
+const fourRankDirectoryCases = [
+  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
+];
+const rankFieldForTest = {
+  world: profile => profile.rank_global_2026,
+  india: profile => profile.rank_india_2026,
+  "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
+  bhopal: profile => profile.regional_rankings?.bhopal_2026
+};
+const rankKeysForTest = ["world", "india", "madhya-pradesh", "bhopal"];
+for (const item of fourRankDirectoryCases) {
+  const html = fs.readFileSync(new URL("../" + item.path, import.meta.url), "utf8");
+  const headers = html.match(/<thead[\s\S]*?<\/thead>/)?.[0] || "";
+  for (const label of item.labels) assert.ok(headers.includes(label), item.path + " must show " + label + ".");
+  const rows = [...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/g)].map(match => match[0]);
+  assert.equal(rows.length, item.count, item.path + " must retain every reviewed directory entry.");
+  for (const row of rows) {
+    const href = row.match(/class="person-link" href="([^"]+)"/)?.[1] || "";
+    const slug = decodeURIComponent(href.split("/").pop().replace(/\.html?$/i, ""));
+    const person = published.find(profile => profile.slug === slug);
+    assert.ok(person, item.path + " must link to a published person: " + slug);
+    const cells = [...row.matchAll(/<td class="([^"]*rank-cell[^"]*)" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>([^<]*)<\/td>/g)];
+    assert.equal(cells.length, 4, item.path + " must render exactly four rank cells for " + slug + ".");
+    const byKey = new Map(cells.map(match => [match[2], match]));
+    for (const key of rankKeysForTest) {
+      const cell = byKey.get(key);
+      assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
+      const numeric = Number(rankFieldForTest[key](person));
+      const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
+      assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
+      assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
+      if (key === item.scope) assert.ok(cell[1].includes("rank-number"), item.path + " must retain the current directory rank as the sort key.");
+    }
+  }
+}
+const profileRankingScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(profileRankingScript.includes("function renderProfileRankingSummary"), "Individual profiles must render a four-rank summary.");
+assert.ok(profileRankingScript.includes('profile-ranking-summary'), "The four-rank summary must have a stable page anchor.");
+assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);"), "The four-rank summary must use each person's merged profile data.");
