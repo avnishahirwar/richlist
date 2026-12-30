@@ -223,6 +223,8 @@ assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amo
   "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
   "Profile discovery must include all currencies in All lists.");
+assert.ok(ui.includes("isIndividuallyComparable(profile) || publishedReferenceEstimates(profile).length > 0"),
+  "The profile picker must exclude published profiles without a source-backed wealth estimate or reference.");
 assert.ok(ui.includes('noMatch:"No published profiles match the selected filters."') &&
   ui.includes('noMatch:"चुने गए फ़िल्टर से मेल खाती कोई प्रकाशित प्रोफ़ाइल नहीं मिली।"'),
   "Empty search states must describe active filters, not imply currency-based exclusion.");
@@ -235,6 +237,11 @@ assert.ok(ui.includes("navigator.share") && ui.includes("navigator.canShare") &&
   ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport") &&
   ui.includes("copy.shareUnavailable"),
   "The share action must share the PNG when supported and fall back to a page link.");
+assert.ok(ui.includes("latestReportImageBlob") && ui.includes("prepareReportImage(reportSnapshot)") &&
+  ui.includes("const sharePromise=navigator.share") &&
+  ui.includes("if(reportToolbar)reportToolbar.hidden=true") &&
+  ui.includes("if(reportToolbar)reportToolbar.hidden=false"),
+  "The PNG must be prepared before enabling the native share-sheet button, and report actions must hide when inputs change.");
 assert.ok(!ui.includes("createReportHtml") && !ui.includes("download-report-html") &&
   !ui.includes("text/html;charset=utf-8"),
   "The HTML report download must be removed.");
@@ -308,6 +315,9 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
   assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include optional return and inflation assumptions.");
   assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"'), path + " must include image-save and share actions.");
+  assert.ok(/class="report-toolbar"[^>]*hidden/.test(html), path + " report actions must be hidden until a report is completed.");
+  assert.ok(!html.includes('class="technical-locked"'), path + " must omit the unfinished Premium teaser from the comparison page.");
+  assert.ok(!html.includes('class="ad-slot"'), path + " must omit the empty advertisement placeholder from the comparison page.");
   assert.ok(!html.includes('id="download-report-html"') && !html.includes('HTML report') && !html.includes('HTML रिपोर्ट डाउनलोड'), path + " must not expose an HTML download action.");
   const returnInput = html.match(/<input\b[^>]*id="annual-return-rate"[^>]*>/);
   const inflationInput = html.match(/<input\b[^>]*id="annual-inflation-rate"[^>]*>/);
