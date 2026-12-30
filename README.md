@@ -150,3 +150,14 @@ Current published directory coverage remains World 54/100, India 100/100, Madhya
 - Premium bulk export endpoint: /api/premium/exports supports CSV, Excel-compatible SpreadsheetML .xls and JSON for profiles, dossiers, ownership and the full multi-sheet research package. Each request uses the active-membership entitlement check and PREMIUM_REPORTS_LIVE.
 - Print-ready complete report opens the browser print dialog for PDF saving; it is not a server-generated binary PDF.
 - Important limitation: data/billionaires.json remains a public static asset used by directory filtering. Premium gates the export API, but does not make that existing public source file private. See docs/FEEDS-EMBEDS-AND-PREMIUM-EXPORTS.md.
+
+
+## Madhya Pradesh district business-location profiles — 30 December 2026
+
+- The location directory links Bhopal, Indore and Dhar to their business-profile pages. Bhopal retains its existing six-profile directory; Indore has six profile associations; Dhar has three Pithampur, District Dhar company-location associations.
+- These are **public business-location associations** based on company registered/corporate offices or operating/manufacturing facilities. They are not claims about personal residence, beneficial ownership of a facility, or district-level net-worth rankings.
+- A profile may appear in more than one district when independent office/facility evidence supports each location. District counts are overlapping and must not be added together.
+- The displayed rank is the existing source-based Madhya Pradesh personal rank only. It is not a rank within Indore, Dhar or Bhopal.
+- The other 52 Madhya Pradesh districts remain research pending. Research pending does not mean the district has no wealthy people.
+- No unlicensed portrait was added. Existing initials placeholders remain until a reusable portrait licence or documented permission can be recorded in the profile dataset.
+- The location-association source records are stored in `data/location-profiles.json`; district pages and sitemap entries have English and Hindi versions.
