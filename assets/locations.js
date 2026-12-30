@@ -18,7 +18,7 @@
       card.hidden=!show;
       if(show)visible++;
     });
-    if(count) count.textContent=hindi?visible+" / "+cards.length+" स्थान":visible+" of "+cards.length+" locations";
+    if(count) { const label=count.dataset.label||(hindi?"स्थान":"locations"); count.textContent=visible+" / "+cards.length+" "+label; }
     if(empty) empty.hidden=visible!==0;
   }
   search?.addEventListener("input",filter);
