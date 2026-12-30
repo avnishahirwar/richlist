@@ -1,0 +1,47 @@
+(() => {
+  const header = document.querySelector('header.site-header[data-site-shell="header"]');
+  const menu = header?.querySelector("[data-site-shell-toggle]");
+  const nav = header?.querySelector("#primary-nav");
+  const year = document.getElementById("year");
+  const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi") ||
+    window.location.pathname === "/hi" || window.location.pathname.startsWith("/hi/");
+
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  if (menu && nav) {
+    const setMenuOpen = open => {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open
+        ? (hindi ? "नेविगेशन बंद करें" : "Close navigation")
+        : (hindi ? "नेविगेशन खोलें" : "Open navigation"));
+      menu.textContent = open ? "×" : "☰";
+      nav.classList.toggle("open", open);
+    };
+
+    menu.addEventListener("click", () => {
+      setMenuOpen(menu.getAttribute("aria-expanded") !== "true");
+    });
+
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+
+    document.addEventListener("click", event => {
+      if (menu.getAttribute("aria-expanded") === "true" &&
+          !menu.contains(event.target) && !nav.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
+    window.addEventListener("resize", () => {
+      if (window.matchMedia("(min-width: 1201px)").matches) setMenuOpen(false);
+    });
+  }
+
+  document.documentElement.classList.add("site-shell-ready");
+})();
