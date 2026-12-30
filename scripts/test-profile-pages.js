@@ -451,3 +451,52 @@ const arnaultHurun = data.find(person => person.slug === "bernard-arnault-family
   .third_party_wealth_estimates.find(item => item.publisher === "Hurun Research Institute");
 assert.match(arnaultHurun.wealth_scope, /family-linked|scope is not identical/i,
   "The Hurun estimate on a family-linked RICHLIST profile must retain the scope caveat.");
+
+// Bloomberg source page must cross-reference existing person records without creating duplicates.
+const expectedBloombergSlugs = [
+  "gautam-adani",
+  "mukesh-ambani",
+  "savitri-jindal",
+  "lakshmi-mittal",
+  "sunil-bharti-mittal",
+  "cyrus-poonawalla",
+  "shiv-nadar",
+  "dilip-shanghvi",
+  "kumar-mangalam-birla",
+  "radhakishan-damani-family",
+  "uday-kotak",
+  "shapoor-mistry-family",
+  "nusli-wadia"
+];
+assert.equal(new Set(expectedBloombergSlugs).size, 13,
+  "Bloomberg cross-reference must contain 13 unique RICHLIST slugs.");
+const bloombergEnglishPage = fs.readFileSync(path.join(ROOT, "bloomberg-index.html"), "utf8");
+const bloombergHindiPage = fs.readFileSync(path.join(ROOT, "hi", "bloomberg-index.html"), "utf8");
+const bloombergUrlOwners = [];
+for (const slug of expectedBloombergSlugs) {
+  const person = data.find(profile => profile.slug === slug);
+  assert.ok(person, "Bloomberg cross-reference must point to an existing profile: " + slug);
+  const matches = (person.sources || []).filter(source =>
+    source.publisher === "Bloomberg" &&
+    /^https:\/\/www\.bloomberg\.com\/billionaires\/profiles\//.test(source.url || ""));
+  assert.equal(matches.length, 1,
+    "Each cross-referenced profile must have exactly one Bloomberg source URL: " + slug);
+  bloombergUrlOwners.push({ slug, url: matches[0].url });
+  assert.ok(bloombergEnglishPage.includes("./" + slug + ".html"),
+    "English Bloomberg source page must link to the existing RICHLIST profile: " + slug);
+  assert.ok(bloombergHindiPage.includes("../" + slug + ".html"),
+    "Hindi Bloomberg source page must link to the existing RICHLIST profile: " + slug);
+  assert.ok(bloombergEnglishPage.includes(matches[0].url) && bloombergHindiPage.includes(matches[0].url),
+    "Both source pages must link to the matching Bloomberg individual profile: " + slug);
+}
+assert.equal(new Set(bloombergUrlOwners.map(item => item.url)).size, bloombergUrlOwners.length,
+  "A Bloomberg profile URL must not map to multiple RICHLIST people.");
+assert.match(bloombergEnglishPage, /https:\/\/www\.bloomberg\.com\/billionaires\//,
+  "English source gateway must link to Bloomberg's official index.");
+assert.match(bloombergHindiPage, /https:\/\/www\.bloomberg\.com\/billionaires\//,
+  "Hindi source gateway must link to Bloomberg's official index.");
+assert.ok(fs.readFileSync(path.join(ROOT, "global-top-100.html"), "utf8").includes("bloomberg-index.html"),
+  "World directory must link to the Bloomberg source gateway.");
+assert.ok(fs.readFileSync(path.join(ROOT, "hi", "global-top-100.html"), "utf8").includes("bloomberg-index.html"),
+  "Hindi World directory must link to the Bloomberg source gateway.");
+
