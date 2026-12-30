@@ -690,10 +690,10 @@
     const history = profileHistory(profile);
     const changes = profileChanges(history);
     const snapshot = profile.global_realtime_snapshot;
-    const snapshotDate = String(snapshot?.as_of_date || "");
+    const validSnapshotDate = /^\d{4}-\d{2}-\d{2}$/.test(snapshotDate) && Number.isFinite(Date.parse(snapshotDate));
     const validSnapshotDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(snapshotDate) && Number.isFinite(Date.parse(snapshotDate));
     const validSnapshotChange = !familyWealth && snapshot && snapshot.currency === "USD" &&
-      validSnapshotDate && snapshotDate === profile.as_of_date &&
+      typeof snapshot.source_url === "string" && snapshot.source_url.startsWith("https://") &&
       /^https:\\/\\//i.test(snapshot.source_url || "") &&
       snapshot.daily_change_usd_million !== null && snapshot.daily_change_usd_million !== undefined &&
       Number.isFinite(Number(snapshot.daily_change_usd_million));
