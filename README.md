@@ -114,15 +114,13 @@ The scheduler source is `workers/richlist-push-alerts.js`, with its free-first C
 Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
 
 
-## One-person-per-region rich lists — 30 December 2026
+## One-person-per-region wealth and affidavit records — 30 December 2026
 
-- The bilingual `/locations` pages list India's 28 states only (union territories are excluded). Each state card displays at most one person, with a status that distinguishes a source-reported leader, origin-only connection, candidate, or not-yet-verified state.
-- The bilingual `/madhya-pradesh-districts` pages list all 55 MP districts. Each district card displays at most one person; no separate person profile page is linked from these regional cards.
-- Current MP district entries: Indore — Vinod Kumar Agarwal (Hurun 2026 MP #1); Bhopal — Dilip Suryavanshi (reported top listed businessman in Bhopal); Dhar — Dinesh Patidar is shown only as a business-location candidate tied to a Pithampur/Shakti Pumps facility, not as a verified district-wide #1. The other 52 districts remain not independently verified.
-- State page counts: 10 source-reported state leaders, 3 origin-only references, 2 candidates, and 13 states still pending. A person whose birthplace or company location is linked to a state is not automatically a richest resident.
-- Machine-readable records and source links: `data/regional-richest.json`. Source dates and geography basis are shown beside the single person entry. Missing evidence is displayed explicitly instead of filling a slot with a guess.
-- The separate `data/location-profiles.json` and existing city/district business-profile pages remain available as research records; they are not bulk-listed from the one-person-per-region directories.
-- Official geography coverage remains based on the National Portal of India and Madhya Pradesh district sources. No wealth inference is made from company turnover, valuation, campus size, or facility location alone.
+- The bilingual `/locations` page lists one person for each of India's 28 states. Published wealth-list leaders, origin-only references and affidavit-based candidates are labelled separately. Where a wealth ranking is unavailable, the page uses the highest declared-assets MLA in the latest analysed state-election affidavit; this is not a ranking of all state residents.
+- The bilingual `/madhya-pradesh-districts` page lists exactly one person for each of 55 districts. Bhopal and Indore retain local wealth-list references. The remaining 53 districts use the MLA with the highest gross assets declared among the district's 2023 assembly election constituencies; Datia uses its 2026 by-election affidavit. Maihar and Pandhurna are mapped to their newer district boundaries.
+- Affidavit assets are self-declared gross assets, may include spouse/dependent holdings and are not net worth. Each card links to the ADR/MyNeta source and constituency mapping. The pages explicitly say this is not a complete ranking of all residents.
+- Machine-readable source: `data/regional-richest.json`. Exactly 28 state records and 55 district records; one person per region, with a clear evidence class and source.
+
 
 ## Regional wealth snapshot charts — 29 December 2026
 
