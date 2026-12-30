@@ -85,7 +85,7 @@
     const snapshot = profile?.global_annual_snapshot;
     const overview = document.querySelector(".profile-overview");
     if (!snapshot || !overview || !safeHttps(snapshot.source_url) ||
-        !/^\\d{4}-\\d{2}-\\d{2}$/.test(snapshot.as_of_date || "") ||
+        !(typeof snapshot.as_of_date === "string" && Number.isFinite(Date.parse(snapshot.as_of_date))) ||
         !Number.isFinite(Number(snapshot.net_worth_value)) ||
         Number(snapshot.net_worth_value) <= 0) {
       byId("profile-forbes-annual-snapshot")?.remove();
