@@ -21825,6 +21825,27 @@
         "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
         "accessed_date": "2026-12-30",
         "source_type": "reported_social_reference"
+      },
+      {
+        "title": "Instagram — reported account — linked from Pradeep Karambelkar's official website",
+        "publisher": "Pradeep Karambelkar",
+        "url": "https://www.instagram.com/karambelkarpradeep/",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "title": "Facebook — reported account — linked from Pradeep Karambelkar's official website",
+        "publisher": "Pradeep Karambelkar",
+        "url": "https://www.facebook.com/pkarambelkar",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "title": "YouTube — reported channel — linked from Pradeep Karambelkar's official website",
+        "publisher": "Pradeep Karambelkar",
+        "url": "https://www.youtube.com/@KahaaniAapki",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -21841,6 +21862,24 @@
         "platform": "linkedin",
         "label": "LinkedIn — reported account",
         "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "official": false
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/karambelkarpradeep/",
+        "official": false
+      },
+      {
+        "platform": "facebook",
+        "label": "Facebook — reported account",
+        "url": "https://www.facebook.com/pkarambelkar",
+        "official": false
+      },
+      {
+        "platform": "youtube",
+        "label": "YouTube — reported channel",
+        "url": "https://www.youtube.com/@KahaaniAapki",
         "official": false
       }
     ],
@@ -21892,6 +21931,30 @@
         "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
         "reviewed_at": "2026-12-30",
         "notes": "LinkedIn profile search result and Pradeep's own professional website match the same Bhopal-based startup and business ecosystem leader; no platform verification badge independently confirmed."
+      },
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/karambelkarpradeep/",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
+      },
+      {
+        "platform": "facebook",
+        "status": "reported",
+        "url": "https://www.facebook.com/pkarambelkar",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
+      },
+      {
+        "platform": "youtube",
+        "status": "reported",
+        "url": "https://www.youtube.com/@KahaaniAapki",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
       }
     ],
     "reviewed_at": "2026-12-29",
