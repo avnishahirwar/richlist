@@ -116,14 +116,14 @@ for (const relativePath of pages) {
 
 // Additional global candidates are displayed separately from ranked profile data.
 const normaliseCandidateName = value => String(value || "").normalize("NFKD")
-  .replace(/[\\u0300-\\u036f]/g, "").toLowerCase()
-  .replace(/&\\s*family|family/g, "").replace(/[^a-z0-9]/g, "");
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  .replace(/&\s*family|family/g, "").replace(/[^a-z0-9]/g, "");
 const existingPersonNames = new Set(people.map(person => normaliseCandidateName(person.name)));
 for (const [relativePath, expectedCount] of [["global-top-100.html", 47], ["hi/global-top-100.html", 47]]) {
   const html = fs.readFileSync(path.join(root, relativePath), "utf8");
-  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\\s\\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
+  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\s\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
   assert.ok(section, relativePath + " must include the additional global profile section.");
-  const names = [...section[1].matchAll(/<article class="additional-profile-item"><strong>(.*?)<\\/strong>/g)]
+  const names = [...section[1].matchAll(/<article class="additional-profile-item"><strong>(.*?)<\/strong>/g)]
     .map(match => match[1].replace(/&amp;/g, "&").trim());
   assert.equal(names.length, expectedCount, relativePath + " must include every deduplicated screenshot candidate.");
   const normalized = names.map(normaliseCandidateName);
@@ -132,7 +132,7 @@ for (const [relativePath, expectedCount] of [["global-top-100.html", 47], ["hi/g
     assert.ok(!existingPersonNames.has(name), relativePath + " must not duplicate an existing RICHLIST profile: " + name);
   }
   assert.match(section[1], /Unranked/i, relativePath + " must label new candidates as unranked.");
-  assert.doesNotMatch(section[1], /USD\\s*[\\d,.]+|\\$\\s*[\\d,.]+|#\\s*\\d+|\\b\\d+\\s*years?\\b/i,
+  assert.doesNotMatch(section[1], /USD\s*[\d,.]+|\$\s*[\d,.]+|#\s*\d+|\b\d+\s*years?\b/i,
     relativePath + " must not invent ranking, net-worth or age data for pending candidates.");
 }
 
