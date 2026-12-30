@@ -1,4 +1,11 @@
 import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics } from "/assets/compare-core.js?v=e84e4cc8d01ba135";
+import {
+  userNetWorthToBase,
+  monthlyFlowToBase,
+  baseToMonthlyFlow,
+  financialTimeline,
+  durationBreakdown
+} from "/assets/compare-finance.js?v=wealth-plan-20261230";
 
 (() => {
   "use strict";
@@ -7,7 +14,12 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
   const $ = id => document.getElementById(id);
   const form = $("personal-comparison-form");
   const amountInput = $("personal-net-worth");
+  const unitInput = $("personal-net-worth-unit");
   const currencyInput = $("personal-currency");
+  const salaryInput = $("monthly-salary");
+  const savingsInput = $("monthly-savings");
+  const salaryCurrencyLabel = $("monthly-salary-currency");
+  const savingsCurrencyLabel = $("monthly-savings-currency");
   const scopeInput = $("comparison-scope");
   const genderInput = $("comparison-gender");
   const searchInput = $("comparison-search");
@@ -57,7 +69,41 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     ratioChart:"आपकी बताई गई संपत्ति के मुकाबले",
     ratioChartNote:"केवल समान मुद्रा और स्वतंत्र रूप से आवंटित व्यक्तिगत अनुमान शामिल हैं। अनुपात = प्रोफ़ाइल संपत्ति ÷ आपकी राशि।",
     noChartData:"चुने गए प्रोफ़ाइल में किसी का व्यक्तिगत अनुमान स्वतंत्र रूप से प्रकाशित नहीं है; इसलिए wealth graph नहीं बनाया गया।",
-    you:"आप"
+    you:"आप",
+    salary:"मासिक सैलरी",
+    savings:"मासिक बचत",
+    savingsRate:"सैलरी में से बचत",
+    monthly:"प्रति माह",
+    progress:"लक्ष्य का पूरा हुआ हिस्सा",
+    remainingGap:"लक्ष्य तक बाकी राशि",
+    grossTime:"पूरी संपत्ति के बराबर सैलरी कमाने का समय",
+    grossGapTime:"बाकी अंतर सैलरी से कमाने का समय",
+    savingsTime:"मौजूदा बचत से लक्ष्य तक समय",
+    savingTarget:"लक्ष्य तक पहुँचने के लिए मासिक बचत",
+    days:"दिन",
+    months:"माह",
+    years:"वर्ष",
+    table:"वित्तीय तुलना तालिका",
+    profile:"प्रोफ़ाइल",
+    targetWorth:"प्रकाशित संपत्ति",
+    yourWorth:"आपकी संपत्ति",
+    gap:"बाकी अंतर",
+    percentReached:"लक्ष्य का %",
+    earnFull:"कुल सैलरी समय",
+    earnGap:"बाकी अंतर की सैलरी",
+    saveEta:"बचत से बराबरी",
+    saveOneYear:"1 वर्ष में मासिक बचत",
+    saveFiveYears:"5 वर्ष में मासिक बचत",
+    saveTenYears:"10 वर्ष में मासिक बचत",
+    pieTitle:"संपत्ति लक्ष्य का Pie Chart",
+    currentShare:"आपकी मौजूदा संपत्ति",
+    gapShare:"लक्ष्य तक बाकी",
+    assumptions:"समय केवल सीधी salary/savings जमा करने का गणित है। इसमें tax, खर्च, महँगाई, ब्याज, निवेश रिटर्न या संपत्ति के मूल्य में बदलाव शामिल नहीं हैं। Gross salary को बचत नहीं माना गया है।",
+    currencyReset:"मुद्रा बदली गई है। कृपया उसी नई मुद्रा में मासिक सैलरी और बचत दोबारा दर्ज करें।",
+    unitLakh:"लाख",
+    unitCrore:"करोड़",
+    unitMillion:"मिलियन",
+    unitBillion:"बिलियन"
   } : {
     loading:"Loading published profiles…",
     loadError:"Published profile data could not be loaded.",
@@ -96,18 +142,42 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     ratioChart:"Compared with your reported net worth",
     ratioChartNote:"Only individually attributable estimates in the same currency are included. Ratio = profile estimate ÷ your amount.",
     noChartData:"None of the selected profiles has an independently published individual estimate, so no wealth graph is drawn.",
-    you:"You"
+    you:"You",
+    salary:"Monthly salary",
+    savings:"Monthly savings",
+    savingsRate:"Savings as % of salary",
+    monthly:"per month",
+    progress:"Target achieved",
+    remainingGap:"Amount remaining to target",
+    grossTime:"Gross salary time for the full target",
+    grossGapTime:"Gross salary time for the remaining gap",
+    savingsTime:"Time to match using current savings",
+    savingTarget:"Monthly savings needed to reach the target",
+    days:"days",
+    months:"months",
+    years:"years",
+    table:"Financial comparison table",
+    profile:"Profile",
+    targetWorth:"Published net worth",
+    yourWorth:"Your net worth",
+    gap:"Remaining gap",
+    percentReached:"Target reached %",
+    earnFull:"Total salary time",
+    earnGap:"Salary time for gap",
+    saveEta:"Savings time to match",
+    saveOneYear:"Monthly savings in 1 year",
+    saveFiveYears:"Monthly savings in 5 years",
+    saveTenYears:"Monthly savings in 10 years",
+    pieTitle:"Net-worth target pie chart",
+    currentShare:"Your current net worth",
+    gapShare:"Remaining to target",
+    assumptions:"Timelines are straight-line salary/savings arithmetic only. They exclude tax, living costs, inflation, interest, investment returns and changes in wealth estimates. Gross salary is not treated as savings.",
+    currencyReset:"Currency changed. Please re-enter monthly salary and savings in the newly selected currency.",
+    unitLakh:"lakh",
+    unitCrore:"crore",
+    unitMillion:"million",
+    unitBillion:"billion"
   };
-
-  function formatAmount(value, currency) {
-    const prefix = currency === "INR" ? "₹" : "$";
-    const unit = currency === "INR"
-      ? (locale === "hi" ? "करोड़" : "crore")
-      : (locale === "hi" ? "अरब" : "billion");
-    return prefix + Number(value).toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", {
-      maximumFractionDigits: 2
-    }) + " " + unit;
-  }
 
   function renderOptions() {
     const previouslySelected = new Set(
@@ -170,6 +240,62 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     }) + " " + unit;
   }
 
+  function localeNumber(value, digits = 2) {
+    return Number(value).toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", {
+      maximumFractionDigits: digits
+    });
+  }
+
+  function formatNetWorth(value, currency) {
+    if (!Number.isFinite(value)) return copy.notAvailable;
+    if (currency === "INR") {
+      return "₹ " + localeNumber(value * 100) + " " + copy.unitLakh +
+        " (₹ " + localeNumber(value) + " " + copy.unitCrore + ")";
+    }
+    return "$ " + localeNumber(value * 1000) + " " + copy.unitMillion +
+      " ($ " + localeNumber(value) + " " + copy.unitBillion + ")";
+  }
+
+  function formatMonthlyFlow(value, currency) {
+    if (!Number.isFinite(value) || value < 0) return copy.notAvailable;
+    return new Intl.NumberFormat(locale === "hi" ? "hi-IN" : "en-IN", {
+      style:"currency",
+      currency,
+      maximumFractionDigits:2
+    }).format(value) + " / " + copy.monthly;
+  }
+
+  function formatDuration(months) {
+    if (months === null || !Number.isFinite(months)) return copy.notAvailable;
+    const duration = durationBreakdown(months);
+    if (!duration) return copy.notAvailable;
+    return localeNumber(duration.days,0) + " " + copy.days + " · " +
+      localeNumber(duration.months,1) + " " + copy.months + " · " +
+      localeNumber(duration.years,2) + " " + copy.years;
+  }
+
+  function configureCurrencyUnits() {
+    const currency = currencyInput.value;
+    const options = currency === "INR"
+      ? [["lakh",copy.unitLakh],["crore",copy.unitCrore]]
+      : [["million",copy.unitMillion],["billion",copy.unitBillion]];
+    const current = unitInput.value;
+    unitInput.replaceChildren();
+    options.forEach(([value,label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = currency === "INR" ? "₹ " + label : "$ " + label;
+      unitInput.append(option);
+    });
+    unitInput.value = options.some(option => option[0] === current)
+      ? current
+      : options[0][0];
+    const prefix = currency === "INR" ? "₹" : "$";
+    const suffix = currency === "INR" ? " / माह" : " / month";
+    salaryCurrencyLabel.textContent = "(" + prefix + suffix + ")";
+    savingsCurrencyLabel.textContent = "(" + prefix + suffix + ")";
+  }
+
   function createReportHtml(report) {
     const cards = report.comparisons.map(item => {
       const photo = item.image
@@ -179,11 +305,16 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
       const rankText = item.rank === null
         ? escapeHtml(copy.unranked)
         : "#" + escapeHtml(item.rank) + " · " + escapeHtml(item.rankScope);
+      const finance = item.finance
+        ? '<p><b>' + escapeHtml(copy.grossTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.grossMonthsFromZero)) + '</p>' +
+          '<p><b>' + escapeHtml(copy.grossGapTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</p>' +
+          '<p><b>' + escapeHtml(copy.savingsTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</p>'
+        : '<p>' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
       return '<section class="card">' + photo + '<h2>' + escapeHtml(item.name) + '</h2>' +
         '<p><b>' + escapeHtml(copy.estimate) + ':</b> ' + escapeHtml(item.formatted) + '</p>' +
         '<p><b>' + escapeHtml(copy.difference) + ':</b> ' + escapeHtml(item.gapText) + '</p>' +
         '<p><b>' + escapeHtml(copy.ratio) + ':</b> ' + escapeHtml(item.ratioText) + '</p>' +
-        '<p><b>' + escapeHtml(copy.rank) + ':</b> ' + rankText + '</p>' +
+        '<p><b>' + escapeHtml(copy.rank) + ':</b> ' + rankText + '</p>' + finance +
         '<p><b>' + escapeHtml(copy.date) + ':</b> ' + escapeHtml(item.date) + '</p>' +
         '<p><b>' + escapeHtml(locale === "hi" ? "उद्योग" : "Industry") + ':</b> ' + escapeHtml(item.industry) + '</p>' +
         '<p>' + escapeHtml(item.wealthScope) + '</p>' +
@@ -195,7 +326,7 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     return '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8">' +
       '<meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<title>' + escapeHtml(copy.report) + '</title>' +
-      '<style>body{font:16px/1.6 Arial,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#17202b}' +
+      '<style>body{font:16px/1.6 Arial,sans-serif;max-width:1180px;margin:32px auto;padding:0 20px;color:#17202b}' +
       'h1,h2,h3{font-family:Georgia,serif;font-weight:500}.meta{color:#65717e;font-size:12px}' +
       '.card,.compare-chart-panel{border:1px solid #d7dee7;border-radius:10px;padding:18px;margin:16px 0;break-inside:avoid}' +
       '.person-photo{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px}' +
@@ -204,12 +335,22 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
       '.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px}.compare-chart-label{fill:#263343;font-size:13px}' +
       '.compare-chart-value{fill:#263343;font-size:12px;font-weight:700}.compare-chart-axis{stroke:#aeb8c4;stroke-width:1}' +
       '.compare-chart-bar{fill:#b58b42}.compare-chart-bar.is-you{fill:#5b9273}.chart-scroll{overflow-x:auto}' +
+      '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:1100px;border-collapse:collapse;font-size:11px}' +
+      '.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
+      '.finance-table th{background:#edf0f4}.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
+      '.compare-pie-svg{width:180px;height:180px}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8092a5}.compare-pie-center{fill:#17202b;font-size:13px;text-anchor:middle}' +
+      '.compare-pie-legend{display:grid;gap:8px;font-size:12px}.compare-pie-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.compare-pie-dot.current{background:#b58b42}.compare-pie-dot.gap{background:#8092a5}' +
+      '.compare-money-stat{display:inline-block;border:1px solid #d7dee7;border-radius:8px;padding:12px;margin:5px;min-width:180px}.compare-money-stat strong{display:block}' +
       'footer{border-top:1px solid #d7dee7;padding-top:14px;color:#65717e;font-size:12px}</style>' +
       '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
       ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
       escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
-      escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.charts) + '</h2>' +
-      (report.chartsHtml || "") + cards + '<footer>' +
+      escapeHtml(copy.salary) + ': ' + escapeHtml(report.salaryFormatted) + ' · ' +
+      escapeHtml(copy.savings) + ': ' + escapeHtml(report.savingsFormatted) + ' · ' +
+      escapeHtml(copy.savingsRate) + ': ' + escapeHtml(report.savingsRateFormatted) +
+      '</p><p>' + escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.charts) + '</h2>' +
+      (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
+      (report.financeTableHtml || "") + cards + '<p>' + escapeHtml(copy.assumptions) + '</p><footer>' +
       escapeHtml(copy.disclaimer) + '</footer></body></html>';
   }
 
@@ -283,9 +424,132 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     return panel;
   }
 
+  function createPieSlicePath(cx, cy, radius, percent) {
+    if (percent <= 0) return "";
+    if (percent >= 99.999) {
+      return "M " + (cx-radius) + " " + cy +
+        " a " + radius + " " + radius + " 0 1 0 " + (2*radius) + " 0" +
+        " a " + radius + " " + radius + " 0 1 0 " + (-2*radius) + " 0 Z";
+    }
+    const startAngle = -Math.PI / 2;
+    const endAngle = startAngle + (Math.max(0,Math.min(100,percent)) / 100) * Math.PI * 2;
+    const x1 = cx + radius * Math.cos(startAngle);
+    const y1 = cy + radius * Math.sin(startAngle);
+    const x2 = cx + radius * Math.cos(endAngle);
+    const y2 = cy + radius * Math.sin(endAngle);
+    const largeArc = percent > 50 ? 1 : 0;
+    return "M " + cx + " " + cy + " L " + x1 + " " + y1 +
+      " A " + radius + " " + radius + " 0 " + largeArc + " 1 " + x2 + " " + y2 + " Z";
+  }
+
+  function createPieChart(item, personal, currency) {
+    if (!item.finance) return null;
+    const target = item.value;
+    const currentSlice = Math.min(100, Math.max(0,item.finance.progressPercent));
+    const remaining = Math.max(0,target-personal);
+    const total = Math.max(target,personal);
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace,"svg");
+    svg.setAttribute("class","compare-pie-svg");
+    svg.setAttribute("viewBox","0 0 180 180");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label",copy.pieTitle+" · "+item.name+" · "+localeNumber(item.finance.progressPercent,1)+"%");
+    const gapPath = document.createElementNS(namespace,"path");
+    gapPath.setAttribute("d",createPieSlicePath(90,90,70,100-currentSlice));
+    gapPath.setAttribute("class","compare-pie-gap");
+    svg.append(gapPath);
+    const currentPath = document.createElementNS(namespace,"path");
+    currentPath.setAttribute("d",createPieSlicePath(90,90,70,currentSlice));
+    currentPath.setAttribute("class","compare-pie-current");
+    svg.append(currentPath);
+    const center = document.createElementNS(namespace,"text");
+    center.setAttribute("x","90");
+    center.setAttribute("y","95");
+    center.setAttribute("class","compare-pie-center");
+    center.textContent=localeNumber(item.finance.progressPercent,1)+"%";
+    svg.append(center);
+
+    const panel = document.createElement("section");
+    panel.className="compare-pie-panel";
+    const title = document.createElement("h3");
+    title.textContent=copy.pieTitle+" · "+item.name;
+    const legend=document.createElement("div");
+    legend.className="compare-pie-legend";
+    const currentLegend=document.createElement("span");
+    currentLegend.innerHTML='<i class="compare-pie-dot current"></i> '+escapeHtml(copy.currentShare)+": "+escapeHtml(formatNetWorth(personal,currency));
+    const gapLegend=document.createElement("span");
+    gapLegend.innerHTML='<i class="compare-pie-dot gap"></i> '+escapeHtml(copy.gapShare)+": "+escapeHtml(formatNetWorth(remaining,currency));
+    const targetLegend=document.createElement("span");
+    targetLegend.textContent=copy.targetWorth+": "+formatNetWorth(target,currency);
+    const note=document.createElement("p");
+    note.className="report-disclaimer";
+    note.textContent=item.finance.progressPercent>=100
+      ? (locale==="hi"?"आपकी मौजूदा संपत्ति इस प्रकाशित अनुमान के बराबर या उससे अधिक है।":"Your current net worth meets or exceeds this published estimate.")
+      : copy.progress+": "+localeNumber(item.finance.progressPercent,1)+"%";
+    legend.append(currentLegend,gapLegend,targetLegend,note);
+    panel.append(svg,legend);
+    return panel;
+  }
+
+  function createFinanceTable(comparisons, ownWorth, currency) {
+    const wrapper=document.createElement("div");
+    wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");
+    table.className="finance-table";
+    const headers=[
+      copy.profile,copy.targetWorth,copy.yourWorth,copy.gap,copy.percentReached,
+      copy.earnFull,copy.earnGap,copy.saveEta,copy.saveOneYear,copy.saveFiveYears,copy.saveTenYears
+    ];
+    const thead=document.createElement("thead");
+    const headRow=document.createElement("tr");
+    headers.forEach(label=>{
+      const th=document.createElement("th");
+      th.scope="col";
+      th.textContent=label;
+      headRow.append(th);
+    });
+    thead.append(headRow);
+    const tbody=document.createElement("tbody");
+    comparisons.forEach(item=>{
+      const row=document.createElement("tr");
+      const finance=item.finance;
+      const cells=[
+        item.name,
+        item.formatted,
+        formatNetWorth(ownWorth,currency),
+        finance?formatNetWorth(finance.gap,currency):copy.notAvailable,
+        finance?localeNumber(finance.progressPercent,1)+"%":copy.notAvailable,
+        finance?formatDuration(finance.grossMonthsFromZero):copy.notAvailable,
+        finance?formatDuration(finance.grossMonthsForGap):copy.notAvailable,
+        finance?formatDuration(finance.savingsMonthsForGap):copy.notAvailable,
+        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.oneYear,currency),currency):copy.notAvailable,
+        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.fiveYears,currency),currency):copy.notAvailable,
+        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable
+      ];
+      cells.forEach(value=>{
+        const td=document.createElement("td");
+        td.textContent=String(value);
+        row.append(td);
+      });
+      tbody.append(row);
+    });
+    table.append(thead,tbody);
+    wrapper.append(table);
+    const note=document.createElement("p");
+    note.className="finance-table-note";
+    note.textContent=copy.assumptions;
+    const container=document.createElement("div");
+    container.append(wrapper,note);
+    return container;
+  }
+
   function buildReportCharts(comparisons, personal, currency) {
     const wrapper = document.createElement("div");
     wrapper.className = "compare-charts";
+    comparisons.forEach(item => {
+      const pie = createPieChart(item, personal, currency);
+      if (pie) wrapper.append(pie);
+    });
     const chartable = comparisons.filter(item => item.value !== null && item.value > 0 && item.valueCurrency);
     if (!chartable.length) {
       const note = document.createElement("p");
@@ -343,9 +607,21 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
 
   function buildReport(event) {
     event.preventDefault();
-    const personal = numberValue(amountInput.value);
+    const personalAmount = numberValue(amountInput.value);
+    const salaryAmount = numberValue(salaryInput.value);
+    const savingsAmount = numberValue(savingsInput.value);
+    const currency = currencyInput.value;
+    const personal = userNetWorthToBase(personalAmount,currency,unitInput.value);
+    const monthlySalary = monthlyFlowToBase(salaryAmount,currency);
+    const monthlySavings = monthlyFlowToBase(savingsAmount,currency);
     if (personal === null || personal <= 0) {
       status.textContent = copy.enterWorth;
+      return;
+    }
+    if (salaryAmount === null || savingsAmount === null || monthlySalary === null || monthlySavings === null) {
+      status.textContent = locale==="hi"
+        ? "मासिक सैलरी और बचत में शून्य या उससे अधिक वैध राशि दर्ज करें।"
+        : "Enter valid non-negative monthly salary and savings amounts.";
       return;
     }
 
@@ -356,7 +632,6 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     }
 
     const selectedScope = scopeInput.value;
-    const currency = currencyInput.value;
     const selected = selectedSlugs.map(slug => profiles.find(profile => profile.slug === slug));
     if (selected.some(profile => !profile)) {
       status.textContent = copy.loadError;
@@ -369,14 +644,28 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
       const rank = metrics.rank;
       const name = locale === "hi" ? (profile.name_hi || profile.name) : profile.name;
       const formatted = worth
-        ? formatAmount(worth.value, worth.currency)
+        ? formatNetWorth(worth.value,worth.currency)
         : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
+      const finance = worth && worth.currency === currency
+        ? financialTimeline({
+            target:worth.value,
+            current:personal,
+            monthlySalary,
+            monthlySavings
+          })
+        : null;
       const gapText = metrics.difference === null
         ? (worth ? copy.differentCurrency : copy.notAvailable)
-        : (metrics.difference >= 0 ? "+" : "−") + formatAmount(Math.abs(metrics.difference), currency);
+        : (metrics.difference >= 0 ? "+" : "−") + formatNetWorth(Math.abs(metrics.difference),currency);
       const ratioText = metrics.ratio === null
         ? (worth ? copy.differentCurrency : copy.notAvailable)
         : metrics.ratio.toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 2 }) + "×";
+      const savingsRateText = finance && finance.savingsRatePercent !== null
+        ? localeNumber(finance.savingsRatePercent,1)+"%"
+        : copy.notAvailable;
+      const financeUnavailable = worth
+        ? copy.differentCurrency
+        : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
       return {
         slug: profile.slug,
         name,
@@ -402,6 +691,8 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
         date: profile.as_of_date || copy.notDisclosed,
         wealthScope: profile.wealth_scope || copy.notDisclosed,
         industry: profile.industry || copy.notDisclosed,
+        finance,
+        financeUnavailable,
         sources: (Array.isArray(profile.sources) ? profile.sources : [])
           .map(source => ({ title: source.title || source.publisher || "Source", url: safeHttpsUrl(source.url) }))
           .filter(source => source.url)
@@ -410,11 +701,18 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     });
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
+    const financeTable = createFinanceTable(comparisons,personal,currency);
+    const savingsRate = monthlySalary > 0 ? monthlySavings/monthlySalary*100 : null;
+    const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
-      ownFormatted: formatAmount(personal, currency),
+      ownFormatted: formatNetWorth(personal,currency),
+      salaryFormatted:formatMonthlyFlow(salaryAmount,currency),
+      savingsFormatted:formatMonthlyFlow(savingsAmount,currency),
+      savingsRateFormatted,
       comparisons,
-      chartsHtml: chartContainer.outerHTML
+      chartsHtml: chartContainer.outerHTML,
+      financeTableHtml: financeTable.outerHTML
     };
 
     output.replaceChildren();
@@ -427,9 +725,31 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     summary.textContent = copy.ownWorth + ": " + latestReport.ownFormatted;
     output.append(summary);
 
+    const summaryGrid = document.createElement("div");
+    summaryGrid.className="compare-money-grid";
+    [
+      [copy.salary,latestReport.salaryFormatted],
+      [copy.savings,latestReport.savingsFormatted],
+      [copy.savingsRate,savingsRateFormatted]
+    ].forEach(([label,value])=>{
+      const stat=document.createElement("div");
+      stat.className="compare-money-stat";
+      const small=document.createElement("small");
+      small.textContent=label;
+      const strong=document.createElement("strong");
+      strong.textContent=value;
+      stat.append(small,strong);
+      summaryGrid.append(stat);
+    });
+    output.append(summaryGrid);
+
     const chartHeading = document.createElement("h2");
     chartHeading.textContent = copy.charts;
     output.append(chartHeading, chartContainer);
+
+    const tableHeading=document.createElement("h2");
+    tableHeading.textContent=copy.table;
+    output.append(tableHeading,financeTable);
 
     const cards = document.createElement("div");
     cards.className = "compare-result-grid";
@@ -469,6 +789,23 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
       gap.textContent = copy.difference + ": " + item.gapText;
       const ratio = document.createElement("p");
       ratio.textContent = copy.ratio + ": " + item.ratioText;
+      const financeSummary=document.createElement("div");
+      financeSummary.className="finance-summary";
+      if(item.finance){
+        const percent=document.createElement("p");
+        percent.textContent=copy.progress+": "+localeNumber(item.finance.progressPercent,1)+"%";
+        const gross=document.createElement("p");
+        gross.textContent=copy.grossTime+": "+formatDuration(item.finance.grossMonthsFromZero);
+        const gapEarn=document.createElement("p");
+        gapEarn.textContent=copy.grossGapTime+": "+formatDuration(item.finance.grossMonthsForGap);
+        const save=document.createElement("p");
+        save.textContent=copy.savingsTime+": "+formatDuration(item.finance.savingsMonthsForGap);
+        const rate=document.createElement("p");
+        rate.textContent=copy.savingsRate+": "+(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%");
+        financeSummary.append(percent,gross,gapEarn,save,rate);
+      } else {
+        financeSummary.textContent=item.financeUnavailable;
+      }
       const industry = document.createElement("p");
       industry.textContent = (locale === "hi" ? "उद्योग: " : "Industry: ") + item.industry;
       const scope = document.createElement("p");
@@ -487,14 +824,14 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
         link.textContent = source.title;
         sourceList.append(link);
       });
-      card.append(identity, worth, detail, gap, ratio, industry, scope, sourceList);
+      card.append(identity, worth, detail, gap, ratio, financeSummary, industry, scope, sourceList);
       cards.append(card);
     });
     output.append(cards);
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
-    notice.textContent = copy.private + " " + copy.disclaimer;
+    notice.textContent = copy.private + " " + copy.assumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
     status.textContent = copy.generated;
@@ -562,7 +899,15 @@ import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyCompa
     printButton.disabled = true;
   }
 
-  [currencyInput, scopeInput, genderInput, searchInput].forEach(control => {
+  configureCurrencyUnits();
+  currencyInput.addEventListener("change", () => {
+    configureCurrencyUnits();
+    salaryInput.value = "";
+    savingsInput.value = "";
+    refreshOptions();
+    status.textContent = copy.currencyReset;
+  });
+  [scopeInput, genderInput, searchInput].forEach(control => {
     control.addEventListener(control.tagName === "INPUT" ? "input" : "change", refreshOptions);
   });
   profilesInput.addEventListener("change", () => {
