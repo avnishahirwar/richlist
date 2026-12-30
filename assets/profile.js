@@ -1832,12 +1832,37 @@
       mergedRecords = mergedRecords.map(record => {
         const local = localBySlug.get(record && record.slug);
         if (!local) return record;
+        const mergedSources = [
+          ...(Array.isArray(record.sources) ? record.sources : []),
+          ...(Array.isArray(local.sources) ? local.sources : [])
+        ];
+        const sourcesByUrl = new Map();
+        mergedSources.forEach(source => {
+          if (source && safeHttps(source.url)) sourcesByUrl.set(source.url, source);
+        });
+        const mergedIndependentEstimates = [
+          ...(Array.isArray(record.third_party_wealth_estimates) ? record.third_party_wealth_estimates : []),
+          ...(Array.isArray(local.third_party_wealth_estimates) ? local.third_party_wealth_estimates : [])
+        ];
+        const estimatesByPublisher = new Map();
+        mergedIndependentEstimates.forEach(item => {
+          if (!item || !item.publisher || !item.list_name || !item.valuation_date) return;
+          estimatesByPublisher.set([item.publisher,item.list_name,item.valuation_date].join("|"), item);
+        });
         return {
           ...record,
           ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
           ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {}),
           ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {}),
-          ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {})
+          ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {}),
+          ...(local.global_realtime_snapshot ? { global_realtime_snapshot: local.global_realtime_snapshot } : {}),
+          ...(local.estimated_net_worth ? { estimated_net_worth: local.estimated_net_worth } : {}),
+          ...(local.currency ? { currency: local.currency } : {}),
+          ...(local.as_of_date ? { as_of_date: local.as_of_date } : {}),
+          ...(local.as_of_time ? { as_of_time: local.as_of_time } : {}),
+          ...(local.wealth_scope ? { wealth_scope: local.wealth_scope } : {}),
+          ...(sourcesByUrl.size ? { sources: [...sourcesByUrl.values()] } : {}),
+          ...(estimatesByPublisher.size ? { third_party_wealth_estimates: [...estimatesByPublisher.values()] } : {})
         };
       });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
