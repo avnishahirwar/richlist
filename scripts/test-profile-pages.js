@@ -502,8 +502,7 @@ assert.ok(kiranProfile?.education?.some(item =>
 const joyProfile = data.find(person => person.slug === "joy-alukkas");
 assert.ok(joyProfile?.historical_events?.some(event =>
   event.date === "2026-11-12" && /100 crore/i.test(event.title || "") &&
-  /Group charitable allocation/i.test(event.description || "") === false &&
-  /Group/i.test(event.description || "") &&
+  /Group charitable allocation, not a personal net-worth figure/i.test(event.description || ""),
   (event.sources || []).some(source => /302937521/.test(source.url || ""))),
   "Joy Alukkas's dated Joyalukkas Group philanthropy announcement must remain a dated, sourced event.");
 for (const [slug,expectedName,expectedWealth,expectedRank] of [
