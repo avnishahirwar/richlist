@@ -817,7 +817,9 @@ function main() {
       const educationResult = syncProfileEducation(factsResult, profile, hindi);
       const timelineResult = syncProfileTimeline(educationResult, profile, hindi);
       const sourceResult = syncProfileSources(timelineResult, profile, hindi);
-      const wealthResult = syncProfileNetWorth(sourceResult.html, profile, hindi);
+      // Remove only an empty legacy placeholder if a generated profile already has a source section.
+      const cleanedSourceHtml = sourceResult.html.replace(/<div\b(?=[^>]*\bid=["']profile-sources["'])[^>]*>\s*<\/div>/gi, "");
+      const wealthResult = syncProfileNetWorth(cleanedSourceHtml, profile, hindi);
       const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
       const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
       const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);
