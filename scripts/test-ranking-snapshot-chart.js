@@ -27,6 +27,12 @@ assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
   "The world chart must order by the latest available source snapshot.");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962.5B");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].rank, 1,
+  "World chart rank must use the personal-wealth rank.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, -6500,
+  "World snapshots must display estimated individual daily net-worth movement.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.67,
+  "The daily change percentage must match the individual's Forbes wealth snapshot.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD personal estimates.");
 assert.equal(india[0].slug, "mukesh-ambani", "India chart must rank individuals by person-level net worth.");
 assert.equal(india[0].rank, 1, "India chart must use the India personal-wealth rank, not the publisher's source-list rank.");
