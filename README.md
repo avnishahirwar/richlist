@@ -114,11 +114,11 @@ The scheduler source is `workers/richlist-push-alerts.js`, with its free-first C
 Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
 
 
-## Global, India and Madhya Pradesh location directory — 29 December 2026
+## Indian state and Madhya Pradesh district directories — 30 December 2026
 
-- New bilingual geographic hub: `/locations.html` and `/hi/locations.html`.
-- The hub links to the existing 195-country directory and lists India's 28 states, 8 union territories, and all 55 Madhya Pradesh districts.
-- State and district cards distinguish profile references from research-pending areas. Madhya Pradesh has 12 existing regional profiles associated with Bhopal and Indore; this is not a complete district ranking. The other 53 MP districts remain pending for district-specific evidence.
+- The bilingual `/locations.html` and `/hi/locations.html` pages are titled **Richest by Indian State** and list only India's 28 states and 8 union territories. The separate 195-country directory remains at `/countries.html`.
+- A dedicated bilingual Madhya Pradesh district directory is available at `/madhya-pradesh-districts.html` and `/hi/madhya-pradesh-districts.html`; it lists all 55 districts separately from the Madhya Pradesh-wide list.
+- Four districts (Bhopal, Indore, Dhar and Dewas) currently link to source-reviewed business-location profile pages; 51 districts remain research-pending. The four districts contain 16 overlapping person/district associations, not 16 unique people and not a district wealth ranking.
 - Country evidence status remains 91/195 source-backed and 104/195 pending in the published country directory. Do not describe all 195 countries as fully researched.
 - Official geography references: National Portal of India (states/UTs), Madhya Pradesh Pollution Control Board district plans, and MP SmartPDS ePOS district dashboard.
 - Geographic directory inclusion is not evidence of wealth, business ownership or billionaire status. Person/profile claims need their own source review.
