@@ -77,6 +77,7 @@ import {
     ratioChart:"आपकी बताई गई संपत्ति के मुकाबले",
     ratioChartNote:"केवल समान मुद्रा और स्वतंत्र रूप से आवंटित व्यक्तिगत अनुमान शामिल हैं। अनुपात = प्रोफ़ाइल संपत्ति ÷ आपकी राशि।",
     noChartData:"चुने गए प्रोफ़ाइल में किसी का व्यक्तिगत अनुमान स्वतंत्र रूप से प्रकाशित नहीं है; इसलिए wealth graph नहीं बनाया गया।",
+    noProjectionData:"चुने गए प्रोफ़ाइल में समान मुद्रा का व्यक्तिगत अनुमान उपलब्ध नहीं है; इसलिए compound projection नहीं बनाया गया।"
     you:"आप",
     salary:"मासिक सैलरी",
     savings:"मासिक बचत",
@@ -171,6 +172,7 @@ import {
     ratioChart:"Compared with your reported net worth",
     ratioChartNote:"Only individually attributable estimates in the same currency are included. Ratio = profile estimate ÷ your amount.",
     noChartData:"None of the selected profiles has an independently published individual estimate, so no wealth graph is drawn.",
+    noProjectionData:"No same-currency, individually comparable projection is available for the selected profiles.",
     you:"You",
     salary:"Monthly salary",
     savings:"Monthly savings",
@@ -666,7 +668,7 @@ import {
     if (!eligible.length) {
       const note = document.createElement("p");
       note.className = "report-disclaimer";
-      note.textContent = copy.noChartData;
+      note.textContent = copy.noProjectionData;
       return note;
     }
     const rows = [];
