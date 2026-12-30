@@ -344,6 +344,20 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .compare-result-person-placeholder{display:grid;place-items:center;color:var(--gold2);font:700 18px var(--serif);border:1px solid rgba(217,182,110,.3)}
 .report-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .report-disclaimer{color:var(--muted);font-size:10px;line-height:1.7;margin-top:16px}
+.comparison-page .ranking-layout{display:block;max-width:1120px;margin-inline:auto}
+.comparison-page .ranking-main{width:100%;min-width:0}
+.comparison-page .report-toolbar{gap:10px}
+.comparison-page .report-toolbar .button{min-width:160px}
+@media(max-width:560px){.comparison-page .report-toolbar{display:grid;grid-template-columns:1fr}.comparison-page .report-toolbar .button{width:100%}}
+@media print{
+ .comparison-page .ranking-hero,.comparison-page .compare-form,.comparison-page #comparison-status,
+ .comparison-page .report-toolbar,.comparison-page .site-header,.comparison-page .site-footer{display:none!important}
+ .comparison-page .ranking-layout{display:block;max-width:none}
+ .comparison-page .compare-result{margin:0;padding:0;border:0;background:#fff}
+ .comparison-page .compare-result>h2{color:#17202b!important}
+ .comparison-page .compare-result-reference,.comparison-page .compare-result-finance,
+ .comparison-page .compare-result-reference-finance,.comparison-page .compare-pie-panel{break-inside:avoid}
+}
 .technical-locked{border:1px solid rgba(217,182,110,.38);border-radius:12px;padding:22px;background:linear-gradient(140deg,#172130,#101722)}
 .technical-locked h2{font:30px var(--serif);font-weight:400;margin:8px 0}
 .language-toggle{display:inline-flex;gap:8px;align-items:center;font-size:11px;color:var(--gold2)}
