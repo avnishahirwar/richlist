@@ -8575,7 +8575,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/steve-ballmer-7087a8157"
+      }
+    ],
     "source_of_wealth": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers.",
     "estimated_net_worth": "147.7 billion",
     "wealth_estimate_value": 147.7,
@@ -8703,6 +8711,14 @@
         "evidence_url": "https://www.nba.com/clippers/steve-ballmer",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "evidence_url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Steve Ballmer and USAFacts and is consistent with his professional background; badge status was not separately verified."
       }
     ],
     "image": {
@@ -9717,7 +9733,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/jenhsunhuang",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/jenhsunhuang"
+      }
+    ],
     "source_of_wealth": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer.",
     "estimated_net_worth": "124 billion",
     "wealth_estimate_value": 124,
@@ -9852,6 +9876,14 @@
         "evidence_url": "https://www.televisionacademy.com/bios/jensen-huang",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/jenhsunhuang",
+        "evidence_url": "https://www.linkedin.com/in/jenhsunhuang",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Jensen Huang and NVIDIA; the profile describes the NVIDIA co-founder and includes posts under his name. Badge status was not separately verified."
       }
     ],
     "image": {
@@ -11294,6 +11326,13 @@
         "platform_verified": true,
         "verification_checked_at": "2026-12-28",
         "evidence_url": "https://www.youtube.com/@MikeBloomberg"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/mikebloomberg",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/mikebloomberg"
       }
     ],
     "source_of_wealth": "Michael Bloomberg founded Bloomberg L.P. and Bloomberg Philanthropies and served three terms as mayor of New York City.",
@@ -11423,6 +11462,14 @@
         "evidence_url": "https://www.mikebloomberg.com/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/mikebloomberg",
+        "evidence_url": "https://www.linkedin.com/in/mikebloomberg",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Mike Bloomberg, Bloomberg LP, Bloomberg Philanthropies, and a first-person professional biography matching the profile. Badge status was not separately verified."
       }
     ],
     "image": {
