@@ -1088,7 +1088,7 @@ import {
       if (item.image && safeHttpsUrl(item.image.url)) {
         const portrait = document.createElement("img");
         portrait.className = "compare-result-person-photo";
-        portrait.src = item.image.thumbnailUrl || item.image.url;
+        portrait.src=item.image.thumbnailUrl||item.image.url;
         portrait.alt = item.image.alt || item.name + " portrait";
         portrait.loading = "lazy";
         portrait.decoding = "async";
