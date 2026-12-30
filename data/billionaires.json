@@ -26835,10 +26835,16 @@
         "accessed_date": "2026-12-30"
       },
       {
-        "title": "YouTube — public channel identifying Mangal Prabhat Lodha",
+        "title": "Mangal Prabhat Lodha — YouTube channel linked from official personal website",
         "publisher": "YouTube",
-        "url": "https://www.youtube.com/@mp_lodha",
+        "url": "https://www.youtube.com/channel/UCmdJZ0a6yejzoNjVlCvDOQQ",
         "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Official personal website — Adv. Mangal Prabhat Lodha",
+        "publisher": "Mangal Prabhat Lodha",
+        "url": "https://www.mangalprabhatlodha.com/",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -26886,10 +26892,10 @@
       {
         "platform": "youtube",
         "status": "reported",
-        "url": "https://www.youtube.com/@mp_lodha",
-        "evidence_url": "https://www.youtube.com/@mp_lodha",
+        "url": "https://www.youtube.com/channel/UCmdJZ0a6yejzoNjVlCvDOQQ",
+        "evidence_url": "https://www.mangalprabhatlodha.com/",
         "reviewed_at": "2026-12-30",
-        "notes": "The YouTube channel describes itself as Mangal Prabhat Lodha's official channel and publishes his public-policy and constituency updates. Current platform verification-badge status was not checked; listed as reported."
+        "notes": "Mangal Prabhat Lodha's official personal website links to this YouTube channel. The website linkage supports the identity match; the current YouTube verification badge was not checked, so the link remains reported."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -26931,11 +26937,11 @@
     "social_profiles": [
       {
         "platform": "youtube",
-        "label": "YouTube — public channel identifying Mangal Prabhat Lodha",
-        "url": "https://www.youtube.com/@mp_lodha",
+        "label": "YouTube — public channel linked from Mangal Prabhat Lodha's official website",
+        "url": "https://www.youtube.com/channel/UCmdJZ0a6yejzoNjVlCvDOQQ",
         "official": false,
         "platform_verified": false,
-        "evidence_url": "https://www.youtube.com/@mp_lodha"
+        "evidence_url": "https://www.mangalprabhatlodha.com/"
       }
     ]
   },
