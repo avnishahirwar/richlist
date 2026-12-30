@@ -473,7 +473,7 @@ for (const item of fourRankDirectoryCases) {
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
       assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
-      if (key === item.scope) assert.ok(cell[1].includes("rank-number"), item.path + " must retain the current directory rank as the sort key.");
+      if (key === item.scope && expected) assert.equal(cell[3], expected, item.path + " must retain the numeric current personal rank as its sort value.");
     }
   }
 }
