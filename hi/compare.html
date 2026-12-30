@@ -23,11 +23,20 @@
 <div class="ranking-layout">
 <div class="ranking-main">
 <form id="personal-comparison-form" class="compare-form">
-<label class="span-2" for="personal-net-worth">आपकी अनुमानित कुल संपत्ति
-<input id="personal-net-worth" name="personal_net_worth" type="number" min="0.000001" step="any" required placeholder="उदाहरण: 5.5" inputmode="decimal">
+<label for="personal-net-worth">आपकी अनुमानित कुल संपत्ति
+<input id="personal-net-worth" name="personal_net_worth" type="number" min="0.000001" step="any" required placeholder="उदाहरण: 25" inputmode="decimal">
+</label>
+<label for="personal-net-worth-unit">संपत्ति की इकाई
+<select id="personal-net-worth-unit" name="net_worth_unit"><option value="lakh">₹ लाख</option><option value="crore">₹ करोड़</option></select>
 </label>
 <label for="personal-currency">मुद्रा
-<select id="personal-currency" name="currency"><option value="INR">INR · ₹ करोड़</option><option value="USD">USD · $ अरब</option></select>
+<select id="personal-currency" name="currency"><option value="INR">INR · ₹</option><option value="USD">USD · $</option></select>
+</label>
+<label for="monthly-salary">मासिक सैलरी <span id="monthly-salary-currency">(₹ / माह)</span>
+<input id="monthly-salary" name="monthly_salary" type="number" min="0" step="any" required placeholder="उदाहरण: 50000" inputmode="decimal">
+</label>
+<label for="monthly-savings">हर महीने की बचत <span id="monthly-savings-currency">(₹ / माह)</span>
+<input id="monthly-savings" name="monthly_savings" type="number" min="0" step="any" required placeholder="उदाहरण: 10000" inputmode="decimal">
 </label>
 <label for="comparison-scope">रैंकिंग सूची
 <select id="comparison-scope" name="scope"><option value="all">सभी सूचियाँ</option><option value="global">दुनिया</option><option value="india">भारत</option><option value="mp">मध्य प्रदेश</option><option value="bhopal">भोपाल</option></select>
@@ -57,5 +66,5 @@
 </div>
 </main>
 <footer class="site-footer"><a href="../">RICHLIST home</a><div class="footer-links"><a href="../methodology.html">Methodology</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
-<script type="module" src="/assets/compare.js?v=6155bb32ea70e540"></script>
+<script type="module" src="/assets/compare.js?v=wealth-plan-20261230"></script>
 </body></html>
