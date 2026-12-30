@@ -263,11 +263,11 @@ assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages 
 
 const regionalPages = [
   ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 41, "Age"],
+  ["india-top-100.html", 60, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 41, "आयु"],
+  ["hi/india-top-100.html", 60, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
