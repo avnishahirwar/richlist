@@ -32131,5 +32131,3872 @@
         "summary": "Forbes India's 2026 rich list includes Mahima Datla at source rank #100. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ]
+  },
+  {
+    "slug": "warren-buffett",
+    "name": "Warren Buffett",
+    "name_hi": "वॉरेन बफेट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "deceased",
+    "position": "Chairman Emeritus, Berkshire Hathaway (until his death)",
+    "position_hi": "Berkshire Hathaway के Chairman Emeritus",
+    "organization": "Berkshire Hathaway",
+    "industry": "Investing, insurance, industrial and diversified business",
+    "industry_hi": "निवेश, बीमा और विविध कारोबार",
+    "companies": [
+      "Berkshire Hathaway"
+    ],
+    "summary": "Warren E. Buffett was an American investor and longtime leader of Berkshire Hathaway. Berkshire Hathaway announced that he died on 1 December 2026 aged 96. RICHLIST records this as a historical person profile; it does not publish a current personal net-worth estimate.",
+    "summary_hi": "वॉरेन ई. बफेट अमेरिकी निवेशक और Berkshire Hathaway के लंबे समय तक प्रमुख रहे। Berkshire Hathaway ने 1 दिसंबर 2026 को 96 वर्ष की आयु में उनके निधन की घोषणा की। RICHLIST इसे ऐतिहासिक व्यक्ति प्रोफ़ाइल के रूप में दर्ज करता है; कोई वर्तमान व्यक्तिगत संपत्ति अनुमान प्रकाशित नहीं किया गया है।",
+    "source_of_wealth": "RICHLIST has not calculated or published a historical personal net-worth estimate for this profile. Publicly documented professional activity: investing and leadership at Berkshire Hathaway.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Berkshire Hathaway announces the passing of Warren E. Buffett",
+        "publisher": "Berkshire Hathaway",
+        "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2026-12-01"
+      },
+      {
+        "title": "Berkshire Hathaway News Releases",
+        "publisher": "Berkshire Hathaway",
+        "url": "https://www.berkshirehathaway.com/news/2026news.html",
+        "source_type": "official_company_news",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+        "evidence_url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_death": "2026-12-01",
+    "date_of_death_source": {
+      "title": "Berkshire Hathaway announces the passing of Warren E. Buffett",
+      "publisher": "Berkshire Hathaway",
+      "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+      "accessed_date": "2026-12-30"
+    },
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 96,
+    "reported_age_as_of": "2026-12-01",
+    "date_of_birth_note": "The source explicitly reports age at death; no exact birth date is inferred.",
+    "reported_age_source": {
+      "title": "Berkshire Hathaway announces the passing of Warren E. Buffett",
+      "publisher": "Berkshire Hathaway",
+      "url": "https://www.berkshirehathaway.com/news/dec0126.pdf",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "robin-zeng",
+    "name": "Robin Zeng",
+    "name_hi": "रॉबिन ज़ेंग",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Chairman of the Board and General Manager, CATL",
+    "position_hi": "CATL के संस्थापक, अध्यक्ष एवं जनरल मैनेजर",
+    "organization": "Contemporary Amperex Technology Co. Limited (CATL)",
+    "industry": "Battery technology and energy storage",
+    "industry_hi": "बैटरी तकनीक और ऊर्जा भंडारण",
+    "companies": [
+      "CATL"
+    ],
+    "summary": "Robin Zeng is identified by CATL as its Chairman of the Board and General Manager. The company’s investor-relations materials identify him as a key corporate leader. RICHLIST records his public business role and does not copy a third-party ranking or wealth estimate.",
+    "summary_hi": "CATL की आधिकारिक निवेशक-संबंध जानकारी रॉबिन ज़ेंग को बोर्ड अध्यक्ष और जनरल मैनेजर के रूप में पहचानती है। RICHLIST उनकी सार्वजनिक कारोबारी भूमिका दर्ज करता है और किसी अन्य वेबसाइट की रैंकिंग या संपत्ति अनुमान कॉपी नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: battery technology and energy storage through CATL.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Investor Relations — CATL",
+        "publisher": "CATL",
+        "url": "https://www.catl.com/en/inverelations/",
+        "source_type": "official_company_investor_relations",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "CATL corporate website",
+        "publisher": "CATL",
+        "url": "https://www.catl.com/en/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.catl.com/en/inverelations/",
+        "evidence_url": "https://www.catl.com/en/inverelations/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "gianluigi-aponte",
+    "name": "Gianluigi Aponte",
+    "name_hi": "जियानलुइजी अपोंटे",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Italy",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and Group Chairman, MSC Mediterranean Shipping Company",
+    "position_hi": "MSC Mediterranean Shipping Company के संस्थापक एवं Group Chairman",
+    "organization": "MSC Mediterranean Shipping Company",
+    "industry": "Shipping, maritime transport and logistics",
+    "industry_hi": "शिपिंग, समुद्री परिवहन और लॉजिस्टिक्स",
+    "companies": [
+      "MSC Mediterranean Shipping Company"
+    ],
+    "summary": "MSC identifies Captain Gianluigi Aponte as the company’s founder and Group Chairman. Its official biography says he began in maritime transport as a captain and started MSC in 1970. A UK Companies House record also lists historic persons with significant control; that registry record is not treated as a current wealth valuation.",
+    "summary_hi": "MSC की आधिकारिक जीवनी Captain Gianluigi Aponte को कंपनी का संस्थापक और Group Chairman बताती है। कंपनी के अनुसार उन्होंने समुद्री परिवहन में कप्तान के रूप में शुरुआत की और 1970 में MSC स्थापित की। RICHLIST किसी कंपनी रजिस्टर को वर्तमान व्यक्तिगत संपत्ति का मूल्यांकन नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented business activity: founding and leading MSC in shipping and logistics.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Captain Gianluigi Aponte — Group Chairman",
+        "publisher": "MSC",
+        "url": "https://www.msc.com/en/about-us/management/captain-gianluigi-aponte",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Persons with significant control — MSC-related UK company",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/02974020/persons-with-significant-control",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://www.msc.com/en/about-us/management/captain-gianluigi-aponte",
+        "evidence_url": "https://www.msc.com/en/about-us/management/captain-gianluigi-aponte",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 86,
+    "reported_age_as_of": "2026-12-30",
+    "date_of_birth_note": "Companies House records month and year of birth (June 1940); the reported age is as of 30 December 2026, not an exact birth date.",
+    "reported_age_source": {
+      "title": "Captain Gianluigi Aponte — Group Chairman",
+      "publisher": "MSC",
+      "url": "https://www.msc.com/en/about-us/management/captain-gianluigi-aponte",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "rafaela-aponte-diamant",
+    "name": "Rafaela Aponte-Diamant",
+    "name_hi": "राफाएला अपोंटे-डायमंट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Italy",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Co-founder / long-standing owner associated with MSC",
+    "position_hi": "MSC से जुड़ी सह-संस्थापक एवं दीर्घकालीन स्वामित्व भूमिका",
+    "organization": "MSC Mediterranean Shipping Company",
+    "industry": "Shipping, maritime transport and logistics",
+    "industry_hi": "शिपिंग, समुद्री परिवहन और लॉजिस्टिक्स",
+    "companies": [
+      "MSC Mediterranean Shipping Company"
+    ],
+    "summary": "Public corporate-registry records identify Rafaela Aponte-Diamant in the ownership history of an MSC-related UK company. RICHLIST describes only this documented connection; it does not assume that a historical register entry proves her current beneficial ownership or calculate a personal fortune.",
+    "summary_hi": "सार्वजनिक कंपनी रजिस्टर में Rafaela Aponte-Diamant का नाम MSC से जुड़ी UK कंपनी के स्वामित्व रिकॉर्ड में दर्ज है। RICHLIST केवल इस दर्ज संबंध को बताता है; पुरानी रजिस्टर प्रविष्टि को वर्तमान लाभकारी स्वामित्व या व्यक्तिगत संपत्ति का अनुमान नहीं माना गया है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Public records document a connection to the MSC shipping business; the present value and scope of any personal interest are not published here.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Persons with significant control — MSC-related UK company",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/02974020/persons-with-significant-control",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "About MSC",
+        "publisher": "MSC",
+        "url": "https://www.msc.com/en/about-us",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/02974020/persons-with-significant-control",
+        "evidence_url": "https://find-and-update.company-information.service.gov.uk/company/02974020/persons-with-significant-control",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 81,
+    "reported_age_as_of": "2026-12-30",
+    "date_of_birth_note": "Companies House records month and year of birth (March 1945); age is reported as of 30 December 2026.",
+    "reported_age_source": {
+      "title": "Persons with significant control — MSC-related UK company",
+      "publisher": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/02974020/persons-with-significant-control",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "andrea-pignataro",
+    "name": "Andrea Pignataro",
+    "name_hi": "आंद्रेआ पिग्नातारो",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Italy",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder associated with ION Group",
+    "position_hi": "ION Group के संस्थापक",
+    "organization": "ION Group",
+    "industry": "Financial software, data and trading technology",
+    "industry_hi": "वित्तीय सॉफ्टवेयर, डेटा और ट्रेडिंग तकनीक",
+    "companies": [
+      "ION Group",
+      "Acuris"
+    ],
+    "summary": "UK Companies House records list Andrea Pignataro in connection with a number of ION and Acuris entities and identify his Italian nationality and birth month/year. RICHLIST uses corporate-registry evidence to describe the documented business connection, not to infer a personal net-worth figure or ownership percentage.",
+    "summary_hi": "UK Companies House के रिकॉर्ड Andrea Pignataro को ION और Acuris से जुड़ी कई कंपनियों में सूचीबद्ध करते हैं तथा उनकी इतालवी राष्ट्रीयता और जन्म-माह/वर्ष दर्ज करते हैं। RICHLIST इस रिकॉर्ड से कारोबारी संबंध बताता है, व्यक्तिगत संपत्ति या स्वामित्व प्रतिशत का अनुमान नहीं लगाता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity is associated with financial software, data and trading technology.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Andrea Pignataro — appointments",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/-abE2oHkIXByw2NP5_Txzu7pnZw/appointments",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "ION Group",
+        "publisher": "ION Group",
+        "url": "https://iongroup.com/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/-abE2oHkIXByw2NP5_Txzu7pnZw/appointments",
+        "evidence_url": "https://find-and-update.company-information.service.gov.uk/officers/-abE2oHkIXByw2NP5_Txzu7pnZw/appointments",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 56,
+    "reported_age_as_of": "2026-12-30",
+    "date_of_birth_note": "Companies House records birth month/year (June 1970); the age is dated 30 December 2026.",
+    "reported_age_source": {
+      "title": "Andrea Pignataro — appointments",
+      "publisher": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/officers/-abE2oHkIXByw2NP5_Txzu7pnZw/appointments",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "alain-wertheimer",
+    "name": "Alain Wertheimer",
+    "name_hi": "अलेन वर्टहाइमर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "France",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Global Executive Chairman and Director associated with Chanel",
+    "position_hi": "Chanel से जुड़े Global Executive Chairman एवं निदेशक",
+    "organization": "Chanel Limited",
+    "industry": "Luxury fashion, fragrance and accessories",
+    "industry_hi": "लक्ज़री फैशन, परफ्यूम और एक्सेसरीज़",
+    "companies": [
+      "Chanel"
+    ],
+    "summary": "UK Companies House records identify Alain Wertheimer as a French national and an active director of Chanel Limited, with birth month and year recorded. RICHLIST describes the public corporate role and does not infer the value of a private family holding or publish an external wealth-list amount.",
+    "summary_hi": "UK Companies House रिकॉर्ड Alain Wertheimer को फ्रांसीसी नागरिक और Chanel Limited के सक्रिय निदेशक के रूप में दर्ज करते हैं तथा जन्म-माह/वर्ष भी बताते हैं। RICHLIST सार्वजनिक कंपनी भूमिका बताता है, लेकिन निजी पारिवारिक हिस्सेदारी का मूल्य या बाहरी wealth-list राशि प्रकाशित नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented business activity: leadership and corporate responsibilities associated with Chanel.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Alain Wertheimer — appointments",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/-ZkKHYj_LnZweN5K5VAu4zUibGc/appointments",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Chanel",
+        "publisher": "Chanel",
+        "url": "https://www.chanel.com/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/-ZkKHYj_LnZweN5K5VAu4zUibGc/appointments",
+        "evidence_url": "https://find-and-update.company-information.service.gov.uk/officers/-ZkKHYj_LnZweN5K5VAu4zUibGc/appointments",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 78,
+    "reported_age_as_of": "2026-12-30",
+    "date_of_birth_note": "Companies House records birth month/year (September 1948); the age is dated 30 December 2026.",
+    "reported_age_source": {
+      "title": "Alain Wertheimer — appointments",
+      "publisher": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/officers/-ZkKHYj_LnZweN5K5VAu4zUibGc/appointments",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "gerard-wertheimer",
+    "name": "Gérard Wertheimer",
+    "name_hi": "जेरार्ड वर्टहाइमर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "France",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Director associated with Chanel",
+    "position_hi": "Chanel से जुड़े निदेशक",
+    "organization": "Chanel Limited",
+    "industry": "Luxury fashion, watchmaking and accessories",
+    "industry_hi": "लक्ज़री फैशन, घड़ी निर्माण और एक्सेसरीज़",
+    "companies": [
+      "Chanel"
+    ],
+    "summary": "UK Companies House filings identify Gérard Paul Philippe Wertheimer as a director connected with Chanel Limited and record his birth date. RICHLIST uses the registry for identity and corporate context only; it does not import any third-party wealth value or assume that all family assets belong to one individual.",
+    "summary_hi": "UK Companies House की फाइलिंग Gérard Paul Philippe Wertheimer को Chanel Limited से जुड़े निदेशक के रूप में पहचानती है और उनकी जन्मतिथि दर्ज करती है। RICHLIST इस रजिस्टर का उपयोग पहचान और कंपनी-संदर्भ के लिए करता है; किसी तीसरे पक्ष का संपत्ति अनुमान कॉपी नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity is associated with Chanel and luxury goods.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Chanel Limited — company officers",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/00203669/officers?page=2",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Chanel",
+        "publisher": "Chanel",
+        "url": "https://www.chanel.com/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/00203669/officers?page=2",
+        "evidence_url": "https://find-and-update.company-information.service.gov.uk/company/00203669/officers?page=2",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "paolo-ardoino",
+    "name": "Paolo Ardoino",
+    "name_hi": "पाओलो अर्दोइनो",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Italy",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chief Executive Officer, Tether; Chief Technology Officer, Bitfinex",
+    "position_hi": "Tether के CEO; Bitfinex के CTO",
+    "organization": "Tether; Bitfinex",
+    "industry": "Digital assets, fintech and blockchain technology",
+    "industry_hi": "डिजिटल एसेट्स, फिनटेक और ब्लॉकचेन तकनीक",
+    "companies": [
+      "Tether",
+      "Bitfinex"
+    ],
+    "summary": "Tether’s leadership page identifies Paolo Ardoino as Chief Executive Officer. Tether’s appointment announcement says he took the role in December 2023 after serving as Chief Technology Officer and that he continued as Bitfinex CTO. RICHLIST records these corporate roles without publishing a third-party valuation.",
+    "summary_hi": "Tether की नेतृत्व जानकारी Paolo Ardoino को Chief Executive Officer बताती है। कंपनी की नियुक्ति घोषणा के अनुसार उन्होंने दिसंबर 2023 में यह पद संभाला और Bitfinex के CTO भी रहे। RICHLIST इन कंपनी भूमिकाओं को दर्ज करता है, किसी बाहरी संपत्ति अनुमान को नहीं।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: digital assets, fintech and blockchain technology.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "About Tether — leadership",
+        "publisher": "Tether",
+        "url": "https://tether.to/en/about-us/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Tether appoints Paolo Ardoino as CEO",
+        "publisher": "Tether",
+        "url": "https://tether.to/en/tether-appoints-paolo-ardoino-as-ceo/",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2023-10-12"
+      },
+      {
+        "title": "Bitfinex — About Us",
+        "publisher": "Bitfinex",
+        "url": "https://www.bitfinex.com/about/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://tether.to/en/about-us/",
+        "evidence_url": "https://tether.to/en/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "jean-louis-van-der-velde",
+    "name": "Jean-Louis van der Velde",
+    "name_hi": "जीन-लुई वैन डेर वेल्डे",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Netherlands",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chief Executive Officer, Bitfinex; former CEO and current advisor to Tether",
+    "position_hi": "Bitfinex के CEO; Tether के पूर्व CEO एवं सलाहकार",
+    "organization": "Bitfinex; Tether",
+    "industry": "Fintech, digital assets and software",
+    "industry_hi": "फिनटेक, डिजिटल एसेट्स और सॉफ्टवेयर",
+    "companies": [
+      "Bitfinex",
+      "Tether"
+    ],
+    "summary": "Bitfinex’s current leadership page identifies JL van der Velde as Chief Executive Officer. Tether’s 2023 leadership announcement says he transitioned from Tether CEO to an advisory role while retaining the Bitfinex CEO position. RICHLIST preserves this distinction and does not present him as current Tether CEO.",
+    "summary_hi": "Bitfinex की वर्तमान नेतृत्व जानकारी JL van der Velde को Chief Executive Officer बताती है। Tether की 2023 घोषणा के अनुसार उन्होंने Tether CEO पद से सलाहकार भूमिका में बदलाव किया, जबकि Bitfinex CEO बने रहे। RICHLIST इस अंतर को स्पष्ट रखता है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: fintech, digital assets and software leadership.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Bitfinex — About Us",
+        "publisher": "Bitfinex",
+        "url": "https://www.bitfinex.com/about/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Tether appoints Paolo Ardoino as CEO",
+        "publisher": "Tether",
+        "url": "https://tether.to/en/tether-appoints-paolo-ardoino-as-ceo/",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2023-10-12"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.bitfinex.com/about/",
+        "evidence_url": "https://www.bitfinex.com/about/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "william-ding",
+    "name": "William Ding",
+    "name_hi": "विलियम डिंग",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Director and Chief Executive Officer, NetEase",
+    "position_hi": "NetEase के संस्थापक, निदेशक एवं CEO",
+    "organization": "NetEase, Inc.",
+    "industry": "Internet services, gaming and digital entertainment",
+    "industry_hi": "इंटरनेट सेवाएँ, गेमिंग और डिजिटल मनोरंजन",
+    "companies": [
+      "NetEase"
+    ],
+    "summary": "NetEase’s investor-relations biography identifies William Lei Ding as the company’s founder, director and Chief Executive Officer. It records his director service from July 1999 and CEO service from November 2005. RICHLIST does not publish a third-party personal wealth estimate.",
+    "summary_hi": "NetEase की निवेशक-संबंध जीवनी William Lei Ding को कंपनी का संस्थापक, निदेशक और CEO बताती है। इसमें जुलाई 1999 से निदेशक और नवंबर 2005 से CEO की भूमिका दर्ज है। RICHLIST किसी अन्य वेबसाइट का व्यक्तिगत संपत्ति अनुमान प्रकाशित नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: internet services, gaming and digital entertainment.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "William Ding — Board Member Biography",
+        "publisher": "NetEase",
+        "url": "https://ir.netease.com/board-member/william-ding",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Management Team",
+        "publisher": "NetEase",
+        "url": "https://ir.netease.com/node/5846",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://ir.netease.com/board-member/william-ding",
+        "evidence_url": "https://ir.netease.com/board-member/william-ding",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "miriam-adelson",
+    "name": "Miriam Adelson",
+    "name_hi": "मिरियम एडेलसन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Physician and philanthropist; leader of Adelson Family Foundation",
+    "position_hi": "चिकित्सक एवं परोपकारी; Adelson Family Foundation की नेतृत्वकर्ता",
+    "organization": "Adelson Family Foundation",
+    "industry": "Medicine, addiction research and philanthropy",
+    "industry_hi": "चिकित्सा, नशा-अध्ययन और परोपकार",
+    "companies": [
+      "Adelson Family Foundation",
+      "Las Vegas Sands (family business context; no personal ownership estimate published)"
+    ],
+    "summary": "The Adelson Family Foundation describes Dr. Miriam Adelson as a physician and philanthropist, born in Israel, educated in medicine at Tel Aviv University, and active in addiction research. The foundation documents her work and philanthropic leadership; RICHLIST does not infer a personal net-worth figure from family or company assets.",
+    "summary_hi": "Adelson Family Foundation डॉ. Miriam Adelson को चिकित्सक और परोपकारी बताती है। उनका जन्म इज़राइल में हुआ और उन्होंने Tel Aviv University से चिकित्सा शिक्षा प्राप्त की। फाउंडेशन उनके शोध और परोपकारी कार्यों का विवरण देता है; RICHLIST पारिवारिक या कंपनी संपत्ति को उनकी व्यक्तिगत संपत्ति नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented activity: medical practice, addiction research and philanthropy.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Dr. Miriam Adelson — Vision & Legacy",
+        "publisher": "Adelson Family Foundation",
+        "url": "https://www.adelsonfamilyfoundation.org/dr-miriam-adelson.html",
+        "source_type": "official_foundation_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Foundation Leadership",
+        "publisher": "Adelson Family Foundation",
+        "url": "https://www.adelsonfamilyfoundation.org/leadership.html",
+        "source_type": "official_foundation_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.adelsonfamilyfoundation.org/dr-miriam-adelson.html",
+        "evidence_url": "https://www.adelsonfamilyfoundation.org/dr-miriam-adelson.html",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "alexey-mordashov",
+    "name": "Alexey Mordashov",
+    "name_hi": "अलेक्सेई मोर्दाशोव",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Russia",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chairman associated with Severstal and Severgroup",
+    "position_hi": "Severstal और Severgroup से जुड़े अध्यक्ष",
+    "organization": "Severstal; Severgroup",
+    "industry": "Steel, mining and industrial investment",
+    "industry_hi": "इस्पात, खनन और औद्योगिक निवेश",
+    "companies": [
+      "Severstal",
+      "Severgroup"
+    ],
+    "summary": "A Ukrainian government public sanctions record identifies Alexey Mordashov and states his date of birth and the public positions associated with Severstal and Severgroup. RICHLIST uses the record for identity and biographical facts only and does not reproduce sanctions allegations as conclusions or use it to estimate personal wealth.",
+    "summary_hi": "यूक्रेन के सरकारी सार्वजनिक रिकॉर्ड में Alexey Mordashov की पहचान, जन्मतिथि और Severstal तथा Severgroup से जुड़ी सार्वजनिक भूमिकाएँ दर्ज हैं। RICHLIST इस स्रोत का उपयोग पहचान और जीवनी-संबंधी तथ्यों के लिए करता है; कोई निजी संपत्ति अनुमान प्रकाशित नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: steel, mining and industrial business leadership.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Alexey Mordashov — public person record",
+        "publisher": "Government of Ukraine, War & Sanctions",
+        "url": "https://war-sanctions.gur.gov.ua/en/sanctions/persons/965",
+        "source_type": "government_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Severstal",
+        "publisher": "Severstal",
+        "url": "https://www.severstal.com/eng/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://www.severstal.com/eng/",
+        "evidence_url": "https://www.severstal.com/eng/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1965-09-26",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Severstal",
+      "publisher": "Severstal",
+      "url": "https://www.severstal.com/eng/",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "colin-huang",
+    "name": "Colin Huang",
+    "name_hi": "कॉलिन हुआंग",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder of Pinduoduo / PDD Holdings; former Chairman",
+    "position_hi": "Pinduoduo / PDD Holdings के संस्थापक; पूर्व अध्यक्ष",
+    "organization": "PDD Holdings",
+    "industry": "E-commerce and digital commerce platforms",
+    "industry_hi": "ई-कॉमर्स और डिजिटल वाणिज्य मंच",
+    "companies": [
+      "PDD Holdings",
+      "Pinduoduo",
+      "Temu"
+    ],
+    "summary": "PDD Holdings’ SEC-filed 2021 announcement says founder Colin Huang resigned from the board and that Chen Lei was appointed Chairman. RICHLIST therefore records Huang as founder and former chairman, not as a current board member. No third-party wealth estimate is included.",
+    "summary_hi": "PDD Holdings की SEC में दाखिल 2021 घोषणा के अनुसार संस्थापक Colin Huang ने बोर्ड से इस्तीफा दिया और Chen Lei को अध्यक्ष नियुक्त किया गया। इसलिए RICHLIST उन्हें संस्थापक और पूर्व अध्यक्ष के रूप में दर्ज करता है, वर्तमान बोर्ड सदस्य के रूप में नहीं।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: founding and developing e-commerce businesses.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Leadership transition at Pinduoduo: CEO Chen Lei appointed Chairman",
+        "publisher": "PDD Holdings / SEC filing",
+        "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465921038019/a21-10044_1ex99d2.htm",
+        "source_type": "sec_company_filing",
+        "accessed_date": "2026-12-30",
+        "published_date": "2021-03-17"
+      },
+      {
+        "title": "PDD Holdings Annual Reports",
+        "publisher": "PDD Holdings",
+        "url": "https://investor.pddholdings.com/financial-information/annual-reports",
+        "source_type": "official_investor_relations",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://investor.pddholdings.com/financial-information/annual-reports",
+        "evidence_url": "https://investor.pddholdings.com/financial-information/annual-reports",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "idan-ofer",
+    "name": "Idan Ofer",
+    "name_hi": "इदान ओफर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Israel",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Business leader associated with Quantum Pacific",
+    "position_hi": "Quantum Pacific से जुड़े कारोबारी",
+    "organization": "Quantum Pacific; Ofer Global business family",
+    "industry": "Investment, shipping and industrial businesses",
+    "industry_hi": "निवेश, शिपिंग और औद्योगिक कारोबार",
+    "companies": [
+      "Quantum Pacific"
+    ],
+    "summary": "UK Companies House identifies Idan Ofer as an active member of Quantum Pacific (UK) LLP and records his Israeli identity and birth month/year. Ofer Global’s official history describes the family’s transition to independent commercial groups led by Eyal and Idan Ofer. RICHLIST does not infer the value of any personal or family assets.",
+    "summary_hi": "UK Companies House Idan Ofer को Quantum Pacific (UK) LLP का सक्रिय सदस्य बताता है और उनकी पहचान तथा जन्म-माह/वर्ष दर्ज करता है। Ofer Global की आधिकारिक इतिहास जानकारी Eyal और Idan Ofer के स्वतंत्र कारोबारी समूहों का उल्लेख करती है। RICHLIST व्यक्तिगत या पारिवारिक संपत्ति का अनुमान नहीं लगाता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: investment and shipping-related business interests.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Idan Ofer — appointments",
+        "publisher": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/WX4M6BQL8W9CFq06ci1uSWGFVYU/appointments",
+        "source_type": "official_company_registry",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Ofer Global — Our History",
+        "publisher": "Ofer Global",
+        "url": "https://www.oferglobal.com/history/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "reported",
+        "url": "https://find-and-update.company-information.service.gov.uk/officers/WX4M6BQL8W9CFq06ci1uSWGFVYU/appointments",
+        "evidence_url": "https://find-and-update.company-information.service.gov.uk/officers/WX4M6BQL8W9CFq06ci1uSWGFVYU/appointments",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-12-30",
+    "date_of_birth_note": "Companies House records birth month/year (October 1955); age is dated 30 December 2026.",
+    "reported_age_source": {
+      "title": "Idan Ofer — appointments",
+      "publisher": "UK Companies House",
+      "url": "https://find-and-update.company-information.service.gov.uk/officers/WX4M6BQL8W9CFq06ci1uSWGFVYU/appointments",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "eyal-ofer",
+    "name": "Eyal Ofer",
+    "name_hi": "एयाल ओफर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Israel",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and Chairman, Ofer Global",
+    "position_hi": "Ofer Global के संस्थापक एवं अध्यक्ष",
+    "organization": "Ofer Global",
+    "industry": "Shipping, real estate, hotels and investment",
+    "industry_hi": "शिपिंग, रियल एस्टेट, होटल और निवेश",
+    "companies": [
+      "Ofer Global",
+      "Zodiac Group"
+    ],
+    "summary": "Ofer Global’s official history states that Eyal Ofer joined the family business in the early 1970s, played a leading role in diversifying it into shipping, real estate, cruise lines, hotels and banking, and later founded Ofer Global. It says Eyal and his brother Idan now lead independent commercial groups.",
+    "summary_hi": "Ofer Global की आधिकारिक इतिहास जानकारी के अनुसार Eyal Ofer 1970 के दशक की शुरुआत में पारिवारिक कारोबार से जुड़े, शिपिंग, रियल एस्टेट, क्रूज़, होटल और बैंकिंग क्षेत्रों में विस्तार में प्रमुख भूमिका निभाई और बाद में Ofer Global की स्थापना की।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: shipping, real estate and diversified investment.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Ofer Global — Our History",
+        "publisher": "Ofer Global",
+        "url": "https://www.oferglobal.com/history/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.oferglobal.com/history/",
+        "evidence_url": "https://www.oferglobal.com/history/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "zheng-shuliang",
+    "name": "Zheng Shuliang",
+    "name_hi": "झेंग शूलियांग",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Vice Chairwoman and Executive Director, China Hongqiao Group (2025 annual report)",
+    "position_hi": "China Hongqiao Group की उपाध्यक्ष एवं कार्यकारी निदेशक (2025 वार्षिक रिपोर्ट)",
+    "organization": "China Hongqiao Group Limited",
+    "industry": "Aluminium, metals and industrial materials",
+    "industry_hi": "एल्यूमिनियम, धातु और औद्योगिक सामग्री",
+    "companies": [
+      "China Hongqiao Group"
+    ],
+    "summary": "China Hongqiao Group’s 2025 annual report, filed on HKEX in April 2026, lists Zheng Shuliang as Vice Chairwoman and Executive Director and reports her age as 79 in that report. RICHLIST treats this as a dated corporate disclosure; it does not infer a precise date of birth or import a wealth estimate.",
+    "summary_hi": "China Hongqiao Group की 2025 वार्षिक रिपोर्ट, जो अप्रैल 2026 में HKEX पर दाखिल हुई, Zheng Shuliang को Vice Chairwoman और Executive Director बताती है तथा रिपोर्ट में उनकी आयु 79 वर्ष बताती है। RICHLIST इसे तारीख सहित कंपनी खुलासे के रूप में दर्ज करता है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: leadership in aluminium and industrial materials.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "2025 Annual Report — Directors and Senior Management",
+        "publisher": "China Hongqiao Group / HKEX",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400888.pdf",
+        "source_type": "exchange_filing",
+        "accessed_date": "2026-12-30",
+        "published_date": "2026-04-24"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400888.pdf",
+        "evidence_url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400888.pdf",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 79,
+    "reported_age_as_of": "2026-04-24",
+    "date_of_birth_note": "Age 79 is the age stated in the 2025 annual report’s director table as reported in April 2026; no full birth date is inferred.",
+    "reported_age_source": {
+      "title": "2025 Annual Report — Directors and Senior Management",
+      "publisher": "China Hongqiao Group / HKEX",
+      "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400888.pdf",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "marilyn-simons",
+    "name": "Marilyn Simons",
+    "name_hi": "मर्लिन सिमन्स",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Co-founder and Chair, Simons Foundation",
+    "position_hi": "Simons Foundation की सह-संस्थापक एवं अध्यक्ष",
+    "organization": "Simons Foundation; Cold Spring Harbor Laboratory",
+    "industry": "Scientific philanthropy and research",
+    "industry_hi": "वैज्ञानिक परोपकार और अनुसंधान",
+    "companies": [
+      "Simons Foundation"
+    ],
+    "summary": "The Simons Foundation identifies Marilyn H. Simons as its co-founder and Chair and describes her leadership in scientific philanthropy. The foundation says it was founded by Jim and Marilyn Simons in 1994 and supports research in mathematics and basic sciences.",
+    "summary_hi": "Simons Foundation Marilyn H. Simons को अपनी सह-संस्थापक एवं अध्यक्ष बताती है और वैज्ञानिक परोपकार में उनकी भूमिका का विवरण देती है। फाउंडेशन के अनुसार इसकी स्थापना 1994 में Jim और Marilyn Simons ने की थी।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: scientific philanthropy and research institutions.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Marilyn Simons — Biography",
+        "publisher": "Simons Foundation",
+        "url": "https://www.simonsfoundation.org/people/marilyn-simons/",
+        "source_type": "official_foundation_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "About the Simons Foundation",
+        "publisher": "Simons Foundation",
+        "url": "https://www.simonsfoundation.org/about/",
+        "source_type": "official_foundation_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.simonsfoundation.org/people/marilyn-simons/",
+        "evidence_url": "https://www.simonsfoundation.org/people/marilyn-simons/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "robert-pera",
+    "name": "Robert Pera",
+    "name_hi": "रॉबर्ट पेरा",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Chief Executive Officer and Chairman, Ubiquiti",
+    "position_hi": "Ubiquiti के संस्थापक, CEO एवं अध्यक्ष",
+    "organization": "Ubiquiti Inc.",
+    "industry": "Wireless networking and communications technology",
+    "industry_hi": "वायरलेस नेटवर्किंग और संचार तकनीक",
+    "companies": [
+      "Ubiquiti"
+    ],
+    "summary": "Ubiquiti’s official Board of Directors page identifies Robert J. Pera as Founder, CEO and Chairman. It says he founded the company in October 2003, that current operations began in 2005, and that he previously worked as a wireless engineer at Apple.",
+    "summary_hi": "Ubiquiti की आधिकारिक Board of Directors जानकारी Robert J. Pera को संस्थापक, CEO और अध्यक्ष बताती है। कंपनी के अनुसार उन्होंने अक्टूबर 2003 में कंपनी स्थापित की और इससे पहले Apple में वायरलेस इंजीनियर के रूप में काम किया।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: wireless networking and communications technology.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Board of Directors — Robert J. Pera",
+        "publisher": "Ubiquiti",
+        "url": "https://ir.ui.com/company/board-of-directors",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://ir.ui.com/company/board-of-directors",
+        "evidence_url": "https://ir.ui.com/company/board-of-directors",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "phil-knight",
+    "name": "Phil Knight",
+    "name_hi": "फिल नाइट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Co-founder and Chairman Emeritus, Nike",
+    "position_hi": "Nike के सह-संस्थापक एवं Chairman Emeritus",
+    "organization": "NIKE, Inc.",
+    "industry": "Footwear, apparel and sporting goods",
+    "industry_hi": "जूते, परिधान और खेल सामग्री",
+    "companies": [
+      "Nike"
+    ],
+    "summary": "Nike identifies Philip H. Knight as its co-founder and Chairman Emeritus. The Naismith Basketball Hall of Fame provides his date of birth and recognises his role in founding Nike and expanding the basketball footwear and apparel market.",
+    "summary_hi": "Nike की आधिकारिक जीवनी Philip H. Knight को कंपनी का सह-संस्थापक और Chairman Emeritus बताती है। Naismith Basketball Hall of Fame उनकी जन्मतिथि तथा Nike की स्थापना में भूमिका दर्ज करता है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: founding and leading a global footwear and sporting-goods business.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Philip H. Knight — Chairman Emeritus",
+        "publisher": "NIKE",
+        "url": "https://about.nike.com/en/company/people/philip-h-knight",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Phil Knight — Hall of Fame Biography",
+        "publisher": "Naismith Basketball Hall of Fame",
+        "url": "https://www.hoophall.com/hall-of-famers/phil-knight",
+        "source_type": "institutional_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://about.nike.com/en/company/people/philip-h-knight",
+        "evidence_url": "https://about.nike.com/en/company/people/philip-h-knight",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1938-02-24",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Philip H. Knight — Chairman Emeritus",
+      "publisher": "NIKE",
+      "url": "https://about.nike.com/en/company/people/philip-h-knight",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "michal-strnad",
+    "name": "Michal Strnad",
+    "name_hi": "मिखाल स्ट्रनाड",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Czech Republic",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chief Executive Officer and Chairman, CSG",
+    "position_hi": "CSG के CEO एवं अध्यक्ष",
+    "organization": "CSG",
+    "industry": "Automotive, railway, aerospace and defence manufacturing",
+    "industry_hi": "ऑटोमोटिव, रेलवे, एयरोस्पेस और रक्षा विनिर्माण",
+    "companies": [
+      "CSG",
+      "Tatra Trucks"
+    ],
+    "summary": "CSG’s official biography identifies Michal Strnad as CEO and Chairman of the Board. It says he joined the family business in 2011, became CEO in 2013, Chairman in 2015 and assumed ownership of the group from his father in 2018.",
+    "summary_hi": "CSG की आधिकारिक जीवनी Michal Strnad को CEO और बोर्ड अध्यक्ष बताती है। इसके अनुसार वे 2011 में पारिवारिक कारोबार से जुड़े, 2013 में CEO, 2015 में अध्यक्ष बने और 2018 में पिता से समूह का स्वामित्व संभाला।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented business activity: industrial manufacturing, aerospace, railway and defence.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Michal Strnad — Leadership and Governance",
+        "publisher": "CSG",
+        "url": "https://csg.com/en/about-us/leadership-and-governance/michal-strnad",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://csg.com/en/about-us/leadership-and-governance/michal-strnad",
+        "evidence_url": "https://csg.com/en/about-us/leadership-and-governance/michal-strnad",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "henry-samueli",
+    "name": "Henry Samueli",
+    "name_hi": "हेनरी सैमुएली",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Director, Broadcom; co-founder",
+    "position_hi": "Broadcom के निदेशक एवं सह-संस्थापक",
+    "organization": "Broadcom Inc.; Anaheim Ducks",
+    "industry": "Semiconductors, broadband communications and technology",
+    "industry_hi": "सेमीकंडक्टर, ब्रॉडबैंड संचार और तकनीक",
+    "companies": [
+      "Broadcom",
+      "Anaheim Ducks"
+    ],
+    "summary": "Broadcom’s Board biography identifies Henry Samueli as a director and co-founder of Broadcom Corporation in 1991. It records his service as Chairman through June 2026 and his academic work at UCLA and UC Irvine. The National Inventors Hall of Fame provides his date of birth.",
+    "summary_hi": "Broadcom की Board जीवनी Henry Samueli को निदेशक और 1991 में Broadcom Corporation के सह-संस्थापक के रूप में पहचानती है। इसमें जून 2026 तक उनके Chairman पद और विश्वविद्यालयों में अकादमिक कार्य का विवरण है। National Inventors Hall of Fame उनकी जन्मतिथि प्रदान करता है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: semiconductor and broadband communications technology.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Henry Samueli — Board Biography",
+        "publisher": "Broadcom",
+        "url": "https://investors.broadcom.com/board-member/henry-samueli-phd",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Henry Samueli — National Inventors Hall of Fame",
+        "publisher": "National Inventors Hall of Fame",
+        "url": "https://www.invent.org/inductees/henry-samueli",
+        "source_type": "institutional_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://investors.broadcom.com/board-member/henry-samueli-phd",
+        "evidence_url": "https://investors.broadcom.com/board-member/henry-samueli-phd",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1954-09-20",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Henry Samueli — Board Biography",
+      "publisher": "Broadcom",
+      "url": "https://investors.broadcom.com/board-member/henry-samueli-phd",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "melinda-french-gates",
+    "name": "Melinda French Gates",
+    "name_hi": "मेलिंडा फ्रेंच गेट्स",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Founder, Pivotal; philanthropist and businesswoman",
+    "position_hi": "Pivotal की संस्थापक; परोपकारी एवं व्यवसायी",
+    "organization": "Pivotal; Gates Foundation (former co-chair)",
+    "industry": "Philanthropy, social investment and advocacy",
+    "industry_hi": "परोपकार, सामाजिक निवेश और जनहित कार्य",
+    "companies": [
+      "Pivotal",
+      "Gates Foundation"
+    ],
+    "summary": "Pivotal identifies Melinda French Gates as its founder. The Gates Foundation records that she co-chaired the foundation from 2000 to 2024, left in June 2024, and founded Pivotal in 2015.",
+    "summary_hi": "Pivotal की आधिकारिक जानकारी Melinda French Gates को इसकी संस्थापक बताती है। Gates Foundation के अनुसार वे 2000 से 2024 तक इसकी सह-अध्यक्ष रहीं, जून 2024 में संस्था से अलग हुईं और 2015 में Pivotal की स्थापना की।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: philanthropy, social investment and advocacy.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Melinda French Gates — Founder",
+        "publisher": "Pivotal",
+        "url": "https://www.pivotal.com/founder",
+        "source_type": "official_founder_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Melinda French Gates — Leadership Biography",
+        "publisher": "Gates Foundation",
+        "url": "https://www.gatesfoundation.org/about/leadership/melinda-french-gates",
+        "source_type": "official_foundation_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.pivotal.com/founder",
+        "evidence_url": "https://www.pivotal.com/founder",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "stefan-quandt",
+    "name": "Stefan Quandt",
+    "name_hi": "स्टीफन क्वांट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Germany",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Deputy Chairman of the Supervisory Board, BMW Group",
+    "position_hi": "BMW Group के Supervisory Board के उपाध्यक्ष",
+    "organization": "BMW Group; DELTON",
+    "industry": "Automotive, industrial investment and entrepreneurship",
+    "industry_hi": "ऑटोमोटिव, औद्योगिक निवेश और उद्यमिता",
+    "companies": [
+      "BMW Group",
+      "DELTON"
+    ],
+    "summary": "BMW Group’s Leadership and Governance page identifies Stefan Quandt as Deputy Chairman of the Supervisory Board and an entrepreneur. It records his German nationality and year of birth as 1966; RICHLIST does not infer an exact birth date from the year alone.",
+    "summary_hi": "BMW Group की Leadership and Governance जानकारी Stefan Quandt को Supervisory Board का उपाध्यक्ष और उद्यमी बताती है। इसमें जर्मन राष्ट्रीयता और जन्म-वर्ष 1966 दर्ज है; RICHLIST केवल वर्ष के आधार पर सटीक जन्मतिथि या वर्तमान आयु नहीं गढ़ता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: entrepreneurship and supervisory-board responsibilities in the automotive sector.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Leadership and Governance — Stefan Quandt",
+        "publisher": "BMW Group",
+        "url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "evidence_url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "reinhold-wuerth",
+    "name": "Reinhold Würth",
+    "name_hi": "राइनहोल्ड वुर्थ",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Germany",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Honorary Chairman, Würth Group supervisory board",
+    "position_hi": "Würth Group के Supervisory Board के मानद अध्यक्ष",
+    "organization": "Würth Group",
+    "industry": "Wholesale trade, fastening technology and industrial supplies",
+    "industry_hi": "थोक व्यापार, फास्टनिंग तकनीक और औद्योगिक आपूर्ति",
+    "companies": [
+      "Würth Group"
+    ],
+    "summary": "Würth Group’s official biography says Reinhold Würth joined his father’s screw wholesale business in 1949, took over management in 1954 and later built it into an international trading company. It records that he handed over supervisory-board chairmanship in 2025 and remains Honorary Chairman.",
+    "summary_hi": "Würth Group की आधिकारिक जीवनी के अनुसार Reinhold Würth 1949 में पिता के स्क्रू कारोबार से जुड़े, 1954 में प्रबंधन संभाला और व्यवसाय को अंतरराष्ट्रीय व्यापार समूह बनाया। 2025 में उन्होंने Supervisory Board की अध्यक्षता छोड़ी और मानद अध्यक्ष बने रहे।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: building and leading the Würth industrial trading group.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Reinhold Würth — Biography",
+        "publisher": "Würth Group",
+        "url": "https://kunstkultur.wuerth.com/artsculture/about-us/reinhold-wuerth/Reinhold-W%C3%BCrth.php",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "About Reinhold Würth",
+        "publisher": "Würth Baer Supply",
+        "url": "https://wurthbaersupply.com/about_reinhold_wurth",
+        "source_type": "official_group_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://kunstkultur.wuerth.com/artsculture/about-us/reinhold-wuerth/Reinhold-W%C3%BCrth.php",
+        "evidence_url": "https://kunstkultur.wuerth.com/artsculture/about-us/reinhold-wuerth/Reinhold-W%C3%BCrth.php",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1935-04-20",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Reinhold Würth — Biography",
+      "publisher": "Würth Group",
+      "url": "https://kunstkultur.wuerth.com/artsculture/about-us/reinhold-wuerth/Reinhold-W%C3%BCrth.php",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "len-blavatnik",
+    "name": "Len Blavatnik",
+    "name_hi": "लेन ब्लावटनिक",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States / United Kingdom",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Access Industries",
+    "position_hi": "Access Industries के संस्थापक",
+    "organization": "Access Industries",
+    "industry": "Private investment, media, entertainment, real estate and biotechnology",
+    "industry_hi": "निजी निवेश, मीडिया, मनोरंजन, रियल एस्टेट और बायोटेक्नोलॉजी",
+    "companies": [
+      "Access Industries"
+    ],
+    "summary": "Access Industries identifies Len Blavatnik as its founder and describes his investment activity across several sectors. The company says it was founded in 1986. Its stated portfolio value is not treated by RICHLIST as his personal net worth.",
+    "summary_hi": "Access Industries Len Blavatnik को अपना संस्थापक बताती है और विभिन्न क्षेत्रों में उनके निवेश कार्य का विवरण देती है। कंपनी के अनुसार इसकी स्थापना 1986 में हुई। कंपनी के पोर्टफोलियो का मूल्य RICHLIST में उनकी व्यक्तिगत संपत्ति नहीं माना गया है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: private investment across several sectors.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Len Blavatnik — Founder Biography",
+        "publisher": "Access Industries",
+        "url": "https://www.accessindustries.com/our-people/len-blavatnik/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Access Industries — Our Story",
+        "publisher": "Access Industries",
+        "url": "https://www.accessindustries.com/our-story/",
+        "source_type": "official_company_history",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.accessindustries.com/our-people/len-blavatnik/",
+        "evidence_url": "https://www.accessindustries.com/our-people/len-blavatnik/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "susanne-klatten",
+    "name": "Susanne Klatten",
+    "name_hi": "सुज़ाने क्लाटेन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Germany",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Entrepreneur and Supervisory Board member, BMW Group",
+    "position_hi": "उद्यमी एवं BMW Group Supervisory Board की सदस्य",
+    "organization": "BMW Group; independent business interests",
+    "industry": "Automotive, chemicals and entrepreneurship",
+    "industry_hi": "ऑटोमोटिव, केमिकल्स और उद्यमिता",
+    "companies": [
+      "BMW Group",
+      "Altana"
+    ],
+    "summary": "BMW Group identifies Susanne Klatten as an entrepreneur and shareholder representative on its Supervisory Board. Its official governance page records her German nationality and year of birth as 1962; RICHLIST does not infer a precise date or age from the year alone.",
+    "summary_hi": "BMW Group की आधिकारिक governance जानकारी Susanne Klatten को उद्यमी और Supervisory Board की shareholder representative बताती है। इसमें उनकी जर्मन राष्ट्रीयता और जन्म-वर्ष 1962 दर्ज है; RICHLIST केवल वर्ष से सटीक आयु नहीं निकालता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: entrepreneurship and corporate oversight.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Leadership and Governance — Susanne Klatten",
+        "publisher": "BMW Group",
+        "url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "evidence_url": "https://www.bmwgroup.com/en/company/leadership-and-governance.html",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "vladimir-potanin",
+    "name": "Vladimir Potanin",
+    "name_hi": "व्लादिमीर पोटानिन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Russia",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "President, Interros",
+    "position_hi": "Interros के अध्यक्ष",
+    "organization": "Interros",
+    "industry": "Investment, metals and industrial businesses",
+    "industry_hi": "निवेश, धातु और औद्योगिक कारोबार",
+    "companies": [
+      "Interros",
+      "Norilsk Nickel"
+    ],
+    "summary": "The Hermitage Development Foundation’s public biography identifies Vladimir Potanin as President of Interros and records his date of birth and early career. RICHLIST uses it as biographical evidence and does not equate any portfolio-company market value with his personal net worth.",
+    "summary_hi": "Hermitage Development Foundation की सार्वजनिक जीवनी Vladimir Potanin को Interros का अध्यक्ष बताती है और उनकी जन्मतिथि तथा शुरुआती करियर दर्ज करती है। RICHLIST इस स्रोत का उपयोग जीवनी-साक्ष्य के रूप में करता है, किसी कंपनी के बाजार मूल्य को व्यक्तिगत संपत्ति नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: investment and industrial business leadership.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Vladimir Olegovich Potanin — Biography",
+        "publisher": "Hermitage Development Foundation",
+        "url": "https://www.hermitagendowment.ru/en/hdf_exc_det.html?num=1",
+        "source_type": "institutional_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Interros",
+        "publisher": "Interros",
+        "url": "https://www.interros.ru/en/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.hermitagendowment.ru/en/hdf_exc_det.html?num=1",
+        "evidence_url": "https://www.hermitagendowment.ru/en/hdf_exc_det.html?num=1",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1961-01-03",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Vladimir Olegovich Potanin — Biography",
+      "publisher": "Hermitage Development Foundation",
+      "url": "https://www.hermitagendowment.ru/en/hdf_exc_det.html?num=1",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "vagit-alekperov",
+    "name": "Vagit Alekperov",
+    "name_hi": "वागित अलेपेरोव",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Azerbaijan / Russia",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and former President, LUKOIL",
+    "position_hi": "LUKOIL के संस्थापक एवं पूर्व अध्यक्ष",
+    "organization": "LUKOIL",
+    "industry": "Oil and gas, energy and industrial operations",
+    "industry_hi": "तेल और गैस, ऊर्जा तथा औद्योगिक संचालन",
+    "companies": [
+      "LUKOIL"
+    ],
+    "summary": "LUKOIL’s historical biography identifies Vagit Alekperov as the company’s founder and long-serving president and records his birth year. A government public record provides his full date of birth. RICHLIST describes his historical corporate role and does not treat company assets or market capitalisation as personal wealth.",
+    "summary_hi": "LUKOIL की ऐतिहासिक जीवनी Vagit Alekperov को कंपनी का संस्थापक और लंबे समय तक अध्यक्ष बताती है। सरकारी सार्वजनिक रिकॉर्ड उनकी पूरी जन्मतिथि दर्ज करता है। RICHLIST उनकी ऐतिहासिक कंपनी भूमिका बताता है, कंपनी की संपत्ति को निजी संपत्ति नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: oil and gas and the founding of LUKOIL.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Vagit Alekperov is re-elected President of OAO LUKOIL",
+        "publisher": "LUKOIL",
+        "url": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/vagit-alekperov-is-re-elected-president-of-oao",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2006-06-28"
+      },
+      {
+        "title": "Vagit Alekperov — public person record",
+        "publisher": "Government of Ukraine, War & Sanctions",
+        "url": "https://war-sanctions.gur.gov.ua/en/sanctions/persons/2267",
+        "source_type": "government_registry",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/vagit-alekperov-is-re-elected-president-of-oao",
+        "evidence_url": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/vagit-alekperov-is-re-elected-president-of-oao",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1950-09-01",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Vagit Alekperov is re-elected President of OAO LUKOIL",
+      "publisher": "LUKOIL",
+      "url": "https://www.lukoil.com/PressCenter/Pressreleases/Pressrelease/vagit-alekperov-is-re-elected-president-of-oao",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "francois-pinault",
+    "name": "François Pinault",
+    "name_hi": "फ्रांस्वा पिनो",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "France",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and Managing Partner, Artémis",
+    "position_hi": "Artémis के संस्थापक एवं Managing Partner",
+    "organization": "Artémis; Pinault Collection",
+    "industry": "Investment, luxury goods and art",
+    "industry_hi": "निवेश, लक्ज़री वस्तुएँ और कला",
+    "companies": [
+      "Artémis",
+      "Kering"
+    ],
+    "summary": "Artémis identifies itself as the investment company of the Pinault family and says it was founded in 1992 by François Pinault, who remains a Managing Partner. RICHLIST records the business role and does not publish the value of the family’s consolidated assets as personal net worth.",
+    "summary_hi": "Artémis स्वयं को Pinault परिवार की निवेश कंपनी बताती है और कहती है कि इसकी स्थापना 1992 में François Pinault ने की थी; वे Managing Partner हैं। RICHLIST पारिवारिक परिसंपत्तियों के संयुक्त मूल्य को व्यक्तिगत संपत्ति के रूप में प्रकाशित नहीं करता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: founding and leading investment company Artémis.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Artémis — Group and Governance",
+        "publisher": "Artémis",
+        "url": "https://www.groupeartemis.com/en/presentation/group/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Pinault Collection",
+        "publisher": "Pinault Collection",
+        "url": "https://www.pinaultcollection.com/en",
+        "source_type": "official_institutional_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.groupeartemis.com/en/presentation/group/",
+        "evidence_url": "https://www.groupeartemis.com/en/presentation/group/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "jack-ma",
+    "name": "Jack Ma",
+    "name_hi": "जैक मा",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Co-founder, Alibaba Group",
+    "position_hi": "Alibaba Group के सह-संस्थापक",
+    "organization": "Alibaba Group",
+    "industry": "E-commerce, internet services and technology",
+    "industry_hi": "ई-कॉमर्स, इंटरनेट सेवाएँ और तकनीक",
+    "companies": [
+      "Alibaba Group"
+    ],
+    "summary": "Alibaba Group’s official history says it was established in 1999 by 18 people led by Jack Ma, a former English teacher from Hangzhou. RICHLIST records his founding role and does not infer current executive responsibilities or a personal wealth figure from company scale.",
+    "summary_hi": "Alibaba Group की आधिकारिक इतिहास जानकारी के अनुसार कंपनी की स्थापना 1999 में Jack Ma के नेतृत्व में 18 लोगों ने की थी। वे Hangzhou के पूर्व अंग्रेज़ी शिक्षक थे। RICHLIST उनकी संस्थापक भूमिका दर्ज करता है और कंपनी के आकार से व्यक्तिगत संपत्ति का अनुमान नहीं लगाता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: co-founding an e-commerce and technology group.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Introduction to Alibaba Group",
+        "publisher": "Alibaba Group",
+        "url": "https://www.alibabagroup.com/en-US/about-alibaba",
+        "source_type": "official_company_history",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Corporate Information FAQs",
+        "publisher": "Alibaba Group",
+        "url": "https://www.alibabagroup.com/en-US/faqs-corporate-information",
+        "source_type": "official_company_faq",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.alibabagroup.com/en-US/about-alibaba",
+        "evidence_url": "https://www.alibabagroup.com/en-US/about-alibaba",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "prajogo-pangestu",
+    "name": "Prajogo Pangestu",
+    "name_hi": "प्राजोगो पंगेस्टु",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Indonesia",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and President Commissioner, Barito Pacific",
+    "position_hi": "Barito Pacific के संस्थापक एवं President Commissioner",
+    "organization": "Barito Pacific Group",
+    "industry": "Petrochemicals, energy, timber and industrial businesses",
+    "industry_hi": "पेट्रोकेमिकल्स, ऊर्जा, लकड़ी और औद्योगिक कारोबार",
+    "companies": [
+      "Barito Pacific",
+      "Chandra Asri",
+      "Barito Renewables"
+    ],
+    "summary": "Barito Pacific identifies Prajogo Pangestu as an Indonesian citizen, founder of Barito Pacific Group and the company’s President Commissioner. Its profile describes his previous leadership roles in the group’s businesses.",
+    "summary_hi": "Barito Pacific की आधिकारिक जानकारी Prajogo Pangestu को इंडोनेशियाई नागरिक, Barito Pacific Group का संस्थापक और कंपनी का President Commissioner बताती है। इसमें समूह की कंपनियों में उनकी पूर्व नेतृत्व भूमिकाएँ भी दर्ज हैं।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: founding and leading industrial, energy and petrochemical businesses.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Prajogo Pangestu — Corporate Profile",
+        "publisher": "Barito Pacific",
+        "url": "https://barito-pacific.com/about-us/profile/prajogo-pangestu",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Prajogo Pangestu — Leadership",
+        "publisher": "Bakti Barito",
+        "url": "https://baktibarito.com/leadership/prajogo-pangestu/",
+        "source_type": "official_foundation_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://barito-pacific.com/about-us/profile/prajogo-pangestu",
+        "evidence_url": "https://barito-pacific.com/about-us/profile/prajogo-pangestu",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "mackenzie-scott",
+    "name": "MacKenzie Scott",
+    "name_hi": "मैकेंज़ी स्कॉट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Female",
+    "person_status": "living",
+    "position": "Author, philanthropist and founder of Yield Giving",
+    "position_hi": "लेखिका, परोपकारी एवं Yield Giving की संस्थापक",
+    "organization": "Yield Giving",
+    "industry": "Writing, philanthropy and charitable giving",
+    "industry_hi": "लेखन, परोपकार और अनुदान",
+    "companies": [
+      "Yield Giving"
+    ],
+    "summary": "Yield Giving and MacKenzie Scott’s official website describe her philanthropic approach and the organisation’s grantmaking work. This profile focuses on her publicly documented writing and philanthropy and does not publish a third-party estimate of her personal net worth.",
+    "summary_hi": "Yield Giving और MacKenzie Scott की आधिकारिक वेबसाइट उनके परोपकारी दृष्टिकोण तथा अनुदान कार्य का विवरण देती हैं। यह प्रोफ़ाइल उनके लेखन और सार्वजनिक परोपकारी कार्य पर केंद्रित है; कोई बाहरी वेबसाइट का व्यक्तिगत संपत्ति अनुमान नहीं दिया गया है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented activity: writing and philanthropy through Yield Giving.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Press and public statements",
+        "publisher": "MacKenzie Scott",
+        "url": "https://mackenziescott.com/press/",
+        "source_type": "official_personal_site",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Yield Giving",
+        "publisher": "Yield Giving",
+        "url": "https://yieldgiving.com/",
+        "source_type": "official_foundation_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://yieldgiving.com/",
+        "evidence_url": "https://yieldgiving.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "peter-thiel",
+    "name": "Peter Thiel",
+    "name_hi": "पीटर थील",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Partner, Founders Fund; Chairman, Palantir; co-founder of PayPal",
+    "position_hi": "Founders Fund के पार्टनर; Palantir के Chairman; PayPal के सह-संस्थापक",
+    "organization": "Founders Fund; Palantir Technologies",
+    "industry": "Venture capital, fintech and data software",
+    "industry_hi": "वेंचर कैपिटल, फिनटेक और डेटा सॉफ्टवेयर",
+    "companies": [
+      "Founders Fund",
+      "Palantir Technologies",
+      "PayPal"
+    ],
+    "summary": "Founders Fund’s official biography describes Peter Thiel as an entrepreneur and investor who co-founded PayPal, helped start Palantir and serves as a partner at Founders Fund. Palantir’s board page also records his role as a co-founder and Chairman of its Board.",
+    "summary_hi": "Founders Fund की आधिकारिक जीवनी Peter Thiel को उद्यमी और निवेशक बताती है, जिन्होंने PayPal की सह-स्थापना की, Palantir की शुरुआत में भूमिका निभाई और Founders Fund में पार्टनर हैं। Palantir की बोर्ड जानकारी भी उन्हें सह-संस्थापक और Chairman बताती है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: venture capital, fintech and data software.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Peter Thiel — Team Biography",
+        "publisher": "Founders Fund",
+        "url": "https://foundersfund.com/team/peter-thiel/",
+        "source_type": "official_investment_firm_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Palantir — Board of Directors",
+        "publisher": "Palantir",
+        "url": "https://investors.palantir.com/board.html",
+        "source_type": "official_company_governance",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://foundersfund.com/team/peter-thiel/",
+        "evidence_url": "https://foundersfund.com/team/peter-thiel/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "emmanuel-besnier",
+    "name": "Emmanuel Besnier",
+    "name_hi": "इमैनुएल बेस्नियर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "France",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chairman, Lactalis Group",
+    "position_hi": "Lactalis Group के अध्यक्ष",
+    "organization": "Lactalis Group",
+    "industry": "Dairy products and food manufacturing",
+    "industry_hi": "डेयरी उत्पाद और खाद्य विनिर्माण",
+    "companies": [
+      "Lactalis"
+    ],
+    "summary": "Lactalis states that the group is chaired and coordinated by Emmanuel Besnier, grandson of the founder. Its official history says he assumed the chairmanship after his father’s death in 2000. RICHLIST does not publish a personal wealth estimate derived from company revenue or valuation.",
+    "summary_hi": "Lactalis के अनुसार समूह की अध्यक्षता और समन्वय Emmanuel Besnier करते हैं; वे संस्थापक के पोते हैं। कंपनी का इतिहास कहता है कि 2000 में पिता के निधन के बाद उन्होंने अध्यक्षता संभाली। RICHLIST कंपनी के राजस्व या मूल्यांकन को व्यक्तिगत संपत्ति नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: leadership of a dairy and food manufacturing group.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Our Structure",
+        "publisher": "Lactalis",
+        "url": "https://www.lactalis.com/en/our-structure",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Our History",
+        "publisher": "Lactalis",
+        "url": "https://www.lactalis.com/en/our-history",
+        "source_type": "official_company_history",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.lactalis.com/en/our-structure",
+        "evidence_url": "https://www.lactalis.com/en/our-structure",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "leonid-mikhelson",
+    "name": "Leonid Mikhelson",
+    "name_hi": "लियोनिद मिखेलसन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Russia",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chairman of the Management Board, NOVATEK",
+    "position_hi": "NOVATEK के Management Board के अध्यक्ष",
+    "organization": "NOVATEK",
+    "industry": "Natural gas, energy and industrial infrastructure",
+    "industry_hi": "प्राकृतिक गैस, ऊर्जा और औद्योगिक अवसंरचना",
+    "companies": [
+      "NOVATEK"
+    ],
+    "summary": "NOVATEK’s official governance biography identifies Leonid Mikhelson as Chairman of its Management Board and a member of the Board of Directors. The company’s biography records his birth year and professional history; no exact date of birth or personal wealth estimate is supplied here.",
+    "summary_hi": "NOVATEK की आधिकारिक governance जीवनी Leonid Mikhelson को Management Board का अध्यक्ष और Board of Directors का सदस्य बताती है। कंपनी की जानकारी उनका जन्म-वर्ष और पेशेवर इतिहास दर्ज करती है; यहाँ सटीक जन्मतिथि या व्यक्तिगत संपत्ति अनुमान नहीं दिया गया है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: natural gas and energy infrastructure leadership.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Leonid Mikhelson — Chairman of the Management Board Biography",
+        "publisher": "NOVATEK",
+        "url": "https://www.novatek.ru/common/upload/doc/15_Svedeniya_o_kandidature_Predsedatelya_Pravleniya_ENG.pdf",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "NOVATEK",
+        "publisher": "NOVATEK",
+        "url": "https://www.novatek.ru/en/",
+        "source_type": "official_company_site",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.novatek.ru/en/",
+        "evidence_url": "https://www.novatek.ru/en/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "daniel-gilbert",
+    "name": "Daniel Gilbert",
+    "name_hi": "डैनियल गिल्बर्ट",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder and Chairman, Rocket Companies; founder of Rock",
+    "position_hi": "Rocket Companies के संस्थापक एवं अध्यक्ष; Rock के संस्थापक",
+    "organization": "Rocket Companies; Rock",
+    "industry": "Mortgage finance, fintech, real estate and sports",
+    "industry_hi": "मॉर्गेज वित्त, फिनटेक, रियल एस्टेट और खेल",
+    "companies": [
+      "Rocket Companies",
+      "Rock",
+      "Cleveland Cavaliers"
+    ],
+    "summary": "Rocket Companies and Rock describe Daniel Gilbert as the founder and chairman of Rocket Companies and a leader of the Rock family of businesses. Public company and team roles are included as professional affiliations only; company market capitalisation or sports-team valuation is not a personal net-worth estimate.",
+    "summary_hi": "Rocket Companies और Rock की आधिकारिक जानकारी Daniel Gilbert को Rocket Companies का संस्थापक और अध्यक्ष तथा Rock समूह का प्रमुख बताती है। कंपनी और खेल-संबंधी भूमिकाएँ केवल पेशेवर संबद्धता के रूप में दी गई हैं; कंपनी या टीम का मूल्य उनकी व्यक्तिगत संपत्ति नहीं है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: mortgage finance, fintech, real estate and sports ownership.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Board of Directors — Dan Gilbert",
+        "publisher": "Rocket Companies",
+        "url": "https://www.rocketcompanies.com/our-team/board-of-directors/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Rock — About Dan Gilbert",
+        "publisher": "Rock",
+        "url": "https://rock.com/story/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.rocketcompanies.com/our-team/board-of-directors/",
+        "evidence_url": "https://www.rocketcompanies.com/our-team/board-of-directors/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "lei-jun",
+    "name": "Lei Jun",
+    "name_hi": "लेई जुन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "China",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Chairman and CEO, Xiaomi",
+    "position_hi": "Xiaomi के संस्थापक, अध्यक्ष एवं CEO",
+    "organization": "Xiaomi Corporation",
+    "industry": "Consumer electronics, smartphones and internet services",
+    "industry_hi": "उपभोक्ता इलेक्ट्रॉनिक्स, स्मार्टफोन और इंटरनेट सेवाएँ",
+    "companies": [
+      "Xiaomi"
+    ],
+    "summary": "Xiaomi’s official founder page identifies Lei Jun as the company’s founder, Chairman and CEO and describes his early entrepreneurial activity. RICHLIST records the published company role but does not use Xiaomi’s market value or share price as his personal wealth.",
+    "summary_hi": "Xiaomi की आधिकारिक founder page Lei Jun को कंपनी का संस्थापक, अध्यक्ष और CEO बताती है तथा उनके शुरुआती उद्यमशील कार्य का विवरण देती है। RICHLIST कंपनी की भूमिका दर्ज करता है, लेकिन Xiaomi का market value या share price उनकी व्यक्तिगत संपत्ति नहीं मानता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: consumer electronics and internet services through Xiaomi.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Lei Jun — Founder",
+        "publisher": "Xiaomi",
+        "url": "https://www.mi.com/global/about/founder/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.mi.com/global/about/founder/",
+        "evidence_url": "https://www.mi.com/global/about/founder/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "pham-nhat-vuong",
+    "name": "Pham Nhat Vuong",
+    "name_hi": "फाम न्हात वुओंग",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Vietnam",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Chairman, Vingroup; Founder, VinFuture Foundation",
+    "position_hi": "Vingroup के अध्यक्ष; VinFuture Foundation के संस्थापक",
+    "organization": "Vingroup; VinFuture Foundation; VinFast",
+    "industry": "Diversified investment, real estate, technology and automotive",
+    "industry_hi": "विविध निवेश, रियल एस्टेट, तकनीक और ऑटोमोटिव",
+    "companies": [
+      "Vingroup",
+      "VinFast",
+      "Vinhomes",
+      "VinFuture Foundation"
+    ],
+    "summary": "A 2026 Vingroup board-candidate disclosure identifies Pham Nhat Vuong by name, records his exact date of birth and nationality, and lists his current group roles and disclosed share interests in affiliated entities. VinFuture’s official founders page also describes his role in establishing the foundation. RICHLIST does not add together the market values of these companies as personal wealth.",
+    "summary_hi": "Vingroup के 2026 बोर्ड उम्मीदवार दस्तावेज़ में Pham Nhat Vuong का पूरा नाम, जन्मतिथि, राष्ट्रीयता, वर्तमान समूह भूमिकाएँ और संबंधित कंपनियों में दर्ज हिस्सेदारी दी गई है। VinFuture की आधिकारिक founders page फाउंडेशन की स्थापना में उनकी भूमिका बताती है। RICHLIST कंपनियों के बाजार मूल्यों को जोड़कर व्यक्तिगत संपत्ति नहीं बनाता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: diversified investment and leadership in Vingroup and related businesses.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Information on Candidate for Membership of the Board of Directors — Pham Nhat Vuong",
+        "publisher": "Vingroup",
+        "url": "https://ircdn.vingroup.net/storage/Uploads/0_Quan%20he%20co%20dong/0_Vingroup_2026/T4/0411_Information%20on%20candidates%20for%20BOD%202026%20-%202031%20tenure%20-%20EN.pdf",
+        "source_type": "official_company_disclosure",
+        "accessed_date": "2026-12-30",
+        "published_date": "2026-04-11"
+      },
+      {
+        "title": "Founders and Messages — VinFuture",
+        "publisher": "VinFuture Foundation",
+        "url": "https://vinfutureprize.org/founders-and-messages/",
+        "source_type": "official_foundation_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://ircdn.vingroup.net/storage/Uploads/0_Quan%20he%20co%20dong/0_Vingroup_2026/T4/0411_Information%20on%20candidates%20for%20BOD%202026%20-%202031%20tenure%20-%20EN.pdf",
+        "evidence_url": "https://ircdn.vingroup.net/storage/Uploads/0_Quan%20he%20co%20dong/0_Vingroup_2026/T4/0411_Information%20on%20candidates%20for%20BOD%202026%20-%202031%20tenure%20-%20EN.pdf",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_birth": "1968-08-05",
+    "date_of_birth_status": "verified",
+    "date_of_birth_source": {
+      "title": "Information on Candidate for Membership of the Board of Directors — Pham Nhat Vuong",
+      "publisher": "Vingroup",
+      "url": "https://ircdn.vingroup.net/storage/Uploads/0_Quan%20he%20co%20dong/0_Vingroup_2026/T4/0411_Information%20on%20candidates%20for%20BOD%202026%20-%202031%20tenure%20-%20EN.pdf",
+      "accessed_date": "2026-12-30"
+    }
+  },
+  {
+    "slug": "jay-y-lee",
+    "name": "Jay Y. Lee",
+    "name_hi": "जे वाई ली",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "South Korea",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Executive Chairman, Samsung Electronics",
+    "position_hi": "Samsung Electronics के Executive Chairman",
+    "organization": "Samsung Electronics",
+    "industry": "Electronics, semiconductors and technology",
+    "industry_hi": "इलेक्ट्रॉनिक्स, सेमीकंडक्टर और तकनीक",
+    "companies": [
+      "Samsung Electronics"
+    ],
+    "summary": "Samsung’s official announcement records that the company’s Board appointed Jay Y. Lee as Executive Chairman in October 2022. RICHLIST reports the published corporate position and does not reproduce third-party estimates or company valuations as personal wealth.",
+    "summary_hi": "Samsung की आधिकारिक घोषणा के अनुसार कंपनी के बोर्ड ने अक्टूबर 2022 में Jay Y. Lee को Executive Chairman नियुक्त किया। RICHLIST सार्वजनिक कंपनी पद दर्ज करता है और किसी तीसरे पक्ष का संपत्ति अनुमान या कंपनी मूल्यांकन व्यक्तिगत संपत्ति के रूप में नहीं दिखाता।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: executive leadership in electronics and semiconductor technology.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Jay Y. Lee Appointed Samsung Electronics Executive Chairman",
+        "publisher": "Samsung Global Newsroom",
+        "url": "https://news.samsung.com/global/jay-y-lee-appointed-samsung-electronics-executive-chairman",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2022-10-27"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://news.samsung.com/global/jay-y-lee-appointed-samsung-electronics-executive-chairman",
+        "evidence_url": "https://news.samsung.com/global/jay-y-lee-appointed-samsung-electronics-executive-chairman",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "rick-cohen",
+    "name": "Rick Cohen",
+    "name_hi": "रिक कोहेन",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Executive Chairman, C&S Wholesale Grocers",
+    "position_hi": "C&S Wholesale Grocers के Executive Chairman",
+    "organization": "C&S Wholesale Grocers",
+    "industry": "Food wholesale, grocery distribution and logistics",
+    "industry_hi": "खाद्य थोक व्यापार, किराना वितरण और लॉजिस्टिक्स",
+    "companies": [
+      "C&S Wholesale Grocers"
+    ],
+    "summary": "C&S Wholesale Grocers’ official leadership page identifies Rick Cohen as Executive Chairman and describes his long career in the family-run grocery distribution business. RICHLIST records the company role without estimating his personal assets.",
+    "summary_hi": "C&S Wholesale Grocers की आधिकारिक leadership page Rick Cohen को Executive Chairman बताती है और पारिवारिक किराना वितरण कारोबार में उनके लंबे करियर का विवरण देती है। RICHLIST कंपनी में उनकी भूमिका दर्ज करता है, निजी संपत्ति का अनुमान नहीं।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: wholesale grocery distribution and logistics.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Our Leadership",
+        "publisher": "C&S Wholesale Grocers",
+        "url": "https://www.cswg.com/about/our-leadership/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.cswg.com/about/our-leadership/",
+        "evidence_url": "https://www.cswg.com/about/our-leadership/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "israel-englander",
+    "name": "Israel Englander",
+    "name_hi": "इज़राइल इंग्लैंडर",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "United States",
+    "gender": "Male",
+    "person_status": "living",
+    "position": "Founder, Chairman and CEO, Millennium Management",
+    "position_hi": "Millennium Management के संस्थापक, अध्यक्ष एवं CEO",
+    "organization": "Millennium Management",
+    "industry": "Investment management and financial markets",
+    "industry_hi": "निवेश प्रबंधन और वित्तीय बाजार",
+    "companies": [
+      "Millennium Management"
+    ],
+    "summary": "Millennium Management’s official leadership page identifies Israel Englander as Chairman and CEO and describes the firm’s founding in 1989. RICHLIST records this role as public professional context; it does not copy a personal wealth estimate from a third-party ranking.",
+    "summary_hi": "Millennium Management की आधिकारिक leadership page Israel Englander को Chairman और CEO बताती है तथा फर्म की स्थापना 1989 में होने का विवरण देती है। RICHLIST इस भूमिका को सार्वजनिक पेशेवर संदर्भ के रूप में दर्ज करता है, किसी बाहरी ranking की संपत्ति राशि नहीं।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable personal net-worth estimate. Publicly documented professional activity: investment management and financial markets.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Israel Englander — Leadership",
+        "publisher": "Millennium Management",
+        "url": "https://www.mlp.com/people/leadership/israel-englander/",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.mlp.com/people/leadership/israel-englander/",
+        "evidence_url": "https://www.mlp.com/people/leadership/israel-englander/",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30"
+  },
+  {
+    "slug": "klaus-michael-kuehne",
+    "name": "Klaus-Michael Kühne",
+    "name_hi": "क्लाउस-माइकल क्यूने",
+    "status": "published",
+    "profile_type": "person",
+    "directory_classification": "additional_global_person_profile",
+    "compare_eligible": false,
+    "country": "Germany",
+    "gender": "Male",
+    "person_status": "deceased",
+    "position": "Honorary Chairman, Kuehne+Nagel (until 24 August 2026)",
+    "position_hi": "Kuehne+Nagel के मानद अध्यक्ष (24 अगस्त 2026 तक)",
+    "organization": "Kuehne+Nagel; Kühne Foundation",
+    "industry": "Shipping, freight forwarding and logistics",
+    "industry_hi": "शिपिंग, फ्रेट फॉरवर्डिंग और लॉजिस्टिक्स",
+    "companies": [
+      "Kuehne+Nagel",
+      "Kühne Foundation"
+    ],
+    "summary": "Kuehne+Nagel announced that Klaus-Michael Kühne died on 24 August 2026 aged 89. The company’s official biography records his career in the family logistics business, his time as CEO and Chairman, and his service as Honorary Chairman until his death. RICHLIST marks this as a historical profile.",
+    "summary_hi": "Kuehne+Nagel ने घोषणा की कि Klaus-Michael Kühne का 24 अगस्त 2026 को 89 वर्ष की आयु में निधन हुआ। कंपनी की आधिकारिक जीवनी में पारिवारिक लॉजिस्टिक्स व्यवसाय, CEO और Chairman के रूप में उनका करियर तथा निधन तक मानद अध्यक्ष की भूमिका दर्ज है। RICHLIST इसे ऐतिहासिक प्रोफ़ाइल मानता है।",
+    "source_of_wealth": "RICHLIST has not independently calculated an attributable historical personal net-worth estimate. Publicly documented professional activity: leadership in logistics and freight forwarding.",
+    "wealth_scope": "No RICHLIST independently calculated personal net-worth estimate is published for this profile. No third-party rich-list amount, ranking, company market capitalisation or revenue has been used as a substitute.",
+    "income_status": "Personal annual income has not been independently disclosed in the primary sources reviewed.",
+    "rank_global_2026": null,
+    "rank_global_personal_2026": null,
+    "rank_india_2026": null,
+    "regional_rankings": {},
+    "sources": [
+      {
+        "title": "Kuehne+Nagel mourns the loss of Klaus-Michael Kühne",
+        "publisher": "Kuehne+Nagel",
+        "url": "https://newsroom.kuehne-nagel.com/kuehnenagel-mourns-the-loss-of-klaus-michael-kuehne/",
+        "source_type": "official_company_release",
+        "accessed_date": "2026-12-30",
+        "published_date": "2026-08-24"
+      },
+      {
+        "title": "Honorary Chairman — Klaus-Michael Kühne",
+        "publisher": "Kuehne+Nagel",
+        "url": "https://www.kuehne-nagel.com/company/corporate-governance/board-of-directors-honorary-chairman-klaus-michael-kuehne",
+        "source_type": "official_company_biography",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An identity-matched Wikipedia page has not been individually reviewed for this profile."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook link was verified from a primary source."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram link was verified from a primary source."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "Google Knowledge Panel presence was not directly inspected; no panel is claimed."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.kuehne-nagel.com/company/corporate-governance/board-of-directors-honorary-chairman-klaus-michael-kuehne",
+        "evidence_url": "https://www.kuehne-nagel.com/company/corporate-governance/board-of-directors-honorary-chairman-klaus-michael-kuehne",
+        "reviewed_at": "2026-12-30",
+        "notes": "This is an official company, registry, government or institutional page used to verify public identity and professional context; it is not represented as a personal website."
+      }
+    ],
+    "social_profiles": [],
+    "reviewed_at": "2026-12-30",
+    "date_of_death": "2026-08-24",
+    "date_of_death_source": {
+      "title": "Kuehne+Nagel mourns the loss of Klaus-Michael Kühne",
+      "publisher": "Kuehne+Nagel",
+      "url": "https://newsroom.kuehne-nagel.com/kuehnenagel-mourns-the-loss-of-klaus-michael-kuehne/",
+      "accessed_date": "2026-12-30"
+    },
+    "date_of_birth": null,
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 89,
+    "reported_age_as_of": "2026-08-24",
+    "date_of_birth_note": "The source explicitly reports age at death; no exact birth date is inferred.",
+    "reported_age_source": {
+      "title": "Kuehne+Nagel mourns the loss of Klaus-Michael Kühne",
+      "publisher": "Kuehne+Nagel",
+      "url": "https://newsroom.kuehne-nagel.com/kuehnenagel-mourns-the-loss-of-klaus-michael-kuehne/",
+      "accessed_date": "2026-12-30"
+    }
   }
 ]
