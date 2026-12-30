@@ -6521,7 +6521,15 @@
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1"
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6606,6 +6614,14 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "reviewed_at": "2026-12-30",
+        "notes": "A public LinkedIn search result matched the individual's name and the profile's stated employer, role or professional location. The search result identifies Vinod Agarwal and Agarwal Coal Corporation. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
       }
     ],
     "reported_age": 57,
@@ -7035,7 +7051,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/sunil-chordia-11492723"
+      }
+    ],
     "sources": [
       {
         "title": "Board of Directors — Sunil Chordia",
@@ -7105,6 +7129,14 @@
         "evidence_url": "https://rajratan.co.in/investor-governance-section",
         "reviewed_at": "2026-12-28",
         "notes": "Rajratan Global Wire's own board page contains a named biography of Sunil Chordia and identifies his educational qualifications and Chairman/Managing Director role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "evidence_url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "reviewed_at": "2026-12-30",
+        "notes": "A public LinkedIn search result matched the individual's name and the profile's stated employer, role or professional location. The search result identifies Sunil Chordia and Rajratan Global Wire. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
       }
     ],
     "date_of_birth_status": "verified",
@@ -8337,9 +8369,24 @@
       },
       {
         "platform": "facebook",
-        "label": "Facebook — reported account",
-        "url": "https://www.facebook.com/michaeldell",
-        "official": false
+        "label": "Facebook — public account linked from Michael Dell's Linktree",
+        "url": "https://www.facebook.com/MichaelSDell",
+        "official": false,
+        "evidence_url": "https://linktr.ee/michaeldell"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/mdell",
+        "official": false,
+        "evidence_url": "https://linktr.ee/michaeldell"
+      },
+      {
+        "platform": "x",
+        "label": "X — public account linked from Michael Dell's Linktree",
+        "url": "https://x.com/MichaelDell",
+        "official": false,
+        "evidence_url": "https://linktr.ee/michaeldell"
       }
     ],
     "source_of_wealth": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer.",
@@ -8456,10 +8503,10 @@
       {
         "platform": "facebook",
         "status": "reported",
-        "url": "https://www.facebook.com/michaeldell",
+        "url": "https://www.facebook.com/MichaelSDell",
         "evidence_url": "https://linktr.ee/michaeldell",
-        "reviewed_at": "2026-12-28",
-        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
+        "reviewed_at": "2026-12-30",
+        "notes": "Michael Dell's self-managed Linktree titled @michaeldell links to this Facebook destination. The platform badge was not independently checked; status remains reported. The earlier @michaeldell URL was not retained as it differs from the current Linktree destination."
       },
       {
         "platform": "instagram",
@@ -8484,6 +8531,22 @@
         "evidence_url": "https://www.dell.com/en-us/blog/authors/michael-dell",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/mdell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-30",
+        "notes": "The person's Linktree page titled @michaeldell directly links this platform URL; Linktree identifies the account as a technology executive and links Dell.com and his public professional channels. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/MichaelDell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-30",
+        "notes": "The person's Linktree page titled @michaeldell directly links this platform URL; Linktree identifies the account as a technology executive and links Dell.com and his public professional channels. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
       }
     ],
     "image": {
@@ -8849,7 +8912,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/steve-ballmer-7087a8157"
+      }
+    ],
     "source_of_wealth": "Steve Ballmer is the former chief executive officer of Microsoft and the chairman of the LA Clippers.",
     "estimated_net_worth": "146.5 billion",
     "wealth_estimate_value": 147.7,
@@ -8985,6 +9056,14 @@
         "evidence_url": "https://www.nba.com/clippers/steve-ballmer",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "evidence_url": "https://www.linkedin.com/in/steve-ballmer-7087a8157",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Steve Ballmer and USAFacts and is consistent with his professional background; badge status was not separately verified."
       }
     ],
     "image": {
@@ -10031,7 +10110,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/jenhsunhuang",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/jenhsunhuang"
+      }
+    ],
     "source_of_wealth": "Jensen Huang co-founded NVIDIA and serves as its president and chief executive officer.",
     "estimated_net_worth": "122.5 billion",
     "wealth_estimate_value": 124,
@@ -10182,6 +10269,14 @@
         "evidence_url": "https://www.televisionacademy.com/bios/jensen-huang",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/jenhsunhuang",
+        "evidence_url": "https://www.linkedin.com/in/jenhsunhuang",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Jensen Huang and NVIDIA; the profile describes the NVIDIA co-founder and includes posts under his name. Badge status was not separately verified."
       }
     ],
     "image": {
@@ -10534,6 +10629,24 @@
         "platform_verified": true,
         "verification_checked_at": "2026-12-28",
         "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "x",
+        "label": "X — listed in Gates Foundation verified-accounts directory",
+        "url": "https://twitter.com/BillGates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — listed in Gates Foundation verified-accounts directory",
+        "url": "https://www.linkedin.com/in/williamhgates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
       }
     ],
     "source_of_wealth": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation.",
@@ -10693,6 +10806,22 @@
         "evidence_url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
         "reviewed_at": "2026-12-28",
         "notes": "Official Gates Foundation biography covers his current foundation role and public work; Microsoft founder status is also separately source-linked."
+      },
+      {
+        "platform": "x",
+        "status": "verified",
+        "url": "https://twitter.com/BillGates",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-30",
+        "notes": "The Gates Foundation official Verified accounts page lists this individual account under Bill Gates' leadership profile. The account is listed in the linked organisation's published verified-accounts directory; the platform verification label is documented there."
+      },
+      {
+        "platform": "linkedin",
+        "status": "verified",
+        "url": "https://www.linkedin.com/in/williamhgates",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-30",
+        "notes": "The Gates Foundation official Verified accounts page lists this individual account under Bill Gates' leadership profile. The account is listed in the linked organisation's published verified-accounts directory; the platform verification label is documented there."
       }
     ],
     "image": {
@@ -11693,6 +11822,13 @@
         "platform_verified": true,
         "verification_checked_at": "2026-12-28",
         "evidence_url": "https://www.youtube.com/@MikeBloomberg"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://www.linkedin.com/in/mikebloomberg",
+        "official": false,
+        "evidence_url": "https://www.linkedin.com/in/mikebloomberg"
       }
     ],
     "source_of_wealth": "Michael Bloomberg founded Bloomberg L.P. and Bloomberg Philanthropies and served three terms as mayor of New York City.",
@@ -11830,6 +11966,14 @@
         "evidence_url": "https://www.mikebloomberg.com/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/mikebloomberg",
+        "evidence_url": "https://www.linkedin.com/in/mikebloomberg",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile identifies Mike Bloomberg, Bloomberg LP, Bloomberg Philanthropies, and a first-person professional biography matching the profile. Badge status was not separately verified."
       }
     ],
     "image": {
@@ -22113,7 +22257,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22154,6 +22306,14 @@
         "evidence_url": "https://thesage.co.in/core-member",
         "reviewed_at": "2026-12-30",
         "notes": "The SAGE Group's official leadership page identifies Er. Sanjeev Agrawal as Founder Chairman and Managing Director."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "reviewed_at": "2026-12-30",
+        "notes": "A public LinkedIn search result matched the individual's name and the profile's stated employer, role or professional location. The search result matches Bhopal, SAGE Group and his university/hospital leadership roles. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22898,7 +23058,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — public professional profile",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/agarwaltapan"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22939,6 +23107,14 @@
         "evidence_url": "https://emeralddevelopers.com/team/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "evidence_url": "https://in.linkedin.com/in/agarwaltapan",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn public profile identifies Tapan Agarwal, Indore, Emerald Developers, and Indian School of Business education; the account identity and company match the existing profile record. The LinkedIn platform badge was not independently confirmed; this is published as a reported public professional profile, not a platform-verified account."
       }
     ],
     "reviewed_at": "2026-12-29",
