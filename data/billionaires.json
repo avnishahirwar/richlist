@@ -10921,6 +10921,14 @@
         "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
         "reviewed_at": "2026-12-30",
         "notes": "The Gates Foundation official Verified accounts page lists this individual account under Bill Gates' leadership profile. The account is listed in the linked organisation's published verified-accounts directory; the platform verification label is documented there."
+      },
+      {
+        "platform": "youtube",
+        "status": "verified",
+        "url": "https://www.youtube.com/@BillGates",
+        "evidence_url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Bill Gates' YouTube channel was checked directly on YouTube and the channel was marked verified on 30 December 2026."
       }
     ],
     "image": {
