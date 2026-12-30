@@ -496,8 +496,9 @@ assert.ok(rankViewRenderer.includes('rankedProfiles = profiles.filter(profile =>
   "Each rank view must include only profiles with a published rank in that selected scope.");
 assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
   "The homepage directory must sort by the selected ranking when rank sort is active.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEventListener("change",render)'),
-  "Changing the selected ranking view must refresh the directory.");
+assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{') &&
+  rankViewRenderer.includes('if (sort) sort.value = "rank";'),
+  "Changing the selected ranking view must restore rank-first ordering and refresh the directory.");
 assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
   "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
 assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
