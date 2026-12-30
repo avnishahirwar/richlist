@@ -5,7 +5,32 @@ for(const [f,t] of [["app.js","RICHLIST_SOCIAL_LINKS"],["assets/ranking-director
 assert.ok(read("assets/countries.js").includes("portraitsByName=new Map(localSourceProfiles.filter"),"Country directory must fall back to licensed local portraits when the API snapshot is stale.");
 assert.ok(read("assets/countries.js").includes("String(profile.name||\"\").trim().toLocaleLowerCase()===String(person?.name||\"\").trim().toLocaleLowerCase()"),"Country portraits must not be assigned from a family or namesake alias.");
 const hosts={facebook:["facebook.com"],instagram:["instagram.com"],linkedin:["linkedin.com"],x:["x.com","twitter.com"],twitter:["x.com","twitter.com"],youtube:["youtube.com","youtu.be"]};let count=0,v=0,r=0;
-for(const person of people){const refs=person.public_reference_sources||[];for(const item of person.social_profiles||[]){count++;const p=String(item.platform||"").toLowerCase();assert.ok(hosts[p],person.slug+" unsupported platform");const u=new URL(item.url);assert.equal(u.protocol,"https:");assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));const ref=refs.find(x=>x.platform===p&&x.url===item.url);assert.ok(ref,person.slug+" missing person-specific reference");assert.match(ref.evidence_url||"",/^https:\/\//);if(ref.status==="verified"){v++;assert.equal(item.official,true);assert.equal(item.platform_verified,true);assert.ok(item.verification_checked_at)}else if(ref.status==="reported"){r++;assert.notEqual(item.official,true)}else assert.fail(person.slug+" has non-publishable social status")}}
+for(const person of people){
+  const refs=person.public_reference_sources||[];
+  assert.deepEqual(
+    refs.map(item=>item.platform).sort(),
+    ["facebook","google_knowledge_panel","instagram","official_website","wikipedia"],
+    person.slug+" must retain exactly the five required public-reference categories."
+  );
+  for(const item of person.social_profiles||[]){
+    count++;
+    const p=String(item.platform||"").toLowerCase();
+    assert.ok(hosts[p],person.slug+" unsupported platform");
+    const u=new URL(item.url);
+    assert.equal(u.protocol,"https:");
+    assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));
+    assert.match(item.evidence_url||"",/^https:\/\//);
+    if(item.official===true){
+      assert.equal(item.platform_verified,true,person.slug+" official social links must have a checked platform badge.");
+      assert.ok(item.verification_checked_at,person.slug+" verified social links must have a review date.");
+      v++;
+    }else{
+      assert.equal(item.official,false,person.slug+" unverified social links must remain reported.");
+      assert.notEqual(item.platform_verified,true,person.slug+" must not infer a platform verification badge.");
+      r++;
+    }
+  }
+}
 assert.ok(count>0&&v>0);
 const reportedPublicProfiles = [
   ["gautam-adani", "linkedin", "https://in.linkedin.com/in/adanigautam"],
@@ -79,9 +104,8 @@ const newlyResearchedSocial = [
 for (const [slug, platform, url, status] of newlyResearchedSocial) {
   const person=people.find(item=>item.slug===slug);
   const social=(person?.social_profiles||[]).find(item=>item.platform===platform&&item.url===url);
-  const ref=(person?.public_reference_sources||[]).find(item=>item.platform===platform&&item.url===url);
-  assert.ok(social&&ref,slug+" must retain the researched "+platform+" identity.");
-  assert.equal(ref.status,status);
+  assert.ok(social,slug+" must retain the researched "+platform+" identity.");
+  assert.ok(social.evidence_url,"Each social link must retain its identity evidence URL.");
   if(status==="verified"){
     assert.equal(social.official,true);
     assert.equal(social.platform_verified,true);
