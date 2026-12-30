@@ -14,11 +14,25 @@
 
   if (year) year.textContent = new Date().getFullYear();
 
-  if (menu && nav) menu.addEventListener("click", () => {
-    const open = menu.getAttribute("aria-expanded") !== "true";
-    menu.setAttribute("aria-expanded", String(open));
-    nav.classList.toggle("open", open);
-  });
+  if (menu && nav) {
+    const setMenuOpen = open => {
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menu.textContent = open ? "×" : "☰";
+      nav.classList.toggle("open", open);
+    };
+    menu.addEventListener("click", () => {
+      setMenuOpen(menu.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+    document.addEventListener("click", event => {
+      if (menu.getAttribute("aria-expanded") === "true" &&
+          !menu.contains(event.target) && !nav.contains(event.target)) setMenuOpen(false);
+    });
+    window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
+  }
 
   if (!grid) return;
   grid.classList.remove("profile-grid");
