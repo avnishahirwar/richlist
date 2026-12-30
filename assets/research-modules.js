@@ -158,7 +158,7 @@
   function renderPersonCard(record) {
     const card = el("article", null, "wealth-terminal-card");
     const header = el("div", null, "wealth-terminal-header");
-    const identity = personIdentity(record.slug, record.name, "research-person-identity wealth-terminal-person");
+    const identity = personIdentity(record.slug, record.name, "research-person-identity wealth-terminal-person research-dossier-identity");
     const name = identity.querySelector("strong");
     if (name) name.className = "research-person-name";
     header.append(identity);
@@ -351,7 +351,7 @@
     (records || []).forEach(record => {
       const card = el("article", null, "wealth-holdings-person-card");
       const heading = el("div", null, "wealth-holdings-person-head");
-      const identity = personIdentity(record.slug, record.name, "research-person-identity");
+      const identity = personIdentity(record.slug, record.name, "research-person-identity research-ownership-person");
       const name = identity.querySelector("strong");
       if (name) name.className = "research-person-name";
       heading.append(identity);
