@@ -62,6 +62,8 @@ import {
     unranked:"रैंक उपलब्ध नहीं",
     differentCurrency:"मुद्रा अलग है — सीधी तुलना नहीं की गई",
     notAvailable:"उपलब्ध नहीं",
+    profileResults:"तुलना किए गए प्रोफ़ाइल",
+    companies:"कंपनियाँ",
     notEntered:"दर्ज नहीं किया",
     particular:"विवरण",
     inputs:"आपकी जानकारी",
@@ -138,6 +140,8 @@ import {
     unranked:"No published rank",
     differentCurrency:"Different currency — no direct arithmetic comparison",
     notAvailable:"Not available",
+    profileResults:"Compared profiles",
+    companies:"Companies",
     notEntered:"Not entered",
     particular:"Particulars",
     inputs:"Your details",
@@ -305,28 +309,36 @@ import {
   function createReportHtml(report) {
     const cards = report.comparisons.map(item => {
       const photo = item.image
-        ? '<img class="person-photo" src="' + escapeHtml(item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">' +
-          '<p class="meta">' + escapeHtml([item.image.credit,item.image.license,item.image.transformationNote].filter(Boolean).join(" · ")) + '</p>'
-        : "";
-      const rankText = item.rank === null
-        ? escapeHtml(copy.unranked)
-        : "#" + escapeHtml(item.rank) + " · " + escapeHtml(item.rankScope);
+        ? '<img class="compare-result-person-photo" src="' + escapeHtml(item.image.cardUrl||item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">'
+        : '<span class="compare-result-person-photo compare-result-person-placeholder" aria-hidden="true">' +
+          escapeHtml(String(item.name || "R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()) + '</span>';
+      const rankText = item.rank === null ? copy.unranked : "#" + item.rank;
+      const companyText = item.companies && item.companies.length
+        ? item.companies.join(", ")
+        : item.industry;
       const finance = item.finance
-        ? '<p><b>' + escapeHtml(copy.grossTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.grossMonthsFromZero)) + '</p>' +
-          '<p><b>' + escapeHtml(copy.grossGapTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</p>' +
-          '<p><b>' + escapeHtml(copy.savingsTime) + ':</b> ' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</p>'
-        : '<p>' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
-      return '<section class="card">' + photo + '<h2>' + escapeHtml(item.name) + '</h2>' +
-        '<p><b>' + escapeHtml(copy.estimate) + ':</b> ' + escapeHtml(item.formatted) + '</p>' +
-        '<p><b>' + escapeHtml(copy.difference) + ':</b> ' + escapeHtml(item.gapText) + '</p>' +
-        '<p><b>' + escapeHtml(copy.ratio) + ':</b> ' + escapeHtml(item.ratioText) + '</p>' +
-        '<p><b>' + escapeHtml(copy.rank) + ':</b> ' + rankText + '</p>' + finance +
-        '<p><b>' + escapeHtml(copy.date) + ':</b> ' + escapeHtml(item.date) + '</p>' +
-        '<p><b>' + escapeHtml(locale === "hi" ? "उद्योग" : "Industry") + ':</b> ' + escapeHtml(item.industry) + '</p>' +
-        '<p>' + escapeHtml(item.wealthScope) + '</p>' +
-        '<p><b>' + escapeHtml(locale === "hi" ? "स्रोत" : "Sources") + ':</b> ' +
-        item.sources.map(source => '<a href="' + escapeHtml(source.url) + '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>').join(" · ") +
-        '</p></section>';
+        ? '<div class="compare-result-finance">' +
+          '<p><span>' + escapeHtml(copy.progress) + '</span><strong>' + escapeHtml(localeNumber(item.finance.progressPercent,1)) + '%</strong></p>' +
+          '<p><span>' + escapeHtml(copy.grossTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsFromZero)) + '</strong></p>' +
+          '<p><span>' + escapeHtml(copy.grossGapTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</strong></p>' +
+          '<p><span>' + escapeHtml(copy.savingsTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</strong></p>' +
+          '<p><span>' + escapeHtml(copy.savingsRate) + '</span><strong>' + escapeHtml(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%") + '</strong></p>' +
+          '</div>'
+        : '<p class="compare-result-unavailable">' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
+      const sources = item.sources.map(source =>
+        '<a href="' + escapeHtml(source.url) + '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>'
+      ).join(" · ");
+      return '<article class="compare-result-card"><div class="compare-result-person">' + photo +
+        '<div class="compare-result-identity"><div class="compare-result-name-line"><span class="compare-result-rank">' +
+        escapeHtml(rankText) + '</span><h3>' + escapeHtml(item.name) + '</h3></div><p class="compare-result-company">' +
+        escapeHtml(companyText || copy.notDisclosed) + '</p><strong class="compare-result-worth">' +
+        escapeHtml(item.formatted) + '</strong><small>' + escapeHtml(item.rankScope) + ' · ' +
+        escapeHtml(copy.date) + ': ' + escapeHtml(item.date) + '</small></div></div>' +
+        '<div class="compare-result-metrics"><p><span>' + escapeHtml(copy.difference) + '</span><strong>' +
+        escapeHtml(item.gapText) + '</strong></p><p><span>' + escapeHtml(copy.ratio) + '</span><strong>' +
+        escapeHtml(item.ratioText) + '</strong></p></div>' + finance +
+        '<p class="compare-result-scope">' + escapeHtml(item.wealthScope) + '</p>' +
+        (sources ? '<p class="compare-result-sources">' + sources + '</p>' : '') + '</article>';
     }).join("");
 
     return '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8">' +
@@ -334,27 +346,38 @@ import {
       '<title>' + escapeHtml(copy.report) + '</title>' +
       '<style>body{font:16px/1.6 Arial,sans-serif;max-width:1180px;margin:32px auto;padding:0 20px;color:#17202b}' +
       'h1,h2,h3{font-family:Georgia,serif;font-weight:500}.meta{color:#65717e;font-size:12px}' +
-      '.card,.compare-chart-panel{border:1px solid #d7dee7;border-radius:10px;padding:18px;margin:16px 0;break-inside:avoid}' +
-      '.person-photo{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px}' +
       '.hero{border-bottom:1px solid #d7dee7;padding-bottom:16px}.compare-charts{display:grid;gap:12px;margin:24px 0}' +
       '.compare-chart-panel h3{margin:0 0 6px}.compare-chart-panel p{color:#65717e;font-size:13px}' +
       '.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px}.compare-chart-label{fill:#263343;font-size:13px}' +
       '.compare-chart-value{fill:#263343;font-size:12px;font-weight:700}.compare-chart-axis{stroke:#aeb8c4;stroke-width:1}' +
       '.compare-chart-bar{fill:#b58b42}.compare-chart-bar.is-you{fill:#5b9273}.chart-scroll{overflow-x:auto}' +
+      '.compare-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 24px}' +
+      '.compare-result-card{min-width:0;border:1px solid #d7dee7;border-radius:9px;padding:14px;background:#fff;break-inside:avoid}' +
+      '.compare-result-person{display:grid;grid-template-columns:72px minmax(0,1fr);gap:13px;align-items:center}' +
+      '.compare-result-person-photo{display:block;width:72px;height:72px;object-fit:cover;border-radius:5px;background:#e9edf2}' +
+      '.compare-result-identity{min-width:0}.compare-result-name-line{display:flex;align-items:baseline;gap:8px}' +
+      '.compare-result-rank{font:20px Georgia,serif;color:#9b7a3b;flex:0 0 auto}.compare-result-name-line h3{margin:0;font:700 20px/1.2 Georgia,serif;overflow-wrap:anywhere}' +
+      '.compare-result-company{margin:4px 0;color:#65717e;font-size:12px;line-height:1.35}.compare-result-worth{display:block;color:#17202b;font:bold 17px Georgia,serif;margin-top:3px}' +
+      '.compare-result-identity small{display:block;color:#65717e;font-size:10px;margin-top:4px}.compare-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e3e7ec}' +
+      '.compare-result-metrics p,.compare-result-finance p{margin:0;min-width:0}.compare-result-metrics span,.compare-result-finance span{display:block;color:#65717e;font-size:10px}.compare-result-metrics strong,.compare-result-finance strong{display:block;overflow-wrap:anywhere;font-size:12px}' +
+      '.compare-result-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.compare-result-unavailable,.compare-result-scope,.compare-result-sources{font-size:10px;color:#65717e;line-height:1.5}.compare-result-scope{margin:10px 0 0}.compare-result-sources a{color:#6d572f}' +
       '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}' +
       '.finance-input-table{min-width:440px;max-width:680px}.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
-      '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
+      '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}' +
+      '.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
       '.compare-pie-svg{width:180px;height:180px}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8092a5}.compare-pie-center{fill:#17202b;font-size:13px;text-anchor:middle}' +
       '.compare-pie-legend{display:grid;gap:8px;font-size:12px}.compare-pie-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.compare-pie-dot.current{background:#b58b42}.compare-pie-dot.gap{background:#8092a5}' +
       '.compare-money-stat{display:inline-block;border:1px solid #d7dee7;border-radius:8px;padding:12px;margin:5px;min-width:180px}.compare-money-stat strong{display:block}' +
+      '@media(max-width:700px){.compare-result-grid{grid-template-columns:1fr}.compare-result-card{padding:12px}.compare-result-person{grid-template-columns:60px minmax(0,1fr)}.compare-result-person-photo{width:60px;height:60px}.compare-result-name-line h3{font-size:18px}}' +
       'footer{border-top:1px solid #d7dee7;padding-top:14px;color:#65717e;font-size:12px}</style>' +
       '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
       ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
       escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
       escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
-      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.charts) + '</h2>' +
+      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
+      '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
       (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
-      (report.financeTableHtml || "") + cards + '<p>' + escapeHtml(copy.assumptions) + '</p><footer>' +
+      (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><footer>' +
       escapeHtml(copy.disclaimer) + '</footer></body></html>';
   }
 
@@ -722,6 +745,7 @@ import {
         image: profile.image && safeHttpsUrl(profile.image.url) ? {
           url: safeHttpsUrl(profile.image.url),
           thumbnailUrl: safeHttpsUrl(profile.image.thumbnail_url),
+          cardUrl: safeHttpsUrl(profile.image.card_url),
           alt: profile.image.alt || name,
           credit: profile.image.credit || "",
           license: profile.image.license || "",
@@ -741,6 +765,9 @@ import {
         date: profile.as_of_date || copy.notDisclosed,
         wealthScope: profile.wealth_scope || copy.notDisclosed,
         industry: profile.industry || copy.notDisclosed,
+        companies: Array.isArray(profile.companies)
+          ? profile.companies.filter(company => typeof company === "string" && company.trim()).slice(0, 3)
+          : [],
         finance,
         financeUnavailable,
         sources: (Array.isArray(profile.sources) ? profile.sources : [])
@@ -783,25 +810,22 @@ import {
     inputsHeading.textContent=copy.inputs;
     output.append(inputsHeading,inputTable);
 
-    const chartHeading = document.createElement("h2");
-    chartHeading.textContent = copy.charts;
-    output.append(chartHeading, chartContainer);
-
-    const tableHeading=document.createElement("h2");
-    tableHeading.textContent=copy.table;
-    output.append(tableHeading,financeTable);
+    const profilesHeading=document.createElement("h2");
+    profilesHeading.textContent=copy.profileResults;
+    output.append(profilesHeading);
 
     const cards = document.createElement("div");
     cards.className = "compare-result-grid";
     comparisons.forEach(item => {
       const card = document.createElement("article");
       card.className = "compare-result-card";
+
       const identity = document.createElement("div");
       identity.className = "compare-result-person";
       if (item.image && safeHttpsUrl(item.image.url)) {
         const portrait = document.createElement("img");
         portrait.className = "compare-result-person-photo";
-        portrait.src = item.image.thumbnailUrl||item.image.url;
+        portrait.src = item.image.cardUrl || item.image.thumbnailUrl || item.image.url;
         portrait.alt = item.image.alt || item.name + " portrait";
         portrait.loading = "lazy";
         portrait.decoding = "async";
@@ -813,46 +837,80 @@ import {
       } else {
         const fallback = document.createElement("span");
         fallback.className = "compare-result-person-photo compare-result-person-placeholder";
-        fallback.textContent = String(item.name || "R").split(/\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+        fallback.textContent = String(item.name || "R").split(/\\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
         fallback.setAttribute("role","img");
         fallback.setAttribute("aria-label",item.name+" — portrait not yet available from a verified reusable source");
         identity.append(fallback);
       }
+
+      const identityText = document.createElement("div");
+      identityText.className = "compare-result-identity";
+      const nameLine = document.createElement("div");
+      nameLine.className = "compare-result-name-line";
+      const rank = document.createElement("span");
+      rank.className = "compare-result-rank";
+      rank.textContent = item.rank === null ? "—" : "#" + item.rank;
       const name = document.createElement("h3");
       name.textContent = item.name;
-      identity.append(name);
+      nameLine.append(rank,name);
+
+      const company = document.createElement("p");
+      company.className = "compare-result-company";
+      company.textContent = item.companies.length ? item.companies.join(", ") : item.industry;
+
       const worth = document.createElement("strong");
+      worth.className = "compare-result-worth";
       worth.textContent = item.formatted;
+
       const detail = document.createElement("small");
-      detail.textContent = copy.rank + ": " + (item.rank === null ? copy.unranked : "#" + item.rank + " · " + item.rankScope) + " · " + copy.date + ": " + item.date;
-      const gap = document.createElement("p");
-      gap.textContent = copy.difference + ": " + item.gapText;
-      const ratio = document.createElement("p");
-      ratio.textContent = copy.ratio + ": " + item.ratioText;
+      detail.textContent = item.rankScope + " · " + copy.date + ": " + item.date;
+      identityText.append(nameLine,company,worth,detail);
+      identity.append(identityText);
+
+      const metrics = document.createElement("div");
+      metrics.className = "compare-result-metrics";
+      [[copy.difference,item.gapText],[copy.ratio,item.ratioText]].forEach(([label,value])=>{
+        const metric = document.createElement("div");
+        metric.className = "compare-result-metric";
+        const title = document.createElement("small");
+        title.textContent = label;
+        const content = document.createElement("strong");
+        content.textContent = value;
+        metric.append(title,content);
+        metrics.append(metric);
+      });
+
       const financeSummary=document.createElement("div");
-      financeSummary.className="finance-summary";
+      financeSummary.className="compare-result-finance";
       if(item.finance){
-        const percent=document.createElement("p");
-        percent.textContent=copy.progress+": "+localeNumber(item.finance.progressPercent,1)+"%";
-        const gross=document.createElement("p");
-        gross.textContent=copy.grossTime+": "+formatDuration(item.finance.grossMonthsFromZero);
-        const gapEarn=document.createElement("p");
-        gapEarn.textContent=copy.grossGapTime+": "+formatDuration(item.finance.grossMonthsForGap);
-        const save=document.createElement("p");
-        save.textContent=copy.savingsTime+": "+formatDuration(item.finance.savingsMonthsForGap);
-        const rate=document.createElement("p");
-        rate.textContent=copy.savingsRate+": "+(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%");
-        financeSummary.append(percent,gross,gapEarn,save,rate);
+        [
+          [copy.progress,localeNumber(item.finance.progressPercent,1)+"%"],
+          [copy.grossTime,item.finance.grossMonthsFromZero===null?copy.notAvailable:formatDuration(item.finance.grossMonthsFromZero)],
+          [copy.grossGapTime,item.finance.grossMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.grossMonthsForGap)],
+          [copy.savingsTime,item.finance.savingsMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.savingsMonthsForGap)],
+          [copy.savingsRate,item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%"]
+        ].forEach(([label,value])=>{
+          const metric=document.createElement("p");
+          const title=document.createElement("span");
+          title.textContent=label;
+          const content=document.createElement("strong");
+          content.textContent=value;
+          metric.append(title,content);
+          financeSummary.append(metric);
+        });
       } else {
-        financeSummary.textContent=item.financeUnavailable;
+        const unavailable=document.createElement("p");
+        unavailable.className="compare-result-unavailable";
+        unavailable.textContent=item.financeUnavailable;
+        financeSummary.append(unavailable);
       }
-      const industry = document.createElement("p");
-      industry.textContent = (locale === "hi" ? "उद्योग: " : "Industry: ") + item.industry;
+
       const scope = document.createElement("p");
-      scope.className = "report-disclaimer";
+      scope.className = "compare-result-scope";
       scope.textContent = item.wealthScope;
+
       const sourceList = document.createElement("p");
-      sourceList.className = "report-disclaimer";
+      sourceList.className = "compare-result-sources";
       sourceList.append(document.createTextNode(locale === "hi" ? "स्रोत: " : "Sources: "));
       if (!item.sources.length) sourceList.append(document.createTextNode(copy.notDisclosed));
       item.sources.forEach((source, index) => {
@@ -864,10 +922,19 @@ import {
         link.textContent = source.title;
         sourceList.append(link);
       });
-      card.append(identity, worth, detail, gap, ratio, financeSummary, industry, scope, sourceList);
+
+      card.append(identity,metrics,financeSummary,scope,sourceList);
       cards.append(card);
     });
     output.append(cards);
+
+    const chartHeading = document.createElement("h2");
+    chartHeading.textContent = copy.charts;
+    output.append(chartHeading, chartContainer);
+
+    const tableHeading=document.createElement("h2");
+    tableHeading.textContent=copy.table;
+    output.append(tableHeading,financeTable);
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
