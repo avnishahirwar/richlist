@@ -226,13 +226,23 @@ assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currenc
 assert.ok(ui.includes('noMatch:"No published profiles match the selected filters."') &&
   ui.includes('noMatch:"चुने गए फ़िल्टर से मेल खाती कोई प्रकाशित प्रोफ़ाइल नहीं मिली।"'),
   "Empty search states must describe active filters, not imply currency-based exclusion.");
-assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
-  "The report must include its charts in exported HTML and scroll into view.");
+assert.ok(ui.includes("buildReportCharts") && ui.includes("scrollIntoView"),
+  "The report must build available charts and scroll the completed report into view.");
+assert.ok(ui.includes("createReportImageBlob") && ui.includes("image/svg+xml") &&
+  ui.includes('canvas.toBlob(resolve,"image/png")') && ui.includes("downloadReportImage"),
+  "The report must render a browser-native PNG image without an external screenshot service.");
+assert.ok(ui.includes("navigator.share") && ui.includes("navigator.canShare") &&
+  ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport"),
+  "The share action must share the PNG when supported and fall back to a page link.");
+assert.ok(!ui.includes("createReportHtml") && !ui.includes("download-report-html") &&
+  !ui.includes("text/html;charset=utf-8"),
+  "The HTML report download must be removed.");
 
 assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.includes("savingsRatePercent"),
   "The report must include pie charts, a comparison table and a savings-rate percentage.");
-assert.ok(ui.includes("function createInputTable") && ui.includes("report.inputTableHtml"),
-  "Personal inputs must be shown in a table and included in the exported HTML report.");
+assert.ok(ui.includes("function createInputTable") && ui.includes("salaryAmount===null?null") &&
+  ui.includes("if(salaryAmount===null)return null"),
+  "The input and income-rate tables must omit unentered optional fields and empty salary sections.");
 assert.ok(ui.includes("companies: Array.isArray(profile.companies)") && ui.includes("item.companies.join(", ")"),
   "Comparison cards must show a person's verified company names when available.");
 assert.ok(ui.includes("compare-result-person-photo") && ui.includes("compare-result-rank") &&
@@ -259,6 +269,7 @@ assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime"
   ui.includes("comparisons.map(()=>savingsRateFormatted)"),
   "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
 assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.referenceEstimateTitle") &&
+  ui.includes("allComparisons.filter(item => item.value !== null || item.references.length > 0)") &&
   ui.includes("referenceFinance") && ui.includes("copy.referenceProgress") &&
   ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime") &&
   ui.includes("reference.relatedSources") && ui.includes("source.title"),
@@ -271,14 +282,15 @@ assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.v
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
 assert.ok(ui.includes("const financeTable = createFinanceTable(") &&
   ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
-  ui.includes("report.financeTableHtml"),
-  "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
+  ui.includes(".filter(entry=>entry.values.some(value=>value!==null&&value.trim()!==\"\"))"),
+  "The report table must omit unavailable cells and rows with no values.");
 assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
   "The report must disclose that timelines exclude expenses, taxes and returns and do not treat gross salary as savings.");
 assert.ok(ui.includes("monthly-salary") && ui.includes("monthly-savings") && ui.includes("personal-net-worth-unit"),
   "The comparison flow must collect salary, monthly savings and the net-worth unit.");
-assert.ok(ui.includes("report.financeTableHtml") && ui.includes("report.chartsHtml"),
-  "Both charts and the financial comparison table must be included in downloaded HTML.");
+assert.ok(ui.includes("if(chartContainer)") && ui.includes("if(financeTable)") &&
+  ui.includes("if(item.references.length)") && ui.includes("if(item.referenceFinance)"),
+  "Empty charts, tables, references and finance sections must be omitted.");
 assert.ok(ui.includes("output.append(profilesHeading)") && ui.includes("output.append(tableHeading,financeTable)"),
   "The profile cards should appear before the chart and EMI-style comparison table.");
 
@@ -289,6 +301,8 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
   assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include optional return and inflation assumptions.");
+  assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"'), path + " must include image-save and share actions.");
+  assert.ok(!html.includes('id="download-report-html"') && !html.includes('HTML report') && !html.includes('HTML रिपोर्ट डाउनलोड'), path + " must not expose an HTML download action.");
   const returnInput = html.match(/<input\b[^>]*id="annual-return-rate"[^>]*>/);
   const inflationInput = html.match(/<input\b[^>]*id="annual-inflation-rate"[^>]*>/);
   assert.ok(returnInput && !/\brequired\b/.test(returnInput[0]), path + " annual return must be optional.");
