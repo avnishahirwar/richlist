@@ -76,5 +76,12 @@ assert.ok(rankingScript.includes("data/forbes-india-rich-list-2026.json"),
 assert.ok(rankingScript.includes(".ranking-gender") && rankingScript.includes(".ranking-industry") &&
   rankingScript.includes(".ranking-location"),
   "Hindi localization must use explicit table cell classes.");
+
+const rankingScriptForAge = fs.readFileSync(path.join(ROOT, "assets", "ranking-directory.js"), "utf8");
+assert.ok(rankingScriptForAge.includes("const reportedAge=forbesEntry.age_filter_value;"),
+  "Forbes age snapshot must preserve null as undisclosed instead of converting it to zero.");
+assert.ok(!rankingScriptForAge.includes("const reportedAge=Number(forbesEntry.age_filter_value);"),
+  "Number(null) must not fabricate a zero-year age for a family wealth profile.");
+
 console.log("Forbes India Rich List 2026 full-coverage checks passed.");
 console.log(JSON.stringify({ranks:snapshot.entries.length,publishedIndiaProfiles:ranked.length,bilingualPages:snapshot.entries.length*2},null,2));

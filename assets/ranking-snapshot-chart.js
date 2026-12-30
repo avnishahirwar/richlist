@@ -161,9 +161,10 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
     rank.textContent = "#" + String(row.rank).padStart(2, "0");
     const name = document.createElement("span");
     const profile = profiles.find(record => record.slug === row.slug);
+    const displayName = hindi ? (profile?.name_hi || row.name) : row.name;
     name.textContent = row.familyGroup && hindi
-      ? "बंसल परिवार — संयुक्त अनुमान"
-      : (hindi ? (profile?.name_hi || row.name) : row.name);
+      ? displayName + " — संयुक्त अनुमान"
+      : displayName;
     link.append(rank, name);
     const amount = document.createElement("strong");
     amount.className = "ranking-snapshot-value";

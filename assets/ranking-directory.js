@@ -126,7 +126,7 @@
 
         const forbesEntry=forbesBySlug.get(slug);
         if(forbesEntry) {
-          const reportedAge=Number(forbesEntry.age_filter_value);
+          const reportedAge=forbesEntry.age_filter_value;
           if(Number.isInteger(reportedAge) && reportedAge>=0 && reportedAge<125) {
             row.dataset.age=String(reportedAge);
             cell.textContent=reportedAge+(hindi?" वर्ष":" years");
