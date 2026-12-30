@@ -474,6 +474,159 @@ function replaceElementTextById(html, tagName, id, value) {
   return html;
 }
 
+function replaceContainerContentById(html, id, innerHtml) {
+  const openingTags = /<(section|div)\\b[^>]*>/gi;
+  let match;
+  while ((match = openingTags.exec(html))) {
+    const idMatch = match[0].match(/\\bid=(["'])(.*?)\\1/i);
+    if (!idMatch || idMatch[2] !== id) continue;
+    const tagName = match[1].toLowerCase();
+    const contentStart = match.index + match[0].length;
+    const tokens = new RegExp("<\\/?"+tagName+"\\\\b[^>]*>", "gi");
+    tokens.lastIndex = contentStart;
+    let depth = 1, token;
+    while ((token = tokens.exec(html))) {
+      if (/^<\\//.test(token[0])) depth--;
+      else if (!/\\/\\s*>$/.test(token[0])) depth++;
+      if (depth === 0) {
+        return html.slice(0, contentStart) + innerHtml + html.slice(token.index);
+      }
+    }
+    return html;
+  }
+  return html;
+}
+
+function profileEvidenceLink(url, title, hindi) {
+  const href = safeHttps(url);
+  if (!href) return "";
+  return '<a class="text-link" href="' + escapeHtml(href) +
+    '" target="_blank" rel="noopener noreferrer nofollow">' +
+    escapeHtml(title || (hindi ? "स्रोत ↗" : "Evidence ↗")) + '</a>';
+}
+
+function syncProfileEducation(html, profile, hindi) {
+  const education = Array.isArray(profile?.education)
+    ? profile.education.filter(item => item && (item.qualification || item.degree || item.institution))
+    : [];
+  const heading = hindi ? "शिक्षा एवं संस्थान" : "Education & institutions";
+  const rows = education.map(item => {
+    const title = item.qualification || item.degree || (hindi ? "शिक्षा" : "Education");
+    return '<article class="detail-list-item"><strong>' + escapeHtml(title) + '</strong>' +
+      (item.institution ? '<p class="profile-meta">' + escapeHtml(item.institution) + '</p>' : '') +
+      (item.year ? '<p class="profile-meta">' + escapeHtml(item.year) + '</p>' : '') +
+      (safeHttps(item.source_url) ? profileEvidenceLink(item.source_url, hindi ? "स्रोत ↗" : "Evidence ↗", hindi) : '') +
+      '</article>';
+  }).join("");
+  const body = '<h2 class="detail-heading">' + heading + '</h2>' +
+    (rows ? '<div class="detail-list">' + rows + '</div>' :
+      '<p class="profile-meta">' + (hindi
+        ? "समीक्षित सार्वजनिक स्रोतों में शिक्षा का विवरण उपलब्ध नहीं है।"
+        : "Education details are not publicly confirmed in the sources reviewed.") + '</p>');
+  return replaceContainerContentById(html, "profile-education", body);
+}
+
+function syncProfileTimeline(html, profile, hindi) {
+  const explicit = Array.isArray(profile?.historical_events) ? profile.historical_events.slice() : [];
+  const events = explicit.slice();
+  const seen = new Set(explicit.map(item =>
+    String(item?.title || "").trim().toLowerCase() + "|" + String(item?.date || item?.event_date || "")
+  ));
+  (Array.isArray(profile?.achievements) ? profile.achievements : []).forEach(item => {
+    if (!item || !item.title) return;
+    const event = {
+      date: item.date || "",
+      title: item.title,
+      description: item.description || "",
+      category: "career",
+      sources: item.source_url ? [{ url: item.source_url, title: hindi ? "साक्ष्य" : "Achievement evidence" }] : []
+    };
+    const key = String(event.title).trim().toLowerCase() + "|" + String(event.date);
+    if (!seen.has(key)) { events.push(event); seen.add(key); }
+  });
+  const sortKey = item => String(item?.date || item?.event_date || "").match(/\\d{4}(?:-\\d{2})?(?:-\\d{2})?/)?.[0] || "9999";
+  events.sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
+  const heading = hindi ? "ऐतिहासिक घटनाएँ एवं करियर टाइमलाइन" : "Historical Events & Career Timeline";
+  const rows = events.map(event => {
+    const sources = Array.isArray(event.sources) ? event.sources.slice() : [];
+    if (event.source_url) sources.push({ url: event.source_url, title: event.source_title || (hindi ? "स्रोत" : "Source") });
+    const unique = new Map();
+    sources.forEach(source => {
+      const href = safeHttps(source?.url);
+      if (href && !unique.has(href)) unique.set(href, source?.title || source?.publisher || (hindi ? "स्रोत ↗" : "Source ↗"));
+    });
+    const links = [...unique.entries()].map(([url,title]) =>
+      '<li>' + profileEvidenceLink(url,title,hindi) + '</li>').join("");
+    const date = event.date || event.event_date || "";
+    return '<article class="detail-list-item historical-event-item">' +
+      '<strong>' + escapeHtml(event.title || (hindi ? "ऐतिहासिक घटना" : "Historical event")) + '</strong>' +
+      (date ? '<span class="profile-meta"> · ' + escapeHtml(date) + '</span>' : '') +
+      (event.category ? '<p class="profile-meta">' + escapeHtml((hindi ? "श्रेणी: " : "Category: ") + String(event.category).replace(/_/g," ")) + '</p>' : '') +
+      (event.evidence_status ? '<p class="profile-meta">' + escapeHtml((hindi ? "साक्ष्य स्थिति: " : "Evidence status: ") + String(event.evidence_status).replace(/_/g," ")) + '</p>' : '') +
+      (event.status_note ? '<p class="profile-meta">' + escapeHtml(event.status_note) + '</p>' : '') +
+      (event.description ? '<p class="profile-meta">' + escapeHtml(event.description) + '</p>' : '') +
+      (links ? '<ul class="personal-asset-sources">' + links + '</ul>' : '') +
+      '</article>';
+  }).join("");
+  const body = '<h2 class="detail-heading">' + heading + '</h2>' +
+    (rows ? '<div class="detail-list historical-event-list">' + rows + '</div>' :
+      '<p class="profile-meta">' + (hindi
+        ? "सार्वजनिक स्रोतों से पुष्ट ऐतिहासिक घटनाओं की टाइमलाइन पर शोध जारी है।"
+        : "The source-reviewed historical timeline is being researched; no dated events are published yet.") + '</p>');
+  return replaceContainerContentById(html, "profile-achievements", body);
+}
+
+function syncProfileStaticFields(html, profile, hindi) {
+  const display = (hindi ? profile?.name_hi : profile?.name) || profile?.name || "";
+  const position = (hindi ? profile?.position_hi : profile?.position) || profile?.position || "";
+  const organization = (hindi ? profile?.organization_hi : profile?.organization) || profile?.organization || "";
+  const summary = (hindi ? profile?.summary_hi : profile?.summary) || profile?.summary || "";
+  const currency = profile?.currency || "USD";
+  const realtime = profile?.global_realtime_snapshot;
+  const hasRealtime = realtime && Number.isFinite(Number(realtime.net_worth_usd_billion));
+  const amount = hasRealtime
+    ? "USD " + Number(realtime.net_worth_usd_billion).toLocaleString("en-US",{maximumFractionDigits:2}) + " billion"
+    : profile?.estimated_net_worth
+      ? currency + " " + profile.estimated_net_worth
+      : "Not published";
+  const date = hasRealtime
+    ? (hindi ? "Forbes Real-Time अनुमान: " : "Forbes Real-Time snapshot: ") +
+      realtime.as_of_date + (realtime.as_of_time ? " · " + realtime.as_of_time : "") +
+      (realtime.as_of_time_ist ? " (" + realtime.as_of_time_ist + ")" : "")
+    : profile?.as_of_date
+      ? (hindi ? "अनुमान की तारीख: " : "Estimate as of ") + profile.as_of_date +
+        (profile.as_of_time ? " · " + profile.as_of_time : "")
+      : (hindi ? "मूल्यांकन तारीख प्रकाशित नहीं" : "No valuation date published");
+  const scope = profile?.wealth_scope || (hindi
+    ? "तृतीय-पक्ष अनुमान; सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं।"
+    : "Third-party estimate; not an audited personal financial statement or liquid cash.");
+  const reviewed = profile?.reviewed_at
+    ? (hindi ? "समीक्षित " : "Reviewed ") + profile.reviewed_at
+    : (hindi ? "समीक्षा की तारीख लंबित" : "Review date pending");
+
+  html = replaceElementTextById(html,"h1","profile-name",display);
+  html = replaceElementTextById(html,"p","profile-position",position);
+  html = replaceElementTextById(html,"p","profile-organization",organization);
+  html = replaceElementTextById(html,"p","profile-summary",summary);
+  html = replaceElementTextById(html,"h3","profile-networth",amount);
+  html = replaceElementTextById(html,"p","profile-worth-date",date);
+  html = replaceElementTextById(html,"p","profile-wealth-scope",scope);
+  html = replaceElementTextById(html,"h3","profile-source-wealth",profile?.source_of_wealth || (hindi ? "सार्वजनिक स्रोतों में उपलब्ध नहीं" : "Not publicly disclosed"));
+  html = replaceElementTextById(html,"p","profile-income-status",profile?.income_status || (hindi ? "व्यक्तिगत वार्षिक आय प्रकाशित नहीं" : "Personal annual income not publicly disclosed"));
+  html = replaceElementTextById(html,"h3","profile-reviewed",reviewed);
+
+  const rank = profile?.rank_scope === "Global" ? profile?.rank_global_2026 : profile?.rank_india_2026;
+  const scopeLabel = profile?.rank_scope === "Global" ? (hindi ? "वैश्विक रैंक" : "GLOBAL RANK") : (hindi ? "भारत रैंक" : "INDIA RANK");
+  const rankEyebrow = profile?.directory_classification === "public_business_leader"
+    ? (hindi ? "सार्वजनिक कारोबारी प्रोफ़ाइल · रैंक नहीं" : "PUBLIC BUSINESS PROFILE · UNRANKED")
+    : Number.isInteger(Number(rank)) && Number(rank) > 0
+      ? scopeLabel + " #" + Number(rank) + (profile.as_of_date ? " · " + (hindi ? "मूल्यांकन " : "VALUATION AS OF ") + profile.as_of_date : "")
+      : (hindi ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
+  const heroPattern = /(<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-hero\\b[^"']*["'])[^>]*>[\\s\\S]*?<div\\b(?=[^>]*\\bclass=["'][^"']*\\beyebrow\\b[^"']*["'])[^>]*>)[\\s\\S]*?(<\\/div>)/i;
+  html = html.replace(heroPattern,"$1"+escapeHtml(rankEyebrow)+"$2");
+  return html;
+}
+
 function syncProfileNetWorth(html, profile, hindi) {
   const snapshot = profile?.global_realtime_snapshot;
   if (!snapshot || snapshot.currency !== "USD" ||
@@ -600,7 +753,10 @@ function main() {
       if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
       const before = fs.readFileSync(file, "utf8");
       const portraitResult = insertProfilePortrait(before, profile, hindi);
-      const sourceResult = syncProfileSources(portraitResult.html, profile, hindi);
+      const staticFields = syncProfileStaticFields(portraitResult.html, profile, hindi);
+      const educationResult = syncProfileEducation(staticFields, profile, hindi);
+      const timelineResult = syncProfileTimeline(educationResult, profile, hindi);
+      const sourceResult = syncProfileSources(timelineResult, profile, hindi);
       const wealthResult = syncProfileNetWorth(sourceResult.html, profile, hindi);
       const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
       const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
@@ -618,7 +774,7 @@ function main() {
   const inline = syncInlinePersonPortraits(people);
   const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
-    filesChanged + " updated; " + sourceLinksAdded + " source links added; " +
+    filesChanged + " updated; education, timelines and profile facts refreshed; " + sourceLinksAdded + " source links added; "
     socialBlocksAdded + " social icon blocks rendered; " + comparisonLinksAdded +
     " profile comparison links added/updated.");
   console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
