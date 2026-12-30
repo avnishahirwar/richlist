@@ -256,7 +256,7 @@ assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime"
 assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.referenceEstimateTitle") &&
   ui.includes("referenceFinance") && ui.includes("copy.referenceProgress") &&
   ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime") &&
-  ui.includes("reference.relatedSources") && ui.includes("Estimate methodology"),
+  ui.includes("reference.relatedSources") && ui.includes("source.title"),
   "The report must surface separately published estimates and calculate same-currency individual benchmarks without mixing them into current rankings.");
 assert.ok(ui.includes("item.references.map(reference") && ui.includes("report.financeTableHtml"),
   "Published reference values and source details must be included in the HTML export and financial table.");
