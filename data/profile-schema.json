@@ -1284,6 +1284,57 @@
     "bhopal_personal_rank_as_of": {
       "type": "string",
       "description": "Methodology and valuation date for the source-reviewed personal-wealth rank."
+    },
+    "third_party_wealth_estimates": {
+      "type": "array",
+      "description": "Independent dated wealth estimates from other research publishers. Keep each publisher, valuation date, wealth scope, and source URL separate; never merge estimates from different methods or dates.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "publisher": {
+            "type": "string"
+          },
+          "list_name": {
+            "type": "string"
+          },
+          "estimate_usd_billion": {
+            "type": "number",
+            "minimum": 0
+          },
+          "valuation_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "published_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "accessed_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "wealth_scope": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "publisher",
+          "list_name",
+          "estimate_usd_billion",
+          "valuation_date",
+          "published_date",
+          "accessed_date",
+          "source_url",
+          "wealth_scope"
+        ]
+      }
     }
   }
 }

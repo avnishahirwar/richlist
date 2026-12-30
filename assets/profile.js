@@ -680,6 +680,43 @@
     heading.append(asOf);
     panel.append(heading);
 
+    const independentEstimates = (Array.isArray(profile.third_party_wealth_estimates)
+      ? profile.third_party_wealth_estimates : []).filter(item =>
+        item && item.publisher && item.list_name &&
+        Number.isFinite(Number(item.estimate_usd_billion)) &&
+        Number(item.estimate_usd_billion) >= 0 &&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(item.valuation_date || "")) &&
+        safeHttps(item.source_url)
+      );
+    if (independentEstimates.length && !document.getElementById("profile-independent-estimates")) {
+      const estimatesSection = make("section","wealth-source-comparison");
+      estimatesSection.id = "profile-independent-estimates";
+      estimatesSection.append(make("h3","",locale === "hi" ? "अन्य प्रकाशकों के संपत्ति अनुमान" : "Other publisher estimates"));
+      estimatesSection.append(make("p","profile-meta",locale === "hi"
+        ? "हर अनुमान की तारीख और पद्धति अलग हो सकती है। इन्हें एक ही वर्तमान मूल्य न मानें।"
+        : "Publisher estimates use different methods and valuation dates. They are separate observations, not one interchangeable current value."));
+      const estimateList = make("div","wealth-estimate-grid");
+      independentEstimates.forEach(item => {
+        const card = make("article","wealth-estimate-card");
+        card.append(make("strong","wealth-estimate-publisher",item.publisher));
+        card.append(make("span","wealth-estimate-list-name",item.list_name));
+        card.append(make("b","wealth-estimate-value","USD " + Number(item.estimate_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " billion"));
+        card.append(make("span","wealth-estimate-date",(locale === "hi" ? "मूल्यांकन तारीख: " : "Valuation date: ") + item.valuation_date));
+        card.append(make("span","wealth-estimate-scope",item.wealth_scope));
+        const sourceLink = make("a","wealth-source-link",locale === "hi" ? "मूल स्रोत ↗" : "Original source ↗");
+        sourceLink.href = safeHttps(item.source_url);
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer nofollow";
+        card.append(sourceLink);
+        estimateList.append(card);
+      });
+      estimatesSection.append(estimateList);
+      if (independentEstimates.some(item => item.note)) {
+        estimatesSection.append(make("p","wealth-chart-footnote",independentEstimates.map(item => item.note).filter(Boolean).join(" ")));
+      }
+      panel.append(estimatesSection);
+    }
+
     const metrics = make("div","wealth-metrics");
     const addMetric = (label,value,note,positive) => {
       const card = make("article","wealth-metric");
@@ -1549,9 +1586,9 @@
     );
     setText("profile-wealth-scope",
       hasRealtime
-        ? (locale === "hi"
+        ? (profile.wealth_scope || (locale === "hi"
           ? "Forbes का तृतीय-पक्ष संपत्ति अनुमान; audited personal balance sheet या liquid cash नहीं।"
-          : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash.")
+          : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash."))
         : profile.wealth_scope,
       "Estimate scope not confirmed");
     setText("profile-source-wealth", profile.source_of_wealth);
@@ -1795,12 +1832,37 @@
       mergedRecords = mergedRecords.map(record => {
         const local = localBySlug.get(record && record.slug);
         if (!local) return record;
+        const mergedSources = [
+          ...(Array.isArray(record.sources) ? record.sources : []),
+          ...(Array.isArray(local.sources) ? local.sources : [])
+        ];
+        const sourcesByUrl = new Map();
+        mergedSources.forEach(source => {
+          if (source && safeHttps(source.url)) sourcesByUrl.set(source.url, source);
+        });
+        const mergedIndependentEstimates = [
+          ...(Array.isArray(record.third_party_wealth_estimates) ? record.third_party_wealth_estimates : []),
+          ...(Array.isArray(local.third_party_wealth_estimates) ? local.third_party_wealth_estimates : [])
+        ];
+        const estimatesByPublisher = new Map();
+        mergedIndependentEstimates.forEach(item => {
+          if (!item || !item.publisher || !item.list_name || !item.valuation_date) return;
+          estimatesByPublisher.set([item.publisher,item.list_name,item.valuation_date].join("|"), item);
+        });
         return {
           ...record,
           ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
           ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {}),
           ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {}),
-          ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {})
+          ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {}),
+          ...(local.global_realtime_snapshot ? { global_realtime_snapshot: local.global_realtime_snapshot } : {}),
+          ...(local.estimated_net_worth ? { estimated_net_worth: local.estimated_net_worth } : {}),
+          ...(local.currency ? { currency: local.currency } : {}),
+          ...(local.as_of_date ? { as_of_date: local.as_of_date } : {}),
+          ...(local.as_of_time ? { as_of_time: local.as_of_time } : {}),
+          ...(local.wealth_scope ? { wealth_scope: local.wealth_scope } : {}),
+          ...(sourcesByUrl.size ? { sources: [...sourcesByUrl.values()] } : {}),
+          ...(estimatesByPublisher.size ? { third_party_wealth_estimates: [...estimatesByPublisher.values()] } : {})
         };
       });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.

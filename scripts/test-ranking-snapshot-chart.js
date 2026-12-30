@@ -22,16 +22,16 @@ const bhopal = getComparableSnapshotRows(profiles, "bhopal", 100);
 assert.ok(world.length >= 8, "World chart should show source-backed USD snapshots.");
 const liveTopTwenty = profiles.filter(profile => profile.global_realtime_snapshot);
 assert.equal(liveTopTwenty.length, 20, "Forbes snapshot should be present for the top twenty profiles.");
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.net_worth_usd_billion, 962.5);
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.as_of_time, "06:30 EST");
+assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.net_worth_usd_billion, 962.0);
+assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.as_of_time, "00:50 EST");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
   "The world chart must order by the latest available source snapshot.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962.5B");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962B");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].rank, 1,
   "World chart rank must use the personal-wealth rank.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, -6500,
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, 475.8,
   "World snapshots must display estimated individual daily net-worth movement.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.67,
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.05,
   "The daily change percentage must match the individual's Forbes wealth snapshot.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD personal estimates.");
 assert.equal(india[0].slug, "mukesh-ambani", "India chart must rank individuals by person-level net worth.");
@@ -62,7 +62,7 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
   assert.ok(row.slug);
   assert.ok(row.label);
 }
-assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
+assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
 console.log("RICHLIST charts: source-backed individual personal wealth only; family groups, company valuations and synthetic history excluded.");
