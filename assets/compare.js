@@ -5,7 +5,7 @@ import {
   baseToMonthlyFlow,
   financialTimeline,
   durationBreakdown
-} from "/assets/compare-finance.js?v=wealth-plan-20261230";
+} from "/assets/compare-finance.js?v=3b5ec98182af159b";
 
 (() => {
   "use strict";
