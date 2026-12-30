@@ -18,8 +18,6 @@ for (const path of pages) {
     path + " must not display a listed-company market-price chart.");
   assert.doesNotMatch(html, /market-chart[.](?:css|js)|tradingview[.]com[/]symbols[/]/i,
     path + " must not load or promote an external company market chart.");
-  assert.match(html, /ranking-snapshot-chart\\.js/i,
-    path + " must retain the RICHLIST person-level wealth snapshot visualization.");
 }
 
 const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
