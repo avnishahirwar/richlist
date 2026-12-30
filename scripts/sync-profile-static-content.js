@@ -810,7 +810,7 @@ function main() {
   const inline = syncInlinePersonPortraits(people);
   const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
-    filesChanged + " updated; education, timelines and profile facts refreshed; " + sourceLinksAdded + " source links added; "
+    filesChanged + " updated; education, timelines and profile facts refreshed; " + sourceLinksAdded + " source links added; " +
     socialBlocksAdded + " social icon blocks rendered; " + comparisonLinksAdded +
     " profile comparison links added/updated.");
   console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
