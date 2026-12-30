@@ -195,6 +195,12 @@ assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must b
 assert.equal(sitemapImages.length, expectedImageCount,
   "Image sitemap must include all on-page images from indexable pages.");
 for (const url of sitemapUrls) assert.ok(canonicalSet.has(url), "Sitemap URL must match a clean canonical: " + url);
+const homeSitemapIndex = sitemap.indexOf("<loc>" + ORIGIN + "/</loc>");
+assert.ok(homeSitemapIndex >= 0, "Homepage must remain in the sitemap.");
+const homeSitemapStart = sitemap.lastIndexOf("<url>", homeSitemapIndex);
+const homeSitemapEnd = sitemap.indexOf("</url>", homeSitemapIndex);
+assert.doesNotMatch(sitemap.slice(homeSitemapStart, homeSitemapEnd), /<lastmod>/,
+  "Homepage must not receive a synthetic lastmod from the metadata build date.");
 for (const url of sitemapImages) assert.ok(fs.existsSync(fileForFirstPartyUrl(url)),
   "Image sitemap asset must exist: " + url);
 
