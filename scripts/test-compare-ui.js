@@ -266,7 +266,7 @@ assert.ok(ui.includes("incomeRateBreakdown") && ui.includes("createIncomeRateTab
   ui.includes("earningsRateTableHtml") && ui.includes("copy.perSecond") && ui.includes("copy.perYear"),
   "The report and HTML export must show salary-equivalent earnings per second through year.");
 assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
-  ui.includes("comparisons.map(()=>savingsRateFormatted)"),
+  ui.includes("comparisons.map(()=>savingsRate)"),
   "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
 assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.referenceEstimateTitle") &&
   ui.includes("allComparisons.filter(item => item.value !== null || item.references.length > 0)") &&
@@ -274,10 +274,15 @@ assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.refere
   ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime") &&
   ui.includes("reference.relatedSources") && ui.includes("source.title"),
   "The report must surface separately published estimates and calculate same-currency individual benchmarks without mixing them into current rankings.");
-assert.ok(ui.includes("item.references.map(reference") && ui.includes("report.financeTableHtml"),
-  "Published reference values and source details must be included in the HTML export and financial table.");
+assert.ok(ui.includes("item.references.map(reference") && ui.includes("referencesBox.append(paragraph)"),
+  "Published reference values and source details must remain visible in the report cards.");
 assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
   "The comparison table and report must show monthly salary and monthly savings.");
+assert.ok(ui.includes("savingsRate,annualReturnPercent,annualInflationPercent") &&
+  !ui.includes("savingsRateFormatted"),
+  "Input and comparison tables must receive the numeric savings rate, not a preformatted localized string.");
+assert.ok(ui.includes(": (primaryReference ? primaryReference.amountText : null);"),
+  "Profiles without a published wealth value must be safely omitted instead of throwing during report creation.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
 assert.ok(ui.includes("const financeTable = createFinanceTable(") &&
