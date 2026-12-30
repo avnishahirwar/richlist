@@ -296,6 +296,8 @@ assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amo
   "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
   "Profile discovery must include all currencies in All lists.");
+assert.ok(ui.includes("isIndividuallyComparable(profile) || publishedReferenceEstimates(profile).length > 0"),
+  "The comparison picker must hide profiles without an individually comparable estimate or published reference.");
 assert.ok(ui.includes('noMatch:"No published profiles match the selected filters."') &&
   ui.includes('noMatch:"चुने गए फ़िल्टर से मेल खाती कोई प्रकाशित प्रोफ़ाइल नहीं मिली।"'),
   "Empty search states must describe active filters, not imply currency-based exclusion.");
@@ -362,7 +364,8 @@ assert.ok(ui.includes("buildReportImageModel") && ui.includes("createReportPngBl
   ui.includes("downloadReportImage") && ui.includes("richlist-comparison-report.png"),
   "The completed report must generate and download a PNG instead of an HTML file.");
 assert.ok(ui.includes("navigator.canShare") && ui.includes("navigator.share") &&
-  ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport"),
+  ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport") &&
+  ui.includes("reportToolbar.hidden=true") && ui.includes("reportToolbar.hidden=false"),
   "The share action must support native image sharing and a link/download fallback.");
 assert.ok(ui.includes("createLatestReportImage().then") &&
   ui.includes("const sharePromise=navigator.share") &&
@@ -382,6 +385,8 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"') &&
     html.includes('id="print-report-pdf"'), path + " must expose image download, share and print options.");
+  assert.ok(/class="report-toolbar" aria-label="[^"]+" hidden/.test(html),
+    path + " must keep report actions hidden until a valid report exists.");
   assert.equal(html.includes('id="download-report-html"'),false,path + " must not expose HTML download.");
   assert.equal(html.includes('class="technical-locked"'),false,path + " must not show an unfinished Premium teaser.");
   assert.equal(html.includes('class="ad-slot"'),false,path + " must not show an empty advertisement placeholder.");
