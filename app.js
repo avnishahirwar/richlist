@@ -98,121 +98,9 @@
     return moneySymbol(profile.currency) + amount.toLocaleString("en-US", {maximumFractionDigits:2}) + suffix;
   }
 
-  function verifiedHistory(profile) {
-    const records = Array.isArray(profile.net_worth_history) ? profile.net_worth_history : [];
-    const valid = records.filter(item =>
-      item &&
-      typeof item.as_of === "string" &&
-      Number.isFinite(Date.parse(item.as_of)) &&
-      typeof item.value === "number" &&
-      Number.isFinite(item.value) &&
-      item.value >= 0 &&
-      ["million","billion","trillion"].includes(item.unit) &&
-      item.currency &&
-      item.source_name &&
-      /^https:\/\//i.test(item.source_url || "")
-    ).sort((a,b) => Date.parse(a.as_of) - Date.parse(b.as_of));
-
-    if (!valid.length || !profile.as_of_date) return [];
-    const latest = valid[valid.length - 1];
-    if (latest.as_of.slice(0,10) !== profile.as_of_date) return [];
-    return valid.filter(item => item.currency === latest.currency && item.unit === latest.unit);
-  }
-
-  function compactDelta(value, unit, currency) {
-    const absolute = Math.abs(value);
-    let amount = absolute;
-    let suffix = "B";
-    if (unit === "trillion") amount = absolute * 1000;
-    else if (unit === "million") amount = absolute / 1000;
-    if (amount >= 1000) {
-      amount /= 1000;
-      suffix = "T";
-    } else if (amount < 1) {
-      amount *= 1000;
-      suffix = "M";
-    }
-    const sign = value > 0 ? "+" : value < 0 ? "−" : "";
-    return sign + moneySymbol(currency) + amount.toLocaleString("en-US",{maximumFractionDigits:2}) + suffix;
-  }
-
   function dateLabel(value) {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
-  }
-
-  function analysis(profile) {
-    const history = verifiedHistory(profile);
-    if (history.length < 2) return {history, last:null, yoy:null};
-    const latest = history[history.length - 1];
-    const previous = history[history.length - 2];
-    const elapsed = Date.parse(latest.as_of) - Date.parse(previous.as_of);
-    const last = elapsed > 0 && elapsed <= 7 * 86400000
-      ? {value:latest.value-previous.value,unit:latest.unit,currency:latest.currency,reference:previous.as_of}
-      : null;
-
-    const target = Date.parse(latest.as_of) - 365 * 86400000;
-    const candidates = history.slice(0,-1).map(item => ({item, gap:Math.abs(Date.parse(item.as_of)-target)}));
-    candidates.sort((a,b)=>a.gap-b.gap);
-    const yoy = candidates.length && candidates[0].gap <= 45 * 86400000
-      ? {value:latest.value-candidates[0].item.value,unit:latest.unit,currency:latest.currency,reference:candidates[0].item.as_of}
-      : null;
-    return {history,last,yoy};
-  }
-
-  function makeSparkline(records) {
-    if (!records || records.length < 2) {
-      const empty = document.createElement("span");
-      empty.className = "market-no-history";
-      empty.textContent = "—";
-      empty.setAttribute("aria-label","Historical trend not available");
-      return empty;
-    }
-    const values = records.map(item=>item.value);
-    const min = Math.min(...values), max = Math.max(...values);
-    const span = max - min || Math.max(1,Math.abs(max) * .01);
-    const points = values.map((value,index) => {
-      const x = 2 + index * (116 / (values.length - 1));
-      const y = 28 - ((value - min) / span) * 24;
-      return x.toFixed(1) + "," + y.toFixed(1);
-    }).join(" ");
-    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
-    svg.setAttribute("viewBox","0 0 120 32");
-    svg.setAttribute("class","market-sparkline " + (values[values.length-1] >= values[0] ? "is-positive" : "is-negative"));
-    svg.setAttribute("role","img");
-    svg.setAttribute("aria-label","Verified net-worth history trend");
-    const line = document.createElementNS("http://www.w3.org/2000/svg","polyline");
-    line.setAttribute("points",points);
-    line.setAttribute("fill","none");
-    line.setAttribute("stroke","currentColor");
-    line.setAttribute("stroke-width","2");
-    line.setAttribute("stroke-linecap","round");
-    line.setAttribute("stroke-linejoin","round");
-    svg.append(line);
-    return svg;
-  }
-
-  function addChangeCell(row, result, fallback) {
-    const cell = document.createElement("td");
-    cell.className = "market-change-cell";
-    if (!result) {
-      const value = document.createElement("span");
-      value.className = "market-change-unavailable";
-      value.textContent = "—";
-      value.setAttribute("aria-label",fallback);
-      const note = document.createElement("small");
-      note.textContent = fallback;
-      cell.append(value,note);
-      row.append(cell);
-      return;
-    }
-    const value = document.createElement("strong");
-    value.className = "market-change " + (result.value > 0 ? "is-positive" : result.value < 0 ? "is-negative" : "is-neutral");
-    value.textContent = compactDelta(result.value,result.unit,result.currency);
-    const note = document.createElement("small");
-    note.textContent = "vs " + dateLabel(result.reference);
-    cell.append(value,note);
-    row.append(cell);
   }
 
   function makeGeographicRankCell(value, label, active = false) {
@@ -297,14 +185,6 @@
 
     const [primaryRankCell, ...secondaryRankCells] = rankCells;
     row.append(primaryRankCell,personCell,worthCell,ageCell,...secondaryRankCells);
-    const trend = analysis(profile);
-    addChangeCell(row,trend.last,"Awaiting verified history");
-    addChangeCell(row,trend.yoy,"One-year history unavailable");
-
-    const chartCell = document.createElement("td");
-    chartCell.className = "market-spark-cell";
-    chartCell.append(makeSparkline(trend.history));
-    row.append(chartCell);
     return row;
   }
 
@@ -342,10 +222,7 @@
     const columnLabels = [
       rankScopeLabels[orderedRankScopes[0]],
       ...(hindi ? ["व्यक्ति", "कुल संपत्ति", "आयु"] : ["Person", "Net worth", "Age"]),
-      ...orderedRankScopes.slice(1).map(scope => rankScopeLabels[scope]),
-      ...(hindi
-        ? ["हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
-        : ["Last change", "Year-over-year", "Trend"])
+      ...orderedRankScopes.slice(1).map(scope => rankScopeLabels[scope])
     ];
     columnLabels.forEach(label => {
       const th = document.createElement("th");
