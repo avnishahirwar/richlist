@@ -21,11 +21,35 @@ function slugFromRow(row) {
 }
 
 function rankFromRow(row) {
+  const source = row.match(/\bdata-source-rank=["'](\d+)["']/i);
+  if (source) return Number(source[1]);
   const match = row.match(/data-rank-key=["']world["'][^>]*data-rank-value=["'](\d+)["']/i);
   if (match) return Number(match[1]);
-  const cell = row.match(/<td\b[^>]*class=["'][^"']*\brank-number\b[^"']*["'][^>]*>([\s\S]*?)<\/td>/i);
-  const number = cell ? cell[1].replace(/<[^>]*>/g, "").match(/\d+/) : null;
-  return number ? Number(number[0]) : Number.POSITIVE_INFINITY;
+  return Number.POSITIVE_INFINITY;
+}
+
+function syncPersonalRankCell(row, profile, hindi) {
+  const sourceRank = Number.isInteger(profile.rank_global_2026) ? profile.rank_global_2026 : "";
+  const personalRank = Number.isInteger(profile.rank_global_personal_2026) &&
+    profile.rank_global_personal_2026 > 0 ? profile.rank_global_personal_2026 : null;
+  const date = profile.global_net_worth_as_of_date || profile.as_of_date || "";
+  row = row.replace(/^<tr\b([^>]*)>/i, (full, attributes) => {
+    attributes = attributes.replace(/\sdata-source-rank=["'][^"']*["']/i, "")
+      .replace(/\sdata-source-date=["'][^"']*["']/i, "");
+    return '<tr' + attributes + ' data-source-rank="' + sourceRank +
+      '" data-source-date="' + escapeHtml(date) + '">';
+  });
+  const cellPattern = /<td\b[^>]*data-rank-key=["']world["'][^>]*>[\s\S]*?<\/td>/i;
+  const rankTitle = personalRank === null
+    ? (hindi ? "व्यक्तिगत संपत्ति रैंक उपलब्ध नहीं; स्रोत सूची रैंक अलग है" : "Individual personal wealth rank unavailable; publisher source rank is separate")
+    : (hindi ? "सत्यापित व्यक्तिगत संपत्ति रैंक · 2026" : "Reviewed individual personal wealth rank · 2026");
+  const label = hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank";
+  const cell = personalRank !== null
+    ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + personalRank +
+      '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(label + ": #" + personalRank) + '">#' + personalRank + '</td>'
+    : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="' + escapeHtml(rankTitle) +
+      '" aria-label="' + escapeHtml(label + ": not available") + '">—</td>';
+  return row.replace(cellPattern, cell);
 }
 
 function rowName(row) {
@@ -220,6 +244,9 @@ function syncOneWorldPage(relativePath, people, hindi) {
     if (!slug || seen.has(slug)) return false;
     seen.add(slug);
     return true;
+  }).map(row => {
+    const profile = peopleBySlug.get(slugFromRow(row));
+    return profile ? syncPersonalRankCell(row, profile, hindi) : row;
   });
   deduped.sort((a, b) => {
     const rankDiff = rankFromRow(a) - rankFromRow(b);
