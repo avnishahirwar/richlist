@@ -399,7 +399,10 @@
   [search,country,industry,gender,ageFilter,sort].forEach(control=>{
     if (control) control.addEventListener("input",render);
   });
-  if (rankViewFilter) rankViewFilter.addEventListener("change",render);
+  if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{
+    if (sort) sort.value = "rank";
+    render();
+  });
 
   if (clear) clear.addEventListener("click",()=>{
     if (search) search.value = "";
