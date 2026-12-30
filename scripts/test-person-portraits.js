@@ -191,9 +191,9 @@ for(const person of withPortraits){
     person.slug+" featured homepage cards should use a verified first-party portrait derivative.");
 }
 
-const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
+const profilesBySlug=new Map(people.filter(person=>person?.status==="published"&&person?.slug).map(person=>[person.slug,person]));
 let checkedPersonLinks=0;
-const portraitClassPattern=/<img\b[^>]*class=["'][^"']*(?:rich-person-inline-photo|directory-photo|ranking-person-portrait|country-person-photo|today-mover-photo|comparison-person-portrait|compare-result-person-photo|research-person-photo)["'][^>]*>/i;
+const portraitClassPattern=/<(?:img|span)\b[^>]*class=["'][^"']*(?:rich-person-inline-photo|directory-photo|ranking-person-portrait|country-person-photo|today-mover-photo|comparison-person-portrait|compare-result-person-photo|research-person-photo)["'][^>]*>/i;
 for(const file of collectHtmlFiles(root)){
   const html=read(path.relative(root,file));
   const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)];
@@ -206,11 +206,13 @@ for(const file of collectHtmlFiles(root)){
     if(!profile)continue;
     checkedPersonLinks++;
     const hasMarkedPortrait=portraitClassPattern.test(anchor);
+    const hasInlinePlaceholder=/<span\b[^>]*class=["'][^"']*\brich-person-inline-placeholder\b[^"']*["']/i.test(anchor);
     const hasHomeAvatar=/<span\b[^>]*class=["']market-avatar["'][^>]*>[\s\S]*?<img\b/i.test(anchor);
     const openingClasses=opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2]||"";
     const hasDedicatedRuntimeRenderer=/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(openingClasses);
-    assert.ok(hasMarkedPortrait||hasHomeAvatar||hasDedicatedRuntimeRenderer,
-      path.relative(root,file)+" links to "+profile.name+" without a portrait thumbnail.");
+    const hasIdentityVisual=hasMarkedPortrait||hasInlinePlaceholder||hasHomeAvatar||hasDedicatedRuntimeRenderer;
+    assert.ok(hasIdentityVisual,
+      path.relative(root,file)+" links to "+profile.name+" without a portrait or initials placeholder.");
   }
 }
 assert.ok(checkedPersonLinks>0,"Public HTML should include linked people with portraits.");
@@ -290,11 +292,24 @@ assert.ok(researchJs.includes("portrait.src = image.thumbnail_url || image.url")
   researchJs.includes("portrait.thumbnail_url || portrait.url"),
   "Research identities and reports must use the dedicated portrait variant.");
 const staticSync=read("scripts/sync-profile-static-content.js");
+assert.ok(staticSync.includes("rich-person-inline-placeholder"),
+  "Every unpictured static profile link must get a labelled initials placeholder.");
+assert.ok(staticSync.includes("placeholdersAdded"),
+  "Static portrait sync must report placeholder coverage.");
+assert.ok(css.includes(".rich-person-inline-placeholder"),
+  "Shared stylesheet must style static initials fallbacks.");
 assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
   "Small inline person links must use the dedicated portrait variant.");
 assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
   "Static content sync must refresh featured cards to use 320px portrait images.");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
+assert.ok(rankingJs.includes("ranking-person-placeholder"),"Ranking rows must show initials when a portrait is unavailable.");
+assert.ok(countriesJs.includes("country-person-photo-placeholder"),"Country rows must show initials when a portrait is unavailable.");
+assert.ok(todayJs.includes("today-mover-photo-placeholder"),"Today movers must show initials when a portrait is unavailable.");
+assert.ok(compareJs.includes("compare-result-person-placeholder"),"Free comparison results must show initials when a portrait is unavailable.");
+assert.ok(premiumJs.includes("comparison-person-placeholder"),"Premium comparison must show initials when a portrait is unavailable.");
+assert.ok(researchJs.includes("research-person-photo-placeholder"),"Research identities must show initials when a portrait is unavailable.");
+assert.ok(profileJs.includes("portraitInitials"),"Individual profile headers must show person-specific initials when a portrait is unavailable.");
 
 const css=read("styles.css");
 for(const token of [
