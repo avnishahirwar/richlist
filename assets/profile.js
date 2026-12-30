@@ -8,12 +8,12 @@
       "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
       "loading":"स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है…",
       "netWorth":"अनुमानित कुल संपत्ति",
-      "lastChange":"पिछला बदलाव",
-      "yearChange":"वर्ष-दर-वर्ष बदलाव",
-      "wealthPerformance":"संपत्ति का प्रदर्शन",
-      "movement":"कुल संपत्ति में बदलाव",
-      "history":"ऐतिहासिक संपत्ति चार्ट",
-      "awaiting":"सत्यापित ऐतिहासिक डेटा उपलब्ध होने की प्रतीक्षा है",
+      "lastChange":"दैनिक बदलाव",
+      "yearChange":"वार्षिक बदलाव",
+      "wealthPerformance":"व्यक्तिगत संपत्ति का प्रदर्शन",
+      "movement":"व्यक्तिगत कुल संपत्ति में बदलाव",
+      "history":"व्यक्तिगत संपत्ति का ऐतिहासिक चार्ट",
+      "awaiting":"व्यक्ति की संपत्ति के सत्यापित पिछले स्नैपशॉट उपलब्ध नहीं हैं",
       "compare":"अपनी संपत्ति की तुलना करें",
       "compareCopy":"इस प्रोफ़ाइल से निःशुल्क तुलना करें और अपना रिपोर्ट कार्ड डाउनलोड करें।",
       "compareButton":"मुफ़्त रिपोर्ट कार्ड बनाएँ",
@@ -23,9 +23,9 @@
     }
   };
   const tr = key => translations[locale]?.[key] || ({
-    netWorth:"ESTIMATED NET WORTH",lastChange:"LAST CHANGE",yearChange:"YEAR-OVER-YEAR",
-    wealthPerformance:"WEALTH PERFORMANCE",movement:"Net worth movement",history:"Historical net worth",
-    awaiting:"Awaiting verified snapshots",compare:"Compare your wealth",
+    netWorth:"ESTIMATED PERSONAL NET WORTH",lastChange:"DAILY CHANGE",yearChange:"YEAR-OVER-YEAR",
+    wealthPerformance:"PERSONAL WEALTH PERFORMANCE",movement:"Personal net-worth movement",history:"Personal net-worth history",
+    awaiting:"Awaiting verified personal wealth snapshots",compare:"Compare your wealth",
     compareCopy:"Compare with this profile free and download your personal report card.",
     compareButton:"Create free report card",age:"Age",dateOfBirth:"Date of birth",ageNotDisclosed:"Not publicly disclosed",ageDatesConflict:"Public birth-date sources conflict",technical:"Technical analysis (Premium)",
     technicalCopy:"Advanced company and market technical analysis is reserved for active Premium members."
@@ -94,10 +94,10 @@
 
     const hindi = locale === "hi";
     const items = [
-      { key: "world", label: hindi ? "विश्व रैंक · 2026" : "WORLD RANK · 2026", value: profile.rank_global_2026 },
-      { key: "india", label: hindi ? "भारत रैंक · 2026" : "INDIA RANK · 2026", value: profile.rank_india_2026 },
-      { key: "madhya-pradesh", label: hindi ? "मध्य प्रदेश रैंक · 2026" : "MADHYA PRADESH RANK · 2026", value: profile.regional_rankings?.madhya_pradesh_2026 },
-      { key: "bhopal", label: hindi ? "भोपाल रैंक · 2026" : "BHOPAL RANK · 2026", value: profile.regional_rankings?.bhopal_2026 }
+      { key: "world", label: hindi ? "विश्व व्यक्तिगत रैंक · 2026" : "WORLD PERSONAL RANK · 2026", value: profile.rank_global_personal_2026 },
+      { key: "india", label: hindi ? "भारत व्यक्तिगत रैंक · 2026" : "INDIA PERSONAL RANK · 2026", value: profile.rank_india_personal_2026 },
+      { key: "madhya-pradesh", label: hindi ? "मध्य प्रदेश व्यक्तिगत रैंक · 2026" : "MADHYA PRADESH PERSONAL RANK · 2026", value: profile.rank_madhya_pradesh_personal_2026 },
+      { key: "bhopal", label: hindi ? "भोपाल व्यक्तिगत रैंक · 2026" : "BHOPAL PERSONAL RANK · 2026", value: profile.rank_bhopal_personal_2026 }
     ];
 
     const panel = make("section", "profile-detail-section profile-ranking-panel");
@@ -649,13 +649,34 @@
   function renderWealthPanel(profile) {
     const overview = document.querySelector(".profile-overview");
     if (!overview || document.getElementById("profile-wealth-history")) return;
-    const history = profileHistory(profile);
+    const familyScope = /family-linked estimate|joint family estimate|combined family estimate|not attributable to a single individual/i.test(profile.wealth_scope || "");
+    const familyWealth = profile.profile_type === "family_wealth_group" || familyScope;
+    const history = familyWealth ? [] : profileHistory(profile);
     const changes = profileChanges(history);
+    const snapshot = profile.global_realtime_snapshot;
+    const snapshotDate = String(snapshot?.as_of_date || "");
+    const validSnapshotDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(snapshotDate) && Number.isFinite(Date.parse(snapshotDate));
+    const validSnapshotChange = !familyWealth && snapshot && snapshot.currency === "USD" &&
+      validSnapshotDate && /^https:\\/\\//i.test(snapshot.source_url || "") &&
+      snapshot.daily_change_usd_million !== null && snapshot.daily_change_usd_million !== undefined &&
+      Number.isFinite(Number(snapshot.daily_change_usd_million));
+    if (validSnapshotChange) {
+      changes.last = {
+        value: Number(snapshot.daily_change_usd_million),
+        unit: "million",
+        currency: "USD",
+        reference: "previous trading-day close",
+        percent: snapshot.daily_change_percent !== null && snapshot.daily_change_percent !== undefined &&
+          Number.isFinite(Number(snapshot.daily_change_percent)) ? Number(snapshot.daily_change_percent) : null
+      };
+    }
     const panel = make("section","wealth-panel profile-detail-section");
     panel.id = "profile-wealth-history";
     const heading = make("div","wealth-panel-heading");
     heading.append(make("div","eyebrow",tr("wealthPerformance")),make("h2","detail-heading",tr("movement")));
-    const asOf = make("p","profile-meta","Latest valuation: "+(profile.as_of_date ? profileDateLabel(profile.as_of_date) : "Date unavailable")+(profile.as_of_time ? " · "+profile.as_of_time : ""));
+    const latestDate = snapshot?.as_of_date || profile.as_of_date;
+    const latestTime = snapshot?.as_of_time_ist || snapshot?.as_of_time || profile.as_of_time;
+    const asOf = make("p","profile-meta",(locale === "hi" ? "नवीनतम मूल्यांकन: " : "Latest valuation: ")+(latestDate ? profileDateLabel(latestDate) : (locale === "hi" ? "तारीख उपलब्ध नहीं" : "Date unavailable"))+(latestTime ? " · "+latestTime : ""));
     heading.append(asOf);
     panel.append(heading);
 
@@ -669,8 +690,16 @@
     };
     const currency = profile.currency || "USD";
     addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
-    addMetric(tr("lastChange"),changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
-      changes.last ? "vs "+profileDateLabel(changes.last.reference) : tr("awaiting"),
+    const lastChangeNote = !changes.last ? tr("awaiting")
+      : changes.last.reference === "previous trading-day close"
+        ? (locale === "hi" ? "पिछले कारोबारी दिन के बंद मूल्य की तुलना में; कंपनी का शेयर रिटर्न नहीं।" : "vs previous trading-day close; not the company's share-price return.")
+        : "vs "+profileDateLabel(changes.last.reference);
+    const lastChangeValue = changes.last
+      ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) +
+        (changes.last.percent === null || changes.last.percent === undefined ? "" :
+          " ("+(changes.last.percent>0?"+":"")+changes.last.percent.toFixed(2)+"%)")
+      : "—";
+    addMetric(tr("lastChange"),lastChangeValue,lastChangeNote,
       changes.last ? changes.last.value>=0 : null);
     addMetric(tr("yearChange"),changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
       changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
