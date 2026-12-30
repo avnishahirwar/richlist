@@ -492,6 +492,81 @@ for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html"
   assert.doesNotMatch(html, /bloomberg-index\.html|bloomberg-publisher-panel|https:\/\/www\.bloomberg\.com\/billionaires\//i,
     relativePath + " must not promote a third-party publisher or its index page.");
 }
+
+const kiranProfile = data.find(person => person.slug === "kiran-mazumdar-shaw");
+assert.ok(kiranProfile?.education?.some(item =>
+  /Keck Graduate Institute/i.test(item.institution || "") &&
+  /Honorary Doctor of Philosophy/i.test(item.qualification || "") &&
+  item.year === "2026" && /^https:\/\//i.test(item.source_url || "")),
+  "Kiran Mazumdar-Shaw's 2026 KGI honorary doctorate must remain source-backed.");
+function getStaticProfileElement(html, id) {
+  const index = html.indexOf('id="' + id + '"');
+  if (index < 0) return "";
+  const sectionStart = html.lastIndexOf("<section", index);
+  const divStart = html.lastIndexOf("<div", index);
+  const start = Math.max(sectionStart, divStart);
+  if (start < 0) return "";
+  const tag = html.startsWith("<section", start) ? "section" : "div";
+  const openingEnd = html.indexOf(">", index);
+  const closing = html.indexOf("</" + tag + ">", openingEnd);
+  return closing < 0 ? "" : html.slice(start, closing + tag.length + 3);
+}
+
+
+const joyProfile = data.find(person => person.slug === "joy-alukkas");
+assert.ok(joyProfile?.historical_events?.some(event =>
+  event.date === "2026-11-12" && /100 crore/i.test(event.title || "") &&
+  /Group charitable allocation, not a personal net-worth figure/i.test(event.description || "") &&
+  (event.sources || []).some(source => /302937521/.test(source.url || ""))),
+  "Joy Alukkas's dated Joyalukkas Group philanthropy announcement must remain a dated, sourced event.");
+for (const [slug,expectedName,expectedWealth,expectedRank] of [
+  ["mangal-prabhat-lodha","Mangal Prabhat Lodha","USD 6.5 billion","INDIA RANK #39"],
+  ["anil-agarwal","Anil Agarwal","USD 6.4 billion","INDIA RANK #41"]
+]) {
+  const profile = data.find(person => person.slug === slug);
+  assert.ok(profile?.status === "published", slug + " must remain published.");
+  assert.equal(profile.estimated_net_worth, expectedWealth.replace(/^USD /,""),
+    slug + " static profile must preserve the source-backed wealth estimate.");
+  assert.equal(profile.rank_india_2026, Number(expectedRank.match(/#(\d+)/)?.[1]),
+    slug + " static profile must preserve its India rank.");
+  for (const relative of [slug + ".html", path.join("hi", slug + ".html")]) {
+    const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+    const hindi = relative.startsWith("hi" + path.sep);
+    const localizedName = hindi ? (profile.name_hi || expectedName) : expectedName;
+    const localizedRank = hindi ? "भारत रैंक #" + profile.rank_india_2026 : expectedRank;
+    assert.ok(html.includes(localizedName), relative + " must render the correct localized profile name.");
+    assert.ok(html.includes(expectedWealth), relative + " must render the dated wealth estimate.");
+    assert.ok(html.includes(localizedRank), relative + " must render the source-backed rank in its profile hero.");
+    const nameId = html.indexOf('id="profile-name"');
+    const nameOpen = html.lastIndexOf("<h1", nameId);
+    const nameOpenEnd = html.indexOf(">", nameOpen);
+    const nameEnd = html.indexOf("</h1>", nameOpenEnd);
+    const renderedName = nameEnd > nameOpenEnd ? html.slice(nameOpenEnd + 1, nameEnd).trim() : "";
+    assert.notEqual(renderedName, "Profile", relative + " must not remain a generic Profile shell.");
+    const wealthId = html.indexOf('id="profile-networth"');
+    const wealthOpen = html.lastIndexOf("<h3", wealthId);
+    const wealthOpenEnd = html.indexOf(">", wealthOpen);
+    const wealthEnd = html.indexOf("</h3>", wealthOpenEnd);
+    const renderedWealth = wealthEnd > wealthOpenEnd ? html.slice(wealthOpenEnd + 1, wealthEnd).trim() : "";
+    assert.notEqual(renderedWealth, "Not published", relative + " must not show Not published when a sourced estimate exists.");
+  }
+}
+for (const relative of ["kiran-mazumdar-shaw.html","hi/kiran-mazumdar-shaw.html"]) {
+  const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
+  const education = getStaticProfileElement(html, "profile-education");
+  assert.ok(education.includes("Honorary Doctor of Philosophy in Applied Life Sciences") &&
+    education.includes("Keck Graduate Institute") && education.includes("2026"),
+    relative + " must pre-render Kiran's source-backed 2026 honorary doctorate in Education.");
+}
+for (const relative of ["joy-alukkas.html","hi/joy-alukkas.html"]) {
+  const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
+  const timeline = getStaticProfileElement(html, "profile-achievements");
+  assert.ok(timeline.includes("Announced a ₹100 crore charitable allocation") &&
+    timeline.includes("2026-11-12") &&
+    timeline.includes("302937521"),
+    relative + " must pre-render Joy Alukkas's dated Joyalukkas Group philanthropy event and evidence link.");
+}
+
 const publisherGatewaySitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.doesNotMatch(publisherGatewaySitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
   "Retired third-party promotional landing URLs must not remain in the sitemap.");
