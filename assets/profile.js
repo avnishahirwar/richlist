@@ -1,6 +1,5 @@
 (() => {
   const byId = id => document.getElementById(id);
-  import("/assets/media-mentions.js").then(module => { window.RichlistMediaMentions = module; }).catch(() => {});
   const isPrerendered = document.body.dataset.prerendered === "true";
   const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
   const rootPrefix = locale === "hi" ? "../" : "./";
@@ -1194,7 +1193,7 @@
     if (section.childElementCount) anchor.parentNode.insertBefore(section, anchor);
   }
 
-  function renderMediaMentions(profile) {
+  async function renderMediaMentions(profile) {
     const anchor = byId("profile-achievements");
     if (!anchor) return;
 
@@ -1206,10 +1205,13 @@
         ? "नीचे केवल व्यक्ति-विशिष्ट सार्वजनिक मीडिया संदर्भ दिखाए जाते हैं। प्रकाशक की मूल सामग्री और संदर्भ के लिए लिंक खोलें; सूची किसी समर्थन या साझेदारी का संकेत नहीं है।"
         : "Only person-specific public media references are listed. Open the publisher link for the original context; inclusion does not imply endorsement or partnership."));
 
-    const { getPublicMediaMentions } = window.RichlistMediaMentions || {};
-    const mentions = typeof getPublicMediaMentions === "function"
-      ? getPublicMediaMentions(profile)
-      : [];
+    let mentions = [];
+    try {
+      const { getPublicMediaMentions } = await import("/assets/media-mentions.js");
+      mentions = getPublicMediaMentions(profile);
+    } catch {
+      // The profile remains readable if the optional media-reference module is unavailable.
+    }
     if (!mentions.length) {
       section.append(make("p", "profile-meta",
         locale === "hi"
@@ -1465,7 +1467,7 @@
     renderCompareCta(profile);
     renderProfileBiodataHeading();
     renderHistoricalTimeline(profile);
-    renderMediaMentions(profile);
+    await renderMediaMentions(profile);
     renderInvestigationReportAccess(profile);
     await Promise.all([
       renderVehicleCollection(profile),
