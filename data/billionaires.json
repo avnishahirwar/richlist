@@ -8173,11 +8173,11 @@
       },
       {
         "platform": "facebook",
-        "status": "not_verified",
-        "url": null,
+        "status": "reported",
+        "url": "https://www.facebook.com/MichaelSDell",
         "evidence_url": "https://linktr.ee/michaeldell",
         "reviewed_at": "2026-12-30",
-        "notes": "A later review of the person's self-managed Linktree lists a different Facebook destination (@MichaelSDell). This earlier @michaeldell URL is not being presented as the same account."
+        "notes": "Michael Dell's self-managed Linktree titled @michaeldell links to this Facebook destination. The platform badge was not independently checked; status remains reported. The earlier @michaeldell URL was not retained as it differs from the current Linktree destination."
       },
       {
         "platform": "instagram",
@@ -8202,14 +8202,6 @@
         "evidence_url": "https://www.dell.com/en-us/blog/authors/michael-dell",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
-      },
-      {
-        "platform": "facebook",
-        "status": "reported",
-        "url": "https://www.facebook.com/MichaelSDell",
-        "evidence_url": "https://linktr.ee/michaeldell",
-        "reviewed_at": "2026-12-30",
-        "notes": "The person's Linktree page titled @michaeldell directly links this platform URL; Linktree identifies the account as a technology executive and links Dell.com and his public professional channels. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
       },
       {
         "platform": "linkedin",
