@@ -51,3 +51,7 @@
 .geo-status-candidate{border-color:rgba(228,156,95,.48);color:#edb37e}
 .location-controls.location-controls-state{grid-template-columns:minmax(220px,1fr) minmax(190px,.4fr)}
 @media(max-width:560px){.location-controls.location-controls-state{grid-template-columns:1fr}}
+
+/* Affidavit figures: keep gross asset disclosures distinct from net-worth estimates */
+.regional-person-wealth span{display:block;font-size:9px;line-height:1.5;font-weight:600;color:var(--muted);margin-top:3px}
+.regional-person-company{font-size:10px;line-height:1.5}
