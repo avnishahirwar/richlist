@@ -355,7 +355,7 @@ function buildSocialMarkup(profile, hindi) {
     const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
     const accepted = allowedHosts[platform];
     if (accepted.length && !accepted.some(domain => host === domain || host.endsWith("." + domain))) continue;
-    const reference = records.find(row => row?.platform === platform);
+    const reference = records.find(row => row?.platform === platform && row?.url === href);
     if (!reference || reference.url !== href) continue;
     const evidence = safeHttps(item.evidence_url || reference.evidence_url);
     const verified = item.platform_verified === true && !!evidence && !!item.verification_checked_at;
