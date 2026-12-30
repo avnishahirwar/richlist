@@ -30,10 +30,13 @@ import {
   const profilesInput = $("comparison-profiles");
   const output = $("comparison-output");
   const status = $("comparison-status");
-  const downloadButton = $("download-report-html");
+  const imageButton = $("download-report-image");
+  const shareButton = $("share-report");
   const printButton = $("print-report-pdf");
+  const reportToolbar = document.querySelector(".report-toolbar");
   let profiles = [];
   let latestReport = null;
+  let latestReportImagePromise = null;
 
   const copy = locale === "hi" ? {
     loading:"प्रोफ़ाइल डेटा लोड हो रहा है…",
@@ -54,7 +57,17 @@ import {
     notDisclosed:"प्रकाशित नहीं",
     private:"आपकी संपत्ति, मासिक सैलरी और बचत की राशि केवल इसी ब्राउज़र में गणना के लिए उपयोग होती है। इन्हें सर्वर पर नहीं भेजा जाता और सेव नहीं किया जाता।",
     disclaimer:"यह तुलना केवल शैक्षिक और सूचनात्मक है। संपत्ति अनुमान अलग-अलग तारीखों और स्रोतों पर आधारित हैं। यह निवेश, कर, कानूनी या वित्तीय सलाह नहीं है।",
-    download:"HTML रिपोर्ट डाउनलोड करें",
+    downloadImage:"रिपोर्ट इमेज डाउनलोड करें",
+    share:"रिपोर्ट शेयर करें",
+    imageDownloaded:"PNG रिपोर्ट इमेज डाउनलोड हो गई।",
+    imageFailed:"रिपोर्ट इमेज नहीं बन सकी। दोबारा प्रयास करें।",
+    shareTitle:"मेरा RICHLIST तुलना रिपोर्ट",
+    shareText:"यह मेरी RICHLIST संपत्ति तुलना रिपोर्ट है।",
+    shareDone:"रिपोर्ट शेयर कर दी गई।",
+    shareCopied:"शेयर लिंक कॉपी हो गया।",
+    shareCancelled:"शेयर रद्द किया गया।",
+    shareFailed:"शेयर नहीं हो सका।",
+    shareUnsupported:"इस ब्राउज़र में शेयर सुविधा उपलब्ध नहीं है।",
     print:"PDF के रूप में प्रिंट / सेव करें",
     search:"नाम, कंपनी या उद्योग खोजें",
     selected:"तुलना के लिए प्रोफ़ाइल चुनें",
@@ -180,7 +193,17 @@ import {
     notDisclosed:"Not published",
     private:"Your net worth, monthly salary and savings are processed only in this browser. They are not sent to a server or saved.",
     disclaimer:"This comparison is educational and informational only. Wealth estimates may use different dates and sources. It is not investment, tax, legal or financial advice.",
-    download:"Download HTML report",
+    downloadImage:"Download report image",
+    share:"Share report",
+    imageDownloaded:"PNG report image downloaded.",
+    imageFailed:"The report image could not be created. Please try again.",
+    shareTitle:"My RICHLIST comparison report",
+    shareText:"Here is my RICHLIST net-worth comparison report.",
+    shareDone:"Report shared.",
+    shareCopied:"Share link copied.",
+    shareCancelled:"Sharing was cancelled.",
+    shareFailed:"Sharing failed.",
+    shareUnsupported:"Sharing is not available in this browser.",
     print:"Print / Save as PDF",
     search:"Search a name, company or industry",
     selected:"Select profiles to compare",
@@ -321,7 +344,7 @@ import {
       scope: scopeInput.value,
       gender: genderInput.value,
       query: searchInput.value
-    });
+    }).filter(profile=>isIndividuallyComparable(profile)||publishedReferenceEstimates(profile).length>0);
 
     matches.forEach(profile => {
       const option = document.createElement("option");
@@ -446,104 +469,61 @@ import {
     savingsCurrencyLabel.textContent = "(" + prefix + suffix + ")";
   }
 
-  function createReportHtml(report) {
-    const cards = report.comparisons.map(item => {
-      const photo = item.image
-        ? '<img class="compare-result-person-photo" src="' + escapeHtml(item.image.cardUrl||item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">'
-        : '<span class="compare-result-person-photo compare-result-person-placeholder" aria-hidden="true">' +
-          escapeHtml(String(item.name || "R").split(/ +/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()) + '</span>';
-      const rankText = item.rank === null ? copy.unranked : "#" + item.rank;
-      const companyText = item.companies && item.companies.length
-        ? item.companies.join(", ")
-        : item.industry;
-      const references = item.references.length
-        ? '<div class="compare-result-reference"><strong>' + escapeHtml(copy.referenceEstimateTitle) + '</strong>' +
-          item.references.map(reference => '<p><b>' + escapeHtml(reference.amountText) +
-            '</b> · ' + escapeHtml(referenceStatus(reference)) + ' · ' +
-            escapeHtml(reference.detailsText) + '<br><small>' +
-            escapeHtml(reference.scope) + (reference.note ? ' · ' + escapeHtml(reference.note) : '') +
-            '</small>' + (reference.sourceUrl ? ' · <a href="' + escapeHtml(reference.sourceUrl) +
-              '" rel="noopener noreferrer">' + escapeHtml(reference.publisher) + '</a>' : '') +
-            (reference.relatedSources || []).map(source => ' · <a href="' + escapeHtml(source.url) +
-              '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>').join("") + '</p>').join("") +
-          '</div>'
-        : '<p class="compare-result-reference">' + escapeHtml(copy.noReference) + '</p>';
-      const referenceFinance = item.referenceFinance
-        ? '<div class="compare-result-reference-finance"><p><span>' + escapeHtml(copy.referenceProgress) + '</span><strong>' +
-          escapeHtml(localeNumber(item.referenceFinance.progressPercent,1)) + '%</strong></p><p><span>' +
-          escapeHtml(copy.referenceGap) + '</span><strong>' +
-          escapeHtml(formatNetWorth(item.referenceFinance.gap,item.referenceCurrency)) + '</strong></p><p><span>' +
-          escapeHtml(copy.referenceSalaryTime) + '</span><strong>' +
-          escapeHtml(formatDuration(item.referenceFinance.grossMonthsFromZero)) + '</strong></p><p><span>' +
-          escapeHtml(copy.referenceSavingsTime) + '</span><strong>' +
-          escapeHtml(formatDuration(item.referenceFinance.savingsMonthsForGap)) + '</strong></p></div>'
-        : '<p class="compare-result-unavailable">' + escapeHtml(item.referenceUnavailable) + '</p>';
-      const finance = item.finance
-        ? '<div class="compare-result-finance">' +
-          '<p><span>' + escapeHtml(copy.progress) + '</span><strong>' + escapeHtml(localeNumber(item.finance.progressPercent,1)) + '%</strong></p>' +
-          '<p><span>' + escapeHtml(copy.grossTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsFromZero)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.grossGapTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.savingsTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.savingsRate) + '</span><strong>' + escapeHtml(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%") + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.projectedTimeToTarget) + '</span><strong>' + escapeHtml(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)) + '</strong></p>' +
-          '</div>'
-        : '<p class="compare-result-unavailable">' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
-      const sources = item.sources.map(source =>
-        '<a href="' + escapeHtml(source.url) + '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>'
-      ).join(" · ");
-      return '<article class="compare-result-card"><div class="compare-result-person">' + photo +
-        '<div class="compare-result-identity"><div class="compare-result-name-line"><span class="compare-result-rank">' +
-        escapeHtml(rankText) + '</span><h3>' + escapeHtml(item.name) + '</h3></div><p class="compare-result-company">' +
-        escapeHtml(companyText || copy.notDisclosed) + '</p><strong class="compare-result-worth">' +
-        escapeHtml(item.formatted) + '</strong><small>' + escapeHtml(item.rankScope) + ' · ' +
-        escapeHtml(copy.date) + ': ' + escapeHtml(item.date) + '</small></div></div>' +
-        '<div class="compare-result-metrics"><p><span>' + escapeHtml(copy.difference) + '</span><strong>' +
-        escapeHtml(item.gapText) + '</strong></p><p><span>' + escapeHtml(copy.ratio) + '</span><strong>' +
-        escapeHtml(item.ratioText) + '</strong></p></div>' + finance + references + referenceFinance +
-        '<p class="compare-result-scope">' + escapeHtml(item.wealthScope) + '</p>' +
-        (sources ? '<p class="compare-result-sources">' + sources + '</p>' : '') + '</article>';
-    }).join("");
-
-    return '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>' + escapeHtml(copy.report) + '</title>' +
-      '<style>body{font:16px/1.6 Arial,sans-serif;max-width:1180px;margin:32px auto;padding:0 20px;color:#17202b}' +
-      'h1,h2,h3{font-family:Georgia,serif;font-weight:500}.meta{color:#65717e;font-size:12px}' +
-      '.hero{border-bottom:1px solid #d7dee7;padding-bottom:16px}.compare-charts{display:grid;gap:12px;margin:24px 0}' +
-      '.compare-chart-panel h3{margin:0 0 6px}.compare-chart-panel p{color:#65717e;font-size:13px}' +
-      '.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px}.compare-chart-label{fill:#263343;font-size:13px}' +
-      '.compare-chart-value{fill:#263343;font-size:12px;font-weight:700}.compare-chart-axis{stroke:#aeb8c4;stroke-width:1}' +
-      '.compare-chart-bar{fill:#b58b42}.compare-chart-bar.is-you{fill:#5b9273}.chart-scroll{overflow-x:auto}' +
-      '.compare-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 24px}' +
-      '.compare-result-card{min-width:0;border:1px solid #d7dee7;border-radius:9px;padding:14px;background:#fff;break-inside:avoid}' +
-      '.compare-result-person{display:grid;grid-template-columns:72px minmax(0,1fr);gap:13px;align-items:center}' +
-      '.compare-result-person-photo{display:block;width:72px;height:72px;object-fit:cover;border-radius:5px;background:#e9edf2}' +
-      '.compare-result-identity{min-width:0}.compare-result-name-line{display:flex;align-items:baseline;gap:8px}' +
-      '.compare-result-rank{font:20px Georgia,serif;color:#9b7a3b;flex:0 0 auto}.compare-result-name-line h3{margin:0;font:700 20px/1.2 Georgia,serif;overflow-wrap:anywhere}' +
-      '.compare-result-company{margin:4px 0;color:#65717e;font-size:12px;line-height:1.35}.compare-result-worth{display:block;color:#17202b;font:bold 17px Georgia,serif;margin-top:3px}' +
-      '.compare-result-identity small{display:block;color:#65717e;font-size:10px;margin-top:4px}.compare-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e3e7ec}' +
-      '.compare-result-metrics p,.compare-result-finance p{margin:0;min-width:0}.compare-result-metrics span,.compare-result-finance span{display:block;color:#65717e;font-size:10px}.compare-result-metrics strong,.compare-result-finance strong{display:block;overflow-wrap:anywhere;font-size:12px}' +
-      '.compare-result-finance,.compare-result-reference-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.compare-result-reference{margin-top:10px;padding-top:8px;border-top:1px solid #e3e7ec;font-size:11px}.compare-result-reference p{margin:6px 0;color:#536171;line-height:1.45}.compare-result-reference small{font-size:10px}.compare-result-unavailable,.compare-result-scope,.compare-result-sources{font-size:10px;color:#65717e;line-height:1.5}.compare-result-scope{margin:10px 0 0}.compare-result-sources a,.compare-result-reference a{color:#6d572f}' +
-      '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}' +
-      '.finance-input-table{min-width:440px;max-width:680px}.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
-      '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}' +
-      '.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
-      '.compare-pie-svg{width:180px;height:180px}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8092a5}.compare-pie-center{fill:#17202b;font-size:13px;text-anchor:middle}' +
-      '.compare-pie-legend{display:grid;gap:8px;font-size:12px}.compare-pie-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.compare-pie-dot.current{background:#b58b42}.compare-pie-dot.gap{background:#8092a5}' +
-      '.compare-money-stat{display:inline-block;border:1px solid #d7dee7;border-radius:8px;padding:12px;margin:5px;min-width:180px}.compare-money-stat strong{display:block}' +
-      '@media(max-width:700px){.compare-result-grid{grid-template-columns:1fr}.compare-result-card{padding:12px}.compare-result-person{grid-template-columns:60px minmax(0,1fr)}.compare-result-person-photo{width:60px;height:60px}.compare-result-name-line h3{font-size:18px}}' +
-      'footer{border-top:1px solid #d7dee7;padding-top:14px;color:#65717e;font-size:12px}</style>' +
-      '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
-      ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
-      escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
-      escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
-      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.incomeRateTitle) + '</h2>' +
-      (report.earningsRateTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
-      '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
-      '<h2>' + escapeHtml(copy.advancedProjection) + '</h2>' + (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
-      (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><p>' + escapeHtml(copy.projectionAssumptions) + '</p><footer>' +
-      escapeHtml(copy.disclaimer) + '</footer></body></html>';
+  function makeReportImage(report){
+    return new Promise((resolve,reject)=>{
+      try{
+        const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+        if(!ctx){reject(new Error("Canvas unavailable"));return;}
+        const W=1200,H=1020,M=48,I=W-2*M;
+        canvas.width=W;canvas.height=H;ctx.fillStyle="#0b1220";ctx.fillRect(0,0,W,H);
+        const panel=(x,y,w,h,fill="#121d2c",stroke="#34465d")=>{
+          ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,18);else ctx.rect(x,y,w,h);
+          ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke();
+        };
+        const text=(v,x,y,w,size=14,color="#dbe3ec",bold=false)=>{
+          ctx.font=(bold?"700 ":"")+size+"px Arial, 'Noto Sans Devanagari', sans-serif";ctx.fillStyle=color;
+          const words=String(v||"").replace(/\s+/g," ").trim().split(" ");let line="",row=0;
+          words.forEach(word=>{const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>w){ctx.fillText(line,x,y+row*size*1.4);row++;line=word;}else line=next;});
+          if(line)ctx.fillText(line,x,y+row*size*1.4);
+        };
+        panel(M,M,I,170,"#111d2c","#c7a35f");
+        ctx.font="700 24px Arial,sans-serif";ctx.fillStyle="#d8b878";ctx.fillText("RICHLIST",M+28,M+42);
+        ctx.font="700 34px Georgia,Arial,'Noto Sans Devanagari',sans-serif";text(copy.report,M+28,M+93,I-56,34,"#f3f5f9",true);
+        ctx.font="14px Arial,sans-serif";ctx.fillStyle="#9eacbd";ctx.fillText(copy.created+": "+report.created,M+28,M+140);
+        let y=M+190;panel(M,y,I,132,"#17263a","#c7a35f");
+        ctx.font="700 14px Arial,'Noto Sans Devanagari',sans-serif";ctx.fillStyle="#d8b878";ctx.fillText(copy.ownWorth,M+28,y+30);
+        ctx.font="700 30px Georgia,Arial,sans-serif";text(report.ownFormatted,M+28,y+76,I-56,30,"#ffffff",true);
+        const personal=[report.salaryProvided?copy.salary+": "+report.salaryFormatted:"",report.savingsProvided?copy.savings+": "+report.savingsFormatted:""].filter(Boolean).join(" · ");
+        if(personal){ctx.font="13px Arial,'Noto Sans Devanagari',sans-serif";ctx.fillStyle="#b7c3d1";ctx.fillText(personal,M+28,y+111);}
+        y+=150;panel(M,y,I,104,"#101a28");
+        ctx.font="700 13px Arial,'Noto Sans Devanagari',sans-serif";ctx.fillStyle="#d8b878";ctx.fillText(copy.inputs,M+28,y+28);
+        text(copy.annualReturn+": "+localeNumber(report.annualReturnPercent,1)+"% · "+copy.annualInflation+": "+localeNumber(report.annualInflationPercent,1)+"%",M+28,y+59,I-56,12);
+        const cardW=(I-18)/2,cardH=238,cardTop=y+122;
+        report.comparisons.forEach((item,index)=>{
+          const col=index%2,row=Math.floor(index/2),x=M+col*(cardW+18),cy=cardTop+row*(cardH+18);
+          panel(x,cy,cardW,cardH);
+          let top=cy+27;
+          if(item.rank!==null){ctx.font="700 12px Arial,sans-serif";ctx.fillStyle="#d8b878";ctx.fillText(item.rankScope+" #"+item.rank,x+22,top);top+=20;}
+          ctx.font="700 24px Georgia,Arial,'Noto Sans Devanagari',sans-serif";text(item.name,x+22,top,cardW-44,24,"#f3f6fa",true);
+          const company=item.companies&&item.companies.length?item.companies.join(", "):item.industry;
+          if(company){ctx.font="13px Arial,'Noto Sans Devanagari',sans-serif";ctx.fillStyle="#9eacbd";ctx.fillText(company,x+22,top+26);}
+          ctx.font="700 23px Georgia,Arial,sans-serif";text(item.formatted,x+22,top+62,cardW-44,23,"#d8b878",true);
+          ctx.font="12px Arial,'Noto Sans Devanagari',sans-serif";ctx.fillStyle="#9eacbd";
+          if(item.finance){ctx.fillText(copy.progress+": "+localeNumber(item.finance.progressPercent,1)+"%",x+22,top+99);ctx.fillText(copy.gap+": "+formatNetWorth(item.finance.gap,report.currency),x+22,top+119);}
+          else if(item.references&&item.references.length){const ref=item.references[0];text(ref.publisher+" · "+ref.listName,x+22,top+99,cardW-44,11,"#e3d1a8",true);text(ref.detailsText,x+22,top+118,cardW-44,10);text(ref.scope,x+22,top+136,cardW-44,10);}
+        });
+        const fy=H-M-86;panel(M,fy,I,86,"#101a28");
+        ctx.font="12px Arial,'Noto Sans Devanagari',sans-serif";text(copy.disclaimer,M+24,fy+29,I-48,11,"#9eacbd");
+        text("richlist.pages.dev",M+24,fy+62,I-48,10,"#718198");
+        canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG encoding failed")),"image/png");
+      }catch(error){reject(error);}
+    });
   }
+  function imageFilename(){return "richlist-comparison-report-"+new Date().toISOString().slice(0,10)+".png";}
+  async function imageBlob(){if(!latestReport)throw new Error("Report not ready");if(!latestReportImagePromise)latestReportImagePromise=makeReportImage(latestReport);return latestReportImagePromise;}
+  async function downloadReportImage(){if(!latestReport)return;try{const blob=await imageBlob(),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=imageFilename();document.body.append(a);a.click();a.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent=copy.imageDownloaded;}catch{status.textContent=copy.imageFailed;}}
+  async function shareReport(){if(!latestReport)return;try{const blob=await imageBlob(),file=new File([blob],imageFilename(),{type:"image/png"});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:copy.shareTitle,text:copy.shareText});status.textContent=copy.shareDone;return;}if(navigator.share){await navigator.share({title:copy.shareTitle,text:copy.shareText,url:window.location.href});status.textContent=copy.shareDone;return;}if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(window.location.href);status.textContent=copy.shareCopied;return;}status.textContent=copy.shareUnsupported;}catch(error){status.textContent=error&&error.name==="AbortError"?copy.shareCancelled:copy.shareFailed;}}
+
 
   function createSvgBarChart(rows, description) {
     const namespace = "http://www.w3.org/2000/svg";
@@ -1105,7 +1085,7 @@ import {
     const personalSavingsTime = personalTimeline && personalTimeline.savingsMonthsForGap !== null
       ? formatDuration(personalTimeline.savingsMonthsForGap)
       : copy.notAvailable;
-    const incomeRateTable = createIncomeRateTable(salaryAmount,currency);
+    const incomeRateTable = salaryAmount===null?null:createIncomeRateTable(salaryAmount,currency);
     const financeTable = createFinanceTable(
       comparisons,personal,currency,salaryAmount,savingsAmount,
       annualReturnPercent,annualInflationPercent,savingsRateFormatted,
@@ -1120,12 +1100,12 @@ import {
       savingsRateFormatted,
       annualReturnPercent,
       annualInflationPercent,
-      comparisons,
-      inputTableHtml: inputTable.outerHTML,
-      earningsRateTableHtml: incomeRateTable.outerHTML,
-      chartsHtml: chartContainer.outerHTML,
-      financeTableHtml: financeTable.outerHTML
+      currency,
+      salaryProvided:salaryAmount!==null,
+      savingsProvided:savingsAmount!==null,
+      comparisons
     };
+    latestReportImagePromise=null;
 
     output.replaceChildren();
     const heading = document.createElement("div");
@@ -1141,9 +1121,7 @@ import {
     inputsHeading.textContent=copy.inputs;
     output.append(inputsHeading,inputTable);
 
-    const incomeRateHeading=document.createElement("h2");
-    incomeRateHeading.textContent=copy.incomeRateTitle;
-    output.append(incomeRateHeading,incomeRateTable);
+    if(incomeRateTable){const incomeRateHeading=document.createElement("h2");incomeRateHeading.textContent=copy.incomeRateTitle;output.append(incomeRateHeading,incomeRateTable);}
 
     const profilesHeading=document.createElement("h2");
     profilesHeading.textContent=copy.profileResults;
@@ -1345,28 +1323,17 @@ import {
     notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
+    if(reportToolbar)reportToolbar.hidden=false;
     status.textContent = copy.generated;
-    downloadButton.disabled = false;
-    printButton.disabled = false;
+    imageButton.disabled=false;
+    shareButton.disabled=false;
+    printButton.disabled=false;
     if (typeof output.scrollIntoView === "function") {
       output.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  function downloadReport() {
-    if (!latestReport) return;
-    const blob = new Blob([createReportHtml(latestReport)], {
-      type: "text/html;charset=utf-8"
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "richlist-personal-report-card.html";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1200);
-  }
+
 
   async function init() {
     status.textContent = copy.loading;
@@ -1403,13 +1370,8 @@ import {
     }
   }
 
-  function refreshOptions() {
-    renderOptions();
-    latestReport = null;
-    output.classList.add("hidden");
-    downloadButton.disabled = true;
-    printButton.disabled = true;
-  }
+  function resetReport(){latestReport=null;latestReportImagePromise=null;output.classList.add("hidden");if(reportToolbar)reportToolbar.hidden=true;imageButton.disabled=true;shareButton.disabled=true;printButton.disabled=true;}
+  function refreshOptions(){renderOptions();resetReport();}
 
   configureCurrencyUnits();
   currencyInput.addEventListener("change", () => {
@@ -1422,22 +1384,13 @@ import {
   [scopeInput, genderInput, searchInput].forEach(control => {
     control.addEventListener(control.tagName === "INPUT" ? "input" : "change", refreshOptions);
   });
-  profilesInput.addEventListener("change", () => {
-    latestReport = null;
-    output.classList.add("hidden");
-    downloadButton.disabled = true;
-    printButton.disabled = true;
-  });
+  profilesInput.addEventListener("change",resetReport);
   [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
-    control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
-      latestReport=null;
-      output.classList.add("hidden");
-      downloadButton.disabled=true;
-      printButton.disabled=true;
-    });
+    control.addEventListener(control.tagName==="INPUT"?"input":"change",resetReport);
   });
   form.addEventListener("submit", buildReport);
-  downloadButton.addEventListener("click", downloadReport);
+  imageButton.addEventListener("click", downloadReportImage);
+  shareButton.addEventListener("click", shareReport);
   printButton.addEventListener("click", () => {
     if (latestReport) window.print();
   });
