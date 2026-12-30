@@ -11,8 +11,7 @@ const EN_LINKS = [
   ["/compare.html", "Compare"],
   ["/about.html", "About"],
   ["/membership.html", "Premium"],
-  ["/account.html", "Account"],
-  ["/hi/", "हिन्दी"]
+  ["/account.html", "Account"]
 ];
 
 const HI_LINKS = [
@@ -28,8 +27,7 @@ const HI_LINKS = [
   ["/hi/compare.html", "तुलना"],
   ["/about.html", "परिचय"],
   ["/membership.html", "Premium"],
-  ["/account.html", "खाता"],
-  ["/", "English"]
+  ["/account.html", "खाता"]
 ];
 
 const FOOTER_LINKS = [
@@ -66,6 +64,34 @@ function normalizePath(pathname) {
   return value.endsWith("/") ? value : value;
 }
 
+const ENGLISH_ONLY_ROUTES = new Set([
+  "/about.html", "/contact.html", "/account.html", "/admin.html",
+  "/membership.html", "/methodology.html", "/editorial-policy.html",
+  "/privacy.html", "/terms.html", "/refund-cancellation.html",
+  "/embed.html", "/profile.html", "/my-updates.html", "/premium.html"
+]);
+
+const BILINGUAL_CORE_ROUTES = new Set([
+  "/", "/today.html", "/countries.html", "/locations.html",
+  "/madhya-pradesh-districts.html", "/global-top-100.html",
+  "/india-top-100.html", "/madhya-pradesh-top-100.html",
+  "/bhopal-top-100.html", "/compare.html", "/technical-analysis.html"
+]);
+
+function languageSwitchHref(pathname, isHindi) {
+  const path = normalizePath(pathname);
+  if (isHindi) {
+    const englishPath = path.replace(/^\\/hi(?=\\/|$)/i, "");
+    return englishPath || "/";
+  }
+  if (path === "/") return "/hi/";
+  if (BILINGUAL_CORE_ROUTES.has(path)) return "/hi" + path;
+  if (/^\\/[a-z0-9-]+\\.html$/i.test(path) && !ENGLISH_ONLY_ROUTES.has(path)) {
+    return "/hi" + path;
+  }
+  return "/hi/";
+}
+
 function renderLinks(links, currentPath) {
   return links.map(([href, label]) => {
     const current = normalizePath(href) === normalizePath(currentPath);
@@ -79,13 +105,15 @@ export function buildSiteHeader(pathname = "/") {
   const currentPath = normalizePath(pathname);
   const brandHome = isHindi ? "/hi/" : "/";
   const menuLabel = isHindi ? "नेविगेशन खोलें" : "Open navigation";
+  const languageHref = languageSwitchHref(pathname, isHindi);
+  const languageLabel = isHindi ? "English" : "हिन्दी";
   return '<header class="site-header" data-site-shell="header">' +
     '<a class="brand" href="' + brandHome + '" aria-label="RICHLIST home">' +
     '<span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>' +
     '<button class="menu-toggle" type="button" data-site-shell-managed data-site-shell-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="' + menuLabel + '">☰</button>' +
     '<nav id="primary-nav" aria-label="' + (isHindi ? "मुख्य नेविगेशन" : "Primary navigation") + '">' +
     renderLinks(links, currentPath) +
-    "</nav></header>";
+    '<a href="' + languageHref + '">' + languageLabel + "</a></nav></header>";
 }
 
 export function buildSiteFooter(pathname = "/") {
