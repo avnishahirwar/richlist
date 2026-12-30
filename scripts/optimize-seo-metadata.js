@@ -315,8 +315,8 @@ function addWebPageSchema(html, title, description, canonical, language, image, 
       data.publisher = data.publisher || { "@type": "Organization", "name": "RICHLIST", "url": ORIGIN };
       data.primaryImageOfPage = { "@type": "ImageObject", "url": image };
       let opening = whole.slice(0, whole.indexOf(">") + 1);
-      if (!/\\bdata-seo-webpage=["']true["']/i.test(opening)) {
-        opening = opening.replace(/<script\\b/i, '<script data-seo-webpage="true"');
+      if (!/\bdata-seo-webpage=["']true["']/i.test(opening)) {
+        opening = opening.replace(/<script\b/i, '<script data-seo-webpage="true"');
       }
       updated = true;
       return opening + JSON.stringify(data) + "</script>";
@@ -458,8 +458,19 @@ for (const file of htmlFiles) {
   // Profile review dates are editorial freshness metadata; keep them separate
   // from the valuation date. Only add dateModified when the profile record
   // contains a real, validated YYYY-MM-DD review date.
-  const reviewedAt = person && /^\d{4}-\d{2}-\d{2}$/.test(String(person.reviewed_at || ""))
+  const profileReviewedAt = person && /^\d{4}-\d{2}-\d{2}$/.test(String(person.reviewed_at || ""))
     ? person.reviewed_at : null;
+  let pageModifiedAt = null;
+  const existingWebPageSchema = [...html.matchAll(/<script\b(?=[^>]*data-seo-webpage=["']true["'])[^>]*>([\s\S]*?)<\/script>/gi)][0];
+  if (existingWebPageSchema) {
+    try {
+      const existingSchema = JSON.parse(existingWebPageSchema[1]);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(String(existingSchema.dateModified || ""))) {
+        pageModifiedAt = existingSchema.dateModified;
+      }
+    } catch {}
+  }
+  const reviewedAt = profileReviewedAt || pageModifiedAt;
   if (reviewedAt) {
     const webpagePattern = /<script\b(?=[^>]*data-seo-webpage=["']true["'])[^>]*>([\s\S]*?)<\/script>/i;
     if (webpagePattern.test(html)) {

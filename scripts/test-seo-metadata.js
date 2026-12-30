@@ -195,12 +195,34 @@ assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must b
 assert.equal(sitemapImages.length, expectedImageCount,
   "Image sitemap must include all on-page images from indexable pages.");
 for (const url of sitemapUrls) assert.ok(canonicalSet.has(url), "Sitemap URL must match a clean canonical: " + url);
-const homeSitemapIndex = sitemap.indexOf("<loc>" + ORIGIN + "/</loc>");
-assert.ok(homeSitemapIndex >= 0, "Homepage must remain in the sitemap.");
-const homeSitemapStart = sitemap.lastIndexOf("<url>", homeSitemapIndex);
-const homeSitemapEnd = sitemap.indexOf("</url>", homeSitemapIndex);
-assert.doesNotMatch(sitemap.slice(homeSitemapStart, homeSitemapEnd), /<lastmod>/,
-  "Homepage must not receive a synthetic lastmod from the metadata build date.");
+for (const relative of ["index.html", "hi/index.html", "methodology.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  const schemaBlocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  const webpage = schemaBlocks
+    .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+    .find(schema => {
+      const types = Array.isArray(schema?.["@type"]) ? schema["@type"] : [schema?.["@type"]];
+      return schema && schema.url === metadata.pages[relative]?.canonical &&
+        types.some(type => ["WebPage", "AboutPage", "ContactPage", "CollectionPage"].includes(type));
+    });
+  assert.ok(webpage, relative + " must expose its WebPage schema.");
+  assert.match(String(webpage.dateModified || ""), /^\d{4}-\d{2}-\d{2}$/,
+    relative + " must carry an explicit, verified content-modified date.");
+  const canonical = metadata.pages[relative].canonical;
+  const loc = "<loc>" + canonical + "</loc>";
+  const index = sitemap.indexOf(loc);
+  assert.ok(index >= 0, relative + " must be present in the sitemap.");
+  const start = sitemap.lastIndexOf("<url>", index);
+  const end = sitemap.indexOf("</url>", index);
+  assert.ok(sitemap.slice(start, end).includes("<lastmod>" + webpage.dateModified + "</lastmod>"),
+    relative + " sitemap lastmod must match its verified WebPage dateModified.");
+}
+const aboutCanonical = metadata.pages["about.html"]?.canonical;
+const aboutIndex = sitemap.indexOf("<loc>" + aboutCanonical + "</loc>");
+const aboutStart = sitemap.lastIndexOf("<url>", aboutIndex);
+const aboutEnd = sitemap.indexOf("</url>", aboutIndex);
+assert.doesNotMatch(sitemap.slice(aboutStart, aboutEnd), /<lastmod>/,
+  "Pages without an editorial review date must not receive a synthetic lastmod.");
 for (const url of sitemapImages) assert.ok(fs.existsSync(fileForFirstPartyUrl(url)),
   "Image sitemap asset must exist: " + url);
 
