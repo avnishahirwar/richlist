@@ -664,8 +664,7 @@
     const snapshotDate = String(snapshot?.as_of_date || "");
     const validSnapshotDate = /^\d{4}-\d{2}-\d{2}$/.test(snapshotDate) && Number.isFinite(Date.parse(snapshotDate));
     const validSnapshotChange = !familyWealth && snapshot && snapshot.currency === "USD" &&
-      validSnapshotDate && snapshotDate === profile.as_of_date &&
-      /^https:\/\//i.test(snapshot.source_url || "") &&
+      validSnapshotDate && /^https:\/\//i.test(snapshot.source_url || "") &&
       snapshot.daily_change_usd_million !== null && snapshot.daily_change_usd_million !== undefined &&
       Number.isFinite(Number(snapshot.daily_change_usd_million));
     if (validSnapshotChange) {
@@ -673,14 +672,18 @@
         value: Number(snapshot.daily_change_usd_million),
         unit: "million",
         currency: "USD",
-        reference: "previous trading-day close"
+        reference: "previous trading-day close",
+        percent: snapshot.daily_change_percent !== null && snapshot.daily_change_percent !== undefined &&
+          Number.isFinite(Number(snapshot.daily_change_percent)) ? Number(snapshot.daily_change_percent) : null
       };
     }
     const panel = make("section","wealth-panel profile-detail-section");
     panel.id = "profile-wealth-history";
     const heading = make("div","wealth-panel-heading");
     heading.append(make("div","eyebrow",tr("wealthPerformance")),make("h2","detail-heading",tr("movement")));
-    const asOf = make("p","profile-meta","Latest valuation: "+(profile.as_of_date ? profileDateLabel(profile.as_of_date) : "Date unavailable")+(profile.as_of_time ? " · "+profile.as_of_time : ""));
+    const displayAsOf = snapshotDate || profile.as_of_date || "";
+    const displayTime = snapshot?.as_of_time_ist || snapshot?.as_of_time || profile.as_of_time || "";
+    const asOf = make("p","profile-meta","Latest valuation: "+(displayAsOf ? profileDateLabel(displayAsOf) : "Date unavailable")+(displayTime ? " · "+displayTime : ""));
     heading.append(asOf);
     panel.append(heading);
 
@@ -705,8 +708,12 @@
         ? (locale === "hi" ? "पिछले कारोबारी दिन के बंद मूल्य की तुलना में; कंपनी का शेयर रिटर्न नहीं।" : "vs previous trading-day close; not the company's share-price return.")
         : "vs "+profileDateLabel(changes.last.reference))
       : tr("awaiting");
-    addMetric(tr("lastChange"),changes.last ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) : "—",
-      dailyChangeNote,changes.last ? changes.last.value>=0 : null);
+    const dailyChangeLabel = changes.last
+      ? profileDelta(changes.last.value,changes.last.unit,changes.last.currency) +
+        (changes.last.percent === null || changes.last.percent === undefined ? "" :
+          " (" + (changes.last.percent > 0 ? "+" : "") + changes.last.percent.toFixed(2) + "%)")
+      : "—";
+    addMetric(tr("lastChange"),dailyChangeLabel,dailyChangeNote,changes.last ? changes.last.value>=0 : null);
     addMetric(tr("yearChange"),changes.yoy ? profileDelta(changes.yoy.value,changes.yoy.unit,changes.yoy.currency) : "—",
       changes.yoy ? "vs "+profileDateLabel(changes.yoy.reference) : "One-year history unavailable",
       changes.yoy ? changes.yoy.value>=0 : null);
