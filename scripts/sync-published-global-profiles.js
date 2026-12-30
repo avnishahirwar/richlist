@@ -237,11 +237,11 @@ function syncOneWorldPage(relativePath, people, hindi) {
 
   const statValues = [String(deduped.length), "100", deduped.length + "/100"];
   let statIndex = 0;
-  html = html.replace(/(<div class="ranking-stat"><strong>)([\\s\\S]*?)(<\\/strong>)/g,
+  html = html.replace(/(<div class="ranking-stat"><strong>)([\s\S]*?)(<\/strong>)/g,
     (full, open, oldValue, close) => statIndex < 3
       ? open + statValues[statIndex++] + close
       : full);
-  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\\s\\S]*?(<\\/span>)/,
+  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\s\S]*?(<\/span>)/,
     "$1" + deduped.length + (hindi ? " प्रोफ़ाइलें" : " profiles") + "$2");
   const orderedSlugs = deduped.map(slugFromRow);
   html = updateItemList(html, orderedSlugs, peopleBySlug, hindi);
