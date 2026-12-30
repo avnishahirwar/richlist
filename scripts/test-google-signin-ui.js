@@ -64,8 +64,13 @@ assert.match(membership, /data-personal-payment/);
 assert.match(membership, /prefill:[\s\S]*email: currentUser\.email,[\s\S]*name: currentUser\.name/,
   "Razorpay checkout must prefill the actual member's name and email.");
 assert.match(membershipPageCopy(), /Person-linked holdings evidence/);
-assert.doesNotMatch(membershipPageCopy(), /Company and ownership intelligence/,
-  "Premium capability framing must be person-first rather than company-first.");
+const membershipPage = membershipPageCopy();
+const benefitList = membershipPage.match(/<ul class="plan-benefits">([\\s\\S]*?)<\\/ul>/)?.[1] || "";
+assert.ok(benefitList, "Premium plan must retain a clearly defined capabilities list.");
+assert.doesNotMatch(benefitList, /Company and ownership intelligence/,
+  "Primary Premium capabilities must be framed around individuals rather than company products.");
+assert.match(membershipPage, /Supporting ownership research:[\\s\\S]*?18 source-linked company records/,
+  "Company and ownership intelligence may remain as supporting, source-linked evidence beneath individual research.");
 
 function membershipPageCopy() {
   return read("membership.html");
