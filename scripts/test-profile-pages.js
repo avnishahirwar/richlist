@@ -364,3 +364,29 @@ assert.ok(personalProfileScript.includes("profile.rank_india_personal_2026"), "P
 assert.ok(personalProfileScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Profile pages must use the personal MP rank.");
 assert.ok(personalProfileScript.includes("profile.rank_bhopal_personal_2026"), "Profile pages must use the personal Bhopal rank.");
 assert.ok(personalProfileScript.includes("not the company's share-price return"), "Profile wealth movement must be person-level, not a company share-price change.");
+
+const bloombergProfileSources = {
+  "gautam-adani": "https://www.bloomberg.com/billionaires/profiles/gautam-s-adani/",
+  "mukesh-ambani": "https://www.bloomberg.com/billionaires/profiles/mukesh-d-ambani/",
+  "lakshmi-mittal": "https://www.bloomberg.com/billionaires/profiles/lakshmi-n-mittal/",
+  "shiv-nadar": "https://www.bloomberg.com/billionaires/profiles/shiv-nadar/",
+  "savitri-jindal": "https://www.bloomberg.com/billionaires/profiles/savitri-d-jindal/",
+  "shapoor-mistry-family": "https://www.bloomberg.com/billionaires/profiles/shapoor-p-mistry/",
+  "sunil-bharti-mittal": "https://www.bloomberg.com/billionaires/profiles/sunil-b-mittal/",
+  "dilip-shanghvi": "https://www.bloomberg.com/billionaires/profiles/dilip-s-shanghvi/",
+  "kumar-mangalam-birla": "https://www.bloomberg.com/billionaires/profiles/kumar-m-birla/",
+  "uday-kotak": "https://www.bloomberg.com/billionaires/profiles/uday-s-kotak/",
+  "cyrus-poonawalla": "https://www.bloomberg.com/billionaires/profiles/cyrus-s-poonawalla/",
+  "nusli-wadia": "https://www.bloomberg.com/billionaires/profiles/nusli-n-wadia/",
+  "radhakishan-damani-family": "https://www.bloomberg.com/billionaires/profiles/radhakishan-damani/"
+};
+for (const [slug, url] of Object.entries(bloombergProfileSources)) {
+  const profile = data.find(person => person.slug === slug);
+  assert.ok(profile, "Bloomberg source mapping must target an existing profile: " + slug);
+  const source = (profile.sources || []).find(item => item.publisher === "Bloomberg" && item.url === url);
+  assert.ok(source, "Profile must link its verified Bloomberg external profile: " + slug);
+  assert.equal(source.accessed_date, "2026-12-30",
+    "Bloomberg source link must carry its actual access date: " + slug);
+  assert.match(source.title || "", /^Bloomberg Billionaires Index profile/,
+    "Bloomberg links must be labelled as external source references, not copied ranking fields: " + slug);
+}
