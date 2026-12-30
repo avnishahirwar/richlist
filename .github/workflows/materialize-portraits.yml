@@ -70,6 +70,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/billionaires.json assets/library/people '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
+          # Static generation also cache-versions tracked JS module imports.
+          # Stage all tracked generated changes before attempting a rebase.
+          git add -u
           if git diff --cached --quiet; then
             echo "No new portrait assets required." >> "$GITHUB_STEP_SUMMARY"
             exit 0
