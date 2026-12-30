@@ -416,7 +416,7 @@ const fourRankDirectoryCases = [
 ];
 const rankFieldForTest = {
   world: profile => profile.rank_global_2026,
-  india: profile => profile.rank_india_personal_2026,
+  india: profile => profile.rank_india_2026,
   "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
   bhopal: profile => profile.regional_rankings?.bhopal_2026
 };
@@ -438,7 +438,7 @@ for (const item of fourRankDirectoryCases) {
     for (const key of rankKeysForTest) {
       const cell = byKey.get(key);
       assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-      const rankValue = key === "india" ? person.rank_india_personal_2026 : rankFieldForTest[key](person);
+      const rankValue = key === "india" && item.scope === "india" ? person.rank_india_personal_2026 : rankFieldForTest[key](person);
       const numeric = Number(rankValue);
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
