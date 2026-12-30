@@ -1004,10 +1004,7 @@
               "facebook",
               "instagram",
               "google_knowledge_panel",
-              "official_website",
-              "linkedin",
-              "x",
-              "youtube"
+              "official_website"
             ],
             "description": "Public source register platforms; LinkedIn and X may be recorded as reported identity-matched accounts, never as platform-verified unless a badge is explicitly checked."
           },
