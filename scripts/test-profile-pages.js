@@ -19,7 +19,8 @@ assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.e
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
 assert.ok(profileLoader.includes("profile.global_realtime_snapshot"), "Profiles must render a separately dated Forbes real-time snapshot when available.");
-assert.ok(profileLoader.includes("Forbes Real-Time snapshot"), "The real-time snapshot source and time must be visible.");
+assert.ok(profileLoader.includes("Daily wealth snapshot"), "The RICHLIST daily wealth snapshot must be visible.");
+assert.ok(!profileLoader.includes("Other publisher estimates"), "RICHLIST must not reproduce another publisher\u0027s wealth-list cards.");
 assert.ok(profileLoader.includes("getUnconfirmedStatusPersonalAssets"),
   "Historical asset reports with unknown current status must be displayed separately, not mislabeled as current or former.");
 
