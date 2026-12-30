@@ -127,6 +127,65 @@ The queue status means no district-specific person-level wealth estimate was ind
 
 A candidate should not enter a district or statewide wealth rank until the research file can record: public identity and role; distinct business/location link; current source-dated personal or family wealth estimate and explicit wealth scope; independent corroboration; source URLs and publication dates; profile suitability and image licence/permission. If only leadership or an office/plant relationship is established, publish at most an unranked business-leader reference. If wealth is not independently attributable, display "Not publicly disclosed"; never infer wealth from revenue, campus size, announced project value, company valuation or lifestyle.
 
-## Next research sequence
+## Next research sequence after follow-up screening
 
-Prioritise the state-backed industrial corridors above, but investigate district by district and retain negative/insufficient findings. First test Jabalpur, Gwalior, Rewa–Maihar–Satna, Singrauli, Katni, Raisen–Mandideep, Sehore, Ujjain, Khargone–Nimar, Ratlam and Chhindwara. Do not add any of the 51 pending locations to the public rich-person ranking without passing the publication gate.
+The first follow-up pass has now screened Jabalpur, Gwalior, Ujjain, Raisen–Mandideep, Sagar, Sehore and Rewa. Continue with Singrauli, Katni, Khargone–Nimar, Ratlam, Chhindwara, Maihar, Satna, Balaghat and Betul. Revisit the names below only after company/ownership records and a current, attributable personal-wealth estimate are available. Do not add any pending district to a public rich-person ranking without passing the publication gate.
+
+## 2026-12-30 follow-up screening — seven district areas
+
+**Scope and decision:** This is a business-leader discovery pass, not a wealth-ranking update. Company and personal websites can establish what an organisation publicly claims about its leadership and operating locations, but do not independently prove shareholding, personal assets, residence or billionaire status. No candidate below has been assigned a net-worth figure. No public district page or billionaire ranking was changed in this round.
+
+### Jabalpur
+
+- **Saurabh Baderia — Baderia Group:** his personal website describes him as Chairman of Baderia Group, gives Jabalpur as his city/address and lists affiliated ventures including Metro Hospital and Baderia Healthcity. This is a self-published profile; obtain independent company/director and address records before publication.
+- **Suresh Kumar Parwani — Parwani Group:** the group's official About page identifies him as Founder and describes the group as a Jabalpur construction business with local projects. The page is company-published and does not establish personal wealth or ownership percentages.
+- **Ram Krishna Asawa — Superior Group:** the group's official mining page identifies him as Founder & Mentor and places mining rights in the Bhedaghat area and its processing unit at Chargawan, Jabalpur. This is the clearest direct operating-location lead from this district pass; it still does not establish personal net worth.
+
+Disposition: retain all three as unranked research leads only. Do not imply that the business-location link means the person resides in Jabalpur.
+
+### Gwalior
+
+- **Er. Dileep Sharma — Aadhar Group:** the group's chairman profile identifies him as Chairman & Managing Director and says the group is headquartered in Gwalior. The evidence is company-published; independent shareholding and current corporate filings remain to be checked.
+- **R.D. Gupta — Neoteric Properties:** the company's leadership page identifies him as Chairman and founder of Neoteric (originally Neoteric Constructions) and describes projects in Gwalior. This supports a business-development link, not an asset estimate.
+- **Ankur Maheshwary — Modern Group:** his personal website identifies him as Founder & Director and gives Gwalior as his city; Modern Group's website independently describes the group as headquartered in Gwalior since 1987. This is a comparatively well-supported leadership/location lead, but no personal wealth estimate was identified.
+- **Sunil Yadav — Gwalior Distilleries Pvt. Ltd.:** the company's official About page identifies him as Managing Director, says the business was founded by Late Govind Yadav in 1986, and gives a corporate-office address in City Centre, Gwalior. Treat this as a current executive/business association, not evidence of personal ownership of the whole company.
+
+Disposition: retain as unranked business-leader leads; obtain company registry/shareholding records and independent reporting before public profile creation.
+
+### Ujjain
+
+- **Anand Bangur — The Packaging People Group:** the company's official management page identifies him as Founder/Chairman; its contact page gives an Industrial Area, Maksi Road, Ujjain address. The Federation of Madhya Pradesh Chambers of Commerce and Industry's current Vice Presidents page also lists him for the Ujjain Zone. The group's company history describes manufacturing operations established in Ujjain. Do not carry forward historical group turnover figures as personal net worth.
+
+Disposition: strongest multi-source leadership-and-location lead in this round; still unranked, with no independently attributable current personal net-worth estimate.
+
+### Raisen district (Mandideep and Udaipura)
+
+- **Dr. Rajeev Agarwal — Ananya Package Pvt. Ltd.:** the company's leadership page identifies him as promoter, founding director, Chairman and Managing Director. The Association of All Industries, Mandideep lists him as Immediate Past President and Patron for its 2025–26 executive body and associates him with Ananya Package at New Industrial Area-II, Mandideep. The association identifies Mandideep as a township in Raisen district. This supports a business/industry association, not a claim of personal residence or wealth.
+- **Rajendra Singh Raghuvanshi — Shri Rewa Rice Mills Pvt. Ltd.:** the company's team page identifies him as Chairman and Managing Director; its contact page gives the company's plant/address as Village Chikhli, Post Kaniwara, Tehsil Udaipura, District Raisen. Despite the “Rewa” brand/company name, the published operating address is in Raisen, not Rewa district.
+
+Disposition: both are unranked business-leader leads for Raisen. Verify current company filings and ownership before any published profile.
+
+### Sagar
+
+- **Anirudha Pimpalipure — B.R. & Company:** FMPCCI's Vice Presidents page lists him with B.R. & Company, Sagar, as Vice President for the Sagar Zone. This establishes an industry-association reference only; the sources reviewed did not establish his ownership, executive role in the company or personal wealth.
+
+Disposition: keep as a weak lead for follow-up; do not publish as a company owner or wealthy person until primary company records are found.
+
+### Sehore
+
+The official Sehore District Trade and Industries page identifies District Trade and Industry Centre officers and their administrative coverage, but does not provide a verified private-promoter directory. The 2026 MPIDC export-plan reference to textile anchors and the wider industrial cluster is sector context, not evidence of an individual owner. No person-level candidate met the current publication threshold in this pass.
+
+### Rewa
+
+No person-level business leader in Rewa district met the evidence threshold in this pass. A useful false-positive correction: Shri Rewa Rice Mills' own contact page places its address in Udaipura, Raisen district; its brand name must not be used to create a Rewa-district association. Revisit Rewa after obtaining primary local company, ownership and address evidence.
+
+### Sources reviewed for this pass
+
+- Jabalpur: https://saurabhbaderia.com/ ; https://parwanigroup.com/about-us/ ; https://superiorgroupindia.com/mining/
+- Gwalior: https://www.aadhargroup.net/company-profile/Chairman_Managing_Director.aspx ; https://neotericproperties.in/leadership ; https://ankurmaheshwary.com/ ; https://moderngroup.in/ ; https://www.gwaliordistilleries.in/about-us
+- Ujjain: https://www.packingpeople.com/management-team ; https://packingpeople.com/contact ; https://www.fmpcci.org/about-us/vice-presidents
+- Raisen: https://ananyapackage.in/our-leadership ; https://www.mandideepindustries.com/executivemember.php ; https://www.mandideepindustries.com/ ; https://www.shrirewa.com/our-team ; https://www.shrirewa.com/home
+- Sagar: https://www.fmpcci.org/about-us/vice-presidents
+- Sehore: https://sehore.nic.in/en/trade-and-industries/
+
+**Publication gate remains unchanged:** none of these leads is a verified billionaire record. No wealth number, district residence, ownership percentage, or unlicensed portrait is to be inferred from these organisation pages.
