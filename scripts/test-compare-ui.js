@@ -301,6 +301,10 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"'),
     path + " must include Image and Share actions.");
   assert.ok(html.includes('class="report-toolbar" hidden'), path + " toolbar starts hidden.");
+  assert.ok(!html.includes('id="download-report-html"'), path + " must remove the HTML download button.");
+  assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"'),
+    path + " must include Image and Share buttons.");
+  assert.ok(html.includes('class="report-toolbar" hidden'), path + " toolbar must be hidden initially.");
   assert.ok(html.includes('id="comparison-profiles-count"'), path + " must show the published profile count.");
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
