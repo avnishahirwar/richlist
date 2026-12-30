@@ -1367,6 +1367,42 @@
     anchor.insertAdjacentElement("afterend", section);
   }
 
+  function renderEducation(profile) {
+    const host = byId("profile-education");
+    if (!host) return;
+    host.replaceChildren();
+    const hindi = locale === "hi";
+    host.append(make("h2", "detail-heading",
+      hindi ? "शिक्षा एवं संस्थान" : "Education & institutions"));
+    const education = Array.isArray(profile?.education) ? profile.education.filter(item =>
+      item && (item.qualification || item.degree || item.institution)
+    ) : [];
+    if (!education.length) {
+      host.append(make("p", "profile-meta",
+        hindi
+          ? "समीक्षित सार्वजनिक स्रोतों में शिक्षा का विवरण उपलब्ध नहीं है।"
+          : "Education details are not publicly confirmed in the sources reviewed."));
+      return;
+    }
+    const list = make("div", "detail-list");
+    education.forEach(item => {
+      const row = make("article", "detail-list-item");
+      row.append(make("strong", "", item.qualification || item.degree || (hindi ? "शिक्षा" : "Education")));
+      if (item.institution) row.append(make("p", "profile-meta", item.institution));
+      if (item.year) row.append(make("p", "profile-meta", String(item.year)));
+      const evidence = safeHttps(item.source_url);
+      if (evidence) {
+        const link = make("a", "text-link", hindi ? "स्रोत ↗" : "Evidence ↗");
+        link.href = evidence;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        row.append(link);
+      }
+      list.append(row);
+    });
+    host.append(list);
+  }
+
   function renderHistoricalTimeline(profile) {
     const host = byId("profile-achievements");
     if (!host) return;
@@ -1601,6 +1637,7 @@
     renderSecFilingMonitor(profile);
     renderCompareCta(profile);
     renderProfileBiodataHeading();
+    renderEducation(profile);
     renderHistoricalTimeline(profile);
     await renderMediaMentions(profile);
     renderInvestigationReportAccess(profile);
@@ -1719,20 +1756,6 @@
     addField(facts, "Source of wealth", profile.source_of_wealth);
 
     addList(
-      byId("profile-education"),
-      "Education & institutions",
-      profile.education,
-      item => {
-        const box = make("div", "education-item");
-        box.append(make("strong", "", item.qualification || item.degree || "Education"));
-        if (item.institution) box.append(make("p", "profile-meta", item.institution));
-        if (item.year) box.append(make("p", "profile-meta", item.year));
-        return box;
-      },
-      "Education and institute details are not publicly confirmed in the sources reviewed."
-    );
-
-    addList(
       byId("profile-family"),
       "Publicly disclosed adult family",
       profile.family_members,
@@ -1743,29 +1766,6 @@
         return box;
       },
       "No family relationship has been independently verified for publication."
-    );
-
-    addList(
-      byId("profile-achievements"),
-      "Achievements & milestones",
-      profile.achievements,
-      item => {
-        const box = make("div", "achievement-item");
-        box.append(make("strong", "", item.title || "Achievement"));
-        if (item.date) box.append(make("span", "profile-meta", " · " + item.date));
-        if (item.description) box.append(make("p", "profile-meta", item.description));
-
-        const evidence = safeHttps(item.source_url);
-        if (evidence) {
-          const link = make("a", "text-link", "Evidence ↗");
-          link.href = evidence;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer nofollow";
-          box.append(link);
-        }
-        return box;
-      },
-      "Achievements are being researched."
     );
 
     renderSources(byId("profile-sources"), profile.sources);
