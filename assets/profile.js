@@ -1586,9 +1586,9 @@
     );
     setText("profile-wealth-scope",
       hasRealtime
-        ? (locale === "hi"
+        ? (profile.wealth_scope || (locale === "hi"
           ? "Forbes का तृतीय-पक्ष संपत्ति अनुमान; audited personal balance sheet या liquid cash नहीं।"
-          : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash.")
+          : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash."))
         : profile.wealth_scope,
       "Estimate scope not confirmed");
     setText("profile-source-wealth", profile.source_of_wealth);
