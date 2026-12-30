@@ -1,7 +1,7 @@
 import {
   analyzeCsv,
   buildIndicatorCsv
-} from "./technical-analysis-core.js";
+} from "/assets/technical-analysis-core.js?v=1f99f865925c19f1";
 
 (() => {
   const hindi = document.documentElement.lang.toLowerCase().startsWith("hi");

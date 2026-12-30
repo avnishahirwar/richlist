@@ -371,7 +371,7 @@ function installNodeFormatter(rates, getTargetCurrency, getLocale) {
       if (parent && !originalTitles.has(parent)) originalTitles.set(parent, parent.getAttribute("title") || "");
       if (parent) {
         const dateNote = result.rateDate ? " on " + result.rateDate : "";
-        const note = "Display-only conversion from " + result.sourceCurrency + " to " +
+        const note = "Display-only conversion from "+ result.sourceCurrency +" to " +
           result.targetCurrency + " using Frankfurter reference rates" + dateNote +
           ". Original estimate and valuation date are unchanged.";
         const original = originalTitles.get(parent) || "";

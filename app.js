@@ -462,7 +462,7 @@
     if (apiResult.status === "fulfilled") {
       if (!localRecords) return apiResult.value;
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=3618399fc2d177ed");
         const ranked = mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
         return mergeProfileAssetsAndSocialFromLocal(ranked, localRecords);
       } catch {

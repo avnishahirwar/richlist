@@ -566,7 +566,7 @@
           ]);
           research = researchData;
           profilesBySlug = profileMap;
-          const module = await import("/assets/personal-wealth-terminal.js");
+          const module = await import("/assets/personal-wealth-terminal.js?v=dab63aa4114b6b4c");
           wealthTerminal = module;
           personalRecords = (research.dossiers || [])
             .map(dossier => wealthTerminal.buildPersonalWealthRecord(

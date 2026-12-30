@@ -116,7 +116,7 @@ function notifyNewItems(follow, freshIds) {
   const name = profileName(follow.slug);
   const summary = [freshNews ? "New news" : "", freshEvents ? "New event" : ""].filter(Boolean).join(" · ");
   const status = byId("my-updates-status");
-  if (status) status.textContent = summary + " from " + name + ". Your feed is up to date.";
+  if (status) status.textContent = summary + " from "+ name +". Your feed is up to date.";
 
   if (prefs.browserEnabled && "Notification" in window && Notification.permission === "granted") {
     const item = freshNews
@@ -179,7 +179,7 @@ function renderPreferences(follow, card) {
 
       if (key === "pushEnabled" && requested) {
         try {
-          const { ensurePushSubscription } = await import("/assets/push-client.js");
+          const { ensurePushSubscription } = await import("/assets/push-client.js?v=754ef86c953d8ba6");
           await ensurePushSubscription();
         } catch (error) {
           input.checked = false;
@@ -430,7 +430,7 @@ byId("disable-push-device")?.addEventListener("click", async event => {
   button.disabled = true;
   if (status) status.textContent = "Removing this browser's background push subscription…";
   try {
-    const { disablePushSubscription } = await import("/assets/push-client.js");
+    const { disablePushSubscription } = await import("/assets/push-client.js?v=754ef86c953d8ba6");
     const result = await disablePushSubscription();
     if (status) status.textContent = result.removed
       ? "Background push alerts have been removed from this device. Your followed profiles and alert preferences are unchanged."

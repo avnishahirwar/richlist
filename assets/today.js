@@ -1,4 +1,4 @@
-import { REGIONS, dateKeyInTimeZone, getDailyMovers, getRegionalLeader } from "./today-data.js";
+import { REGIONS, dateKeyInTimeZone, getDailyMovers, getRegionalLeader } from "/assets/today-data.js?v=8895fccc2f7f30be";
 
 const TIME_ZONE = "Asia/Kolkata";
 const HINDI = document.documentElement.lang.toLowerCase().startsWith("hi");

@@ -193,7 +193,7 @@ export function mountPersonUpdates({ slug, name, locale = "en" }) {
     input.addEventListener("change", async () => {
       if (key === "pushEnabled" && input.checked) {
         try {
-          const { ensurePushSubscription } = await import("/assets/push-client.js");
+          const { ensurePushSubscription } = await import("/assets/push-client.js?v=754ef86c953d8ba6");
           await ensurePushSubscription();
         } catch (error) {
           input.checked = false;

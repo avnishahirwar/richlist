@@ -909,7 +909,7 @@
         getUnconfirmedStatusPersonalAssets,
         isPropertyAsset,
         isReusableAssetImage
-      } = await import("/assets/personal-assets.js");
+      } = await import("/assets/personal-assets.js?v=2f8c2f6874149913");
       const nonCarAssets = profileAssets.filter(asset => asset && asset.asset_type !== "car");
       const verifiedAssets = getCurrentPersonalAssets(nonCarAssets);
       const reportedAssets = getReportedCurrentPersonalAssets(nonCarAssets);
@@ -1165,7 +1165,7 @@
         getArchivedPersonalAssets,
         getUnconfirmedStatusPersonalAssets,
         isReusableAssetImage
-      } = await import("/assets/personal-assets.js");
+      } = await import("/assets/personal-assets.js?v=2f8c2f6874149913");
       const cars = Array.isArray(profile.personal_assets)
         ? profile.personal_assets.filter(asset => asset && asset.asset_type === "car")
         : [];
@@ -1332,7 +1332,7 @@
 
     let mentions = [];
     try {
-      const { getPublicMediaMentions } = await import("/assets/media-mentions.js");
+      const { getPublicMediaMentions } = await import("/assets/media-mentions.js?v=ee0eb801de9a92d3");
       mentions = getPublicMediaMentions(profile);
     } catch {
       // The profile remains readable if the optional media-reference module is unavailable.
@@ -1492,7 +1492,7 @@
       }
     };
     try {
-      const { getPublicBirthPresentation } = await import("/assets/profile-enrichment.js");
+      const { getPublicBirthPresentation } = await import("/assets/profile-enrichment.js?v=5c1d8ab3cb79611d");
       publicBirth = getPublicBirthPresentation(profile);
     } catch {
       // Fail closed: no raw DOB/age is exposed without the verification helper.
@@ -1779,7 +1779,7 @@
     renderPublicReferenceSources(profile);
     setupShare(displayName);
     loadFollowState();
-    import("/assets/person-updates.js")
+    import("/assets/person-updates.js?v=f63fde08cb2cfd12")
       .then(({ mountPersonUpdates }) => mountPersonUpdates({
         slug,
         name: profile.name || displayName,
@@ -1811,19 +1811,19 @@
       if (!localRecords) return apiResult.value;
       let mergedRecords = apiResult.value;
       try {
-        const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js");
+        const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js?v=2f8c2f6874149913");
         mergedRecords = mergePersonalAssetsFromLocal(mergedRecords, localRecords);
       } catch {
         // The first-party profile data remains available if optional asset enrichment fails.
       }
       try {
-        const { mergeMissingProfileFieldsFromLocal } = await import("/assets/profile-enrichment.js");
+        const { mergeMissingProfileFieldsFromLocal } = await import("/assets/profile-enrichment.js?v=5c1d8ab3cb79611d");
         mergedRecords = mergeMissingProfileFieldsFromLocal(mergedRecords, localRecords);
       } catch {
         // Missing verified enrichment must not break the first-party profile API.
       }
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=3618399fc2d177ed");
         mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, localRecords);
       } catch {
         // Rank metadata is supplemental; a temporary module failure must not break profiles.
