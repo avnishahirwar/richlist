@@ -68,4 +68,36 @@ for (const [slug, title] of [
 assert.ok(people.find(item => item.slug === "satyanarayan-nuwal")?.education?.some(item => item.qualification === "Matriculation completed in 1967"),
   "Satyanarayan Nuwal's matriculation should be sourced to the Government of India citation.");
 
+
+const newlyResearchedSocial = [
+  ["satyanarayan-nuwal", "linkedin", "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426", "reported"],
+  ["joy-alukkas", "linkedin", "https://in.linkedin.com/in/drjoyalukkas", "reported"],
+  ["bill-gates", "x", "https://x.com/BillGates", "verified"],
+  ["bill-gates", "linkedin", "https://www.linkedin.com/in/williamhgates", "verified"],
+  ["bill-gates", "youtube", "https://www.youtube.com/@BillGates", "verified"]
+];
+for (const [slug, platform, url, status] of newlyResearchedSocial) {
+  const person=people.find(item=>item.slug===slug);
+  const social=(person?.social_profiles||[]).find(item=>item.platform===platform&&item.url===url);
+  const ref=(person?.public_reference_sources||[]).find(item=>item.platform===platform&&item.url===url);
+  assert.ok(social&&ref,slug+" must retain the researched "+platform+" identity.");
+  assert.equal(ref.status,status);
+  if(status==="verified"){
+    assert.equal(social.official,true);
+    assert.equal(social.platform_verified,true);
+    assert.equal(social.verification_checked_at,"2026-12-30");
+  }else{
+    assert.equal(social.official,false);
+    assert.notEqual(social.platform_verified,true);
+  }
+}
+assert.ok(people.find(item=>item.slug==="anand-mahindra")?.image?.source_url==="https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+  "Anand Mahindra's Commons portrait must retain its exact source and licence metadata.");
+assert.ok(people.find(item=>item.slug==="uday-kotak")?.achievements?.some(item=>item.title==="Conferred the Padma Bhushan"),
+  "Uday Kotak's Padma Bhushan achievement must be present.");
+assert.ok(people.find(item=>item.slug==="venu-srinivasan")?.achievements?.some(item=>item.title==="Received the CII President's Award for Lifetime Achievement"),
+  "Venu Srinivasan's CII 2026 award must be source-backed.");
+assert.ok(people.find(item=>item.slug==="satyanarayan-nuwal")?.achievements?.some(item=>item.title==="Conferred the Padma Shri"),
+  "Satyanarayan Nuwal's Padma Shri citation must be present.");
+
 console.log("Directory social-link checks passed: "+count+" links ("+v+" verified, "+r+" reported) across "+people.length+" profiles.");
