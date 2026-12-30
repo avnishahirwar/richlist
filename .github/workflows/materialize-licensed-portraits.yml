@@ -1,11 +1,16 @@
 name: Materialize licensed RICHLIST portraits
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/billionaires.json"
   workflow_dispatch:
     inputs:
       profile_slugs:
         description: "Comma-separated profile slugs that have a reviewed, licensed image source"
         required: true
+        default: "pnc-menon"
         type: string
 
 permissions:
@@ -30,7 +35,7 @@ jobs:
           sudo apt-get install -y imagemagick
       - name: Validate requested profile slugs
         env:
-          PORTRAIT_SLUGS: ${{ inputs.profile_slugs }}
+          PORTRAIT_SLUGS: ${{ github.event_name == 'workflow_dispatch' && inputs.profile_slugs || 'pnc-menon' }}
         run: |
           node --input-type=module <<'NODE'
           import fs from "node:fs";
@@ -49,7 +54,7 @@ jobs:
           NODE
       - name: Materialize reviewed portraits
         env:
-          PORTRAIT_SLUGS: ${{ inputs.profile_slugs }}
+          PORTRAIT_SLUGS: ${{ github.event_name == 'workflow_dispatch' && inputs.profile_slugs || 'pnc-menon' }}
         run: node scripts/materialize-portraits.js
       - name: Commit first-party portrait files and checksums
         run: |
