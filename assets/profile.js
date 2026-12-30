@@ -81,6 +81,52 @@
     container.append(row);
   }
 
+  function syncPublicBirthFacts(profile, publicBirth) {
+    const facts = byId("profile-facts");
+    if (!facts) return;
+    const familyGroup = profile.profile_type === "family_wealth_group";
+    const fallback = familyGroup
+      ? (locale === "hi" ? "परिवार/समूह प्रोफ़ाइल पर लागू नहीं" : "Not applicable to a family/group profile")
+      : (locale === "hi" ? "सत्यापित सार्वजनिक स्रोत उपलब्ध नहीं" : "Not publicly disclosed in verified sources");
+    const ageValue = !familyGroup && publicBirth.ageProfile && window.RICHLIST_AGE?.formatAge
+      ? window.RICHLIST_AGE.formatAge(publicBirth.ageProfile)
+      : "";
+
+    const findRow = labels => Array.from(facts.querySelectorAll(".detail-row")).find(row => {
+      const label = row.querySelector(".detail-label")?.textContent?.trim();
+      return labels.includes(label);
+    });
+
+    const upsert = (labels, label, value, defaultText, afterRow = null) => {
+      let row = findRow(labels);
+      if (!row) {
+        row = make("div", "detail-row");
+        row.append(make("div", "detail-label", label), make("div", "detail-value", ""));
+        if (afterRow && afterRow.parentNode === facts) afterRow.insertAdjacentElement("afterend", row);
+        else facts.append(row);
+      }
+      const labelNode = row.querySelector(".detail-label");
+      const valueNode = row.querySelector(".detail-value");
+      if (labelNode) labelNode.textContent = label;
+      if (valueNode) valueNode.textContent = value || defaultText;
+      return row;
+    };
+
+    const dobRow = upsert(
+      ["Date of birth", "जन्मतिथि"],
+      locale === "hi" ? "जन्मतिथि" : "Date of birth",
+      publicBirth.dateOfBirth,
+      fallback
+    );
+    upsert(
+      ["Age", "आयु"],
+      locale === "hi" ? "आयु" : "Age",
+      ageValue,
+      fallback,
+      dobRow
+    );
+  }
+
   function addList(container, label, items, format, fallback) {
     if (!container) return;
 
@@ -1251,7 +1297,26 @@
   }
 
   async function renderProfile(profile) {
+    let publicBirth = {
+      dateOfBirth: null,
+      ageProfile: {
+        ...profile,
+        date_of_birth: null,
+        date_of_birth_status: profile.date_of_birth_status === "conflicting" ? "conflicting" : "not_verified",
+        reported_age: null,
+        reported_age_as_of: null,
+        reported_age_source: null
+      }
+    };
+    try {
+      const { getPublicBirthPresentation } = await import("/assets/profile-enrichment.js");
+      publicBirth = getPublicBirthPresentation(profile);
+    } catch {
+      // Fail closed: no raw DOB/age is exposed without the verification helper.
+    }
+
     byId("profile-content").classList.remove("hidden");
+    syncPublicBirthFacts(profile, publicBirth);
     const isHindiProfile = locale === "hi";
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
     const displaySummary = isHindiProfile
@@ -1294,7 +1359,7 @@
       "description": displaySummary,
       ...(!isGroupProfile && displayPosition ? { "jobTitle": displayPosition } : {}),
       ...(!isGroupProfile && profile.organization ? { "worksFor": { "@type": "Organization", "name": profile.organization } } : {}),
-      ...(!isGroupProfile && profile.date_of_birth ? { "birthDate": profile.date_of_birth } : {}),
+      ...(publicBirth.dateOfBirth ? { "birthDate": publicBirth.dateOfBirth } : {}),
       ...(!isGroupProfile && profile.country ? { "nationality": { "@type": "Country", "name": profile.country } } : {}),
       ...(!isGroupProfile && profile.gender ? { "gender": profile.gender } : {}),
       ...(profile.image && safeHttps(profile.image.url) ? { "image": safeHttps(profile.image.url) } : {}),
@@ -1429,12 +1494,12 @@
     addField(facts, "Organization", profile.organization);
     addField(facts, "Gender", profile.gender, "Not publicly disclosed");
     const familyGroup = profile.profile_type === "family_wealth_group";
-    addField(facts, locale === "hi" ? "जन्मतिथि" : "Date of birth", profile.date_of_birth,
+    addField(facts, locale === "hi" ? "जन्मतिथि" : "Date of birth", publicBirth.dateOfBirth,
       familyGroup
         ? (locale === "hi" ? "परिवार/समूह प्रोफ़ाइल पर लागू नहीं" : "Not applicable to a family/group profile")
         : (locale === "hi" ? "सत्यापित सार्वजनिक स्रोत उपलब्ध नहीं" : "Not publicly disclosed in verified sources"));
-    const ageValue = !familyGroup && window.RICHLIST_AGE?.formatAge
-      ? window.RICHLIST_AGE.formatAge(profile)
+    const ageValue = !familyGroup && publicBirth.ageProfile && window.RICHLIST_AGE?.formatAge
+      ? window.RICHLIST_AGE.formatAge(publicBirth.ageProfile)
       : "";
     addField(facts, locale === "hi" ? "आयु" : "Age", ageValue,
       familyGroup
