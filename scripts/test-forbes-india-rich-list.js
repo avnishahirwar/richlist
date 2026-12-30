@@ -119,8 +119,19 @@ for (const entry of snapshot.entries) {
 const hindiItemListStart = hindiDirectory.indexOf('<script type="application/ld+json">') + '<script type="application/ld+json">'.length;
 const hindiItemListEnd = hindiDirectory.indexOf("</script>", hindiItemListStart);
 const hindiItemList = JSON.parse(hindiDirectory.slice(hindiItemListStart, hindiItemListEnd));
-assert.deepEqual(hindiItemList.itemListElement.map(item=>item.name), snapshot.entries.map(entry=>bySlug.get(entry.profile_slug).name_hi),
-  "Hindi ItemList structured data must use the localized person/family names.");
+const expectedHindiPersonalOrder = snapshot.entries
+  .map(entry => bySlug.get(entry.profile_slug))
+  .sort((left, right) => {
+    const leftRank = Number.isInteger(left?.rank_india_personal_2026) ? left.rank_india_personal_2026 : null;
+    const rightRank = Number.isInteger(right?.rank_india_personal_2026) ? right.rank_india_personal_2026 : null;
+    if (leftRank !== null && rightRank !== null) return leftRank - rightRank;
+    if (leftRank !== null) return -1;
+    if (rightRank !== null) return 1;
+    return left.rank_india_2026 - right.rank_india_2026;
+  })
+  .map(profile => profile.name_hi);
+assert.deepEqual(hindiItemList.itemListElement.map(item=>item.name), expectedHindiPersonalOrder,
+  "Hindi ItemList must use localized names in personal-rank order and retain unranked source entries.");
 
 console.log("Forbes India Rich List 2026 full-coverage checks passed.");
 console.log(JSON.stringify({ranks:snapshot.entries.length,publishedIndiaProfiles:ranked.length,bilingualPages:snapshot.entries.length*2},null,2));
