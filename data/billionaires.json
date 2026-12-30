@@ -960,7 +960,17 @@
     ],
     "rank_global_personal_2026": 2,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/jeffbezos/",
+        "evidence_url": "https://lexfridman.com/jeff-bezos/",
+        "reviewed_at": "2026-12-28",
+        "notes": "Lex Fridman's official episode page explicitly labels instagram.com/jeffbezos as 'Jeff's Instagram'. This is strong third-party attribution but not a first-party Amazon/Blue Origin link or platform identity verification, so the account remains reported rather than verified."
+      }
+    ]
   },
   {
     "slug": "mark-zuckerberg",
@@ -1400,7 +1410,25 @@
     ],
     "rank_global_personal_2026": 3,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/zuck",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/zuck/",
+        "evidence_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025534/meta-12312025x10kars.htm",
+        "reviewed_at": "2026-12-28",
+        "notes": "Meta's own SEC-filed annual report explicitly lists this profile as Mark Zuckerberg's personal disclosure channel."
+      }
+    ]
   },
   {
     "slug": "larry-page",
@@ -2303,14 +2331,6 @@
         "evidence_url": "https://in.linkedin.com/in/adanigautam",
         "reviewed_at": "2026-12-30",
         "notes": "Public LinkedIn search result identifies Gautam Adani, Adani Group, and the Chairman/Founder biography. The profile was matched against Adani Group's official leadership page. No LinkedIn verification badge was independently checked; account status is reported, not verified."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/gautam_adani",
-        "evidence_url": "https://x.com/gautam_adani",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public X profile @gautam_adani describes its owner as Chairman, Adani Group, lists adani.com and matches the person's public name. The profile's platform badge/status was not independently confirmed; account status is reported."
       }
     ],
     "personal_assets": [
@@ -2460,6 +2480,32 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/gautam.adani/",
+        "evidence_url": "https://qoruz.com/gautam.adani/instagram",
+        "reviewed_at": "2026-12-28",
+        "notes": "Qoruz lists @gautam.adani as an Instagram profile for Gautam Adani and provides the matching public biography. This is third-party account attribution; no direct Adani Group website link or platform verification was confirmed, so status remains reported."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "evidence_url": "https://in.linkedin.com/in/adanigautam",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result identifies Gautam Adani, Adani Group, and the Chairman/Founder biography. The profile was matched against Adani Group's official leadership page. No LinkedIn verification badge was independently checked; account status is reported, not verified."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/gautam_adani",
+        "evidence_url": "https://x.com/gautam_adani",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile @gautam_adani describes its owner as Chairman, Adani Group, lists adani.com and matches the person's public name. The profile's platform badge/status was not independently confirmed; account status is reported."
       }
     ]
   },
@@ -5620,14 +5666,6 @@
         "evidence_url": "https://www.nykaa.com/board-of-director-falguni-nayar",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
-        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public LinkedIn search result matches Falguni Nayar, Nykaa.com and IIM Ahmedabad. Nykaa's official leadership page independently confirms her identity and CEO/founder role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "media_mentions": [
@@ -5683,6 +5721,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Falguni Nayar, Nykaa.com and IIM Ahmedabad. Nykaa's official leadership page independently confirms her identity and CEO/founder role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ]
   },
@@ -6187,14 +6235,6 @@
         "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
         "reviewed_at": "2026-12-30",
         "notes": "Public LinkedIn search result matches Kiran Mazumdar-Shaw, Biocon Group, and her biotechnology leadership biography. An ISB institutional profile also lists this LinkedIn URL. No LinkedIn verification badge was independently checked; account status is reported."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/kiranshaw",
-        "evidence_url": "https://x.com/kiranshaw",
-        "reviewed_at": "2026-12-30",
-        "notes": "Biocon's own press note identifies the handle @kiranshaw and explicitly says to follow her on Twitter; X search results show the account bio as Executive Chairperson of Biocon Limited. The X platform verification badge was not independently inspected, so status remains reported rather than platform-verified."
       }
     ],
     "media_mentions": [
@@ -6239,6 +6279,24 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Kiran Mazumdar-Shaw, Biocon Group, and her biotechnology leadership biography. An ISB institutional profile also lists this LinkedIn URL. No LinkedIn verification badge was independently checked; account status is reported."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/kiranshaw",
+        "evidence_url": "https://x.com/kiranshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Biocon's own press note identifies the handle @kiranshaw and explicitly says to follow her on Twitter; X search results show the account bio as Executive Chairperson of Biocon Limited. The X platform verification badge was not independently inspected, so status remains reported rather than platform-verified."
       }
     ]
   },
@@ -6385,14 +6443,6 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
-        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public LinkedIn search result matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh. The company's official biography independently identifies Vinod K. Agarwal as Chairman and Managing Director. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "reported_age": 57,
@@ -6428,7 +6478,17 @@
       }
     ],
     "rank_madhya_pradesh_personal_2026": 1,
-    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh. The company's official biography independently identifies Vinod K. Agarwal as Chairman and Managing Director. No LinkedIn verification badge was independently checked; account status is reported."
+      }
+    ]
   },
   {
     "slug": "anurag-mundhra",
@@ -6714,14 +6774,6 @@
         "evidence_url": "https://shaktipumps.com/cmd/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company biography names Dinesh Patidar and confirms his company role."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
-        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
-        "reviewed_at": "2026-12-30",
-        "notes": "LinkedIn search result matches Dinesh Patidar, Shakti Pumps (India) Ltd., Indore and the Chairman & Whole-Time Director role. Shakti Pumps' official chairman page independently confirms that role and biography. No LinkedIn verification badge was independently checked; status remains reported."
       }
     ],
     "date_of_birth_status": "verified",
@@ -6755,7 +6807,17 @@
       }
     ],
     "rank_madhya_pradesh_personal_2026": 4,
-    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn search result matches Dinesh Patidar, Shakti Pumps (India) Ltd., Indore and the Chairman & Whole-Time Director role. Shakti Pumps' official chairman page independently confirms that role and biography. No LinkedIn verification badge was independently checked; status remains reported."
+      }
+    ]
   },
   {
     "slug": "sunil-chordia",
@@ -7200,14 +7262,6 @@
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
-        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public LinkedIn search result matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal, Madhya Pradesh. Dilip Buildcon's official leadership page independently confirms his company leadership role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "date_of_birth_status": "verified",
@@ -7233,7 +7287,17 @@
     "rank_madhya_pradesh_personal_2026": 3,
     "rank_bhopal_personal_2026": 1,
     "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
-    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
+    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "social_reference_sources": [
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal, Madhya Pradesh. Dilip Buildcon's official leadership page independently confirms his company leadership role. No LinkedIn verification badge was independently checked; account status is reported."
+      }
+    ]
   },
   {
     "slug": "devendra-jain",
@@ -8324,7 +8388,25 @@
     ],
     "rank_global_personal_2026": 6,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/michaeldell/",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "A Linktree page titled @michaeldell lists the Instagram account together with Michael Dell's official Dell website and other professional links. Linktree is a self-managed link hub but no platform badge was independently checked; status remains reported."
+      },
+      {
+        "platform": "facebook",
+        "status": "reported",
+        "url": "https://www.facebook.com/michaeldell",
+        "evidence_url": "https://linktr.ee/michaeldell",
+        "reviewed_at": "2026-12-28",
+        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
+      }
+    ]
   },
   {
     "slug": "larry-ellison",
@@ -10459,7 +10541,25 @@
     ],
     "rank_global_personal_2026": 12,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/BillGates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists Bill Gates on Facebook."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/thisisbillgates/",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
+        "reviewed_at": "2026-12-28",
+        "notes": "Gates Foundation's official verified-accounts directory lists @thisisbillgates on Instagram."
+      }
+    ]
   },
   {
     "slug": "changpeng-zhao",
@@ -11503,7 +11603,25 @@
     ],
     "rank_global_personal_2026": 15,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-29"
+    "global_personal_rank_as_of": "2026-12-29",
+    "social_reference_sources": [
+      {
+        "platform": "facebook",
+        "status": "verified",
+        "url": "https://www.facebook.com/mikebloomberg",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Facebook page."
+      },
+      {
+        "platform": "instagram",
+        "status": "verified",
+        "url": "https://www.instagram.com/mikebloomberg/",
+        "evidence_url": "https://www.youtube.com/@MikeBloomberg",
+        "reviewed_at": "2026-12-28",
+        "notes": "The verified Mike Bloomberg YouTube channel description directly links this Instagram account."
+      }
+    ]
   },
   {
     "slug": "hinduja-family",
@@ -12341,6 +12459,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/anilagarwal_vedanta/",
+        "evidence_url": "https://www.hindustantimes.com/trending/indian-billionaire-reveals-he-loves-working-with-gen-z-despite-having-very-little-in-common-101773812779942.html",
+        "reviewed_at": "2026-12-28",
+        "notes": "Two independent published reports identify this handle as Anil Agarwal's account and embed/link a post from it (Kalinga Voice, 23 February 2023; Hindustan Times, 18 March 2026). The account itself and platform verification badge were not independently inspected, so it remains reported rather than verified."
       }
     ]
   },
@@ -16203,14 +16331,6 @@
         "evidence_url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/udaykotak",
-        "evidence_url": "https://x.com/udaykotak",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public X search results show the @udaykotak profile and recent posts describing Uday Kotak as Founder & Director, Kotak Mahindra Bank. BOOM's fact-check records that Kotak used this verified X account to warn that an impersonating LinkedIn profile was fake; current platform verification badge was not independently inspected, so status remains reported."
       }
     ],
     "date_of_birth_source": {
@@ -16261,6 +16381,16 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/udaykotak",
+        "evidence_url": "https://x.com/udaykotak",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X search results show the @udaykotak profile and recent posts describing Uday Kotak as Founder & Director, Kotak Mahindra Bank. BOOM's fact-check records that Kotak used this verified X account to warn that an impersonating LinkedIn profile was fake; current platform verification badge was not independently inspected, so status remains reported."
       }
     ]
   },
@@ -18474,7 +18604,17 @@
     ],
     "rank_global_personal_2026": 25,
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
-    "global_personal_rank_as_of": "2026-12-27"
+    "global_personal_rank_as_of": "2026-12-27",
+    "social_reference_sources": [
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/aliko_dangotegcon/",
+        "evidence_url": "https://www.bellanaija.com/2018/07/aliko-dangote-joins-instagram/",
+        "reviewed_at": "2026-12-28",
+        "notes": "BellaNaija reported on 4 July 2018 that Aliko Dangote joined Instagram using @aliko_dangotegcon and reproduced an embedded post. This is a historical media attribution, not direct platform verification; current ownership/activity should be rechecked."
+      }
+    ]
   },
   {
     "slug": "masayoshi-son",
@@ -29615,14 +29755,6 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/anandmahindra",
-        "evidence_url": "https://x.com/anandmahindra",
-        "reviewed_at": "2026-12-30",
-        "notes": "Mahindra's official biography identifies Anand Mahindra as Chairman of Mahindra Group; X/Twitter's own blog historically identifies @anandmahindra as the account of Mahindra Group's Executive Chairman, and recent public posts use that account. The current platform verification badge was not independently inspected; status remains reported."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -29668,6 +29800,16 @@
         "url": "https://x.com/anandmahindra",
         "official": false,
         "evidence_url": "https://x.com/anandmahindra"
+      }
+    ],
+    "social_reference_sources": [
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/anandmahindra",
+        "evidence_url": "https://x.com/anandmahindra",
+        "reviewed_at": "2026-12-30",
+        "notes": "Mahindra's official biography identifies Anand Mahindra as Chairman of Mahindra Group; X/Twitter's own blog historically identifies @anandmahindra as the account of Mahindra Group's Executive Chairman, and recent public posts use that account. The current platform verification badge was not independently inspected; status remains reported."
       }
     ]
   },
