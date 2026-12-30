@@ -11,7 +11,7 @@ function listHtml(dir = "") {
   for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
     if (entry.isDirectory()) {
       if (!SKIP.has(entry.name)) files.push(...listHtml(path.join(dir, entry.name)));
-    } else if (entry.isFile() && /\\.html?$/i.test(entry.name)) {
+    } else if (entry.isFile() && /\.html?$/i.test(entry.name)) {
       files.push(path.join(dir, entry.name));
     }
   }
@@ -25,7 +25,7 @@ function countMatches(source, pattern) {
 function resolveInternalTarget(href) {
   const clean = String(href || "").split(/[?#]/, 1)[0];
   if (!clean.startsWith("/")) return null;
-  let relative = decodeURIComponent(clean).replace(/^\\/+/, "");
+  let relative = decodeURIComponent(clean).replace(/^\/+/, "");
   if (!relative || relative.endsWith("/")) relative += "index.html";
   return path.join(ROOT, relative);
 }
@@ -44,22 +44,22 @@ for (const file of pages) {
   const html = read(file);
   const prefix = relative + ": ";
 
-  assert.equal(countMatches(html, /<header\\b[^>]*data-site-shell=["']header["']/gi), 1,
+  assert.equal(countMatches(html, /<header\b[^>]*data-site-shell=["']header["']/gi), 1,
     prefix + "must contain exactly one shared header.");
-  assert.equal(countMatches(html, /<footer\\b[^>]*data-site-shell=["']footer["']/gi), 1,
+  assert.equal(countMatches(html, /<footer\b[^>]*data-site-shell=["']footer["']/gi), 1,
     prefix + "must contain exactly one shared footer.");
 
-  const header = html.match(/<header\\b[^>]*data-site-shell=["']header["'][\\s\\S]*?<\\/header>/i)?.[0] || "";
-  const footer = html.match(/<footer\\b[^>]*data-site-shell=["']footer["'][\\s\\S]*?<\\/footer>/i)?.[0] || "";
-  const nav = header.match(/<nav\\b[^>]*class=["'][^"']*site-primary-nav[^"']*["'][\\s\\S]*?<\\/nav>/i)?.[0] || "";
-  const headerLinks = [...nav.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)];
-  const footerLinks = [...footer.matchAll(/<a\\b[^>]*href=["']([^"']+)["'][^>]*>/gi)];
+  const header = html.match(/<header\b[^>]*data-site-shell=["']header["'][\s\S]*?<\/header>/i)?.[0] || "";
+  const footer = html.match(/<footer\b[^>]*data-site-shell=["']footer["'][\s\S]*?<\/footer>/i)?.[0] || "";
+  const nav = header.match(/<nav\b[^>]*class=["'][^"']*site-primary-nav[^"']*["'][\s\S]*?<\/nav>/i)?.[0] || "";
+  const headerLinks = [...nav.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)];
+  const footerLinks = [...footer.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>/gi)];
 
   assert.ok(nav.includes('id="primary-nav"'), prefix + "must expose the common primary navigation.");
   assert.ok(headerLinks.length >= expectedHeaderLinks, prefix + "must contain the complete navigation menu.");
   assert.ok(footerLinks.length >= expectedFooterLinks, prefix + "must contain the complete footer navigation.");
 
-  const toggle = header.match(/<button\\b[^>]*data-site-menu-toggle[^>]*>/i)?.[0] || "";
+  const toggle = header.match(/<button\b[^>]*data-site-menu-toggle[^>]*>/i)?.[0] || "";
   assert.ok(toggle.includes('aria-controls="primary-nav"') && toggle.includes('aria-expanded="false"'),
     prefix + "must have an accessible menu toggle connected to the navigation.");
 
@@ -70,9 +70,9 @@ for (const file of pages) {
       prefix + "navigation target must exist: " + href);
   }
 
-  assert.ok(/href=["'][^"']*styles\\.css(?:[?#][^"']*)?["']/i.test(html),
+  assert.ok(/href=["'][^"']*styles\.css(?:[?#][^"']*)?["']/i.test(html),
     prefix + "must load the shared design stylesheet.");
-  assert.equal(countMatches(html, /<script\\b[^>]*src=["'][^"']*site-shell\\.js(?:[?#][^"']*)?["'][^>]*defer[^>]*><\\/script>/gi), 1,
+  assert.equal(countMatches(html, /<script\b[^>]*src=["'][^"']*site-shell\.js(?:[?#][^"']*)?["'][^>]*defer[^>]*><\/script>/gi), 1,
     prefix + "must load the shared navigation controller exactly once.");
 }
 
