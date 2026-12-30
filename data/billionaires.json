@@ -8213,14 +8213,6 @@
         "url": "https://india.mom-gmr.org/en/media/detail/outlet/dainik-bhaskar/",
         "source_type": "independent_media_ownership_research",
         "accessed_date": "2026-12-28"
-      },
-      {
-        "title": "Hurun India Rich List 2026 — Madhya Pradesh regional wealth report",
-        "publisher": "The Sootr",
-        "url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
-        "published_date": "2026-09-24",
-        "accessed_date": "2026-12-30",
-        "source_type": "third_party_wealth_estimate"
       }
     ],
     "education": [
@@ -8287,19 +8279,6 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-23"
-      }
-    ],
-    "third_party_wealth_estimates": [
-      {
-        "publisher": "The Sootr",
-        "list_name": "Hurun India Rich List 2026 — Madhya Pradesh regional coverage",
-        "estimate_inr_crore": 1800,
-        "valuation_date": null,
-        "published_date": "2026-09-24",
-        "accessed_date": "2026-12-30",
-        "source_url": "https://thesootr.com/state/madhya-pradesh/hurun-india-rich-list-madhya-pradesh/articleshow/134703861.html",
-        "wealth_scope": "Attribution not independently established",
-        "note": "The Sootr lists Sudhir Kumar Agrawal at ₹1,800 crore. The report does not specify an individual-only versus family-linked allocation. Display as a third-party reference only; do not use as a personal target."
       }
     ]
   },
