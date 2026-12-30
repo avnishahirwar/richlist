@@ -9,8 +9,8 @@ const script=readFileSync("assets/locations.js","utf8"),css=readFileSync("assets
 assert.equal(data.states.length,28);
 assert.equal(data.states.filter(r=>r.person).length,28,"Each of India's 28 states has one person");
 assert.equal(data.states.filter(r=>r.status==="leader").length,10);
-assert.equal(data.states.filter(r=>r.status==="origin").length,3);
-assert.equal(data.states.filter(r=>r.status==="candidate").length,15);
+assert.equal(data.states.filter(r=>r.status==="origin").length,4);
+assert.equal(data.states.filter(r=>r.status==="candidate").length,14);
 assert.equal(data.states.filter(r=>r.status==="pending").length,0);
 assert.equal(data.districts.length,55);
 assert.equal(data.districts.filter(r=>r.person).length,55,"Each MP district has one person");
