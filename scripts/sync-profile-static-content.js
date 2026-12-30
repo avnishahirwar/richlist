@@ -262,21 +262,21 @@ function profileSlugFromHref(href) {
 function insertInlinePersonPortraits(html, profilesBySlug) {
   let added = 0;
   let placeholdersAdded = 0;
-  const updated = html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/gi, anchor => {
-    const opening = anchor.match(/^<a\\b[^>]*>/i)?.[0];
+  const updated = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+    const opening = anchor.match(/^<a\b[^>]*>/i)?.[0];
     if (!opening) return anchor;
-    const classValue = opening.match(/\\bclass=(["'])([^"']*)\\1/i)?.[2] || "";
+    const classValue = opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2] || "";
     // These components already render a licensed portrait or a labelled initials fallback.
-    if (/(?:^|\\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\\s|$)/i.test(classValue)) return anchor;
-    const href = opening.match(/\\bhref=(["'])(.*?)\\1/i)?.[2];
+    if (/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(classValue)) return anchor;
+    const href = opening.match(/\bhref=(["'])(.*?)\1/i)?.[2];
     const slug = profileSlugFromHref(href);
     const profile = slug ? profilesBySlug.get(slug) : null;
     if (!profile) return anchor;
 
     const portrait = getPortraitSource(profile);
-    const existingPhoto = anchor.match(/<img\\b[^>]*class=["'][^"']*\\brich-person-inline-photo\\b[^"']*["'][^>]*>/i);
-    const existingPlaceholder = anchor.match(/<span\\b[^>]*class=["'][^"']*\\brich-person-inline-placeholder\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/span>/i);
-    const hasOtherImage = /<img\\b/i.test(anchor) && !existingPhoto;
+    const existingPhoto = anchor.match(/<img\b[^>]*class=["'][^"']*\brich-person-inline-photo\b[^"']*["'][^>]*>/i);
+    const existingPlaceholder = anchor.match(/<span\b[^>]*class=["'][^"']*\brich-person-inline-placeholder\b[^"']*["'][^>]*>[\s\S]*?<\/span>/i);
+    const hasOtherImage = /<img\b/i.test(anchor) && !existingPhoto;
     if (hasOtherImage) return anchor;
 
     if (portrait) {
@@ -293,7 +293,7 @@ function insertInlinePersonPortraits(html, profilesBySlug) {
       return next;
     }
 
-    const initials = String(profile.name || "R").split(/\\s+/).slice(0, 2)
+    const initials = String(profile.name || "R").split(/\s+/).slice(0, 2)
       .map(part => part[0] || "").join("").toUpperCase();
     const placeholder = '<span class="rich-person-inline-placeholder" role="img" aria-label="' +
       escapeHtml(profile.name + " — portrait not yet available from a verified reusable source") +
