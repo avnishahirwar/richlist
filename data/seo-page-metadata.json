@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T11:12:03.733Z",
+  "generated_at": "2026-12-30T11:21:52.535Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -5269,19 +5269,19 @@
     },
     "hi/locations.html": {
       "language": "hi",
-      "title": "195 देश, भारत के राज्य और मध्य प्रदेश के जिले | RICHLIST",
-      "description": "RICHLIST की वैश्विक और भारत की भौगोलिक निर्देशिका: 195 देश, 28 राज्य, 8 केंद्रशासित प्रदेश और मध्य प्रदेश के 55 जिले।",
+      "title": "भारतीय राज्यों के अनुसार सबसे अमीर | RICHLIST",
+      "description": "RICHLIST पर भारत के 28 राज्यों और 8 केंद्रशासित प्रदेशों की राज्यवार धन-संपत्ति प्रोफाइल देखें। केवल स्रोत-समीक्षित प्रोफाइल प्रकाशित हैं; शोध-लंबित क्षेत्रों…",
       "canonical": "https://richlist.pages.dev/hi/locations",
       "robots": "index,follow",
-      "focus_keyword": "देश, राज्य और जिले के अनुसार RICHLIST",
+      "focus_keyword": "भारतीय राज्यों के अनुसार सबसे अमीर",
       "secondary_keywords": [
-        "देश, राज्य और जिले के अनुसार RICHLIST सूची",
+        "भारतीय राज्यों के अनुसार सबसे अमीर सूची",
         "धन-संपत्ति जानकारी",
         "RICHLIST हिन्दी"
       ],
       "meta_keywords": [
-        "देश, राज्य और जिले के अनुसार RICHLIST",
-        "देश, राज्य और जिले के अनुसार RICHLIST सूची",
+        "भारतीय राज्यों के अनुसार सबसे अमीर",
+        "भारतीय राज्यों के अनुसार सबसे अमीर सूची",
         "धन-संपत्ति जानकारी",
         "RICHLIST हिन्दी"
       ],
@@ -5452,6 +5452,28 @@
         "मधुकर पारेख एवं परिवार का कारोबार",
         "Pidilite Industries Limited",
         "उम्र और सार्वजनिक जानकारी"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/madhya-pradesh-districts.html": {
+      "language": "hi",
+      "title": "मध्य प्रदेश के जिलों के अनुसार सबसे अमीर | RICHLIST",
+      "description": "मध्य प्रदेश के सभी 55 जिलों की सूची देखें। भोपाल, इंदौर, धार और देवास में स्रोत-समीक्षित व्यवसायिक-स्थान प्रोफाइल उपलब्ध हैं; 51 जिले शोध-लंबित हैं। यह…",
+      "canonical": "https://richlist.pages.dev/hi/madhya-pradesh-districts",
+      "robots": "index,follow",
+      "focus_keyword": "मध्य प्रदेश के जिलों के अनुसार सबसे अमीर",
+      "secondary_keywords": [
+        "मध्य प्रदेश के जिलों के अनुसार सबसे अमीर सूची",
+        "धन-संपत्ति जानकारी",
+        "RICHLIST हिन्दी"
+      ],
+      "meta_keywords": [
+        "मध्य प्रदेश के जिलों के अनुसार सबसे अमीर",
+        "मध्य प्रदेश के जिलों के अनुसार सबसे अमीर सूची",
+        "धन-संपत्ति जानकारी",
+        "RICHLIST हिन्दी"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
@@ -9382,19 +9404,19 @@
     },
     "locations.html": {
       "language": "en",
-      "title": "RICHLIST Locations — 195 Countries, Indian States and MP Districts",
-      "description": "Explore RICHLIST's geographic coverage: a 195-country directory, all 28 Indian states, 8 union territories and all 55 Madhya Pradesh districts.",
+      "title": "Richest by Indian State | RICHLIST",
+      "description": "Explore RICHLIST's state-wise wealth-profile directory for India's 28 states and 8 union territories. Published regional profiles are source-reviewed;…",
       "canonical": "https://richlist.pages.dev/locations",
       "robots": "index,follow",
-      "focus_keyword": "Explore RICHLIST by Country, State and District",
+      "focus_keyword": "Richest by Indian State",
       "secondary_keywords": [
-        "Explore RICHLIST by Country, State and District RICHLIST",
+        "Richest by Indian State RICHLIST",
         "billionaire intelligence",
         "business research"
       ],
       "meta_keywords": [
-        "Explore RICHLIST by Country, State and District",
-        "Explore RICHLIST by Country, State and District RICHLIST",
+        "Richest by Indian State",
+        "Richest by Indian State RICHLIST",
         "billionaire intelligence",
         "business research"
       ],
@@ -9565,6 +9587,28 @@
         "Madhukar Parekh & family business profile",
         "Pidilite Industries Limited",
         "age and public information"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "madhya-pradesh-districts.html": {
+      "language": "en",
+      "title": "Richest by Madhya Pradesh Districts | RICHLIST",
+      "description": "Browse all 55 Madhya Pradesh districts and source-reviewed business-location profile references. Bhopal, Indore, Dhar and Dewas have linked pages; 51…",
+      "canonical": "https://richlist.pages.dev/madhya-pradesh-districts",
+      "robots": "index,follow",
+      "focus_keyword": "Richest by Madhya Pradesh Districts",
+      "secondary_keywords": [
+        "Richest by Madhya Pradesh Districts RICHLIST",
+        "billionaire intelligence",
+        "business research"
+      ],
+      "meta_keywords": [
+        "Richest by Madhya Pradesh Districts",
+        "Richest by Madhya Pradesh Districts RICHLIST",
+        "billionaire intelligence",
+        "business research"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
