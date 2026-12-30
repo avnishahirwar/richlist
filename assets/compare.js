@@ -173,7 +173,7 @@ import { filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, compar
   function createReportHtml(report) {
     const cards = report.comparisons.map(item => {
       const photo = item.image
-        ? '<img class="person-photo" src="' + escapeHtml(item.image.thumbnailUrl || item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">' +
+        ? '<img class="person-photo" src="' + escapeHtml(item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">' +
           '<p class="meta">' + escapeHtml([item.image.credit,item.image.license,item.image.transformationNote].filter(Boolean).join(" · ")) + '</p>'
         : "";
       const rankText = item.rank === null
@@ -441,7 +441,7 @@ import { filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, compar
       if (item.image && safeHttpsUrl(item.image.url)) {
         const portrait = document.createElement("img");
         portrait.className = "compare-result-person-photo";
-        portrait.src = item.image.thumbnailUrl || item.image.url;
+        portrait.src = item.image.thumbnailUrl||item.image.url;
         portrait.alt = item.image.alt || item.name + " portrait";
         portrait.loading = "lazy";
         portrait.decoding = "async";
