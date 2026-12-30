@@ -279,14 +279,14 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 41, "Age"],
-  ["madhya-pradesh-top-100.html", 12, "Age"],
-  ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 41, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
-  ["hi/bhopal-top-100.html", 6, "आयु"]
+  ["global-top-100.html", 41, "Age"],
+  ["india-top-100.html", 60, "Age"],
+  ["madhya-pradesh-top-100.html", 5, "Age"],
+  ["bhopal-top-100.html", 3, "Age"],
+  ["hi/global-top-100.html", 41, "आयु"],
+  ["hi/india-top-100.html", 60, "आयु"],
+  ["hi/madhya-pradesh-top-100.html", 5, "आयु"],
+  ["hi/bhopal-top-100.html", 3, "आयु"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
@@ -301,7 +301,7 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
   assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
   assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
-  const visibleCountText = path.startsWith("hi/") ? expectedRows + " प्रोफ़ाइलें" : expectedRows + " profiles";
+  const visibleCountText = path.startsWith("hi/") ? expectedRows + " व्यक्तिगत प्रोफ़ाइलें" : expectedRows + " individual profiles";
   assert.ok(html.includes('id="ranking-result-count">' + visibleCountText),
     path + " visible result count must match the static profile rows.");
   assert.ok(html.includes('value="undisclosed"'), path + " must provide an undisclosed-age filter.");
