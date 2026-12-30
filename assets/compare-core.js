@@ -169,6 +169,14 @@ export function publishedReferenceEstimates(profile) {
       individual,
       note: estimate.note || "",
       sourceUrl: estimate.source_url || null,
+      relatedSources: [
+        estimate.release_source_url
+          ? {title:"Official list release",url:estimate.release_source_url}
+          : null,
+        estimate.methodology_source_url
+          ? {title:"Estimate methodology",url:estimate.methodology_source_url}
+          : null
+      ].filter(Boolean),
       referenceType: "third_party"
     });
   });
