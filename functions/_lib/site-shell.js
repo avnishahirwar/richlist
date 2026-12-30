@@ -103,7 +103,7 @@ function renderLinks(links, currentPath) {
 }
 
 export function buildSiteHeader(pathname = "/") {
-  const isHindi = /^\/hi(?:\/|$)/i.test(pathname);
+  const isHindi = isHindiPath(pathname);
   const links = isHindi ? HI_LINKS : EN_LINKS;
   const currentPath = normalizePath(pathname);
   const brandHome = isHindi ? "/hi/" : "/";
