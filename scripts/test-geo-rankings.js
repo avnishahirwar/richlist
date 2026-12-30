@@ -540,7 +540,7 @@ assert.equal((bhopalHistoricalHi.match(/data-historical-year="2024"/g) || []).le
 for (const html of [mpHistoricalHtml, mpHistoricalHi, bhopalHistoricalHtml, bhopalHistoricalHi]) {
   assert.ok(html.includes(historicalRegional.source_url),
     "Historical regional wealth tables must expose their NDTV/Hurun evidence source.");
-  assert.ok(html.includes("not a current 2026") || html.includes("2026 की वर्तमान संपत्ति"),
+  assert.ok(html.includes("not current 2026") || html.includes("2026 की वर्तमान संपत्ति"),
     "Historical wealth tables must state that old estimates are not current 2026 valuations.");
 }
 console.log("Historical Madhya Pradesh/Bhopal 2024 source snapshot checks passed.");
