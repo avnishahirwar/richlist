@@ -681,6 +681,12 @@
     const overview = document.querySelector(".profile-overview");
     if (!overview || document.getElementById("profile-wealth-history")) return;
     const familyWealth = isFamilyWealthRecord(profile);
+    if (familyWealth) {
+      const personalValue = byId("profile-networth");
+      if (personalValue) personalValue.textContent = locale === "hi"
+        ? "एक व्यक्ति से संबद्ध नहीं"
+        : "Not attributable to one individual";
+    }
     const history = profileHistory(profile);
     const changes = profileChanges(history);
     const snapshot = profile.global_realtime_snapshot;
