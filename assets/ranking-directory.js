@@ -69,13 +69,13 @@
         if(!profile||!cell)return;
 
         if(hindi) {
-          const genderCell=row.querySelector("td:nth-child(4)");
+          const genderCell=row.querySelector("td:nth-child(7)");
           if(genderCell) genderCell.textContent=genderLabels[profile.gender]||undisclosed;
           const position=row.querySelector(".person-sub");
           if(position && profile.position_hi) position.textContent=profile.position_hi;
-          const industry=row.querySelector("td:nth-child(7)");
+          const industry=row.querySelector("td:nth-child(10)");
           if(industry && profile.industry_hi) industry.textContent=profile.industry_hi;
-          const location=row.querySelector("td:nth-child(6)");
+          const location=row.querySelector("td:nth-child(9)");
           if(location) {
             const city=cityLabels[profile.city]||profile.city;
             const state=stateLabels[profile.state]||profile.state;
