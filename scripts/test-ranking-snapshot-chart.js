@@ -41,7 +41,7 @@ assert.ok(india.every(row => {
   return profile && Number(profile.rank_india_personal_2026) === row.rank &&
     profile.profile_type !== "family_wealth_group" && profile.compare_eligible !== false;
 }), "India chart must exclude family/group estimates from individual ranking.");
-assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
+assert.ok(mp.length >= 5, "MP chart should show individually attributable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
 assert.ok(![...world, ...india, ...mp, ...bhopal].some(row => row.familyGroup),
   "Person-level wealth charts must exclude joint family fortunes rather than assigning them to one person.");
