@@ -17,6 +17,7 @@ assert.ok(profileLoader.includes("Biography & Biodata"), "Every profile must pre
 assert.ok(profileSchema.properties.historical_events, "Profile schema must define historical_events.");
 assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.enum.includes("car"), "Profile asset schema must support cars.");
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
+assert.ok(profileSchema.properties.social_reference_sources, "Profile schema must define the per-account social reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
 assert.ok(profileLoader.includes("profile.global_realtime_snapshot"), "Profiles must render a separately dated Forbes real-time snapshot when available.");
 assert.ok(profileLoader.includes("Forbes Real-Time snapshot"), "The real-time snapshot source and time must be visible.");
@@ -29,6 +30,8 @@ assert.ok(profileLoader.includes('addSocialProfiles(document.querySelector(".pro
   "Social profile icons must appear directly beneath each person's portrait.");
 assert.ok(profileLoader.includes("social_profiles: local.social_profiles"),
   "Reviewed local social account data must overlay stale API account data.");
+assert.ok(profileLoader.includes("social_reference_sources: local.social_reference_sources"),
+  "Per-account social evidence must overlay stale API social evidence.");
 const allowedSocialHosts = {
   linkedin: ["linkedin.com"],
   facebook: ["facebook.com"],
@@ -47,7 +50,7 @@ for (const profile of data.filter(person => person && person.status === "publish
     const allowedHosts = allowedSocialHosts[social.platform];
     assert.ok(!allowedHosts.length || allowedHosts.some(domain => host === domain || host.endsWith("." + domain)),
       "Social profile URL host does not match its declared platform: " + profile.slug + " / " + social.platform);
-    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform);
+    const source = (profile.social_reference_sources || []).find(item => item.platform === social.platform && item.url === social.url);
     assert.ok(source && source.url === social.url,
       "Every clickable social profile must match its reviewed public-source register: " + profile.slug + " / " + social.platform);
     assert.equal(source.status, social.official === true ? "verified" : "reported",
@@ -123,6 +126,9 @@ for (const profile of published) {
       assert.ok((profile.social_profiles || []).every(account => decodedProfileHtml.includes(account.url)),
         localePath + " must expose every researched social profile URL in static HTML.");
     }
+    assert.ok((profile.social_reference_sources || []).filter(source => source.url)
+      .every(source => decodedProfileHtml.includes(source.url)),
+      localePath + " must expose each per-account social reference in static HTML.");
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
     const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
