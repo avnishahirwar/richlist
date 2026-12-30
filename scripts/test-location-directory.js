@@ -17,13 +17,15 @@ for(const [label,html] of [["English",en],["Hindi",hi]]) {
  const ids=[...html.matchAll(/data-slug="([^"]+)"/g)].map(x=>x[1]);
  assert.equal(new Set(ids).size,91,label+" regional slugs must be unique");
 }
-for(const d of ["Bhopal","Indore","Dhar","Maihar","Mauganj","Pandhurna"]) assert.ok(en.includes('data-slug="'+d.toLowerCase()+'"'),"Missing MP district "+d);
+for(const d of ["Bhopal","Indore","Dhar","Dewas","Maihar","Mauganj","Pandhurna"]) assert.ok(en.includes('data-slug="'+d.toLowerCase()+'"'),"Missing MP district "+d);
 assert.match(en,/id="geo-bhopal"[\s\S]*?href="\.\/bhopal-top-100\.html"/);
 assert.match(en,/id="geo-indore"[\s\S]*?href="\.\/indore-rich-person-profiles\.html"/);
 assert.match(en,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
-assert.equal((en.match(/data-type="district" data-status="available"/g)||[]).length,3,"Only Bhopal, Indore and Dhar currently have sourced district profile pages");
-assert.equal((en.match(/data-type="district" data-status="pending"/g)||[]).length,52,"Other MP districts must remain pending");
+assert.equal((en.match(/data-type="district" data-status="available"/g)||[]).length,4,"Only Bhopal, Indore, Dhar and Dewas currently have sourced district profile pages");
+assert.equal((en.match(/data-type="district" data-status="pending"/g)||[]).length,51,"Other MP districts must remain pending");
 assert.match(hi,/id="geo-indore"[\s\S]*?href="\.\/indore-rich-person-profiles\.html"/);
+assert.match(en,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
+assert.match(hi,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
 assert.match(hi,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
 assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/locations<\/loc>/);
 assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/locations<\/loc>/);
