@@ -22897,6 +22897,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Yusuff Ali — honorary academic awards documented by LuLu Group",
+        "publisher": "LuLu Group / Yusuff Ali official website",
+        "url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -22984,6 +22990,20 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Doctor of Letters (D.Litt.), honorary degree",
+        "institution": "Aligarh Muslim University",
+        "year": "2014",
+        "source_url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony"
+      },
+      {
+        "qualification": "Honorary doctorate",
+        "institution": "Middlesex University",
+        "year": "2018",
+        "source_url": "https://www.luluretail.com/media/news/lulu-group-chairman-and-managing-director-yusuff-ali-ma-receives-honorary-doctorate-from-sheikh-nahyan-bin-mubarak-al-nahyan-at-middlesex-university"
       }
     ]
   },
@@ -23180,6 +23200,19 @@
             "accessed_date": "2026-12-30"
           }
         ]
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Formal education not completed; joined the family business before completing college",
+        "institution": "Not stated",
+        "source_url": "https://www.joyalukkas.in/about-us-board-members"
+      },
+      {
+        "qualification": "Doctor of Literature (D.Litt.), honorary degree",
+        "institution": "Chitkara University",
+        "year": "2025",
+        "source_url": "https://www.prnewswire.com/in/news-releases/chitkara-university-confers-honorary-doctorate-on-joy-alukkas-for-entrepreneurial-excellence-302416935.html"
       }
     ]
   },
@@ -24018,7 +24051,14 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Matriculation completed",
+        "institution": "Institution not named in the Government of India Padma Awards citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Solar Industries India, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.15 billion",
@@ -24041,6 +24081,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Padma Shri 2026 citation — Satyanarayan Nuwal biography",
+        "publisher": "Government of India, Padma Awards",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -24149,7 +24195,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Commerce (B.Com.)",
+        "institution": "Chinai College of Commerce, Mumbai",
+        "source_url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Rare Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.1 billion",
@@ -24172,6 +24224,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Rekha Jhunjhunwala — company director appointment filing and education disclosure",
+        "publisher": "Rare Equity Private Limited",
+        "url": "https://img1.wsimg.com/blobby/go/d6212c86-5edc-4a11-a381-6e86eea18cb5/downloads/Appointment%20of%20Mrs%20Rekha.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28569,7 +28627,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (B.Sc.)",
+        "institution": "Institution not stated in the company's director qualification disclosure",
+        "source_url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Uno Minda, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.3 billion",
@@ -28592,6 +28656,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Nirmal Kumar Minda — AGM notice and director qualification disclosure",
+        "publisher": "UNO Minda Limited",
+        "url": "https://www.unominda.com/uploads/investor/shareholders/2023-2024/uno-minda-agm-notice-2023.pdf",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29648,7 +29718,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Completed education; the cited institutional profile does not specify the degree title",
+        "institution": "St. Xavier's College, Kolkata",
+        "source_url": "https://sxuk.edu.in/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with RP-Sanjiv Goenka Group, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.7 billion",
@@ -29671,6 +29747,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Sanjiv Goenka — institutional biography",
+        "publisher": "St. Xavier's University, Kolkata",
+        "url": "https://sxuk.edu.in/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -30703,7 +30785,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree in Pharmacy",
+        "institution": "University of Mumbai",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Leonard N. Stern School of Business, New York University",
+        "source_url": "https://glenmarkpharma.com/board-of-directors/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Glenmark Pharmaceuticals, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.3 billion",
@@ -30726,6 +30819,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Glenn Saldanha — official board biography and education",
+        "publisher": "Glenmark Pharmaceuticals",
+        "url": "https://glenmarkpharma.com/board-of-directors/",
         "accessed_date": "2026-12-30"
       }
     ],
