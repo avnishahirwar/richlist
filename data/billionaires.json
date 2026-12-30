@@ -22833,11 +22833,11 @@
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No identity-matched public source was verified during this research pass."
+        "status": "reported",
+        "url": "https://www.instagram.com/sanjeevagrawal04/",
+        "evidence_url": "https://www.youtube.com/watch?v=ruvaVhxD6fs",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official SAGE TV video description says 'Follow @sanjeevagrawal04'; this cross-reference supports the account attribution, but Instagram verification was not independently checked."
       },
       {
         "platform": "google_knowledge_panel",
@@ -22862,14 +22862,6 @@
         "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
         "reviewed_at": "2026-12-30",
         "notes": "LinkedIn profile search result matches Sanjeev Agrawal, The SAGE Group and Bhopal; no platform verification badge independently confirmed."
-      },
-      {
-        "platform": "instagram",
-        "status": "reported",
-        "url": "https://www.instagram.com/sanjeevagrawal04/",
-        "evidence_url": "https://www.youtube.com/watch?v=ruvaVhxD6fs",
-        "reviewed_at": "2026-12-30",
-        "notes": "Official SAGE TV video description says 'Follow @sanjeevagrawal04'; this cross-reference supports the account attribution, but Instagram verification was not independently checked."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -23102,19 +23094,19 @@
       },
       {
         "platform": "facebook",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No identity-matched public source was verified during this research pass."
+        "status": "reported",
+        "url": "https://www.facebook.com/pkarambelkar",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
       },
       {
         "platform": "instagram",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "No identity-matched public source was verified during this research pass."
+        "status": "reported",
+        "url": "https://www.instagram.com/karambelkarpradeep/",
+        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
       },
       {
         "platform": "google_knowledge_panel",
@@ -23139,22 +23131,6 @@
         "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
         "reviewed_at": "2026-12-30",
         "notes": "LinkedIn profile search result and Pradeep's own professional website match the same Bhopal-based startup and business ecosystem leader; no platform verification badge independently confirmed."
-      },
-      {
-        "platform": "instagram",
-        "status": "reported",
-        "url": "https://www.instagram.com/karambelkarpradeep/",
-        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
-        "reviewed_at": "2026-12-30",
-        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
-      },
-      {
-        "platform": "facebook",
-        "status": "reported",
-        "url": "https://www.facebook.com/pkarambelkar",
-        "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
-        "reviewed_at": "2026-12-30",
-        "notes": "Pradeep Karambelkar's own professional website publicly links this social account/channel; the platform verification badge was not independently checked, so it is shown as a reported link."
       },
       {
         "platform": "youtube",
