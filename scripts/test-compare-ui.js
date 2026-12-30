@@ -41,6 +41,9 @@ assert.equal(timeline.savingsMonthsForGap,37.5);
 assert.equal(timeline.requiredMonthlySavings.oneYear,6.25);
 assert.equal(timeline.requiredMonthlySavings.fiveYears,1.25);
 assert.equal(timeline.requiredMonthlySavings.tenYears,0.625);
+const personalTimeline = financialTimeline({target:2,current:0,monthlySalary:0.2,monthlySavings:0.1});
+assert.equal(personalTimeline.grossMonthsFromZero,10);
+assert.equal(personalTimeline.savingsMonthsForGap,20);
 const salaryOnlyTimeline = financialTimeline({target:100,current:25,monthlySalary:5,monthlySavings:null});
 assert.equal(salaryOnlyTimeline.grossMonthsForGap,15);
 assert.equal(salaryOnlyTimeline.savingsMonthsForGap,null);
@@ -208,7 +211,8 @@ assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includ
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
-assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent)") &&
+assert.ok(ui.includes("const financeTable = createFinanceTable(") &&
+  ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
   ui.includes("report.financeTableHtml"),
   "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
 assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
