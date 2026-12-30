@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/styles.css?v=9d3950d22effffe0">
 <meta property="og:title" content="निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST"><meta property="og:description" content="अपनी संपत्ति की तुलना प्रकाशित अनुमान से करें। सैलरी, बचत, Compound Growth, महँगाई-समायोजित लक्ष्य और डाउनलोड रिपोर्ट की गणना करें।"><meta property="og:type" content="website">
 <meta name="keywords" content="संपत्ति तुलना रिपोर्ट, नेट वर्थ तुलना, अरबपतियों से संपत्ति की तुलना, व्यक्तिगत संपत्ति रिपोर्ट"><meta property="og:site_name" content="RICHLIST"><meta property="og:locale" content="hi_IN"><meta property="og:url" content="https://richlist.pages.dev/hi/compare"><meta property="og:image" content="https://richlist.pages.dev/assets/seo/richlist-social-card.png"><meta property="og:image:alt" content="RICHLIST — Global Billionaire Intelligence"><meta property="og:image:type" content="image/png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST"><meta name="twitter:description" content="अपनी संपत्ति की तुलना प्रकाशित अनुमान से करें। सैलरी, बचत, Compound Growth, महँगाई-समायोजित लक्ष्य और डाउनलोड रिपोर्ट की गणना करें।"><meta name="twitter:image" content="https://richlist.pages.dev/assets/seo/richlist-social-card.png"><meta name="twitter:image:alt" content="RICHLIST — Global Billionaire Intelligence"><meta name="author" content="RICHLIST Editorial"><link rel="icon" href="https://richlist.pages.dev/assets/favicon.svg"><script type="application/ld+json" data-seo-webpage="true">{"@context":"https://schema.org","@type":"WebPage","name":"निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST","description":"अपनी संपत्ति की तुलना प्रकाशित अनुमान से करें। सैलरी, बचत, Compound Growth, महँगाई-समायोजित लक्ष्य और डाउनलोड रिपोर्ट की गणना करें।","url":"https://richlist.pages.dev/hi/compare","inLanguage":"hi","isPartOf":{"@type":"WebSite","name":"RICHLIST","url":"https://richlist.pages.dev"},"publisher":{"@type":"Organization","name":"RICHLIST","url":"https://richlist.pages.dev"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://richlist.pages.dev/assets/seo/richlist-social-card.png"}}</script></head>
-<body data-locale="hi">
+<body class="comparison-page" data-locale="hi">
 <header class="site-header">
 <a class="brand" href="../"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>
 <button class="menu-toggle" aria-expanded="false" aria-controls="compare-nav" aria-label="Open navigation">☰</button>
@@ -18,7 +18,7 @@
 <main class="directory-section ranking-page">
 <div class="ranking-hero">
 <div class="eyebrow">RICHLIST · निःशुल्क तुलना</div>
-<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी संपत्ति लाख या करोड़ में दर्ज करें, मासिक सैलरी और बचत जोड़ें, फिर अधिकतम चार लोगों से तुलना करें। रिपोर्ट में सैलरी/बचत का समय, Compound Growth, महँगाई के बाद लक्ष्य, ज़रूरी मासिक बचत और चार्ट देखें। रिटर्न/महँगाई खाली छोड़ने पर 0% माना जाएगा। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
+<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी संपत्ति लाख या करोड़ में दर्ज करें, मासिक सैलरी और बचत जोड़ें, फिर अधिकतम चार लोगों से तुलना करें। रिपोर्ट में सैलरी/बचत का समय, Compound Growth, महँगाई के बाद लक्ष्य, ज़रूरी मासिक बचत और चार्ट देखें। हाई-रेज़ोल्यूशन PNG रिपोर्ट डाउनलोड करें या समर्थित डिवाइस से सीधे शेयर करें। रिटर्न/महँगाई खाली छोड़ने पर 0% माना जाएगा। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
 </div>
 <div class="ranking-layout">
 <div class="ranking-main">
@@ -61,14 +61,12 @@
 </form>
 <p id="comparison-status" class="membership-message" role="status">लोड हो रहा है…</p>
 <section id="comparison-output" class="compare-result hidden" aria-live="polite"></section>
-<div class="report-toolbar">
-<button id="download-report-html" class="button button-outline" type="button" disabled>HTML रिपोर्ट डाउनलोड करें</button>
+<div class="report-toolbar" aria-label="रिपोर्ट विकल्प">
+<button id="download-report-image" class="button button-outline" type="button" disabled>PNG इमेज डाउनलोड करें</button>
+<button id="share-report" class="button button-outline" type="button" disabled>रिपोर्ट शेयर करें</button>
 <button id="print-report-pdf" class="button button-outline" type="button" disabled>PDF के रूप में प्रिंट / सेव करें</button>
 </div>
 <p class="report-disclaimer">आपकी संपत्ति की राशि केवल आपके ब्राउज़र में गणना के लिए रहती है। तुलना प्रकाशित अनुमान, अलग-अलग तारीखों और स्रोतों पर आधारित है।</p>
-<section class="technical-locked"><div class="eyebrow">PREMIUM FEATURE</div><h2>टेक्निकल एनालिसिस</h2><p class="profile-meta">टेक्निकल एनालिसिस Premium सदस्यों के लिए अलग से उपलब्ध होगा।</p><a class="button button-outline" href="../membership.html">Premium जानकारी</a></section>
-</div>
-<aside class="ad-slot" aria-label="Advertisement"><span>Advertisements</span><p>विज्ञापन स्थान — तुलना डेटा के बगल में</p></aside>
 </div>
 </main>
 <footer class="site-footer"><a href="../">RICHLIST home</a><div class="footer-links"><a href="../methodology.html">Methodology</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
