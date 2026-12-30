@@ -495,5 +495,4 @@ for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html"
 const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 assert.doesNotMatch(sitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
   "Retired third-party promotional landing URLs must not remain in the sitemap.");
-  "Hindi World directory must link to the Bloomberg source gateway.");
 
