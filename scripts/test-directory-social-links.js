@@ -6,4 +6,37 @@ assert.ok(read("assets/countries.js").includes("portraitsByName=new Map(localSou
 assert.ok(read("assets/countries.js").includes("String(profile.name||\"\").trim().toLocaleLowerCase()===String(person?.name||\"\").trim().toLocaleLowerCase()"),"Country portraits must not be assigned from a family or namesake alias.");
 const hosts={facebook:["facebook.com"],instagram:["instagram.com"],linkedin:["linkedin.com"],x:["x.com","twitter.com"],twitter:["x.com","twitter.com"],youtube:["youtube.com","youtu.be"]};let count=0,v=0,r=0;
 for(const person of people){const refs=person.public_reference_sources||[];for(const item of person.social_profiles||[]){count++;const p=String(item.platform||"").toLowerCase();assert.ok(hosts[p],person.slug+" unsupported platform");const u=new URL(item.url);assert.equal(u.protocol,"https:");assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));const ref=refs.find(x=>x.platform===p&&x.url===item.url);assert.ok(ref,person.slug+" missing person-specific reference");assert.match(ref.evidence_url||"",/^https:\/\//);if(ref.status==="verified"){v++;assert.equal(item.official,true);assert.equal(item.platform_verified,true);assert.ok(item.verification_checked_at)}else if(ref.status==="reported"){r++;assert.notEqual(item.official,true)}else assert.fail(person.slug+" has non-publishable social status")}}
-assert.ok(count>0&&v>0);console.log("Directory social-link checks passed: "+count+" links ("+v+" verified, "+r+" reported) across "+people.length+" profiles.");
+assert.ok(count>0&&v>0);
+const bySlug=new Map(people.map(person=>[person.slug,person]));
+const reportedSocials={
+  "gautam-adani":["x","linkedin"],
+  "anil-agarwal":["x"],
+  "uday-kotak":["x"],
+  "kiran-mazumdar-shaw":["x","linkedin"],
+  "dinesh-patidar":["linkedin"],
+  "dilip-suryavanshi":["linkedin"],
+  "falguni-nayar":["linkedin"],
+  "pradeep-karambelkar":["linkedin"]
+};
+for(const [slug,platforms] of Object.entries(reportedSocials)){
+ const person=bySlug.get(slug);
+ assert.ok(person,slug+" public profile must exist");
+ for(const platform of platforms){
+  const item=(person.social_profiles||[]).find(x=>x.platform===platform);
+  assert.ok(item,slug+" must include the researched "+platform+" profile");
+  assert.equal(item.official,false,slug+" "+platform+" must remain reported until first-party identity/badge verification");
+  const reference=(person.public_reference_sources||[]).find(x=>x.platform===platform&&x.url===item.url);
+  assert.ok(reference&&reference.status==="reported"&&reference.evidence_url,
+    slug+" "+platform+" must have person-specific identity evidence and a reported status");
+  assert.notEqual(item.platform_verified,true,slug+" "+platform+" must not claim a checked platform badge");
+ }
+}
+const officialWebsiteProfiles=["gautam-adani","dinesh-patidar","dilip-suryavanshi","kiran-mazumdar-shaw","falguni-nayar","sanjeev-agrawal","sudhir-kumar-agarwal","pradeep-karambelkar"];
+for(const slug of officialWebsiteProfiles){
+ const person=bySlug.get(slug);
+ assert.ok(person,slug+" official biography profile must exist");
+ assert.ok((person.public_reference_sources||[]).some(x=>x.platform==="official_website"&&x.status==="verified"&&x.evidence_url),
+  slug+" must retain a verified first-party/official biography reference");
+}
+
+console.log("Directory social-link checks passed: "+count+" links ("+v+" verified, "+r+" reported) across "+people.length+" profiles.");

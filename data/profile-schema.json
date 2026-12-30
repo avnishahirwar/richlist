@@ -176,7 +176,7 @@
     },
     "social_profiles": {
       "type": "array",
-      "description": "Official URLs only. Mark platform_verified only when the platform badge/status has been checked, the evidence URL recorded and a review date supplied.",
+      "description": "Public social/profile URLs with identity evidence. Set official=true only for first-party or explicitly official accounts. Third-party-attributed matches may be published with official=false and a matching public_reference_sources item marked reported. Set platform_verified=true only after the live platform verification badge/status is checked and evidence_url and verification_checked_at are recorded. Do not infer identity from name-only matches.",
       "items": {
         "type": "object",
         "properties": {
@@ -989,7 +989,7 @@
     "public_reference_sources": {
       "type": "array",
       "minItems": 5,
-      "description": "Mandatory five-source public reference register for every published person or family profile. Always include one record each for Wikipedia, Facebook, Instagram, Google Knowledge Panel and official website. Use research_pending until that source has actually been checked; never invent a URL or claim a match. A verified status means the source is matched to the correct person and reviewed, not merely that a page exists.",
+      "description": "Mandatory five-category identity/reference register for every published person or family profile: Wikipedia, Facebook, Instagram, Google Knowledge Panel and official website, plus optional identity-matched LinkedIn and X links. Keep exactly one record for each mandatory category. Add optional professional/social records only when identity-matched, with evidence and a reviewed date; use reported when not a first-party link or platform badge is not confirmed.",
       "items": {
         "type": "object",
         "required": [
@@ -1004,8 +1004,11 @@
               "facebook",
               "instagram",
               "google_knowledge_panel",
-              "official_website"
-            ]
+              "official_website",
+              "linkedin",
+              "x"
+            ],
+            "description": "One of the five mandatory reference categories, or an optional LinkedIn/X identity-matched public profile."
           },
           "status": {
             "type": "string",

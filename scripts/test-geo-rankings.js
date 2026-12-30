@@ -515,3 +515,32 @@ assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
   "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
 assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
   "Clear filters must restore the default World ranking view.");
+
+const historicalRegional = JSON.parse(fs.readFileSync(new URL("../data/regional-wealth-history-2024.json", import.meta.url), "utf8"));
+assert.equal(historicalRegional.source_list_year, 2024);
+assert.equal(historicalRegional.article_published_date, "2025-10-02");
+assert.equal(historicalRegional.records.length, 13, "The historical Hurun snapshot must retain all 13 names reported for Madhya Pradesh.");
+assert.equal(historicalRegional.records.filter(item => item.city === "Indore").length, 10);
+assert.equal(historicalRegional.records.filter(item => item.city === "Bhopal").length, 3);
+assert.ok(historicalRegional.records.every(item => item.historical_net_worth_inr_crore > 0 &&
+  item.wealth_scope.includes("historical") && item.profile_slug !== undefined),
+  "Historical valuations must be explicit, attributed and separate from current personal wealth.");
+const mpHistoricalHtml = fs.readFileSync(new URL("../madhya-pradesh-top-100.html", import.meta.url), "utf8");
+const mpHistoricalHi = fs.readFileSync(new URL("../hi/madhya-pradesh-top-100.html", import.meta.url), "utf8");
+const bhopalHistoricalHtml = fs.readFileSync(new URL("../bhopal-top-100.html", import.meta.url), "utf8");
+const bhopalHistoricalHi = fs.readFileSync(new URL("../hi/bhopal-top-100.html", import.meta.url), "utf8");
+assert.equal((mpHistoricalHtml.match(/data-historical-year="2024"/g) || []).length, 13,
+  "MP directory must show 13 separate historical 2024 records.");
+assert.equal((mpHistoricalHi.match(/data-historical-year="2024"/g) || []).length, 13,
+  "Hindi MP directory must show 13 separate historical 2024 records.");
+assert.equal((bhopalHistoricalHtml.match(/data-historical-year="2024"/g) || []).length, 3,
+  "Bhopal directory must show the three historical 2024 Bhopal entries only.");
+assert.equal((bhopalHistoricalHi.match(/data-historical-year="2024"/g) || []).length, 3,
+  "Hindi Bhopal directory must show the three historical 2024 Bhopal entries only.");
+for (const html of [mpHistoricalHtml, mpHistoricalHi, bhopalHistoricalHtml, bhopalHistoricalHi]) {
+  assert.ok(html.includes(historicalRegional.source_url),
+    "Historical regional wealth tables must expose their NDTV/Hurun evidence source.");
+  assert.ok(html.includes("not current 2026") || html.includes("2026 की वर्तमान संपत्ति"),
+    "Historical wealth tables must state that old estimates are not current 2026 valuations.");
+}
+console.log("Historical Madhya Pradesh/Bhopal 2024 source snapshot checks passed.");

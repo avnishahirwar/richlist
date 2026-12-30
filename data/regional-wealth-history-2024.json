@@ -1,0 +1,147 @@
+{
+  "dataset_name": "Madhya Pradesh — Hurun India Rich List 2024 historical snapshot",
+  "publisher": "Hurun India (as reported by NDTV India)",
+  "article_published_date": "2025-10-02",
+  "source_list_year": 2024,
+  "source_url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+  "source_scope_note": "The cited article states that the entries are from the Hurun India Rich List 2024. It reports historical third-party estimates; the article does not establish a common valuation cut-off date. Values are stored as historical estimates only, not as 2026 wealth or a current personal-wealth rank.",
+  "regional_counts": {
+    "indore": 10,
+    "bhopal": 3,
+    "total": 13
+  },
+  "currency": "INR",
+  "unit": "crore",
+  "records": [
+    {
+      "source_rank_india": 328,
+      "listed_name": "Vinod Agarwal",
+      "company": "Agarwal Coal Corporation",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 9500,
+      "profile_slug": "vinod-kumar-agarwal",
+      "identity_note": "Current profile is matched to the Agarwal Coal Corporation leader; historical article uses the shorter listed name.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 767,
+      "listed_name": "Shyamsundar Mundhra",
+      "company": "Ujaas Energy",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 3410,
+      "profile_slug": null,
+      "identity_note": "Kept separate from Anurag Mundhra; the article does not establish that these are the same individual.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1094,
+      "listed_name": "Sunil Patidar",
+      "company": "Shakti Pumps",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 2050,
+      "profile_slug": null,
+      "identity_note": "Not merged into Dinesh Patidar; this is a separate name in the historical list and requires its own identity-checked profile.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1149,
+      "listed_name": "Vinod Kumar Jain",
+      "company": "Shantinath Detergent",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1940,
+      "profile_slug": null,
+      "identity_note": "A separate listed person; public company leadership pages identify a Vinod Kumar Jain as founder, but no separate 2024 profile route is created in this release.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1206,
+      "listed_name": "Vinod Kumar Agarwal",
+      "company": "GR Infra Projects",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1820,
+      "profile_slug": null,
+      "identity_note": "Identity is not combined with Vinod Agarwal of Agarwal Coal; the cited source lists a different company affiliation and the identity remains unresolved.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1399,
+      "listed_name": "Dinesh Patidar",
+      "company": "Shakti Pumps",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1440,
+      "profile_slug": "dinesh-patidar",
+      "identity_note": "Matches the current Shakti Pumps chairman profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1470,
+      "listed_name": "Sunil Chordia",
+      "company": "Rajratan Global Wire",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1330,
+      "profile_slug": "sunil-chordia",
+      "identity_note": "Matches the current Rajratan Global Wire chairman profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1507,
+      "listed_name": "Vimal Todi",
+      "company": "Jaideep Ispat / Moyra Saria",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1270,
+      "profile_slug": "vimal-todi",
+      "identity_note": "Matches the current Jaideep Ispat / Moyra Saria profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1522,
+      "listed_name": "Nitin Agrawal",
+      "company": "Path Group",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1230,
+      "profile_slug": "nitin-agrawal",
+      "identity_note": "Current profile remains unranked for personal wealth; the historical estimate is not carried forward.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 1525,
+      "listed_name": "Gaurav Anand",
+      "company": "Anand Jewellers",
+      "city": "Indore",
+      "historical_net_worth_inr_crore": 1220,
+      "profile_slug": null,
+      "identity_note": "No identity-matched current profile route was available; retained as a historical source entry only.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 636,
+      "listed_name": "Dilip Suryavanshi",
+      "company": "Dilip Buildcon",
+      "city": "Bhopal",
+      "historical_net_worth_inr_crore": 4430,
+      "profile_slug": "dilip-suryavanshi",
+      "identity_note": "Matches the current Dilip Buildcon chairman profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 907,
+      "listed_name": "Devendra Jain",
+      "company": "Dilip Buildcon",
+      "city": "Bhopal",
+      "historical_net_worth_inr_crore": 2750,
+      "profile_slug": "devendra-jain",
+      "identity_note": "Matches the current Dilip Buildcon MD/CEO profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    },
+    {
+      "source_rank_india": 962,
+      "listed_name": "Sudhir Kumar Agrawal",
+      "company": "Sagar Group",
+      "city": "Bhopal",
+      "historical_net_worth_inr_crore": 2510,
+      "profile_slug": "sudhir-kumar-agarwal",
+      "identity_note": "Matches the current Sagar Group Founder and Chairman profile; 2024 estimate is retained only as historical context.",
+      "wealth_scope": "Third-party historical estimate from the Hurun India Rich List 2024; not a current valuation or audited personal balance sheet."
+    }
+  ]
+}
