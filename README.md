@@ -151,15 +151,14 @@ Current published directory coverage remains World 54/100, India 100/100, Madhya
 - Important limitation: data/billionaires.json remains a public static asset used by directory filtering. Premium gates the export API, but does not make that existing public source file private. See docs/FEEDS-EMBEDS-AND-PREMIUM-EXPORTS.md.
 
 
-## Madhya Pradesh district business-location profiles — 30 December 2026
+## Madhya Pradesh district business-location research records — 30 December 2026
 
-- The location directory links Bhopal, Indore, Dhar and Dewas to district business-profile pages. Bhopal retains its existing six-profile directory; Indore has six profile associations; Dhar has three Pithampur company-location associations; Dewas has one unranked institutional-leadership association.
-- These are **public business-location associations** based on company registered/corporate offices or operating/manufacturing facilities. They are not claims about personal residence, beneficial ownership of a facility, or district-level net-worth rankings.
-- A profile may appear in more than one district when independent office/facility evidence supports each location. District counts are overlapping and must not be added together.
-- The displayed rank is the existing source-based Madhya Pradesh personal rank only. It is not a rank within Indore, Dhar or Bhopal.
-- The other 51 Madhya Pradesh districts remain research pending. Research pending does not mean the district has no wealthy people.
-- No unlicensed portrait was added. Existing initials placeholders remain until a reusable portrait licence or documented permission can be recorded in the profile dataset.
-- The location-association source records are stored in `data/location-profiles.json`; district pages and sitemap entries have English and Hindi versions.
+- `data/location-profiles.json` retains 16 public business-location associations across Bhopal, Indore, Dhar and Dewas. These historical/source records are not bulk-listed in the consolidated one-person-per-district directory.
+- The records are based on company registered/corporate offices or operating/manufacturing facilities. They are not proof of personal residence, beneficial ownership of a facility or district-level net worth.
+- A profile may appear in more than one district where separate location evidence exists; the associations overlap and are not additive.
+- The consolidated directory currently selects only Bhopal and Indore as source-reported local rich-list leaders, and shows Dinesh Patidar as a Dhar business-location candidate only. The remaining 52 districts are not independently verified for a single richest person.
+- Existing individual district-business pages remain available as separate research references, but the consolidated district directory does not link to multiple individual profiles.
+- No portrait licence or image attribution policy was broadened as part of this update.
 
 
 ## Dewas district research lead — 30 December 2026
