@@ -26,6 +26,12 @@ const newlyResearchedProfiles = {
   },
   "dilip-suryavanshi": {
     linkedin: "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4"
+  },
+  "anand-mahindra": {
+    x: "https://x.com/anandmahindra"
+  },
+  "uday-kotak": {
+    x: "https://x.com/udaykotak"
   }
 };
 for (const [slug, links] of Object.entries(newlyResearchedProfiles)) {
