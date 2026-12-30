@@ -6,7 +6,7 @@ import {
   financialTimeline,
   advancedProjection,
   durationBreakdown
-} from "/assets/compare-finance.js?v=659bca9b";
+} from "/assets/compare-finance.js?v=20261230-advanced-report-2";
 
 (() => {
   "use strict";
