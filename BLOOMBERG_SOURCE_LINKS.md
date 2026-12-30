@@ -37,7 +37,7 @@ Bloomberg describes the Billionaires Index as a daily ranking whose values are u
 
 ## Official index link on RICHLIST
 
-The English and Hindi home-page directory shortcuts now lead to dedicated Bloomberg source pages (/bloomberg-index and /hi/bloomberg-index). Each page has one ordinary external link to Bloomberg's original Billionaires Index, explains the publisher/data boundary, and points separately to RICHLIST's own Global Top 100. No Bloomberg index rows, names as a dataset, rank values, estimated wealth, daily changes or biography text are copied into RICHLIST. The two source pages are included in sitemap.xml. Existing people keep one RICHLIST profile; Bloomberg's external list does not create another person record.
+The English and Hindi home-page directory shortcuts and both World Top 100 pages now surface Bloomberg as a separate global publisher source. The World pages show a dedicated source panel with one plain textual link to Bloomberg's public Billionaires Index and a separate link to RICHLIST's source notes/matched profiles. The English and Hindi source landing pages (/bloomberg-index and /hi/bloomberg-index) explain the publisher/data boundary and point separately to RICHLIST's own Global Top 100. No Bloomberg index rows, net-worth estimates, index ranks, daily changes, images, profile biographies or analysis are copied into RICHLIST, and no Bloomberg page is embedded, framed, cached or mirrored. The two source pages are included in sitemap.xml. Existing people keep one RICHLIST profile; Bloomberg's external list does not create another person record.
 
 ## Ongoing policy
 
