@@ -16656,7 +16656,7 @@
     "position_hi": "सीनियर एडवाइज़र",
     "organization": "CK Asset Holdings; CK Hutchison Holdings",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1928-06-13",
     "country": "Hong Kong",
     "religion": null,
     "public_business_address": null,
@@ -16724,13 +16724,24 @@
         "url": "https://en.wikipedia.org/wiki/Li_Ka-shing",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "U.S. Congressional Record — House tribute honoring Li Ka-shing's 80th birthday",
+        "publisher": "U.S. House of Representatives / Congressional Record (GovInfo)",
+        "url": "https://www.govinfo.gov/content/pkg/CRECB-2008-pt9/pdf/CRECB-2008-pt9.pdf#page=699",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "U.S. Congressional Record — House tribute honoring Li Ka-shing's 80th birthday",
+      "publisher": "U.S. House of Representatives / Congressional Record (GovInfo)",
+      "url": "https://www.govinfo.gov/content/pkg/CRECB-2008-pt9/pdf/CRECB-2008-pt9.pdf#page=699",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 98,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
