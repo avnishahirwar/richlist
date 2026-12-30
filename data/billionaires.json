@@ -2119,6 +2119,12 @@
         "label": "Instagram — reported account",
         "url": "https://www.instagram.com/gautam.adani/",
         "official": false
+      },
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/gautam_adani",
+        "official": false
       }
     ],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
@@ -2203,6 +2209,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://x.com/gautam_adani",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "rank_scope": "India",
@@ -2267,6 +2280,14 @@
         "evidence_url": "https://www.adani.com/about-us/leadership/gautam-adani",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/gautam_adani",
+        "evidence_url": "https://x.com/gautam_adani",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile displays Gautam Adani, Chairman of Adani Group and Ahmedabad; platform verification status was not independently checked, so this remains a reported link."
       }
     ],
     "personal_assets": [
@@ -6173,7 +6194,14 @@
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6216,6 +6244,13 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -6258,6 +6293,14 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile search result matches Vinod Agarwal, Madhya Pradesh and Agarwal Coal Corporation; no platform verification badge independently confirmed."
       }
     ],
     "reported_age": 57,
@@ -6494,7 +6537,14 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "official": false
+      }
+    ],
     "sources": [
       {
         "title": "Chairman & Managing Director — Dinesh Patidar",
@@ -6522,6 +6572,13 @@
         "url": "https://stage.shaktipumps.com/wp-content/uploads/2025/04/Shakti_Placement-Document_20240322203143.pdf#page=122",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -6564,6 +6621,14 @@
         "evidence_url": "https://shaktipumps.com/cmd/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company biography names Dinesh Patidar and confirms his company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "evidence_url": "https://in.linkedin.com/in/dinesh-patidar-shaktipumps",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile search result matches Dinesh Patidar, Shakti Pumps and Indore; no platform verification badge independently confirmed."
       }
     ],
     "date_of_birth_status": "verified",
@@ -6658,7 +6723,14 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "official": false
+      }
+    ],
     "sources": [
       {
         "title": "Board of Directors — Sunil Chordia",
@@ -6686,6 +6758,13 @@
         "url": "https://rajratan.co.in/wp-content/uploads/2024/08/20240708Notice.pdf#page=13",
         "source_type": "official_date_of_birth",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -6728,6 +6807,14 @@
         "evidence_url": "https://rajratan.co.in/investor-governance-section",
         "reviewed_at": "2026-12-28",
         "notes": "Rajratan Global Wire's own board page contains a named biography of Sunil Chordia and identifies his educational qualifications and Chairman/Managing Director role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "evidence_url": "https://in.linkedin.com/in/sunil-chordia-11492723",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile search result matches Sunil Chordia, Rajratan Global Wire and Indore; no platform verification badge independently confirmed."
       }
     ],
     "date_of_birth_status": "verified",
@@ -6950,7 +7037,14 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "official": false
+      }
+    ],
     "sources": [
       {
         "title": "Leadership — Dilip Suryavanshi",
@@ -6985,6 +7079,13 @@
         "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -7027,6 +7128,14 @@
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile identifies Dilip Suryavanshi, Bhopal and Dilip Buildcon; no platform verification badge independently confirmed."
       }
     ],
     "date_of_birth_status": "verified",
@@ -21458,6 +21567,20 @@
         "publisher": "The SAGE Group",
         "url": "https://thesage.co.in/experience-with-er-sanjeev-agrawal",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "title": "Instagram — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://www.instagram.com/sanjeevagrawal04/",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -21469,7 +21592,20 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "official": false
+      },
+      {
+        "platform": "instagram",
+        "label": "Instagram — reported account",
+        "url": "https://www.instagram.com/sanjeevagrawal04/",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21510,6 +21646,22 @@
         "evidence_url": "https://thesage.co.in/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile search result matches Sanjeev Agrawal, The SAGE Group and Bhopal; no platform verification badge independently confirmed."
+      },
+      {
+        "platform": "instagram",
+        "status": "reported",
+        "url": "https://www.instagram.com/sanjeevagrawal04/",
+        "evidence_url": "https://www.youtube.com/watch?v=ruvaVhxD6fs",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official SAGE TV video description says 'Follow @sanjeevagrawal04'; this cross-reference supports the account attribution, but Instagram verification was not independently checked."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -21666,6 +21818,13 @@
         "publisher": "Pradeep Karambelkar",
         "url": "https://pradeepkarambelkar.com/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -21677,7 +21836,14 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21718,6 +21884,14 @@
         "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile search result and Pradeep's own professional website match the same Bhopal-based startup and business ecosystem leader; no platform verification badge independently confirmed."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -21739,6 +21913,23 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Master of Business Administration",
+        "institution": "Barkatullah University, Bhopal",
+        "source_url": "https://pradeepkarambelkar.com/"
+      },
+      {
+        "qualification": "Bachelor of Laws (LLB)",
+        "institution": "Barkatullah University, Bhopal",
+        "source_url": "https://pradeepkarambelkar.com/"
+      },
+      {
+        "qualification": "Professional certifications in AMFI, IRDA and NCFM",
+        "institution": "Relevant certification bodies",
+        "source_url": "https://pradeepkarambelkar.com/index.php/about-us/"
       }
     ]
   },
@@ -22214,6 +22405,13 @@
         "publisher": "Agarwal Coal Corporation",
         "url": "https://www.agarwalcoal.com/about-leadership",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "LinkedIn — reported account — public account reference",
+        "publisher": "LinkedIn/X/Instagram",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -22225,7 +22423,14 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22266,6 +22471,14 @@
         "evidence_url": "https://emeralddevelopers.com/team/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/agarwaltapan",
+        "evidence_url": "https://in.linkedin.com/in/agarwaltapan",
+        "reviewed_at": "2026-12-30",
+        "notes": "LinkedIn profile identifies Tapan Agarwal, Indore, Emerald Developers and Indian School of Business; no platform verification badge independently confirmed."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22278,6 +22491,23 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Postgraduate degree in Business Administration",
+        "institution": "Indian School of Business, Hyderabad",
+        "source_url": "https://emeralddevelopers.com/team/"
+      },
+      {
+        "qualification": "Bachelor of Technology in Industrial Engineering & Management",
+        "institution": "Ramaiah Institute of Technology, Bengaluru",
+        "source_url": "https://emeralddevelopers.com/team/"
+      },
+      {
+        "qualification": "Formal education in Experimental Psychology and Politics & International Relations",
+        "institution": "University of Oxford, England",
+        "source_url": "https://emeralddevelopers.com/team/"
       }
     ]
   },
