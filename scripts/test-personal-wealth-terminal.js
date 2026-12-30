@@ -70,7 +70,7 @@ const companies = [{
 
 const built = buildPersonalWealthRecord(dossier, profile, companies, now);
 assert.equal(built.name, "Sample Person");
-assert.equal(built.rank.label, "Global #9");
+assert.equal(built.rank.label, "Global Personal #9");
 assert.equal(built.netWorth.display, "USD 10.5B", "A valid dated daily snapshot should take precedence over an older profile estimate.");
 assert.equal(built.netWorth.dailyChange.direction, "up");
 assert.equal(built.netWorth.dailyChange.amountUsd, "+$1.20B");
