@@ -22134,6 +22134,27 @@
         "publisher": "Anaxee Digital Runners",
         "url": "https://anaxee.com/newsroom/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Govind Agrawal — Founder & CEO, Anaxee Digital Runners",
+        "publisher": "Official personal professional website",
+        "url": "https://govindagrawal.com/",
+        "accessed_date": "2026-12-30",
+        "source_type": "official_biography_education_social"
+      },
+      {
+        "title": "LinkedIn — reported account",
+        "publisher": "LinkedIn",
+        "url": "https://www.linkedin.com/in/govind17",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "title": "US Patent US 8,803,963 B2 — vein-pattern-recognition biometric system",
+        "publisher": "United States Patent and Trademark Office / Google Patents",
+        "url": "https://patents.google.com/patent/US8803963B2/en",
+        "accessed_date": "2026-12-30",
+        "source_type": "patent_record"
       }
     ],
     "status": "published",
@@ -22145,7 +22166,14 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://www.linkedin.com/in/govind17",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22182,10 +22210,18 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://anaxee.com/leadership/",
-        "evidence_url": "https://anaxee.com/leadership/",
-        "reviewed_at": "2026-12-29",
-        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+        "url": "https://govindagrawal.com/",
+        "evidence_url": "https://govindagrawal.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official personal professional website directly identifies the named Anaxee co-founder, states role/location and links the matching LinkedIn account."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/govind17",
+        "evidence_url": "https://govindagrawal.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Govind Agrawal's own professional website identifies him as Anaxee Founder & CEO, based in Indore, and links his LinkedIn profile; LinkedIn account verification was not independently checked."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22199,6 +22235,29 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
+    ],
+    "education": [
+      {
+        "qualification": "Stanford Seed Transformation Program",
+        "institution": "Stanford Graduate School of Business",
+        "year": "2023",
+        "source_url": "https://govindagrawal.com/"
+      },
+      {
+        "qualification": "Strategic Sales Management / Business Administration",
+        "institution": "Indian Institute of Management Indore",
+        "year": "2022",
+        "source_url": "https://govindagrawal.com/"
+      },
+      {
+        "qualification": "Bachelor of Engineering in Mechanical Engineering",
+        "institution": "Shri G S Institute of Technology & Science, Indore",
+        "year": "2000–2004",
+        "source_url": "https://govindagrawal.com/"
+      }
+    ],
+    "achievements": [
+      "Co-inventor of US Patent US 8,803,963 B2 (2014), vein-pattern-recognition biometric system."
     ]
   },
   {
@@ -22236,6 +22295,27 @@
         "publisher": "Anaxee Digital Runners",
         "url": "https://anaxee.com/awards-recognition/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Arti Agrawal — Co-Founder & COO, Anaxee Digital Runners",
+        "publisher": "Official personal professional website",
+        "url": "https://artiagrawal.com/",
+        "accessed_date": "2026-12-30",
+        "source_type": "official_biography_education_social"
+      },
+      {
+        "title": "LinkedIn — reported account",
+        "publisher": "LinkedIn",
+        "url": "https://www.linkedin.com/in/arti-gupta-agrawal-3505829",
+        "accessed_date": "2026-12-30",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "title": "US Patent US 8,803,963 B2 — vein-pattern-recognition biometric system",
+        "publisher": "United States Patent and Trademark Office / Google Patents",
+        "url": "https://patents.google.com/patent/US8803963B2/en",
+        "accessed_date": "2026-12-30",
+        "source_type": "patent_record"
       }
     ],
     "status": "published",
@@ -22247,7 +22327,14 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://www.linkedin.com/in/arti-gupta-agrawal-3505829",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -22284,10 +22371,18 @@
       {
         "platform": "official_website",
         "status": "verified",
-        "url": "https://anaxee.com/leadership/",
-        "evidence_url": "https://anaxee.com/leadership/",
-        "reviewed_at": "2026-12-29",
-        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+        "url": "https://artiagrawal.com/",
+        "evidence_url": "https://artiagrawal.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Official personal professional website directly identifies the named Anaxee co-founder, states role/location and links the matching LinkedIn account."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://www.linkedin.com/in/arti-gupta-agrawal-3505829",
+        "evidence_url": "https://artiagrawal.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Arti Agrawal's own professional website identifies her as Anaxee Co-Founder & COO, based in Indore, and links her LinkedIn profile; LinkedIn account verification was not independently checked."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -22310,6 +22405,34 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
+    ],
+    "education": [
+      {
+        "qualification": "Stanford Seed Transformation Program Certificate",
+        "institution": "Stanford Graduate School of Business",
+        "year": "2023",
+        "source_url": "https://artiagrawal.com/"
+      },
+      {
+        "qualification": "Post Graduate Diploma in Industrial Management (PGDIM), Supply Chain Management",
+        "institution": "Indian Institute of Management Mumbai",
+        "year": "2004–2006",
+        "source_url": "https://artiagrawal.com/"
+      },
+      {
+        "qualification": "Bachelor of Engineering in Electronics & Telecommunication",
+        "institution": "Shri G S Institute of Technology & Science, Indore",
+        "year": "2000–2004",
+        "source_url": "https://artiagrawal.com/"
+      },
+      {
+        "qualification": "IEEE Certified Biometric Professional",
+        "institution": "IEEE",
+        "source_url": "https://artiagrawal.com/"
+      }
+    ],
+    "achievements": [
+      "Co-inventor of US Patent US 8,803,963 B2 (2014), vein-pattern-recognition biometric system."
     ]
   },
   {
