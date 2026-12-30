@@ -25042,7 +25042,19 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Engineering degree (discipline not specified in the cited company biography)",
+        "institution": "University of Madras",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Purdue University, USA",
+        "year": "1977",
+        "source_url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with TVS Motor Company, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "7.2 billion",
@@ -25065,6 +25077,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Venu Srinivasan — education and Purdue alumni details",
+        "publisher": "TVS Motor Company",
+        "url": "https://www.tvsmotor.com/media/press-release/mrvenu-srinivasan-honoured-with-doctorate-of-science-by-university-of-warwick-united-kingdom",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -27589,7 +27607,18 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Master of Science (M.Sc.) in Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Synthetic Organic Chemistry",
+        "institution": "Osmania University, Hyderabad",
+        "source_url": "https://www.hetero.com/leadership"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Hetero Labs, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.95 billion",
@@ -27612,6 +27641,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. B. Partha Saradhi Reddy — official leadership and education biography",
+        "publisher": "Hetero Group",
+        "url": "https://www.hetero.com/leadership",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28228,7 +28263,26 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Science (Honours)",
+        "institution": "University of Bombay",
+        "year": "1975",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Master in Management Studies (MMS)",
+        "institution": "Jamnalal Bajaj Institute of Management Studies, University of Bombay",
+        "year": "1977",
+        "source_url": "https://piramalfoundation.org/people"
+      },
+      {
+        "qualification": "Advanced Management Programme",
+        "institution": "Harvard Business School",
+        "year": "1992",
+        "source_url": "https://piramalfoundation.org/people"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Piramal Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.4 billion",
@@ -28251,6 +28305,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Ajay Piramal — official biography and education",
+        "publisher": "Piramal Foundation",
+        "url": "https://piramalfoundation.org/people",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28359,7 +28419,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Graduated with honours (degree title not specified in the cited fellowship biography)",
+        "institution": "University of Cambridge",
+        "year": "1957",
+        "source_url": "https://royalsociety.org/people/yusuf-hamied-14095/"
+      },
+      {
+        "qualification": "Doctor of Philosophy (Ph.D.) in Organic Chemistry",
+        "institution": "University of Cambridge, Christ's College",
+        "year": "1960",
+        "source_url": "https://www.christs.cam.ac.uk/college/people/fellows/dr-yusuf-hamied"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Cipla, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.36 billion",
@@ -28382,6 +28455,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Yusuf Hamied — Royal Society and Christ's College academic biography",
+        "publisher": "Royal Society / Christ's College, University of Cambridge",
+        "url": "https://www.royalsociety.org/people/yusuf-hamied-14095/",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -28880,7 +28959,13 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Medical graduate",
+        "institution": "Kasturba Medical College, Manipal",
+        "source_url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Manipal Health Enterprises, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "4.07 billion",
@@ -28903,6 +28988,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Ranjan Pai — official leadership biography",
+        "publisher": "Manipal Academy of Higher Education",
+        "url": "https://www.manipal.edu/about-us/leadership/dr-ranjan-pai",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -29404,7 +29495,23 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor's degree (field not specified in the cited oral history)",
+        "institution": "Madras Christian College",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Doctor of Medicine (MD)",
+        "institution": "Stanley Medical College, Chennai",
+        "source_url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy"
+      },
+      {
+        "qualification": "Cardiology fellowship training",
+        "institution": "Massachusetts General Hospital, Boston",
+        "source_url": "https://www.apolloclinic.com/our-chairmans-profile"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Apollo Hospitals Enterprise, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.98 billion",
@@ -29427,6 +29534,12 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Dr. Prathap C. Reddy — academic background and medical training",
+        "publisher": "Harvard Business School Baker Library / Apollo Clinic",
+        "url": "https://www.library.hbs.edu/special-collections-and-archives/collections/collection-areas/oral-histories/creating-emerging-markets/interviews/dr-prathap-c-reddy",
         "accessed_date": "2026-12-30"
       }
     ],
