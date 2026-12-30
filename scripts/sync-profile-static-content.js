@@ -471,7 +471,7 @@ function syncProfileNetWorth(html, profile, hindi) {
   const snapshot = profile?.global_realtime_snapshot;
   if (!snapshot || snapshot.currency !== "USD" ||
       !Number.isFinite(Number(snapshot.net_worth_usd_billion)) ||
-      !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(snapshot.as_of_date || ""))) {
+      !/^\d{4}-\d{2}-\d{2}$/.test(String(snapshot.as_of_date || ""))) {
     return { html, updated: false };
   }
   const amount = Number(snapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 });
@@ -496,10 +496,10 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
       item && item.publisher && item.list_name &&
       Number.isFinite(Number(item.estimate_usd_billion)) &&
       Number(item.estimate_usd_billion) >= 0 &&
-      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(item.valuation_date || "")) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(item.valuation_date || "")) &&
       safeHttps(item.source_url)
     );
-  const sectionPattern = /<section\\b[^>]*\\bid=["']profile-independent-estimates["'][^>]*>[\\s\\S]*?<\\/section>/i;
+  const sectionPattern = /<section\b[^>]*\bid=["']profile-independent-estimates["'][^>]*>[\s\S]*?<\/section>/i;
   if (!estimates.length) return { html, added: false };
   const heading = hindi ? "अन्य प्रकाशकों के संपत्ति अनुमान" : "Other publisher estimates";
   const intro = hindi
@@ -514,11 +514,11 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
     const published = item.published_date
       ? (hindi ? "प्रकाशित: " : "Published: ") + item.published_date
       : "";
-    return "<tr><td><strong>" + escapeHtml(item.publisher) + "</strong><div class=\\"profile-meta\\">" +
+    return "<tr><td><strong>" + escapeHtml(item.publisher) + "</strong><div class=\"profile-meta\">" +
       escapeHtml(item.list_name) + (published ? " · " + escapeHtml(published) : "") + "</div></td><td>USD " +
       escapeHtml(amount) + " billion</td><td>" + escapeHtml(item.valuation_date) + "</td><td>" +
-      escapeHtml(item.wealth_scope || (hindi ? "प्रकाशक का अनुमान" : "Publisher estimate")) + "</td><td><a class=\\"source-link\\" href=\\"" +
-      escapeHtml(href) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer nofollow\\">" +
+      escapeHtml(item.wealth_scope || (hindi ? "प्रकाशक का अनुमान" : "Publisher estimate")) + "</td><td><a class=\"source-link\" href=\"" +
+      escapeHtml(href) + "\" target=\"_blank\" rel=\"noopener noreferrer nofollow\">" +
       (hindi ? "स्रोत ↗" : "Original source ↗") + "</a></td></tr>";
   }).join("");
   const note = estimates.map(item => item.note).filter(Boolean);
@@ -526,12 +526,12 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
     '<h2 class="detail-heading">' + escapeHtml(heading) + '</h2>' +
     '<p class="profile-meta">' + escapeHtml(intro) + '</p>' +
     '<div class="wealth-estimate-table-wrap"><table class="wealth-estimate-table"><thead><tr>' +
-    tableHead.map(label => "<th scope=\\"col\\">" + escapeHtml(label) + "</th>").join("") +
+    tableHead.map(label => "<th scope=\"col\">" + escapeHtml(label) + "</th>").join("") +
     '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
     (note.length ? '<p class="wealth-chart-footnote">' + escapeHtml(note.join(" ")) + '</p>' : "") +
     '</section>';
   if (sectionPattern.test(html)) return { html: html.replace(sectionPattern, section), added: true };
-  const overviewPattern = /<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-overview\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/section>/i;
+  const overviewPattern = /<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-overview\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/i;
   const overview = html.match(overviewPattern);
   if (!overview) return { html, added: false };
   return { html: html.replace(overview[0], overview[0] + section), added: true };
