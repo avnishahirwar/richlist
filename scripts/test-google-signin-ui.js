@@ -65,11 +65,16 @@ assert.match(membership, /prefill:[\s\S]*email: currentUser\.email,[\s\S]*name: 
   "Razorpay checkout must prefill the actual member's name and email.");
 assert.match(membershipPageCopy(), /Person-linked holdings evidence/);
 const membershipPage = membershipPageCopy();
-const benefitList = membershipPage.match(/<ul class="plan-benefits">([\\s\\S]*?)<\\/ul>/)?.[1] || "";
+const benefitStart = membershipPage.indexOf('<ul class="plan-benefits">');
+const benefitEnd = membershipPage.indexOf("</ul>", benefitStart);
+const benefitList = benefitStart >= 0 && benefitEnd > benefitStart
+  ? membershipPage.slice(benefitStart, benefitEnd)
+  : "";
 assert.ok(benefitList, "Premium plan must retain a clearly defined capabilities list.");
-assert.doesNotMatch(benefitList, /Company and ownership intelligence/,
+assert.ok(!benefitList.includes("Company and ownership intelligence"),
   "Primary Premium capabilities must be framed around individuals rather than company products.");
-assert.match(membershipPage, /Supporting ownership research:[\\s\\S]*?18 source-linked company records/,
+assert.ok(membershipPage.includes("Supporting ownership research:") &&
+  membershipPage.includes("18 source-linked company records"),
   "Company and ownership intelligence may remain as supporting, source-linked evidence beneath individual research.");
 
 function membershipPageCopy() {
