@@ -12,6 +12,30 @@
 <section class="directory-section"><div class="section-heading"><div><div class="eyebrow">अलग-अलग धन-संपत्ति सूचियाँ</div><h2>अपनी सूची चुनें</h2></div></div><div class="ranking-shortcuts"><a href="./today.html">आज का डैशबोर्ड <span>↗</span></a><a href="./countries.html">195 देश <span>↗</span></a><a href="./locations.html">भारतीय राज्य <span>↗</span></a><a href="./madhya-pradesh-districts.html">मध्य प्रदेश के जिले <span>↗</span></a><a href="./global-top-100.html">दुनिया के टॉप 100 <span>↗</span></a><a href="./india-top-100.html">भारत के टॉप 100 <span>↗</span></a><a href="./madhya-pradesh-top-100.html">मध्य प्रदेश के टॉप 100 <span>↗</span></a><a href="./bhopal-top-100.html">भोपाल के टॉप 100 <span>↗</span></a><a href="./compare.html">मुफ़्त तुलना रिपोर्ट कार्ड <span>↗</span></a></div>
 <div class="directory-layout"><div class="directory-main"><div class="profile-grid"><a class="profile-card" href="./global-top-100.html"><div class="eyebrow">GLOBAL</div><h3>दुनिया</h3><p class="profile-meta">वैश्विक धनाढ्य लोगों की सूची।</p><span class="text-link">सूची खोलें ↗</span></a><a class="profile-card" href="./india-top-100.html"><div class="eyebrow">INDIA</div><h3>भारत</h3><p class="profile-meta">भारतीय उद्योगपति और कारोबारी परिवार।</p><span class="text-link">सूची खोलें ↗</span></a><a class="profile-card" href="./madhya-pradesh-top-100.html"><div class="eyebrow">MADHYA PRADESH</div><h3>मध्य प्रदेश</h3><p class="profile-meta">राज्य के उद्योग और कारोबार से जुड़े लोग।</p><span class="text-link">सूची खोलें ↗</span></a><a class="profile-card" href="./bhopal-top-100.html"><div class="eyebrow">BHOPAL</div><h3>भोपाल</h3><p class="profile-meta">भोपाल के उद्योगपति और कारोबारी नेतृत्व।</p><span class="text-link">सूची खोलें ↗</span></a></div></div><aside class="ad-slot" aria-label="विज्ञापन"><span>Advertisements</span><p>विज्ञापन डेटा सूची के साथ वाली जगह में दिखेगा, ऊपर नहीं।</p></aside></div></section>
 
+
+<section class="directory-section" id="directory">
+  <div class="section-heading"><div><div class="eyebrow">स्रोत-समीक्षित रैंकिंग</div><h2>व्यक्तिगत संपत्ति निर्देशिका</h2></div><span class="section-note" id="result-count">प्रोफ़ाइल लोड हो रही हैं…</span></div>
+  <div class="home-rank-scope-filter" id="home-rank-scope-filter" role="group" aria-label="व्यक्तिगत रैंक के अनुसार फ़िल्टर">
+    <span class="home-rank-scope-filter-label">रैंक देखें</span>
+    <button type="button" data-home-rank-scope="all" aria-pressed="true">सभी</button>
+    <button type="button" data-home-rank-scope="world" aria-pressed="false">विश्व</button>
+    <button type="button" data-home-rank-scope="india" aria-pressed="false">भारत</button>
+    <button type="button" data-home-rank-scope="madhya-pradesh" aria-pressed="false">MP</button>
+    <button type="button" data-home-rank-scope="bhopal" aria-pressed="false">भोपाल</button>
+  </div>
+  <div class="filters">
+    <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="नाम, कंपनी या उद्योग खोजें" autocomplete="off"></label>
+    <label class="sr-only" for="country-filter">देश के अनुसार फ़िल्टर</label><select id="country-filter"><option value="">सभी देश</option></select>
+    <label class="sr-only" for="industry-filter">उद्योग के अनुसार फ़िल्टर</label><select id="industry-filter"><option value="">सभी उद्योग</option></select>
+    <label class="sr-only" for="gender-filter">जेंडर के अनुसार फ़िल्टर</label><select id="gender-filter"><option value="">सभी जेंडर</option></select>
+    <label class="sr-only" for="age-filter">आयु के अनुसार फ़िल्टर</label><select id="age-filter"><option value="">सभी आयु</option><option value="under-30">30 से कम</option><option value="30-39">30–39</option><option value="40-49">40–49</option><option value="50-59">50–59</option><option value="60-69">60–69</option><option value="70-plus">70 और अधिक</option><option value="undisclosed">आयु उपलब्ध नहीं</option></select>
+    <label class="sr-only" for="sort-filter">प्रोफ़ाइल क्रम</label><select id="sort-filter"><option value="rank">रैंक के अनुसार</option><option value="name">नाम: A से Z</option><option value="age-asc">सबसे कम आयु पहले</option><option value="age-desc">सबसे अधिक आयु पहले</option><option value="updated">हाल में समीक्षा की गई</option></select>
+    <button id="clear-filters" class="clear-button" type="button">रीसेट</button>
+  </div>
+  <div class="directory-layout"><div class="directory-main"><div id="profile-grid" class="profile-grid" aria-live="polite"></div></div><aside class="ad-slot" aria-label="विज्ञापन"><span>Advertisements</span><p>विज्ञापन निर्देशिका के साथ वाली जगह में दिखेगा।</p></aside></div>
+  <p class="profile-meta">हर व्यक्ति की विश्व, भारत, मध्य प्रदेश और भोपाल की व्यक्तिगत रैंक साथ दिखाई जाती है। <strong>—</strong> का अर्थ है कि सत्यापित प्रकाशित रैंक उपलब्ध नहीं है; इसे शून्य न समझें।</p>
+</section>
+
 <section class="directory-section" id="research-faq" aria-labelledby="research-faq-title">
   <div class="eyebrow">रिसर्च से जुड़े सवाल</div>
   <h2 id="research-faq-title">अक्सर पूछे जाने वाले प्रश्न</h2>
@@ -32,4 +56,8 @@
 <section class="india-note"><div class="eyebrow">PREMIUM RESEARCH</div><h2>अधिक गहराई।<br><span class="gold">अलग तकनीकी विश्लेषण।</span></h2><p>प्रीमियम रिसर्च और तकनीकी विश्लेषण अभी लॉन्च नहीं हुए हैं। सार्वजनिक प्रोफ़ाइल और मुफ्त तुलना उपलब्ध हैं; खाता पंजीकरण और भुगतान फिलहाल बंद हैं।</p><a class="button button-outline" href="./technical-analysis.html">टेक्निकल एनालिसिस जानकारी ↗</a></section></main>
 <footer class="site-footer"><a href="./" class="brand"><span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a><div class="footer-links"><a href="./global-top-100.html">दुनिया</a><a href="./india-top-100.html">भारत</a><a href="./compare.html">तुलना</a><a href="../methodology.html">कार्यप्रणाली</a><a href="../privacy.html">गोपनीयता</a><a href="../terms.html">नियम</a><a href="../">English</a></div><p>RICHLIST के संपत्ति आँकड़े सार्वजनिक स्रोतों पर आधारित अनुमान हैं, सत्यापित निजी वित्तीय विवरण नहीं।</p></footer>
 <script>(()=>{const b=document.querySelector(".menu-toggle"),n=document.getElementById("hi-nav");if(b&&n)b.addEventListener("click",()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(o));n.classList.toggle("open",o);});})();</script>
+<script src="/assets/age.js" defer></script>
+<script src="/assets/directory-social-links.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/assets/directory-tools.js" defer></script>
 </body></html>

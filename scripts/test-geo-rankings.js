@@ -513,7 +513,7 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 assert.ok(homepageDirectoryRenderer.includes("profile.rank_india_personal_2026") &&
   homepageDirectoryRenderer.includes("profile.rank_global_personal_2026"),
-  "The homepage rank selector must use personal ranks rather than Forbes source-list ranks.");
+  "The homepage rank selector must use person-level ranks rather than source-list ranks.");
 const homepageRankBindings = [
   ["world", "World Personal Rank", "profile.rank_global_personal_2026"],
   ["india", "India Personal Rank", "profile.rank_india_personal_2026"],
@@ -527,45 +527,48 @@ for (const [scope, label, field] of homepageRankBindings) {
   assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
     "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
-assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
-  "Homepage geographic ranks must have a dedicated table-cell style.");
-assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
+assert.ok(homepageDirectoryRenderer.includes("market-rank-stack-cell") &&
+  homepageDirectoryRenderer.includes("market-rank-entry"),
+  "Homepage must show all four geographic ranks inside one compact Rank cell.");
+assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(value) && value > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
 assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank"') &&
   homepageDirectoryRenderer.includes('india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank"') &&
   homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank"') &&
   homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"'),
-  "Homepage directory must localise all four geographic rank headers.");
+  "Homepage directory must localise all four geographic rank labels.");
 
-
-const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
-const rankViewOptions = [
-  ["world", "World Personal Wealth", "profile.rank_global_personal_2026"],
-  ["india", "India Personal Wealth", "profile.rank_india_personal_2026"],
-  ["madhya-pradesh", "Madhya Pradesh Personal Wealth", "profile.rank_madhya_pradesh_personal_2026"],
-  ["bhopal", "Bhopal Personal Wealth", "profile.rank_bhopal_personal_2026"]
-];
-assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world"'),
-  "World Rank must be the default homepage ranking view.");
-assert.ok(rankViewRenderer.includes('rankViewFilter.id = "rank-view-filter"'),
-  "The homepage must expose an accessible rank-view selector.");
-for (const [scope, label, field] of rankViewOptions) {
-  assert.ok(rankViewRenderer.includes('value: "' + scope + '"'), "Rank selector must include " + label + ".");
-  assert.ok(rankViewRenderer.includes(field), "Rank selector must read the reviewed " + label + " field.");
-}
-assert.ok(rankViewRenderer.includes('rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
-  "Each rank view must include only profiles with a published rank in that selected scope.");
+const rankViewRenderer = homepageDirectoryRenderer;
+assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById("home-rank-scope-filter") ? "all" : "world"'),
+  "The homepage must default to All ranks.");
+assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
+  rankViewRenderer.includes('button.dataset.homeRankScope'),
+  "The homepage must use accessible scope filter buttons.");
+assert.ok(rankViewRenderer.includes('selectedRankScope === "all"') &&
+  rankViewRenderer.includes('profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
+  "All shows every published profile while regional views include only profiles with a reviewed rank.");
 assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
-  "The homepage directory must sort by the selected ranking when rank sort is active.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{') &&
-  rankViewRenderer.includes('if (sort) sort.value = "rank";'),
-  "Changing the selected ranking view must restore rank-first ordering and refresh the directory.");
-assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
-  "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
-  "Clear filters must restore the default World ranking view.");
-
+  "The homepage directory must sort regional views by the selected personal rank.");
+assert.ok(rankViewRenderer.includes('selectedRankScope = button.dataset.homeRankScope || "all"') &&
+  rankViewRenderer.includes("setRankScopeButtonState()"),
+  "Changing a rank filter button must refresh the visible profiles and active state.");
+assert.ok(rankViewRenderer.includes('selectedRankScope = "all"'),
+  "Clear filters must restore All ranks.");
+for (const pagePath of ["index.html","hi/index.html"]) {
+  const html = fs.readFileSync(new URL("../" + pagePath, import.meta.url), "utf8");
+  for (const scope of ["all","world","india","madhya-pradesh","bhopal"]) {
+    assert.ok(html.includes('data-home-rank-scope="' + scope + '"'),
+      pagePath + " must expose the " + scope + " rank filter.");
+  }
+  for (const id of ["home-rank-scope-filter","search-input","country-filter","industry-filter","gender-filter","age-filter","sort-filter","clear-filters","profile-grid","result-count"]) {
+    assert.ok(html.includes('id="' + id + '"'), pagePath + " must expose " + id + " for the shared live directory.");
+  }
+  assert.ok(html.includes('src="/app.js"') || html.includes('src="/app.js?'),
+    pagePath + " must load the shared directory renderer.");
+}
+assert.ok(!rankViewRenderer.includes("rankViewFilter") && !rankViewRenderer.includes("rank-view-filter"),
+  "The old single-scope dropdown must be removed.");
 const historicalRegional = JSON.parse(fs.readFileSync(new URL("../data/regional-wealth-history-2024.json", import.meta.url), "utf8"));
 assert.equal(historicalRegional.source_list_year, 2024);
 assert.equal(historicalRegional.article_published_date, "2025-10-02");

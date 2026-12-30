@@ -39,17 +39,24 @@
   grid.classList.add("market-table-container");
 
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
-  const rankViewOptions = [
-    { value: "world", english: "World Personal Wealth", hindi: "विश्व व्यक्तिगत संपत्ति" },
-    { value: "india", english: "India Personal Wealth", hindi: "भारत व्यक्तिगत संपत्ति" },
-    { value: "madhya-pradesh", english: "Madhya Pradesh Personal Wealth", hindi: "मध्य प्रदेश व्यक्तिगत संपत्ति" },
-    { value: "bhopal", english: "Bhopal Personal Wealth", hindi: "भोपाल व्यक्तिगत संपत्ति" }
-  ];
   const rankScopeLabels = {
     world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank",
     india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank",
     "madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank",
     bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"
+  };
+  const rankShortLabels = {
+    world: hindi ? "विश्व" : "World",
+    india: hindi ? "भारत" : "India",
+    "madhya-pradesh": "MP",
+    bhopal: hindi ? "भोपाल" : "Bhopal"
+  };
+  const rankScopeNames = {
+    all: hindi ? "सभी रैंक" : "All ranks",
+    world: hindi ? "विश्व रैंक" : "World rank",
+    india: hindi ? "भारत रैंक" : "India rank",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh rank",
+    bhopal: hindi ? "भोपाल रैंक" : "Bhopal rank"
   };
   const rankValueForScope = {
     world: profile => profile.rank_global_personal_2026,
@@ -57,32 +64,18 @@
     "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
     bhopal: profile => profile.rank_bhopal_personal_2026
   };
-  const rankScopes = Object.keys(rankScopeLabels);
+  const rankScopes = Object.keys(rankValueForScope);
   const getRankValue = (profile, scope) => {
     const value = Number(rankValueForScope[scope]?.(profile));
     return Number.isInteger(value) && value > 0 ? value : null;
   };
-  const filters = document.querySelector(".filters");
-  let rankViewFilter = null;
-  if (filters) {
-    const label = document.createElement("label");
-    label.className = "rank-view-control";
-    rankViewFilter = document.createElement("select");
-    rankViewFilter.id = "rank-view-filter";
-    rankViewFilter.setAttribute("aria-label", hindi ? "रैंकिंग का प्रकार चुनें" : "Choose ranking view");
-    rankViewOptions.forEach(optionData => {
-      const option = document.createElement("option");
-      option.value = optionData.value;
-      option.textContent = hindi ? optionData.hindi : optionData.english;
-      rankViewFilter.append(option);
+  const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
+  let selectedRankScope = document.getElementById("home-rank-scope-filter") ? "all" : "world";
+  const setRankScopeButtonState = () => {
+    rankScopeButtons.forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.homeRankScope === selectedRankScope));
     });
-    rankViewFilter.value = "world";
-    const labelText = document.createElement("span");
-    labelText.textContent = hindi ? "रैंकिंग देखें" : "Rank View";
-    label.append(labelText, rankViewFilter);
-    filters.prepend(label);
-  }
-
+  };
   let profiles = [];
   const normalize = value => String(value || "").trim().toLowerCase();
   const unique = key => [...new Set(profiles.map(item => item[key]).filter(Boolean))].sort();
@@ -103,25 +96,36 @@
     return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
   }
 
-  function makeGeographicRankCell(value, label, active = false) {
+  function makeGeographicRankStack(profile) {
     const cell = document.createElement("td");
-    cell.className = "market-geographic-rank-cell" + (active ? " is-active" : "");
-    const numeric = Number(value);
-    const ranked = Number.isInteger(numeric) && numeric > 0;
-    const number = document.createElement("strong");
-    number.textContent = ranked ? "#" + numeric : "—";
-    number.setAttribute("aria-label", ranked ? label + " #" + numeric : label + ": Not ranked");
-    cell.append(number);
+    cell.className = "market-rank-stack-cell";
+    cell.setAttribute("aria-label", hindi ? "चार भौगोलिक व्यक्तिगत रैंक" : "Four geographic personal ranks");
+    const stack = document.createElement("div");
+    stack.className = "market-rank-stack";
+    rankScopes.forEach(scope => {
+      const value = getRankValue(profile, scope);
+      const entry = document.createElement("span");
+      entry.className = "market-rank-entry";
+      entry.dataset.rankKey = scope;
+      entry.dataset.rankValue = value === null ? "" : String(value);
+      entry.title = value === null ? rankScopeLabels[scope] + (hindi ? ": रैंक उपलब्ध नहीं" : ": not available") : rankScopeLabels[scope] + " · #" + value;
+      const label = document.createElement("span");
+      label.className = "market-rank-label";
+      label.textContent = rankShortLabels[scope];
+      const number = document.createElement("strong");
+      number.className = "market-rank-value";
+      number.textContent = value === null ? "—" : "#" + value;
+      entry.setAttribute("aria-label", value === null ? rankScopeLabels[scope] + (hindi ? ": उपलब्ध नहीं" : ": not available") : rankScopeLabels[scope] + " #" + value);
+      entry.append(label,number);
+      stack.append(entry);
+    });
+    cell.append(stack);
     return cell;
   }
 
-  function makeRow(profile, orderedRankScopes) {
+  function makeRow(profile) {
     const row = document.createElement("tr");
     row.className = "market-row";
-
-    const rankCells = orderedRankScopes.map((scope, index) =>
-      makeGeographicRankCell(getRankValue(profile, scope), rankScopeLabels[scope], index === 0)
-    );
 
     const personCell = document.createElement("td");
     personCell.className = "market-person-cell";
@@ -149,9 +153,9 @@
     const details = document.createElement("span");
     details.className = "market-person-details";
     const name = document.createElement("strong");
-    name.textContent = profile.name;
+    name.textContent = hindi ? (profile.name_hi || profile.name) : profile.name;
     const meta = document.createElement("small");
-    const parts = [profile.country,profile.industry];
+    const parts = [hindi && profile.country === "India" ? "भारत" : profile.country,hindi ? (profile.industry_hi || profile.industry) : profile.industry];
     meta.textContent = parts.filter(Boolean).join(" · ");
     details.append(name,meta);
     link.append(photo,details);
@@ -183,8 +187,7 @@
     worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
     worthCell.append(worth,worthDate);
 
-    const [primaryRankCell, ...secondaryRankCells] = rankCells;
-    row.append(primaryRankCell,personCell,worthCell,ageCell,...secondaryRankCells);
+    row.append(makeGeographicRankStack(profile),personCell,worthCell,ageCell);
     return row;
   }
 
@@ -196,17 +199,19 @@
     select.value = values.includes(previousValue) ? previousValue : "";
   }
 
-  function renderTable(visible, selectedRankScope) {
+  function renderTable(visible) {
     grid.replaceChildren();
     if (!visible.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state market-empty";
       const heading = document.createElement("h3");
-      heading.textContent = profiles.length ? "No matching profiles." : "Research is underway.";
+      heading.textContent = profiles.length
+        ? (hindi ? "कोई मेल खाती प्रोफ़ाइल नहीं मिली।" : "No matching profiles.")
+        : (hindi ? "रिसर्च जारी है।" : "Research is underway.");
       const paragraph = document.createElement("p");
       paragraph.textContent = profiles.length
-        ? "Try another search or clear the filters."
-        : "Profiles appear after identity, photographs and public-source facts are reviewed.";
+        ? (hindi ? "दूसरी खोज करें या फ़िल्टर रीसेट करें।" : "Try another search or clear the filters.")
+        : (hindi ? "प्रोफ़ाइल पहचान और सार्वजनिक स्रोतों की समीक्षा के बाद दिखाई देंगी।" : "Profiles appear after identity and public-source facts are reviewed.");
       empty.append(heading,paragraph);
       grid.append(empty);
       return;
@@ -215,15 +220,12 @@
     const scroll = document.createElement("div");
     scroll.className = "market-table-scroll";
     const table = document.createElement("table");
-    table.className = "market-table";
+    table.className = "market-table market-table-home";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    const orderedRankScopes = [selectedRankScope, ...rankScopes.filter(scope => scope !== selectedRankScope)];
-    const columnLabels = [
-      rankScopeLabels[orderedRankScopes[0]],
-      ...(hindi ? ["व्यक्ति", "कुल संपत्ति", "आयु"] : ["Person", "Net worth", "Age"]),
-      ...orderedRankScopes.slice(1).map(scope => rankScopeLabels[scope])
-    ];
+    const columnLabels = hindi
+      ? ["रैंक","व्यक्ति","कुल संपत्ति","आयु"]
+      : ["Rank","Person","Net worth","Age"];
     columnLabels.forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
@@ -232,14 +234,14 @@
     });
     head.append(headerRow);
     const body = document.createElement("tbody");
-    visible.forEach(profile=>body.append(makeRow(profile, orderedRankScopes)));
+    visible.forEach(profile=>body.append(makeRow(profile)));
     table.append(head,body);
     scroll.append(table);
     const note = document.createElement("p");
     note.className = "market-table-note";
     note.textContent = hindi
-      ? "— का अर्थ है कि व्यक्ति उस क्षेत्र की सूची में रैंक नहीं है। शेष कॉलम देखने के लिए तालिका को क्षैतिज रूप से स्क्रॉल करें।"
-      : "A dash means the person is not ranked in that region. Scroll horizontally to see the remaining columns.";
+      ? "हर व्यक्ति की विश्व, भारत, मध्य प्रदेश और भोपाल की रैंक साथ दिखाई जाती है। — का अर्थ है कि उस क्षेत्र की सत्यापित प्रकाशित रैंक उपलब्ध नहीं है।"
+      : "Each person shows World, India, Madhya Pradesh and Bhopal personal ranks together. A dash means no verified published rank is available for that region.";
     grid.append(scroll,note);
   }
 
@@ -249,13 +251,14 @@
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
-    const selectedRankScope = rankViewFilter?.value || "world";
-    const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
+    const rankedProfiles = selectedRankScope === "all"
+      ? profiles
+      : profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
 
     let visible = rankedProfiles.filter(profile => {
       const searchable = [
-        profile.name,profile.country,profile.industry,profile.source_of_wealth,
-        profile.organization,profile.position,...(profile.companies || [])
+        profile.name,profile.name_hi,profile.country,profile.industry,profile.industry_hi,profile.source_of_wealth,
+        profile.organization,profile.position,profile.position_hi,...(profile.companies || [])
       ].map(normalize).join(" ");
       const profileGender = profile.gender || "Not publicly disclosed";
       const age = window.RICHLIST_AGE ? window.RICHLIST_AGE.getAge(profile) : null;
@@ -268,7 +271,7 @@
     });
 
     if (sort?.value === "name") {
-      visible.sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+      visible.sort((a,b)=>String(hindi ? (a.name_hi || a.name) : a.name).localeCompare(String(hindi ? (b.name_hi || b.name) : b.name)));
     } else if (sort?.value === "updated") {
       visible.sort((a,b)=>String(b.reviewed_at || "").localeCompare(String(a.reviewed_at || "")));
     } else if (sort?.value === "age-asc" || sort?.value === "age-desc") {
@@ -280,28 +283,29 @@
         if (ageB === null) return -1;
         return direction * (ageA - ageB);
       });
-    } else {
+    } else if (selectedRankScope !== "all") {
       visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope));
     }
 
-    const selectedRankName = rankViewOptions.find(option => option.value === selectedRankScope);
-    const rankViewLabel = selectedRankName ? (hindi ? selectedRankName.hindi : selectedRankName.english) : selectedRankScope;
+    const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.all;
     count.textContent = hindi
-      ? visible.length + " दिख रहे हैं · " + rankedProfiles.length + " व्यक्ति " + rankViewLabel + " सूची में"
-      : visible.length + " shown · " + rankedProfiles.length + " people in " + rankViewLabel + " ranking";
+      ? visible.length + " प्रोफ़ाइल · " + rankViewLabel
+      : visible.length + " profiles · " + rankViewLabel;
     const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender || selectedAge ||
-      selectedRankScope !== "world" || (sort && sort.value !== "rank"));
-    clear.classList.toggle("visible",hasFilters);
-    renderTable(visible, selectedRankScope);
+      selectedRankScope !== "all" || (sort && sort.value !== "rank"));
+    if (clear) clear.classList.toggle("visible",hasFilters);
+    renderTable(visible);
   }
 
   [search,country,industry,gender,ageFilter,sort].forEach(control=>{
     if (control) control.addEventListener("input",render);
   });
-  if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{
+  if (rankScopeButtons.length) rankScopeButtons.forEach(button => button.addEventListener("click",()=>{
+    selectedRankScope = button.dataset.homeRankScope || "all";
+    setRankScopeButtonState();
     if (sort) sort.value = "rank";
     render();
-  });
+  }));
 
   if (clear) clear.addEventListener("click",()=>{
     if (search) search.value = "";
@@ -310,7 +314,8 @@
     if (gender) gender.value = "";
     if (ageFilter) ageFilter.value = "";
     if (sort) sort.value = "rank";
-    if (rankViewFilter) rankViewFilter.value = "world";
+    selectedRankScope = "all";
+    setRankScopeButtonState();
     render();
   });
 
@@ -349,7 +354,7 @@
         if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
         return payload.data;
       }),
-      fetch("./data/billionaires.json", { cache: "no-store" }).then(async response => {
+      fetch("/data/billionaires.json", { cache: "no-store" }).then(async response => {
         if (!response.ok) throw new Error("Static profile dataset unavailable");
         const records = await response.json();
         if (!Array.isArray(records)) throw new Error("Invalid static profile dataset");
@@ -386,11 +391,11 @@
       profiles = Array.isArray(data) ? data.filter(profile=>
         profile && profile.status === "published" && profile.name
       ) : [];
-      fill(country,unique("country"),"All countries");
-      fill(industry,unique("industry"),"All industries");
+      fill(country,unique("country"),hindi ? "सभी देश" : "All countries");
+      fill(industry,unique("industry"),hindi ? "सभी उद्योग" : "All industries");
       const genderOptions = unique("gender");
       genderOptions.push("Not publicly disclosed");
-      fill(gender,[...new Set(genderOptions)],"All genders");
+      fill(gender,[...new Set(genderOptions)],hindi ? "सभी जेंडर" : "All genders");
       render();
     })
     .catch(()=>{

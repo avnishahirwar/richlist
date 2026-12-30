@@ -967,3 +967,19 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .ranking-page-bhopal .ranking-empty-state td{padding:26px 18px;background:#101722;color:#aab5c2;text-align:center;font-size:12px;line-height:1.6}
 @media(max-width:1100px){.ranking-page-bhopal .ranking-layout{grid-template-columns:minmax(0,1fr)}.ranking-page-bhopal .ad-slot{position:static;min-height:110px;margin-top:20px}}
 @media(max-width:760px){.ranking-table-bhopal{min-width:810px}.ranking-page-bhopal .ranking-scope-filter{gap:6px}.ranking-page-bhopal .ranking-scope-filter-label{width:100%;margin-bottom:2px}}
+
+/* Homepage geographic personal-rank filters and compact four-rank cell. */
+.home-rank-scope-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#111824}
+.home-rank-scope-filter-label{margin-right:5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.home-rank-scope-filter button{min-height:36px;padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:#0c131e;color:#c5ced7;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.home-rank-scope-filter button:hover,.home-rank-scope-filter button:focus-visible{border-color:var(--gold);outline:none;color:var(--gold2)}
+.home-rank-scope-filter button[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,182,110,.14);color:var(--gold2)}
+.market-table-home{min-width:900px}
+.market-rank-stack-cell{width:190px;min-width:190px;padding:10px 11px!important}
+.market-rank-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:165px}
+.market-rank-entry{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;border:1px solid rgba(255,255,255,.055);border-radius:6px;background:rgba(255,255,255,.025)}
+.market-rank-label{overflow:hidden;color:#9ca8b7;font-size:9px;font-weight:800;letter-spacing:.045em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.market-rank-value{flex:0 0 auto;color:#d3d9e0;font:700 13px var(--serif)}
+.market-rank-entry[data-rank-value=""] .market-rank-value{color:#808c9b}
+.market-rank-entry[data-rank-key="bhopal"] .market-rank-value{color:var(--gold2)}
+@media(max-width:760px){.home-rank-scope-filter{gap:6px}.home-rank-scope-filter-label{width:100%;margin:0 0 2px}.home-rank-scope-filter button{flex:1 1 72px;padding-inline:9px}.market-table-home{min-width:820px}.market-rank-stack-cell{width:175px;min-width:175px}}
