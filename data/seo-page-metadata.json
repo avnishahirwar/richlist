@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T06:41:50.974Z",
+  "generated_at": "2026-12-30T07:00:00.000Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -9779,6 +9779,50 @@
         "Zhong Shanshan business profile",
         "Nongfu Spring Co., Ltd.",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "bloomberg-index.html": {
+      "language": "en",
+      "title": "Bloomberg Billionaires Index — External Source | RICHLIST",
+      "description": "Open the official Bloomberg Billionaires Index. RICHLIST cross-references 13 existing Indian profiles without reproducing Bloomberg rankings or wealth figures.",
+      "canonical": "https://richlist.pages.dev/bloomberg-index",
+      "robots": "index,follow",
+      "focus_keyword": "Bloomberg Billionaires Index",
+      "secondary_keywords": [
+        "official Bloomberg billionaire ranking",
+        "RICHLIST Bloomberg profile cross-reference",
+        "Indian billionaire profiles"
+      ],
+      "meta_keywords": [
+        "Bloomberg Billionaires Index",
+        "official Bloomberg billionaire ranking",
+        "RICHLIST Bloomberg profile cross-reference",
+        "Indian billionaire profiles"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "hi/bloomberg-index.html": {
+      "language": "hi",
+      "title": "Bloomberg Billionaires Index — बाहरी स्रोत | RICHLIST",
+      "description": "Bloomberg की आधिकारिक अरबपति सूची सीधे देखें। RICHLIST पहले से जुड़े 13 भारतीय प्रोफाइल दिखाता है; Bloomberg के रैंक और संपत्ति आँकड़े कॉपी नहीं करता।",
+      "canonical": "https://richlist.pages.dev/hi/bloomberg-index",
+      "robots": "index,follow",
+      "focus_keyword": "Bloomberg Billionaires Index",
+      "secondary_keywords": [
+        "Bloomberg अरबपति सूची",
+        "RICHLIST Bloomberg profile cross-reference",
+        "भारतीय अरबपति प्रोफाइल"
+      ],
+      "meta_keywords": [
+        "Bloomberg Billionaires Index",
+        "Bloomberg अरबपति सूची",
+        "RICHLIST Bloomberg profile cross-reference",
+        "भारतीय अरबपति प्रोफाइल"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
