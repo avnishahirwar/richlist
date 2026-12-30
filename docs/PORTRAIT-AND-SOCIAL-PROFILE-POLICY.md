@@ -40,3 +40,12 @@ The deployment sequence is:
 5. commit the generated assets and content.
 
 The image inventory and the SEO image sitemap must match the actual rendered HTML. A successful build or CI run is not evidence of production deployment; verify the Cloudflare Pages production deployment and live profile pages separately.
+
+
+## Media mentions and public coverage
+
+A profile's media-mentions section is a source index, not an endorsement. Each entry must carry a publisher, exact page title, direct HTTPS URL, a publication date where one is supplied, a mention type, a dated review marker, and an evidence label. Use `reported` for source references that have not been independently checked end-to-end; do not call them verified merely because a citation was present in an earlier research note. Include only material that names or clearly profiles the person or expressly includes them in a ranking. Keep article summaries original and brief; do not republish article text, photographs, paywalled content, or proprietary ranking tables. Exclude social-media rumours, unrelated namesakes, sponsored promotion without disclosure, and company-only pages that do not materially mention the individual. A missing record means no eligible item has been recorded, not that no coverage exists.
+
+## Personal vehicles and vessels
+
+Use the personal-assets schema for cars, aircraft, yachts and cruise ships. Record a cruise ship only when an identifiable vessel and a source-supported personal/family/company ownership, charter or use relationship is documented. Do not relabel a yacht as a cruise ship or infer a person's asset from their company's fleet. Preserve the distinction between ownership, family ownership, company ownership, leasing, chartering and use-only association. When evidence is absent, leave the array empty and show the "not yet publicly sourced" state rather than implying no asset exists.
