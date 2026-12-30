@@ -8,6 +8,26 @@ const countries=readFileSync("countries.html","utf8"),hiCountries=readFileSync("
 const script=readFileSync("assets/locations.js","utf8"),css=readFileSync("assets/locations.css","utf8");
 assert.equal(data.states.length,28,"Exactly 28 states are included; union territories are excluded");
 assert.equal(data.districts.length,55,"All 55 Madhya Pradesh districts are included");
+assert.equal(data.districts.filter(r=>r.status==="leader").length,2,"Only Bhopal and Indore are source-reported local leaders");
+assert.equal(data.districts.filter(r=>r.status==="candidate").length,1,"Dhar is a business-location candidate only");
+assert.equal(data.districts.filter(r=>r.status==="pending").length,52,"Other districts remain unverified");
+for(const r of data.districts) {
+ assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending","District person/source consistency: "+r.slug);
+}
+
+assert.equal(data.states.filter(r=>r.status==="leader").length,10,"Ten states have a source-reported 2026 leader");
+assert.equal(data.states.filter(r=>r.status==="origin").length,3,"Origin-only names must be explicit");
+assert.equal(data.states.filter(r=>r.status==="candidate").length,2,"Candidates must not be reported as #1");
+assert.equal(data.states.filter(r=>r.status==="pending").length,13,"Thirteen states remain unverified");
+for(const r of [...data.states,...data.districts]) {
+ assert.ok(["leader","origin","candidate","pending"].includes(r.status),"Unexpected regional status for "+r.slug);
+ if(r.person) {
+  assert.ok(r.person.name && r.person.sources?.length,"Every selected person needs a source");
+  assert.ok(r.person.basis_en && r.person.basis_hi,"Every selected person needs a geography/evidence note");
+  assert.ok(r.status!=="pending","Pending regions cannot carry a selected person");
+ }
+}
+
 for(const [label,html] of [["English state directory",en],["Hindi state directory",hi]]) {
  assert.equal((html.match(/data-type="state"/g)||[]).length,28,label+" contains 28 states");
  assert.equal((html.match(/data-type="ut"/g)||[]).length,0,label+" excludes union territories");
