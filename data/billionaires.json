@@ -5167,7 +5167,7 @@
     "position": "Chairperson",
     "organization": "USV Private Limited",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1957-03-09",
     "country": "India",
     "religion": null,
     "public_business_address": null,
@@ -5247,15 +5247,27 @@
         "url": "https://en.wikipedia.org/wiki/Leena_Tewari",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Meet The Pharma Queen with an Empire Worth Around Rs. 30,000 Cr",
+        "publisher": "YourStory",
+        "url": "https://yourstory.com/2024/01/leena-tewari-business-leader-philanthropist-journey",
+        "accessed_date": "2026-12-30",
+        "published_date": "2024-01-16"
       }
     ],
     "regional_rankings": {},
     "name_hi": "लीना गांधी तिवारी",
     "summary_hi": "लीना गांधी तिवारी USV Private Limited से जुड़े फार्मास्यूटिकल्स क्षेत्र के सार्वजनिक रूप से पहचाने जाने वाले कारोबारी नेतृत्व हैं। उपलब्ध सार्वजनिक स्रोतों में उनकी भूमिका Chairperson के रूप में दर्ज है। संपत्ति का प्रकाशित अनुमान 2026-09-11 का तृतीय-पक्ष आँकड़ा है; यह सत्यापित निजी वित्तीय विवरण या नकद राशि नहीं है। विस्तृत स्रोत और समीक्षा की तारीख नीचे दी गई है।",
     "industry_hi": "फार्मास्यूटिकल्स",
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes reports an age but does not publish a verified full date of birth in the referenced profile.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Meet The Pharma Queen with an Empire Worth Around Rs. 30,000 Cr",
+      "publisher": "YourStory",
+      "url": "https://yourstory.com/2024/01/leena-tewari-business-leader-philanthropist-journey",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 69,
     "reported_age_as_of": "2026-12-26",
     "reported_age_source": {
@@ -7836,7 +7848,7 @@
     "position_hi": "Chairman, LA Clippers; former CEO of Microsoft",
     "organization": "LA Clippers; Microsoft",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1956-03-24",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -7906,13 +7918,25 @@
         "published_date": "2026-12-29",
         "accessed_date": "2026-12-29",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Steve Ballmer Fast Facts — CNN Editorial Research, birth date",
+        "publisher": "CNN Editorial Research via KESQ",
+        "url": "https://kesq.com/news/national-world/cnn-national/2026/03/18/steve-ballmer-fast-facts-4/",
+        "accessed_date": "2026-12-30",
+        "published_date": "2026-03-18"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Steve Ballmer Fast Facts — CNN Editorial Research, birth date",
+      "publisher": "CNN Editorial Research via KESQ",
+      "url": "https://kesq.com/news/national-world/cnn-national/2026/03/18/steve-ballmer-fast-facts-4/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 69,
     "reported_age_as_of": "2026-03-10",
     "reported_age_source": {
@@ -8952,7 +8976,7 @@
     "position_hi": "Founder, President and Chief Executive Officer",
     "organization": "NVIDIA",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1963-02-17",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -9034,13 +9058,25 @@
         "published_date": "2026-12-29",
         "accessed_date": "2026-12-29",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Nvidia is in a Lot of Ways, Really an Algorithm Company — early-life profile",
+        "publisher": "The Economic Times",
+        "url": "https://www.jkcement.com/wp-content/uploads/2024/10/ET-Mumbai-28.10.2024.pdf#page=1",
+        "accessed_date": "2026-12-30",
+        "published_date": "2024-10-28"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Nvidia is in a Lot of Ways, Really an Algorithm Company — early-life profile",
+      "publisher": "The Economic Times",
+      "url": "https://www.jkcement.com/wp-content/uploads/2024/10/ET-Mumbai-28.10.2024.pdf#page=1",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 63,
     "reported_age_as_of": "2026-03-10",
     "reported_age_source": {
@@ -16316,7 +16352,7 @@
     "position_hi": "संस्थापक, CEO एवं सह-मुख्य निवेश अधिकारी",
     "organization": "Citadel LLC; Citadel Securities",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1968-10-15",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -16384,13 +16420,24 @@
         "url": "https://news.harvard.edu/gazette/story/2014/02/kenneth-griffin-makes-largest-gift-in-harvard-college-history/",
         "source_type": "university_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "The File on Citadel’s Ken Griffin — biographical profile",
+        "publisher": "Chicago Magazine",
+        "url": "https://www.chicagomag.com/chicago-magazine/june-2011/the-file-on-citadels-ken-griffin/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "The File on Citadel’s Ken Griffin — biographical profile",
+      "publisher": "Chicago Magazine",
+      "url": "https://www.chicagomag.com/chicago-magazine/june-2011/the-file-on-citadels-ken-griffin/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 58,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -17676,7 +17723,7 @@
     "position_hi": "चेयरमैन एवं मुख्य कार्यकारी अधिकारी",
     "organization": "FMR LLC; Fidelity Investments",
     "gender": "Female",
-    "date_of_birth": null,
+    "date_of_birth": "1961-12-19",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -17746,13 +17793,24 @@
           "reported_age",
           "publisher_reported_age"
         ]
+      },
+      {
+        "title": "Johnson, Abigail — biographical reference entry",
+        "publisher": "Encyclopedia.com",
+        "url": "https://www.encyclopedia.com/books/culture-magazines/johnson-abigail",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Johnson, Abigail — biographical reference entry",
+      "publisher": "Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/books/culture-magazines/johnson-abigail",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 65,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -19298,7 +19356,7 @@
     "organization": "B Capital; Meta Platforms",
     "gender": "Male",
     "country": "Brazil",
-    "date_of_birth": null,
+    "date_of_birth": "1982-03-19",
     "family_members": [],
     "education": [
       {
@@ -19369,13 +19427,24 @@
         "url": "https://en.wikipedia.org/wiki/Eduardo_Saverin",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Eduardo Saverin — OCLC WorldCat authoritative person record, significant date",
+        "publisher": "OCLC WorldCat Entities",
+        "url": "https://entities.oclc.org/worldcat/entity/E39PBJy4cRTvK4dgbBkJYdxdQq.html",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Eduardo Saverin — OCLC WorldCat authoritative person record, significant date",
+      "publisher": "OCLC WorldCat Entities",
+      "url": "https://entities.oclc.org/worldcat/entity/E39PBJy4cRTvK4dgbBkJYdxdQq.html",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 44,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -19649,7 +19718,7 @@
     "organization": "Tencent Holdings",
     "gender": "Male",
     "country": "China",
-    "date_of_birth": null,
+    "date_of_birth": "1971-10-29",
     "family_members": [],
     "education": [
       {
@@ -19723,13 +19792,24 @@
         "url": "https://en.wikipedia.org/wiki/Pony_Ma",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Ma Huateng — Panache People 101 profile, Birth Details",
+        "publisher": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/panache/panache-people-101/ma-huateng/profileshow/81271133.cms",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Ma Huateng — Panache People 101 profile, Birth Details",
+      "publisher": "The Economic Times",
+      "url": "https://economictimes.indiatimes.com/panache/panache-people-101/ma-huateng/profileshow/81271133.cms",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 55,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
