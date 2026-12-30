@@ -92,10 +92,10 @@ function ensureProfileShells(people) {
         : " The annual valuation date is 1 March 2026, separate from current real-time wealth ranks.";
       const rawDescription = clean(descriptionPrefix + summary + descriptionSuffix);
       const description = rawDescription.length > 160
-        ? rawDescription.slice(0, 159).replace(/\\s+\\S*$/, "") + "…"
+        ? rawDescription.slice(0, 159).replace(/\s+\S*$/, "") + "…"
         : rawDescription;
-      html = html.replace(/<meta\\b(?=[^>]*name=["']description["'])[^>]*>/i,
-        tag => tag.replace(/content=(["'])[^"']*\\1/i, 'content="' + escapeHtml(description) + '"'));
+      html = html.replace(/<meta\b(?=[^>]*name=["']description["'])[^>]*>/i,
+        tag => tag.replace(/content=(["'])[^"']*\1/i, 'content="' + escapeHtml(description) + '"'));
       html = html.replace('<meta name="robots" content="noindex,follow">', '<meta name="robots" content="index,follow">');
       const backLink = hindi
         ? '<a class="text-link" href="./global-top-100.html">← वैश्विक सूची</a>'
