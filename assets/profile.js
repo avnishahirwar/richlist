@@ -81,6 +81,52 @@
     container.append(row);
   }
 
+  function syncPublicBirthFacts(profile, publicBirth) {
+    const facts = byId("profile-facts");
+    if (!facts) return;
+    const familyGroup = profile.profile_type === "family_wealth_group";
+    const fallback = familyGroup
+      ? (locale === "hi" ? "परिवार/समूह प्रोफ़ाइल पर लागू नहीं" : "Not applicable to a family/group profile")
+      : (locale === "hi" ? "सत्यापित सार्वजनिक स्रोत उपलब्ध नहीं" : "Not publicly disclosed in verified sources");
+    const ageValue = !familyGroup && publicBirth.ageProfile && window.RICHLIST_AGE?.formatAge
+      ? window.RICHLIST_AGE.formatAge(publicBirth.ageProfile)
+      : "";
+
+    const findRow = labels => Array.from(facts.querySelectorAll(".detail-row")).find(row => {
+      const label = row.querySelector(".detail-label")?.textContent?.trim();
+      return labels.includes(label);
+    });
+
+    const upsert = (labels, label, value, defaultText, afterRow = null) => {
+      let row = findRow(labels);
+      if (!row) {
+        row = make("div", "detail-row");
+        row.append(make("div", "detail-label", label), make("div", "detail-value", ""));
+        if (afterRow && afterRow.parentNode === facts) afterRow.insertAdjacentElement("afterend", row);
+        else facts.append(row);
+      }
+      const labelNode = row.querySelector(".detail-label");
+      const valueNode = row.querySelector(".detail-value");
+      if (labelNode) labelNode.textContent = label;
+      if (valueNode) valueNode.textContent = value || defaultText;
+      return row;
+    };
+
+    const dobRow = upsert(
+      ["Date of birth", "जन्मतिथि"],
+      locale === "hi" ? "जन्मतिथि" : "Date of birth",
+      publicBirth.dateOfBirth,
+      fallback
+    );
+    upsert(
+      ["Age", "आयु"],
+      locale === "hi" ? "आयु" : "Age",
+      ageValue,
+      fallback,
+      dobRow
+    );
+  }
+
   function addList(container, label, items, format, fallback) {
     if (!container) return;
 
@@ -1270,6 +1316,7 @@
     }
 
     byId("profile-content").classList.remove("hidden");
+    syncPublicBirthFacts(profile, publicBirth);
     const isHindiProfile = locale === "hi";
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
     const displaySummary = isHindiProfile
