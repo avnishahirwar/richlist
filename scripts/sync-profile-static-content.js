@@ -475,19 +475,19 @@ function replaceElementTextById(html, tagName, id, value) {
 }
 
 function replaceContainerContentById(html, id, innerHtml) {
-  const openingTags = /<(section|div)\\b[^>]*>/gi;
+  const openingTags = /<(section|div)\b[^>]*>/gi;
   let match;
   while ((match = openingTags.exec(html))) {
-    const idMatch = match[0].match(/\\bid=(["'])(.*?)\\1/i);
+    const idMatch = match[0].match(/\bid=(["'])(.*?)\1/i);
     if (!idMatch || idMatch[2] !== id) continue;
     const tagName = match[1].toLowerCase();
     const contentStart = match.index + match[0].length;
-    const tokens = new RegExp("<\\/?"+tagName+"\\\\b[^>]*>", "gi");
+    const tokens = new RegExp("<\\/?"+tagName+"\\b[^>]*>", "gi");
     tokens.lastIndex = contentStart;
     let depth = 1, token;
     while ((token = tokens.exec(html))) {
-      if (/^<\\//.test(token[0])) depth--;
-      else if (!/\\/\\s*>$/.test(token[0])) depth++;
+      if (/^<\//.test(token[0])) depth--;
+      else if (!/\/\s*>$/.test(token[0])) depth++;
       if (depth === 0) {
         return html.slice(0, contentStart) + innerHtml + html.slice(token.index);
       }
@@ -544,7 +544,7 @@ function syncProfileTimeline(html, profile, hindi) {
     const key = String(event.title).trim().toLowerCase() + "|" + String(event.date);
     if (!seen.has(key)) { events.push(event); seen.add(key); }
   });
-  const sortKey = item => String(item?.date || item?.event_date || "").match(/\\d{4}(?:-\\d{2})?(?:-\\d{2})?/)?.[0] || "9999";
+  const sortKey = item => String(item?.date || item?.event_date || "").match(/\d{4}(?:-\d{2})?(?:-\d{2})?/)?.[0] || "9999";
   events.sort((a,b)=>sortKey(a).localeCompare(sortKey(b)));
   const heading = hindi ? "ऐतिहासिक घटनाएँ एवं करियर टाइमलाइन" : "Historical Events & Career Timeline";
   const rows = events.map(event => {
@@ -622,7 +622,7 @@ function syncProfileStaticFields(html, profile, hindi) {
     : Number.isInteger(Number(rank)) && Number(rank) > 0
       ? scopeLabel + " #" + Number(rank) + (profile.as_of_date ? " · " + (hindi ? "मूल्यांकन " : "VALUATION AS OF ") + profile.as_of_date : "")
       : (hindi ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
-  const heroPattern = /(<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-hero\\b[^"']*["'])[^>]*>[\\s\\S]*?<div\\b(?=[^>]*\\bclass=["'][^"']*\\beyebrow\\b[^"']*["'])[^>]*>)[\\s\\S]*?(<\\/div>)/i;
+  const heroPattern = /(<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-hero\b[^"']*["'])[^>]*>[\s\S]*?<div\b(?=[^>]*\bclass=["'][^"']*\beyebrow\b[^"']*["'])[^>]*>)[\s\S]*?(<\/div>)/i;
   html = html.replace(heroPattern,"$1"+escapeHtml(rankEyebrow)+"$2");
   return html;
 }
