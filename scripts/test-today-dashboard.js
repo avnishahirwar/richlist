@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
-  dateKeyInTimeZone, getDailyMovers, getRegionalLeader, getRegionalProfiles
+  dateKeyInTimeZone, getDailyMovers, getRegionalLeader, getRegionalProfiles, getTopMover
 } from "../assets/today-data.js";
 
 const root = new URL("..", import.meta.url);
@@ -9,6 +9,20 @@ const read = path => fs.readFileSync(new URL(path, root), "utf8");
 const data = JSON.parse(read("data/billionaires.json"));
 const published = data.filter(profile => profile.status === "published");
 const day = "2026-12-27";
+
+const orderedMovers = [
+  { slug: "top-mover", changePercent: 8 },
+  { slug: "second-mover", changePercent: 4 },
+  { slug: "third-mover", changePercent: 1 }
+];
+assert.deepEqual(getTopMover(orderedMovers), [orderedMovers[0]],
+  "Each Today gains/losses panel must render exactly the leading mover.");
+assert.deepEqual(getTopMover([]), [], "Empty regional mover lists must remain empty.");
+assert.deepEqual(orderedMovers.length, 3,
+  "Limiting the display must not mutate or truncate the underlying mover list.");
+const todayClient = read("assets/today.js");
+assert.ok(todayClient.includes("getTopMover(movers).forEach"),
+  "Today dashboard rendering must use the one-person display selector.");
 
 assert.equal(dateKeyInTimeZone("2026-12-27T18:29:00Z", "Asia/Kolkata"), day);
 assert.equal(dateKeyInTimeZone("2026-12-27T18:30:00Z", "Asia/Kolkata"), "2026-12-28",

@@ -97,3 +97,12 @@ export function getDailyMovers(profiles, regionKey, todayKey, limit = 5, timeZon
     eligibleCount: regionalProfiles.filter(profile => profile.compare_eligible !== false).length
   };
 }
+
+
+/**
+ * Return only the first mover from an already ordered regional gain/loss list.
+ * Keep the underlying source snapshot intact; this helper limits presentation only.
+ */
+export function getTopMover(movers) {
+  return Array.isArray(movers) && movers.length ? [movers[0]] : [];
+}
