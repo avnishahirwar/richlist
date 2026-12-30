@@ -948,3 +948,22 @@ button:disabled{opacity:.48;cursor:not-allowed}
   letter-spacing:.04em;
   flex:0 0 32px;
 }
+
+/* Compact geographic personal-rank presentation for the Bhopal directory. */
+.ranking-page-bhopal .ranking-scope-filter{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:18px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#111824}
+.ranking-page-bhopal .ranking-scope-filter-label{margin-right:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ranking-page-bhopal .ranking-scope-filter button{min-height:34px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#0c131e;color:#c5ced7;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.ranking-page-bhopal .ranking-scope-filter button:hover,.ranking-page-bhopal .ranking-scope-filter button:focus-visible{border-color:var(--gold);outline:none;color:var(--gold2)}
+.ranking-page-bhopal .ranking-scope-filter button[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,182,110,.14);color:var(--gold2)}
+.ranking-table-bhopal{min-width:870px}
+.ranking-table-bhopal th:first-child,.ranking-table-bhopal td.rank-stack{width:175px;min-width:175px}
+.ranking-table-bhopal .rank-stack{padding:9px 10px}
+.ranking-table-bhopal .rank-stack-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.ranking-table-bhopal .rank-entry{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;border:1px solid rgba(255,255,255,.055);border-radius:6px;background:rgba(255,255,255,.025)}
+.ranking-table-bhopal .rank-label{overflow:hidden;color:#9ca8b7;font-size:9px;font-weight:700;letter-spacing:.045em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+.ranking-table-bhopal .rank-value{flex:0 0 auto;color:#d3d9e0;font:700 12px var(--serif)}
+.ranking-table-bhopal .rank-entry[data-rank-value=""] .rank-value{color:#808c9b}
+.ranking-table-bhopal .rank-entry[data-rank-key="bhopal"] .rank-value{color:var(--gold2)}
+.ranking-page-bhopal .ranking-empty-state td{padding:26px 18px;background:#101722;color:#aab5c2;text-align:center;font-size:12px;line-height:1.6}
+@media(max-width:1100px){.ranking-page-bhopal .ranking-layout{grid-template-columns:minmax(0,1fr)}.ranking-page-bhopal .ad-slot{position:static;min-height:110px;margin-top:20px}}
+@media(max-width:760px){.ranking-table-bhopal{min-width:810px}.ranking-page-bhopal .ranking-scope-filter{gap:6px}.ranking-page-bhopal .ranking-scope-filter-label{width:100%;margin-bottom:2px}}
