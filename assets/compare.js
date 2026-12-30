@@ -679,9 +679,9 @@ import {
     const tbody=document.createElement("tbody");
     const rows=[
       [copy.yourWorth,formatNetWorth(ownWorth,currency)],
-      [copy.salary,salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency)],
-      [copy.savings,savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency)],
-      [copy.savingsRate,savingsRateFormatted],
+      ...(salaryAmount===null?[]:[[copy.salary,formatMonthlyFlow(salaryAmount,currency)]]),
+      ...(savingsAmount===null?[]:[[copy.savings,formatMonthlyFlow(savingsAmount,currency)]]),
+      ...(savingsRateFormatted===copy.notAvailable?[]:[[copy.savingsRate,savingsRateFormatted]]),
       [copy.annualReturn,localeNumber(annualReturnPercent,1)+"%"],
       [copy.annualInflation,localeNumber(annualInflationPercent,1)+"%"]
     ];
@@ -716,15 +716,15 @@ import {
     });
     thead.append(header);
     const tbody=document.createElement("tbody");
-    const rates=salaryAmount===null?null:incomeRateBreakdown(salaryAmount);
+    const rates=incomeRateBreakdown(salaryAmount);
     const rows=[
-      [copy.perSecond,rates?formatCurrencyAmount(rates.perSecond,currency):copy.notEntered],
-      [copy.perMinute,rates?formatCurrencyAmount(rates.perMinute,currency):copy.notEntered],
-      [copy.perHour,rates?formatCurrencyAmount(rates.perHour,currency):copy.notEntered],
-      [copy.perDay,rates?formatCurrencyAmount(rates.perDay,currency):copy.notEntered],
-      [copy.perWeek,rates?formatCurrencyAmount(rates.perWeek,currency):copy.notEntered],
-      [copy.perMonth,rates?formatCurrencyAmount(rates.perMonth,currency):copy.notEntered],
-      [copy.perYear,rates?formatCurrencyAmount(rates.perYear,currency):copy.notEntered]
+      [copy.perSecond,formatCurrencyAmount(rates.perSecond,currency)],
+      [copy.perMinute,formatCurrencyAmount(rates.perMinute,currency)],
+      [copy.perHour,formatCurrencyAmount(rates.perHour,currency)],
+      [copy.perDay,formatCurrencyAmount(rates.perDay,currency)],
+      [copy.perWeek,formatCurrencyAmount(rates.perWeek,currency)],
+      [copy.perMonth,formatCurrencyAmount(rates.perMonth,currency)],
+      [copy.perYear,formatCurrencyAmount(rates.perYear,currency)]
     ];
     rows.forEach(([label,value])=>{
       const row=document.createElement("tr");
@@ -739,6 +739,15 @@ import {
     table.append(thead,tbody);
     wrapper.append(table);
     return wrapper;
+  }
+
+  function isReportPlaceholder(value) {
+    const text=String(value==null?"":value).trim();
+    return !text || [
+      copy.notAvailable,copy.notEntered,copy.notPublished,copy.notIndividual,
+      copy.noReference,copy.referenceNotIndividual,copy.referenceCurrencyMismatch,
+      copy.differentCurrency
+    ].includes(text);
   }
 
   function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount, annualReturnPercent, annualInflationPercent, savingsRateFormatted, personalSalaryTime, personalSavingsTime) {
@@ -795,7 +804,8 @@ import {
       {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
       {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):copy.notAvailable)}
     ];
-    rows.forEach(entry=>{
+    const visibleRows=rows.filter(entry=>entry.values.some(value=>!isReportPlaceholder(value)));
+    visibleRows.forEach(entry=>{
       const row=document.createElement("tr");
       const heading=document.createElement("th");
       heading.scope="row";
@@ -803,11 +813,12 @@ import {
       row.append(heading);
       entry.values.forEach(value=>{
         const cell=document.createElement("td");
-        cell.textContent=String(value);
+        cell.textContent=isReportPlaceholder(value)?"":String(value);
         row.append(cell);
       });
       tbody.append(row);
     });
+    if(!visibleRows.length)return null;
     table.append(thead,tbody);
     wrapper.append(table);
     const note=document.createElement("p");
@@ -820,12 +831,7 @@ import {
 
   function createProjectionChart(comparisons) {
     const eligible = comparisons.filter(item => item.finance && item.finance.projection && item.valueCurrency);
-    if (!eligible.length) {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = copy.noProjectionData;
-      return note;
-    }
+    if (!eligible.length) return null;
     const rows = [];
     eligible.forEach(item => {
       const projection = item.finance.projection.tenYears;
@@ -858,20 +864,14 @@ import {
       if (pie) wrapper.append(pie);
     });
     const chartable = comparisons.filter(item => item.value !== null && item.value > 0 && item.valueCurrency);
-    if (!chartable.length) {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = copy.noChartData;
-      wrapper.append(note);
-      return wrapper;
-    }
+    if (!chartable.length) return wrapper;
 
     const groups = new Map();
     chartable.forEach(item => {
       if (!groups.has(item.valueCurrency)) groups.set(item.valueCurrency, []);
       groups.get(item.valueCurrency).push(item);
     });
-    if (!groups.has(currency)) groups.set(currency, []);
+    // A user-only chart is not a comparison; add this series only when a selected profile exists in the same currency.
     [...groups.keys()].sort().forEach(groupCurrency => {
       const rows = groups.get(groupCurrency).map(item => ({
         label: item.name,
@@ -901,15 +901,9 @@ import {
         kind: "profile"
       })).sort((a,b)=>b.value-a.value);
       wrapper.append(createChartPanel(copy.ratioChart, copy.ratioChartNote, rows, copy.ratioChart));
-    } else {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = locale === "hi"
-        ? "चुने गए प्रोफ़ाइल में आपकी मुद्रा में कोई तुलनीय व्यक्तिगत अनुमान उपलब्ध नहीं है; इसलिए अनुपात चार्ट नहीं बनाया गया।"
-        : "No selected profile has a comparable individual estimate in your chosen currency, so a direct ratio chart is not shown.";
-      wrapper.append(note);
     }
-    wrapper.append(createProjectionChart(comparisons));
+    const projection=createProjectionChart(comparisons);
+    if(projection)wrapper.append(projection);
     return wrapper;
   }
 
@@ -1162,14 +1156,15 @@ import {
       nameLine.className = "compare-result-name-line";
       const rank = document.createElement("span");
       rank.className = "compare-result-rank";
-      rank.textContent = item.rank === null ? "—" : "#" + item.rank;
+      rank.textContent = item.rank === null ? "" : "#" + item.rank;
       const name = document.createElement("h3");
       name.textContent = item.name;
-      nameLine.append(rank,name);
+      if(item.rank!==null)nameLine.append(rank);
+      nameLine.append(name);
 
       const company = document.createElement("p");
       company.className = "compare-result-company";
-      company.textContent = item.companies.length ? item.companies.join(", ") : item.industry;
+      company.textContent = item.companies.length ? item.companies.join(", ") : (item.industry||"");
 
       const worth = document.createElement("strong");
       worth.className = "compare-result-worth";
@@ -1180,13 +1175,19 @@ import {
       referenceTag.textContent=item.finance?item.wealthScope:(item.references.length?copy.referenceEstimateTitle:copy.notPublished);
 
       const detail = document.createElement("small");
-      detail.textContent = item.rankScope + " · " + copy.date + ": " + item.date;
-      identityText.append(nameLine,company,worth,referenceTag,detail);
+      const detailParts=[];
+      if(item.rank!==null && item.rankScope)detailParts.push(item.rankScope+" #"+item.rank);
+      if(item.date && item.date!==copy.notDisclosed)detailParts.push(copy.date+": "+item.date);
+      detail.textContent=detailParts.join(" · ");
+      identityText.append(nameLine);
+      if(company.textContent)identityText.append(company);
+      identityText.append(worth,referenceTag);
+      if(detailParts.length)identityText.append(detail);
       identity.append(identityText);
 
       const metrics = document.createElement("div");
       metrics.className = "compare-result-metrics";
-      [[copy.difference,item.gapText],[copy.ratio,item.ratioText]].forEach(([label,value])=>{
+      [[copy.difference,item.gapText],[copy.ratio,item.ratioText]].filter(([,value])=>!isReportPlaceholder(value)).forEach(([label,value])=>{
         const metric = document.createElement("div");
         metric.className = "compare-result-metric";
         const title = document.createElement("small");
@@ -1216,11 +1217,6 @@ import {
           metric.append(title,content);
           financeSummary.append(metric);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.className="compare-result-unavailable";
-        unavailable.textContent=item.financeUnavailable;
-        financeSummary.append(unavailable);
       }
 
       const scope = document.createElement("p");
@@ -1229,9 +1225,9 @@ import {
 
       const sourceList = document.createElement("p");
       sourceList.className = "compare-result-sources";
-      sourceList.append(document.createTextNode(locale === "hi" ? "स्रोत: " : "Sources: "));
-      if (!item.sources.length) sourceList.append(document.createTextNode(copy.notDisclosed));
-      item.sources.forEach((source, index) => {
+      const validSources=item.sources.filter(source=>source.url);
+      if(validSources.length)sourceList.append(document.createTextNode(locale === "hi" ? "स्रोत: " : "Sources: "));
+      validSources.forEach((source, index) => {
         if (index) sourceList.append(document.createTextNode(" · "));
         const link = document.createElement("a");
         link.href = source.url;
@@ -1274,10 +1270,6 @@ import {
           });
           referencesBox.append(paragraph);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.textContent=copy.noReference;
-        referencesBox.append(unavailable);
       }
       const referenceSummary=document.createElement("div");
       referenceSummary.className="compare-result-reference-finance";
@@ -1296,14 +1288,15 @@ import {
           metric.append(title,content);
           referenceSummary.append(metric);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.className="compare-result-unavailable";
-        unavailable.textContent=item.referenceUnavailable;
-        referenceSummary.append(unavailable);
       }
 
-      card.append(identity,metrics,financeSummary,referencesBox,referenceSummary,scope,sourceList);
+      card.append(identity);
+      if(metrics.childElementCount)card.append(metrics);
+      if(financeSummary.childElementCount)card.append(financeSummary);
+      if(referencesBox.childElementCount)card.append(referencesBox);
+      if(referenceSummary.childElementCount)card.append(referenceSummary);
+      if(item.wealthScope)card.append(scope);
+      if(sourceList.childElementCount)card.append(sourceList);
       cards.append(card);
     });
     output.append(cards);
@@ -1312,11 +1305,11 @@ import {
     chartHeading.textContent = copy.charts;
     const projectionHeading = document.createElement("h2");
     projectionHeading.textContent = copy.advancedProjection;
-    output.append(chartHeading, projectionHeading, chartContainer);
+    if(chartContainer.childElementCount)output.append(chartHeading, projectionHeading, chartContainer);
 
     const tableHeading=document.createElement("h2");
     tableHeading.textContent=copy.table;
-    output.append(tableHeading,financeTable);
+    if(financeTable)output.append(tableHeading,financeTable);
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
