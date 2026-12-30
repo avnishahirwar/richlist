@@ -56,6 +56,103 @@ export function financialTimeline({ target, current, monthlySalary, monthlySavin
   };
 }
 
+function equivalentMonthlyRate(annualPercent) {
+  return Math.pow(1 + annualPercent / 100, 1 / 12) - 1;
+}
+
+function annuityFactor(months, monthlyRate) {
+  if (months <= 0) return 0;
+  if (Math.abs(monthlyRate) < 1e-12) return months;
+  return (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
+}
+
+/**
+ * Builds an assumption-based projection in the same base currency as the
+ * profile estimate. Monthly savings are deposited at each month-end.
+ * Rates are effective annual percentages, converted to equivalent monthly
+ * rates so 12 monthly periods compound to the stated annual rate.
+ */
+export function advancedProjection({
+  target,
+  current,
+  monthlySavings,
+  annualReturnPercent = 0,
+  annualInflationPercent = 0
+}) {
+  if (!Number.isFinite(target) || target <= 0 || !Number.isFinite(current) || current < 0) {
+    return null;
+  }
+  if (monthlySavings !== null && (!Number.isFinite(monthlySavings) || monthlySavings < 0)) {
+    return null;
+  }
+  if (
+    !Number.isFinite(annualReturnPercent) ||
+    annualReturnPercent <= -100 ||
+    annualReturnPercent > 100 ||
+    !Number.isFinite(annualInflationPercent) ||
+    annualInflationPercent < 0 ||
+    annualInflationPercent > 50
+  ) {
+    return null;
+  }
+
+  const monthlyReturn = equivalentMonthlyRate(annualReturnPercent);
+  const monthlyInflation = equivalentMonthlyRate(annualInflationPercent);
+  const contribution = monthlySavings === null ? 0 : monthlySavings;
+
+  function atMonths(months) {
+    const returnFactor = Math.pow(1 + monthlyReturn, months);
+    const inflationFactor = Math.pow(1 + monthlyInflation, months);
+    const contributionFactor = annuityFactor(months, monthlyReturn);
+    const grownCurrentWealth = current * returnFactor;
+    const grownContributions = contribution * contributionFactor;
+    const projectedWealth = grownCurrentWealth + grownContributions;
+    const inflationAdjustedTarget = target * inflationFactor;
+    const savingsFactor = contributionFactor > 0 ? contributionFactor : null;
+    const requiredMonthlySavings = savingsFactor === null
+      ? null
+      : Math.max(0, inflationAdjustedTarget - grownCurrentWealth) / savingsFactor;
+
+    return {
+      months,
+      grownCurrentWealth,
+      grownContributions,
+      projectedWealth,
+      inflationAdjustedTarget,
+      purchasingPowerToday: projectedWealth / inflationFactor,
+      remainingGap: Math.max(0, inflationAdjustedTarget - projectedWealth),
+      progressPercent: projectedWealth / inflationAdjustedTarget * 100,
+      requiredMonthlySavings
+    };
+  }
+
+  let monthsToTarget = current >= target ? 0 : null;
+  if (monthsToTarget === null) {
+    let balance = current;
+    let targetValue = target;
+    for (let month = 1; month <= 1200; month += 1) {
+      balance = balance * (1 + monthlyReturn) + contribution;
+      targetValue *= 1 + monthlyInflation;
+      if (balance >= targetValue) {
+        monthsToTarget = month;
+        break;
+      }
+    }
+  }
+
+  return {
+    annualReturnPercent,
+    annualInflationPercent,
+    monthlyReturnPercent: monthlyReturn * 100,
+    monthlyInflationPercent: monthlyInflation * 100,
+    monthsToTarget,
+    oneYear: atMonths(12),
+    fiveYears: atMonths(60),
+    tenYears: atMonths(120),
+    horizonLimitYears: 100
+  };
+}
+
 export function durationBreakdown(months) {
   if (months === 0) return { days: 0, months: 0, years: 0 };
   if (!Number.isFinite(months) || months < 0) return null;
