@@ -6178,6 +6178,12 @@
         "institution": "Bangalore University",
         "year": "1973",
         "source_url": "https://www.bioconbiologics.com/about-us/board-of-directors/kiran-mazumdar-shaw/"
+      },
+      {
+        "qualification": "Honorary Doctor of Philosophy in Applied Life Sciences",
+        "institution": "Keck Graduate Institute, California, USA",
+        "year": "2026",
+        "source_url": "https://www.kgi.edu/news/2026/biocon-founder-and-executive-chairperson-kiran-mazumdar-shaw-to-receive-honorary-degree-from-kgi.html"
       }
     ],
     "achievements": [
@@ -6359,6 +6365,13 @@
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/kmazumdarshaw",
         "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "KGI 2026 honorary degree announcement — Kiran Mazumdar-Shaw",
+        "publisher": "Keck Graduate Institute",
+        "url": "https://www.kgi.edu/news/2026/biocon-founder-and-executive-chairperson-kiran-mazumdar-shaw-to-receive-honorary-degree-from-kgi.html",
+        "published_date": "2026-02-25",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -12757,6 +12770,14 @@
         "label": "X — reported account",
         "url": "https://twitter.com/AnilAgarwal_Ved",
         "official": false
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported professional profile",
+        "url": "https://uk.linkedin.com/in/anilagarwal-ved",
+        "official": false,
+        "platform_verified": false,
+        "evidence_url": "https://uk.linkedin.com/in/anilagarwal-ved"
       }
     ],
     "source_of_wealth": "Anil Agarwal is the founder and chairman of Vedanta Resources. Forbes India ranked him forty-first in 2026 with estimated wealth of USD 6.4 billion.",
@@ -12858,6 +12879,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported professional profile",
+        "publisher": "LinkedIn",
+        "url": "https://uk.linkedin.com/in/anilagarwal-ved",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
@@ -12918,6 +12946,14 @@
         "evidence_url": "https://kalingavoice.com/business/anil-agarwal-wows-fans-with-a-debut-reel-on-instagram/",
         "reviewed_at": "2026-12-30",
         "notes": "A published 2023 profile article identifies this X/Twitter handle with Anil Agarwal's other public social account. The current account and platform badge were not directly rechecked; status remains reported."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://uk.linkedin.com/in/anilagarwal-ved",
+        "evidence_url": "https://uk.linkedin.com/in/anilagarwal-ved",
+        "reviewed_at": "2026-12-30",
+        "notes": "The public LinkedIn profile identifies Anil Agarwal and lists his Vedanta Group leadership role. The profile identity is reported; current LinkedIn verification-badge status was not checked. Vedanta's official leadership biography is separately listed in this RICHLIST profile."
       }
     ],
     "reported_age": 73,
@@ -23643,7 +23679,16 @@
         "Retail, shopping malls and food distribution portrait"
       ]
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "youtube",
+        "label": "YouTube — public channel linked to Yusuff Ali's official profile",
+        "url": "https://www.youtube.com/@yusuffalima",
+        "official": false,
+        "platform_verified": false,
+        "evidence_url": "https://www.yusuffali.com/profile/"
+      }
+    ],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
@@ -23734,6 +23779,13 @@
         "publisher": "LuLu Group / Yusuff Ali official website",
         "url": "https://www.yusuffali.com/aligarh-muslim-university-confers-yusuff-ali-with-d-litt-at-61st-annual-convocation-ceremony",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "YouTube — public channel linked to Yusuff Ali's official profile",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@yusuffalima",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -23776,6 +23828,14 @@
         "evidence_url": "https://www.yusuffali.com/profile/",
         "reviewed_at": "2026-12-30",
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      },
+      {
+        "platform": "youtube",
+        "status": "reported",
+        "url": "https://www.youtube.com/@yusuffalima",
+        "evidence_url": "https://www.yusuffali.com/profile/",
+        "reviewed_at": "2026-12-30",
+        "notes": "Yusuff Ali's official profile links to his YouTube channel. The channel describes him and links back to yusuffali.com; it is published as a reported link because the current platform verification badge was not checked."
       }
     ],
     "compare_eligible": true,
@@ -24001,6 +24061,13 @@
         "title": "Joy Alukkas portrait — portrait source and licence",
         "url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
         "source_type": "licensed_portrait"
+      },
+      {
+        "title": "Dr Joy Alukkas Announces ₹100 Crore Allocation to Strengthen Charitable Initiatives",
+        "publisher": "Joyalukkas Group via PR Newswire",
+        "url": "https://www.prnewswire.com/in/news-releases/dr-joy-alukkas-announces-100-crore-allocation-to-strengthen-charitable-initiatives-302937521.html",
+        "published_date": "2026-11-12",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -24093,6 +24160,22 @@
             "publisher": "Forbes India",
             "url": "https://www.forbesindia.com/lists/rich-list-2026",
             "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      },
+      {
+        "date": "2026-11-12",
+        "title": "Announced a ₹100 crore charitable allocation through Joyalukkas Group",
+        "description": "Joyalukkas Group announced a ₹100 crore allocation to expand charitable initiatives, including housing, girls' education, elderly care, medical assistance, women's empowerment and environmental conservation. The announcement was made during Dr Joy Alukkas's 70th birthday celebrations. This is a Group charitable allocation, not a personal net-worth figure.",
+        "category": "philanthropy",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Dr Joy Alukkas Announces ₹100 Crore Allocation to Strengthen Charitable Initiatives",
+            "publisher": "Joyalukkas Group via PR Newswire",
+            "url": "https://www.prnewswire.com/in/news-releases/dr-joy-alukkas-announces-100-crore-allocation-to-strengthen-charitable-initiatives-302937521.html",
+            "published_date": "2026-11-12",
             "accessed_date": "2026-12-30"
           }
         ]
@@ -26750,6 +26833,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "YouTube — public channel identifying Mangal Prabhat Lodha",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/@mp_lodha",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -26792,6 +26882,14 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
+      },
+      {
+        "platform": "youtube",
+        "status": "reported",
+        "url": "https://www.youtube.com/@mp_lodha",
+        "evidence_url": "https://www.youtube.com/@mp_lodha",
+        "reviewed_at": "2026-12-30",
+        "notes": "The YouTube channel describes itself as Mangal Prabhat Lodha's official channel and publishes his public-policy and constituency updates. Current platform verification-badge status was not checked; listed as reported."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -26830,7 +26928,16 @@
         "summary": "Forbes India's 2026 rich list includes Mangal Prabhat Lodha at source rank #39. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
-    "social_profiles": []
+    "social_profiles": [
+      {
+        "platform": "youtube",
+        "label": "YouTube — public channel identifying Mangal Prabhat Lodha",
+        "url": "https://www.youtube.com/@mp_lodha",
+        "official": false,
+        "platform_verified": false,
+        "evidence_url": "https://www.youtube.com/@mp_lodha"
+      }
+    ]
   },
   {
     "slug": "murugappa-family",
