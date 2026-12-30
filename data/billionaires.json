@@ -2216,6 +2216,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "gautam-adani-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -2812,6 +2821,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "mukesh-ambani-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/mukesh-ambani/",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -3070,6 +3088,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "savitri-jindal-forbes-profile-3",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -3419,6 +3446,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "lakshmi-mittal-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/lakshmi-mittal/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -4299,6 +4335,15 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27"
+      },
+      {
+        "mention_id": "shiv-nadar-forbes-profile-3",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/shiv-nadar/?ctpv=rtb&list=rtb",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -4479,6 +4524,15 @@
         "mention_type": "news_report",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27"
+      },
+      {
+        "mention_id": "dilip-shanghvi-forbes-profile-3",
+        "publisher": "Forbes",
+        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "url": "https://tollbit.forbes.com/profile/dilip-shanghvi/?list=billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -4951,6 +5005,16 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes feature covering Falguni Nayar’s move from investment banking to founding Nykaa."
+      },
+      {
+        "mention_id": "falguni-nayar-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://tollbit.forbes.com/profile/falguni-nayar/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -5103,7 +5167,18 @@
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "leena-tewari-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://tollbit.forbes.com/profile/leena-tewari/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -5346,7 +5421,18 @@
         "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "kiran-mazumdar-shaw-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "India's 100 Richest 2026 — ranking and published estimate",
+        "url": "https://tollbit.forbes.com/profile/kiran-mazumdar-shaw/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -8049,6 +8135,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
+      },
+      {
+        "mention_id": "rob-walton-family-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Rob Walton & family — Forbes Personal Stats, age 82",
+        "url": "https://tollbit.forbes.com/profile/s-robson-walton/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -8468,6 +8563,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
+      },
+      {
+        "mention_id": "jim-walton-family-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Jim Walton & family — Forbes Personal Stats, age 78",
+        "url": "https://tollbit.forbes.com/profile/jim-walton/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -9974,7 +10078,7 @@
     "position_hi": "Founder and Chairman of the Board",
     "organization": "Interactive Brokers",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1944-09-30",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -10051,13 +10155,24 @@
         "published_date": "2026-12-29",
         "accessed_date": "2026-12-29",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Thomas Peterffy — Date of birth",
+        "publisher": "Neumann János Computer Science Society (NJSZT), iTF",
+        "url": "https://itf.njszt.hu/en/szemely/peterffy-tamas-thomas-peterffy/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Thomas Peterffy — Date of birth",
+      "publisher": "Neumann János Computer Science Society (NJSZT), iTF",
+      "url": "https://itf.njszt.hu/en/szemely/peterffy-tamas-thomas-peterffy/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 81,
     "reported_age_as_of": "2026-03-10",
     "reported_age_source": {
@@ -10835,7 +10950,17 @@
         ]
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "azim-premji-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Azim Premji — Forbes Personal Stats",
+        "url": "https://tollbit.forbes.com/profile/azim-premji/?list=billionaires",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "anil-agarwal",
@@ -12714,7 +12839,17 @@
         "notes": "Official Tether about/leadership page identifies Giancarlo Devasini as Chairman. This is an official company biography reference, not a personal website."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "giancarlo-devasini-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Giancarlo Devasini — Forbes Real-Time Billionaires profile",
+        "url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "julia-koch-family",
@@ -12889,7 +13024,17 @@
       "card_for_sha256": "8d90c7911762e18f781eb3e5a5cbad950bb10e9f61ecf29b13006f42900ca6b1",
       "card_url": "https://richlist.pages.dev/assets/library/people/julia-koch-family/portrait-320.webp?v=9556b8c3d3b2"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "julia-koch-family-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Julia Koch & family — Forbes Real-Time Billionaires profile",
+        "url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "zhang-yiming",
@@ -13078,7 +13223,17 @@
       "card_for_sha256": "46753609aa06faf4d8a80053ad7dc16b42842a1204ebe888c6d63c51abb4aa48",
       "card_url": "https://richlist.pages.dev/assets/library/people/zhang-yiming/portrait-320.webp?v=96b34ebb3103"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "zhang-yiming-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Zhang Yiming — Forbes Real-Time Billionaires profile",
+        "url": "https://tollbit.forbes.com/profile/zhang-yiming/?naturalID=&source=applenews",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "jeff-yass",
@@ -13232,7 +13387,26 @@
         "notes": "Official company website provides company background but does not contain a full named personal biography; the linked Carnegie Council/Forbes sources support Jeff Yass's role."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "jeff-yass-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Jeff Yass — Forbes Real-Time wealth profile",
+        "url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "jeff-yass-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Jeff Yass — Forbes Personal Stats",
+        "url": "https://tollbit.forbes.com/profile/jeff-yass/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "charles-koch-family",
@@ -13427,7 +13601,17 @@
       "card_for_sha256": "56b3202a7d07ebd97a254b32167786fcaf644d1df9f115c926995f1d9883860d",
       "card_url": "https://richlist.pages.dev/assets/library/people/charles-koch-family/portrait-320.webp?v=95f4b44f6204"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "charles-koch-family-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Charles Koch & family — Forbes Real-Time Billionaires profile",
+        "url": "https://tollbit.forbes.com/profile/charles-koch/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "zhong-shanshan",
@@ -13575,7 +13759,17 @@
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "zhong-shanshan-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Zhong Shanshan — Forbes Personal Stats and editorial biography",
+        "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "tadashi-yanai-family",
@@ -13758,7 +13952,17 @@
       "card_for_sha256": "04fc96ae9721d701ac0df2d3ef8e210a1e74d4175d523031d83a53a2c6a88cd7",
       "card_url": "https://richlist.pages.dev/assets/library/people/tadashi-yanai-family/portrait-320.webp?v=8a42effd337a"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "tadashi-yanai-family-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Tadashi Yanai & family — Forbes Real-Time Billionaires profile",
+        "url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "radhakishan-damani-family",
@@ -15554,7 +15758,7 @@
     "position_hi": "कार्यकारी चेयरमैन एवं मुख्य कार्यकारी अधिकारी",
     "organization": "Relativity Space",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1955-04-27",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -15634,13 +15838,24 @@
         "url": "https://en.wikipedia.org/wiki/Eric_Schmidt_(entrepreneur)",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Eric Schmidt Fast Facts — Personal birth date",
+        "publisher": "CNN Editorial Research (republished by KESQ)",
+        "url": "https://kesq.com/news/national-world/cnn-national/2026/04/07/eric-schmidt-fast-facts-5/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Eric Schmidt Fast Facts — Personal birth date",
+      "publisher": "CNN Editorial Research (republished by KESQ)",
+      "url": "https://kesq.com/news/national-world/cnn-national/2026/04/07/eric-schmidt-fast-facts-5/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 71,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -15768,7 +15983,17 @@
         ]
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "eric-schmidt-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Eric Schmidt — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/eric-schmidt/?list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "ken-griffin",
@@ -15988,7 +16213,17 @@
         ]
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "ken-griffin-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Ken Griffin — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/ken-griffin/?list=forbes-400",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "aliko-dangote",
@@ -16206,6 +16441,15 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2018-07-04"
+      },
+      {
+        "mention_id": "aliko-dangote-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Aliko Dangote — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/aliko-dangote/?list=rtb/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16385,7 +16629,17 @@
       "card_for_sha256": "6f08f115e89e527d85b0ddf959e827513efe5d89c3d72af347945e6c402ceed8",
       "card_url": "https://richlist.pages.dev/assets/library/people/masayoshi-son/portrait-320.webp?v=2ab488c3951a"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "masayoshi-son-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Masayoshi Son — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/masayoshi-son/?list=japan-billionaires",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "li-ka-shing",
@@ -16402,7 +16656,7 @@
     "position_hi": "सीनियर एडवाइज़र",
     "organization": "CK Asset Holdings; CK Hutchison Holdings",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1928-06-13",
     "country": "Hong Kong",
     "religion": null,
     "public_business_address": null,
@@ -16470,13 +16724,24 @@
         "url": "https://en.wikipedia.org/wiki/Li_Ka-shing",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "U.S. Congressional Record — House tribute honoring Li Ka-shing's 80th birthday",
+        "publisher": "U.S. House of Representatives / Congressional Record (GovInfo)",
+        "url": "https://www.govinfo.gov/content/pkg/CRECB-2008-pt9/pdf/CRECB-2008-pt9.pdf#page=699",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "U.S. Congressional Record — House tribute honoring Li Ka-shing's 80th birthday",
+      "publisher": "U.S. House of Representatives / Congressional Record (GovInfo)",
+      "url": "https://www.govinfo.gov/content/pkg/CRECB-2008-pt9/pdf/CRECB-2008-pt9.pdf#page=699",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 98,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -16571,7 +16836,17 @@
       "card_for_sha256": "a80328439534dfd5c151890dded33b65a7be480efea300bb170f7401d9fab371",
       "card_url": "https://richlist.pages.dev/assets/library/people/li-ka-shing/portrait-320.webp?v=390bb55dee6b"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "li-ka-shing-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Li Ka-shing — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/li-ka-shing/?list=billionaires",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "liang-wenfeng",
@@ -16731,6 +17006,15 @@
         "mention_type": "news_report",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28"
+      },
+      {
+        "mention_id": "liang-wenfeng-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Liang Wenfeng — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/liang-wenfeng/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16883,7 +17167,17 @@
         "notes": "Official corporate page provides group context for the business associated with Dieter Schwarz; not a personal biography."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "dieter-schwarz-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Dieter Schwarz — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "giovanni-ferrero",
@@ -17038,7 +17332,17 @@
         "notes": "Official Ferrero leadership team lists Giovanni Ferrero as President of Ferrero Group."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "giovanni-ferrero-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Giovanni Ferrero — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/giovanni-ferrero/?list=rtb%2F",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "abigail-johnson",
@@ -17225,7 +17529,26 @@
       "card_for_sha256": "ba245b136a3e17bb83f4b78a5c1a547cd9d14cfbc4f16530bc6014ae10faf8df",
       "card_url": "https://richlist.pages.dev/assets/library/people/abigail-johnson/portrait-320.webp?v=19b1fd83d32c"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "abigail-johnson-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Abigail Johnson — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/abigail-johnson/?list=rtb%2F",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "abigail-johnson-forbes-profile-2",
+        "publisher": "Forbes",
+        "title": "Abigail Johnson — Forbes Personal Stats",
+        "url": "https://tollbit.forbes.com/profile/abigail-johnson/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "stephen-schwarzman",
@@ -17242,7 +17565,7 @@
     "position_hi": "चेयरमैन, CEO एवं सह-संस्थापक",
     "organization": "Blackstone",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1947-02-14",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -17301,13 +17624,24 @@
         "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Stephen A. Schwarzman — Date of Birth",
+        "publisher": "Academy of Achievement",
+        "url": "https://achievement.org/achiever/stephen-schwarzman/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes reports age 79 in its profile as of 2026-12-27; an exact date of birth is not added because it was not verified in the sources reviewed.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Stephen A. Schwarzman — Date of Birth",
+      "publisher": "Academy of Achievement",
+      "url": "https://achievement.org/achiever/stephen-schwarzman/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 79,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -17403,7 +17737,17 @@
       "card_for_sha256": "0df2edd4cda529f93f8ecde7095e9c913b34db90f5a411e76e6fe0a3bc35b976",
       "card_url": "https://richlist.pages.dev/assets/library/people/stephen-schwarzman/portrait-320.webp?v=3b7dd81de230"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "stephen-schwarzman-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Stephen Schwarzman — Forbes profile and reported-age reference",
+        "url": "https://tollbit.forbes.com/profile/stephen-schwarzman/?ctpv=rtb&list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "german-larrea-mota-velasco-family",
@@ -18240,7 +18584,7 @@
     "organization": "Red Bull GmbH",
     "gender": "Male",
     "country": "Austria",
-    "date_of_birth": null,
+    "date_of_birth": "1992-05-07",
     "family_members": [],
     "education": [
       {
@@ -18299,13 +18643,24 @@
         "url": "https://www.redbull.com/int-en/energydrink/company",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Mark Mateschitz — Biographical record",
+        "publisher": "Munzinger Biographie",
+        "url": "https://www.munzinger.de/register/portrait/biographien/mateschitz%20mark/00/34015",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Mark Mateschitz — Biographical record",
+      "publisher": "Munzinger Biographie",
+      "url": "https://www.munzinger.de/register/portrait/biographien/mateschitz%20mark/00/34015",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 34,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -19757,6 +20112,13 @@
         "publisher": "InfoBeans Technologies Limited",
         "url": "https://www.infobeans.com/wp-content/uploads/2020/07/InfoBeansAnnualReport2020.pdf",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "InfoBeans Technologies Limited Annual Report FY2025–26 — Board of Directors DOB disclosure",
+        "publisher": "InfoBeans Technologies Limited",
+        "url": "https://infobeans.ai/wp-content/uploads/2026/07/Infobeans-AR26.pdf",
+        "published_date": "2026-07-15",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -19812,7 +20174,16 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [],
+    "date_of_birth": "1975-02-13",
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "InfoBeans Technologies Limited Annual Report FY2025–26 — Board of Directors DOB disclosure",
+      "publisher": "InfoBeans Technologies Limited",
+      "url": "https://infobeans.ai/wp-content/uploads/2026/07/Infobeans-AR26.pdf",
+      "accessed_date": "2026-12-30"
+    }
   },
   {
     "slug": "tapan-agarwal",
@@ -20044,7 +20415,18 @@
       }
     ],
     "compare_eligible": false,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "muthoot-family-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Muthoot family — 2026 India's Richest profile and wealth estimate",
+        "url": "https://tollbit.forbes.com/profile/muthoot/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20179,7 +20561,18 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "ma-yusuff-ali-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "M.A. Yusuff Ali — 2026 India's Richest #47 and wealth estimate",
+        "url": "https://tollbit.forbes.com/profile/ma-yusuff-ali/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20314,7 +20707,18 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "joy-alukkas-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Joy Alukkas — 2026 India's Richest #52 and wealth estimate",
+        "url": "https://tollbit.forbes.com/profile/joy-alukkas/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20444,7 +20848,18 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "ravi-pillai-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Ravi Pillai — 2026 India's Richest #71 and wealth estimate",
+        "url": "https://tollbit.forbes.com/profile/ravi-pillai/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20579,7 +20994,18 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "sunny-varkey-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "Sunny Varkey — Forbes profile and 2026 wealth context",
+        "url": "https://tollbit.forbes.com/profile/sunny-varkey/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20773,6 +21199,16 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "pnc-menon-forbes-profile-3",
+        "publisher": "Forbes",
+        "title": "P.N.C. Menon — Forbes profile and real-estate wealth context",
+        "url": "https://tollbit.forbes.com/profile/pnc-menon/?list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
       }
     ]
   },
@@ -20908,6 +21344,17 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "ts-kalyanaraman-forbes-profile-1",
+        "publisher": "Forbes",
+        "title": "T.S. Kalyanaraman — 2026 India's Richest #87 and wealth estimate",
+        "url": "https://tollbit.forbes.com/profile/ts-kalyanaraman/?list=india-billionaires",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   }
 ]
