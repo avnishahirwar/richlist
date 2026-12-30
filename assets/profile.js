@@ -1482,7 +1482,7 @@
     placeholder.setAttribute("role","img");
     placeholder.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
 
-    if (profile.image && safeHttps(profile.image.url)) {
+    if (profile.image && profile.image.storage === "first_party_static_asset" && safeHttps(profile.image.url)) {
       photo.src = profile.image.url;
       photo.alt = profile.image.alt || profile.name + " portrait";
       photo.referrerPolicy = "no-referrer";
