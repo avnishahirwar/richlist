@@ -1,5 +1,30 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_lib/site-shell.js";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+function assertRouteExists(route) {
+  const relative = route === "/" ? "index.html" : route.replace(/^\\//, "");
+  const file = path.join(root, relative.endsWith("/") ? relative + "index.html" : relative);
+  assert.ok(fs.existsSync(file), "Navigation target is missing: " + route);
+}
+
+for (const route of [
+  "/", "/today.html", "/countries.html", "/locations.html",
+  "/madhya-pradesh-districts.html", "/global-top-100.html",
+  "/india-top-100.html", "/madhya-pradesh-top-100.html",
+  "/bhopal-top-100.html", "/compare.html", "/about.html",
+  "/membership.html", "/account.html", "/hi/",
+  "/hi/today.html", "/hi/countries.html", "/hi/locations.html",
+  "/hi/madhya-pradesh-districts.html", "/hi/global-top-100.html",
+  "/hi/india-top-100.html", "/hi/madhya-pradesh-top-100.html",
+  "/hi/bhopal-top-100.html", "/hi/compare.html", "/methodology.html",
+  "/editorial-policy.html", "/privacy.html", "/terms.html",
+  "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html",
+  "/elon-musk.html", "/hi/elon-musk.html"
+]) assertRouteExists(route);
 
 const english = buildSiteShell("/");
 const hindi = buildSiteShell("/hi/global-top-100.html");
