@@ -47,11 +47,21 @@ for (const profile of data.filter(person => person && person.status === "publish
     const allowedHosts = allowedSocialHosts[social.platform];
     assert.ok(!allowedHosts.length || allowedHosts.some(domain => host === domain || host.endsWith("." + domain)),
       "Social profile URL host does not match its declared platform: " + profile.slug + " / " + social.platform);
-    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform);
-    assert.ok(source && source.url === social.url,
-      "Every clickable social profile must match its reviewed public-source register: " + profile.slug + " / " + social.platform);
-    assert.equal(source.status, social.official === true ? "verified" : "reported",
-      "Social account status must be transparently labelled as official or reported: " + profile.slug + " / " + social.platform);
+    const source = (profile.public_reference_sources || []).find(item => item.platform === social.platform && item.url === social.url);
+    const evidenceUrl = social.evidence_url || source?.evidence_url;
+    const accountEvidence = (profile.sources || []).some(item => item.url === evidenceUrl);
+    assert.ok(
+      (source && source.url === social.url && source.status === (social.official === true ? "verified" : "reported")) ||
+      (!source && social.official === true && accountEvidence),
+      "Every clickable social profile must match either its reviewed public-reference register or an account-specific source in the profile source list: " + profile.slug + " / " + social.platform
+    );
+    if (source) {
+      assert.equal(source.status, social.official === true ? "verified" : "reported",
+        "Social account status must be transparently labelled as official or reported: " + profile.slug + " / " + social.platform);
+    } else {
+      assert.equal(social.official, true,
+        "A social profile without a fixed public-reference slot must have an identity-matched source record: " + profile.slug + " / " + social.platform);
+    }
     if (social.platform_verified === true) {
       assert.ok(social.verification_checked_at && social.evidence_url,
         "Platform-verified accounts need dated evidence: " + profile.slug + " / " + social.platform);
