@@ -16032,7 +16032,7 @@
     "currency": "USD",
     "as_of_date": "2026-09-11",
     "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
-    "reviewed_at": "2026-12-28",
+    "reviewed_at": "2026-12-30",
     "regional_rankings": {},
     "compare_eligible": true,
     "achievements": [
@@ -16090,6 +16090,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/udaykotak",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -16107,7 +16114,15 @@
       }
     ],
     "family_members": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/udaykotak",
+        "official": false,
+        "evidence_url": "https://x.com/udaykotak"
+      }
+    ],
     "image": {
       "url": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Uday_Kotak.jpeg",
@@ -16188,6 +16203,14 @@
         "evidence_url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/udaykotak",
+        "evidence_url": "https://x.com/udaykotak",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X search results show the @udaykotak profile and recent posts describing Uday Kotak as Founder & Director, Kotak Mahindra Bank. BOOM's fact-check records that Kotak used this verified X account to warn that an impersonating LinkedIn profile was fake; current platform verification badge was not independently inspected, so status remains reported."
       }
     ],
     "date_of_birth_source": {
@@ -29543,6 +29566,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported account — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/anandmahindra",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -29585,6 +29615,14 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/anandmahindra",
+        "evidence_url": "https://x.com/anandmahindra",
+        "reviewed_at": "2026-12-30",
+        "notes": "Mahindra's official biography identifies Anand Mahindra as Chairman of Mahindra Group; X/Twitter's own blog historically identifies @anandmahindra as the account of Mahindra Group's Executive Chairman, and recent public posts use that account. The current platform verification badge was not independently inspected; status remains reported."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -29621,6 +29659,15 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported account",
+        "url": "https://x.com/anandmahindra",
+        "official": false,
+        "evidence_url": "https://x.com/anandmahindra"
       }
     ]
   },
