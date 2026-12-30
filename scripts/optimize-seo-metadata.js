@@ -5,7 +5,6 @@ import path from "node:path";
 const ROOT = process.cwd();
 const ORIGIN = "https://richlist.pages.dev";
 const DEFAULT_IMAGE = ORIGIN + "/assets/seo/richlist-social-card.png";
-const TODAY = new Date().toISOString().slice(0, 10);
 
 function walk(dir) {
   const files = [];
@@ -430,6 +429,26 @@ for (const file of htmlFiles) {
   html = upsertLink(html, { rel: "icon" }, { href: ORIGIN + "/assets/favicon.svg" });
   html = addWebPageSchema(html, finalTitle, descriptionValue, urlValue, isHindi ? "hi" : "en", image, relative);
 
+  // Profile review dates are editorial freshness metadata; keep them separate
+  // from the valuation date. Only add dateModified when the profile record
+  // contains a real, validated YYYY-MM-DD review date.
+  const reviewedAt = person && /^\d{4}-\d{2}-\d{2}$/.test(String(person.reviewed_at || ""))
+    ? person.reviewed_at : null;
+  if (reviewedAt) {
+    const webpagePattern = /<script\b(?=[^>]*data-seo-webpage=["']true["'])[^>]*>([\s\S]*?)<\/script>/i;
+    if (webpagePattern.test(html)) {
+      html = html.replace(webpagePattern, (whole, json) => {
+        try {
+          const schema = JSON.parse(json);
+          schema.dateModified = reviewedAt;
+          return whole.slice(0, whole.indexOf(">") + 1) + JSON.stringify(schema) + "</script>";
+        } catch {
+          return whole;
+        }
+      });
+    }
+  }
+
   const pairs = pairPaths(relative, fileSet);
   if (pairs && !noindex) {
     const enCanon = canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
@@ -475,7 +494,10 @@ for (const file of htmlFiles) {
   };
 
   if (!noindex && canonical && relative !== "404.html") {
-    const xml = ["  <url>", "    <loc>" + escapeXml(canonical) + "</loc>", "    <lastmod>" + TODAY + "</lastmod>"];
+    const xml = ["  <url>", "    <loc>" + escapeXml(canonical) + "</loc>"];
+    // A sitemap lastmod must reflect a meaningful content review, not simply
+    // the date this repository-wide metadata generator happened to run.
+    if (reviewedAt) xml.push("    <lastmod>" + escapeXml(reviewedAt) + "</lastmod>");
     for (const item of imageList) {
       const imageUrl = item.src.startsWith("http") ? item.src : ORIGIN + (item.src.startsWith("/") ? item.src : "/" + item.src);
       xml.push("    <image:image>");
