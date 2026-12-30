@@ -381,14 +381,18 @@ for (const profile of remotePortraits) {
   assert.equal(originStorage, "wikimedia_commons_remote", "Portrait source must remain recorded as Wikimedia Commons: " + profile.slug);
   assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url), "Portrait must retain its original file URL: " + profile.slug);
   assert.ok(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(image.source_url), "Portrait must cite its Commons file page: " + profile.slug);
-  assert.ok(/^https:\/\/creativecommons\.org\//i.test(image.license_url), "Portrait must link its licence: " + profile.slug);
+  assert.ok(/^https:\/\//i.test(image.license_url), "Portrait must link its licence/source terms: " + profile.slug);
+  if (expectedPortraitSet.has(profile.slug)) {
+    assert.ok(/^https:\/\/creativecommons\.org\//i.test(image.license_url),
+      "New portraits must link the Creative Commons licence: " + profile.slug);
+  }
   assert.ok(image.credit && image.alt && /^image\/(?:jpeg|webp)$/i.test(image.mime_type || ""), "Portrait needs attribution, alt text and an image MIME type: " + profile.slug);
   if (image.storage === "wikimedia_commons_remote") {
     assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.url), "Remote portrait must use the Wikimedia image host: " + profile.slug);
   } else {
     assert.ok(/^https:\/\/richlist\.pages\.dev\/assets\/library\/people\//i.test(image.url), "Materialized portrait must use the first-party asset host: " + profile.slug);
   }
-  assert.ok(/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication)$/i.test(image.license),
+  assert.ok(/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i.test(image.license),
     "Portrait licence is outside the approved reuse allowlist: " + profile.slug);
 }
 for (const slug of expectedPortraitSlugs) {
