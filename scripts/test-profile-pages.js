@@ -492,7 +492,7 @@ for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html"
   assert.doesNotMatch(html, /bloomberg-index\.html|bloomberg-publisher-panel|https:\/\/www\.bloomberg\.com\/billionaires\//i,
     relativePath + " must not promote a third-party publisher or its index page.");
 }
-const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
-assert.doesNotMatch(sitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
+const publisherGatewaySitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+assert.doesNotMatch(publisherGatewaySitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
   "Retired third-party promotional landing URLs must not remain in the sitemap.");
 
