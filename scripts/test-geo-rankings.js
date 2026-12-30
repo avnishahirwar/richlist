@@ -454,22 +454,27 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const homepageRankBindings = [
-  ["World Rank", "profile.rank_global_2026"],
-  ["India Rank", "profile.rank_india_2026"],
-  ["MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
+  ["world", "World Rank", "profile.rank_global_2026"],
+  ["india", "India Rank", "profile.rank_india_2026"],
+  ["madhya-pradesh", "MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
 ];
-for (const [label, field] of homepageRankBindings) {
-  assert.ok(homepageDirectoryRenderer.includes("makeGeographicRankCell(" + field),
-    "Homepage directory must render each person's " + label + " from the reviewed person-level field.");
+assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
+  "Homepage directory must centralise the four reviewed geographic rank fields.");
+for (const [scope, label, field] of homepageRankBindings) {
+  assert.ok(homepageDirectoryRenderer.includes(scope + ": profile => " + field),
+    "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
 assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
   "Homepage geographic ranks must have a dedicated table-cell style.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
-assert.ok(homepageDirectoryRenderer.includes('"सूची रैंक", "विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"'),
-  "Homepage directory must localise all four geographic rank headers in Hindi.");
+assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व रैंक" : "World Rank"') &&
+  homepageDirectoryRenderer.includes('india: hindi ? "भारत रैंक" : "India Rank"') &&
+  homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank"') &&
+  homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"'),
+  "Homepage directory must localise all four geographic rank headers.");
 
 
 const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
