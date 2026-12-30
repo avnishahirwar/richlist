@@ -59,6 +59,7 @@ import {
     share:"शेयर करें",
     shareCopied:"रिपोर्ट का लिंक कॉपी हो गया।",
     shareLinkFallback:"इस डिवाइस पर image sharing उपलब्ध नहीं है; वेबसाइट का लिंक साझा किया गया।",
+    shareUnavailable:"इस डिवाइस पर शेयरिंग उपलब्ध नहीं है। रिपोर्ट इमेज सेव करके साझा करें।",
     shared:"रिपोर्ट शेयर करने के लिए तैयार है।",
     shareCancelled:"शेयर रद्द किया गया।",
     shareError:"रिपोर्ट शेयर नहीं हो सकी। इमेज सेव करके साझा करें।",
@@ -196,6 +197,7 @@ import {
     share:"Share",
     shareCopied:"Report link copied.",
     shareLinkFallback:"Image sharing is unavailable on this device; the website link was shared instead.",
+    shareUnavailable:"Sharing is unavailable on this device. Save the report image and share it manually.",
     shared:"The report is ready to share.",
     shareCancelled:"Sharing was cancelled.",
     shareError:"The report could not be shared. Save the image and share it instead.",
@@ -603,7 +605,7 @@ import {
         await navigator.share({title:copy.report,text:copy.shareText,url:window.location.href});status.textContent=copy.shareLinkFallback;
       }else if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
         await navigator.clipboard.writeText(window.location.href);status.textContent=copy.shareCopied;
-      }else{status.textContent=copy.shareLinkFallback;}
+      }else{status.textContent=copy.shareUnavailable;}
     }catch(error){
       if(error&&error.name==="AbortError")status.textContent=copy.shareCancelled;
       else status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.shareError;
