@@ -351,3 +351,6 @@ console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages
 assert.ok(profileLoader.includes("PERSONAL WEALTH PERFORMANCE"), "Profile wealth panel must be explicitly about the individual's personal wealth.");
 assert.ok(profileLoader.includes("not the company's share-price return"), "Person-level daily movement must not be confused with a company share-price return.");
 assert.ok(profileLoader.includes("function isFamilyWealthRecord"), "Family/group estimates must not be charted as an individual's personal wealth history.");
+
+assert.ok(profileLoader.includes("snapshot.daily_change_usd_million"), "Verified Forbes individual wealth movement must appear on the profile.");
+assert.ok(profileLoader.includes("previous trading-day close"), "Daily personal wealth movement must identify its comparison basis.");
