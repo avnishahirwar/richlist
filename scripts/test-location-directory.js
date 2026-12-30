@@ -35,8 +35,8 @@ assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/madhya-pradesh-distri
 assert.match(sitemap,/<loc>https:\/\/richlist\.pages\.dev\/hi\/madhya-pradesh-districts<\/loc>/);
 assert.match(home,/href="\.\/locations\.html">Richest by Indian State/);
 assert.match(home,/href="\.\/madhya-pradesh-districts\.html"/);
-assert.match(de,/href="\\.\\/hi\\/madhya-pradesh-districts\\.html">हिन्दी/);
-assert.match(dh,/href="\\.\\.\\/madhya-pradesh-districts\\.html">English/);
+assert.ok(de.includes('href="./hi/madhya-pradesh-districts.html">हिन्दी'));
+assert.ok(dh.includes('href="../madhya-pradesh-districts.html">English'));
 assert.match(hiHome,/href="\.\/locations\.html">भारतीय राज्य/);
 assert.match(hiHome,/href="\.\/madhya-pradesh-districts\.html"/);
 assert.match(countries,/href="\.\/locations\.html">Richest by Indian State/);
