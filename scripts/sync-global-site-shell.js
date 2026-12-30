@@ -192,6 +192,18 @@ function ensureStylesheet(html) {
   return html.replace(/<\/head>/i, '<link rel="stylesheet" href="/styles.css"></head>');
 }
 
+function wrapLegacyDocumentBody(html, relativePath) {
+  const marker = /<(?:main|header|section|article|div|nav|footer)\b/i.exec(html);
+  if (!marker || !/<\/html\s*>/i.test(html)) {
+    throw new Error("HTML page has no body element or safe body-content boundary: " + relativePath);
+  }
+  const start = marker.index;
+  let before = html.slice(0, start);
+  if (!/<\/head\s*>/i.test(before)) before += "</head>";
+  html = before + "<body>\n" + html.slice(start);
+  return html.replace(/<\/html\s*>/i, "</body>\n</html>");
+}
+
 function ensureSiteShellScript(html) {
   html = html.replace(/<script\b[^>]*src=["'][^"']*\/assets\/site-shell\.js(?:[?#][^"']*)?["'][^>]*>\s*<\/script>/gi, "");
   const script = '<script src="/assets/site-shell.js" defer></script>';
@@ -228,8 +240,9 @@ export function syncGlobalSiteShell(root = process.cwd()) {
     html = removeLegacyMenuScripts(html);
     if (html !== beforeMenuCleanup) legacyMenuScriptsRemoved++;
     html = ensureStylesheet(html);
-    const bodyTag = html.match(/<body\b[^>]*>/i);
-    if (!bodyTag) throw new Error("HTML page has no body element: " + relative);
+    if (!/<body\b[^>]*>/i.test(html)) {
+      html = wrapLegacyDocumentBody(html, relative);
+    }
     html = html.replace(/<body\b[^>]*>/i, match =>
       match + "\n" + createHeader(absoluteRoot, relative, hindi)
     );
