@@ -163,6 +163,28 @@
         "source_url": {
           "type": "string",
           "format": "uri"
+        },
+        "storage": {
+          "type": "string",
+          "enum": [
+            "first_party_static_asset",
+            "wikimedia_commons_remote"
+          ],
+          "description": "Storage mode for a licensed or first-party portrait."
+        },
+        "original_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Original Wikimedia Commons file URL when using a remote Commons portrait."
+        },
+        "mime_type": {
+          "type": "string",
+          "enum": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "description": "Image MIME type."
         }
       },
       "required": [
