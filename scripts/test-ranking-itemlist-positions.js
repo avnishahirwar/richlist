@@ -114,26 +114,30 @@ for (const relativePath of pages) {
   totalItems += rowCount;
 }
 
-// Additional global candidates are displayed separately from ranked profile data.
-const normaliseCandidateName = value => String(value || "").normalize("NFKD")
-  .replace(/[\u0300-\u036f]/g, "").toLowerCase()
-  .replace(/&\s*family|family/g, "").replace(/[^a-z0-9]/g, "");
-const existingPersonNames = new Set(people.map(person => normaliseCandidateName(person.name)));
-for (const [relativePath, expectedCount] of [["global-top-100.html", 47], ["hi/global-top-100.html", 47]]) {
+// The additional profiles are first-party person records, kept outside ranked wealth rows.
+const normaliseAdditionalPerson = value => String(value || "").normalize("NFKD")
+  .replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const firstPartyAdditional = people.filter(person => person.directory_classification === "additional_global_person_profile");
+assert.equal(firstPartyAdditional.length, 42, "The additional global person set must match the 42 individually researched records.");
+for (const [relativePath, language] of [["global-top-100.html", "en"], ["hi/global-top-100.html", "hi"]]) {
   const html = fs.readFileSync(path.join(root, relativePath), "utf8");
   const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\s\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
-  assert.ok(section, relativePath + " must include the additional global profile section.");
-  const names = [...section[1].matchAll(/<article class="additional-profile-item"><strong>(.*?)<\/strong>/g)]
-    .map(match => match[1].replace(/&amp;/g, "&").trim());
-  assert.equal(names.length, expectedCount, relativePath + " must include every deduplicated screenshot candidate.");
-  const normalized = names.map(normaliseCandidateName);
-  assert.equal(new Set(normalized).size, normalized.length, relativePath + " must not repeat a candidate.");
-  for (const name of normalized) {
-    assert.ok(!existingPersonNames.has(name), relativePath + " must not duplicate an existing RICHLIST profile: " + name);
+  assert.ok(section, relativePath + " must include the additional person-profile section.");
+  const links = [...section[1].matchAll(/<a class="additional-profile-item" href="([^"]+)" data-additional-person-profile="([^"]+)"><strong>(.*?)<\/strong>/g)];
+  assert.equal(links.length, 42, relativePath + " must link all 42 researched person profiles.");
+  assert.equal(new Set(links.map(x => x[2])).size, 42, relativePath + " must not repeat person links.");
+  for (const [, href, slug] of links) {
+    assert.ok(firstPartyAdditional.some(person => person.slug === slug), relativePath + " has a non-canonical person slug: " + slug);
+    assert.equal(href, language === "hi" ? "./" + slug + ".html" : "./" + slug,
+      relativePath + " must link to the RICHLIST-owned profile page: " + slug);
   }
-  assert.match(section[1], /Unranked/i, relativePath + " must label new candidates as unranked.");
-  assert.doesNotMatch(section[1], /USD\s*[\d,.]+|\$\s*[\d,.]+|#\s*\d+|\b\d+\s*years?\b/i,
-    relativePath + " must not invent ranking, net-worth or age data for pending candidates.");
+  for (const person of firstPartyAdditional) {
+    assert.ok(section[1].includes('data-additional-person-profile="' + person.slug + '"'),
+      relativePath + " must link the person profile: " + person.slug);
+  }
+  assert.match(section[1], /unranked|रैंक नहीं/i, relativePath + " must disclose that these entries are not wealth-ranked.");
+  assert.doesNotMatch(section[1], /bloomberg\.com|forbes\.com\/real-time|richlist\.pages\.dev\/profile/i,
+    relativePath + " must not promote another wealth-list website.");
 }
 
 const moverSnapshot = buildWorldMovers(people, 5);
