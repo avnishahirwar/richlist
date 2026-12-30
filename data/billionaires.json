@@ -6526,7 +6526,20 @@
     "net_worth_history": [],
     "family_members": [],
     "education": [],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Founded the Balaji Sewarth Vinod Agarwal Foundation",
+        "date": "2010",
+        "description": "Agarwal Coal Corporation's CMD profile records that Vinod Agarwal founded the Balaji Sewarth Vinod Agarwal Foundation in 2010, with work across healthcare, education, infrastructure, hunger relief and environmental conservation.",
+        "source_url": "https://www.agarwalcoal.com/cmd-corner"
+      },
+      {
+        "title": "Received a Lifetime Achievement Award at India Coal Conference",
+        "date": "2024",
+        "description": "Agarwal Coal Corporation's CMD profile states that Vinod Agarwal received a Lifetime Achievement Award at the India Coal Conference 2024.",
+        "source_url": "https://www.agarwalcoal.com/cmd-corner"
+      }
+    ],
     "social_profiles": [
       {
         "platform": "linkedin",
@@ -6578,6 +6591,12 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "title": "CMD Corner — Vinod K. Agarwal and public achievements",
+        "publisher": "Agarwal Coal Corporation",
+        "url": "https://www.agarwalcoal.com/cmd-corner",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -7364,7 +7383,14 @@
         "source_url": "https://dilipbuildcon.com/company/leadership/"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Served as President of the Madhya Pradesh Builders Association",
+        "date": "Previous professional role",
+        "description": "Dilip Buildcon's official leadership biography records that Dilip Suryavanshi served as President of the Madhya Pradesh Builders Association.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "social_profiles": [
       {
         "platform": "linkedin",
@@ -7413,6 +7439,12 @@
         "publisher": "LinkedIn",
         "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
         "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Annual Report 2024–25 — Board of Directors",
+        "publisher": "Dilip Buildcon Limited",
+        "url": "https://dilipbuildcon.com/wp-content/uploads/2025/08/DBL-AnnualReport2024-25.pdf#page=21",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -7538,7 +7570,14 @@
         "source_url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Dilip Builders as an engineering graduate",
+        "date": "1995",
+        "description": "Dilip Buildcon's official leadership biography states that Devendra Jain joined Dilip Builders in 1995 as a fresh engineering graduate and later became Managing Director and CEO.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -7567,6 +7606,12 @@
         "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Annual Report 2024–25 — Board of Directors",
+        "publisher": "Dilip Buildcon Limited",
+        "url": "https://dilipbuildcon.com/wp-content/uploads/2025/08/DBL-AnnualReport2024-25.pdf#page=21",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -7949,7 +7994,14 @@
     "net_worth_history": [],
     "family_members": [],
     "education": [],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Founded Sagar Group",
+        "date": "1983",
+        "description": "Sagar Group's official company history states that the group came into existence in 1983 under the leadership of its founder and chairman, Sudhir Kumar Agrawal.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -22345,6 +22397,32 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
+    ],
+    "achievements": [
+      {
+        "title": "Founded Agrawal Construction Co. / Sage Realty",
+        "date": "1983",
+        "description": "The SAGE Group's official leadership timeline records the founding of Agrawal Construction Co. (Sage Realty) in 1983 under Dr. Sanjeev Agrawal's leadership.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Established SAGE University Bhopal",
+        "date": "2017",
+        "description": "The SAGE Group's official leadership timeline records the establishment of SAGE University Bhopal in 2017.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Expanded SAGE University's academic footprint to Indore",
+        "date": "2020",
+        "description": "The SAGE Group's official leadership timeline records the opening of its Indore campus in 2020.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Launched Apollo SAGE Hospitals in Bhopal",
+        "date": "2023",
+        "description": "The SAGE Group's official leadership timeline records the launch of Apollo SAGE Hospitals in Bhopal in 2023.",
+        "source_url": "https://thesage.co.in/core-member"
+      }
     ]
   },
   {
@@ -22376,6 +22454,12 @@
         "publisher": "Tanman India",
         "url": "https://tanmanindia.com/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Founder interview — Govind Goyal, BVPPL",
+        "publisher": "PoojaPaath (published interview)",
+        "url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -22440,6 +22524,26 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Launched Bhaskar Salt and began BVPPL's consumer-products business",
+        "date": "2006",
+        "description": "A published founder interview records Govind Goyal's account that Bhaskar Venkatesh Products Private Limited began in 2006 with the launch of Bhaskar Salt.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Expanded BVPPL into detergent manufacturing",
+        "date": "2008",
+        "description": "In the same published interview, Govind Goyal describes BVPPL's entry into detergent manufacturing in 2008.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Introduced Big Boss Spices",
+        "date": "2018",
+        "description": "The published founder interview records the introduction of Big Boss Spices in 2018 as an expansion of the BVPPL product range.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
       }
     ]
   },
