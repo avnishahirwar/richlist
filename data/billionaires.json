@@ -22928,7 +22928,26 @@
     "as_of_time": null,
     "religion": null,
     "public_business_address": null,
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+      "alt": "Portrait of Joy Alukkas, Indian jewellery entrepreneur",
+      "title": "Joy Alukkas portrait",
+      "caption": "Joy Alukkas, Indian businessman, photographed on 15 December 2022",
+      "credit": "Ratook / Wikimedia Commons",
+      "license": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+      "storage": "wikimedia_commons_remote",
+      "mime_type": "image/jpeg",
+      "keywords": [
+        "Joy Alukkas",
+        "Joyalukkas",
+        "jewellery retail",
+        "RICHLIST profile"
+      ],
+      "transformation_note": "Original source-hosted Wikimedia Commons photograph under CC0; no content edits or face alterations."
+    },
     "social_profiles": [
       {
         "platform": "linkedin",
@@ -23039,6 +23058,12 @@
         "title": "LinkedIn — reported profile — reported identity-matched profile; badge not checked",
         "url": "https://in.linkedin.com/in/drjoyalukkas",
         "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Joy Alukkas portrait — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -25104,6 +25129,12 @@
         "title": "Union Minister felicitates Sunil Bharti Mittal and Venu Srinivasan with the CII President's Award (11 May 2026)",
         "url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D",
         "source_type": "official_award_record"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Venu Srinivasan TVS Motor Chairman — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -25183,7 +25214,26 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Venu Srinivasan at source rank #35. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "alt": "Portrait of Venu Srinivasan, Chairman Emeritus of TVS Motor Company",
+      "title": "Venu Srinivasan TVS Motor Chairman",
+      "caption": "Venu Srinivasan, Chairman of TVS Motor Company, photographed on 14 November 2011",
+      "credit": "Jishnuzz / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "storage": "wikimedia_commons_remote",
+      "mime_type": "image/jpeg",
+      "keywords": [
+        "Venu Srinivasan",
+        "TVS Motor Company",
+        "RICHLIST profile"
+      ],
+      "transformation_note": "Original source-hosted Wikimedia Commons photograph; no content edits or face alterations."
+    }
   },
   {
     "slug": "adi-nadir-godrej",
