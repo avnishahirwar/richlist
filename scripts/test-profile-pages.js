@@ -344,3 +344,11 @@ for (const file of ["compare.html", "hi/compare.html"]) {
 }
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
+
+
+const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(personalProfileScript.includes("profile.rank_global_personal_2026"), "Profile pages must use the personal World rank.");
+assert.ok(personalProfileScript.includes("profile.rank_india_personal_2026"), "Profile pages must use the personal India rank.");
+assert.ok(personalProfileScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Profile pages must use the personal MP rank.");
+assert.ok(personalProfileScript.includes("profile.rank_bhopal_personal_2026"), "Profile pages must use the personal Bhopal rank.");
+assert.ok(personalProfileScript.includes("not the company's share-price return"), "Profile wealth movement must be person-level, not a company share-price change.");

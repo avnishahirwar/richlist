@@ -26,22 +26,22 @@
 
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
   const rankViewOptions = [
-    { value: "world", english: "World Wise", hindi: "विश्व के अनुसार" },
-    { value: "india", english: "India Wise", hindi: "भारत के अनुसार" },
-    { value: "madhya-pradesh", english: "Madhya Pradesh Wise", hindi: "मध्य प्रदेश के अनुसार" },
-    { value: "bhopal", english: "Bhopal Wise", hindi: "भोपाल के अनुसार" }
+    { value: "world", english: "World Personal Wealth", hindi: "विश्व व्यक्तिगत संपत्ति" },
+    { value: "india", english: "India Personal Wealth", hindi: "भारत व्यक्तिगत संपत्ति" },
+    { value: "madhya-pradesh", english: "Madhya Pradesh Personal Wealth", hindi: "मध्य प्रदेश व्यक्तिगत संपत्ति" },
+    { value: "bhopal", english: "Bhopal Personal Wealth", hindi: "भोपाल व्यक्तिगत संपत्ति" }
   ];
   const rankScopeLabels = {
-    world: hindi ? "विश्व रैंक" : "World Rank",
-    india: hindi ? "भारत रैंक" : "India Rank",
-    "madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank",
-    bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"
+    world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank",
+    india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank",
+    bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"
   };
   const rankValueForScope = {
-    world: profile => profile.rank_global_2026,
-    india: profile => profile.rank_india_2026,
-    "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
-    bhopal: profile => profile.regional_rankings?.bhopal_2026
+    world: profile => profile.rank_global_personal_2026,
+    india: profile => profile.rank_india_personal_2026,
+    "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
+    bhopal: profile => profile.rank_bhopal_personal_2026
   };
   const rankScopes = Object.keys(rankScopeLabels);
   const getRankValue = (profile, scope) => {

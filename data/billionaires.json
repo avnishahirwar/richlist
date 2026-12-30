@@ -382,7 +382,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-10-05"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 1,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jeff-bezos",
@@ -954,7 +957,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 2,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "mark-zuckerberg",
@@ -1391,7 +1397,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 3,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "larry-page",
@@ -1681,7 +1690,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 4,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "sergey-brin",
@@ -2009,7 +2021,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 5,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "gautam-adani",
@@ -2985,7 +3000,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 17,
+    "rank_india_personal_2026": 1,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "savitri-jindal",
@@ -3259,7 +3280,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 37,
+    "rank_india_personal_2026": 2,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "lakshmi-mittal",
@@ -3624,7 +3651,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 41,
+    "rank_india_personal_2026": 3,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -4224,7 +4257,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 38,
+    "rank_india_personal_2026": 4,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shiv-nadar",
@@ -4535,7 +4574,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 39,
+    "rank_india_personal_2026": 5,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "dilip-shanghvi",
@@ -4731,7 +4776,13 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 40,
+    "rank_india_personal_2026": 6,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27",
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -5040,7 +5091,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2023-11-01"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 7,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "falguni-nayar",
@@ -5227,7 +5281,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 27,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "leena-tewari",
@@ -5408,7 +5465,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 54,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -5669,7 +5729,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 57,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -5832,7 +5895,9 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-23"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 1,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "anurag-mundhra",
@@ -5976,7 +6041,9 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 2,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "dinesh-patidar",
@@ -6132,7 +6199,9 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 4,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "sunil-chordia",
@@ -6284,7 +6353,9 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 6,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "vimal-todi",
@@ -6426,7 +6497,9 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 8,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "dilip-suryavanshi",
@@ -6579,7 +6652,11 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 3,
+    "rank_bhopal_personal_2026": 1,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "devendra-jain",
@@ -6720,7 +6797,11 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 5,
+    "rank_bhopal_personal_2026": 2,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "anil-bansal",
@@ -7119,7 +7200,11 @@
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-24"
       }
-    ]
+    ],
+    "rank_madhya_pradesh_personal_2026": 6,
+    "rank_bhopal_personal_2026": 3,
+    "madhya_pradesh_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded.",
+    "bhopal_personal_rank_basis": "Published individual estimated net worth in INR crore; combined family estimates and entries without attributable personal wealth excluded."
   },
   {
     "slug": "sudhir-agarwal",
@@ -7659,7 +7744,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 6,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "larry-ellison",
@@ -7917,7 +8005,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 7,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "steve-ballmer",
@@ -8138,7 +8229,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 8,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "rob-walton-family",
@@ -8585,7 +8679,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 9,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jim-walton-family",
@@ -9045,7 +9142,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 10,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jensen-huang",
@@ -9278,7 +9378,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 11,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "carlos-slim-helu-family",
@@ -9776,7 +9879,10 @@
           }
         ]
       }
-    ]
+    ],
+    "rank_global_personal_2026": 12,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "changpeng-zhao",
@@ -9985,7 +10091,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 13,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "bernard-arnault-family",
@@ -10558,7 +10667,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 14,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "michael-bloomberg",
@@ -10811,7 +10923,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 15,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "hinduja-family",
@@ -11310,7 +11425,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 17,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "anil-agarwal",
@@ -11552,7 +11670,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-18"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 20,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "krishna-chivukula",
@@ -11786,7 +11907,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 36,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -12136,7 +12260,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 46,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "aditya-khemka-family",
@@ -13360,7 +13487,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 16,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "julia-koch-family",
@@ -13744,7 +13874,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 18,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "jeff-yass",
@@ -13917,7 +14050,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 19,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "charles-koch-family",
@@ -14280,7 +14416,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 20,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "tadashi-yanai-family",
@@ -15075,7 +15214,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 8,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "murali-divi-family",
@@ -15436,7 +15578,10 @@
         "published_date": "2026-09-30"
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "rank_india_personal_2026": 9,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "madhukar-parekh-family",
@@ -15961,7 +16106,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 10,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shapoor-mistry-family",
@@ -16340,7 +16488,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 11,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "eric-schmidt",
@@ -16592,7 +16743,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 21,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "ken-griffin",
@@ -16833,7 +16987,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 24,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "aliko-dangote",
@@ -17061,7 +17218,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 25,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "masayoshi-son",
@@ -17249,7 +17409,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 26,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "li-ka-shing",
@@ -17456,7 +17619,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 30,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "liang-wenfeng",
@@ -17626,7 +17792,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 22,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "dieter-schwarz",
@@ -17787,7 +17956,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 23,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "giovanni-ferrero",
@@ -17963,7 +18135,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 31,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "abigail-johnson",
@@ -18180,7 +18355,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 32,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "stephen-schwarzman",
@@ -18379,7 +18557,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 34,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "german-larrea-mota-velasco-family",
@@ -18686,7 +18867,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 27,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "john-mars",
@@ -18842,7 +19026,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 28,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "lukas-walton",
@@ -19002,7 +19189,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 29,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "andreas-von-bechtolsheim-family",
@@ -19360,7 +19550,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 33,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "thomas-frist-jr-family",
@@ -19807,7 +20000,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 35,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "he-xiangjian-family",
@@ -20172,7 +20368,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 36,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "sanjeev-agrawal",
@@ -21348,7 +21547,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 24,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21512,7 +21714,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 28,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21671,7 +21876,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 39,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21824,7 +22032,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 43,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -22036,7 +22247,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 47,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -22188,7 +22402,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 52,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "satyanarayan-nuwal",
@@ -22285,7 +22502,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "सत्यनारायण नूवाल"
+    "name_hi": "सत्यनारायण नूवाल",
+    "rank_india_personal_2026": 12,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "rekha-jhunjhunwala",
@@ -22382,7 +22602,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "रेखा झुनझुनवाला"
+    "name_hi": "रेखा झुनझुनवाला",
+    "rank_india_personal_2026": 13,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vivek-chaand-sehgal",
@@ -22479,7 +22702,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "विवेक चांद सहगल"
+    "name_hi": "विवेक चांद सहगल",
+    "rank_india_personal_2026": 14,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "hasmukh-chudgar",
@@ -22576,7 +22802,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "हसमुख चुडगर"
+    "name_hi": "हसमुख चुडगर",
+    "rank_india_personal_2026": 15,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shiv-kishan-agarwal-manohar-lal-madhusudan-agarwal",
@@ -22765,7 +22994,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "विजय चौहान"
+    "name_hi": "विजय चौहान",
+    "rank_india_personal_2026": 16,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "nithin-nikhil-kamath",
@@ -23046,7 +23278,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "वेणु श्रीनिवासन"
+    "name_hi": "वेणु श्रीनिवासन",
+    "rank_india_personal_2026": 18,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "adi-nadir-godrej",
@@ -23424,7 +23659,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "मंगल प्रभात लोढ़ा"
+    "name_hi": "मंगल प्रभात लोढ़ा",
+    "rank_india_personal_2026": 19,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "murugappa-family",
@@ -23613,7 +23851,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "कैलाशचंद्र नूवाल"
+    "name_hi": "कैलाशचंद्र नूवाल",
+    "rank_india_personal_2026": 21,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "burman-family",
@@ -23802,7 +24043,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "रेणुका जगतियानी"
+    "name_hi": "रेणुका जगतियानी",
+    "rank_india_personal_2026": 22,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "balkrishan-goenka",
@@ -23899,7 +24143,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "बालकृष्ण गोयनका"
+    "name_hi": "बालकृष्ण गोयनका",
+    "rank_india_personal_2026": 23,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "sridhar-vembu-siblings",
@@ -24093,7 +24340,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "चंद्रू रहेजा"
+    "name_hi": "चंद्रू रहेजा",
+    "rank_india_personal_2026": 25,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "singh-family",
@@ -24282,7 +24532,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "बेनु गोपाल बंगुर"
+    "name_hi": "बेनु गोपाल बंगुर",
+    "rank_india_personal_2026": 26,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "dani-family",
@@ -24752,7 +25005,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "विकास ओबेरॉय"
+    "name_hi": "विकास ओबेरॉय",
+    "rank_india_personal_2026": 29,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "baba-kalyani",
@@ -24849,7 +25105,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "बाबा कल्याणी"
+    "name_hi": "बाबा कल्याणी",
+    "rank_india_personal_2026": 30,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "b-partha-saradhi-reddy",
@@ -24946,7 +25205,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "बी. पार्थ सारथी रेड्डी"
+    "name_hi": "बी. पार्थ सारथी रेड्डी",
+    "rank_india_personal_2026": 31,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "abhay-firodia",
@@ -25043,7 +25305,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "अभय फिरोदिया"
+    "name_hi": "अभय फिरोदिया",
+    "rank_india_personal_2026": 32,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vinod-anil-rai-gupta",
@@ -25232,7 +25497,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "नुस्ली वाडिया"
+    "name_hi": "नुस्ली वाडिया",
+    "rank_india_personal_2026": 33,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "gupta-family",
@@ -25421,7 +25689,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "अजय पीरामल"
+    "name_hi": "अजय पीरामल",
+    "rank_india_personal_2026": 34,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "yusuf-hamied",
@@ -25518,7 +25789,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "यूसुफ हमीद"
+    "name_hi": "यूसुफ हमीद",
+    "rank_india_personal_2026": 35,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "nirmal-minda",
@@ -25615,7 +25889,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "निर्मल मिंडा"
+    "name_hi": "निर्मल मिंडा",
+    "rank_india_personal_2026": 37,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "irfan-razack-siblings",
@@ -25809,7 +26086,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "महेंद्र चोकसी"
+    "name_hi": "महेंद्र चोकसी",
+    "rank_india_personal_2026": 38,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "ranjan-pai",
@@ -25906,7 +26186,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "रंजन पई"
+    "name_hi": "रंजन पई",
+    "rank_india_personal_2026": 40,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vivek-jain",
@@ -26003,7 +26286,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "विवेक जैन"
+    "name_hi": "विवेक जैन",
+    "rank_india_personal_2026": 41,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "karsanbhai-patel",
@@ -26100,7 +26386,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "करसनभाई पटेल"
+    "name_hi": "करसनभाई पटेल",
+    "rank_india_personal_2026": 42,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "p-v-ramprasad-reddy",
@@ -26197,7 +26486,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "पी.वी. रामप्रसाद रेड्डी"
+    "name_hi": "पी.वी. रामप्रसाद रेड्डी",
+    "rank_india_personal_2026": 44,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "prathap-reddy",
@@ -26294,7 +26586,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "प्रताप रेड्डी"
+    "name_hi": "प्रताप रेड्डी",
+    "rank_india_personal_2026": 45,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "sanjiv-goenka",
@@ -26391,7 +26686,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "संजीव गोयनका"
+    "name_hi": "संजीव गोयनका",
+    "rank_india_personal_2026": 48,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "anand-mahindra",
@@ -26488,7 +26786,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "आनंद महिंद्रा"
+    "name_hi": "आनंद महिंद्रा",
+    "rank_india_personal_2026": 49,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "harish-ahuja",
@@ -26585,7 +26886,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "हरीश आहूजा"
+    "name_hi": "हरीश आहूजा",
+    "rank_india_personal_2026": 50,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vakil-family",
@@ -26871,7 +27175,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "जी.एम. राव"
+    "name_hi": "जी.एम. राव",
+    "rank_india_personal_2026": 51,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "alpana-dangi",
@@ -26968,7 +27275,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "अल्पना डांगी"
+    "name_hi": "अल्पना डांगी",
+    "rank_india_personal_2026": 53,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shyam-hari-bhartia",
@@ -27157,7 +27467,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "ग्लेन साल्दान्हा"
+    "name_hi": "ग्लेन साल्दान्हा",
+    "rank_india_personal_2026": 55,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "lachhman-das-mittal",
@@ -27254,7 +27567,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "लछमन दास मित्तल"
+    "name_hi": "लछमन दास मित्तल",
+    "rank_india_personal_2026": 56,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "rajan-raheja",
@@ -27351,7 +27667,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "राजन रहेजा"
+    "name_hi": "राजन रहेजा",
+    "rank_india_personal_2026": 58,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "amalgamations-family",
@@ -27632,7 +27951,10 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "सतीश मेहता"
+    "name_hi": "सतीश मेहता",
+    "rank_india_personal_2026": 59,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "k-p-ramasamy-family",
@@ -27826,6 +28148,9 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "महिमा दाटला"
+    "name_hi": "महिमा दाटला",
+    "rank_india_personal_2026": 60,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   }
 ]

@@ -19,6 +19,7 @@ const profile = {
   source_of_wealth: "Founder equity",
   income_status: "Personal income not publicly disclosed.",
   rank_global_2026: 9,
+  rank_global_personal_2026: 9,
   currency: "USD",
   estimated_net_worth: "10 billion",
   as_of_date: "2026-12-27",
@@ -69,7 +70,7 @@ const companies = [{
 
 const built = buildPersonalWealthRecord(dossier, profile, companies, now);
 assert.equal(built.name, "Sample Person");
-assert.equal(built.rank.label, "Global #9");
+assert.equal(built.rank.label, "Global Personal #9");
 assert.equal(built.netWorth.display, "USD 10.5B", "A valid dated daily snapshot should take precedence over an older profile estimate.");
 assert.equal(built.netWorth.dailyChange.direction, "up");
 assert.equal(built.netWorth.dailyChange.amountUsd, "+$1.20B");
@@ -81,6 +82,25 @@ assert.equal(built.holdings[0].ticker, "NASDAQ: SAMP");
 assert.equal(built.holdings[0].kind, "disclosed_holding");
 assert.equal(built.associatedBusinesses[0], "Sample Group");
 assert.equal(built.profileUrl, "/sample-person");
+
+const indiaRanked = buildPersonalWealthRecord(dossier, {
+  ...profile,
+  rank_global_2026: 9,
+  rank_global_personal_2026: null,
+  rank_india_2026: 67,
+  rank_india_personal_2026: 3
+}, companies, now);
+assert.equal(indiaRanked.rank.label, "India Personal #3",
+  "The terminal must use the RICHLIST individual wealth rank, not the Forbes source-list rank.");
+
+const familyNetWorth = getNetWorth({
+  profile_type: "family_wealth_group",
+  estimated_net_worth: "20 billion",
+  currency: "USD",
+  wealth_scope: "Combined family estimate; not attributable to one individual."
+}, dossier);
+assert.equal(familyNetWorth.kind, "family_estimate");
+assert.equal(familyNetWorth.dailyChange, null);
 
 const filtered = filterPersonalWealthRecords([
   built,
@@ -124,6 +144,16 @@ const incompleteSnapshot = getNetWorth({
 }, dossier);
 assert.equal(incompleteSnapshot.kind, "dated_estimate", "A snapshot without a valid source must not be treated as a daily market figure.");
 assert.equal(incompleteSnapshot.dailyChange, null);
+const unavailableDailyMovement = getNetWorth({
+  ...profile,
+  global_realtime_snapshot: {
+    ...profile.global_realtime_snapshot,
+    daily_change_usd_million: null,
+    daily_change_percent: null
+  }
+}, dossier);
+assert.equal(unavailableDailyMovement.dailyChange, null,
+  "Missing daily movement must remain undisclosed, not be rendered as a zero change.");
 
 const invalidDossier = buildPersonalWealthRecord({ slug: "another" }, profile, companies, now);
 assert.equal(invalidDossier, null);
