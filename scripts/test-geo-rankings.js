@@ -454,19 +454,53 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const homepageRankBindings = [
-  ["World Rank", "profile.rank_global_2026"],
-  ["India Rank", "profile.rank_india_2026"],
-  ["MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
+  ["world", "World Rank", "profile.rank_global_2026"],
+  ["india", "India Rank", "profile.rank_india_2026"],
+  ["madhya-pradesh", "MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
 ];
-for (const [label, field] of homepageRankBindings) {
-  assert.ok(homepageDirectoryRenderer.includes("makeGeographicRankCell(" + field),
-    "Homepage directory must render each person's " + label + " from the reviewed person-level field.");
+assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
+  "Homepage directory must centralise the four reviewed geographic rank fields.");
+for (const [scope, label, field] of homepageRankBindings) {
+  const property = scope === "madhya-pradesh" ? '"madhya-pradesh"' : scope;
+  assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
+    "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
 assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
   "Homepage geographic ranks must have a dedicated table-cell style.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
-assert.ok(homepageDirectoryRenderer.includes('"सूची रैंक", "विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"'),
-  "Homepage directory must localise all four geographic rank headers in Hindi.");
+assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व रैंक" : "World Rank"') &&
+  homepageDirectoryRenderer.includes('india: hindi ? "भारत रैंक" : "India Rank"') &&
+  homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank"') &&
+  homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"'),
+  "Homepage directory must localise all four geographic rank headers.");
+
+
+const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const rankViewOptions = [
+  ["world", "World Wise", "profile.rank_global_2026"],
+  ["india", "India Wise", "profile.rank_india_2026"],
+  ["madhya-pradesh", "Madhya Pradesh Wise", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["bhopal", "Bhopal Wise", "profile.regional_rankings?.bhopal_2026"]
+];
+assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world"'),
+  "World Rank must be the default homepage ranking view.");
+assert.ok(rankViewRenderer.includes('rankViewFilter.id = "rank-view-filter"'),
+  "The homepage must expose an accessible rank-view selector.");
+for (const [scope, label, field] of rankViewOptions) {
+  assert.ok(rankViewRenderer.includes('value: "' + scope + '"'), "Rank selector must include " + label + ".");
+  assert.ok(rankViewRenderer.includes(field), "Rank selector must read the reviewed " + label + " field.");
+}
+assert.ok(rankViewRenderer.includes('rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
+  "Each rank view must include only profiles with a published rank in that selected scope.");
+assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
+  "The homepage directory must sort by the selected ranking when rank sort is active.");
+assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{') &&
+  rankViewRenderer.includes('if (sort) sort.value = "rank";'),
+  "Changing the selected ranking view must restore rank-first ordering and refresh the directory.");
+assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
+  "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
+assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
+  "Clear filters must restore the default World ranking view.");

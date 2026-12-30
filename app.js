@@ -24,6 +24,51 @@
   grid.classList.remove("profile-grid");
   grid.classList.add("market-table-container");
 
+  const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
+  const rankViewOptions = [
+    { value: "world", english: "World Wise", hindi: "विश्व के अनुसार" },
+    { value: "india", english: "India Wise", hindi: "भारत के अनुसार" },
+    { value: "madhya-pradesh", english: "Madhya Pradesh Wise", hindi: "मध्य प्रदेश के अनुसार" },
+    { value: "bhopal", english: "Bhopal Wise", hindi: "भोपाल के अनुसार" }
+  ];
+  const rankScopeLabels = {
+    world: hindi ? "विश्व रैंक" : "World Rank",
+    india: hindi ? "भारत रैंक" : "India Rank",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank",
+    bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"
+  };
+  const rankValueForScope = {
+    world: profile => profile.rank_global_2026,
+    india: profile => profile.rank_india_2026,
+    "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
+    bhopal: profile => profile.regional_rankings?.bhopal_2026
+  };
+  const rankScopes = Object.keys(rankScopeLabels);
+  const getRankValue = (profile, scope) => {
+    const value = Number(rankValueForScope[scope]?.(profile));
+    return Number.isInteger(value) && value > 0 ? value : null;
+  };
+  const filters = document.querySelector(".filters");
+  let rankViewFilter = null;
+  if (filters) {
+    const label = document.createElement("label");
+    label.className = "rank-view-control";
+    rankViewFilter = document.createElement("select");
+    rankViewFilter.id = "rank-view-filter";
+    rankViewFilter.setAttribute("aria-label", hindi ? "रैंकिंग का प्रकार चुनें" : "Choose ranking view");
+    rankViewOptions.forEach(optionData => {
+      const option = document.createElement("option");
+      option.value = optionData.value;
+      option.textContent = hindi ? optionData.hindi : optionData.english;
+      rankViewFilter.append(option);
+    });
+    rankViewFilter.value = "world";
+    const labelText = document.createElement("span");
+    labelText.textContent = hindi ? "रैंकिंग देखें" : "Rank View";
+    label.append(labelText, rankViewFilter);
+    filters.prepend(label);
+  }
+
   let profiles = [];
   const normalize = value => String(value || "").trim().toLowerCase();
   const unique = key => [...new Set(profiles.map(item => item[key]).filter(Boolean))].sort();
@@ -156,9 +201,9 @@
     row.append(cell);
   }
 
-  function makeGeographicRankCell(value, label) {
+  function makeGeographicRankCell(value, label, active = false) {
     const cell = document.createElement("td");
-    cell.className = "market-geographic-rank-cell";
+    cell.className = "market-geographic-rank-cell" + (active ? " is-active" : "");
     const numeric = Number(value);
     const ranked = Number.isInteger(numeric) && numeric > 0;
     const number = document.createElement("strong");
@@ -168,24 +213,13 @@
     return cell;
   }
 
-  function makeRow(profile) {
+  function makeRow(profile, orderedRankScopes) {
     const row = document.createElement("tr");
     row.className = "market-row";
 
-    const rankCell = document.createElement("td");
-    rankCell.className = "market-rank-cell";
-    const rank = profile.rank_scope === "Global" ? profile.rank_global_2026 : profile.rank_india_2026;
-    const rankNumber = document.createElement("strong");
-    rankNumber.textContent = rank ? String(rank) : "—";
-    const rankScope = document.createElement("small");
-    const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
-    rankScope.textContent = profile.rank_scope === "Global" ? (hindi ? "विश्व" : "World") : (hindi ? "भारत" : "India");
-    rankCell.append(rankNumber,rankScope);
-
-    const worldRankCell = makeGeographicRankCell(profile.rank_global_2026, hindi ? "विश्व रैंक" : "World Rank");
-    const indiaRankCell = makeGeographicRankCell(profile.rank_india_2026, hindi ? "भारत रैंक" : "India Rank");
-    const mpRankCell = makeGeographicRankCell(profile.regional_rankings?.madhya_pradesh_2026, hindi ? "मध्य प्रदेश रैंक" : "MP Rank");
-    const bhopalRankCell = makeGeographicRankCell(profile.regional_rankings?.bhopal_2026, hindi ? "भोपाल रैंक" : "Bhopal Rank");
+    const rankCells = orderedRankScopes.map((scope, index) =>
+      makeGeographicRankCell(getRankValue(profile, scope), rankScopeLabels[scope], index === 0)
+    );
 
     const personCell = document.createElement("td");
     personCell.className = "market-person-cell";
@@ -247,7 +281,7 @@
     worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
     worthCell.append(worth,worthDate);
 
-    row.append(rankCell,worldRankCell,indiaRankCell,mpRankCell,bhopalRankCell,personCell,ageCell,worthCell);
+    row.append(...rankCells,personCell,ageCell,worthCell);
     const trend = analysis(profile);
     addChangeCell(row,trend.last,"Awaiting verified history");
     addChangeCell(row,trend.yoy,"One-year history unavailable");
@@ -267,7 +301,7 @@
     select.value = values.includes(previousValue) ? previousValue : "";
   }
 
-  function renderTable(visible) {
+  function renderTable(visible, selectedRankScope) {
     grid.replaceChildren();
     if (!visible.length) {
       const empty = document.createElement("div");
@@ -289,10 +323,13 @@
     table.className = "market-table";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
-    const columnLabels = hindi
-      ? ["सूची रैंक", "विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक", "व्यक्ति", "आयु", "कुल संपत्ति", "हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
-      : ["List Rank", "World Rank", "India Rank", "MP Rank", "Bhopal Rank", "Person", "Age", "Net worth", "Last change", "Year-over-year", "Trend"];
+    const orderedRankScopes = [selectedRankScope, ...rankScopes.filter(scope => scope !== selectedRankScope)];
+    const columnLabels = [
+      ...orderedRankScopes.map(scope => rankScopeLabels[scope]),
+      ...(hindi
+        ? ["व्यक्ति", "आयु", "कुल संपत्ति", "हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
+        : ["Person", "Age", "Net worth", "Last change", "Year-over-year", "Trend"])
+    ];
     columnLabels.forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
@@ -301,7 +338,7 @@
     });
     head.append(headerRow);
     const body = document.createElement("tbody");
-    visible.forEach(profile=>body.append(makeRow(profile)));
+    visible.forEach(profile=>body.append(makeRow(profile, orderedRankScopes)));
     table.append(head,body);
     scroll.append(table);
     grid.append(scroll);
@@ -313,8 +350,10 @@
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
+    const selectedRankScope = rankViewFilter?.value || "world";
+    const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
 
-    let visible = profiles.filter(profile => {
+    let visible = rankedProfiles.filter(profile => {
       const searchable = [
         profile.name,profile.country,profile.industry,profile.source_of_wealth,
         profile.organization,profile.position,...(profile.companies || [])
@@ -343,25 +382,26 @@
         return direction * (ageA - ageB);
       });
     } else {
-      visible.sort((a,b)=>
-        ((a.rank_scope === "Global" ? 0 : 1) - (b.rank_scope === "Global" ? 0 : 1)) ||
-        ((Number(a.rank_global_2026 ?? a.rank_india_2026) || 999999) -
-         (Number(b.rank_global_2026 ?? b.rank_india_2026) || 999999))
-      );
+      visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope));
     }
 
-    const indiaCount = profiles.filter(profile=>profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100).length;
-    const worldCount = profiles.filter(profile=>profile.rank_scope === "Global" && Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100).length;
-    count.textContent = visible.length + " shown · " + profiles.length +
-      "/200 published (India " + indiaCount + "/100 · World " + worldCount + "/100)";
+    const selectedRankName = rankViewOptions.find(option => option.value === selectedRankScope);
+    const rankViewLabel = selectedRankName ? (hindi ? selectedRankName.hindi : selectedRankName.english) : selectedRankScope;
+    count.textContent = hindi
+      ? visible.length + " दिख रहे हैं · " + rankedProfiles.length + " व्यक्ति " + rankViewLabel + " सूची में"
+      : visible.length + " shown · " + rankedProfiles.length + " people in " + rankViewLabel + " ranking";
     const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender || selectedAge ||
-      (sort && sort.value !== "rank"));
+      selectedRankScope !== "world" || (sort && sort.value !== "rank"));
     clear.classList.toggle("visible",hasFilters);
-    renderTable(visible);
+    renderTable(visible, selectedRankScope);
   }
 
   [search,country,industry,gender,ageFilter,sort].forEach(control=>{
     if (control) control.addEventListener("input",render);
+  });
+  if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{
+    if (sort) sort.value = "rank";
+    render();
   });
 
   if (clear) clear.addEventListener("click",()=>{
@@ -371,6 +411,7 @@
     if (gender) gender.value = "";
     if (ageFilter) ageFilter.value = "";
     if (sort) sort.value = "rank";
+    if (rankViewFilter) rankViewFilter.value = "world";
     render();
   });
 
@@ -444,17 +485,8 @@
   loadPublishedProfiles()
     .then(data=>{
       profiles = Array.isArray(data) ? data.filter(profile=>
-        profile && profile.status === "published" && profile.name &&
-        (profile.rank_scope === "India" || profile.rank_scope === "Global")
+        profile && profile.status === "published" && profile.name
       ) : [];
-      profiles.sort((a,b)=>{
-        const rankA = Number(a.rank_scope === "Global" ? a.rank_global_2026 : a.rank_india_2026) || 999999;
-        const rankB = Number(b.rank_scope === "Global" ? b.rank_global_2026 : b.rank_india_2026) || 999999;
-        return (a.rank_scope === b.rank_scope ? 0 : a.rank_scope === "Global" ? -1 : 1) || rankA-rankB;
-      });
-      const india = profiles.filter(p=>p.rank_scope==="India").slice(0,100);
-      const world = profiles.filter(p=>p.rank_scope==="Global").slice(0,100);
-      profiles = [...world,...india];
       fill(country,unique("country"),"All countries");
       fill(industry,unique("industry"),"All industries");
       const genderOptions = unique("gender");
