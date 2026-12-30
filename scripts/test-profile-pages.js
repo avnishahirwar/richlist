@@ -358,7 +358,10 @@ assert.ok(personalProfileScript.includes("not the company's share-price return")
 // Remote Wikimedia portraits require a Commons file page, a reusable licence,
 // a credited author and an upload.wikimedia.org image. Do not attach an
 // individual portrait to a combined family-wealth record.
-const remotePortraits = published.filter(profile => profile.image?.storage === "wikimedia_commons_remote");
+const remotePortraits = published.filter(profile =>
+  profile.image?.storage === "wikimedia_commons_remote" ||
+  profile.image?.source_storage === "wikimedia_commons_remote"
+);
 assert.ok(profileLoader.includes("function isReusableWikimediaPortrait"), "Runtime profile rendering must support validated remote Wikimedia portraits.");
 assert.ok(profileLoader.includes("isReusableWikimediaPortrait(profile.image)"), "Runtime rendering must preserve remote portraits after API hydration.");
 assert.ok(staticProfileSync.includes("wikimedia_commons_remote"), "Static prerendering must support remote Wikimedia Commons portraits.");
@@ -366,12 +369,18 @@ assert.ok(staticProfileSync.includes("cc0 1\\.0 universal public domain dedicati
 assert.equal(remotePortraits.length, 4, "This portrait update must add exactly four licensed Wikimedia portraits.");
 for (const profile of remotePortraits) {
   const image = profile.image;
+  const originStorage = image.source_storage || image.storage;
   assert.equal(profile.profile_type, "person", "Individual portrait must not be attached to a family wealth group: " + profile.slug);
-  assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.url), "Portrait must be served from Wikimedia Commons: " + profile.slug);
+  assert.equal(originStorage, "wikimedia_commons_remote", "Portrait source must remain recorded as Wikimedia Commons: " + profile.slug);
   assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.original_url), "Portrait must retain its original file URL: " + profile.slug);
   assert.ok(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/i.test(image.source_url), "Portrait must cite its Commons file page: " + profile.slug);
   assert.ok(/^https:\/\/creativecommons\.org\//i.test(image.license_url), "Portrait must link its licence: " + profile.slug);
-  assert.ok(image.credit && image.alt && image.mime_type === "image/jpeg", "Portrait needs attribution, alt text and MIME type: " + profile.slug);
+  assert.ok(image.credit && image.alt && /^image\/(?:jpeg|webp)$/i.test(image.mime_type || ""), "Portrait needs attribution, alt text and an image MIME type: " + profile.slug);
+  if (image.storage === "wikimedia_commons_remote") {
+    assert.ok(/^https:\/\/upload\.wikimedia\.org\//i.test(image.url), "Remote portrait must use the Wikimedia image host: " + profile.slug);
+  } else {
+    assert.ok(/^https:\/\/richlist\.pages\.dev\/assets\/library\/people\//i.test(image.url), "Materialized portrait must use the first-party asset host: " + profile.slug);
+  }
   assert.ok(/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication)$/i.test(image.license),
     "Portrait licence is outside the approved reuse allowlist: " + profile.slug);
 }
