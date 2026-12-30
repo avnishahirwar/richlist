@@ -499,6 +499,20 @@ assert.ok(kiranProfile?.education?.some(item =>
   /Honorary Doctor of Philosophy/i.test(item.qualification || "") &&
   item.year === "2026" && /^https:\/\//i.test(item.source_url || "")),
   "Kiran Mazumdar-Shaw's 2026 KGI honorary doctorate must remain source-backed.");
+function getStaticProfileElement(html, id) {
+  const index = html.indexOf('id="' + id + '"');
+  if (index < 0) return "";
+  const sectionStart = html.lastIndexOf("<section", index);
+  const divStart = html.lastIndexOf("<div", index);
+  const start = Math.max(sectionStart, divStart);
+  if (start < 0) return "";
+  const tag = html.startsWith("<section", start) ? "section" : "div";
+  const openingEnd = html.indexOf(">", index);
+  const closing = html.indexOf("</" + tag + ">", openingEnd);
+  return closing < 0 ? "" : html.slice(start, closing + tag.length + 3);
+}
+
+
 const joyProfile = data.find(person => person.slug === "joy-alukkas");
 assert.ok(joyProfile?.historical_events?.some(event =>
   event.date === "2026-11-12" && /100 crore/i.test(event.title || "") &&
@@ -520,22 +534,30 @@ for (const [slug,expectedName,expectedWealth,expectedRank] of [
     assert.ok(html.includes(expectedName), relative + " must render the correct profile name.");
     assert.ok(html.includes(expectedWealth), relative + " must render the dated wealth estimate.");
     assert.ok(html.includes(expectedRank), relative + " must render the source-backed rank in its profile hero.");
-    assert.doesNotMatch(html, /<h1[^>]*id=["']profile-name["'][^>]*>Profile<\\/h1>/i,
-      relative + " must not remain a generic Profile shell.");
-    assert.doesNotMatch(html, /<h3[^>]*id=["']profile-networth["'][^>]*>Not published<\\/h3>/i,
-      relative + " must not show Not published when a sourced estimate exists.");
+    const nameId = html.indexOf('id="profile-name"');
+    const nameOpen = html.lastIndexOf("<h1", nameId);
+    const nameOpenEnd = html.indexOf(">", nameOpen);
+    const nameEnd = html.indexOf("</h1>", nameOpenEnd);
+    const renderedName = nameEnd > nameOpenEnd ? html.slice(nameOpenEnd + 1, nameEnd).trim() : "";
+    assert.notEqual(renderedName, "Profile", relative + " must not remain a generic Profile shell.");
+    const wealthId = html.indexOf('id="profile-networth"');
+    const wealthOpen = html.lastIndexOf("<h3", wealthId);
+    const wealthOpenEnd = html.indexOf(">", wealthOpen);
+    const wealthEnd = html.indexOf("</h3>", wealthOpenEnd);
+    const renderedWealth = wealthEnd > wealthOpenEnd ? html.slice(wealthOpenEnd + 1, wealthEnd).trim() : "";
+    assert.notEqual(renderedWealth, "Not published", relative + " must not show Not published when a sourced estimate exists.");
   }
 }
 for (const relative of ["kiran-mazumdar-shaw.html","hi/kiran-mazumdar-shaw.html"]) {
   const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
-  const education = html.match(/<(?:section|div)\\b[^>]*id=["']profile-education["'][^>]*>[\\s\\S]*?<\\/(?:section|div)>/i)?.[0] || "";
+  const education = getStaticProfileElement(html, "profile-education");
   assert.ok(education.includes("Honorary Doctor of Philosophy in Applied Life Sciences") &&
     education.includes("Keck Graduate Institute") && education.includes("2026"),
     relative + " must pre-render Kiran's source-backed 2026 honorary doctorate in Education.");
 }
 for (const relative of ["joy-alukkas.html","hi/joy-alukkas.html"]) {
   const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
-  const timeline = html.match(/<(?:section|div)\\b[^>]*id=["']profile-achievements["'][^>]*>[\\s\\S]*?<\\/(?:section|div)>/i)?.[0] || "";
+  const timeline = getStaticProfileElement(html, "profile-achievements");
   assert.ok(timeline.includes("Announced a ₹100 crore charitable allocation") &&
     timeline.includes("2026-11-12") &&
     timeline.includes("302937521"),
