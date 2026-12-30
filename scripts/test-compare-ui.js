@@ -1,12 +1,18 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  numberValue,
   filterProfiles,
   wealthValue,
   rankInfo,
   isIndividuallyComparable,
   comparisonMetrics
 } from "../assets/compare-core.js";
+
+assert.equal(numberValue("1,234.5"), 1234.5);
+assert.equal(numberValue("0"), 0);
+assert.equal(numberValue("-1"), null);
+assert.equal(numberValue("not a number"), null);
 
 const profiles = JSON.parse(readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = profiles.filter(profile => profile && profile.status === "published");
@@ -54,6 +60,8 @@ assert.ok(filterProfiles(profiles, { scope: "all", gender: byGender.gender }).ev
 const ui = readFileSync(new URL("../assets/compare.js", import.meta.url), "utf8");
 assert.ok(ui.includes("buildReportCharts") && ui.includes("compare-chart-svg"),
   "The report must render chart SVGs below the comparison form.");
+assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amountInput.value)"),
+  "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
   "Profile discovery must include all currencies in All lists.");
 assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
