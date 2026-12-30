@@ -47,8 +47,9 @@ function getValue(profile, region) {
 function getRegionalRank(profile, region) {
   if (region === "world") return Number(profile.rank_global_personal_2026) || null;
   if (region === "india") return Number(profile.rank_india_personal_2026) || null;
-  const field = region === "madhya-pradesh" ? "madhya_pradesh_2026" : "bhopal_2026";
-  return Number(profile.regional_rankings?.[field]) || null;
+  return region === "madhya-pradesh"
+    ? Number(profile.rank_madhya_pradesh_personal_2026) || null
+    : Number(profile.rank_bhopal_personal_2026) || null;
 }
 
 export function getComparableSnapshotRows(profiles, region, limit = 10) {
