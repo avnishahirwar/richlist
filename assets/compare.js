@@ -599,11 +599,13 @@ import {
       if(!blob||blob.type!=="image/png")throw new Error("empty-report");
       latestReportImageBlob=blob;
       imageButton.disabled=false;
+      shareButton.disabled=false;
       status.textContent=copy.generated;
       return blob;
     }catch(error){
       if(latestReport===reportSnapshot){
         imageButton.disabled=true;
+        shareButton.disabled=false;
         status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.generated+" "+copy.imageError;
       }
       return null;
@@ -613,16 +615,18 @@ import {
   }
   async function downloadReportImage(){
     if(!latestReport)return;
+    const reportSnapshot=latestReport;
     imageButton.disabled=true;status.textContent=copy.loading;
     try{
       const blob=latestReportImageBlob||await latestReportImagePromise||await createReportImageBlob();
       if(!blob)throw new Error("empty-report");
       latestReportImageBlob=blob;downloadBlob(blob);status.textContent=copy.generated;
     }catch(error){status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.imageError;}
-    finally{imageButton.disabled=false;}
+    finally{if(latestReport===reportSnapshot)imageButton.disabled=false;}
   }
   async function shareReport(){
     if(!latestReport)return;
+    const reportSnapshot=latestReport;
     shareButton.disabled=true;status.textContent=copy.loading;
     const filename=reportImageFilename();
     const shareUrl=window.location.origin+window.location.pathname;
@@ -657,7 +661,7 @@ import {
         if(latestReportImageBlob)downloadBlob(latestReportImageBlob);
         status.textContent=copy.shareError;
       }
-    }finally{shareButton.disabled=false;}
+    }finally{if(latestReport===reportSnapshot)shareButton.disabled=false;}
   }
 
   function createSvgBarChart(rows, description) {
@@ -1283,7 +1287,7 @@ import {
     output.classList.remove("hidden");
     if(reportToolbar)reportToolbar.hidden=false;
     imageButton.disabled=true;
-    shareButton.disabled=false;
+    shareButton.disabled=true;
     printButton.disabled=false;
     status.textContent=copy.loading;
     const reportSnapshot=latestReport;
