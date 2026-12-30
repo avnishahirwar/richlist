@@ -882,8 +882,8 @@
       const section = make("section", "profile-detail-section personal-assets-section");
       section.append(make("h2", "detail-heading",
         locale === "hi"
-          ? "प्राइवेट जेट, एयरक्राफ्ट, हेलीकॉप्टर, यॉट, क्रूज़ शिप एवं लग्ज़री प्रॉपर्टीज़"
-          : "Private jets, aircraft, helicopters, yachts, cruise ships & luxury properties"));
+          ? "प्राइवेट जेट, एयरक्राफ्ट, हेलीकॉप्टर, यॉट, क्रूज़ शिप, हवेलियाँ एवं लग्ज़री प्रॉपर्टीज़"
+          : "Private jets, aircraft, helicopters, yachts, cruise ships, mansions & luxury properties"));
       section.append(make("p", "profile-meta",
         locale === "hi"
           ? "सार्वजनिक स्रोतों से पुष्ट संपत्ति और उपयोग-संबंध दिखाए जाते हैं। निजी पते, लाइव लोकेशन और सुरक्षा से जुड़ी जानकारी प्रकाशित नहीं की जाती।"
