@@ -1,10 +1,6 @@
 name: Materialize licensed RICHLIST portraits
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "data/billionaires.json"
   workflow_dispatch:
     inputs:
       profile_slugs:
