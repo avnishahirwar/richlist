@@ -51,7 +51,7 @@ try:
         report("data/billionaires.json must contain an array.")
     else:
         slugs = set()
-        published_counts = {"India": 0, "Global": 0}
+        published_rank_positions = {"India": set(), "Global": set()}
         published_names = set()
         for profile in profiles:
             slug = profile.get("slug")
@@ -64,9 +64,9 @@ try:
 
                 scope = profile.get("rank_scope")
                 is_unranked_business_profile = profile.get("directory_classification") == "public_business_leader"
-                if scope not in published_counts and not is_unranked_business_profile:
+                if scope not in published_rank_positions and not is_unranked_business_profile:
                     report(f"Published profile {slug} must have rank_scope India or Global.")
-                if is_unranked_business_profile and scope in published_counts:
+                if is_unranked_business_profile and scope in published_rank_positions:
                     report(f"Unranked business profile {slug} must not declare a wealth-ranking scope.")
 
                 normalized_name = " ".join(str(profile.get("name") or "").casefold().split())
@@ -120,10 +120,10 @@ try:
                 rank = profile.get(rank_key) if rank_key else None
                 if rank_key and rank is not None and (type(rank) is not int or rank < 1):
                     report(f"Published profile {slug} has an invalid {rank_key}.")
-                if scope in published_counts and type(rank) is int and 1 <= rank <= 100:
-                    published_counts[scope] += 1
-                    if published_counts[scope] > 100:
-                        report(f"{scope} Top 100 directory exceeds its 100-profile limit.")
+                if scope in published_rank_positions and type(rank) is int and 1 <= rank <= 100:
+                    published_rank_positions[scope].add(rank)
+                    if len(published_rank_positions[scope]) > 100:
+                        report(f"{scope} Top 100 directory exceeds its 100 distinct-rank-position limit.")
                 if is_unranked_business_profile and any(profile.get(key) is not None for key in ("rank_global_2026", "rank_india_2026")):
                     report(f"Unranked business profile {slug} must not contain global or India wealth ranks.")
 
