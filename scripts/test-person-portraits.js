@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { buildWorldMovers } from "../assets/world-intelligence.js";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -14,6 +15,38 @@ assert.ok(materializer.includes("[429, 500, 502, 503, 504]"),"Portrait importer 
 const withPortraits=people.filter(person=>person.image?.url);
 
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
+const worldPortrait = {
+  url: "https://richlist.pages.dev/assets/library/people/test-person/portrait.webp?v=aaaaaaaaaaaa",
+  thumbnail_url: "https://richlist.pages.dev/assets/library/people/test-person/portrait-128.webp?v=bbbbbbbbbbbb",
+  alt: "Test Person portrait",
+  credit: "Test creator",
+  license: "Creative Commons Attribution 4.0",
+  license_url: "https://creativecommons.org/licenses/by/4.0/",
+  source_url: "https://commons.wikimedia.org/wiki/File:Test.jpg",
+  storage: "first_party_static_asset"
+};
+const worldMover = buildWorldMovers([{
+  slug: "test-person", name: "Test Person", name_hi: "टेस्ट व्यक्ति", country: "India",
+  status: "published", image: worldPortrait,
+  global_realtime_snapshot: {
+    currency: "USD", as_of_date: "2026-12-30",
+    source_url: "https://example.com/wealth",
+    daily_change_usd_million: 100, daily_change_percent: 1
+  }
+}]);
+assert.equal(worldMover.gainers[0].image.url, worldPortrait.url,
+  "Global wealth mover entries must retain their verified person's approved portrait.");
+const worldPlaceholderMover = buildWorldMovers([{
+  slug: "test-unpictured", name: "Test Unpictured", status: "published",
+  global_realtime_snapshot: {
+    currency: "USD", as_of_date: "2026-12-30",
+    source_url: "https://example.com/wealth",
+    daily_change_usd_million: 50, daily_change_percent: 0.5
+  }
+}]);
+assert.equal(worldPlaceholderMover.gainers[0].image, null,
+  "Unpictured global mover entries must use the initials fallback rather than an unverified image.");
+
 function collectHtmlFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
     if (entry.name.startsWith(".") || ["node_modules","assets","functions","data"].includes(entry.name)) continue;
@@ -267,6 +300,11 @@ const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
 assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
 assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
+const worldIntelligence=read("assets/world-intelligence.js");
+assert.ok(worldIntelligence.includes("wealth-mover-photo"),"Global Top 100 daily mover names must show portraits or initials.");
+assert.ok(worldIntelligence.includes("row.image && safeHttps(row.image.url)"),"Global Top 100 mover portraits must use the approved portrait record.");
+const worldCss=read("assets/world-intelligence.css");
+assert.ok(worldCss.includes(".wealth-mover-photo"),"Global Top 100 mover portraits need a styled image/fallback.");
 const homeJs=read("app.js");
 assert.ok(homeJs.includes("profile.image.thumbnail_url || profile.image.url"),
   "Homepage 48px avatars must use the dedicated portrait thumbnail.");
