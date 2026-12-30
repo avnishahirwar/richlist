@@ -55,10 +55,10 @@ for(const lang of ["","hi/"]) {
 const consolidated=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
 assert.equal(consolidated.states.length,28);
 assert.equal(consolidated.districts.length,55);
-assert.equal(consolidated.districts.filter(r=>r.person).length,3);
+assert.equal(consolidated.districts.filter(r=>r.person).length,55);
 assert.equal(consolidated.districts.filter(r=>r.status==="leader").length,2);
-assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,1);
-assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,52);
+assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,53);
+assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,0);
 for(const r of consolidated.districts) {
  assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending");
  if(r.person) assert.ok(r.person.name && r.person.basis_en && r.person.basis_hi);
