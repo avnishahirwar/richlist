@@ -452,7 +452,7 @@ const arnaultHurun = data.find(person => person.slug === "bernard-arnault-family
 assert.match(arnaultHurun.wealth_scope, /family-linked|scope is not identical/i,
   "The Hurun estimate on a family-linked RICHLIST profile must retain the scope caveat.");
 
-// Bloomberg source page must cross-reference existing person records without creating duplicates.
+// Third-party publisher citations may remain in profile evidence, but there must be no publisher-branded promotional gateway.
 const expectedBloombergSlugs = [
   "gautam-adani",
   "mukesh-ambani",
@@ -469,34 +469,31 @@ const expectedBloombergSlugs = [
   "nusli-wadia"
 ];
 assert.equal(new Set(expectedBloombergSlugs).size, 13,
-  "Bloomberg cross-reference must contain 13 unique RICHLIST slugs.");
-const bloombergEnglishPage = fs.readFileSync(path.join(ROOT, "bloomberg-index.html"), "utf8");
-const bloombergHindiPage = fs.readFileSync(path.join(ROOT, "hi", "bloomberg-index.html"), "utf8");
-const bloombergUrlOwners = [];
+  "Existing publisher citations must remain unique by RICHLIST profile.");
+const publisherCitationOwners = [];
 for (const slug of expectedBloombergSlugs) {
   const person = data.find(profile => profile.slug === slug);
-  assert.ok(person, "Bloomberg cross-reference must point to an existing profile: " + slug);
+  assert.ok(person, "Publisher citation must point to an existing RICHLIST profile: " + slug);
   const matches = (person.sources || []).filter(source =>
     source.publisher === "Bloomberg" &&
     /^https:\/\/www\.bloomberg\.com\/billionaires\/profiles\//.test(source.url || ""));
   assert.equal(matches.length, 1,
-    "Each cross-referenced profile must have exactly one Bloomberg source URL: " + slug);
-  bloombergUrlOwners.push({ slug, url: matches[0].url });
-  assert.ok(bloombergEnglishPage.includes("./" + slug + ".html"),
-    "English Bloomberg source page must link to the existing RICHLIST profile: " + slug);
-  assert.ok(bloombergHindiPage.includes("../" + slug + ".html"),
-    "Hindi Bloomberg source page must link to the existing RICHLIST profile: " + slug);
-  assert.ok(bloombergEnglishPage.includes(matches[0].url) && bloombergHindiPage.includes(matches[0].url),
-    "Both source pages must link to the matching Bloomberg individual profile: " + slug);
+    "Each independently researched profile must retain exactly one neutral source citation: " + slug);
+  publisherCitationOwners.push({ slug, url: matches[0].url });
 }
-assert.equal(new Set(bloombergUrlOwners.map(item => item.url)).size, bloombergUrlOwners.length,
-  "A Bloomberg profile URL must not map to multiple RICHLIST people.");
-assert.match(bloombergEnglishPage, /https:\/\/www\.bloomberg\.com\/billionaires\//,
-  "English source gateway must link to Bloomberg's official index.");
-assert.match(bloombergHindiPage, /https:\/\/www\.bloomberg\.com\/billionaires\//,
-  "Hindi source gateway must link to Bloomberg's official index.");
-assert.ok(fs.readFileSync(path.join(ROOT, "global-top-100.html"), "utf8").includes("bloomberg-index.html"),
-  "World directory must link to the Bloomberg source gateway.");
-assert.ok(fs.readFileSync(path.join(ROOT, "hi", "global-top-100.html"), "utf8").includes("bloomberg-index.html"),
+assert.equal(new Set(publisherCitationOwners.map(item => item.url)).size, publisherCitationOwners.length,
+  "A third-party profile citation must not map to multiple RICHLIST people.");
+assert.ok(!fs.existsSync(path.join(ROOT, "bloomberg-index.html")),
+  "Third-party promotional source landing page must be removed.");
+assert.ok(!fs.existsSync(path.join(ROOT, "hi", "bloomberg-index.html")),
+  "Hindi third-party promotional source landing page must be removed.");
+for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html", "hi/global-top-100.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
+  assert.doesNotMatch(html, /bloomberg-index\.html|bloomberg-publisher-panel|https:\/\/www\.bloomberg\.com\/billionaires\//i,
+    relativePath + " must not promote a third-party publisher or its index page.");
+}
+const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+assert.doesNotMatch(sitemap, /https:\/\/richlist\.pages\.dev\/(?:hi\/)?bloomberg-index/i,
+  "Retired third-party promotional landing URLs must not remain in the sitemap.");
   "Hindi World directory must link to the Bloomberg source gateway.");
 
