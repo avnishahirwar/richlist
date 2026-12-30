@@ -248,8 +248,8 @@ assert.ok(ui.includes("companies: Array.isArray(profile.companies)") && ui.inclu
 assert.ok(ui.includes("compare-result-person-photo") && ui.includes("compare-result-rank") &&
   ui.includes("compare-result-worth") && ui.includes("copy.profileResults"),
   "Selected profiles must render clear portrait, rank, name and net-worth cards.");
-assert.ok(ui.includes("report.comparisons.map(item =>") && ui.includes("<div class=\"compare-result-grid\">"),
-  "Downloaded reports must retain the visual profile-card grid.");
+assert.ok(ui.includes("comparisons.forEach(item =>") && ui.includes("compare-result-grid"),
+  "Selected comparison results must retain the visual profile-card grid for PNG rendering.");
 assert.ok(ui.includes("const headers=[copy.particular,...comparisons.map(item=>item.name)]"),
   "The comparison report must use an EMI-style particulars-by-profile table.");
 assert.ok(ui.includes('salaryRaw === "" ? null : numberValue(salaryRaw)') &&
@@ -263,8 +263,8 @@ assert.ok(ui.includes("duration.seconds") && ui.includes("duration.minutes") && 
   ui.includes("duration.days") && ui.includes("duration.weeks") && ui.includes("duration.months") && ui.includes("duration.years"),
   "Durations must display seconds, minutes, hours, days, weeks, months and years.");
 assert.ok(ui.includes("incomeRateBreakdown") && ui.includes("createIncomeRateTable") &&
-  ui.includes("earningsRateTableHtml") && ui.includes("copy.perSecond") && ui.includes("copy.perYear"),
-  "The report and HTML export must show salary-equivalent earnings per second through year.");
+  ui.includes("if(incomeRateTable)") && ui.includes("copy.perSecond") && ui.includes("copy.perYear"),
+  "The report must show salary-equivalent earnings per time unit only when monthly salary is entered.");
 assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
   ui.includes("comparisons.map(()=>savingsRate)"),
   "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
