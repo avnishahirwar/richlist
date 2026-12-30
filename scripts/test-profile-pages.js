@@ -344,3 +344,7 @@ for (const file of ["compare.html", "hi/compare.html"]) {
 }
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
+
+assert.ok(profileLoader.includes("PERSONAL WEALTH PERFORMANCE"), "Profile wealth panel must be explicitly about the individual's personal wealth.");
+assert.ok(profileLoader.includes("not the company's share-price return"), "Person-level daily movement must not be confused with a company share-price return.");
+assert.ok(profileLoader.includes("function isFamilyWealthRecord"), "Family/group estimates must not be charted as an individual's personal wealth history.");
