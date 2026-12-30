@@ -461,10 +461,17 @@ function syncProfileSources(html, profile, hindi) {
 
 
 function replaceElementTextById(html, tagName, id, value) {
-  const pattern = new RegExp("(<" + tagName + "\\b(?=[^>]*\\bid=[\\"']" + id +
-    "[\\"'])[^>]*>)[\\s\\S]*?(<\\/" + tagName + ">)", "i");
-  if (!pattern.test(html)) return html;
-  return html.replace(pattern, "$1" + escapeHtml(value) + "$2");
+  const openingTags = new RegExp("<" + tagName + "\\b[^>]*>", "gi");
+  let match;
+  while ((match = openingTags.exec(html))) {
+    if (match[0].includes('id="' + id + '"') || match[0].includes("id='" + id + "'")) {
+      const contentStart = match.index + match[0].length;
+      const closingStart = html.indexOf("</" + tagName + ">", contentStart);
+      if (closingStart < 0) return html;
+      return html.slice(0, contentStart) + escapeHtml(value) + html.slice(closingStart);
+    }
+  }
+  return html;
 }
 
 function syncProfileNetWorth(html, profile, hindi) {
