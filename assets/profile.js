@@ -123,6 +123,28 @@
     }
     panel.append(grid);
 
+    if (!familyWealth && Number.isInteger(Number(profile.rank_india_personal_2026))) {
+      const position = byId("profile-position");
+      if (position && Number.isInteger(Number(profile.rank_india_2026))) {
+        position.textContent = hindi
+          ? "Forbes India की मूल सूची रैंक #" + Number(profile.rank_india_2026) +
+            " · RICHLIST व्यक्तिगत भारत रैंक #" + Number(profile.rank_india_personal_2026)
+          : "Forbes India source-list rank #" + Number(profile.rank_india_2026) +
+            " · RICHLIST India personal rank #" + Number(profile.rank_india_personal_2026);
+      }
+      const facts = byId("profile-facts");
+      if (facts) {
+        for (const row of facts.querySelectorAll(".detail-row")) {
+          const label = row.querySelector(".detail-label");
+          if (!label) continue;
+          const value = label.textContent.trim();
+          if (/^(India rank|भारत रैंक|सूची रैंक)$/i.test(value)) {
+            label.textContent = hindi ? "Forbes India मूल सूची रैंक" : "Forbes India source-list rank";
+          }
+        }
+      }
+    }
+
     if (!byId("profile-ranking-styles")) {
       const style = document.createElement("style");
       style.id = "profile-ranking-styles";
