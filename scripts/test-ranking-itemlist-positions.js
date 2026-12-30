@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { buildWorldMovers } from "../assets/world-intelligence.js";
 import fs from "node:fs";
 import path from "node:path";
 const root = process.cwd();
@@ -93,19 +94,36 @@ for (const relativePath of pages) {
   assert.ok(layoutStart >= 0 && adSlot > layoutStart,
     relativePath + " must place its reserved ad slot beside the ranking content, not before it.");
   if (relativePath.endsWith("global-top-100.html")) {
-    const bloombergPanel = html.match(/<section class="ranking-snapshot-panel bloomberg-publisher-panel"[\s\S]*?<\/section>/i);
-    assert.ok(bloombergPanel, relativePath + " must surface the Bloomberg publisher source inside the World ranking page.");
-    const panelHtml = bloombergPanel[0];
-    assert.match(panelHtml, /href="https:\/\/www\.bloomberg\.com\/billionaires\//i,
-      relativePath + " must link directly to Bloomberg’s official public index.");
-    assert.match(panelHtml, /href="\.\/bloomberg-index\.html"/i,
-      relativePath + " must link to RICHLIST’s source notes and matched profiles.");
-    assert.equal((panelHtml.match(/href="https:\/\/www\.bloomberg\.com\/billionaires\//gi) || []).length, 1,
-      relativePath + " must expose one direct official Bloomberg link, not duplicate source entries.");
-    assert.doesNotMatch(panelHtml, /<iframe\b|<embed\b|<img\b|<script\b/i,
-      relativePath + " must link out instead of framing or mirroring Bloomberg content.");
+    assert.match(html, /<select id="ranking-country"/i,
+      relativePath + " must expose a country filter.");
+    assert.match(html, /<select id="ranking-industry"/i,
+      relativePath + " must expose an industry filter.");
+    assert.match(html, /<option value="daily-gain">/i,
+      relativePath + " must allow sorting by daily personal-wealth gain.");
+    assert.match(html, /<option value="daily-loss">/i,
+      relativePath + " must allow sorting by daily personal-wealth decline.");
+    assert.match(html, /data-world-wealth-movers/i,
+      relativePath + " must show the personal wealth movers panel.");
+    assert.match(html, /world-intelligence\.js/i,
+      relativePath + " must load the first-party wealth-movers module.");
+    assert.match(html, /world-intelligence\.css/i,
+      relativePath + " must load the first-party movers styles.");
+    assert.doesNotMatch(html, /bloomberg-publisher-panel|bloomberg-index\.html|https:\/\/www\.bloomberg\.com\/billionaires\//i,
+      relativePath + " must not promote another publisher or expose a publisher promotional landing page.");
   }
   totalItems += rowCount;
 }
-console.log("RICHLIST regional ItemList schema checks passed for " + pages.length +
-  " English/Hindi ranking pages and " + totalItems + " visible profile rows.");
+const moverSnapshot = buildWorldMovers(people, 5);
+assert.ok(moverSnapshot.availableCount > 0, "The mover panel must use source-backed daily personal-wealth records.");
+assert.ok(moverSnapshot.asOfDate, "The mover panel must show its snapshot date.");
+assert.ok(moverSnapshot.gainers.every(row => row.changeUsdMillion > 0 && row.changePercent > 0),
+  "Gainers must have positive dollar and percentage movement.");
+assert.ok(moverSnapshot.decliners.every(row => row.changeUsdMillion < 0 && row.changePercent < 0),
+  "Decliners must have negative dollar and percentage movement.");
+assert.ok([...moverSnapshot.gainers, ...moverSnapshot.decliners].every(row => row.asOfDate === moverSnapshot.asOfDate),
+  "Movers must use one comparable snapshot date.");
+assert.equal(new Set([...moverSnapshot.gainers, ...moverSnapshot.decliners].map(row => row.slug)).size,
+  moverSnapshot.gainers.length + moverSnapshot.decliners.length,
+  "The daily movers panel must not duplicate a profile.");
+console.log("RICHLIST regional ItemList and personal wealth mover checks passed for " + pages.length +
+  " English/Hindi ranking pages, " + totalItems + " visible profile rows and " + moverSnapshot.availableCount + " dated movements.");
