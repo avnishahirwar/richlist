@@ -344,3 +344,10 @@ for (const file of ["compare.html", "hi/compare.html"]) {
 }
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
+
+assert.ok(profileLoader.includes("profile.rank_india_personal_2026"),
+  "India personal rank must be shown on individual profile pages.");
+assert.ok(profileLoader.includes("Forbes India source-list rank"),
+  "The original Forbes list rank must remain separately labelled as source-list rank.");
+assert.ok(profileLoader.includes("Forbes India की मूल सूची रैंक"),
+  "Hindi profiles must keep the Forbes source-list rank separate from RICHLIST personal rank.");
