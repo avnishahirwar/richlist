@@ -81,6 +81,65 @@
     container.append(row);
   }
 
+  function renderProfileRankingSummary(profile) {
+    const overview = document.querySelector(".profile-overview");
+    if (!overview) return;
+
+    byId("profile-ranking-summary")?.remove();
+    const oldPanel = Array.from(document.querySelectorAll(".profile-detail-section")).find(section => {
+      const heading = section.querySelector(".detail-heading");
+      return /^(published rankings|प्रकाशित रैंकिंग)$/i.test((heading?.textContent || "").trim());
+    });
+    oldPanel?.remove();
+
+    const hindi = locale === "hi";
+    const items = [
+      { key: "world", label: hindi ? "विश्व रैंक · 2026" : "WORLD RANK · 2026", value: profile.rank_global_2026 },
+      { key: "india", label: hindi ? "भारत रैंक · 2026" : "INDIA RANK · 2026", value: profile.rank_india_2026 },
+      { key: "madhya-pradesh", label: hindi ? "मध्य प्रदेश रैंक · 2026" : "MADHYA PRADESH RANK · 2026", value: profile.regional_rankings?.madhya_pradesh_2026 },
+      { key: "bhopal", label: hindi ? "भोपाल रैंक · 2026" : "BHOPAL RANK · 2026", value: profile.regional_rankings?.bhopal_2026 }
+    ];
+
+    const panel = make("section", "profile-detail-section profile-ranking-panel");
+    panel.id = "profile-ranking-summary";
+    panel.setAttribute("aria-labelledby", "profile-ranking-heading");
+    const heading = make("h2", "detail-heading", hindi ? "प्रकाशित रैंकिंग" : "Published rankings");
+    heading.id = "profile-ranking-heading";
+    panel.append(heading);
+
+    const grid = make("div", "profile-ranking-grid");
+    for (const item of items) {
+      const numeric = Number(item.value);
+      const ranked = Number.isInteger(numeric) && numeric > 0;
+      const card = make("article", "profile-ranking-card");
+      card.append(make("div", "profile-ranking-label", item.label));
+      card.append(make("strong", "profile-ranking-value", ranked ? "#" + numeric : "—"));
+      card.append(make("p", "profile-ranking-note",
+        ranked
+          ? (hindi ? "स्रोत-सहित प्रकाशित रैंक" : "Source-linked published rank")
+          : (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")));
+      grid.append(card);
+    }
+    panel.append(grid);
+
+    if (!byId("profile-ranking-styles")) {
+      const style = document.createElement("style");
+      style.id = "profile-ranking-styles";
+      style.textContent = [
+        ".profile-ranking-panel{margin:24px 0 38px}",
+        ".profile-ranking-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}",
+        ".profile-ranking-card{min-width:0;padding:18px 18px 14px;background:linear-gradient(145deg,#172131,#101722);border:1px solid #2a3545}",
+        ".profile-ranking-label{font-size:9px;line-height:1.5;color:var(--gold2);letter-spacing:.1em;text-transform:uppercase}",
+        ".profile-ranking-value{display:block;margin:12px 0 6px;color:#f1d8a5;font:30px var(--serif);font-weight:400}",
+        ".profile-ranking-note{margin:0;font-size:10px;line-height:1.5;color:var(--muted)}",
+        "@media(max-width:760px){.profile-ranking-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}",
+        "@media(max-width:420px){.profile-ranking-card{padding:14px 12px}.profile-ranking-value{font-size:25px}}"
+      ].join("");
+      document.head.append(style);
+    }
+    overview.insertAdjacentElement("afterend", panel);
+  }
+
   function syncPublicBirthFacts(profile, publicBirth) {
     const facts = byId("profile-facts");
     if (!facts) return;
@@ -1365,6 +1424,7 @@
     }
 
     byId("profile-content").classList.remove("hidden");
+    renderProfileRankingSummary(profile);
     syncPublicBirthFacts(profile, publicBirth);
     const isHindiProfile = locale === "hi";
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
