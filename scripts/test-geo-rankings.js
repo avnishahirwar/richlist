@@ -47,7 +47,8 @@ assert.equal(mergedWithNewPerson.find(profile => profile.slug === "existing-api-
 
 
 const globalTop100 = published.filter(profile =>
-  Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+  Number.isInteger(profile.rank_global_annual_2026) &&
+  profile.rank_global_annual_2026 >= 1 && profile.rank_global_annual_2026 <= 100
 );
 const indiaTop100 = published.filter(profile =>
   profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
@@ -59,7 +60,7 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
+assert.equal(globalTop100.length, 100, "The World Top 100 must contain all 100 Forbes annual 2026 entries, retaining tied ranks.");
 assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
 const newIndiaProfiles = {
@@ -413,16 +414,17 @@ for (const [age, label] of batchTwoAgeChecks) {
 
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["Forbes Annual Rank", "World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["Forbes वार्षिक रैंक", "विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] }
 ];
 const rankFieldForTest = {
+  "world-annual": profile => profile.rank_global_annual_2026,
   world: profile => profile.rank_global_personal_2026,
   india: profile => profile.rank_india_personal_2026,
   "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
@@ -441,16 +443,20 @@ for (const item of fourRankDirectoryCases) {
     const person = published.find(profile => profile.slug === slug);
     assert.ok(person, item.path + " must link to a published person: " + slug);
     const cells = [...row.matchAll(/<td class="([^"]*rank-cell[^"]*)" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>([^<]*)<\/td>/g)];
-    assert.equal(cells.length, 4, item.path + " must render exactly four rank cells for " + slug + ".");
+    const isWorldDirectory = item.scope === "world";
+    assert.equal(cells.length, isWorldDirectory ? 5 : 4, item.path + " must render the required rank cells for " + slug + ".");
     const byKey = new Map(cells.map(match => [match[2], match]));
-    for (const key of rankKeysForTest) {
+    const keysToCheck = isWorldDirectory ? [...rankKeysForTest, "world-annual"] : rankKeysForTest;
+    for (const key of keysToCheck) {
       const cell = byKey.get(key);
       assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
       const numeric = Number(rankFieldForTest[key](person));
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
       assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
-      if (key === item.scope) assert.ok(cell[1].includes("rank-number"), item.path + " must retain the current directory rank as the sort key.");
+      if (key === "world-annual" || key === item.scope && item.scope !== "world") {
+        assert.ok(cell[1].includes("rank-number"), item.path + " must retain the directory's annual/personal rank as its sort key.");
+      }
     }
   }
 }
@@ -491,13 +497,14 @@ assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व �
 
 const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
 const rankViewOptions = [
+  ["world-annual", "Forbes World Annual Rank", "profile.rank_global_annual_2026"],
   ["world", "World Personal Wealth", "profile.rank_global_personal_2026"],
   ["india", "India Personal Wealth", "profile.rank_india_personal_2026"],
   ["madhya-pradesh", "Madhya Pradesh Personal Wealth", "profile.rank_madhya_pradesh_personal_2026"],
   ["bhopal", "Bhopal Personal Wealth", "profile.rank_bhopal_personal_2026"]
 ];
-assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world"'),
-  "World Rank must be the default homepage ranking view.");
+assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world-annual"'),
+  "The Forbes annual World list must be the default homepage ranking view.");
 assert.ok(rankViewRenderer.includes('rankViewFilter.id = "rank-view-filter"'),
   "The homepage must expose an accessible rank-view selector.");
 for (const [scope, label, field] of rankViewOptions) {
@@ -513,5 +520,5 @@ assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEvent
   "Changing the selected ranking view must restore rank-first ordering and refresh the directory.");
 assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
   "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
-  "Clear filters must restore the default World ranking view.");
+assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world-annual"'),
+  "Clear filters must restore the Forbes annual World ranking view.");
