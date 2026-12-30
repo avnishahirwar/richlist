@@ -154,13 +154,17 @@ const specialKeywords = {
   "terms.html": ["RICHLIST terms of use", "public research terms", "website use policy", "Premium service terms"],
   "refund-cancellation.html": ["RICHLIST refund policy", "Premium cancellation policy", "subscription refund information", "membership cancellation"],
   "technical-analysis.html": ["historical price CSV technical analysis", "SMA EMA RSI MACD indicators", "RICHLIST Premium CSV analysis", "Bollinger Bands ATR"],
-  "hi/technical-analysis.html": ["CSV टेक्निकल एनालिसिस", "ऐतिहासिक कीमत CSV संकेतक", "SMA EMA RSI MACD विश्लेषण", "RICHLIST Premium"]
+  "hi/technical-analysis.html": ["CSV टेक्निकल एनालिसिस", "ऐतिहासिक कीमत CSV संकेतक", "SMA EMA RSI MACD विश्लेषण", "RICHLIST Premium"],
+  "bloomberg-index.html": ["Bloomberg Billionaires Index", "official Bloomberg billionaire ranking", "RICHLIST Bloomberg profile cross-reference", "Indian billionaire profiles"],
+  "hi/bloomberg-index.html": ["Bloomberg Billionaires Index", "Bloomberg अरबपति सूची", "RICHLIST Bloomberg profile cross-reference", "भारतीय अरबपति प्रोफाइल"]
 };
 
 const pageDescriptions = {
   "404.html": "The requested RICHLIST page could not be found. Return to the homepage or browse the world, India and regional wealth directories.",
   "index.html": "Explore global and Indian billionaires, dated wealth estimates, business profiles and ownership links in RICHLIST's source-led intelligence directory.",
   "hi/index.html": "दुनिया और भारत के धनाढ्य लोगों की स्रोत-आधारित प्रोफ़ाइल, तारीख सहित संपत्ति अनुमान, कारोबार और कंपनी संबंध RICHLIST पर देखें।",
+  "bloomberg-index.html": "Open the official Bloomberg Billionaires Index. RICHLIST cross-references 13 existing Indian profiles without reproducing Bloomberg rankings or wealth figures.",
+  "hi/bloomberg-index.html": "Bloomberg की आधिकारिक अरबपति सूची सीधे देखें। RICHLIST पहले से जुड़े 13 भारतीय प्रोफाइल दिखाता है; Bloomberg के रैंक और संपत्ति आँकड़े कॉपी नहीं करता.",
   "about.html": "Learn how RICHLIST researches public billionaire profiles, dated wealth estimates, business histories, company ownership and source-backed claims.",
   "contact.html": "Contact RICHLIST about public profile corrections, source submissions, image attribution, editorial questions and website-related enquiries.",
   "methodology.html": "Read how RICHLIST distinguishes net-worth estimates, source of wealth and disclosed income, and how it dates, checks and cites public data.",
