@@ -176,6 +176,12 @@ const nitinReference = publishedReferenceEstimates(nitin).find(reference => refe
 assert.ok(nitinReference && nitinReference.value === 427 && nitinReference.currency === "INR");
 assert.equal(nitinReference.individual,true,
   "360 ONE labels Nitin Agrawal's estimate as an individual estimate.");
+assert.ok(nitinReference.publishedDate === "2026-07-29",
+  "The 360 ONE estimate should display the official list release date.");
+assert.ok(nitinReference.relatedSources.some(source => source.title === "Estimate methodology"),
+  "The 360 ONE profile should expose its methodology source separately.");
+assert.ok(nitinReference.note.includes("31 March 2026"),
+  "The mixed valuation basis should be disclosed instead of inventing a single date.");
 
 const annualIndividual = published.find(profile =>
   (profile.third_party_wealth_estimates || []).some(reference => reference.wealth_scope === "individual estimate")
@@ -249,7 +255,8 @@ assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime"
   "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
 assert.ok(ui.includes("publishedReferenceEstimates") && ui.includes("copy.referenceEstimateTitle") &&
   ui.includes("referenceFinance") && ui.includes("copy.referenceProgress") &&
-  ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime"),
+  ui.includes("copy.referenceSalaryTime") && ui.includes("copy.referenceSavingsTime") &&
+  ui.includes("reference.relatedSources") && ui.includes("source.title"),
   "The report must surface separately published estimates and calculate same-currency individual benchmarks without mixing them into current rankings.");
 assert.ok(ui.includes("item.references.map(reference") && ui.includes("report.financeTableHtml"),
   "Published reference values and source details must be included in the HTML export and financial table.");

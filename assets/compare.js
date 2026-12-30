@@ -463,7 +463,9 @@ import {
             escapeHtml(reference.detailsText) + '<br><small>' +
             escapeHtml(reference.scope) + (reference.note ? ' · ' + escapeHtml(reference.note) : '') +
             '</small>' + (reference.sourceUrl ? ' · <a href="' + escapeHtml(reference.sourceUrl) +
-              '" rel="noopener noreferrer">' + escapeHtml(reference.publisher) + '</a>' : '') + '</p>').join("") +
+              '" rel="noopener noreferrer">' + escapeHtml(reference.publisher) + '</a>' : '') +
+            (reference.relatedSources || []).map(source => ' · <a href="' + escapeHtml(source.url) +
+              '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>').join("") + '</p>').join("") +
           '</div>'
         : '<p class="compare-result-reference">' + escapeHtml(copy.noReference) + '</p>';
       const referenceFinance = item.referenceFinance
@@ -1284,6 +1286,14 @@ import {
             link.textContent=" · "+reference.publisher;
             paragraph.append(link);
           }
+          (reference.relatedSources || []).forEach(source=>{
+            const link=document.createElement("a");
+            link.href=source.url;
+            link.target="_blank";
+            link.rel="noopener noreferrer nofollow";
+            link.textContent=" · "+source.title;
+            paragraph.append(link);
+          });
           referencesBox.append(paragraph);
         });
       } else {

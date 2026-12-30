@@ -8388,6 +8388,22 @@
         "url": "https://wealthcreatorslist.360.one/top-richest-people-in-india/nitin-agrawal",
         "accessed_date": "2026-12-30",
         "source_type": "third_party_wealth_estimate"
+      },
+      {
+        "title": "360 ONE Wealth Creators List 2026 — official launch and methodology date",
+        "publisher": "360 ONE",
+        "url": "https://www.360.one/perspective/newsroom/914/press%20release-360-one-unveils-the-360-one-wealth-creators-list-2026-in-collaboration-with-crisil-intelligence",
+        "published_date": "2026-07-29",
+        "accessed_date": "2026-12-30",
+        "source_type": "third_party_wealth_estimate_methodology"
+      },
+      {
+        "title": "360 ONE Wealth Creators List 2026 — methodology",
+        "publisher": "360 ONE / Crisil Intelligence",
+        "url": "https://wealthcreatorslist.360.one/methodology",
+        "published_date": "2026-07-29",
+        "accessed_date": "2026-12-30",
+        "source_type": "third_party_wealth_estimate_methodology"
       }
     ],
     "education": [
@@ -8462,11 +8478,13 @@
         "list_name": "Wealth Creators List 2026",
         "estimate_inr_crore": 427,
         "valuation_date": null,
-        "published_date": null,
+        "published_date": "2026-07-29",
         "accessed_date": "2026-12-30",
         "source_url": "https://wealthcreatorslist.360.one/top-richest-people-in-india/nitin-agrawal",
         "wealth_scope": "individual estimate",
-        "note": "360 ONE's 2026 Wealth Creators List page publishes ₹427 crore for Nitin Agrawal. The page does not disclose an exact valuation date. Keep this separate from Hurun's India rank #1,139 and do not treat it as a live real-time estimate."
+        "note": "360 ONE's 29 July 2026 release identifies this as an individual Wealth Creators List estimate. Its methodology uses listed-company market-cap/shareholding data as of 31 March 2026, while unlisted holdings use FY2024–25 book values plus transaction data up to 31 March 2026; it does not disclose one uniform valuation date for this individual amount.",
+        "methodology_source_url": "https://wealthcreatorslist.360.one/methodology",
+        "release_source_url": "https://www.360.one/perspective/newsroom/914/press%20release-360-one-unveils-the-360-one-wealth-creators-list-2026-in-collaboration-with-crisil-intelligence"
       }
     ]
   },
