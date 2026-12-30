@@ -3,6 +3,8 @@ const RANKING_FIELDS = [
   "rank_india_2026",
   "rank_global_personal_2026",
   "rank_india_personal_2026",
+  "global_annual_rank_2026",
+  "global_annual_snapshot",
   "rank_madhya_pradesh_personal_2026",
   "rank_bhopal_personal_2026",
   "global_personal_rank_basis",
