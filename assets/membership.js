@@ -244,7 +244,7 @@
       const email = String(currentUser.email || "").trim();
       const displayName = name || "Name not provided";
       const initialsSource = name || email.split("@")[0] || "RL";
-      const initials = initialsSource.split(/[\\s._-]+/).filter(Boolean).slice(0, 2)
+      const initials = initialsSource.split(/[\s._-]+/).filter(Boolean).slice(0, 2)
         .map(part => part.charAt(0).toUpperCase()).join("") || "RL";
       const setText = (selector, value) => {
         const node = profile.querySelector(selector);
