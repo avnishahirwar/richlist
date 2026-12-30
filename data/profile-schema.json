@@ -1141,6 +1141,78 @@
         "public_business_leader"
       ],
       "description": "Separates profiles included in a dated wealth ranking from additional public business-leadership profiles with no attributable net-worth estimate and no wealth rank."
+    },
+    "media_mentions": {
+      "type": "array",
+      "description": "Publicly accessible media coverage or person-specific media profile mentions. Only include links actually cited for this profile and label the evidence as reported unless the article was independently reviewed. Do not copy copyrighted article text, private information, or infer an endorsement.",
+      "items": {
+        "type": "object",
+        "required": [
+          "mention_id",
+          "publisher",
+          "title",
+          "url",
+          "mention_type",
+          "evidence_status",
+          "reviewed_at"
+        ],
+        "properties": {
+          "mention_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "published_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "mention_type": {
+            "type": "string",
+            "enum": [
+              "news_report",
+              "profile_feature",
+              "interview",
+              "podcast",
+              "ranking",
+              "editorial_feature",
+              "other"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "reported"
+            ]
+          },
+          "reviewed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 800
+          }
+        },
+        "additionalProperties": false
+      }
     }
   }
 }
