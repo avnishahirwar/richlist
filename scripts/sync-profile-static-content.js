@@ -611,6 +611,24 @@ function syncProfileTimeline(html, profile, hindi) {
   return replaceContainerContentById(html, "profile-achievements", body);
 }
 
+function hideStaticProfileLoadingStatus(html) {
+  const pattern = /<div\\b(?=[^>]*\\bid=["']profile-status["'])[^>]*>[\\s\\S]*?<\\/div>/i;
+  return html.replace(pattern, section => {
+    const openingEnd = section.indexOf(">");
+    if (openingEnd < 0) return section;
+    let opening = section.slice(0, openingEnd + 1);
+    const classMatch = opening.match(/\\bclass=(["'])(.*?)\\1/i);
+    if (classMatch) {
+      const classes = new Set(classMatch[2].split(/\\s+/).filter(Boolean));
+      classes.add("hidden");
+      opening = opening.replace(classMatch[0], 'class="' + [...classes].join(" ") + '"');
+    } else {
+      opening = opening.replace(/>$/, ' class="hidden">');
+    }
+    return opening + "</div>";
+  });
+}
+
 function syncProfileStaticFields(html, profile, hindi) {
   const display = (hindi ? profile?.name_hi : profile?.name) || profile?.name || "";
   const position = (hindi ? profile?.position_hi : profile?.position) || profile?.position || "";
@@ -788,7 +806,7 @@ function main() {
       if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
       const before = fs.readFileSync(file, "utf8");
       const portraitResult = insertProfilePortrait(before, profile, hindi);
-      const staticFields = syncProfileStaticFields(portraitResult.html, profile, hindi);
+      const staticFields = hideStaticProfileLoadingStatus(syncProfileStaticFields(portraitResult.html, profile, hindi));
       const factsResult = syncProfileFacts(staticFields, profile, hindi);
       const educationResult = syncProfileEducation(factsResult, profile, hindi);
       const timelineResult = syncProfileTimeline(educationResult, profile, hindi);
