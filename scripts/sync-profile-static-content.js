@@ -612,7 +612,7 @@ function syncProfileTimeline(html, profile, hindi) {
 }
 
 function hideStaticProfileLoadingStatus(html) {
-  const pattern = /<div\\b(?=[^>]*\\bid=["']profile-status["'])[^>]*>[\\s\\S]*?<\\/div>/i;
+  const pattern = /<div\b(?=[^>]*\bid=["']profile-status["'])[^>]*>[\s\S]*?<\/div>/i;
   return html.replace(pattern, section => {
     const openingEnd = section.indexOf(">");
     if (openingEnd < 0) return section;
