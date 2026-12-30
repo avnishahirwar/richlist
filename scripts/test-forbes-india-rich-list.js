@@ -23,6 +23,25 @@ for (const entry of snapshot.entries) {
   assert.notEqual(profile.name_hi, profile.name, "Hindi India profile must have a localized name: " + entry.profile_slug);
   assert.ok(profile.sources.some(source => source.url === sourceUrl),
     "Profile must retain Forbes source attribution: " + entry.profile_slug);
+  assert.ok(profile.historical_events?.some(event =>
+    event.date === snapshot.published_date &&
+    event.title === "Listed in Forbes India's 100 Richest 2026" &&
+    event.sources?.some(source => source.url === sourceUrl)
+  ), "Every profile must show the dated Forbes India 2026 public-listing event: " + entry.profile_slug);
+  assert.ok(profile.media_mentions?.some(mention =>
+    mention.url === sourceUrl && mention.mention_type === "ranking"
+  ), "Every profile must link the Forbes India 2026 media/ranking source: " + entry.profile_slug);
+  if (entry.wealth_scope === "listed_person" && profile.profile_type !== "family_wealth_group" &&
+      Number.isInteger(Number(entry.age_as_published))) {
+    const verifiedDob = profile.date_of_birth_status === "verified" &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.date_of_birth || "")) &&
+      profile.date_of_birth_source?.url?.startsWith("https://");
+    const sourcedAge = Number.isInteger(Number(profile.reported_age)) &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.reported_age_as_of || "")) &&
+      profile.reported_age_source?.url?.startsWith("https://");
+    assert.ok(verifiedDob || sourcedAge,
+      "Every individually listed person with a published Forbes age must have a verified DOB or a dated sourced age: " + entry.profile_slug);
+  }
   if (entry.wealth_scope === "family_or_joint") {
     assert.equal(profile.compare_eligible, false,
       "Combined family fortunes cannot enter personal wealth comparisons: " + entry.profile_slug);
@@ -132,6 +151,20 @@ const expectedHindiPersonalOrder = snapshot.entries
   .map(profile => profile.name_hi);
 assert.deepEqual(hindiItemList.itemListElement.map(item=>item.name), expectedHindiPersonalOrder,
   "Hindi ItemList must use localized names in personal-rank order and retain unranked source entries.");
+
+const profileTemplate = fs.readFileSync(path.join(ROOT, "profile.html"), "utf8");
+for (const sectionId of ["profile-photo-placeholder", "profile-education", "profile-family", "profile-achievements", "profile-social", "profile-sources"]) {
+  assert.ok(profileTemplate.includes('id="' + sectionId + '"'), "Every profile must expose the " + sectionId + " section.");
+}
+const profileRenderer = fs.readFileSync(path.join(ROOT, "assets", "profile.js"), "utf8");
+for (const requiredSection of ["renderHistoricalTimeline(profile)", "renderMediaMentions(profile)", "renderVehicleCollection(profile)", "renderPersonalAssets(profile)", "addSocialProfiles("]) {
+  assert.ok(profileRenderer.includes(requiredSection), "Profile renderer must support " + requiredSection + ".");
+}
+const ageEligible = snapshot.entries.filter(entry =>
+  entry.wealth_scope === "listed_person" && Number.isInteger(Number(entry.age_as_published)) &&
+  bySlug.get(entry.profile_slug)?.profile_type !== "family_wealth_group"
+);
+assert.equal(ageEligible.length, 60, "The 2026 Forbes list supplies an individual age for 60 individually listed entries.");
 
 console.log("Forbes India Rich List 2026 full-coverage checks passed.");
 console.log(JSON.stringify({ranks:snapshot.entries.length,publishedIndiaProfiles:ranked.length,bilingualPages:snapshot.entries.length*2},null,2));
