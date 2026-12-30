@@ -52,7 +52,7 @@ for(const lang of ["","hi/"]) {
   assert.match(html,/amaltasuniversity\.in\/leadership\/founder-chairman/);
   assert.match(html,/ugc\.gov\.in/);
 }
-const en=readFileSync("locations.html","utf8"), hi=readFileSync("hi/locations.html","utf8");
+const en=readFileSync("madhya-pradesh-districts.html","utf8"), hi=readFileSync("hi/madhya-pradesh-districts.html","utf8");
 for(const path of [
   "https://richlist.pages.dev/indore-rich-person-profiles",
   "https://richlist.pages.dev/hi/indore-rich-person-profiles",
