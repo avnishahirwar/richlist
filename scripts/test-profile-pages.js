@@ -151,7 +151,7 @@ for (const profile of published) {
 }
 
 const directories = [
-  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_2026 },
+  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_annual_2026 },
   { file: "india-top-100.html", label: "India", rank: profile => profile.rank_scope === "India" ? profile.rank_india_2026 : null },
   { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
   { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
