@@ -31,12 +31,13 @@ function hasVerifiedDob(profile) {
 
 function mergeUniqueRows(apiRows, localRows, fields) {
   const output = Array.isArray(apiRows) ? apiRows.filter(item => item && typeof item === "object").slice() : [];
-  const makeKey = item => fields.map(field => String(item?.[field] ?? "").trim().toLowerCase()).join("|");
-  const seen = new Set(output.map(makeKey));
+  const makeKey = item => fields.map(field => String(item?.[field] ?? "").trim().toLowerCase());
+  const seen = new Set(output.map(item => makeKey(item).join("|")));
   for (const item of Array.isArray(localRows) ? localRows : []) {
     if (!item || typeof item !== "object") continue;
-    const key = makeKey(item);
-    if (!key.replace(/\\|/g, "")) continue;
+    const values = makeKey(item);
+    if (values.every(value => !value)) continue;
+    const key = values.join("|");
     if (!seen.has(key)) {
       output.push(item);
       seen.add(key);
