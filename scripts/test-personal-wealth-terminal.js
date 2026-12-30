@@ -23,6 +23,10 @@ const profile = {
   rank_india_personal_2026: 13,
   rank_madhya_pradesh_personal_2026: 4,
   rank_bhopal_personal_2026: 2,
+  rank_global_personal_2026: 7,
+  rank_india_personal_2026: 13,
+  rank_madhya_pradesh_personal_2026: 4,
+  rank_bhopal_personal_2026: 2,
   currency: "USD",
   estimated_net_worth: "10 billion",
   as_of_date: "2026-12-27",
@@ -122,6 +126,16 @@ const family = getPublicAge({
   date_of_birth_source: { url: "https://example.com/bio" }
 }, now);
 assert.equal(family.value, null, "A group profile must never inherit one member's age.");
+const familyWorth = getNetWorth({
+  profile_type: "family_wealth_group",
+  currency: "USD",
+  estimated_net_worth: "100 billion",
+  global_realtime_snapshot: profile.global_realtime_snapshot,
+  wealth_scope: "Combined family estimate; not attributable to one individual."
+}, dossier);
+assert.equal(familyWorth.amount, null, "Joint family wealth must never be counted as one person's net worth.");
+assert.equal(familyWorth.dailyChange, null, "Family wealth must not inherit an individual daily market movement.");
+assert.equal(familyWorth.kind, "family_or_group_estimate");
 const familyWorth = getNetWorth({
   profile_type: "family_wealth_group",
   currency: "USD",
