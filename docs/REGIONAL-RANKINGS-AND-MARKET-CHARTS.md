@@ -17,34 +17,20 @@ These are the current published, source-reviewed profile counts in `data/billion
 
 A page labelled “Top 100” is a 100-slot research target, not evidence that all 100 people have been verified. Do not fill remaining slots with guessed names, private wealth estimates, company valuations attributed to individuals, or unverified social profiles. Keep the current count and the remaining research gap visible.
 
-## Source hierarchy and valuation dates
+## RICHLIST-owned data policy
 
-- **World:** use the Forbes Real-Time Billionaires page as an external reference. Forbes says listed public holdings update every five minutes while the relevant stock markets are open, with a 15-minute stock-price delay; fortunes materially tied to private companies are updated once daily. This is a third-party estimate, not a streaming personal balance sheet. RICHLIST links to the live source rather than claiming to operate a Forbes-equivalent feed: https://tollbit.forbes.com/real-time-billionaires/
-- **India:** the current RICHLIST India profiles carry the valuation dates and publisher links stored on each record; a 2026 India ranking snapshot is not a real-time wealth feed. Retain the date on each profile and do not mix valuation dates without a visible note.
-- **Madhya Pradesh and Bhopal:** the regional list uses public ranking/reporting and company disclosures where available. Public reporting based on the 2026 Hurun list identifies only a small number of regional names and published fortunes; it does not provide a verifiable 100-person list for either geography. Cross-check personal wealth independently and do not derive it from turnover, market capitalisation, family assets or an executive role.
+- Do not embed, mirror or link to another publisher's rich-person ranking or billionaire-list page as a listing on RICHLIST.
+- Maintain each person's biography, identity, age evidence, disclosed ownership, personal-asset facts and any RICHLIST estimate in the first-party dataset.
+- Use official company reports, regulatory filings, government and court records, exchange disclosures, institutional biographies and other primary evidence to verify facts. Source references document the research basis; they are not imported ranking feeds.
+- A personal net-worth estimate is published only when RICHLIST can calculate a defensible, dated figure from attributable assets and liabilities or disclosed ownership. Never substitute a company's market capitalisation, revenue, share price, an external rich-list value or a joint-family fortune for one person's net worth.
+- Where a person's attributable wealth cannot be measured, display **Not independently published** and leave the person unranked until evidence supports an RICHLIST estimate.
 
-Useful public references:
-- Forbes real-time methodology: https://tollbit.forbes.com/real-time-billionaires/
-- Fortune India 2026 rich list: https://www.fortuneindia.com/rankings/indias-top-billionaires/2026
-- Hurun 2026 MP reporting: https://navbharattimes.indiatimes.com/state/madhya-pradesh/indore/mp-richest-man-vinod-agarwal-on-top-in-madhya-pradesh-hurun-india-rich-list/amp_articleshow/134451328.cms
+## Person-level charts only
 
-## Charts and market data
-
-The four English and four Hindi regional pages contain two separate visualization layers:
-
-1. **Wealth snapshot bars:** sourced third-party net-worth estimates, with each valuation date and family-estimate scope preserved. These are point-in-time comparisons. A historical net-worth line should appear only after at least two comparable, source-linked observations exist for the same person, currency, unit and valuation scope.
-2. **Listed-company market chart:** TradingView's official Advanced Real-Time Chart web component is used as an interactive stock-market reference:
-   - World: `NASDAQ:TSLA` — Tesla, Inc.
-   - India: `NSE:RELIANCE` — Reliance Industries Limited
-   - Madhya Pradesh: `NSE:DBL` — Dilip Buildcon Limited
-   - Bhopal: `NSE:DBCORP` — DB Corp Limited
-
-The listed-company charts show the company's traded share price, **not** the named person's net worth or personal shareholding value. Availability and delays depend on the exchange and provider. The widget is lazy-loaded and retains a direct TradingView link if the embed cannot load.
-
-Official TradingView documentation:
-- Advanced Chart: https://www.tradingview.com/widget-docs/widgets/charts/advanced-chart/
-- Web Component setup and embedding: https://www.tradingview.com/widget-docs/tutorials/web-components/configuring/
-- Advanced Chart widget element: https://www.tradingview.com/widget-docs/whats-new/
+- The eight English/Hindi regional pages retain RICHLIST's person-level wealth snapshot bars and age filters.
+- The four listed-company share-price charts (Tesla, Reliance Industries, Dilip Buildcon and DB Corp) were removed from all eight regional pages on 30 December 2026.
+- Do not embed company share-price, market-capitalisation or company-performance charts as substitutes for the wealth of a rich person.
+- A person's historical net-worth chart is allowed only after at least two comparable, source-backed RICHLIST valuations exist for that same person, currency, valuation scope and methodology. Do not invent daily series or copy a third-party history chart.
 
 ## Remaining work
 
