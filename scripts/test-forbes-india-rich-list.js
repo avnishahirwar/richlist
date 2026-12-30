@@ -34,10 +34,10 @@ for (const entry of snapshot.entries) {
   if (entry.wealth_scope === "listed_person" && profile.profile_type !== "family_wealth_group" &&
       Number.isInteger(Number(entry.age_as_published))) {
     const verifiedDob = profile.date_of_birth_status === "verified" &&
-      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.date_of_birth || "")) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(profile.date_of_birth || "")) &&
       profile.date_of_birth_source?.url?.startsWith("https://");
     const sourcedAge = Number.isInteger(Number(profile.reported_age)) &&
-      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.reported_age_as_of || "")) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(profile.reported_age_as_of || "")) &&
       profile.reported_age_source?.url?.startsWith("https://");
     assert.ok(verifiedDob || sourcedAge,
       "Every individually listed person with a published Forbes age must have a verified DOB or a dated sourced age: " + entry.profile_slug);
