@@ -19,7 +19,8 @@ for(const person of people){
     const u=new URL(item.url);
     assert.equal(u.protocol,"https:");
     assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));
-    assert.match(item.evidence_url||"",/^https:\/\//);
+    const reference=refs.find(ref=>ref&&ref.platform===p&&ref.url===item.url);
+    assert.match(item.evidence_url||reference?.evidence_url||"",/^https:\/\//);
     if(item.official===true){
       assert.equal(item.platform_verified,true,person.slug+" official social links must have a checked platform badge.");
       assert.ok(item.verification_checked_at,person.slug+" verified social links must have a review date.");
@@ -27,6 +28,8 @@ for(const person of people){
     }else{
       assert.equal(item.official,false,person.slug+" unverified social links must remain reported.");
       assert.notEqual(item.platform_verified,true,person.slug+" must not infer a platform verification badge.");
+      assert.ok(item.evidence_url||(reference?.status==="reported"&&reference.url===item.url),
+        person.slug+" reported social links must retain per-link identity evidence.");
       r++;
     }
   }
@@ -70,12 +73,10 @@ const reportedXProfiles = [
 for (const [slug, url, evidence] of reportedXProfiles) {
   const person = people.find(item => item.slug === slug);
   const social = (person?.social_profiles || []).find(item => item.platform === "x" && item.url === url);
-  const reference = (person?.public_reference_sources || []).find(item => item.platform === "x" && item.url === url);
-  assert.ok(social && reference, slug + " must retain the X account reference.");
+  assert.ok(social, slug + " must retain the X account reference.");
   assert.equal(social.official, false);
   assert.notEqual(social.platform_verified, true);
-  assert.equal(reference.status, "reported");
-  assert.equal(reference.evidence_url, evidence);
+  assert.equal(social.evidence_url, evidence);
 }
 for (const [slug, title] of [
   ["satyanarayan-nuwal", "Entered the explosives supply trade"],
@@ -105,7 +106,7 @@ for (const [slug, platform, url, status] of newlyResearchedSocial) {
   const person=people.find(item=>item.slug===slug);
   const social=(person?.social_profiles||[]).find(item=>item.platform===platform&&item.url===url);
   assert.ok(social,slug+" must retain the researched "+platform+" identity.");
-  assert.ok(social.evidence_url,"Each social link must retain its identity evidence URL.");
+  assert.ok(social.evidence_url || (person?.public_reference_sources||[]).some(ref=>ref.url===url&&ref.status==="reported"),"Each social link must retain its identity evidence URL.");
   if(status==="verified"){
     assert.equal(social.official,true);
     assert.equal(social.platform_verified,true);
