@@ -1,32 +1,29 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-const regions = [
-  ["global-top-100.html", "NASDAQ:TSLA", "world"],
-  ["india-top-100.html", "NSE:RELIANCE", "india"],
-  ["madhya-pradesh-top-100.html", "NSE:DBL", "madhya-pradesh"],
-  ["bhopal-top-100.html", "NSE:DBCORP", "bhopal"],
-  ["hi/global-top-100.html", "NASDAQ:TSLA", "world"],
-  ["hi/india-top-100.html", "NSE:RELIANCE", "india"],
-  ["hi/madhya-pradesh-top-100.html", "NSE:DBL", "madhya-pradesh"],
-  ["hi/bhopal-top-100.html", "NSE:DBCORP", "bhopal"]
+const pages = [
+  "global-top-100.html",
+  "india-top-100.html",
+  "madhya-pradesh-top-100.html",
+  "bhopal-top-100.html",
+  "hi/global-top-100.html",
+  "hi/india-top-100.html",
+  "hi/madhya-pradesh-top-100.html",
+  "hi/bhopal-top-100.html"
 ];
 
-for (const [path, symbol] of regions) {
+for (const path of pages) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
-  assert.ok(html.includes('data-market-chart-panel'), path + " needs the market chart disclosure.");
-  assert.ok(html.includes('data-market-symbol="' + symbol + '"'), path + " needs its configured listed-company symbol.");
-  assert.ok(html.includes("market-chart.css"), path + " needs responsive chart styles.");
-  assert.ok(html.includes("market-chart.js"), path + " needs the lazy-loader.");
-  assert.ok(html.includes("not a person") || html.includes("किसी व्यक्ति"), path + " must distinguish market prices from personal wealth.");
-  assert.ok(html.includes("tradingview.com/symbols/"), path + " needs a provider fallback link.");
+  assert.doesNotMatch(html, /data-market-chart-panel|data-market-chart-host|market-chart-panel/i,
+    path + " must not display a listed-company market-price chart.");
+  assert.doesNotMatch(html, /market-chart\\.(?:css|js)|tradingview\\.com\\/symbols\\//i,
+    path + " must not load or promote an external company market chart.");
+  assert.match(html, /ranking-snapshot-chart\\.js/i,
+    path + " must retain the RICHLIST person-level wealth snapshot visualization.");
 }
 
-const loader = fs.readFileSync(new URL("../assets/market-chart.js", import.meta.url), "utf8");
-assert.ok(loader.includes("IntersectionObserver"), "The chart should load lazily.");
-assert.ok(loader.includes("customElements.whenDefined"), "The widget must be mounted after its web component is defined.");
-assert.ok(loader.includes("tv-advanced-chart.js"), "Use the documented TradingView Advanced Chart web component.");
-assert.ok(loader.includes("interval"), "Configure a daily market chart.");
-assert.ok(!loader.includes("net_worth_history"), "Market price data must not be written into personal net-worth history.");
-
-console.log("RICHLIST market charts: all eight regional pages have region-matched, disclosed, lazy-loaded TradingView charts.");
+const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(personalProfileScript.includes("drawWealthChart"), "Person-level estimated net-worth history charts must remain available.");
+assert.ok(personalProfileScript.includes("Verified estimated net worth history chart"),
+  "The retained profile chart must be explicitly about a person's estimated net worth.");
+console.log("RICHLIST chart policy checks passed: company-share charts removed from all eight ranking pages; person-level wealth charts retained.");
