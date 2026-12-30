@@ -87,3 +87,39 @@ export function mergeMissingProfileFieldsFromLocal(apiRecords, localRecords) {
     return Object.keys(patch).length ? { ...record, ...patch } : record;
   });
 }
+
+
+/**
+ * Public biodata display policy: never expose a raw date from an immutable
+ * API record unless the DOB has a source-reviewed verification flag and
+ * source URL. A reported age is allowed only with its own dated evidence.
+ * Family/group records never inherit any one member's DOB or age.
+ */
+export function getPublicBirthPresentation(profile) {
+  if (!profile || typeof profile !== "object" ||
+      profile.profile_type === "family_wealth_group") {
+    return { dateOfBirth: null, ageProfile: null };
+  }
+
+  const verifiedDob = hasVerifiedDob(profile);
+  const sourcedAge = hasSourcedReportedAge(profile);
+  const ageProfile = {
+    ...profile,
+    date_of_birth: verifiedDob ? profile.date_of_birth : null,
+    date_of_birth_status: verifiedDob
+      ? "verified"
+      : sourcedAge
+        ? "age_reported_only"
+        : profile.date_of_birth_status === "conflicting"
+          ? "conflicting"
+          : "not_verified",
+    reported_age: sourcedAge ? profile.reported_age : null,
+    reported_age_as_of: sourcedAge ? profile.reported_age_as_of : null,
+    reported_age_source: sourcedAge ? profile.reported_age_source : null
+  };
+
+  return {
+    dateOfBirth: verifiedDob ? profile.date_of_birth : null,
+    ageProfile
+  };
+}
