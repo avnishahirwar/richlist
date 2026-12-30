@@ -1141,9 +1141,10 @@
       "type": "string",
       "enum": [
         "wealth_ranked",
-        "public_business_leader"
+        "public_business_leader",
+        "additional_global_person_profile"
       ],
-      "description": "Separates profiles included in a dated wealth ranking from additional public business-leadership profiles with no attributable net-worth estimate and no wealth rank."
+      "description": "Separates wealth-ranked people, supplementary public business leaders, and additional named global people whose personal wealth has not been independently published by RICHLIST."
     },
     "media_mentions": {
       "type": "array",
@@ -1335,6 +1336,59 @@
           "wealth_scope"
         ]
       }
+    },
+    "person_status": {
+      "type": "string",
+      "enum": [
+        "living",
+        "deceased",
+        "unknown"
+      ],
+      "description": "Publicly documented life status for the person profile; deceased profiles are historical and must not appear as living people."
+    },
+    "date_of_death": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Publicly documented date of death. Only set when supported by an official or reliable primary source."
+    },
+    "date_of_death_source": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessed_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "title",
+        "publisher",
+        "url",
+        "accessed_date"
+      ],
+      "description": "Evidence for a recorded death date."
+    },
+    "additional_countries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional documented citizenship or nationality labels, where relevant."
     }
   }
 }
