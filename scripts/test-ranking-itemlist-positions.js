@@ -144,7 +144,7 @@ for (const family of familyForbesProfiles) {
 }
 for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
   const html = fs.readFileSync(path.join(root, relativePath), "utf8");
-  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\\s\\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
+  const section = html.match(/<!-- RICHLIST ADDITIONAL GLOBAL PROFILES START -->([\s\S]*?)<!-- RICHLIST ADDITIONAL GLOBAL PROFILES END -->/);
   assert.ok(section, relativePath + " must keep the additional profile coverage note.");
   assert.doesNotMatch(section[1], /<article class="additional-profile-item">/i,
     relativePath + " must not leave researched candidates in an unranked duplicate list.");
