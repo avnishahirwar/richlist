@@ -88,7 +88,7 @@
     const byCountry=new Map(),byIndustry=new Map();
     rows.forEach(row=>{
       const link=row.querySelector(".person-link");
-      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\\.html?$/i,""));
+      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\.html?$/i,""));
       const profile=records.find(item=>item.slug===slug);
       if(!profile)return;
       row.dataset.countryKey=profile.country||"";
@@ -97,7 +97,7 @@
       const change=Number(snapshot.daily_change_usd_million);
       const percent=Number(snapshot.daily_change_percent);
       const directionConsistent=Number.isFinite(change)&&Number.isFinite(percent)&&change!==0&&percent!==0&&Math.sign(change)===Math.sign(percent);
-      const validSnapshot=snapshot.currency==="USD"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\\/\\//i.test(snapshot.source_url||"");
+      const validSnapshot=snapshot.currency==="USD"&&/^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\/\//i.test(snapshot.source_url||"");
       row.dataset.dailyChange=directionConsistent&&validSnapshot?String(change):"";
       row.dataset.dailyPercent=directionConsistent&&validSnapshot?String(percent):"";
       if(profile.country)byCountry.set(profile.country,countryLabels[profile.country]||profile.country);
@@ -124,7 +124,7 @@
       rows.forEach(row=>{
         const link=row.querySelector(".person-link");
         const href=link?.getAttribute("href")||"";
-        const slug=decodeURIComponent(href.split("/").pop().replace(/\\.html?$/i,""));
+      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\.html?$/i,""));
         const profile=bySlug.get(slug);
         const cell=row.querySelector(".ranking-age");
         if(!profile||!cell)return;
