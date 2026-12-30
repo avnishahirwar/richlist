@@ -1,4 +1,4 @@
-import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics } from "/assets/compare-core.js?v=e84e4cc8d01ba135";
+import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics, publishedReferenceEstimates } from "/assets/compare-core.js?v=20261230-published-reference-1";
 import {
   userNetWorthToBase,
   monthlyFlowToBase,
@@ -63,6 +63,21 @@ import {
     notComparable:"इस प्रोफ़ाइल का प्रकाशित अनुमान व्यक्तिगत रूप से आवंटित नहीं है; इसलिए इसे व्यक्तिगत तुलना में शामिल नहीं किया गया।",
     notIndividual:"व्यक्तिगत तुलना योग्य नहीं",
     notPublished:"व्यक्तिगत अनुमान स्वतंत्र रूप से प्रकाशित नहीं",
+    referenceEstimateTitle:"अलग से प्रकाशित संदर्भ अनुमान",
+    referenceEstimate:"प्रकाशित संदर्भ अनुमान",
+    referenceDetails:"स्रोत और तारीख",
+    referenceProgress:"व्यक्तिगत संदर्भ अनुमान का पूरा हुआ हिस्सा",
+    referenceGap:"संदर्भ अनुमान तक बाकी राशि",
+    referenceSalaryTime:"संदर्भ राशि जितनी सैलरी कमाने का समय",
+    referenceSavingsTime:"संदर्भ राशि बचत से जमा करने का समय",
+    annualReferenceShort:"सालाना संदर्भ",
+    familyReferenceShort:"परिवार/संयुक्त संदर्भ",
+    noReference:"कोई सत्यापित संदर्भ अनुमान नहीं मिला",
+    referenceNotIndividual:"राशि प्रकाशित है, पर व्यक्तिगत हिस्सा स्पष्ट नहीं; प्रतिशत और समय नहीं निकाला गया।",
+    referenceCurrencyMismatch:"संदर्भ अनुमान दूसरी मुद्रा में है; सीधी गणना नहीं की गई।",
+    referenceDateNotStated:"तारीख प्रकाशित नहीं",
+    valuationDate:"मूल्यांकन तारीख",
+    publishedDate:"प्रकाशन तारीख",
     unranked:"रैंक उपलब्ध नहीं",
     differentCurrency:"मुद्रा अलग है — सीधी तुलना नहीं की गई",
     notAvailable:"उपलब्ध नहीं",
@@ -174,6 +189,21 @@ import {
     notComparable:"This profile's published estimate is not individually allocated and is excluded from personal comparison.",
     notIndividual:"Not individually comparable",
     notPublished:"Personal estimate not independently published",
+    referenceEstimateTitle:"Separately published reference estimates",
+    referenceEstimate:"Published reference estimate",
+    referenceDetails:"Source and dates",
+    referenceProgress:"Progress against individual reference estimate",
+    referenceGap:"Remaining gap to reference estimate",
+    referenceSalaryTime:"Salary time to earn the reference amount",
+    referenceSavingsTime:"Savings time to accumulate the reference amount",
+    annualReferenceShort:"Annual reference",
+    familyReferenceShort:"Family/group reference",
+    noReference:"No verified reference estimate found",
+    referenceNotIndividual:"An amount is published, but the individual allocation is not established; personal percentage and time are not calculated.",
+    referenceCurrencyMismatch:"The reference estimate is in another currency; no direct arithmetic is shown.",
+    referenceDateNotStated:"Date not stated",
+    valuationDate:"Valuation date",
+    publishedDate:"Published date",
     unranked:"No published rank",
     differentCurrency:"Different currency — no direct arithmetic comparison",
     notAvailable:"Not available",
@@ -259,6 +289,29 @@ import {
     unitBillion:"billion"
   };
 
+  function referenceDateLabel(reference) {
+    const format = value => {
+      if (!value) return null;
+      const date = new Date(String(value).slice(0,10) + "T00:00:00Z");
+      return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN");
+    };
+    const labels = [];
+    if (reference.valuationDate) labels.push(copy.valuationDate + ": " + format(reference.valuationDate));
+    if (reference.publishedDate) labels.push(copy.publishedDate + ": " + format(reference.publishedDate));
+    return labels.length ? labels.join(" · ") : copy.referenceDateNotStated;
+  }
+
+  function formatReferenceDetails(reference) {
+    return [reference.publisher,reference.listName,referenceDateLabel(reference)]
+      .filter(Boolean).join(" · ");
+  }
+
+  function referenceStatus(reference) {
+    return reference.individual ? copy.annualReferenceShort : copy.familyReferenceShort;
+  }
+
   function renderOptions() {
     const previouslySelected = new Set(
       Array.from(profilesInput.selectedOptions).map(option => option.value)
@@ -276,9 +329,12 @@ import {
       const worth = isIndividuallyComparable(profile) ? wealthValue(profile) : null;
       const name = locale === "hi" ? (profile.name_hi || profile.name) : profile.name;
       const rankLabel = rank ? rank.label + " #" + rank.value : copy.unranked;
+      const references = publishedReferenceEstimates(profile);
       const wealthLabel = worth
         ? formatAmount(worth.value, worth.currency)
-        : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
+        : (references.length
+          ? formatAmount(references[0].value,references[0].currency) + " · " + referenceStatus(references[0])
+          : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished));
       option.value = profile.slug;
       option.textContent = name + " · " + rankLabel + " · " + wealthLabel;
       option.selected = previouslySelected.has(profile.slug);
@@ -400,6 +456,26 @@ import {
       const companyText = item.companies && item.companies.length
         ? item.companies.join(", ")
         : item.industry;
+      const references = item.references.length
+        ? '<div class="compare-result-reference"><strong>' + escapeHtml(copy.referenceEstimateTitle) + '</strong>' +
+          item.references.map(reference => '<p><b>' + escapeHtml(reference.amountText) +
+            '</b> · ' + escapeHtml(referenceStatus(reference)) + ' · ' +
+            escapeHtml(reference.detailsText) + '<br><small>' +
+            escapeHtml(reference.scope) + (reference.note ? ' · ' + escapeHtml(reference.note) : '') +
+            '</small>' + (reference.sourceUrl ? ' · <a href="' + escapeHtml(reference.sourceUrl) +
+              '" rel="noopener noreferrer">' + escapeHtml(reference.publisher) + '</a>' : '') + '</p>').join("") +
+          '</div>'
+        : '<p class="compare-result-reference">' + escapeHtml(copy.noReference) + '</p>';
+      const referenceFinance = item.referenceFinance
+        ? '<div class="compare-result-reference-finance"><p><span>' + escapeHtml(copy.referenceProgress) + '</span><strong>' +
+          escapeHtml(localeNumber(item.referenceFinance.progressPercent,1)) + '%</strong></p><p><span>' +
+          escapeHtml(copy.referenceGap) + '</span><strong>' +
+          escapeHtml(formatNetWorth(item.referenceFinance.gap,item.referenceCurrency)) + '</strong></p><p><span>' +
+          escapeHtml(copy.referenceSalaryTime) + '</span><strong>' +
+          escapeHtml(formatDuration(item.referenceFinance.grossMonthsFromZero)) + '</strong></p><p><span>' +
+          escapeHtml(copy.referenceSavingsTime) + '</span><strong>' +
+          escapeHtml(formatDuration(item.referenceFinance.savingsMonthsForGap)) + '</strong></p></div>'
+        : '<p class="compare-result-unavailable">' + escapeHtml(item.referenceUnavailable) + '</p>';
       const finance = item.finance
         ? '<div class="compare-result-finance">' +
           '<p><span>' + escapeHtml(copy.progress) + '</span><strong>' + escapeHtml(localeNumber(item.finance.progressPercent,1)) + '%</strong></p>' +
@@ -421,7 +497,7 @@ import {
         escapeHtml(copy.date) + ': ' + escapeHtml(item.date) + '</small></div></div>' +
         '<div class="compare-result-metrics"><p><span>' + escapeHtml(copy.difference) + '</span><strong>' +
         escapeHtml(item.gapText) + '</strong></p><p><span>' + escapeHtml(copy.ratio) + '</span><strong>' +
-        escapeHtml(item.ratioText) + '</strong></p></div>' + finance +
+        escapeHtml(item.ratioText) + '</strong></p></div>' + finance + references + referenceFinance +
         '<p class="compare-result-scope">' + escapeHtml(item.wealthScope) + '</p>' +
         (sources ? '<p class="compare-result-sources">' + sources + '</p>' : '') + '</article>';
     }).join("");
@@ -445,7 +521,7 @@ import {
       '.compare-result-company{margin:4px 0;color:#65717e;font-size:12px;line-height:1.35}.compare-result-worth{display:block;color:#17202b;font:bold 17px Georgia,serif;margin-top:3px}' +
       '.compare-result-identity small{display:block;color:#65717e;font-size:10px;margin-top:4px}.compare-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e3e7ec}' +
       '.compare-result-metrics p,.compare-result-finance p{margin:0;min-width:0}.compare-result-metrics span,.compare-result-finance span{display:block;color:#65717e;font-size:10px}.compare-result-metrics strong,.compare-result-finance strong{display:block;overflow-wrap:anywhere;font-size:12px}' +
-      '.compare-result-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.compare-result-unavailable,.compare-result-scope,.compare-result-sources{font-size:10px;color:#65717e;line-height:1.5}.compare-result-scope{margin:10px 0 0}.compare-result-sources a{color:#6d572f}' +
+      '.compare-result-finance,.compare-result-reference-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.compare-result-reference{margin-top:10px;padding-top:8px;border-top:1px solid #e3e7ec;font-size:11px}.compare-result-reference p{margin:6px 0;color:#536171;line-height:1.45}.compare-result-reference small{font-size:10px}.compare-result-unavailable,.compare-result-scope,.compare-result-sources{font-size:10px;color:#65717e;line-height:1.5}.compare-result-scope{margin:10px 0 0}.compare-result-sources a,.compare-result-reference a{color:#6d572f}' +
       '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}' +
       '.finance-input-table{min-width:440px;max-width:680px}.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
       '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}' +
@@ -703,7 +779,13 @@ import {
     const salaryValue=salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency);
     const savingsValue=savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency);
     const rows=[
-      {label:copy.targetWorth,values:comparisons.map(item=>item.formatted)},
+      {label:copy.targetWorth,values:comparisons.map(item=>item.finance?item.formatted:(item.references.length?copy.referenceNotIndividual:item.formatted))},
+      {label:copy.referenceEstimate,values:comparisons.map(item=>item.references.length?item.references.map(reference=>formatAmount(reference.value,reference.currency)+" · "+referenceStatus(reference)).join(" / "):copy.noReference)},
+      {label:copy.referenceDetails,values:comparisons.map(item=>item.references.length?item.references.map(formatReferenceDetails).join(" / "):copy.noReference)},
+      {label:copy.referenceProgress,values:comparisons.map(item=>item.referenceFinance?localeNumber(item.referenceFinance.progressPercent,1)+"%":item.referenceUnavailable)},
+      {label:copy.referenceGap,values:comparisons.map(item=>item.referenceFinance?formatNetWorth(item.referenceFinance.gap,item.referenceCurrency):item.referenceUnavailable)},
+      {label:copy.referenceSalaryTime,values:comparisons.map(item=>item.referenceFinance?formatDuration(item.referenceFinance.grossMonthsFromZero):item.referenceUnavailable)},
+      {label:copy.referenceSavingsTime,values:comparisons.map(item=>item.referenceFinance?formatDuration(item.referenceFinance.savingsMonthsForGap):item.referenceUnavailable)},
       {label:copy.yourWorth,values:comparisons.map(()=>formatNetWorth(ownWorth,currency))},
       {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):(item.financeUnavailable||copy.notAvailable))},
       {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":(item.financeUnavailable||copy.notAvailable))},
@@ -903,9 +985,18 @@ import {
       const worth = metrics.worth;
       const rank = metrics.rank;
       const name = locale === "hi" ? (profile.name_hi || profile.name) : profile.name;
+      const references = publishedReferenceEstimates(profile).map(reference => ({
+        ...reference,
+        sourceUrl: safeHttpsUrl(reference.sourceUrl),
+        amountText: formatAmount(reference.value,reference.currency),
+        dateText: referenceDateLabel(reference),
+        detailsText: formatReferenceDetails(reference)
+      }));
+      const primaryReference = references[0] || null;
       const formatted = worth
         ? formatNetWorth(worth.value,worth.currency)
-        : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
+        : (primaryReference ? primaryReference.amountText :
+          (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished));
       const timeline = worth && worth.currency === currency
         ? financialTimeline({
             target:worth.value,
@@ -936,6 +1027,23 @@ import {
       const financeUnavailable = worth
         ? copy.differentCurrency
         : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
+      const individualReference = references.find(reference => reference.individual);
+      const sameCurrencyReference = individualReference && individualReference.currency === currency
+        ? individualReference
+        : null;
+      const referenceFinance = sameCurrencyReference
+        ? financialTimeline({
+            target:sameCurrencyReference.value,
+            current:personal,
+            monthlySalary,
+            monthlySavings
+          })
+        : null;
+      const referenceUnavailable = !references.length
+        ? copy.noReference
+        : (individualReference && !sameCurrencyReference
+          ? copy.referenceCurrencyMismatch
+          : copy.referenceNotIndividual);
       return {
         slug: profile.slug,
         name,
@@ -967,6 +1075,10 @@ import {
           : [],
         finance,
         financeUnavailable,
+        references,
+        referenceFinance,
+        referenceCurrency: sameCurrencyReference ? sameCurrencyReference.currency : null,
+        referenceUnavailable,
         sources: (Array.isArray(profile.sources) ? profile.sources : [])
           .map(source => ({ title: source.title || source.publisher || "Source", url: safeHttpsUrl(source.url) }))
           .filter(source => source.url)
@@ -1083,9 +1195,13 @@ import {
       worth.className = "compare-result-worth";
       worth.textContent = item.formatted;
 
+      const referenceTag=document.createElement("small");
+      referenceTag.className="compare-result-reference-tag";
+      referenceTag.textContent=item.finance?item.wealthScope:(item.references.length?copy.referenceEstimateTitle:copy.notPublished);
+
       const detail = document.createElement("small");
       detail.textContent = item.rankScope + " · " + copy.date + ": " + item.date;
-      identityText.append(nameLine,company,worth,detail);
+      identityText.append(nameLine,company,worth,referenceTag,detail);
       identity.append(identityText);
 
       const metrics = document.createElement("div");
@@ -1145,7 +1261,61 @@ import {
         sourceList.append(link);
       });
 
-      card.append(identity,metrics,financeSummary,scope,sourceList);
+      const referencesBox=document.createElement("div");
+      referencesBox.className="compare-result-reference";
+      const referencesTitle=document.createElement("strong");
+      referencesTitle.textContent=copy.referenceEstimateTitle;
+      referencesBox.append(referencesTitle);
+      if(item.references.length){
+        item.references.forEach(reference=>{
+          const paragraph=document.createElement("p");
+          const amount=document.createElement("b");
+          amount.textContent=reference.amountText;
+          const label=document.createTextNode(" · "+referenceStatus(reference)+" · "+reference.detailsText);
+          paragraph.append(amount,label);
+          const details=document.createElement("small");
+          details.textContent=reference.scope+(reference.note?" · "+reference.note:"");
+          paragraph.append(document.createTextNode(" "),details);
+          if(reference.sourceUrl){
+            const link=document.createElement("a");
+            link.href=reference.sourceUrl;
+            link.target="_blank";
+            link.rel="noopener noreferrer nofollow";
+            link.textContent=" · "+reference.publisher;
+            paragraph.append(link);
+          }
+          referencesBox.append(paragraph);
+        });
+      } else {
+        const unavailable=document.createElement("p");
+        unavailable.textContent=copy.noReference;
+        referencesBox.append(unavailable);
+      }
+      const referenceSummary=document.createElement("div");
+      referenceSummary.className="compare-result-reference-finance";
+      if(item.referenceFinance){
+        [
+          [copy.referenceProgress,localeNumber(item.referenceFinance.progressPercent,1)+"%"],
+          [copy.referenceGap,formatNetWorth(item.referenceFinance.gap,item.referenceCurrency)],
+          [copy.referenceSalaryTime,formatDuration(item.referenceFinance.grossMonthsFromZero)],
+          [copy.referenceSavingsTime,formatDuration(item.referenceFinance.savingsMonthsForGap)]
+        ].forEach(([label,value])=>{
+          const metric=document.createElement("p");
+          const title=document.createElement("span");
+          title.textContent=label;
+          const content=document.createElement("strong");
+          content.textContent=value;
+          metric.append(title,content);
+          referenceSummary.append(metric);
+        });
+      } else {
+        const unavailable=document.createElement("p");
+        unavailable.className="compare-result-unavailable";
+        unavailable.textContent=item.referenceUnavailable;
+        referenceSummary.append(unavailable);
+      }
+
+      card.append(identity,metrics,financeSummary,referencesBox,referenceSummary,scope,sourceList);
       cards.append(card);
     });
     output.append(cards);
