@@ -41,7 +41,7 @@ function personSlugFromHref(href) {
     return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:null;
   }catch{return null;}
 }
-const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i;
+const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i; third-party materials excluded)$/i;
 for(const person of withPortraits){
   const image=person.image;
   const local=image.storage==="first_party_static_asset";
