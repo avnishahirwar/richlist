@@ -44,7 +44,7 @@ function getValue(profile, region) {
 
 function getRegionalRank(profile, region) {
   if (region === "world") return Number(profile.global_realtime_snapshot?.rank || profile.rank_global_2026) || null;
-  if (region === "india") return Number(profile.rank_india_2026) || null;
+  if (region === "india") return Number(profile.rank_india_personal_2026) || null;
   const field = region === "madhya-pradesh" ? "madhya_pradesh_2026" : "bhopal_2026";
   return Number(profile.regional_rankings?.[field]) || null;
 }
@@ -55,30 +55,13 @@ export function getComparableSnapshotRows(profiles, region, limit = 10) {
   const rows = [];
   for (const profile of profiles) {
     if (!profile || profile.status !== "published") continue;
+    const familyScope = /family-linked estimate|joint family estimate|combined family estimate|not attributable to a single individual/i.test(profile.wealth_scope || "");
+    if (profile.profile_type === "family_wealth_group" || profile.compare_eligible === false || familyScope) continue;
     const rank = getRegionalRank(profile, region);
     if (!rank || rank > 100) continue;
     const value = getValue(profile, region);
     if (!value) continue;
 
-    if ((region === "madhya-pradesh" || region === "bhopal") &&
-        profile.compare_eligible === false &&
-        /joint family estimate/i.test(profile.wealth_scope || "")) {
-      const key = [region, value.currency, value.unit, value.amount, profile.wealth_scope].join("|");
-      if (!grouped.has(key)) {
-        const names = (profile.wealth_scope.match(/for (.+?) together/i) || [])[1] || "Family";
-        const entry = {
-          slug: profile.slug, name: names + " — joint family estimate", rank, ...value,
-          scopeNote: "Combined family estimate; shown once, not allocated to individuals.",
-          familyGroup: true
-        };
-        grouped.set(key, entry);
-        rows.push(entry);
-      } else {
-        grouped.get(key).rank = Math.min(grouped.get(key).rank, rank);
-      }
-      continue;
-    }
-    if ((region === "madhya-pradesh" || region === "bhopal") && profile.compare_eligible === false) continue;
     rows.push({
       slug: profile.slug, name: profile.name, rank, ...value,
       scopeNote: profile.wealth_scope || "",
@@ -101,8 +84,8 @@ function formatDate(value, hindi) {
 
 function copyFor(region, hindi, count) {
   const labels = {
-    world: hindi ? "विश्व संपत्ति स्नैपशॉट" : "World wealth snapshot",
-    india: hindi ? "भारत संपत्ति स्नैपशॉट" : "India wealth snapshot",
+    world: hindi ? "विश्व व्यक्तिगत संपत्ति स्नैपशॉट" : "World personal-wealth snapshot",
+    india: hindi ? "भारत व्यक्तिगत संपत्ति स्नैपशॉट" : "India personal-wealth snapshot",
     "madhya-pradesh": hindi ? "मध्य प्रदेश संपत्ति स्नैपशॉट" : "Madhya Pradesh wealth snapshot",
     bhopal: hindi ? "भोपाल संपत्ति स्नैपशॉट" : "Bhopal wealth snapshot"
   };
@@ -118,8 +101,8 @@ function copyFor(region, hindi, count) {
     count: hindi ? count + " तुलनीय सार्वजनिक अनुमान" : count + " comparable public estimates",
     history: hindi ? "ऐतिहासिक लाइन चार्ट अभी उपलब्ध नहीं: इस समय प्रकाशित profiles में कई तारीखों वाले तुलनीय net-worth snapshots नहीं हैं। वास्तविक history उपलब्ध होने पर ही trend line दिखाई जाएगी।" :
       "Historical line chart unavailable: published profiles do not yet contain comparable net-worth snapshots across multiple dates. A trend line will appear only after source-backed history is available.",
-    disclaimer: hindi ? "हर बार की तारीख और संयुक्त पारिवारिक अनुमान का scope अलग से दिखाया गया है।" :
-      "Each row shows its valuation date and identifies combined family estimates where relevant.",
+    disclaimer: hindi ? "यह व्यक्ति की अनुमानित व्यक्तिगत संपत्ति है; कंपनी का share price, market cap या revenue नहीं। संयुक्त पारिवारिक अनुमान इस रैंकिंग से बाहर हैं।" :
+      "Each row shows the person's dated estimated net worth, not a company share price, market capitalisation or revenue. Joint/family estimates are excluded from individual rankings.",
     empty: hindi ? "इस सूची में अभी पर्याप्त तुलनीय सार्वजनिक अनुमान उपलब्ध नहीं हैं।" :
       "There are not yet enough comparable public estimates for this directory."
   };
