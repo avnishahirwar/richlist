@@ -4,6 +4,7 @@ import {
   monthlyFlowToBase,
   baseToMonthlyFlow,
   financialTimeline,
+  advancedProjection,
   durationBreakdown
 } from "/assets/compare-finance.js?v=aa7b01087dc0a1c9";
 
@@ -18,6 +19,8 @@ import {
   const currencyInput = $("personal-currency");
   const salaryInput = $("monthly-salary");
   const savingsInput = $("monthly-savings");
+  const annualReturnInput = $("annual-return-rate");
+  const annualInflationInput = $("annual-inflation-rate");
   const salaryCurrencyLabel = $("monthly-salary-currency");
   const savingsCurrencyLabel = $("monthly-savings-currency");
   const scopeInput = $("comparison-scope");
@@ -104,6 +107,22 @@ import {
     currentShare:"आपकी मौजूदा संपत्ति",
     gapShare:"लक्ष्य तक बाकी",
     assumptions:"समय केवल सीधी salary/savings जमा करने का गणित है। इसमें tax, खर्च, महँगाई, ब्याज, निवेश रिटर्न या संपत्ति के मूल्य में बदलाव शामिल नहीं हैं। Gross salary को बचत नहीं माना गया है।",
+    annualReturn:"मान्य सालाना रिटर्न",
+    annualInflation:"मान्य सालाना महँगाई दर",
+    advancedProjection:"Compound Growth और महँगाई के आधार पर प्रोजेक्शन",
+    projectionChart:"10 वर्ष बाद अनुमानित संपत्ति बनाम महँगाई से बढ़ा लक्ष्य",
+    projectionChartNote:"हरा बार आपकी मान्यताओं के आधार पर अनुमानित संपत्ति है; सुनहरा बार लक्ष्य का महँगाई-समायोजित भविष्य मूल्य है।",
+    ourProjection:"आपकी अनुमानित संपत्ति",
+    targetAfterInflation:"महँगाई के बाद लक्ष्य",
+    projectedNetWorth:"अनुमानित संपत्ति",
+    inflationAdjustedTarget:"महँगाई के बाद लक्ष्य",
+    projectedTimeToTarget:"मान्यताओं के अनुसार बराबरी का समय",
+    compoundSaveOneYear:"Compound गणना से 1 वर्ष की मासिक बचत",
+    compoundSaveFiveYears:"Compound गणना से 5 वर्ष की मासिक बचत",
+    compoundSaveTenYears:"Compound गणना से 10 वर्ष की मासिक बचत",
+    notReached:"100 वर्ष में लक्ष्य तक नहीं पहुँचा",
+    projectionAssumptions:"Compound प्रोजेक्शन में पूरी मौजूदा संपत्ति पर समान सालाना रिटर्न, मासिक बचत महीने के अंत में निवेश और लक्ष्य पर समान सालाना महँगाई मानी गई है। टैक्स, शुल्क, निकासी, आय/बचत में बढ़ोतरी और रिटर्न के उतार-चढ़ाव शामिल नहीं हैं। ये केवल मान्यताओं पर आधारित उदाहरण हैं, गारंटी या निवेश सलाह नहीं।",
+    rateValidation:"रिटर्न -99.9% से 100% और महँगाई 0% से 50% के बीच दर्ज करें।",
     currencyReset:"मुद्रा बदली गई है। कृपया उसी नई मुद्रा में मासिक सैलरी और बचत दोबारा दर्ज करें।",
     unitLakh:"लाख",
     unitCrore:"करोड़",
@@ -182,6 +201,22 @@ import {
     currentShare:"Your current net worth",
     gapShare:"Remaining to target",
     assumptions:"Timelines are straight-line salary/savings arithmetic only. They exclude tax, living costs, inflation, interest, investment returns and changes in wealth estimates. Gross salary is not treated as savings.",
+    annualReturn:"Assumed annual return",
+    annualInflation:"Assumed annual inflation",
+    advancedProjection:"Compound-growth and inflation-adjusted projection",
+    projectionChart:"10-year projected wealth vs inflation-adjusted target",
+    projectionChartNote:"Green bars show projected wealth using your assumptions; gold bars show each published target increased by assumed inflation.",
+    ourProjection:"Your projected wealth",
+    targetAfterInflation:"Target after inflation",
+    projectedNetWorth:"Projected net worth",
+    inflationAdjustedTarget:"Target after inflation",
+    projectedTimeToTarget:"Time to match under assumptions",
+    compoundSaveOneYear:"Monthly savings needed in 1 year (compound)",
+    compoundSaveFiveYears:"Monthly savings needed in 5 years (compound)",
+    compoundSaveTenYears:"Monthly savings needed in 10 years (compound)",
+    notReached:"Target not reached within 100 years",
+    projectionAssumptions:"Compound projections assume the entire current net worth earns the same annual return, monthly savings are invested at each month-end, and the target grows at the assumed annual inflation rate. Taxes, fees, withdrawals, rising income/savings and return volatility are excluded. These are assumption-based illustrations, not guarantees or investment advice.",
+    rateValidation:"Enter annual return from -99.9% to 100% and inflation from 0% to 50%.",
     currencyReset:"Currency changed. Please re-enter monthly salary and savings in the newly selected currency.",
     unitLakh:"lakh",
     unitCrore:"crore",
@@ -377,7 +412,7 @@ import {
       (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
       '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
       (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
-      (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><footer>' +
+      (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><p>' + escapeHtml(copy.projectionAssumptions) + '</p><footer>' +
       escapeHtml(copy.disclaimer) + '</footer></body></html>';
   }
 
@@ -518,7 +553,7 @@ import {
     return panel;
   }
 
-  function createInputTable(ownWorth, currency, salaryAmount, savingsAmount, savingsRateFormatted) {
+  function createInputTable(ownWorth, currency, salaryAmount, savingsAmount, savingsRateFormatted, annualReturnPercent, annualInflationPercent) {
     const wrapper=document.createElement("div");
     wrapper.className="finance-table-wrap";
     const table=document.createElement("table");
@@ -537,7 +572,9 @@ import {
       [copy.yourWorth,formatNetWorth(ownWorth,currency)],
       [copy.salary,salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency)],
       [copy.savings,savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency)],
-      [copy.savingsRate,savingsRateFormatted]
+      [copy.savingsRate,savingsRateFormatted],
+      [copy.annualReturn,localeNumber(annualReturnPercent,1)+"%"],
+      [copy.annualInflation,localeNumber(annualInflationPercent,1)+"%"]
     ];
     rows.forEach(([label,value])=>{
       const row=document.createElement("tr");
@@ -554,7 +591,7 @@ import {
     return wrapper;
   }
 
-  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount) {
+  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount, annualReturnPercent, annualInflationPercent) {
     const wrapper=document.createElement("div");
     wrapper.className="finance-table-wrap";
     const table=document.createElement("table");
@@ -581,12 +618,24 @@ import {
       {label:copy.salary,values:comparisons.map(()=>salaryValue)},
       {label:copy.savings,values:comparisons.map(()=>savingsValue)},
       {label:copy.savingsRate,values:comparisons.map(item=>item.finance&&item.finance.savingsRatePercent!==null?localeNumber(item.finance.savingsRatePercent,1)+"%":copy.notAvailable)},
+      {label:copy.annualReturn,values:comparisons.map(()=>localeNumber(annualReturnPercent,1)+"%")},
+      {label:copy.annualInflation,values:comparisons.map(()=>localeNumber(annualInflationPercent,1)+"%")},
       {label:copy.earnFull,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):copy.notAvailable)},
       {label:copy.earnGap,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):copy.notAvailable)},
       {label:copy.saveEta,values:comparisons.map(item=>item.finance&&item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):copy.notAvailable)},
       {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):copy.notAvailable)},
       {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):copy.notAvailable)},
-      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable)}
+      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable)},
+      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):copy.notAvailable)},
+      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):copy.notAvailable)},
+      {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):copy.notAvailable)},
+      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):copy.notAvailable)},
+      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):copy.notAvailable)},
+      {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):copy.notAvailable)},
+      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):copy.notAvailable)},
+      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):copy.notAvailable)},
+      {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):copy.notAvailable)},
+      {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):copy.notAvailable)}
     ];
     rows.forEach(entry=>{
       const row=document.createElement("tr");
@@ -609,6 +658,38 @@ import {
     const container=document.createElement("div");
     container.append(wrapper,note);
     return container;
+  }
+
+  function createProjectionChart(comparisons) {
+    const eligible = comparisons.filter(item => item.finance && item.finance.projection && item.valueCurrency);
+    if (!eligible.length) {
+      const note = document.createElement("p");
+      note.className = "report-disclaimer";
+      note.textContent = copy.noChartData;
+      return note;
+    }
+    const rows = [];
+    eligible.forEach(item => {
+      const projection = item.finance.projection.tenYears;
+      rows.push({
+        label: item.name + " · " + copy.ourProjection,
+        value: projection.projectedWealth,
+        formatted: formatNetWorth(projection.projectedWealth, item.valueCurrency),
+        kind: "you"
+      });
+      rows.push({
+        label: item.name + " · " + copy.targetAfterInflation,
+        value: projection.inflationAdjustedTarget,
+        formatted: formatNetWorth(projection.inflationAdjustedTarget, item.valueCurrency),
+        kind: "profile"
+      });
+    });
+    return createChartPanel(
+      copy.projectionChart,
+      copy.projectionChartNote,
+      rows.sort((a,b)=>b.value-a.value),
+      copy.projectionChart
+    );
   }
 
   function buildReportCharts(comparisons, personal, currency) {
@@ -670,6 +751,7 @@ import {
         : "No selected profile has a comparable individual estimate in your chosen currency, so a direct ratio chart is not shown.";
       wrapper.append(note);
     }
+    wrapper.append(createProjectionChart(comparisons));
     return wrapper;
   }
 
@@ -678,8 +760,12 @@ import {
     const personalAmount = numberValue(amountInput.value);
     const salaryRaw = salaryInput.value.trim();
     const savingsRaw = savingsInput.value.trim();
+    const annualReturnRaw = annualReturnInput.value.trim();
+    const annualInflationRaw = annualInflationInput.value.trim();
     const salaryAmount = salaryRaw === "" ? null : numberValue(salaryRaw);
     const savingsAmount = savingsRaw === "" ? null : numberValue(savingsRaw);
+    const annualReturnPercent = annualReturnRaw === "" ? 0 : Number(annualReturnRaw);
+    const annualInflationPercent = annualInflationRaw === "" ? 0 : Number(annualInflationRaw);
     const currency = currencyInput.value;
     const personal = userNetWorthToBase(personalAmount,currency,unitInput.value);
     const monthlySalary = salaryAmount === null ? null : monthlyFlowToBase(salaryAmount,currency);
@@ -695,6 +781,13 @@ import {
       status.textContent = locale==="hi"
         ? "मासिक सैलरी और बचत में शून्य या उससे अधिक राशि दर्ज करें, या खाली छोड़ें।"
         : "Enter non-negative monthly salary and savings amounts, or leave either field blank.";
+      return;
+    }
+    if (
+      !Number.isFinite(annualReturnPercent) || annualReturnPercent <= -100 || annualReturnPercent > 100 ||
+      !Number.isFinite(annualInflationPercent) || annualInflationPercent < 0 || annualInflationPercent > 50
+    ) {
+      status.textContent = copy.rateValidation;
       return;
     }
 
@@ -719,7 +812,7 @@ import {
       const formatted = worth
         ? formatNetWorth(worth.value,worth.currency)
         : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
-      const finance = worth && worth.currency === currency
+      const timeline = worth && worth.currency === currency
         ? financialTimeline({
             target:worth.value,
             current:personal,
@@ -727,6 +820,16 @@ import {
             monthlySavings
           })
         : null;
+      const projection = worth && worth.currency === currency
+        ? advancedProjection({
+            target:worth.value,
+            current:personal,
+            monthlySavings,
+            annualReturnPercent,
+            annualInflationPercent
+          })
+        : null;
+      const finance = timeline && projection ? { ...timeline, projection } : null;
       const gapText = metrics.difference === null
         ? (worth ? copy.differentCurrency : copy.notAvailable)
         : (metrics.difference >= 0 ? "+" : "−") + formatNetWorth(Math.abs(metrics.difference),currency);
@@ -778,18 +881,20 @@ import {
     });
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
-    const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount);
+    const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent);
     const savingsRate = monthlySalary !== null && monthlySalary > 0 && monthlySavings !== null
       ? monthlySavings/monthlySalary*100
       : null;
     const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
-    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted);
+    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted,annualReturnPercent,annualInflationPercent);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
       ownFormatted: formatNetWorth(personal,currency),
       salaryFormatted:salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency),
       savingsFormatted:savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency),
       savingsRateFormatted,
+      annualReturnPercent,
+      annualInflationPercent,
       comparisons,
       inputTableHtml: inputTable.outerHTML,
       chartsHtml: chartContainer.outerHTML,
@@ -888,7 +993,8 @@ import {
           [copy.grossTime,item.finance.grossMonthsFromZero===null?copy.notAvailable:formatDuration(item.finance.grossMonthsFromZero)],
           [copy.grossGapTime,item.finance.grossMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.grossMonthsForGap)],
           [copy.savingsTime,item.finance.savingsMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.savingsMonthsForGap)],
-          [copy.savingsRate,item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%"]
+          [copy.savingsRate,item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%"],
+          [copy.projectedTimeToTarget,item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)]
         ].forEach(([label,value])=>{
           const metric=document.createElement("p");
           const title=document.createElement("span");
@@ -938,7 +1044,7 @@ import {
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
-    notice.textContent = copy.private + " " + copy.assumptions + " " + copy.disclaimer;
+    notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
     status.textContent = copy.generated;
@@ -1024,7 +1130,7 @@ import {
     downloadButton.disabled = true;
     printButton.disabled = true;
   });
-  [amountInput,unitInput,salaryInput,savingsInput].forEach(control=>{
+  [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
     control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
       latestReport=null;
       output.classList.add("hidden");
