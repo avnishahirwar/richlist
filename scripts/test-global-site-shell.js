@@ -94,6 +94,15 @@ for (const selector of [
 assert.ok(css.includes("@media(max-width:1100px)") || css.includes("@media (max-width:1100px)"),
   "The shared navigation must collapse at laptop/tablet widths.");
 
+for (const page of [
+  "global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html",
+  "hi/global-top-100.html", "hi/india-top-100.html", "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html"
+]) {
+  const html = read(page);
+  assert.ok(html.includes('class="site-primary-nav ranking-nav"'),
+    page + " must preserve the ranking-tools navigation hook.");
+}
+
 const home = read("index.html");
 const hindiHome = read("hi/index.html");
 const admin = read("admin.html");
