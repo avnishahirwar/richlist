@@ -81,6 +81,43 @@
     container.append(row);
   }
 
+  function renderForbesAnnualSnapshot(profile) {
+    const snapshot = profile?.global_annual_snapshot;
+    const overview = document.querySelector(".profile-overview");
+    if (!snapshot || !overview || !safeHttps(snapshot.source_url) ||
+        !/^\\d{4}-\\d{2}-\\d{2}$/.test(snapshot.as_of_date || "") ||
+        !Number.isFinite(Number(snapshot.net_worth_value)) ||
+        Number(snapshot.net_worth_value) <= 0) {
+      byId("profile-forbes-annual-snapshot")?.remove();
+      return;
+    }
+    byId("profile-forbes-annual-snapshot")?.remove();
+    const hindi = locale === "hi";
+    const family = snapshot.wealth_scope === "family_or_joint" ||
+      profile.profile_type === "family_wealth_group";
+    const card = make("article", "profile-card annual-wealth-card");
+    card.id = "profile-forbes-annual-snapshot";
+    card.append(
+      make("div", "eyebrow", hindi ? "FORBES वार्षिक संपत्ति · 2026" : "FORBES ANNUAL WEALTH · 2026"),
+      make("h3", "", "USD " + Number(snapshot.net_worth_value).toLocaleString(hindi ? "en-IN" : "en-US") +
+        (snapshot.net_worth_unit === "trillion" ? "T" : snapshot.net_worth_unit === "million" ? "M" : "B")),
+      make("p", "profile-meta", (hindi ? "मूल्यांकन तारीख: " : "Valuation date: ") +
+        profileDateLabel(snapshot.as_of_date) + " · " +
+        (hindi ? "वार्षिक सूची रैंक" : "Annual list rank") + " #" + snapshot.rank),
+      make("p", "profile-meta", family
+        ? (hindi ? "यह संयुक्त पारिवारिक/समूह अनुमान है; इसे किसी एक व्यक्ति की निजी संपत्ति न मानें।" : "Combined family/group estimate; not attributable to one individual's personal wealth.")
+        : (hindi ? "यह Forbes का वार्षिक तृतीय-पक्ष अनुमान है; दिसंबर के रियल-टाइम अनुमान से अलग तारीख है।" : "Forbes annual third-party estimate; separate from the December real-time snapshot."))
+    );
+    const source = document.createElement("a");
+    source.className = "text-link";
+    source.href = snapshot.source_url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer nofollow";
+    source.textContent = hindi ? "Forbes वार्षिक स्रोत ↗" : "Forbes annual source ↗";
+    card.append(source);
+    overview.append(card);
+  }
+
   function renderProfileRankingSummary(profile) {
     const overview = document.querySelector(".profile-overview");
     if (!overview) return;
@@ -1463,6 +1500,7 @@
 
     byId("profile-content").classList.remove("hidden");
     renderProfileRankingSummary(profile);
+    renderForbesAnnualSnapshot(profile);
     syncPublicBirthFacts(profile, publicBirth);
     const isHindiProfile = locale === "hi";
     const displayName = isHindiProfile ? (profile.name_hi || profile.name) : profile.name;
