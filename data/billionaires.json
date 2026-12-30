@@ -24043,6 +24043,14 @@
         "evidence_url": "https://www.joyalukkas.in/about-us-board-members",
         "reviewed_at": "2026-12-30",
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/drjoyalukkas",
+        "evidence_url": "https://in.linkedin.com/in/drjoyalukkas",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile attribution reviewed on 30 December 2026. The account is presented as a reported identity match; LinkedIn verification badge was not independently confirmed."
       }
     ],
     "compare_eligible": true,
@@ -25071,6 +25079,14 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "evidence_url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn profile attribution reviewed on 30 December 2026. The account is presented as a reported identity match; LinkedIn verification badge was not independently confirmed."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -31088,6 +31104,14 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/anandmahindra",
+        "evidence_url": "https://x.com/anandmahindra",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X account attribution supported by X's 2018 Brands On event reference and reviewed on 30 December 2026. The account is presented as reported; current platform badge was not independently confirmed."
       }
     ],
     "reviewed_at": "2026-12-30",
