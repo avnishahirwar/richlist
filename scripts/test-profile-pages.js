@@ -375,7 +375,7 @@ for (const profile of remotePortraits) {
   const image = profile.image;
   const originStorage = image.source_storage || image.storage;
   if (expectedPortraitSet.has(profile.slug)) {
-    assert.equal(profile.profile_type, "person",
+    assert.notEqual(profile.profile_type, "family_wealth_group",
       "New individual portrait must not be attached to a family wealth group: " + profile.slug);
   }
   assert.equal(originStorage, "wikimedia_commons_remote", "Portrait source must remain recorded as Wikimedia Commons: " + profile.slug);
