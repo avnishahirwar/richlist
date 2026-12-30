@@ -154,10 +154,19 @@ Current published directory coverage remains World 54/100, India 100/100, Madhya
 
 ## Madhya Pradesh district business-location profiles — 30 December 2026
 
-- The location directory links Bhopal, Indore and Dhar to their business-profile pages. Bhopal retains its existing six-profile directory; Indore has six profile associations; Dhar has three Pithampur, District Dhar company-location associations.
+- The location directory links Bhopal, Indore, Dhar and Dewas to district business-profile pages. Bhopal retains its existing six-profile directory; Indore has six profile associations; Dhar has three Pithampur company-location associations; Dewas has one unranked institutional-leadership association.
 - These are **public business-location associations** based on company registered/corporate offices or operating/manufacturing facilities. They are not claims about personal residence, beneficial ownership of a facility, or district-level net-worth rankings.
 - A profile may appear in more than one district when independent office/facility evidence supports each location. District counts are overlapping and must not be added together.
 - The displayed rank is the existing source-based Madhya Pradesh personal rank only. It is not a rank within Indore, Dhar or Bhopal.
-- The other 52 Madhya Pradesh districts remain research pending. Research pending does not mean the district has no wealthy people.
+- The other 51 Madhya Pradesh districts remain research pending. Research pending does not mean the district has no wealthy people.
 - No unlicensed portrait was added. Existing initials placeholders remain until a reusable portrait licence or documented permission can be recorded in the profile dataset.
 - The location-association source records are stored in `data/location-profiles.json`; district pages and sitemap entries have English and Hindi versions.
+
+
+## Dewas district research lead — 30 December 2026
+
+- Added a bilingual Dewas business-profile directory for Suresh Singh Bhadoria, Founder Chairman of Amaltas Educational Welfare Society / Amaltas Group.
+- The institutional association is supported by Amaltas University's founder-chairman page, its public campus information placing the institution at Village Bangar, Dewas–Ujjain Highway, and the UGC's university-address disclosure.
+- The record is explicitly unranked. No independently attributable personal net-worth estimate was identified; company/institution scale is not treated as personal wealth.
+- No portrait was imported because a reusable portrait licence or documented permission was not established.
+- Dewas is a fourth district with source-reviewed business-profile references; 51 districts remain research pending.
