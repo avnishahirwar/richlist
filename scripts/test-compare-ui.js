@@ -13,6 +13,7 @@ import {
   monthlyFlowToBase,
   baseToMonthlyFlow,
   financialTimeline,
+  advancedProjection,
   durationBreakdown
 } from "../assets/compare-finance.js";
 
@@ -53,6 +54,46 @@ assert.equal(noMonthlyInputsTimeline.requiredMonthlySavings.oneYear,6.25);
 assert.equal(noMonthlyInputsTimeline.savingsMonthsForGap,null);
 assert.deepEqual(durationBreakdown(12),{days:366,months:12,years:1});
 assert.equal(financialTimeline({target:10,current:10,monthlySalary:0,monthlySavings:0}).savingsMonthsForGap,0);
+
+const flatProjection = advancedProjection({
+  target:100,current:25,monthlySavings:2,annualReturnPercent:0,annualInflationPercent:0
+});
+assert.equal(flatProjection.oneYear.projectedWealth,49);
+assert.equal(flatProjection.fiveYears.projectedWealth,145);
+assert.equal(flatProjection.tenYears.projectedWealth,265);
+assert.equal(flatProjection.oneYear.inflationAdjustedTarget,100);
+assert.equal(flatProjection.oneYear.requiredMonthlySavings,6.25);
+assert.equal(flatProjection.monthsToTarget,38,
+  "Month-end contributions should reach the target in the first whole month at or above the target.");
+
+const compoundingProjection = advancedProjection({
+  target:100,current:25,monthlySavings:2,annualReturnPercent:12,annualInflationPercent:3
+});
+assert.ok(compoundingProjection.oneYear.projectedWealth > flatProjection.oneYear.projectedWealth,
+  "Positive investment return should increase projected wealth.");
+assert.ok(compoundingProjection.oneYear.inflationAdjustedTarget > 100,
+  "Positive inflation should increase the future target amount.");
+assert.ok(compoundingProjection.oneYear.requiredMonthlySavings < flatProjection.oneYear.requiredMonthlySavings,
+  "Positive return should reduce required monthly savings when other inputs are unchanged.");
+assert.ok(compoundingProjection.oneYear.purchasingPowerToday < compoundingProjection.oneYear.projectedWealth,
+  "Inflation-adjusted purchasing power should be below future nominal wealth when inflation is positive.");
+
+const noSavingsProjection = advancedProjection({
+  target:100,current:25,monthlySavings:null,annualReturnPercent:0,annualInflationPercent:3
+});
+assert.equal(noSavingsProjection.monthsToTarget,null,
+  "With no contributions and zero return, a rising inflation-adjusted target should not be reached.");
+const alreadyReachedProjection = advancedProjection({
+  target:100,current:120,monthlySavings:0,annualReturnPercent:0,annualInflationPercent:3
+});
+assert.equal(alreadyReachedProjection.monthsToTarget,0,
+  "A target already met today should report zero months to target.");
+assert.equal(advancedProjection({
+  target:100,current:25,monthlySavings:0,annualReturnPercent:-100,annualInflationPercent:0
+}),null,"A return at or below -100% is invalid.");
+assert.equal(advancedProjection({
+  target:100,current:25,monthlySavings:0,annualReturnPercent:0,annualInflationPercent:51
+}),null,"Inflation input above the supported range is invalid.");
 
 const profiles = JSON.parse(readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = profiles.filter(profile => profile && profile.status === "published");
@@ -100,6 +141,12 @@ assert.ok(filterProfiles(profiles, { scope: "all", gender: byGender.gender }).ev
 const ui = readFileSync(new URL("../assets/compare.js", import.meta.url), "utf8");
 assert.ok(ui.includes("buildReportCharts") && ui.includes("compare-chart-svg"),
   "The report must render chart SVGs below the comparison form.");
+assert.ok(ui.includes("advancedProjection") && ui.includes("createProjectionChart"),
+  "The report must calculate and chart compound-growth projections.");
+assert.ok(ui.includes("projectionAssumptions") && ui.includes("inflationAdjustedTarget"),
+  "The report must disclose compounding assumptions and show inflation-adjusted targets.");
+assert.ok(ui.includes("copy.compoundSaveOneYear") && ui.includes("copy.compoundSaveFiveYears") && ui.includes("copy.compoundSaveTenYears"),
+  "The finance table must show compound-adjusted monthly savings targets for 1, 5 and 10 years.");
 assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amountInput.value)"),
   "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
@@ -136,7 +183,7 @@ assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includ
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
-assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount)") &&
+assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent)") &&
   ui.includes("report.financeTableHtml"),
   "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
 assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
@@ -154,6 +201,11 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
+  assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include optional return and inflation assumptions.");
+  const returnInput = html.match(/<input\b[^>]*id="annual-return-rate"[^>]*>/);
+  const inflationInput = html.match(/<input\b[^>]*id="annual-inflation-rate"[^>]*>/);
+  assert.ok(returnInput && !/\brequired\b/.test(returnInput[0]), path + " annual return must be optional.");
+  assert.ok(inflationInput && !/\brequired\b/.test(inflationInput[0]), path + " annual inflation must be optional.");
   const salaryInput = html.match(/<input\b[^>]*id="monthly-salary"[^>]*>/);
   const savingsInput = html.match(/<input\b[^>]*id="monthly-savings"[^>]*>/);
   assert.ok(salaryInput && !/\brequired\b/.test(salaryInput[0]), path + " monthly salary must be optional.");

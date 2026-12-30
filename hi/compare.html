@@ -2,7 +2,7 @@
 <html lang="hi-IN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST</title><meta name="description" content="अपनी अनुमानित संपत्ति की तुलना दुनिया, भारत, मध्य प्रदेश और भोपाल के अमीर लोगों से करें। निःशुल्क रिपोर्ट कार्ड डाउनलोड करें।">
+<title>निःशुल्क संपत्ति तुलना और व्यक्तिगत रिपोर्ट कार्ड | RICHLIST</title><meta name="description" content="अपनी संपत्ति की तुलना प्रकाशित अनुमान से करें। सैलरी, बचत, Compound Growth, महँगाई-समायोजित लक्ष्य और डाउनलोड रिपोर्ट की गणना करें।">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://richlist.pages.dev/hi/compare">
 <link rel="alternate" hreflang="en-IN" href="https://richlist.pages.dev/compare"><link rel="alternate" hreflang="hi-IN" href="https://richlist.pages.dev/hi/compare"><link rel="alternate" hreflang="x-default" href="https://richlist.pages.dev/compare">
 <link rel="stylesheet" href="/styles.css?v=9d3950d22effffe0">
@@ -18,7 +18,7 @@
 <main class="directory-section ranking-page">
 <div class="ranking-hero">
 <div class="eyebrow">RICHLIST · निःशुल्क तुलना</div>
-<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी संपत्ति लाख या करोड़ में दर्ज करें, मासिक सैलरी और बचत जोड़ें, फिर अधिकतम चार लोगों से तुलना करें। रिपोर्ट में कमाने का समय, बचत प्रतिशत, बाकी लक्ष्य, Pie Chart और बराबरी की बचत योजना देखें। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
+<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी संपत्ति लाख या करोड़ में दर्ज करें, मासिक सैलरी और बचत जोड़ें, फिर अधिकतम चार लोगों से तुलना करें। रिपोर्ट में सैलरी/बचत का समय, Compound Growth, महँगाई के बाद लक्ष्य, ज़रूरी मासिक बचत और चार्ट देखें। रिटर्न/महँगाई खाली छोड़ने पर 0% माना जाएगा। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
 </div>
 <div class="ranking-layout">
 <div class="ranking-main">
@@ -37,6 +37,12 @@
 </label>
 <label for="monthly-savings">हर महीने की बचत (ऐच्छिक) <span id="monthly-savings-currency">(₹ / माह)</span>
 <input id="monthly-savings" name="monthly_savings" type="number" min="0" step="any" placeholder="उदाहरण: 10000" inputmode="decimal">
+</label>
+<label for="annual-return-rate">मान्य सालाना निवेश रिटर्न (ऐच्छिक, %)
+<input id="annual-return-rate" name="annual_return_rate" type="number" min="-99.9" max="100" step="0.1" placeholder="खाली छोड़ें = 0%" inputmode="decimal">
+</label>
+<label for="annual-inflation-rate">मान्य सालाना महँगाई दर (ऐच्छिक, %)
+<input id="annual-inflation-rate" name="annual_inflation_rate" type="number" min="0" max="50" step="0.1" placeholder="खाली छोड़ें = 0%" inputmode="decimal">
 </label>
 <label for="comparison-scope">रैंकिंग सूची
 <select id="comparison-scope" name="scope"><option value="all">सभी सूचियाँ</option><option value="global">दुनिया</option><option value="india">भारत</option><option value="mp">मध्य प्रदेश</option><option value="bhopal">भोपाल</option></select>
@@ -66,5 +72,5 @@
 </div>
 </main>
 <footer class="site-footer"><a href="../">RICHLIST home</a><div class="footer-links"><a href="../methodology.html">Methodology</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
-<script type="module" src="/assets/compare.js?v=a5d29bace6d59c22"></script>
+<script type="module" src="/assets/compare.js?v=20261230-advanced-report-2"></script>
 </body></html>
