@@ -60,8 +60,12 @@ const HI_FOOTER_LINKS = [
 
 function normalizePath(pathname) {
   const value = String(pathname || "/").split("?")[0].split("#")[0];
-  if (!value || value === "/") return "/";
-  return value.endsWith("/") ? value : value;
+  return value || "/";
+}
+
+function isHindiPath(pathname) {
+  const path = normalizePath(pathname);
+  return path === "/hi" || path.startsWith("/hi/");
 }
 
 const ENGLISH_ONLY_ROUTES = new Set([
@@ -81,14 +85,13 @@ const BILINGUAL_CORE_ROUTES = new Set([
 function languageSwitchHref(pathname, isHindi) {
   const path = normalizePath(pathname);
   if (isHindi) {
-    const englishPath = path.replace(/^\\/hi(?=\\/|$)/i, "");
-    return englishPath || "/";
+    if (path === "/hi") return "/";
+    return path.startsWith("/hi/") ? (path.slice(3) || "/") : "/";
   }
   if (path === "/") return "/hi/";
   if (BILINGUAL_CORE_ROUTES.has(path)) return "/hi" + path;
-  if (/^\\/[a-z0-9-]+\\.html$/i.test(path) && !ENGLISH_ONLY_ROUTES.has(path)) {
-    return "/hi" + path;
-  }
+  const isRootHtmlPage = path.startsWith("/") && path.endsWith(".html") && path.indexOf("/", 1) === -1;
+  if (isRootHtmlPage && !ENGLISH_ONLY_ROUTES.has(path)) return "/hi" + path;
   return "/hi/";
 }
 
