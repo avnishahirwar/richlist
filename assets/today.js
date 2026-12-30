@@ -279,11 +279,23 @@ async function loadDashboard() {
 const menuButton = document.querySelector(".menu-toggle");
 const nav = $("today-nav");
 if (menuButton && nav) {
+  const setMenuOpen = open => {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menuButton.textContent = open ? "×" : "☰";
+    nav.classList.toggle("open", open);
+  };
   menuButton.addEventListener("click", () => {
-    const expanded = menuButton.getAttribute("aria-expanded") !== "true";
-    menuButton.setAttribute("aria-expanded", String(expanded));
-    nav.classList.toggle("open", expanded);
+    setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
   });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+  document.addEventListener("click", event => {
+    if (menuButton.getAttribute("aria-expanded") === "true" &&
+        !menuButton.contains(event.target) && !nav.contains(event.target)) setMenuOpen(false);
+  });
+  window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
 }
 $("today-refresh")?.addEventListener("click", loadDashboard);
 loadDashboard();

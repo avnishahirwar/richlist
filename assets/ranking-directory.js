@@ -226,9 +226,24 @@
   search.addEventListener("input",filter);
   [gender,ageFilter,countryFilter,industryFilter,sort].filter(Boolean).forEach(control=>control.addEventListener("change",filter));
   const toggle=document.querySelector(".menu-toggle"),nav=document.getElementById("ranking-nav");
-  if(toggle&&nav)toggle.addEventListener("click",()=>{
-    const open=toggle.getAttribute("aria-expanded")!=="true";
-    toggle.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);
-  });
+  if(toggle&&nav){
+    const setMenuOpen = open => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    toggle.textContent = open ? "×" : "☰";
+    nav.classList.toggle("open", open);
+    };
+    toggle.addEventListener("click", () => {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenuOpen(false);
+    });
+    document.addEventListener("click", event => {
+    if (toggle.getAttribute("aria-expanded") === "true" &&
+    !toggle.contains(event.target) && !nav.contains(event.target)) setMenuOpen(false);
+    });
+    window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
+  }
   updateAges();
 })();
