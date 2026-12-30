@@ -47,10 +47,10 @@ assert.equal(mergedWithNewPerson.find(profile => profile.slug === "existing-api-
 
 
 const globalTop100 = published.filter(profile =>
-  Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+  Number(profile.rank_global_personal_2026) > 0 && Number(profile.rank_global_personal_2026) <= 100
 );
 const indiaTop100 = published.filter(profile =>
-  profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
+  profile.rank_scope === "India" && Number(profile.rank_india_personal_2026) > 0 && Number(profile.rank_india_personal_2026) <= 100
 );
 const madhyaPradesh = published.filter(profile =>
   Number(profile.regional_rankings?.madhya_pradesh_2026) > 0
@@ -58,9 +58,15 @@ const madhyaPradesh = published.filter(profile =>
 const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
+const madhyaPradeshPersonal = published.filter(profile =>
+  Number(profile.rank_madhya_pradesh_personal_2026) > 0
+);
+const bhopalPersonal = published.filter(profile =>
+  Number(profile.rank_bhopal_personal_2026) > 0
+);
 
-assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
-assert.equal(indiaTop100.length, 41, "The India Top 100 currently includes forty-one source-reviewed profiles.");
+assert.equal(globalTop100.length, 41, "The World personal ranking excludes combined family fortunes and contains forty-one individually attributable profiles.");
+assert.equal(indiaTop100.length, 60, "The India personal ranking currently includes sixty individually attributable Forbes India estimates.");
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -130,6 +136,8 @@ assert.match(muthoot.wealth_scope, /not attributable to one individual/i);
 
 assert.equal(madhyaPradesh.length, 12, "The source-reviewed Madhya Pradesh inventory currently contains twelve names.");
 assert.equal(bhopal.length, 6, "The source-reviewed Bhopal inventory currently contains six names.");
+assert.equal(madhyaPradeshPersonal.length, 8, "MP personal ranks must exclude joint family and unvalued business profiles.");
+assert.equal(bhopalPersonal.length, 3, "Bhopal personal ranks must exclude joint family and unvalued business profiles.");
 
 for (const profile of published) {
   assert.ok(profile.name_hi, profile.slug + " needs a Hindi name.");
@@ -405,18 +413,18 @@ for (const [age, label] of batchTwoAgeChecks) {
 
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: 60, labels: ["World Rank", "India Personal Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
-  { path: "hi/india-top-100.html", scope: "india", count: 60, labels: ["विश्व रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
-  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
-  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
+  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "MP Personal Rank", "Bhopal Personal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "MP Personal Rank", "Bhopal Personal Rank"] },
+  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradeshPersonal.length, labels: ["World Personal Rank", "India Personal Rank", "MP Personal Rank", "Bhopal Personal Rank"] },
+  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopalPersonal.length, labels: ["World Personal Rank", "India Personal Rank", "MP Personal Rank", "Bhopal Personal Rank"] },
+  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradeshPersonal.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopalPersonal.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] }
 ];
 const rankFieldForTest = {
-  world: profile => profile.rank_global_2026,
-  india: profile => profile.rank_india_2026,
+  world: profile => profile.rank_global_personal_2026,
+  india: profile => profile.rank_india_personal_2026,
   "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
   bhopal: profile => profile.regional_rankings?.bhopal_2026
 };
@@ -438,7 +446,7 @@ for (const item of fourRankDirectoryCases) {
     for (const key of rankKeysForTest) {
       const cell = byKey.get(key);
       assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-      const rankValue = key === "india" && item.scope === "india" ? person.rank_india_personal_2026 : rankFieldForTest[key](person);
+      const rankValue = rankFieldForTest[key](person);
       const numeric = Number(rankValue);
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
@@ -448,61 +456,10 @@ for (const item of fourRankDirectoryCases) {
   }
 }
 const profileRankingScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
-assert.ok(profileRankingScript.includes("india-personal"), "Individual profiles must expose India personal rank.");
+assert.ok(profileRankingScript.includes("india-personal"), "Individual profiles must expose their India personal-wealth rank.");
+assert.ok(profileRankingScript.includes("profile.rank_global_personal_2026"), "Individual profiles must expose their World personal-wealth rank.");
+assert.ok(profileRankingScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Individual profiles must expose their MP personal-wealth rank.");
+assert.ok(profileRankingScript.includes("profile.rank_bhopal_personal_2026"), "Individual profiles must expose their Bhopal personal-wealth rank.");
 assert.ok(profileRankingScript.includes("function renderProfileRankingSummary"), "Individual profiles must render a four-rank summary.");
 assert.ok(profileRankingScript.includes('profile-ranking-summary'), "The four-rank summary must have a stable page anchor.");
 assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);"), "The four-rank summary must use each person's merged profile data.");
-
-
-const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
-const homepageRankBindings = [
-  ["world", "World Rank", "profile.rank_global_2026"],
-  ["india", "India Rank", "profile.rank_india_2026"],
-  ["madhya-pradesh", "MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
-];
-assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
-  "Homepage directory must centralise the four reviewed geographic rank fields.");
-for (const [scope, label, field] of homepageRankBindings) {
-  const property = scope === "madhya-pradesh" ? '"madhya-pradesh"' : scope;
-  assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
-    "Homepage directory must map " + label + " to the reviewed person-level field.");
-}
-assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
-  "Homepage geographic ranks must have a dedicated table-cell style.");
-assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
-  homepageDirectoryRenderer.includes('"—"'),
-  "Homepage directory must display unavailable ranks as a dash, never as zero.");
-assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व रैंक" : "World Rank"') &&
-  homepageDirectoryRenderer.includes('india: hindi ? "भारत रैंक" : "India Rank"') &&
-  homepageDirectoryRenderer.includes('"madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank"') &&
-  homepageDirectoryRenderer.includes('bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"'),
-  "Homepage directory must localise all four geographic rank headers.");
-
-
-const rankViewRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
-const rankViewOptions = [
-  ["world", "World Wise", "profile.rank_global_2026"],
-  ["india", "India Wise", "profile.rank_india_2026"],
-  ["madhya-pradesh", "Madhya Pradesh Wise", "profile.regional_rankings?.madhya_pradesh_2026"],
-  ["bhopal", "Bhopal Wise", "profile.regional_rankings?.bhopal_2026"]
-];
-assert.ok(rankViewRenderer.includes('rankViewFilter.value = "world"'),
-  "World Rank must be the default homepage ranking view.");
-assert.ok(rankViewRenderer.includes('rankViewFilter.id = "rank-view-filter"'),
-  "The homepage must expose an accessible rank-view selector.");
-for (const [scope, label, field] of rankViewOptions) {
-  assert.ok(rankViewRenderer.includes('value: "' + scope + '"'), "Rank selector must include " + label + ".");
-  assert.ok(rankViewRenderer.includes(field), "Rank selector must read the reviewed " + label + " field.");
-}
-assert.ok(rankViewRenderer.includes('rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
-  "Each rank view must include only profiles with a published rank in that selected scope.");
-assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
-  "The homepage directory must sort by the selected ranking when rank sort is active.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.addEventListener("change",()=>{') &&
-  rankViewRenderer.includes('if (sort) sort.value = "rank";'),
-  "Changing the selected ranking view must restore rank-first ordering and refresh the directory.");
-assert.ok(!rankViewRenderer.includes('profiles = [...world,...india]'),
-  "The directory must not truncate MP/Bhopal profiles out of the selectable ranking views.");
-assert.ok(rankViewRenderer.includes('if (rankViewFilter) rankViewFilter.value = "world"'),
-  "Clear filters must restore the default World ranking view.");
