@@ -37,8 +37,11 @@ export function buildWorldMovers(profiles, limit = 5) {
       return {
         slug: profile.slug,
         name: profile.name,
+        nameHi: profile.name_hi || profile.name,
         country: profile.country || "Not publicly disclosed",
+        countryHi: profile.country_hi || "",
         industry: profile.industry || "Not publicly disclosed",
+        industryHi: profile.industry_hi || "",
         changeUsdMillion: Number(snapshot.daily_change_usd_million),
         changePercent: Number(snapshot.daily_change_percent),
         asOfDate
@@ -100,9 +103,10 @@ function renderMoverList(host, rows, hindi, emptyText) {
     const identity = document.createElement("span");
     identity.className = "wealth-mover-identity";
     const name = document.createElement("strong");
-    name.textContent = row.name;
+    name.textContent = hindi ? row.nameHi : row.name;
     const detail = document.createElement("small");
-    detail.textContent = [row.country, row.industry].filter(Boolean).join(" · ");
+    const hindiCountries = { "India": "भारत", "United States": "अमेरिका", "China": "चीन", "France": "फ्रांस", "Mexico": "मेक्सिको", "Italy": "इटली", "Japan": "जापान", "Germany": "जर्मनी", "Canada": "कनाडा", "Nigeria": "नाइजीरिया", "Hong Kong": "हांगकांग", "Spain": "स्पेन", "United Kingdom": "यूनाइटेड किंगडम" };
+    detail.textContent = [hindi ? (row.countryHi || hindiCountries[row.country] || row.country) : row.country, hindi ? (row.industryHi || row.industry) : row.industry].filter(Boolean).join(" · ");
     identity.append(name, detail);
     link.append(rank, identity);
     const change = document.createElement("span");
