@@ -64,8 +64,12 @@ const bySlug = new Map();
 for (const profile of published) {
   assert.ok(profile.slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug), "Published profile needs a valid stable slug.");
   const requiredReferences = ["wikipedia","facebook","instagram","google_knowledge_panel","official_website"];
-  assert.ok(Array.isArray(profile.public_reference_sources), "Published profile needs five public reference records: " + profile.slug);
-  assert.deepEqual(profile.public_reference_sources.map(item => item.platform).sort(), [...requiredReferences].sort(), "Published profile must contain exactly one entry for each mandatory source: " + profile.slug);
+  assert.ok(Array.isArray(profile.public_reference_sources), "Published profile needs a public-reference register: " + profile.slug);
+  const referencePlatforms = profile.public_reference_sources.map(item => item.platform);
+  for (const platform of requiredReferences) assert.ok(referencePlatforms.includes(platform),
+    "Published profile must retain the mandatory " + platform + " source register: " + profile.slug);
+  assert.equal(referencePlatforms.length, new Set(referencePlatforms).size,
+    "A public-reference register must not contain duplicate platform rows: " + profile.slug);
   for (const reference of profile.public_reference_sources) {
     assert.ok(["verified","reported","not_found","not_verified","research_pending"].includes(reference.status), "Invalid reference status on " + profile.slug + " / " + reference.platform);
     if (reference.status === "research_pending") assert.ok(!reference.url && !reference.reviewed_at, "Pending reference must not invent a URL or review date: " + profile.slug + " / " + reference.platform);
@@ -342,6 +346,8 @@ for (const file of ["compare.html", "hi/compare.html"]) {
       "Comparison gender filter must preserve the " + value + " data value: " + file);
   }
 }
+assert.ok(profileLoader.includes("function renderForbesAnnualSnapshot"), "Profiles must show a separately dated Forbes annual wealth snapshot.");
+assert.ok(profileLoader.includes("profile.global_annual_snapshot"), "Annual list values must be rendered independently from real-time snapshots.");
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
 
