@@ -16,7 +16,7 @@ for (const path of pages) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
   assert.doesNotMatch(html, /data-market-chart-panel|data-market-chart-host|market-chart-panel/i,
     path + " must not display a listed-company market-price chart.");
-  assert.doesNotMatch(html, /market-chart\\.(?:css|js)|tradingview\\.com\\/symbols\\//i,
+  assert.doesNotMatch(html, /market-chart[.](?:css|js)|tradingview[.]com[/]symbols[/]/i,
     path + " must not load or promote an external company market chart.");
   assert.match(html, /ranking-snapshot-chart\\.js/i,
     path + " must retain the RICHLIST person-level wealth snapshot visualization.");
