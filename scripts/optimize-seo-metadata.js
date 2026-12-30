@@ -295,10 +295,36 @@ function escapeXml(value) {
 }
 
 function addWebPageSchema(html, title, description, canonical, language, image, relative) {
-  if (/"@type"\s*:\s*"(WebPage|AboutPage|ContactPage|CollectionPage)"/.test(html)) return html;
   const type = relative === "about.html" ? "AboutPage" :
     relative === "contact.html" ? "ContactPage" :
     (relative.includes("top-100") || relative.includes("countries.html") ? "CollectionPage" : "WebPage");
+  const schemaPattern = /<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+  let updated = false;
+  const reconciled = html.replace(schemaPattern, (whole, json) => {
+    try {
+      const data = JSON.parse(json);
+      const types = Array.isArray(data["@type"]) ? data["@type"] : [data["@type"]];
+      if (!types.some(value => ["WebPage", "AboutPage", "ContactPage", "CollectionPage"].includes(value))) return whole;
+      data["@context"] = "https://schema.org";
+      data["@type"] = type;
+      data.name = title;
+      data.description = description;
+      data.url = canonical;
+      data.inLanguage = language;
+      data.isPartOf = data.isPartOf || { "@type": "WebSite", "name": "RICHLIST", "url": ORIGIN };
+      data.publisher = data.publisher || { "@type": "Organization", "name": "RICHLIST", "url": ORIGIN };
+      data.primaryImageOfPage = { "@type": "ImageObject", "url": image };
+      let opening = whole.slice(0, whole.indexOf(">") + 1);
+      if (!/\\bdata-seo-webpage=["']true["']/i.test(opening)) {
+        opening = opening.replace(/<script\\b/i, '<script data-seo-webpage="true"');
+      }
+      updated = true;
+      return opening + JSON.stringify(data) + "</script>";
+    } catch {
+      return whole;
+    }
+  });
+  if (updated) return reconciled;
   const data = {
     "@context": "https://schema.org",
     "@type": type,
