@@ -317,7 +317,6 @@
             "title": "Every Iconic Car Owned by Elon Musk: From His First Used BMW to a McLaren F1",
             "publisher": "Observer",
             "url": "https://observer.com/2026/08/elon-musk-car-collection/",
-            "published_date": "2026-08-01",
             "accessed_date": "2026-12-30",
             "evidence_type": "reputable_reporting"
           }
@@ -343,7 +342,6 @@
             "title": "Every Iconic Car Owned by Elon Musk: From His First Used BMW to a McLaren F1",
             "publisher": "Observer",
             "url": "https://observer.com/2026/08/elon-musk-car-collection/",
-            "published_date": "2026-08-01",
             "accessed_date": "2026-12-30",
             "evidence_type": "reputable_reporting"
           }
@@ -20579,8 +20577,7 @@
         "url": "https://infobeans.ai/wp-content/uploads/2026/07/Infobeans-AR26.pdf",
         "mention_type": "other",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-07-15"
+        "reviewed_at": "2026-12-30"
       },
       {
         "mention_id": "siddharth-sethi-national-stock-exchange-of-india-2",
