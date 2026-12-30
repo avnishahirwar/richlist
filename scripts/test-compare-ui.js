@@ -183,7 +183,7 @@ assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includ
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
-assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount)") &&
+assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent)") &&
   ui.includes("report.financeTableHtml"),
   "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
 assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
