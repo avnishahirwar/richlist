@@ -2119,6 +2119,20 @@
         "label": "Instagram — reported account",
         "url": "https://www.instagram.com/gautam.adani/",
         "official": false
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/adanigautam"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported profile",
+        "url": "https://x.com/gautam_adani",
+        "official": false,
+        "evidence_url": "https://x.com/gautam_adani"
       }
     ],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
@@ -2134,7 +2148,7 @@
       "Adani Ports"
     ],
     "rank_india_2026": 1,
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "2026 India rich-list release — valuation date and family-linked estimate",
@@ -2203,6 +2217,20 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "X — reported profile — public profile attribution",
+        "publisher": "X",
+        "url": "https://x.com/gautam_adani",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "rank_scope": "India",
@@ -2267,6 +2295,22 @@
         "evidence_url": "https://www.adani.com/about-us/leadership/gautam-adani",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "evidence_url": "https://in.linkedin.com/in/adanigautam",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result identifies Gautam Adani, Adani Group, and the Chairman/Founder biography. The profile was matched against Adani Group's official leadership page. No LinkedIn verification badge was independently checked; account status is reported, not verified."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/gautam_adani",
+        "evidence_url": "https://x.com/gautam_adani",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile @gautam_adani describes its owner as Chairman, Adani Group, lists adani.com and matches the person's public name. The profile's platform badge/status was not independently confirmed; account status is reported."
       }
     ],
     "personal_assets": [
@@ -5432,7 +5476,15 @@
       }
     ],
     "image": null,
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0"
+      }
+    ],
     "source_of_wealth": "Equity ownership and business interests associated with Nykaa and FSN E-Commerce Ventures.",
     "estimated_net_worth": "5.45 billion",
     "wealth_scope": "Estimate reported for Falguni Nayar in the 2026 India rich-list; it is a dated third-party estimate and not liquid cash or annual income.",
@@ -5444,7 +5496,7 @@
       "Nykaa",
       "FSN E-Commerce Ventures"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -5499,6 +5551,13 @@
         "publisher": "Forbes India",
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "source_type": "reported_social_reference",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -5561,6 +5620,14 @@
         "evidence_url": "https://www.nykaa.com/board-of-director-falguni-nayar",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Falguni Nayar, Nykaa.com and IIM Ahmedabad. Nykaa's official leadership page independently confirms her identity and CEO/founder role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "media_mentions": [
@@ -5926,7 +5993,15 @@
       "card_for_sha256": "9ac46e60a020857ebdbb447e84f76d1f700a95ac27aa9086a64f23db06919b41",
       "card_url": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait-320.webp?v=1120321aa9e9"
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw"
+      }
+    ],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
     "estimated_net_worth": "3.28 billion",
     "wealth_scope": "Estimate reported for Kiran Mazumdar-Shaw in the 2026 India rich-list; it is a dated third-party estimate, not a verified statement of liquid wealth.",
@@ -5939,7 +6014,7 @@
       "Biocon Biologics",
       "Syngene International"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -6022,6 +6097,13 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
@@ -6083,6 +6165,14 @@
         "evidence_url": "https://kiranshaw.blog/home/",
         "reviewed_at": "2026-12-28",
         "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Kiran Mazumdar-Shaw, Biocon Group, and her biotechnology leadership biography. An ISB institutional profile also lists this LinkedIn URL. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "media_mentions": [
@@ -6168,12 +6258,20 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1"
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6216,6 +6314,13 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -6258,6 +6363,14 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh. The company's official biography independently identifies Vinod K. Agarwal as Chairman and Managing Director. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "reported_age": 57,
@@ -6934,7 +7047,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6950,7 +7063,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4"
+      }
+    ],
     "sources": [
       {
         "title": "Leadership — Dilip Suryavanshi",
@@ -6985,6 +7106,13 @@
         "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "LinkedIn — reported profile — public profile attribution",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -7027,6 +7155,14 @@
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public LinkedIn search result matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal, Madhya Pradesh. Dilip Buildcon's official leadership page independently confirms his company leadership role. No LinkedIn verification badge was independently checked; account status is reported."
       }
     ],
     "date_of_birth_status": "verified",
