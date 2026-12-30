@@ -114,26 +114,15 @@ The scheduler source is `workers/richlist-push-alerts.js`, with its free-first C
 Background push delivery is best-effort within the current Cloudflare Workers Free limits and the browser push provider's own availability. The current scheduler checks one followed profile per minute to respect the existing GDELT request spacing. This means a large following list is processed round-robin rather than every followed profile being refreshed instantly. A valid RICHLIST sign-in, HTTPS, browser notification permission and a supported browser are required. Push is opt-in and defaults OFF for every person.
 
 
-## Indian state and Madhya Pradesh district directories — 30 December 2026
-
 ## One-person-per-region rich lists — 30 December 2026
 
-- `/locations` now covers the 28 Indian states only and displays at most one person per state. Union territories are not included in this state list.
-- `/madhya-pradesh-districts` lists all 55 MP districts, with at most one person per district. No separate person-profile pages are linked from these region cards.
-- Current source-backed regional leaders are shown with valuation scope/date and geographic basis. Origin-only or business-location references are explicitly labelled and are not presented as resident #1. A district/state with no comparable evidence displays “Not yet verified”; the page does not manufacture names.
-- Current MP district leaders: Indore — Vinod Kumar Agarwal; Bhopal — Dilip Suryavanshi. Dhar displays Dinesh Patidar only as a business-location candidate (Shakti Pumps facility evidence), not as a verified district-wide #1. Remaining 52 districts are pending.
-- State entries are limited to 2026 documented rich-list leaders plus clearly labelled candidates/origin references; 12 states remain pending in this review. A pending label is preferable to a false ranking.
-- Machine-readable data source: `data/regional-richest.json`. All regional cards display at most one person and include direct source links.
-
-
-- The bilingual `/locations.html` and `/hi/locations.html` pages are titled **Richest by Indian State** and list only India's 28 states and 8 union territories. The separate 195-country directory remains at `/countries.html`.
-- A dedicated bilingual Madhya Pradesh district directory is available at `/madhya-pradesh-districts.html` and `/hi/madhya-pradesh-districts.html`; it lists all 55 districts separately from the Madhya Pradesh-wide list.
-- Four districts (Bhopal, Indore, Dhar and Dewas) currently link to source-reviewed business-location profile pages; 51 districts remain research-pending. The four districts contain 16 overlapping person/district associations, not 16 unique people and not a district wealth ranking.
-- Country evidence status remains 91/195 source-backed and 104/195 pending in the published country directory. Do not describe all 195 countries as fully researched.
-- Official geography references: National Portal of India (states/UTs), Madhya Pradesh Pollution Control Board district plans, and MP SmartPDS ePOS district dashboard.
-- Geographic directory inclusion is not evidence of wealth, business ownership or billionaire status. Person/profile claims need their own source review.
-- No paid services, subscription, extra hosting, API billing or secret configuration is required for this static directory.
-
+- The bilingual `/locations` pages list India's 28 states only (union territories are excluded). Each state card displays at most one person, with a status that distinguishes a source-reported leader, origin-only connection, candidate, or not-yet-verified state.
+- The bilingual `/madhya-pradesh-districts` pages list all 55 MP districts. Each district card displays at most one person; no separate person profile page is linked from these regional cards.
+- Current MP district entries: Indore — Vinod Kumar Agarwal (Hurun 2026 MP #1); Bhopal — Dilip Suryavanshi (reported top listed businessman in Bhopal); Dhar — Dinesh Patidar is shown only as a business-location candidate tied to a Pithampur/Shakti Pumps facility, not as a verified district-wide #1. The other 52 districts remain not independently verified.
+- State page counts: 10 source-reported state leaders, 3 origin-only references, 2 candidates, and 13 states still pending. A person whose birthplace or company location is linked to a state is not automatically a richest resident.
+- Machine-readable records and source links: `data/regional-richest.json`. Source dates and geography basis are shown beside the single person entry. Missing evidence is displayed explicitly instead of filling a slot with a guess.
+- The separate `data/location-profiles.json` and existing city/district business-profile pages remain available as research records; they are not bulk-listed from the one-person-per-region directories.
+- Official geography coverage remains based on the National Portal of India and Madhya Pradesh district sources. No wealth inference is made from company turnover, valuation, campus size, or facility location alone.
 
 ## Regional wealth snapshot charts — 29 December 2026
 
