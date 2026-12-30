@@ -59,7 +59,10 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
+assert.equal(globalTop100.length, 101,
+  "The World Top 100 includes 101 published profiles; tied publisher ranks are retained and source dates remain distinct.");
+assert.ok(new Set(globalTop100.map(profile => profile.rank_global_2026)).size <= 100,
+  "The World directory must not exceed 100 distinct publisher-rank positions.");
 assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
 const newIndiaProfiles = {
@@ -262,11 +265,11 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
+  ["global-top-100.html", globalTop100.length, "Age"],
   ["india-top-100.html", 100, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 54, "आयु"],
+  ["hi/global-top-100.html", globalTop100.length, "आयु"],
   ["hi/india-top-100.html", 100, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
@@ -366,7 +369,7 @@ const personalRankFieldCounts = {
   madhyaPradesh: published.filter(profile => Number.isInteger(profile.rank_madhya_pradesh_personal_2026)).length,
   bhopal: published.filter(profile => Number.isInteger(profile.rank_bhopal_personal_2026)).length
 };
-assert.deepEqual(personalRankFieldCounts, { world: 41, india: 60, madhyaPradesh: 8, bhopal: 3 },
+assert.deepEqual(personalRankFieldCounts, { world: 74, india: 60, madhyaPradesh: 8, bhopal: 3 },
   "Personal wealth ranks must include only individually attributable, source-backed valuations.");
 console.log("Personal wealth ranks, four geographic views, age/gender filters and family safeguards passed.");
 
@@ -413,11 +416,11 @@ for (const [age, label] of batchTwoAgeChecks) {
 
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World / publisher rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व / प्रकाशक रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] }
