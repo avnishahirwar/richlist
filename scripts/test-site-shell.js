@@ -6,7 +6,7 @@ import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function assertRouteExists(route) {
-  const relative = route === "/" ? "index.html" : route.replace(/^\\//, "");
+  const relative = route === "/" ? "index.html" : (route.startsWith("/") ? route.slice(1) : route);
   const file = path.join(root, relative.endsWith("/") ? relative + "index.html" : relative);
   assert.ok(fs.existsSync(file), "Navigation target is missing: " + route);
 }
