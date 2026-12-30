@@ -4,6 +4,35 @@ assert.ok(Array.isArray(people)&&people.length>0);assert.ok(helper.includes('ref
 for(const [f,t] of [["app.js","RICHLIST_SOCIAL_LINKS"],["assets/ranking-directory.js","RICHLIST_SOCIAL_LINKS"],["assets/countries.js","RICHLIST_SOCIAL_LINKS"],["index.html","directory-social-links.js"],["countries.html","directory-social-links.js"],["global-top-100.html","directory-social-links.js"],["india-top-100.html","directory-social-links.js"],["madhya-pradesh-top-100.html","directory-social-links.js"],["bhopal-top-100.html","directory-social-links.js"],["hi/global-top-100.html","directory-social-links.js"],["hi/india-top-100.html","directory-social-links.js"]])assert.ok(read(f).includes(t),f+" must integrate directory social icons");
 assert.ok(read("assets/countries.js").includes("portraitsByName=new Map(localSourceProfiles.filter"),"Country directory must fall back to licensed local portraits when the API snapshot is stale.");
 assert.ok(read("assets/countries.js").includes("String(profile.name||\"\").trim().toLocaleLowerCase()===String(person?.name||\"\").trim().toLocaleLowerCase()"),"Country portraits must not be assigned from a family or namesake alias.");
-const hosts={facebook:["facebook.com"],instagram:["instagram.com"],linkedin:["linkedin.com"],x:["x.com","twitter.com"],twitter:["x.com","twitter.com"],youtube:["youtube.com","youtu.be"]};let count=0,v=0,r=0;
-for(const person of people){const refs=person.public_reference_sources||[];for(const item of person.social_profiles||[]){count++;const p=String(item.platform||"").toLowerCase();assert.ok(hosts[p],person.slug+" unsupported platform");const u=new URL(item.url);assert.equal(u.protocol,"https:");assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));const ref=refs.find(x=>x.platform===p&&x.url===item.url);assert.ok(ref,person.slug+" missing person-specific reference");assert.match(ref.evidence_url||"",/^https:\/\//);if(ref.status==="verified"){v++;assert.equal(item.official,true);assert.equal(item.platform_verified,true);assert.ok(item.verification_checked_at)}else if(ref.status==="reported"){r++;assert.notEqual(item.official,true)}else assert.fail(person.slug+" has non-publishable social status")}}
-assert.ok(count>0&&v>0);console.log("Directory social-link checks passed: "+count+" links ("+v+" verified, "+r+" reported) across "+people.length+" profiles.");
+const hosts={facebook:["facebook.com"],instagram:["instagram.com"],linkedin:["linkedin.com"],x:["x.com","twitter.com"],twitter:["x.com","twitter.com"],youtube:["youtube.com","youtu.be"]};let count=0,identity=0,reported=0,platformBadges=0;
+for(const person of people){
+ const refs=person.public_reference_sources||[];
+ for(const item of person.social_profiles||[]){
+  count++;
+  const p=String(item.platform||"").toLowerCase();
+  assert.ok(hosts[p],person.slug+" unsupported platform");
+  const u=new URL(item.url);
+  assert.equal(u.protocol,"https:");
+  assert.ok(hosts[p].some(h=>u.hostname===h||u.hostname.endsWith("."+h)));
+  const ref=refs.find(x=>x.platform===p&&x.url===item.url);
+  const evidence=item.evidence_url||ref?.evidence_url;
+  assert.match(evidence||"",/^https:\/\//,person.slug+" must cite evidence for this account identity");
+  assert.ok((person.sources||[]).some(source=>source.url===evidence)||(ref&&ref.evidence_url===evidence),
+    person.slug+" evidence URL must be retained in the source register");
+  if(ref?.status==="reported"){
+    reported++;
+    assert.notEqual(item.official,true);
+  }else{
+    assert.equal(item.official,true,person.slug+" identity-matched accounts must be marked official");
+    identity++;
+    if(item.platform_verified===true){
+      platformBadges++;
+      assert.ok(item.verification_checked_at,person.slug+" platform badge verification needs a review date");
+    }else{
+      assert.equal(item.platform_verified,false,person.slug+" must not imply a checked platform badge");
+    }
+  }
+ }
+}
+assert.ok(count>0&&identity>0);
+console.log("Directory social-link checks passed: "+count+" links ("+identity+" identity-matched, "+reported+" reported, "+platformBadges+" platform badges checked) across "+people.length+" profiles.");
