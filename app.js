@@ -26,18 +26,21 @@
 
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
   const rankViewOptions = [
+    { value: "world-annual", english: "Forbes World Annual Rank", hindi: "Forbes वार्षिक विश्व रैंक" },
     { value: "world", english: "World Personal Wealth", hindi: "विश्व व्यक्तिगत संपत्ति" },
     { value: "india", english: "India Personal Wealth", hindi: "भारत व्यक्तिगत संपत्ति" },
     { value: "madhya-pradesh", english: "Madhya Pradesh Personal Wealth", hindi: "मध्य प्रदेश व्यक्तिगत संपत्ति" },
     { value: "bhopal", english: "Bhopal Personal Wealth", hindi: "भोपाल व्यक्तिगत संपत्ति" }
   ];
   const rankScopeLabels = {
+    "world-annual": hindi ? "Forbes वार्षिक रैंक" : "Forbes Annual Rank",
     world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank",
     india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank",
     "madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank",
     bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"
   };
   const rankValueForScope = {
+    "world-annual": profile => profile.rank_global_annual_2026,
     world: profile => profile.rank_global_personal_2026,
     india: profile => profile.rank_india_personal_2026,
     "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
@@ -62,7 +65,7 @@
       option.textContent = hindi ? optionData.hindi : optionData.english;
       rankViewFilter.append(option);
     });
-    rankViewFilter.value = "world";
+    rankViewFilter.value = "world-annual";
     const labelText = document.createElement("span");
     labelText.textContent = hindi ? "रैंकिंग देखें" : "Rank View";
     label.append(labelText, rankViewFilter);
@@ -411,7 +414,7 @@
     if (gender) gender.value = "";
     if (ageFilter) ageFilter.value = "";
     if (sort) sort.value = "rank";
-    if (rankViewFilter) rankViewFilter.value = "world";
+    if (rankViewFilter) rankViewFilter.value = "world-annual";
     render();
   });
 
