@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { versionHtmlFiles } from "./lib/static-asset-versioning.js";
 import { syncPublishedProfilePagesAndWorldDirectory } from "./sync-published-global-profiles.js";
+import { syncGlobalSiteShell } from "./sync-global-site-shell.js";
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
@@ -858,6 +859,7 @@ function main() {
     }
   }
   const inline = syncInlinePersonPortraits(people);
+  const sharedShell = syncGlobalSiteShell(ROOT);
   const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
   console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
     filesChanged + " updated; education, timelines and profile facts refreshed; " + sourceLinksAdded + " source links added; " +
@@ -867,6 +869,9 @@ function main() {
     " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
     inline.filesChanged + " pages.");
   console.log("RICHLIST 320px homepage/directory portrait cards updated: " + inline.directoryCardsUpdated + ".");
+  console.log("RICHLIST shared header/footer: " + sharedShell.pagesChecked + " HTML pages checked; " +
+    sharedShell.filesChanged + " pages normalized; " + sharedShell.legacyMenuScriptsRemoved +
+    " duplicate legacy menu handlers removed.");
   console.log("RICHLIST CSS/JS content-hash URLs: " + cacheVersioning.assetReferencesVersioned +
     " HTML references versioned across " + cacheVersioning.filesChanged + " updated HTML pages.");
   console.log("RICHLIST JavaScript module content-hash URLs: " + cacheVersioning.moduleReferencesVersioned +
