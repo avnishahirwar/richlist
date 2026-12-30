@@ -2224,8 +2224,7 @@
         "url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -2830,8 +2829,7 @@
         "url": "https://tollbit.forbes.com/profile/mukesh-ambani/",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -3098,8 +3096,7 @@
         "url": "https://tollbit.forbes.com/profile/savitri-jindal/?list=india-billionaires",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -3457,8 +3454,7 @@
         "url": "https://tollbit.forbes.com/profile/lakshmi-mittal/?list=india-billionaires",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -4347,8 +4343,7 @@
         "url": "https://tollbit.forbes.com/profile/shiv-nadar/?ctpv=rtb&list=rtb",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -4537,8 +4532,7 @@
         "url": "https://tollbit.forbes.com/profile/dilip-shanghvi/?list=billionaires",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -8149,8 +8143,7 @@
         "url": "https://tollbit.forbes.com/profile/s-robson-walton/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -8578,8 +8571,7 @@
         "url": "https://tollbit.forbes.com/profile/jim-walton/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -10086,7 +10078,7 @@
     "position_hi": "Founder and Chairman of the Board",
     "organization": "Interactive Brokers",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1944-09-30",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -10163,13 +10155,24 @@
         "published_date": "2026-12-29",
         "accessed_date": "2026-12-29",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "title": "Thomas Peterffy — Date of birth",
+        "publisher": "Neumann János Computer Science Society (NJSZT), iTF",
+        "url": "https://itf.njszt.hu/en/szemely/peterffy-tamas-thomas-peterffy/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Thomas Peterffy — Date of birth",
+      "publisher": "Neumann János Computer Science Society (NJSZT), iTF",
+      "url": "https://itf.njszt.hu/en/szemely/peterffy-tamas-thomas-peterffy/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 81,
     "reported_age_as_of": "2026-03-10",
     "reported_age_source": {
@@ -10955,8 +10958,7 @@
         "url": "https://tollbit.forbes.com/profile/azim-premji/?list=billionaires",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -12845,8 +12847,7 @@
         "url": "https://tollbit.forbes.com/profile/giancarlo-devasini/",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13031,8 +13032,7 @@
         "url": "https://tollbit.forbes.com/profile/julia-koch/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13231,8 +13231,7 @@
         "url": "https://tollbit.forbes.com/profile/zhang-yiming/?naturalID=&source=applenews",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13396,8 +13395,7 @@
         "url": "https://tollbit.forbes.com/profile/jeff-yass/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       },
       {
         "mention_id": "jeff-yass-forbes-profile-2",
@@ -13406,8 +13404,7 @@
         "url": "https://tollbit.forbes.com/profile/jeff-yass/",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13612,8 +13609,7 @@
         "url": "https://tollbit.forbes.com/profile/charles-koch/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13771,8 +13767,7 @@
         "url": "https://tollbit.forbes.com/profile/zhong-shanshan/?ctpv=rtb&list=rtb",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -13965,8 +13960,7 @@
         "url": "https://tollbit.forbes.com/profile/tadashi-yanai/?list=rtb",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -15764,7 +15758,7 @@
     "position_hi": "कार्यकारी चेयरमैन एवं मुख्य कार्यकारी अधिकारी",
     "organization": "Relativity Space",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1955-04-27",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -15844,13 +15838,24 @@
         "url": "https://en.wikipedia.org/wiki/Eric_Schmidt_(entrepreneur)",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Eric Schmidt Fast Facts — Personal birth date",
+        "publisher": "CNN Editorial Research (republished by KESQ)",
+        "url": "https://kesq.com/news/national-world/cnn-national/2026/04/07/eric-schmidt-fast-facts-5/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes profile reports this age as of 2026-12-27; an exact birth date is not independently confirmed in this record.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Eric Schmidt Fast Facts — Personal birth date",
+      "publisher": "CNN Editorial Research (republished by KESQ)",
+      "url": "https://kesq.com/news/national-world/cnn-national/2026/04/07/eric-schmidt-fast-facts-5/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 71,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -15986,8 +15991,7 @@
         "url": "https://tollbit.forbes.com/profile/eric-schmidt/?list=rtb",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16217,8 +16221,7 @@
         "url": "https://tollbit.forbes.com/profile/ken-griffin/?list=forbes-400",
         "mention_type": "ranking",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16446,8 +16449,7 @@
         "url": "https://tollbit.forbes.com/profile/aliko-dangote/?list=rtb/",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16635,8 +16637,7 @@
         "url": "https://tollbit.forbes.com/profile/masayoshi-son/?list=japan-billionaires",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -16832,8 +16833,7 @@
         "url": "https://tollbit.forbes.com/profile/li-ka-shing/?list=billionaires",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -17003,8 +17003,7 @@
         "url": "https://tollbit.forbes.com/profile/liang-wenfeng/",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -17165,8 +17164,7 @@
         "url": "https://tollbit.forbes.com/profile/dieter-schwarz/?ctpv=rtb&list=rtb",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -17331,8 +17329,7 @@
         "url": "https://tollbit.forbes.com/profile/giovanni-ferrero/?list=rtb%2F",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -17529,8 +17526,7 @@
         "url": "https://tollbit.forbes.com/profile/abigail-johnson/?list=rtb%2F",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-26"
+        "reviewed_at": "2026-12-30"
       },
       {
         "mention_id": "abigail-johnson-forbes-profile-2",
@@ -17558,7 +17554,7 @@
     "position_hi": "चेयरमैन, CEO एवं सह-संस्थापक",
     "organization": "Blackstone",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1947-02-14",
     "country": "United States",
     "religion": null,
     "public_business_address": null,
@@ -17617,13 +17613,24 @@
         "url": "https://en.wikipedia.org/wiki/Stephen_A._Schwarzman",
         "source_type": "secondary_encyclopedia",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Stephen A. Schwarzman — Date of Birth",
+        "publisher": "Academy of Achievement",
+        "url": "https://achievement.org/achiever/stephen-schwarzman/",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes reports age 79 in its profile as of 2026-12-27; an exact date of birth is not added because it was not verified in the sources reviewed.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Stephen A. Schwarzman — Date of Birth",
+      "publisher": "Academy of Achievement",
+      "url": "https://achievement.org/achiever/stephen-schwarzman/",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 79,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
@@ -17727,8 +17734,7 @@
         "url": "https://tollbit.forbes.com/profile/stephen-schwarzman/?ctpv=rtb&list=rtb",
         "mention_type": "profile_feature",
         "evidence_status": "reported",
-        "reviewed_at": "2026-12-30",
-        "published_date": "2026-12-27"
+        "reviewed_at": "2026-12-30"
       }
     ]
   },
@@ -18567,7 +18573,7 @@
     "organization": "Red Bull GmbH",
     "gender": "Male",
     "country": "Austria",
-    "date_of_birth": null,
+    "date_of_birth": "1992-05-07",
     "family_members": [],
     "education": [
       {
@@ -18626,13 +18632,24 @@
         "url": "https://www.redbull.com/int-en/energydrink/company",
         "source_type": "official_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Mark Mateschitz — Biographical record",
+        "publisher": "Munzinger Biographie",
+        "url": "https://www.munzinger.de/register/portrait/biographien/mateschitz%20mark/00/34015",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Exact day/month not independently established in this record; age is shown only as a dated publisher snapshot.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Mark Mateschitz — Biographical record",
+      "publisher": "Munzinger Biographie",
+      "url": "https://www.munzinger.de/register/portrait/biographien/mateschitz%20mark/00/34015",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 34,
     "reported_age_as_of": "2026-12-27",
     "reported_age_source": {
