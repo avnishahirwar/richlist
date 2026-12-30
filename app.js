@@ -14,7 +14,7 @@
 
   if (year) year.textContent = new Date().getFullYear();
 
-  if (menu && nav) {
+  if (menu && nav && !menu.hasAttribute("data-site-shell-managed")) {
     const setMenuOpen = open => {
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
