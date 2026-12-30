@@ -296,8 +296,6 @@ assert.ok(staticSync.includes("rich-person-inline-placeholder"),
   "Every unpictured static profile link must get a labelled initials placeholder.");
 assert.ok(staticSync.includes("placeholdersAdded"),
   "Static portrait sync must report placeholder coverage.");
-assert.ok(css.includes(".rich-person-inline-placeholder"),
-  "Shared stylesheet must style static initials fallbacks.");
 assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
   "Small inline person links must use the dedicated portrait variant.");
 assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
@@ -312,6 +310,8 @@ assert.ok(researchJs.includes("research-person-photo-placeholder"),"Research ide
 assert.ok(profileJs.includes("portraitInitials"),"Individual profile headers must show person-specific initials when a portrait is unavailable.");
 
 const css=read("styles.css");
+assert.ok(css.includes(".rich-person-inline-placeholder"),
+  "Shared stylesheet must style static initials fallbacks.");
 for(const token of [
  ".ranking-person-portrait",".country-person-photo",".today-mover-photo",
  ".comparison-person-portrait",".compare-result-person-photo",".research-person-photo"
