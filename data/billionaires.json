@@ -382,7 +382,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-10-05"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 1,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jeff-bezos",
@@ -954,7 +957,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 2,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "mark-zuckerberg",
@@ -1391,7 +1397,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 3,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "larry-page",
@@ -1681,7 +1690,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 4,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "sergey-brin",
@@ -2009,7 +2021,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 5,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "gautam-adani",
@@ -2973,7 +2988,10 @@
     ],
     "rank_india_personal_2026": 1,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 17,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "savitri-jindal",
@@ -3243,7 +3261,10 @@
     ],
     "rank_india_personal_2026": 2,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 37,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "lakshmi-mittal",
@@ -3604,7 +3625,10 @@
     ],
     "rank_india_personal_2026": 3,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 41,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -4192,7 +4216,10 @@
     ],
     "rank_india_personal_2026": 4,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 38,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "shiv-nadar",
@@ -4499,7 +4526,10 @@
     ],
     "rank_india_personal_2026": 5,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 39,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "dilip-shanghvi",
@@ -4691,7 +4721,10 @@
     ],
     "rank_india_personal_2026": 6,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "rank_global_personal_2026": 40,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -7603,7 +7636,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 6,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "larry-ellison",
@@ -7861,7 +7897,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 7,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "steve-ballmer",
@@ -8082,7 +8121,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 8,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "rob-walton-family",
@@ -8529,7 +8571,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 9,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jim-walton-family",
@@ -8989,7 +9034,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 10,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "jensen-huang",
@@ -9222,7 +9270,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 11,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "carlos-slim-helu-family",
@@ -9720,7 +9771,10 @@
           }
         ]
       }
-    ]
+    ],
+    "rank_global_personal_2026": 12,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "changpeng-zhao",
@@ -9929,7 +9983,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 13,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "bernard-arnault-family",
@@ -10502,7 +10559,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 14,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "michael-bloomberg",
@@ -10755,7 +10815,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 15,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-29"
   },
   {
     "slug": "hinduja-family",
@@ -13225,7 +13288,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 16,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "julia-koch-family",
@@ -13609,7 +13675,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 18,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "jeff-yass",
@@ -13782,7 +13851,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 19,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "charles-koch-family",
@@ -14145,7 +14217,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 20,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "tadashi-yanai-family",
@@ -16389,7 +16464,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 21,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "ken-griffin",
@@ -16630,7 +16708,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 24,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "aliko-dangote",
@@ -16858,7 +16939,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 25,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "masayoshi-son",
@@ -17046,7 +17130,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 26,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "li-ka-shing",
@@ -17253,7 +17340,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 30,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "liang-wenfeng",
@@ -17423,7 +17513,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 22,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "dieter-schwarz",
@@ -17584,7 +17677,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 23,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "giovanni-ferrero",
@@ -17760,7 +17856,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 31,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "abigail-johnson",
@@ -17977,7 +18076,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 32,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-26"
   },
   {
     "slug": "stephen-schwarzman",
@@ -18176,7 +18278,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 34,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "german-larrea-mota-velasco-family",
@@ -18483,7 +18588,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 27,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "john-mars",
@@ -18639,7 +18747,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 28,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "lukas-walton",
@@ -18799,7 +18910,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 29,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "andreas-von-bechtolsheim-family",
@@ -19157,7 +19271,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 33,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "thomas-frist-jr-family",
@@ -19604,7 +19721,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 35,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "he-xiangjian-family",
@@ -19969,7 +20089,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-12-27"
       }
-    ]
+    ],
+    "rank_global_personal_2026": 36,
+    "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
+    "global_personal_rank_as_of": "2026-12-27"
   },
   {
     "slug": "sanjeev-agrawal",
