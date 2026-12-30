@@ -368,9 +368,6 @@ const personalRankFieldCounts = {
 };
 assert.deepEqual(personalRankFieldCounts, { world: 41, india: 60, madhyaPradesh: 8, bhopal: 3 },
   "Personal wealth ranks must include only individually attributable, source-backed valuations.");
-assert.ok(homepageDirectoryRenderer.includes("profile.rank_india_personal_2026") &&
-  homepageDirectoryRenderer.includes("profile.rank_global_personal_2026"),
-  "The homepage rank selector must use personal ranks rather than Forbes source-list ranks.");
 console.log("Personal wealth ranks, four geographic views, age/gender filters and family safeguards passed.");
 
 
@@ -464,6 +461,9 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+assert.ok(homepageDirectoryRenderer.includes("profile.rank_india_personal_2026") &&
+  homepageDirectoryRenderer.includes("profile.rank_global_personal_2026"),
+  "The homepage rank selector must use personal ranks rather than Forbes source-list ranks.");
 const homepageRankBindings = [
   ["world", "World Personal Rank", "profile.rank_global_personal_2026"],
   ["india", "India Personal Rank", "profile.rank_india_personal_2026"],
