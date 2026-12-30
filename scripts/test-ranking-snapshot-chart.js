@@ -54,4 +54,11 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
 assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
+
+const chartSource = fs.readFileSync(new URL("../assets/ranking-snapshot-chart.js", import.meta.url), "utf8");
+assert.ok(chartSource.includes('displayName + " — संयुक्त अनुमान"'),
+  "Hindi family wealth cards must use each profile's own verified Hindi name.");
+assert.ok(!chartSource.includes('"बंसल परिवार — संयुक्त अनुमान"'),
+  "A family-specific Hindi label must never be reused for unrelated people.");
+
 console.log("RICHLIST snapshot charts: all four regions use source-backed values; family estimates are not double-counted and no synthetic history is plotted.");
