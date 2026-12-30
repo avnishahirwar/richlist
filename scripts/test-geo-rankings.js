@@ -60,7 +60,7 @@ const bhopal = published.filter(profile =>
 );
 
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
-assert.equal(indiaTop100.length, 41, "The India Top 100 currently includes forty-one source-reviewed profiles.");
+assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -263,11 +263,11 @@ assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages 
 
 const regionalPages = [
   ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 41, "Age"],
+  ["india-top-100.html", 100, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
   ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 41, "आयु"],
+  ["hi/india-top-100.html", 100, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
