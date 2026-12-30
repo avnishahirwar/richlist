@@ -189,3 +189,90 @@ No person-level business leader in Rewa district met the evidence threshold in t
 - Sehore: https://sehore.nic.in/en/trade-and-industries/
 
 **Publication gate remains unchanged:** none of these leads is a verified billionaire record. No wealth number, district residence, ownership percentage, or unlicensed portrait is to be inferred from these organisation pages.
+
+
+
+## 2026-12-30 — One public asset / wealth reference filled for every state and MP district
+
+**Important interpretation:** These records are not all "richest resident" claims. For states/districts without a comparable private-wealth ranking, the directory uses the highest gross assets declared by an elected MLA in the latest analysed election affidavit, labelled as an affidavit record. Gross assets can include spouse/dependent holdings, liabilities are not subtracted, and a declared-asset leader is not proof of the richest person among all residents. No entry is labelled as an audited net-worth ranking.
+
+### Remaining 13 Indian states — affidavit / source-based candidates
+
+- Arunachal Pradesh — Pema Khandu, ₹332.56 crore gross declared assets, 2024 affidavit; MyNeta asset-sorted winners.
+- Chhattisgarh — Bhawna Bohra, ₹33.86 crore, 2023 affidavit.
+- Goa — Shrinivas V. Dempo, approximate ₹1,800 crore Hurun-based estimate reported in November 2026; report warns the estimate is not audited. Official Dempo profile verifies Goa business leadership.
+- Himachal Pradesh — Jay Chaudhry shown as an origin-only record: born in Una district; current business/residence in the United States. He is not represented as a current Himachal resident.
+- Jharkhand — Rameshwar Oraon, ₹42.20 crore, 2024 affidavit.
+- Manipur — Sapam Nishikant Singh, ₹29.31 crore, 2022 affidavit.
+- Meghalaya — Metbah Lyngdoh, ₹146.31 crore, 2023 affidavit.
+- Mizoram — H. Ginzalala, ₹36.09 crore, 2023 affidavit.
+- Nagaland — Dr. Sukhato A. Sema, ₹160.16 crore, 2023 affidavit.
+- Odisha — Sanatan Mahakud, ₹227.67 crore, 2024 affidavit.
+- Sikkim — Delay Namgyal Barfungpa, ₹137.52 crore, 2024 affidavit.
+- Tripura — Manik Saha, ₹13.90 crore, 2023 affidavit.
+- Uttarakhand — Satpal Maharaj, ₹87.34 crore, 2022 affidavit.
+
+### All 55 Madhya Pradesh districts
+
+Two districts retain source-published business wealth records: Bhopal — Dilip Suryavanshi (local rich-list report); Indore — Vinod Kumar Agarwal (Hurun 2026 MP #1). For each of the other 53 districts, the selected record is the top gross-assets MLA among the district's assembly constituencies, ranked using ADR/MyNeta's asset-sorted 2023 election winners and the same site's district-wise constituency mapping. Datia uses the 2026 by-election affidavit. Maihar and Pandhurna use their own constituencies for the newer districts (created after the 2023 election).
+
+Selected district affidavit records (gross declared assets; not net worth):
+- Agar Malwa — Madhav Singh, ₹8.37 crore (Agar)
+- Alirajpur — Chouhan Nagar Singh, ₹4.61 crore (Alirajpur)
+- Anuppur — Bisahu Lal Singh, ₹14.91 crore (Anuppur)
+- Ashoknagar — Jagannath Singh Raghuwanshi, ₹8.62 crore (Chanderi)
+- Balaghat — Rajkumar Karrahe, ₹8.31 crore (Lanji)
+- Barwani — Bala Bachchan, ₹17.30 crore (Rajpur)
+- Betul — Hemant Vijay Khandelwal, ₹41.51 crore (Betul)
+- Bhind — Ambrish Sharma, ₹5.18 crore (Lahar)
+- Burhanpur — Archana Chitnis, ₹3.32 crore (Burhanpur)
+- Chhatarpur — Bablu Rajesh Shukla, ₹6.90 crore (Bijawar)
+- Chhindwara — Kamal Nath, ₹134.25 crore (Chhindwara)
+- Damoh — Jayant Malaiya, ₹39.83 crore (Damoh)
+- Datia — Ghanshyam Singh, ₹20.92 crore (2026 by-election affidavit)
+- Dewas — Gayatri Raje Puar, ₹17.29 crore (Dewas)
+- Dhar — Neena Vikram Verma, ₹11.05 crore (Dhar)
+- Dindori — Omprakash Dhurwey, ₹2.41 crore (Shahpura)
+- Guna — Jaivardhan Singh, ₹64.81 crore (Raghogarh)
+- Gwalior — Sahab Singh Gurjar, ₹27.12 crore (Gwalior Rural)
+- Harda — Dr. Ram Kishore Dogne, ₹14.03 crore (Harda)
+- Jabalpur — Lakhan Ghanghoria, ₹24.15 crore (Jabalpur Purba)
+- Jhabua — Dr. Vikrant Bhuria, ₹6.34 crore (Jhabua)
+- Katni — Sanjay Satyendra Pathak, ₹242.09 crore (Vijayraghavgarh)
+- Khandwa — Kunwar Vijay Shah, ₹17.88 crore (Harsud)
+- Khargone — Sachin Subhashchandra Yadav, ₹38.47 crore (Kasrawad)
+- Maihar — Shrikant Chaturvedi, ₹7.94 crore (Maihar)
+- Mandla — Sampatiya Uikey, ₹9.32 crore (Mandla)
+- Mandsaur — Jagdish Devda, ₹4.88 crore (Malhargarh)
+- Mauganj — Girish Gautam, ₹9.06 crore (Deotalab)
+- Morena — Pankaj Upadhyay, ₹6.41 crore (Jaura)
+- Narmadapuram — Dr. Sita Saran Sharma, ₹13.93 crore (Hoshangabad)
+- Narsinghpur — Uday Pratap Singh, ₹22.46 crore (Gadarwara)
+- Neemuch — Aniruddha (Madhav) Maroo, ₹16.44 crore (Manasa)
+- Niwari — Nitendra Singh Rathore, ₹25.24 crore (Prithvipur)
+- Pandhurna — Neelesh Pusaram Uikey, ₹1.02 crore (Pandhurna)
+- Panna — Brijendra Pratap Singh, ₹6.09 crore (Panna)
+- Raisen — Surendra Patwa, ₹66.99 crore (Bhojpur)
+- Rajgarh — Amar Singh Yadav, ₹5.43 crore (Rajgarh)
+- Ratlam — Chetanya Kashyap, ₹296.08 crore (Ratlam City)
+- Rewa — Divyaraj Singh, ₹74.70 crore (Sirmour)
+- Sagar — Bhupendra Singh, ₹84.52 crore (Khurai)
+- Satna — Dr. Rajendra Kumar Singh, ₹44.11 crore (Amarpatan)
+- Sehore — Sudesh Rai, ₹74.72 crore (Sehore)
+- Seoni — Dinesh Rai Munmun, ₹35.06 crore (Seoni)
+- Shahdol — Manisha Singh, ₹1.89 crore (Jaisinghnagar)
+- Shajapur — Inder Singh Parmar, ₹7.01 crore (Shujalpur)
+- Sheopur — Ramniwas Rawat, ₹7.45 crore (2023 Vijaypur affidavit; later lost the 2024 by-election, so historical affidavit only)
+- Shivpuri — Devendra Kumar Jain, ₹27.94 crore (Shivpuri)
+- Sidhi — Ajay Arjun Singh, ₹39.86 crore (Churhat)
+- Singrauli — Radha Singh, ₹6.64 crore (Chitrangi)
+- Tikamgarh — Yadvendra Singh, ₹8.21 crore (Tikamgarh)
+- Ujjain — Dr. Mohan Yadav, ₹42.05 crore (Ujjain Dakshin)
+- Umaria — Meena Singh, ₹3.25 crore (Manpur)
+- Vidisha — Hari Singh Raghuwanshi, ₹8.43 crore (Basoda)
+
+**Sources:** 
+- State affidavit sources: MyNeta/ADR winner asset-sorted pages for Arunachal 2024, Chhattisgarh 2023, Goa 2022, Himachal Pradesh 2022, Jharkhand 2024, Manipur 2022, Meghalaya 2023, Mizoram 2023, Nagaland 2023, Odisha 2024, Sikkim 2024, Tripura 2023, Uttarakhand 2022.
+- MP assets ranking: https://www.myneta.info/MadhyaPradesh2023/index.php?action=show_winners&sort=asset
+- MP district constituency mapping: https://www.myneta.info/MadhyaPradesh2023/
+- ADR's December 2026 MP MLA assets release: https://www.adrindia.org/content/madhya-pradesh-mla-assets-list-chetanya-kashyap-richest-legislator-
