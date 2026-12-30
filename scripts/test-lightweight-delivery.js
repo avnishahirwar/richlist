@@ -44,7 +44,7 @@ for (const page of rankingPages) {
 
 const rankingScript = read("assets/ranking-directory.js");
 assert.ok(rankingScript.includes('search.addEventListener("input",filter)'));
-assert.ok(rankingScript.includes('[gender,ageFilter,sort].forEach(control=>control.addEventListener("change",filter))'));
+assert.ok(rankingScript.includes('[gender,ageFilter,countryFilter,industryFilter,sort].filter(Boolean).forEach(control=>control.addEventListener("change",filter))'));
 assert.ok(!rankingScript.includes('sort.addEventListener("change",filter)'), "Sort should have a single change listener.");
 
 const home = scripts(read("index.html"));
