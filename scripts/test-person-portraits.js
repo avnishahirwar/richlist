@@ -51,6 +51,7 @@ for(const person of withPortraits){
   assert.ok(image.alt,person.slug+" portrait must have useful alt text.");
   assert.ok(image.credit,person.slug+" portrait must preserve attribution.");
   assert.ok(image.license,person.slug+" portrait must preserve its licence.");
+  if(image.source_storage==="wikimedia_commons_remote"||image.storage==="wikimedia_commons_remote")assert.match(image.license,allowedRemoteLicense,person.slug+" Commons portrait must keep an approved source licence.");
   assert.match(image.license_url,/^https:\/\/\S+/i,person.slug+" portrait must link to its licence.");
   if(pibSource){
     assert.equal(image.license,"PIB Copyright Policy: free reproduction of PIB-owned material; third-party materials excluded",
