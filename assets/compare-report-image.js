@@ -165,14 +165,14 @@ function drawLines(ctx, value, x, y, width, lineHeight, maxLines = 3) {
 }
 
 function measureCardHeight(card, ctx, width) {
-  let height = 174;
+  let height = 190;
   const detailWidth = width - 72;
   if (card.company) {
     ctx.font = "24px Arial, sans-serif";
     height += wrapText(ctx, card.company, detailWidth, 2).length * 31;
   }
   const statCount = card.metrics.length + card.finance.length + card.referenceFinance.length;
-  if (statCount) height += Math.ceil(statCount / 2) * 86 + 20;
+  if (statCount) height += Math.ceil(statCount / 2) * 96 + 24;
   if (card.estimateScope) {
     ctx.font = "18px Arial, sans-serif";
     height += Math.max(42, wrapText(ctx, card.estimateScope, detailWidth, 2).length * 25);
@@ -181,10 +181,10 @@ function measureCardHeight(card, ctx, width) {
     height += 46;
     for (const reference of card.references) {
       ctx.font = "18px Arial, sans-serif";
-      height += 38 + wrapText(ctx, [reference.details, reference.scope, reference.note].filter(Boolean).join(" · "), detailWidth, 3).length * 24;
+      height += 170;
     }
   }
-  if (card.sources.length) height += 48;
+  if (card.sources.length) height += 58;
   return Math.max(250, height);
 }
 
@@ -295,7 +295,7 @@ export async function createReportPngBlob(model) {
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "bold 33px Arial, sans-serif";
     const nameX = x + 160;
-    drawLines(ctx, card.name, nameX, y, 730, 38, 2);
+    drawLines(ctx, card.name, nameX, y, 730, 38, 1);
 
     ctx.textAlign = "right";
     ctx.fillStyle = "#F0D9A8";
@@ -355,7 +355,9 @@ export async function createReportPngBlob(model) {
     if (card.sources.length) {
       ctx.fillStyle = "#8E9CAF";
       ctx.font = "14px Arial, sans-serif";
-      ctx.fillText((model.locale === "hi" ? "स्रोत: " : "SOURCES: ") + card.sources.map(source => source.domain).join(" · "), x, y + 22);
+      ctx.fillStyle = "#8E9CAF";
+      ctx.font = "14px Arial, sans-serif";
+      drawLines(ctx, (model.locale === "hi" ? "स्रोत: " : "SOURCES: ") + card.sources.map(source => source.domain).join(" · "), x, y + 22, contentWidth - 80, 19, 2);
     }
     cursorY += cardHeight + gap;
   });
