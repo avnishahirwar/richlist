@@ -82,6 +82,24 @@ assert.equal(built.holdings[0].kind, "disclosed_holding");
 assert.equal(built.associatedBusinesses[0], "Sample Group");
 assert.equal(built.profileUrl, "/sample-person");
 
+const indiaRanked = buildPersonalWealthRecord(dossier, {
+  ...profile,
+  rank_global_2026: null,
+  rank_india_2026: 67,
+  rank_india_personal_2026: 3
+}, companies, now);
+assert.equal(indiaRanked.rank.label, "India Personal #3",
+  "The terminal must use the RICHLIST individual wealth rank, not the Forbes source-list rank.");
+
+const familyNetWorth = getNetWorth({
+  profile_type: "family_wealth_group",
+  estimated_net_worth: "20 billion",
+  currency: "USD",
+  wealth_scope: "Combined family estimate; not attributable to one individual."
+}, dossier);
+assert.equal(familyNetWorth.kind, "family_estimate");
+assert.equal(familyNetWorth.dailyChange, null);
+
 const filtered = filterPersonalWealthRecords([
   built,
   { ...built, slug: "india-person", name: "India Person", region: "India", rank: { value: 2, label: "India #2" }, netWorth: { dailyChange: null } }
