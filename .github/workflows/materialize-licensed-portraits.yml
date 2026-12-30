@@ -1,0 +1,69 @@
+name: Materialize licensed RICHLIST portraits
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/billionaires.json"
+  workflow_dispatch:
+    inputs:
+      profile_slugs:
+        description: "Comma-separated profile slugs that have a reviewed, licensed image source"
+        required: true
+        default: "pnc-menon"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install image tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+      - name: Validate requested profile slugs
+        env:
+          PORTRAIT_SLUGS: ${{ github.event_name == 'workflow_dispatch' && inputs.profile_slugs || 'pnc-menon' }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const raw = process.env.PORTRAIT_SLUGS || "";
+          const slugs = raw.split(",").map(value => value.trim()).filter(Boolean);
+          if (!slugs.length || slugs.some(value => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value))) {
+            throw new Error("Provide one or more comma-separated lowercase profile slugs.");
+          }
+          const profiles = JSON.parse(fs.readFileSync("data/billionaires.json", "utf8"));
+          for (const slug of slugs) {
+            const profile = profiles.find(item => item.slug === slug);
+            if (!profile || !profile.image || profile.image.storage !== "wikimedia_commons_remote") {
+              throw new Error("Profile is missing or does not have an eligible reviewed Wikimedia Commons source: " + slug);
+            }
+          }
+          NODE
+      - name: Materialize reviewed portraits
+        env:
+          PORTRAIT_SLUGS: ${{ github.event_name == 'workflow_dispatch' && inputs.profile_slugs || 'pnc-menon' }}
+        run: node scripts/materialize-portraits.js
+      - name: Commit first-party portrait files and checksums
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/billionaires.json assets/library/people
+          if git diff --cached --quiet; then
+            echo "No portrait asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Materialize reviewed licensed portrait assets"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

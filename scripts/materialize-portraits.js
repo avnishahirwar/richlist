@@ -180,8 +180,13 @@ async function main() {
   let thumbnailsSkipped = 0;
   let cardImagesGenerated = 0;
   let cardImagesSkipped = 0;
+  const requestedSlugs = new Set(String(process.env.PORTRAIT_SLUGS || "").split(",").map(value => value.trim()).filter(Boolean));
+  const foundRequestedSlugs = new Set();
+  for (const slug of requestedSlugs) assertSlug(slug);
 
   for (const profile of profiles) {
+    if (requestedSlugs.size && !requestedSlugs.has(profile && profile.slug)) continue;
+    if (requestedSlugs.size) foundRequestedSlugs.add(profile.slug);
     const image = profile && profile.image;
     if (!image || !image.url) continue;
 
@@ -318,6 +323,12 @@ async function main() {
     console.log(profile.slug + ": " + sourceBytes.length + " bytes -> " + webp.length + " bytes");
   }
 
+  if (requestedSlugs.size) {
+    const missingSlugs = [...requestedSlugs].filter(slug => !foundRequestedSlugs.has(slug));
+    if (missingSlugs.length) throw new Error("Requested portrait slug(s) not present in the dataset: " + missingSlugs.join(", "));
+    const ineligibleSlugs = [...requestedSlugs].filter(slug => !profiles.find(profile => profile.slug === slug)?.image?.url);
+    if (ineligibleSlugs.length) throw new Error("Requested portrait slug(s) do not have an image source: " + ineligibleSlugs.join(", "));
+  }
   if (!processed && !skipped) {
     throw new Error("No eligible portraits were found. No profile data was changed.");
   }

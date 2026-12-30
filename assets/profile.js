@@ -1193,6 +1193,55 @@
     if (section.childElementCount) anchor.parentNode.insertBefore(section, anchor);
   }
 
+  async function renderMediaMentions(profile) {
+    const anchor = byId("profile-achievements");
+    if (!anchor) return;
+
+    const section = make("section", "profile-detail-section media-mentions-section");
+    section.append(make("h2", "detail-heading",
+      locale === "hi" ? "मीडिया में उल्लेख एवं कवरेज" : "Media Mentions & Coverage"));
+    section.append(make("p", "profile-meta",
+      locale === "hi"
+        ? "नीचे केवल व्यक्ति-विशिष्ट सार्वजनिक मीडिया संदर्भ दिखाए जाते हैं। प्रकाशक की मूल सामग्री और संदर्भ के लिए लिंक खोलें; सूची किसी समर्थन या साझेदारी का संकेत नहीं है।"
+        : "Only person-specific public media references are listed. Open the publisher link for the original context; inclusion does not imply endorsement or partnership."));
+
+    let mentions = [];
+    try {
+      const { getPublicMediaMentions } = await import("/assets/media-mentions.js");
+      mentions = getPublicMediaMentions(profile);
+    } catch {
+      // The profile remains readable if the optional media-reference module is unavailable.
+    }
+    if (!mentions.length) {
+      section.append(make("p", "profile-meta",
+        locale === "hi"
+          ? "इस प्रोफ़ाइल के लिए स्रोत-समीक्षित मीडिया उल्लेख अभी प्रकाशित नहीं हैं।"
+          : "No source-reviewed media mentions are published for this profile yet."));
+    } else {
+      const list = make("div", "detail-list media-mentions-list");
+      mentions.forEach(mention => {
+        const item = make("article", "detail-list-item media-mention-item");
+        const link = make("a", "text-link media-mention-title", mention.title);
+        link.href = mention.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        item.append(link);
+        const meta = [mention.publisher, mention.published_date, mention.mention_type.replace(/_/g, " ")]
+          .filter(Boolean).join(" · ");
+        if (meta) item.append(make("p", "profile-meta media-mention-meta", meta));
+        item.append(make("p", "profile-meta",
+          (locale === "hi" ? "साक्ष्य स्थिति: " : "Evidence: ") +
+          (mention.evidence_status === "verified"
+            ? (locale === "hi" ? "सत्यापित" : "Verified")
+            : (locale === "hi" ? "रिपोर्टेड" : "Reported"))));
+        if (mention.summary) item.append(make("p", "profile-meta", mention.summary));
+        list.append(item);
+      });
+      section.append(list);
+    }
+    anchor.insertAdjacentElement("afterend", section);
+  }
+
   function renderHistoricalTimeline(profile) {
     const host = byId("profile-achievements");
     if (!host) return;
@@ -1418,6 +1467,7 @@
     renderCompareCta(profile);
     renderProfileBiodataHeading();
     renderHistoricalTimeline(profile);
+    await renderMediaMentions(profile);
     renderInvestigationReportAccess(profile);
     await Promise.all([
       renderVehicleCollection(profile),
@@ -1432,7 +1482,7 @@
     placeholder.setAttribute("role","img");
     placeholder.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
 
-    if (profile.image && safeHttps(profile.image.url)) {
+    if (profile.image && profile.image.storage === "first_party_static_asset" && safeHttps(profile.image.url)) {
       photo.src = profile.image.url;
       photo.alt = profile.image.alt || profile.name + " portrait";
       photo.referrerPolicy = "no-referrer";
@@ -1651,7 +1701,8 @@
           ...record,
           ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
           ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {}),
-          ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {})
+          ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {}),
+          ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {})
         };
       });
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
