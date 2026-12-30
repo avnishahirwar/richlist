@@ -30,7 +30,8 @@ import {
   const profilesInput = $("comparison-profiles");
   const output = $("comparison-output");
   const status = $("comparison-status");
-  const downloadButton = $("download-report-html");
+  const imageButton = $("download-report-image");
+  const shareButton = $("share-report");
   const printButton = $("print-report-pdf");
   let profiles = [];
   let latestReport = null;
@@ -54,7 +55,19 @@ import {
     notDisclosed:"प्रकाशित नहीं",
     private:"आपकी संपत्ति, मासिक सैलरी और बचत की राशि केवल इसी ब्राउज़र में गणना के लिए उपयोग होती है। इन्हें सर्वर पर नहीं भेजा जाता और सेव नहीं किया जाता।",
     disclaimer:"यह तुलना केवल शैक्षिक और सूचनात्मक है। संपत्ति अनुमान अलग-अलग तारीखों और स्रोतों पर आधारित हैं। यह निवेश, कर, कानूनी या वित्तीय सलाह नहीं है।",
-    download:"HTML रिपोर्ट डाउनलोड करें",
+    image:"रिपोर्ट इमेज सेव करें",
+    share:"शेयर करें",
+    shareCopied:"रिपोर्ट का लिंक कॉपी हो गया।",
+    shareLinkFallback:"इस डिवाइस पर image sharing उपलब्ध नहीं है; वेबसाइट का लिंक साझा किया गया।",
+    shareUnavailable:"इस डिवाइस पर शेयरिंग उपलब्ध नहीं है। रिपोर्ट इमेज सेव करके साझा करें।",
+    shared:"रिपोर्ट शेयर करने के लिए तैयार है।",
+    shareCancelled:"शेयर रद्द किया गया।",
+    shareError:"रिपोर्ट शेयर नहीं हो सकी। इमेज सेव करके साझा करें।",
+    imageError:"रिपोर्ट इमेज तैयार नहीं हो सकी। फिर प्रयास करें।",
+    imageTooLong:"रिपोर्ट बहुत लंबी है। इमेज बनाने के लिए कम प्रोफ़ाइल चुनें।",
+    noComparableProfiles:"चुनी गई प्रोफ़ाइलों में कोई स्रोत-आधारित संपत्ति अनुमान नहीं मिला। कृपया अन्य प्रोफ़ाइल चुनें।",
+    omittedProfiles:count=>count+" अधूरी प्रोफ़ाइलों को रिपोर्ट से हटाया गया क्योंकि उनका तुलनीय प्रकाशित संपत्ति डेटा उपलब्ध नहीं था।",
+    shareText:"RICHLIST पर मेरी संपत्ति तुलना रिपोर्ट देखें।",
     print:"PDF के रूप में प्रिंट / सेव करें",
     search:"नाम, कंपनी या उद्योग खोजें",
     selected:"तुलना के लिए प्रोफ़ाइल चुनें",
@@ -180,7 +193,19 @@ import {
     notDisclosed:"Not published",
     private:"Your net worth, monthly salary and savings are processed only in this browser. They are not sent to a server or saved.",
     disclaimer:"This comparison is educational and informational only. Wealth estimates may use different dates and sources. It is not investment, tax, legal or financial advice.",
-    download:"Download HTML report",
+    image:"Save report as image",
+    share:"Share",
+    shareCopied:"Report link copied.",
+    shareLinkFallback:"Image sharing is unavailable on this device; the website link was shared instead.",
+    shareUnavailable:"Sharing is unavailable on this device. Save the report image and share it manually.",
+    shared:"The report is ready to share.",
+    shareCancelled:"Sharing was cancelled.",
+    shareError:"The report could not be shared. Save the image and share it instead.",
+    imageError:"The report image could not be created. Please try again.",
+    imageTooLong:"The report is too long to render as one image. Select fewer profiles and try again.",
+    noComparableProfiles:"The selected profiles have no source-backed wealth estimate to compare. Please choose other profiles.",
+    omittedProfiles:count=>count+" incomplete profile(s) were omitted because no comparable published wealth data was available.",
+    shareText:"View my wealth comparison report on RICHLIST.",
     print:"Print / Save as PDF",
     search:"Search a name, company or industry",
     selected:"Select profiles to compare",
@@ -446,103 +471,145 @@ import {
     savingsCurrencyLabel.textContent = "(" + prefix + suffix + ")";
   }
 
-  function createReportHtml(report) {
-    const cards = report.comparisons.map(item => {
-      const photo = item.image
-        ? '<img class="compare-result-person-photo" src="' + escapeHtml(item.image.cardUrl||item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">'
-        : '<span class="compare-result-person-photo compare-result-person-placeholder" aria-hidden="true">' +
-          escapeHtml(String(item.name || "R").split(/ +/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()) + '</span>';
-      const rankText = item.rank === null ? copy.unranked : "#" + item.rank;
-      const companyText = item.companies && item.companies.length
-        ? item.companies.join(", ")
-        : item.industry;
-      const references = item.references.length
-        ? '<div class="compare-result-reference"><strong>' + escapeHtml(copy.referenceEstimateTitle) + '</strong>' +
-          item.references.map(reference => '<p><b>' + escapeHtml(reference.amountText) +
-            '</b> · ' + escapeHtml(referenceStatus(reference)) + ' · ' +
-            escapeHtml(reference.detailsText) + '<br><small>' +
-            escapeHtml(reference.scope) + (reference.note ? ' · ' + escapeHtml(reference.note) : '') +
-            '</small>' + (reference.sourceUrl ? ' · <a href="' + escapeHtml(reference.sourceUrl) +
-              '" rel="noopener noreferrer">' + escapeHtml(reference.publisher) + '</a>' : '') +
-            (reference.relatedSources || []).map(source => ' · <a href="' + escapeHtml(source.url) +
-              '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>').join("") + '</p>').join("") +
-          '</div>'
-        : '<p class="compare-result-reference">' + escapeHtml(copy.noReference) + '</p>';
-      const referenceFinance = item.referenceFinance
-        ? '<div class="compare-result-reference-finance"><p><span>' + escapeHtml(copy.referenceProgress) + '</span><strong>' +
-          escapeHtml(localeNumber(item.referenceFinance.progressPercent,1)) + '%</strong></p><p><span>' +
-          escapeHtml(copy.referenceGap) + '</span><strong>' +
-          escapeHtml(formatNetWorth(item.referenceFinance.gap,item.referenceCurrency)) + '</strong></p><p><span>' +
-          escapeHtml(copy.referenceSalaryTime) + '</span><strong>' +
-          escapeHtml(formatDuration(item.referenceFinance.grossMonthsFromZero)) + '</strong></p><p><span>' +
-          escapeHtml(copy.referenceSavingsTime) + '</span><strong>' +
-          escapeHtml(formatDuration(item.referenceFinance.savingsMonthsForGap)) + '</strong></p></div>'
-        : '<p class="compare-result-unavailable">' + escapeHtml(item.referenceUnavailable) + '</p>';
-      const finance = item.finance
-        ? '<div class="compare-result-finance">' +
-          '<p><span>' + escapeHtml(copy.progress) + '</span><strong>' + escapeHtml(localeNumber(item.finance.progressPercent,1)) + '%</strong></p>' +
-          '<p><span>' + escapeHtml(copy.grossTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsFromZero)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.grossGapTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.savingsTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.savingsRate) + '</span><strong>' + escapeHtml(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%") + '</strong></p>' +
-          '<p><span>' + escapeHtml(copy.projectedTimeToTarget) + '</span><strong>' + escapeHtml(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)) + '</strong></p>' +
-          '</div>'
-        : '<p class="compare-result-unavailable">' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
-      const sources = item.sources.map(source =>
-        '<a href="' + escapeHtml(source.url) + '" rel="noopener noreferrer">' + escapeHtml(source.title) + '</a>'
-      ).join(" · ");
-      return '<article class="compare-result-card"><div class="compare-result-person">' + photo +
-        '<div class="compare-result-identity"><div class="compare-result-name-line"><span class="compare-result-rank">' +
-        escapeHtml(rankText) + '</span><h3>' + escapeHtml(item.name) + '</h3></div><p class="compare-result-company">' +
-        escapeHtml(companyText || copy.notDisclosed) + '</p><strong class="compare-result-worth">' +
-        escapeHtml(item.formatted) + '</strong><small>' + escapeHtml(item.rankScope) + ' · ' +
-        escapeHtml(copy.date) + ': ' + escapeHtml(item.date) + '</small></div></div>' +
-        '<div class="compare-result-metrics"><p><span>' + escapeHtml(copy.difference) + '</span><strong>' +
-        escapeHtml(item.gapText) + '</strong></p><p><span>' + escapeHtml(copy.ratio) + '</span><strong>' +
-        escapeHtml(item.ratioText) + '</strong></p></div>' + finance + references + referenceFinance +
-        '<p class="compare-result-scope">' + escapeHtml(item.wealthScope) + '</p>' +
-        (sources ? '<p class="compare-result-sources">' + sources + '</p>' : '') + '</article>';
-    }).join("");
-
-    return '<!doctype html><html lang="' + locale + '"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>' + escapeHtml(copy.report) + '</title>' +
-      '<style>body{font:16px/1.6 Arial,sans-serif;max-width:1180px;margin:32px auto;padding:0 20px;color:#17202b}' +
-      'h1,h2,h3{font-family:Georgia,serif;font-weight:500}.meta{color:#65717e;font-size:12px}' +
-      '.hero{border-bottom:1px solid #d7dee7;padding-bottom:16px}.compare-charts{display:grid;gap:12px;margin:24px 0}' +
-      '.compare-chart-panel h3{margin:0 0 6px}.compare-chart-panel p{color:#65717e;font-size:13px}' +
-      '.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px}.compare-chart-label{fill:#263343;font-size:13px}' +
-      '.compare-chart-value{fill:#263343;font-size:12px;font-weight:700}.compare-chart-axis{stroke:#aeb8c4;stroke-width:1}' +
-      '.compare-chart-bar{fill:#b58b42}.compare-chart-bar.is-you{fill:#5b9273}.chart-scroll{overflow-x:auto}' +
-      '.compare-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 24px}' +
-      '.compare-result-card{min-width:0;border:1px solid #d7dee7;border-radius:9px;padding:14px;background:#fff;break-inside:avoid}' +
-      '.compare-result-person{display:grid;grid-template-columns:72px minmax(0,1fr);gap:13px;align-items:center}' +
-      '.compare-result-person-photo{display:block;width:72px;height:72px;object-fit:cover;border-radius:5px;background:#e9edf2}' +
-      '.compare-result-identity{min-width:0}.compare-result-name-line{display:flex;align-items:baseline;gap:8px}' +
-      '.compare-result-rank{font:20px Georgia,serif;color:#9b7a3b;flex:0 0 auto}.compare-result-name-line h3{margin:0;font:700 20px/1.2 Georgia,serif;overflow-wrap:anywhere}' +
-      '.compare-result-company{margin:4px 0;color:#65717e;font-size:12px;line-height:1.35}.compare-result-worth{display:block;color:#17202b;font:bold 17px Georgia,serif;margin-top:3px}' +
-      '.compare-result-identity small{display:block;color:#65717e;font-size:10px;margin-top:4px}.compare-result-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e3e7ec}' +
-      '.compare-result-metrics p,.compare-result-finance p{margin:0;min-width:0}.compare-result-metrics span,.compare-result-finance span{display:block;color:#65717e;font-size:10px}.compare-result-metrics strong,.compare-result-finance strong{display:block;overflow-wrap:anywhere;font-size:12px}' +
-      '.compare-result-finance,.compare-result-reference-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.compare-result-reference{margin-top:10px;padding-top:8px;border-top:1px solid #e3e7ec;font-size:11px}.compare-result-reference p{margin:6px 0;color:#536171;line-height:1.45}.compare-result-reference small{font-size:10px}.compare-result-unavailable,.compare-result-scope,.compare-result-sources{font-size:10px;color:#65717e;line-height:1.5}.compare-result-scope{margin:10px 0 0}.compare-result-sources a,.compare-result-reference a{color:#6d572f}' +
-      '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}' +
-      '.finance-input-table{min-width:440px;max-width:680px}.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
-      '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}' +
-      '.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
-      '.compare-pie-svg{width:180px;height:180px}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8092a5}.compare-pie-center{fill:#17202b;font-size:13px;text-anchor:middle}' +
-      '.compare-pie-legend{display:grid;gap:8px;font-size:12px}.compare-pie-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.compare-pie-dot.current{background:#b58b42}.compare-pie-dot.gap{background:#8092a5}' +
-      '.compare-money-stat{display:inline-block;border:1px solid #d7dee7;border-radius:8px;padding:12px;margin:5px;min-width:180px}.compare-money-stat strong{display:block}' +
-      '@media(max-width:700px){.compare-result-grid{grid-template-columns:1fr}.compare-result-card{padding:12px}.compare-result-person{grid-template-columns:60px minmax(0,1fr)}.compare-result-person-photo{width:60px;height:60px}.compare-result-name-line h3{font-size:18px}}' +
-      'footer{border-top:1px solid #d7dee7;padding-top:14px;color:#65717e;font-size:12px}</style>' +
-      '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
-      ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
-      escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
-      escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
-      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.incomeRateTitle) + '</h2>' +
-      (report.earningsRateTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
-      '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
-      '<h2>' + escapeHtml(copy.advancedProjection) + '</h2>' + (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
-      (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><p>' + escapeHtml(copy.projectionAssumptions) + '</p><footer>' +
-      escapeHtml(copy.disclaimer) + '</footer></body></html>';
+  function waitForNextPaint() {
+    return new Promise(resolve => window.requestAnimationFrame(() =>
+      window.requestAnimationFrame(resolve)
+    ));
+  }
+  function readBlobAsDataUrl(blob) {
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(String(reader.result||""));
+      reader.onerror=()=>reject(reader.error||new Error("Could not read image data."));
+      reader.readAsDataURL(blob);
+    });
+  }
+  async function inlineReportImages(root) {
+    for(const image of Array.from(root.querySelectorAll("img"))){
+      const source=image.currentSrc||image.src;
+      if(!source)continue;
+      try{
+        const response=await fetch(source,{mode:"cors",credentials:"omit",cache:"force-cache"});
+        if(!response.ok)throw new Error("Portrait request failed.");
+        image.src=await readBlobAsDataUrl(await response.blob());
+        image.removeAttribute("srcset");
+      }catch{
+        const fallback=document.createElement("span");
+        fallback.className="compare-result-person-photo compare-result-person-placeholder";
+        fallback.textContent=String(image.alt||"R").split(/ +/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+        fallback.setAttribute("role","img");fallback.setAttribute("aria-label",image.alt||"Portrait unavailable");
+        image.replaceWith(fallback);
+      }
+    }
+  }
+  function copyComputedStyles(source,target) {
+    const computed=window.getComputedStyle(source);
+    const declarations=[];
+    for(let index=0;index<computed.length;index++){
+      const property=computed[index],value=computed.getPropertyValue(property);
+      if(value)declarations.push(property+":"+value);
+    }
+    target.setAttribute("style",declarations.join(";"));
+    const sourceChildren=Array.from(source.children),targetChildren=Array.from(target.children);
+    sourceChildren.forEach((child,index)=>{if(targetChildren[index])copyComputedStyles(child,targetChildren[index]);});
+  }
+  async function createReportImageBlob() {
+    if(!latestReport||output.classList.contains("hidden"))return null;
+    const mount=document.createElement("div");
+    mount.setAttribute("aria-hidden","true");
+    mount.style.cssText="position:fixed;left:-20000px;top:0;width:1200px;z-index:-1;pointer-events:none;";
+    const stage=document.createElement("section");
+    stage.className="compare-report-image-stage";
+    stage.style.cssText=[
+      "display:block","position:relative","box-sizing:border-box","width:1200px","max-width:none",
+      "margin:0","padding:48px","overflow:visible","background:#0b1320","color:#f2eee5",
+      "font-family:Arial,Helvetica,sans-serif","line-height:1.55","border:1px solid #2a394d","border-radius:18px"
+    ].join(";");
+    const brand=document.createElement("header");
+    brand.style.cssText="display:block;margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid #455267;";
+    const brandName=document.createElement("div");
+    brandName.textContent="RICHLIST  ·  PERSONAL WEALTH INTELLIGENCE";
+    brandName.style.cssText="color:#d8b66d;font-size:13px;font-weight:700;letter-spacing:2px;";
+    const title=document.createElement("h1");title.textContent=copy.report;
+    title.style.cssText="margin:12px 0 4px;color:#f5ead1;font:36px/1.15 Georgia,serif;font-weight:600;";
+    const generated=document.createElement("p");generated.textContent=copy.created+": "+latestReport.created;
+    generated.style.cssText="margin:0;color:#aeb8c7;font-size:13px;";
+    const ownWorth=document.createElement("p");ownWorth.textContent=copy.ownWorth+": "+latestReport.ownFormatted;
+    ownWorth.style.cssText="margin:14px 0 0;color:#fff;font-size:20px;font-weight:700;";
+    brand.append(brandName,title,generated,ownWorth);
+    const clone=output.cloneNode(true);clone.classList.remove("hidden");
+    clone.style.cssText+=";display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;";
+    const cardGrid=clone.querySelector(".compare-result-grid");
+    if(cardGrid)cardGrid.style.cssText+=";display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;";
+    clone.querySelectorAll(".finance-table-wrap,.chart-scroll").forEach(element=>{element.style.cssText+=";overflow:visible!important;width:100%!important;max-width:none!important;";});
+    clone.querySelectorAll(".finance-table").forEach(table=>{table.style.cssText+=";width:100%!important;min-width:0!important;table-layout:auto!important;";});
+    const footer=document.createElement("footer");footer.textContent="RICHLIST  ·  "+copy.disclaimer;
+    footer.style.cssText="margin:30px 0 0;padding:18px 0 0;border-top:1px solid #455267;color:#aeb8c7;font-size:12px;line-height:1.6;";
+    stage.append(brand,clone,footer);mount.append(stage);document.body.append(mount);
+    try{
+      await inlineReportImages(stage);
+      if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      await waitForNextPaint();
+      const width=Math.ceil(Math.max(stage.scrollWidth,stage.getBoundingClientRect().width));
+      const height=Math.ceil(Math.max(stage.scrollHeight,stage.getBoundingClientRect().height));
+      if(!width||!height)throw new Error("The report image has no visible content.");
+      if(height>14000)throw new Error("report-too-long");
+      const stageClone=stage.cloneNode(true);copyComputedStyles(stage,stageClone);
+      const htmlNamespace="http://www.w3.org/1999/xhtml",svgNamespace="http://www.w3.org/2000/svg";
+      const svg=document.createElementNS(svgNamespace,"svg");
+      svg.setAttribute("xmlns",svgNamespace);svg.setAttribute("width",String(width));
+      svg.setAttribute("height",String(height));svg.setAttribute("viewBox","0 0 "+width+" "+height);
+      const foreignObject=document.createElementNS(svgNamespace,"foreignObject");
+      foreignObject.setAttribute("x","0");foreignObject.setAttribute("y","0");
+      foreignObject.setAttribute("width",String(width));foreignObject.setAttribute("height",String(height));
+      const htmlRoot=document.createElementNS(htmlNamespace,"div");htmlRoot.setAttribute("xmlns",htmlNamespace);
+      htmlRoot.append(stageClone);foreignObject.append(htmlRoot);svg.append(foreignObject);
+      const svgBlob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml;charset=utf-8"});
+      const svgUrl=URL.createObjectURL(svgBlob);
+      try{
+        const image=new Image();image.decoding="async";
+        await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error("The browser could not render the report image."));image.src=svgUrl;});
+        const scale=Math.min(2,Math.max(1,Math.sqrt(24000000/(width*height))));
+        const canvas=document.createElement("canvas");canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+        const context=canvas.getContext("2d");if(!context)throw new Error("Canvas is unavailable.");
+        context.fillStyle="#0b1320";context.fillRect(0,0,canvas.width,canvas.height);
+        context.drawImage(image,0,0,canvas.width,canvas.height);
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+        if(!blob)throw new Error("PNG encoding failed.");
+        return blob;
+      }finally{URL.revokeObjectURL(svgUrl);}
+    }finally{mount.remove();}
+  }
+  function reportImageFilename(){return "richlist-comparison-report-"+new Date().toISOString().slice(0,10)+".png";}
+  async function downloadReportImage() {
+    if(!latestReport)return;
+    imageButton.disabled=true;status.textContent=copy.loading;
+    try{
+      const blob=await createReportImageBlob();if(!blob)throw new Error("empty-report");
+      const url=URL.createObjectURL(blob),link=document.createElement("a");
+      link.href=url;link.download=reportImageFilename();document.body.append(link);link.click();link.remove();
+      window.setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent=copy.generated;
+    }catch(error){status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.imageError;}
+    finally{imageButton.disabled=false;}
+  }
+  async function shareReport() {
+    if(!latestReport)return;
+    shareButton.disabled=true;status.textContent=copy.loading;
+    try{
+      const blob=await createReportImageBlob();if(!blob)throw new Error("empty-report");
+      const file=new File([blob],reportImageFilename(),{type:"image/png"});
+      const fileShareAvailable=typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]});
+      if(fileShareAvailable){
+        await navigator.share({title:copy.report,text:copy.shareText,files:[file]});status.textContent=copy.shared;
+      }else if(typeof navigator.share==="function"){
+        await navigator.share({title:copy.report,text:copy.shareText,url:window.location.href});status.textContent=copy.shareLinkFallback;
+      }else if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+        await navigator.clipboard.writeText(window.location.href);status.textContent=copy.shareCopied;
+      }else{status.textContent=copy.shareUnavailable;}
+    }catch(error){
+      if(error&&error.name==="AbortError")status.textContent=copy.shareCancelled;
+      else status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.shareError;
+    }finally{shareButton.disabled=false;}
   }
 
   function createSvgBarChart(rows, description) {
@@ -682,255 +749,132 @@ import {
     return panel;
   }
 
-  function createInputTable(ownWorth, currency, salaryAmount, savingsAmount, savingsRateFormatted, annualReturnPercent, annualInflationPercent) {
-    const wrapper=document.createElement("div");
-    wrapper.className="finance-table-wrap";
-    const table=document.createElement("table");
-    table.className="finance-table finance-input-table";
-    const thead=document.createElement("thead");
-    const header=document.createElement("tr");
-    [copy.particular,copy.you].forEach(label=>{
-      const th=document.createElement("th");
-      th.scope="col";
-      th.textContent=label;
-      header.append(th);
-    });
-    thead.append(header);
-    const tbody=document.createElement("tbody");
-    const rows=[
+  function createInputTable(ownWorth,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent) {
+    const wrapper=document.createElement("div");wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");table.className="finance-table finance-input-table";
+    const thead=document.createElement("thead"),header=document.createElement("tr");
+    [copy.particular,copy.you].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);});
+    thead.append(header);const tbody=document.createElement("tbody");
+    [
       [copy.yourWorth,formatNetWorth(ownWorth,currency)],
-      [copy.salary,salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency)],
-      [copy.savings,savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency)],
-      [copy.savingsRate,savingsRateFormatted],
+      [copy.salary,salaryAmount===null?null:formatMonthlyFlow(salaryAmount,currency)],
+      [copy.savings,savingsAmount===null?null:formatMonthlyFlow(savingsAmount,currency)],
+      [copy.savingsRate,savingsRate===null?null:localeNumber(savingsRate,1)+"%"],
       [copy.annualReturn,localeNumber(annualReturnPercent,1)+"%"],
       [copy.annualInflation,localeNumber(annualInflationPercent,1)+"%"]
-    ];
-    rows.forEach(([label,value])=>{
-      const row=document.createElement("tr");
-      const heading=document.createElement("th");
-      heading.scope="row";
-      heading.textContent=label;
-      const cell=document.createElement("td");
-      cell.textContent=String(value);
-      row.append(heading,cell);
-      tbody.append(row);
+    ].filter(([,value])=>value!==null&&value!==undefined&&String(value).trim()!=="").forEach(([label,value])=>{
+      const row=document.createElement("tr"),heading=document.createElement("th"),cell=document.createElement("td");
+      heading.scope="row";heading.textContent=label;cell.textContent=String(value);row.append(heading,cell);tbody.append(row);
     });
-    table.append(thead,tbody);
-    wrapper.append(table);
-    return wrapper;
+    table.append(thead,tbody);wrapper.append(table);return wrapper;
   }
 
   function createIncomeRateTable(salaryAmount,currency) {
-    const wrapper=document.createElement("div");
-    wrapper.className="finance-table-wrap";
-    const table=document.createElement("table");
-    table.className="finance-table finance-input-table income-rate-table";
+    if(salaryAmount===null)return null;
+    const rates=incomeRateBreakdown(salaryAmount);if(!rates)return null;
+    const wrapper=document.createElement("div");wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");table.className="finance-table finance-input-table income-rate-table";
     table.setAttribute("aria-label",copy.incomeRateTitle);
-    const thead=document.createElement("thead");
-    const header=document.createElement("tr");
-    [copy.period,copy.grossIncome].forEach(label=>{
-      const th=document.createElement("th");
-      th.scope="col";
-      th.textContent=label;
-      header.append(th);
+    const thead=document.createElement("thead"),header=document.createElement("tr");
+    [copy.period,copy.grossIncome].forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;header.append(th);});
+    thead.append(header);const tbody=document.createElement("tbody");
+    [[copy.perSecond,rates.perSecond],[copy.perMinute,rates.perMinute],[copy.perHour,rates.perHour],[copy.perDay,rates.perDay],[copy.perWeek,rates.perWeek],[copy.perMonth,rates.perMonth],[copy.perYear,rates.perYear]].forEach(([label,value])=>{
+      if(!Number.isFinite(value))return;
+      const row=document.createElement("tr"),heading=document.createElement("th"),cell=document.createElement("td");
+      heading.scope="row";heading.textContent=label;cell.textContent=formatCurrencyAmount(value,currency);row.append(heading,cell);tbody.append(row);
     });
-    thead.append(header);
-    const tbody=document.createElement("tbody");
-    const rates=salaryAmount===null?null:incomeRateBreakdown(salaryAmount);
-    const rows=[
-      [copy.perSecond,rates?formatCurrencyAmount(rates.perSecond,currency):copy.notEntered],
-      [copy.perMinute,rates?formatCurrencyAmount(rates.perMinute,currency):copy.notEntered],
-      [copy.perHour,rates?formatCurrencyAmount(rates.perHour,currency):copy.notEntered],
-      [copy.perDay,rates?formatCurrencyAmount(rates.perDay,currency):copy.notEntered],
-      [copy.perWeek,rates?formatCurrencyAmount(rates.perWeek,currency):copy.notEntered],
-      [copy.perMonth,rates?formatCurrencyAmount(rates.perMonth,currency):copy.notEntered],
-      [copy.perYear,rates?formatCurrencyAmount(rates.perYear,currency):copy.notEntered]
-    ];
-    rows.forEach(([label,value])=>{
-      const row=document.createElement("tr");
-      const heading=document.createElement("th");
-      heading.scope="row";
-      heading.textContent=label;
-      const cell=document.createElement("td");
-      cell.textContent=value;
-      row.append(heading,cell);
-      tbody.append(row);
-    });
-    table.append(thead,tbody);
-    wrapper.append(table);
-    return wrapper;
+    if(!tbody.children.length)return null;
+    table.append(thead,tbody);wrapper.append(table);return wrapper;
   }
 
-  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount, annualReturnPercent, annualInflationPercent, savingsRateFormatted, personalSalaryTime, personalSavingsTime) {
-    const wrapper=document.createElement("div");
-    wrapper.className="finance-table-wrap";
-    const table=document.createElement("table");
-    table.className="finance-table";
-    table.setAttribute("aria-label",copy.table);
+  function createFinanceTable(comparisons,ownWorth,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent,savingsRate,personalSalaryTime,personalSavingsTime) {
+    const wrapper=document.createElement("div");wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");table.className="finance-table";table.setAttribute("aria-label",copy.table);
     const headers=[copy.particular,...comparisons.map(item=>item.name)];
-    const thead=document.createElement("thead");
-    const headRow=document.createElement("tr");
-    headers.forEach(label=>{
-      const th=document.createElement("th");
-      th.scope="col";
-      th.textContent=label;
-      headRow.append(th);
-    });
+    const thead=document.createElement("thead"),headRow=document.createElement("tr");
+    headers.forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;headRow.append(th);});
     thead.append(headRow);
-    const tbody=document.createElement("tbody");
-    const salaryValue=salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency);
-    const savingsValue=savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency);
     const rows=[
-      {label:copy.targetWorth,values:comparisons.map(item=>item.finance?item.formatted:(item.references.length?copy.referenceNotIndividual:item.formatted))},
-      {label:copy.referenceEstimate,values:comparisons.map(item=>item.references.length?item.references.map(reference=>formatAmount(reference.value,reference.currency)+" · "+referenceStatus(reference)).join(" / "):copy.noReference)},
-      {label:copy.referenceDetails,values:comparisons.map(item=>item.references.length?item.references.map(formatReferenceDetails).join(" / "):copy.noReference)},
-      {label:copy.referenceProgress,values:comparisons.map(item=>item.referenceFinance?localeNumber(item.referenceFinance.progressPercent,1)+"%":item.referenceUnavailable)},
-      {label:copy.referenceGap,values:comparisons.map(item=>item.referenceFinance?formatNetWorth(item.referenceFinance.gap,item.referenceCurrency):item.referenceUnavailable)},
-      {label:copy.referenceSalaryTime,values:comparisons.map(item=>item.referenceFinance?formatDuration(item.referenceFinance.grossMonthsFromZero):item.referenceUnavailable)},
-      {label:copy.referenceSavingsTime,values:comparisons.map(item=>item.referenceFinance?formatDuration(item.referenceFinance.savingsMonthsForGap):item.referenceUnavailable)},
+      {label:copy.targetWorth,values:comparisons.map(item=>item.finance?item.formatted:null)},
+      {label:copy.referenceEstimate,values:comparisons.map(item=>item.references.length?item.references.map(reference=>formatAmount(reference.value,reference.currency)+" · "+referenceStatus(reference)).join(" / "):null)},
+      {label:copy.referenceDetails,values:comparisons.map(item=>item.references.length?item.references.map(formatReferenceDetails).join(" / "):null)},
+      {label:copy.referenceProgress,values:comparisons.map(item=>item.referenceFinance?localeNumber(item.referenceFinance.progressPercent,1)+"%":null)},
+      {label:copy.referenceGap,values:comparisons.map(item=>item.referenceFinance?formatNetWorth(item.referenceFinance.gap,item.referenceCurrency):null)},
+      {label:copy.referenceSalaryTime,values:comparisons.map(item=>item.referenceFinance&&item.referenceFinance.grossMonthsFromZero!==null?formatDuration(item.referenceFinance.grossMonthsFromZero):null)},
+      {label:copy.referenceSavingsTime,values:comparisons.map(item=>item.referenceFinance&&item.referenceFinance.savingsMonthsForGap!==null?formatDuration(item.referenceFinance.savingsMonthsForGap):null)},
       {label:copy.yourWorth,values:comparisons.map(()=>formatNetWorth(ownWorth,currency))},
-      {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.salary,values:comparisons.map(()=>salaryValue)},
-      {label:copy.savings,values:comparisons.map(()=>savingsValue)},
-      {label:copy.savingsRate,values:comparisons.map(()=>savingsRateFormatted)},
+      {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):null)},
+      {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":null)},
+      {label:copy.salary,values:comparisons.map(()=>salaryAmount===null?null:formatMonthlyFlow(salaryAmount,currency))},
+      {label:copy.savings,values:comparisons.map(()=>savingsAmount===null?null:formatMonthlyFlow(savingsAmount,currency))},
+      {label:copy.savingsRate,values:comparisons.map(()=>savingsRate===null?null:localeNumber(savingsRate,1)+"%")},
       {label:copy.personalSalaryTime,values:comparisons.map(()=>personalSalaryTime)},
       {label:copy.personalSavingsTime,values:comparisons.map(()=>personalSavingsTime)},
       {label:copy.annualReturn,values:comparisons.map(()=>localeNumber(annualReturnPercent,1)+"%")},
       {label:copy.annualInflation,values:comparisons.map(()=>localeNumber(annualInflationPercent,1)+"%")},
-      {label:copy.earnFull,values:comparisons.map(item=>item.finance?(item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.earnGap,values:comparisons.map(item=>item.finance?(item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.saveEta,values:comparisons.map(item=>item.finance?(item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
-      {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):copy.notAvailable)}
-    ];
+      {label:copy.earnFull,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):null)},
+      {label:copy.earnGap,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):null)},
+      {label:copy.saveEta,values:comparisons.map(item=>item.finance&&item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):null)},
+      {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):null)},
+      {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):null)},
+      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):null)},
+      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):null)},
+      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):null)},
+      {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):null)},
+      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):null)},
+      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):null)},
+      {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):null)},
+      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):null)},
+      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):null)},
+      {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):null)},
+      {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):null)}
+    ].map(entry=>({...entry,values:entry.values.map(value=>value===null||value===undefined||value===""?null:String(value))}))
+     .filter(entry=>entry.values.some(value=>value!==null&&value.trim()!==""));
+    const tbody=document.createElement("tbody");
     rows.forEach(entry=>{
-      const row=document.createElement("tr");
-      const heading=document.createElement("th");
-      heading.scope="row";
-      heading.textContent=entry.label;
-      row.append(heading);
-      entry.values.forEach(value=>{
-        const cell=document.createElement("td");
-        cell.textContent=String(value);
-        row.append(cell);
-      });
+      const row=document.createElement("tr"),heading=document.createElement("th");
+      heading.scope="row";heading.textContent=entry.label;row.append(heading);
+      entry.values.forEach(value=>{const cell=document.createElement("td");cell.textContent=value||"";row.append(cell);});
       tbody.append(row);
     });
-    table.append(thead,tbody);
-    wrapper.append(table);
-    const note=document.createElement("p");
-    note.className="finance-table-note";
-    note.textContent=copy.assumptions + " " + copy.projectionAssumptions;
-    const container=document.createElement("div");
-    container.append(wrapper,note);
-    return container;
+    if(!tbody.children.length)return null;
+    table.append(thead,tbody);wrapper.append(table);
+    const note=document.createElement("p");note.className="finance-table-note";
+    note.textContent=copy.assumptions+" "+copy.projectionAssumptions;
+    const container=document.createElement("div");container.append(wrapper,note);return container;
   }
 
   function createProjectionChart(comparisons) {
-    const eligible = comparisons.filter(item => item.finance && item.finance.projection && item.valueCurrency);
-    if (!eligible.length) {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = copy.noProjectionData;
-      return note;
-    }
-    const rows = [];
-    eligible.forEach(item => {
-      const projection = item.finance.projection.tenYears;
-      rows.push({
-        label: item.name + " · " + copy.ourProjection,
-        value: projection.projectedWealth,
-        formatted: formatNetWorth(projection.projectedWealth, item.valueCurrency),
-        kind: "you"
-      });
-      rows.push({
-        label: item.name + " · " + copy.targetAfterInflation,
-        value: projection.inflationAdjustedTarget,
-        formatted: formatNetWorth(projection.inflationAdjustedTarget, item.valueCurrency),
-        kind: "profile"
-      });
+    const eligible=comparisons.filter(item=>item.finance&&item.finance.projection&&item.valueCurrency);
+    if(!eligible.length)return null;
+    const rows=[];
+    eligible.forEach(item=>{
+      const projection=item.finance.projection.tenYears;
+      rows.push({label:item.name+" · "+copy.ourProjection,value:projection.projectedWealth,formatted:formatNetWorth(projection.projectedWealth,item.valueCurrency),kind:"you"});
+      rows.push({label:item.name+" · "+copy.targetAfterInflation,value:projection.inflationAdjustedTarget,formatted:formatNetWorth(projection.inflationAdjustedTarget,item.valueCurrency),kind:"profile"});
     });
-    return createChartPanel(
-      copy.projectionChart,
-      copy.projectionChartNote,
-      rows.sort((a,b)=>b.value-a.value),
-      copy.projectionChart
-    );
+    return createChartPanel(copy.projectionChart,copy.projectionChartNote,rows.sort((a,b)=>b.value-a.value),copy.projectionChart);
   }
 
-  function buildReportCharts(comparisons, personal, currency) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "compare-charts";
-    comparisons.forEach(item => {
-      const pie = createPieChart(item, personal, currency);
-      if (pie) wrapper.append(pie);
+  function buildReportCharts(comparisons,personal,currency) {
+    const panels=[];
+    comparisons.forEach(item=>{const pie=createPieChart(item,personal,currency);if(pie)panels.push(pie);});
+    const chartable=comparisons.filter(item=>Number.isFinite(item.value)&&item.value>0&&item.valueCurrency);
+    const groups=new Map();
+    chartable.forEach(item=>{if(!groups.has(item.valueCurrency))groups.set(item.valueCurrency,[]);groups.get(item.valueCurrency).push(item);});
+    [...groups.keys()].sort().forEach(groupCurrency=>{
+      const rows=groups.get(groupCurrency).map(item=>({label:item.name,value:item.value,formatted:formatAmount(item.value,groupCurrency),kind:"profile"}));
+      if(groupCurrency===currency)rows.push({label:copy.you,value:personal,formatted:formatNetWorth(personal,currency),kind:"you"});
+      panels.push(createChartPanel(copy.wealthChart+" · "+(groupCurrency==="INR"?"INR · ₹ crore":"USD · $ billion"),copy.wealthChartNote,rows.sort((a,b)=>b.value-a.value),copy.wealthChart));
     });
-    const chartable = comparisons.filter(item => item.value !== null && item.value > 0 && item.valueCurrency);
-    if (!chartable.length) {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = copy.noChartData;
-      wrapper.append(note);
-      return wrapper;
+    const sameCurrency=comparisons.filter(item=>item.sameCurrency&&item.ratio!==null);
+    if(sameCurrency.length){
+      const rows=sameCurrency.map(item=>({label:item.name,value:item.ratio,formatted:item.ratio.toLocaleString(locale==="hi"?"hi-IN":"en-IN",{maximumFractionDigits:2})+"×",kind:"profile"})).sort((a,b)=>b.value-a.value);
+      panels.push(createChartPanel(copy.ratioChart,copy.ratioChartNote,rows,copy.ratioChart));
     }
-
-    const groups = new Map();
-    chartable.forEach(item => {
-      if (!groups.has(item.valueCurrency)) groups.set(item.valueCurrency, []);
-      groups.get(item.valueCurrency).push(item);
-    });
-    if (!groups.has(currency)) groups.set(currency, []);
-    [...groups.keys()].sort().forEach(groupCurrency => {
-      const rows = groups.get(groupCurrency).map(item => ({
-        label: item.name,
-        value: item.value,
-        formatted: formatAmount(item.value, groupCurrency),
-        kind: "profile"
-      }));
-      if (groupCurrency === currency) {
-        rows.push({ label: copy.you, value: personal, formatted: formatNetWorth(personal, currency), kind: "you" });
-      }
-      rows.sort((a,b)=>b.value-a.value);
-      const currencyName = groupCurrency === "INR" ? "INR · ₹ crore" : "USD · $ billion";
-      wrapper.append(createChartPanel(
-        copy.wealthChart + " · " + currencyName,
-        copy.wealthChartNote,
-        rows,
-        copy.wealthChart + " · " + currencyName
-      ));
-    });
-
-    const sameCurrency = comparisons.filter(item => item.sameCurrency && item.ratio !== null);
-    if (sameCurrency.length) {
-      const rows = sameCurrency.map(item => ({
-        label: item.name,
-        value: item.ratio,
-        formatted: item.ratio.toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 2 }) + "×",
-        kind: "profile"
-      })).sort((a,b)=>b.value-a.value);
-      wrapper.append(createChartPanel(copy.ratioChart, copy.ratioChartNote, rows, copy.ratioChart));
-    } else {
-      const note = document.createElement("p");
-      note.className = "report-disclaimer";
-      note.textContent = locale === "hi"
-        ? "चुने गए प्रोफ़ाइल में आपकी मुद्रा में कोई तुलनीय व्यक्तिगत अनुमान उपलब्ध नहीं है; इसलिए अनुपात चार्ट नहीं बनाया गया।"
-        : "No selected profile has a comparable individual estimate in your chosen currency, so a direct ratio chart is not shown.";
-      wrapper.append(note);
-    }
-    wrapper.append(createProjectionChart(comparisons));
-    return wrapper;
+    const projection=createProjectionChart(comparisons);if(projection)panels.push(projection);
+    if(!panels.length)return null;
+    const wrapper=document.createElement("div");wrapper.className="compare-charts";wrapper.append(...panels);return wrapper;
   }
 
   function buildReport(event) {
@@ -982,7 +926,7 @@ import {
       return;
     }
 
-    const comparisons = selected.map(profile => {
+    const allComparisons = selected.map(profile => {
       const metrics = comparisonMetrics(profile, personal, currency, selectedScope);
       const worth = metrics.worth;
       const rank = metrics.rank;
@@ -997,8 +941,7 @@ import {
       const primaryReference = references[0] || null;
       const formatted = worth
         ? formatNetWorth(worth.value,worth.currency)
-        : (primaryReference ? primaryReference.amountText :
-          (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished));
+        : (primaryReference ? primaryReference.amountText : null);
       const timeline = worth && worth.currency === currency
         ? financialTimeline({
             target:worth.value,
@@ -1018,17 +961,11 @@ import {
         : null;
       const finance = timeline && projection ? { ...timeline, projection } : null;
       const gapText = metrics.difference === null
-        ? (worth ? copy.differentCurrency : copy.notAvailable)
+        ? null
         : (metrics.difference >= 0 ? "+" : "−") + formatNetWorth(Math.abs(metrics.difference),currency);
       const ratioText = metrics.ratio === null
-        ? (worth ? copy.differentCurrency : copy.notAvailable)
+        ? null
         : metrics.ratio.toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", { maximumFractionDigits: 2 }) + "×";
-      const savingsRateText = finance && finance.savingsRatePercent !== null
-        ? localeNumber(finance.savingsRatePercent,1)+"%"
-        : copy.notAvailable;
-      const financeUnavailable = worth
-        ? copy.differentCurrency
-        : (profile.compare_eligible === false || profile.profile_type === "family_wealth_group" ? copy.notIndividual : copy.notPublished);
       const individualReference = references.find(reference => reference.individual);
       const sameCurrencyReference = individualReference && individualReference.currency === currency
         ? individualReference
@@ -1041,11 +978,6 @@ import {
             monthlySavings
           })
         : null;
-      const referenceUnavailable = !references.length
-        ? copy.noReference
-        : (individualReference && !sameCurrencyReference
-          ? copy.referenceCurrencyMismatch
-          : copy.referenceNotIndividual);
       return {
         slug: profile.slug,
         name,
@@ -1068,31 +1000,34 @@ import {
         gapText,
         ratioText,
         rank: rank ? rank.value : null,
-        rankScope: rank ? rank.label : copy.unranked,
-        date: profile.as_of_date || copy.notDisclosed,
-        wealthScope: profile.wealth_scope || copy.notDisclosed,
+        rankScope: rank ? rank.label : null,
+        date: profile.as_of_date || null,
+        wealthScope: profile.wealth_scope || null,
         industry: profile.industry || copy.notDisclosed,
         companies: Array.isArray(profile.companies)
           ? profile.companies.filter(company => typeof company === "string" && company.trim()).slice(0, 3)
           : [],
         finance,
-        financeUnavailable,
         references,
         referenceFinance,
         referenceCurrency: sameCurrencyReference ? sameCurrencyReference.currency : null,
-        referenceUnavailable,
         sources: (Array.isArray(profile.sources) ? profile.sources : [])
           .map(source => ({ title: source.title || source.publisher || "Source", url: safeHttpsUrl(source.url) }))
           .filter(source => source.url)
           .slice(0, 4)
       };
     });
+    const comparisons = allComparisons.filter(item => item.value !== null || item.references.length > 0);
+    const omittedProfiles = allComparisons.length - comparisons.length;
+    if (!comparisons.length) {
+      status.textContent = copy.noComparableProfiles;
+      return;
+    }
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
     const savingsRate = monthlySalary !== null && monthlySalary > 0 && monthlySavings !== null
       ? monthlySavings/monthlySalary*100
       : null;
-    const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
     const personalTimeline = financialTimeline({
       target:personal,
       current:0,
@@ -1101,30 +1036,24 @@ import {
     });
     const personalSalaryTime = personalTimeline && personalTimeline.grossMonthsFromZero !== null
       ? formatDuration(personalTimeline.grossMonthsFromZero)
-      : copy.notAvailable;
+      : null;
     const personalSavingsTime = personalTimeline && personalTimeline.savingsMonthsForGap !== null
       ? formatDuration(personalTimeline.savingsMonthsForGap)
-      : copy.notAvailable;
+      : null;
     const incomeRateTable = createIncomeRateTable(salaryAmount,currency);
     const financeTable = createFinanceTable(
       comparisons,personal,currency,salaryAmount,savingsAmount,
-      annualReturnPercent,annualInflationPercent,savingsRateFormatted,
+      annualReturnPercent,annualInflationPercent,savingsRate,
       personalSalaryTime,personalSavingsTime
     );
-    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted,annualReturnPercent,annualInflationPercent);
+    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
       ownFormatted: formatNetWorth(personal,currency),
-      salaryFormatted:salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency),
-      savingsFormatted:savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency),
-      savingsRateFormatted,
       annualReturnPercent,
       annualInflationPercent,
       comparisons,
-      inputTableHtml: inputTable.outerHTML,
-      earningsRateTableHtml: incomeRateTable.outerHTML,
-      chartsHtml: chartContainer.outerHTML,
-      financeTableHtml: financeTable.outerHTML
+      omittedProfiles
     };
 
     output.replaceChildren();
@@ -1141,9 +1070,10 @@ import {
     inputsHeading.textContent=copy.inputs;
     output.append(inputsHeading,inputTable);
 
-    const incomeRateHeading=document.createElement("h2");
-    incomeRateHeading.textContent=copy.incomeRateTitle;
-    output.append(incomeRateHeading,incomeRateTable);
+    if(incomeRateTable){
+      const incomeRateHeading=document.createElement("h2");incomeRateHeading.textContent=copy.incomeRateTitle;
+      output.append(incomeRateHeading,incomeRateTable);
+    }
 
     const profilesHeading=document.createElement("h2");
     profilesHeading.textContent=copy.profileResults;
@@ -1160,7 +1090,7 @@ import {
       if (item.image && safeHttpsUrl(item.image.url)) {
         const portrait = document.createElement("img");
         portrait.className = "compare-result-person-photo";
-        portrait.src = item.image.cardUrl || item.image.thumbnailUrl || item.image.url;
+        portrait.src=item.image.thumbnailUrl||item.image.url;
         portrait.alt = item.image.alt || item.name + " portrait";
         portrait.loading = "lazy";
         portrait.decoding = "async";
@@ -1182,163 +1112,121 @@ import {
       identityText.className = "compare-result-identity";
       const nameLine = document.createElement("div");
       nameLine.className = "compare-result-name-line";
-      const rank = document.createElement("span");
-      rank.className = "compare-result-rank";
-      rank.textContent = item.rank === null ? "—" : "#" + item.rank;
-      const name = document.createElement("h3");
-      name.textContent = item.name;
-      nameLine.append(rank,name);
+      if(item.rank!==null){
+        const rank=document.createElement("span");rank.className="compare-result-rank";
+        rank.textContent="#"+item.rank;nameLine.append(rank);
+      }
+      const name=document.createElement("h3");name.textContent=item.name;nameLine.append(name);
 
-      const company = document.createElement("p");
-      company.className = "compare-result-company";
-      company.textContent = item.companies.length ? item.companies.join(", ") : item.industry;
-
-      const worth = document.createElement("strong");
-      worth.className = "compare-result-worth";
-      worth.textContent = item.formatted;
-
-      const referenceTag=document.createElement("small");
-      referenceTag.className="compare-result-reference-tag";
-      referenceTag.textContent=item.finance?item.wealthScope:(item.references.length?copy.referenceEstimateTitle:copy.notPublished);
-
-      const detail = document.createElement("small");
-      detail.textContent = item.rankScope + " · " + copy.date + ": " + item.date;
-      identityText.append(nameLine,company,worth,referenceTag,detail);
+      identityText.append(nameLine);
+      const companyText=item.companies.length?item.companies.join(", "):item.industry;
+      if(companyText){const company=document.createElement("p");company.className="compare-result-company";company.textContent=companyText;identityText.append(company);}
+      const worth=document.createElement("strong");worth.className="compare-result-worth";worth.textContent=item.formatted;identityText.append(worth);
+      if(!item.finance&&item.references.length){const referenceTag=document.createElement("small");referenceTag.className="compare-result-reference-tag";referenceTag.textContent=copy.referenceEstimateTitle;identityText.append(referenceTag);}
+      else if(item.wealthScope){const scopeTag=document.createElement("small");scopeTag.className="compare-result-reference-tag";scopeTag.textContent=item.wealthScope;identityText.append(scopeTag);}
+      const detailParts=[];
+      if(item.rankScope&&item.rank!==null)detailParts.push(item.rankScope+" #"+item.rank);
+      if(item.date)detailParts.push(copy.date+": "+item.date);
+      if(detailParts.length){const detail=document.createElement("small");detail.textContent=detailParts.join(" · ");identityText.append(detail);}
       identity.append(identityText);
 
-      const metrics = document.createElement("div");
-      metrics.className = "compare-result-metrics";
-      [[copy.difference,item.gapText],[copy.ratio,item.ratioText]].forEach(([label,value])=>{
-        const metric = document.createElement("div");
-        metric.className = "compare-result-metric";
-        const title = document.createElement("small");
-        title.textContent = label;
-        const content = document.createElement("strong");
-        content.textContent = value;
-        metric.append(title,content);
-        metrics.append(metric);
-      });
-
-      const financeSummary=document.createElement("div");
-      financeSummary.className="compare-result-finance";
-      if(item.finance){
-        [
-          [copy.progress,localeNumber(item.finance.progressPercent,1)+"%"],
-          [copy.grossTime,item.finance.grossMonthsFromZero===null?copy.notAvailable:formatDuration(item.finance.grossMonthsFromZero)],
-          [copy.grossGapTime,item.finance.grossMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.grossMonthsForGap)],
-          [copy.savingsTime,item.finance.savingsMonthsForGap===null?copy.notAvailable:formatDuration(item.finance.savingsMonthsForGap)],
-          [copy.savingsRate,item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%"],
-          [copy.projectedTimeToTarget,item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)]
-        ].forEach(([label,value])=>{
-          const metric=document.createElement("p");
-          const title=document.createElement("span");
-          title.textContent=label;
-          const content=document.createElement("strong");
-          content.textContent=value;
-          metric.append(title,content);
-          financeSummary.append(metric);
+      const metricItems=[];
+      if(item.gapText)metricItems.push([copy.difference,item.gapText]);
+      if(item.ratioText)metricItems.push([copy.ratio,item.ratioText]);
+      let metrics=null;
+      if(metricItems.length){
+        metrics=document.createElement("div");metrics.className="compare-result-metrics";
+        metricItems.forEach(([label,value])=>{
+          const metric=document.createElement("div");metric.className="compare-result-metric";
+          const title=document.createElement("small");title.textContent=label;
+          const content=document.createElement("strong");content.textContent=value;
+          metric.append(title,content);metrics.append(metric);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.className="compare-result-unavailable";
-        unavailable.textContent=item.financeUnavailable;
-        financeSummary.append(unavailable);
       }
 
-      const scope = document.createElement("p");
-      scope.className = "compare-result-scope";
-      scope.textContent = item.wealthScope;
+      let financeSummary=null;
+      if(item.finance){
+        const availableMetrics=[
+          [copy.progress,Number.isFinite(item.finance.progressPercent)?localeNumber(item.finance.progressPercent,1)+"%":null],
+          [copy.grossTime,item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):null],
+          [copy.grossGapTime,item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):null],
+          [copy.savingsTime,item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):null],
+          [copy.savingsRate,item.finance.savingsRatePercent!==null?localeNumber(item.finance.savingsRatePercent,1)+"%":null],
+          [copy.projectedTimeToTarget,item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)]
+        ].filter(([,value])=>value!==null&&value!==undefined&&value!=="");
+        if(availableMetrics.length){
+          financeSummary=document.createElement("div");financeSummary.className="compare-result-finance";
+          availableMetrics.forEach(([label,value])=>{
+            const metric=document.createElement("p"),title=document.createElement("span"),content=document.createElement("strong");
+            title.textContent=label;content.textContent=value;metric.append(title,content);financeSummary.append(metric);
+          });
+        }
+      }
 
-      const sourceList = document.createElement("p");
-      sourceList.className = "compare-result-sources";
-      sourceList.append(document.createTextNode(locale === "hi" ? "स्रोत: " : "Sources: "));
-      if (!item.sources.length) sourceList.append(document.createTextNode(copy.notDisclosed));
-      item.sources.forEach((source, index) => {
-        if (index) sourceList.append(document.createTextNode(" · "));
-        const link = document.createElement("a");
-        link.href = source.url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer nofollow";
-        link.textContent = source.title;
-        sourceList.append(link);
-      });
-
-      const referencesBox=document.createElement("div");
-      referencesBox.className="compare-result-reference";
-      const referencesTitle=document.createElement("strong");
-      referencesTitle.textContent=copy.referenceEstimateTitle;
-      referencesBox.append(referencesTitle);
+      let scope=null;
+      if(item.wealthScope){scope=document.createElement("p");scope.className="compare-result-scope";scope.textContent=item.wealthScope;}
+      let sourceList=null;
+      if(item.sources.length){
+        sourceList=document.createElement("p");sourceList.className="compare-result-sources";
+        sourceList.append(document.createTextNode(locale==="hi"?"स्रोत: ":"Sources: "));
+        item.sources.forEach((source,index)=>{
+          if(index)sourceList.append(document.createTextNode(" · "));
+          const link=document.createElement("a");link.href=source.url;link.target="_blank";
+          link.rel="noopener noreferrer nofollow";link.textContent=source.title;sourceList.append(link);
+        });
+      }
+      let referencesBox=null;
       if(item.references.length){
+        referencesBox=document.createElement("div");referencesBox.className="compare-result-reference";
+        const referencesTitle=document.createElement("strong");referencesTitle.textContent=copy.referenceEstimateTitle;referencesBox.append(referencesTitle);
         item.references.forEach(reference=>{
           const paragraph=document.createElement("p");
-          const amount=document.createElement("b");
-          amount.textContent=reference.amountText;
+          const amount=document.createElement("b");amount.textContent=reference.amountText;
           const label=document.createTextNode(" · "+referenceStatus(reference)+" · "+reference.detailsText);
           paragraph.append(amount,label);
-          const details=document.createElement("small");
-          details.textContent=reference.scope+(reference.note?" · "+reference.note:"");
+          const details=document.createElement("small");details.textContent=reference.scope+(reference.note?" · "+reference.note:"");
           paragraph.append(document.createTextNode(" "),details);
           if(reference.sourceUrl){
-            const link=document.createElement("a");
-            link.href=reference.sourceUrl;
-            link.target="_blank";
-            link.rel="noopener noreferrer nofollow";
-            link.textContent=" · "+reference.publisher;
-            paragraph.append(link);
+            const link=document.createElement("a");link.href=reference.sourceUrl;link.target="_blank";
+            link.rel="noopener noreferrer nofollow";link.textContent=" · "+reference.publisher;paragraph.append(link);
           }
-          (reference.relatedSources || []).forEach(source=>{
-            const link=document.createElement("a");
-            link.href=source.url;
-            link.target="_blank";
-            link.rel="noopener noreferrer nofollow";
-            link.textContent=" · "+source.title;
-            paragraph.append(link);
+          (reference.relatedSources||[]).forEach(source=>{
+            const link=document.createElement("a");link.href=source.url;link.target="_blank";
+            link.rel="noopener noreferrer nofollow";link.textContent=" · "+source.title;paragraph.append(link);
           });
           referencesBox.append(paragraph);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.textContent=copy.noReference;
-        referencesBox.append(unavailable);
       }
-      const referenceSummary=document.createElement("div");
-      referenceSummary.className="compare-result-reference-finance";
+      let referenceSummary=null;
       if(item.referenceFinance){
+        referenceSummary=document.createElement("div");referenceSummary.className="compare-result-reference-finance";
         [
           [copy.referenceProgress,localeNumber(item.referenceFinance.progressPercent,1)+"%"],
           [copy.referenceGap,formatNetWorth(item.referenceFinance.gap,item.referenceCurrency)],
-          [copy.referenceSalaryTime,formatDuration(item.referenceFinance.grossMonthsFromZero)],
-          [copy.referenceSavingsTime,formatDuration(item.referenceFinance.savingsMonthsForGap)]
-        ].forEach(([label,value])=>{
-          const metric=document.createElement("p");
-          const title=document.createElement("span");
-          title.textContent=label;
-          const content=document.createElement("strong");
-          content.textContent=value;
-          metric.append(title,content);
-          referenceSummary.append(metric);
+          [copy.referenceSalaryTime,item.referenceFinance.grossMonthsFromZero!==null?formatDuration(item.referenceFinance.grossMonthsFromZero):null],
+          [copy.referenceSavingsTime,item.referenceFinance.savingsMonthsForGap!==null?formatDuration(item.referenceFinance.savingsMonthsForGap):null]
+        ].filter(([,value])=>value!==null).forEach(([label,value])=>{
+          const metric=document.createElement("p"),title=document.createElement("span"),content=document.createElement("strong");
+          title.textContent=label;content.textContent=value;metric.append(title,content);referenceSummary.append(metric);
         });
-      } else {
-        const unavailable=document.createElement("p");
-        unavailable.className="compare-result-unavailable";
-        unavailable.textContent=item.referenceUnavailable;
-        referenceSummary.append(unavailable);
+        if(!referenceSummary.children.length)referenceSummary=null;
       }
-
-      card.append(identity,metrics,financeSummary,referencesBox,referenceSummary,scope,sourceList);
+      [identity,metrics,financeSummary,referencesBox,referenceSummary,scope,sourceList].filter(Boolean).forEach(element=>card.append(element));
       cards.append(card);
     });
     output.append(cards);
-
-    const chartHeading = document.createElement("h2");
-    chartHeading.textContent = copy.charts;
-    const projectionHeading = document.createElement("h2");
-    projectionHeading.textContent = copy.advancedProjection;
-    output.append(chartHeading, projectionHeading, chartContainer);
-
-    const tableHeading=document.createElement("h2");
-    tableHeading.textContent=copy.table;
-    output.append(tableHeading,financeTable);
+    if(omittedProfiles>0){
+      const omittedNote=document.createElement("p");omittedNote.className="report-disclaimer";
+      omittedNote.textContent=copy.omittedProfiles(omittedProfiles);output.append(omittedNote);
+    }
+    if(chartContainer){
+      const chartHeading=document.createElement("h2");chartHeading.textContent=copy.charts;
+      output.append(chartHeading,chartContainer);
+    }
+    if(financeTable){
+      const tableHeading=document.createElement("h2");tableHeading.textContent=copy.table;
+      output.append(tableHeading,financeTable);
+    }
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
@@ -1346,27 +1234,15 @@ import {
     output.append(notice);
     output.classList.remove("hidden");
     status.textContent = copy.generated;
-    downloadButton.disabled = false;
+    imageButton.disabled = false;
+    shareButton.disabled = false;
     printButton.disabled = false;
     if (typeof output.scrollIntoView === "function") {
       output.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
-  function downloadReport() {
-    if (!latestReport) return;
-    const blob = new Blob([createReportHtml(latestReport)], {
-      type: "text/html;charset=utf-8"
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "richlist-personal-report-card.html";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1200);
-  }
+  
 
   async function init() {
     status.textContent = copy.loading;
@@ -1407,7 +1283,8 @@ import {
     renderOptions();
     latestReport = null;
     output.classList.add("hidden");
-    downloadButton.disabled = true;
+    imageButton.disabled = true;
+    shareButton.disabled = true;
     printButton.disabled = true;
   }
 
@@ -1425,19 +1302,22 @@ import {
   profilesInput.addEventListener("change", () => {
     latestReport = null;
     output.classList.add("hidden");
-    downloadButton.disabled = true;
+    imageButton.disabled = true;
+    shareButton.disabled = true;
     printButton.disabled = true;
   });
   [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
     control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
       latestReport=null;
       output.classList.add("hidden");
-      downloadButton.disabled=true;
+      imageButton.disabled=true;
+      shareButton.disabled=true;
       printButton.disabled=true;
     });
   });
   form.addEventListener("submit", buildReport);
-  downloadButton.addEventListener("click", downloadReport);
+  imageButton.addEventListener("click",downloadReportImage);
+  shareButton.addEventListener("click",shareReport);
   printButton.addEventListener("click", () => {
     if (latestReport) window.print();
   });
