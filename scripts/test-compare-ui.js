@@ -64,6 +64,9 @@ assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amo
   "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
   "Profile discovery must include all currencies in All lists.");
+assert.ok(ui.includes('noMatch:"No published profiles match the selected filters."') &&
+  ui.includes('noMatch:"चुने गए फ़िल्टर से मेल खाती कोई प्रकाशित प्रोफ़ाइल नहीं मिली।"'),
+  "Empty search states must describe active filters, not imply currency-based exclusion.");
 assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
   "The report must include its charts in exported HTML and scroll into view.");
 
