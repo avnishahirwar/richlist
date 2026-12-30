@@ -7757,6 +7757,14 @@
         "evidence_url": "https://www.thesagar.in/about-sagar-group",
         "reviewed_at": "2026-12-28",
         "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://www.thesagar.in/our-team",
+        "evidence_url": "https://www.thesagar.in/our-team",
+        "reviewed_at": "2026-12-30",
+        "notes": "Sagar Group's official team page identifies Sudhir Kumar Agrawal as Founder and Chairman; this supports role and company association, not independently audited personal wealth."
       }
     ],
     "media_mentions": [
@@ -21669,6 +21677,13 @@
         "publisher": "The SAGE Group",
         "url": "https://thesage.co.in/experience-with-er-sanjeev-agrawal",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Er. Sanjeev Agrawal — Core Member",
+        "publisher": "The SAGE Group",
+        "url": "https://thesage.co.in/core-member",
+        "source_type": "official_biography",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -21721,6 +21736,14 @@
         "evidence_url": "https://thesage.co.in/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://thesage.co.in/core-member",
+        "evidence_url": "https://thesage.co.in/core-member",
+        "reviewed_at": "2026-12-30",
+        "notes": "The SAGE Group's official leadership page identifies Er. Sanjeev Agrawal as Founder Chairman and Managing Director; this supports role and institutional association, not personal wealth."
       }
     ],
     "reviewed_at": "2026-12-29",
@@ -21877,6 +21900,13 @@
         "publisher": "Pradeep Karambelkar",
         "url": "https://pradeepkarambelkar.com/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "title": "Pradeep Karambelkar — LinkedIn public profile",
+        "publisher": "LinkedIn",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "source_type": "reported_social_reference",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -21888,7 +21918,14 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported account",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "official": false
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21929,6 +21966,22 @@
         "evidence_url": "https://pradeepkarambelkar.com/index.php/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "official_website",
+        "status": "verified",
+        "url": "https://ylc.aima.in/mentors/pradeep-k.php",
+        "evidence_url": "https://ylc.aima.in/mentors/pradeep-k.php",
+        "reviewed_at": "2026-12-30",
+        "notes": "AIMA's Young Leaders Council mentor profile provides a public professional biography and education details; it is not a wealth source."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "evidence_url": "https://in.linkedin.com/in/pradeep-karambelkar-25836517",
+        "reviewed_at": "2026-12-30",
+        "notes": "A LinkedIn result matched Pradeep Karambelkar in Bhopal and his public professional/business development roles. The platform badge was not checked; status remains reported."
       }
     ],
     "reviewed_at": "2026-12-29",
