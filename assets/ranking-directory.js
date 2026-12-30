@@ -84,7 +84,7 @@
     });
     if(options.some(item=>item.value===selected))select.value=selected;
   }
-  function populateWorldFilters(records) {
+  function populateWorldFilters(records, latestMovementDate) {
     const byCountry=new Map(),byIndustry=new Map();
     rows.forEach(row=>{
       const link=row.querySelector(".person-link");
@@ -97,7 +97,7 @@
       const change=Number(snapshot.daily_change_usd_million);
       const percent=Number(snapshot.daily_change_percent);
       const directionConsistent=Number.isFinite(change)&&Number.isFinite(percent)&&change!==0&&percent!==0&&Math.sign(change)===Math.sign(percent);
-      const validSnapshot=snapshot.currency==="USD"&&/^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\/\//i.test(snapshot.source_url||"");
+      const validSnapshot=snapshot.currency==="USD"&&snapshot.as_of_date===latestMovementDate&&/^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\/\//i.test(snapshot.source_url||"");
       row.dataset.dailyChange=directionConsistent&&validSnapshot?String(change):"";
       row.dataset.dailyPercent=directionConsistent&&validSnapshot?String(percent):"";
       if(profile.country)byCountry.set(profile.country,countryLabels[profile.country]||profile.country);
@@ -115,7 +115,18 @@
       if(!profileResponse.ok)throw new Error("Profile data unavailable");
       const records=await profileResponse.json();
       const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
-      populateWorldFilters(records);
+      const latestMovementDate = records.reduce((latest, profile) => {
+        const snapshot = profile?.global_realtime_snapshot || {};
+        const change = Number(snapshot.daily_change_usd_million);
+        const percent = Number(snapshot.daily_change_percent);
+        const eligible = snapshot.currency === "USD" &&
+          /^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date || "") &&
+          /^https:\/\//i.test(snapshot.source_url || "") &&
+          Number.isFinite(change) && Number.isFinite(percent) &&
+          change !== 0 && percent !== 0 && Math.sign(change) === Math.sign(percent);
+        return eligible && (!latest || snapshot.as_of_date > latest) ? snapshot.as_of_date : latest;
+      }, null);
+      populateWorldFilters(records, latestMovementDate);
       let forbesBySlug=new Map();
       if(forbesResponse && forbesResponse.ok) {
         const snapshot=await forbesResponse.json();
