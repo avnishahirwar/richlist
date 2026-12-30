@@ -10638,9 +10638,14 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1123799/000119312526281741/d118550dex992.htm",
       "accessed_date": "2026-12-30"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 81,
+    "reported_age_as_of": "2026-12-26",
+    "reported_age_source": {
+      "title": "Azim Premji — Forbes Personal Stats",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/azim-premji/?list=billionaires",
+      "accessed_date": "2026-12-28"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -16097,9 +16102,15 @@
       "url": "https://find-and-update.company-information.service.gov.uk/company/06614238/filing-history/MjAwNjc5MTMxOGFkaXF6a2N4/document",
       "accessed_date": "2026-12-30"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 69,
+    "reported_age_as_of": "2026-12-27",
+    "reported_age_source": {
+      "title": "Aliko Dangote — Forbes Personal Stats",
+      "publisher": "Forbes",
+      "url": "https://tollbit.forbes.com/profile/aliko-dangote/?list=rtb/",
+      "published_date": "2026-12-27",
+      "accessed_date": "2026-12-28"
+    },
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "USD 53.6 billion",
     "global_net_worth_currency": "USD",
