@@ -66,6 +66,18 @@ assert.equal(
   immutableCacheControl,
   "Versioned JavaScript assets should receive a one-year immutable cache lifetime."
 );
+
+const versionedShellCss = applyStaticAssetCachePolicy(
+  new Response("css", { headers: { "content-type": "text/css" } }),
+  "/assets/site-shell.css",
+  "GET",
+  "?v=" + STATIC_ASSET_CACHE_VERSION
+);
+assert.equal(
+  versionedShellCss.headers.get("cache-control"),
+  immutableCacheControl,
+  "Versioned shared-shell styles should receive a one-year immutable cache lifetime."
+);
 const versionedCss = applyStaticAssetCachePolicy(
   new Response("css", { headers: { "content-type": "text/css" } }),
   "/styles.css",
@@ -87,6 +99,12 @@ assert.equal(
   versionStaticAssetUrl("/assets/directory-tools.js?mode=compact", "https://richlist.pages.dev/"),
   "/assets/directory-tools.js?mode=compact&v=" + STATIC_ASSET_CACHE_VERSION,
   "Static script URLs should retain existing parameters and receive the current version."
+);
+
+assert.equal(
+  versionStaticAssetUrl("/assets/site-shell.css", "https://richlist.pages.dev/"),
+  "/assets/site-shell.css?v=" + STATIC_ASSET_CACHE_VERSION,
+  "Shared-shell styles should receive the current static asset version."
 );
 assert.equal(
   versionStaticAssetUrl("https://cdn.example.com/app.js", "https://richlist.pages.dev/"),
