@@ -431,7 +431,7 @@ for (const [slug, expectedValue] of Object.entries(hurunEstimates)) {
   assert.equal(estimate.estimate_usd_billion, expectedValue, "Hurun estimate must match the source: " + slug);
   assert.equal(estimate.valuation_date, "2026-01-15", "Hurun valuation date must be explicit: " + slug);
   assert.equal(estimate.published_date, "2026-03-05", "Hurun publication date must be explicit: " + slug);
-  assert.ok(/^https:\\/\\//.test(estimate.source_url), "Hurun estimate must have an HTTPS source: " + slug);
+  assert.ok(estimate.source_url.startsWith("https://"), "Hurun estimate must have an HTTPS source: " + slug);
   assert.ok((profile.sources || []).some(source =>
     source.publisher === "Hurun Research Institute" &&
     source.source_type === "third_party_wealth_estimate" &&
