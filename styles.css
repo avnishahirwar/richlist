@@ -983,3 +983,24 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .market-rank-entry[data-rank-value=""] .market-rank-value{color:#808c9b}
 .market-rank-entry[data-rank-key="bhopal"] .market-rank-value{color:var(--gold2)}
 @media(max-width:760px){.home-rank-scope-filter{gap:6px}.home-rank-scope-filter-label{width:100%;margin:0 0 2px}.home-rank-scope-filter button{flex:1 1 72px;padding-inline:9px}.market-table-home{min-width:820px}.market-rank-stack-cell{width:175px;min-width:175px}}
+
+/* Rich-person comparison profile picker and on-page chart report. */
+#comparison-profiles{min-height:260px;max-height:390px;font-size:12px;line-height:1.55}
+#comparison-profiles option{padding:5px 7px}
+#comparison-profiles-count{margin:-10px 0 12px;font-size:11px;line-height:1.5}
+.compare-result{scroll-margin-top:100px;margin-top:28px}
+.compare-result>h2{margin:16px 0 8px;font:clamp(24px,3vw,34px)/1.2 var(--serif);color:var(--gold2)}
+.compare-charts{display:grid;gap:16px;margin:18px 0 28px}
+.compare-chart-panel{min-width:0;padding:18px;border:1px solid rgba(217,182,110,.22);border-radius:13px;background:linear-gradient(145deg,#141e2c,#0d141f)}
+.compare-chart-panel h3{margin:0 0 7px;color:#f1dfb6;font:20px/1.25 var(--serif)}
+.compare-chart-panel>p{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.6}
+.chart-scroll{width:100%;overflow-x:auto}
+.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px;max-width:100%}
+.compare-chart-label{fill:#cbd3df;font-size:13px}
+.compare-chart-value{fill:#e8dfcb;font-size:12px;font-weight:700}
+.compare-chart-axis{stroke:rgba(217,182,110,.45);stroke-width:1}
+.compare-chart-bar{fill:#c49a4c}
+.compare-chart-bar.is-you{fill:#76ae91}
+.compare-result-card{min-width:0}
+@media(max-width:640px){#comparison-profiles{min-height:300px}.compare-chart-panel{padding:13px}.compare-chart-svg{min-width:520px}}
+@media print{.compare-chart-panel{background:#fff!important;border-color:#bbb!important;break-inside:avoid}.compare-chart-label,.compare-chart-value{fill:#17202b!important}.compare-chart-bar{fill:#b58b42!important}.compare-chart-bar.is-you{fill:#5b9273!important}}
