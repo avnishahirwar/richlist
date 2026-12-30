@@ -75,7 +75,7 @@ function annuityFactor(months, monthlyRate) {
 export function advancedProjection({
   target,
   current,
-  monthlySavings,
+  monthlySavings = null,
   annualReturnPercent = 0,
   annualInflationPercent = 0
 }) {
