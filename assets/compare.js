@@ -62,6 +62,9 @@ import {
     unranked:"रैंक उपलब्ध नहीं",
     differentCurrency:"मुद्रा अलग है — सीधी तुलना नहीं की गई",
     notAvailable:"उपलब्ध नहीं",
+    notEntered:"दर्ज नहीं किया",
+    particular:"विवरण",
+    inputs:"आपकी जानकारी",
     count:(shown,total)=>shown+" / "+total+" प्रकाशित प्रोफ़ाइल दिखाई जा रही हैं। सभी सूची में बिना रैंक वाले प्रोफ़ाइल भी शामिल हैं।",
     charts:"तुलना चार्ट",
     wealthChart:"व्यक्तिगत संपत्ति अनुमान",
@@ -135,6 +138,9 @@ import {
     unranked:"No published rank",
     differentCurrency:"Different currency — no direct arithmetic comparison",
     notAvailable:"Not available",
+    notEntered:"Not entered",
+    particular:"Particulars",
+    inputs:"Your details",
     count:(shown,total)=>shown+" of "+total+" published profiles shown. All lists also includes unranked profiles.",
     charts:"Comparison charts",
     wealthChart:"Individually attributable wealth estimates",
@@ -335,9 +341,9 @@ import {
       '.compare-chart-svg{display:block;width:100%;height:auto;min-width:560px}.compare-chart-label{fill:#263343;font-size:13px}' +
       '.compare-chart-value{fill:#263343;font-size:12px;font-weight:700}.compare-chart-axis{stroke:#aeb8c4;stroke-width:1}' +
       '.compare-chart-bar{fill:#b58b42}.compare-chart-bar.is-you{fill:#5b9273}.chart-scroll{overflow-x:auto}' +
-      '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:1100px;border-collapse:collapse;font-size:11px}' +
-      '.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
-      '.finance-table th{background:#edf0f4}.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
+      '.finance-table-wrap{overflow-x:auto;margin:20px 0}.finance-table{width:100%;min-width:760px;border-collapse:collapse;font-size:11px}' +
+      '.finance-input-table{min-width:440px;max-width:680px}.finance-table th,.finance-table td{border:1px solid #d7dee7;padding:8px;text-align:left;vertical-align:top;white-space:nowrap}' +
+      '.finance-table thead th{background:#edf0f4}.finance-table tbody th{background:#f7f8fa;font-weight:700;white-space:normal;min-width:210px}.compare-pie-panel{display:flex;align-items:center;gap:16px;border:1px solid #d7dee7;border-radius:10px;padding:16px;margin:14px 0;break-inside:avoid}' +
       '.compare-pie-svg{width:180px;height:180px}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8092a5}.compare-pie-center{fill:#17202b;font-size:13px;text-anchor:middle}' +
       '.compare-pie-legend{display:grid;gap:8px;font-size:12px}.compare-pie-dot{display:inline-block;width:10px;height:10px;border-radius:50%}.compare-pie-dot.current{background:#b58b42}.compare-pie-dot.gap{background:#8092a5}' +
       '.compare-money-stat{display:inline-block;border:1px solid #d7dee7;border-radius:8px;padding:12px;margin:5px;min-width:180px}.compare-money-stat strong{display:block}' +
@@ -345,10 +351,8 @@ import {
       '</head><body><section class="hero"><div class="meta">RICHLIST · ' + escapeHtml(copy.created) +
       ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
       escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
-      escapeHtml(copy.salary) + ': ' + escapeHtml(report.salaryFormatted) + ' · ' +
-      escapeHtml(copy.savings) + ': ' + escapeHtml(report.savingsFormatted) + ' · ' +
-      escapeHtml(copy.savingsRate) + ': ' + escapeHtml(report.savingsRateFormatted) +
-      '</p><p>' + escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.charts) + '</h2>' +
+      escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
+      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.charts) + '</h2>' +
       (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
       (report.financeTableHtml || "") + cards + '<p>' + escapeHtml(copy.assumptions) + '</p><footer>' +
       escapeHtml(copy.disclaimer) + '</footer></body></html>';
@@ -491,16 +495,49 @@ import {
     return panel;
   }
 
+  function createInputTable(ownWorth, currency, salaryAmount, savingsAmount, savingsRateFormatted) {
+    const wrapper=document.createElement("div");
+    wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");
+    table.className="finance-table finance-input-table";
+    const thead=document.createElement("thead");
+    const header=document.createElement("tr");
+    [copy.particular,copy.you].forEach(label=>{
+      const th=document.createElement("th");
+      th.scope="col";
+      th.textContent=label;
+      header.append(th);
+    });
+    thead.append(header);
+    const tbody=document.createElement("tbody");
+    const rows=[
+      [copy.yourWorth,formatNetWorth(ownWorth,currency)],
+      [copy.salary,salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency)],
+      [copy.savings,savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency)],
+      [copy.savingsRate,savingsRateFormatted]
+    ];
+    rows.forEach(([label,value])=>{
+      const row=document.createElement("tr");
+      const heading=document.createElement("th");
+      heading.scope="row";
+      heading.textContent=label;
+      const cell=document.createElement("td");
+      cell.textContent=String(value);
+      row.append(heading,cell);
+      tbody.append(row);
+    });
+    table.append(thead,tbody);
+    wrapper.append(table);
+    return wrapper;
+  }
+
   function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount) {
     const wrapper=document.createElement("div");
     wrapper.className="finance-table-wrap";
     const table=document.createElement("table");
     table.className="finance-table";
-    const headers=[
-      copy.profile,copy.targetWorth,copy.yourWorth,copy.gap,copy.percentReached,
-      copy.salary,copy.savings,copy.savingsRate,
-      copy.earnFull,copy.earnGap,copy.saveEta,copy.saveOneYear,copy.saveFiveYears,copy.saveTenYears
-    ];
+    table.setAttribute("aria-label",copy.table);
+    const headers=[copy.particular,...comparisons.map(item=>item.name)];
     const thead=document.createElement("thead");
     const headRow=document.createElement("tr");
     headers.forEach(label=>{
@@ -511,29 +548,33 @@ import {
     });
     thead.append(headRow);
     const tbody=document.createElement("tbody");
-    comparisons.forEach(item=>{
+    const salaryValue=salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency);
+    const savingsValue=savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency);
+    const rows=[
+      {label:copy.targetWorth,values:comparisons.map(item=>item.formatted)},
+      {label:copy.yourWorth,values:comparisons.map(()=>formatNetWorth(ownWorth,currency))},
+      {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):copy.notAvailable)},
+      {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":copy.notAvailable)},
+      {label:copy.salary,values:comparisons.map(()=>salaryValue)},
+      {label:copy.savings,values:comparisons.map(()=>savingsValue)},
+      {label:copy.savingsRate,values:comparisons.map(item=>item.finance&&item.finance.savingsRatePercent!==null?localeNumber(item.finance.savingsRatePercent,1)+"%":copy.notAvailable)},
+      {label:copy.earnFull,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):copy.notAvailable)},
+      {label:copy.earnGap,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):copy.notAvailable)},
+      {label:copy.saveEta,values:comparisons.map(item=>item.finance&&item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):copy.notAvailable)},
+      {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):copy.notAvailable)},
+      {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):copy.notAvailable)},
+      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable)}
+    ];
+    rows.forEach(entry=>{
       const row=document.createElement("tr");
-      const finance=item.finance;
-      const cells=[
-        item.name,
-        item.formatted,
-        formatNetWorth(ownWorth,currency),
-        finance?formatNetWorth(finance.gap,currency):copy.notAvailable,
-        finance?localeNumber(finance.progressPercent,1)+"%":copy.notAvailable,
-        formatMonthlyFlow(salaryAmount,currency),
-        formatMonthlyFlow(savingsAmount,currency),
-        finance && finance.savingsRatePercent!==null ? localeNumber(finance.savingsRatePercent,1)+"%" : copy.notAvailable,
-        finance?formatDuration(finance.grossMonthsFromZero):copy.notAvailable,
-        finance?formatDuration(finance.grossMonthsForGap):copy.notAvailable,
-        finance?formatDuration(finance.savingsMonthsForGap):copy.notAvailable,
-        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.oneYear,currency),currency):copy.notAvailable,
-        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.fiveYears,currency),currency):copy.notAvailable,
-        finance?formatMonthlyFlow(baseToMonthlyFlow(finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable
-      ];
-      cells.forEach(value=>{
-        const td=document.createElement("td");
-        td.textContent=String(value);
-        row.append(td);
+      const heading=document.createElement("th");
+      heading.scope="row";
+      heading.textContent=entry.label;
+      row.append(heading);
+      entry.values.forEach(value=>{
+        const cell=document.createElement("td");
+        cell.textContent=String(value);
+        row.append(cell);
       });
       tbody.append(row);
     });
@@ -612,20 +653,25 @@ import {
   function buildReport(event) {
     event.preventDefault();
     const personalAmount = numberValue(amountInput.value);
-    const salaryAmount = numberValue(salaryInput.value);
-    const savingsAmount = numberValue(savingsInput.value);
+    const salaryRaw = salaryInput.value.trim();
+    const savingsRaw = savingsInput.value.trim();
+    const salaryAmount = salaryRaw === "" ? null : numberValue(salaryRaw);
+    const savingsAmount = savingsRaw === "" ? null : numberValue(savingsRaw);
     const currency = currencyInput.value;
     const personal = userNetWorthToBase(personalAmount,currency,unitInput.value);
-    const monthlySalary = monthlyFlowToBase(salaryAmount,currency);
-    const monthlySavings = monthlyFlowToBase(savingsAmount,currency);
+    const monthlySalary = salaryAmount === null ? null : monthlyFlowToBase(salaryAmount,currency);
+    const monthlySavings = savingsAmount === null ? null : monthlyFlowToBase(savingsAmount,currency);
     if (personal === null || personal <= 0) {
       status.textContent = copy.enterWorth;
       return;
     }
-    if (salaryAmount === null || savingsAmount === null || monthlySalary === null || monthlySavings === null) {
+    if (
+      (salaryRaw !== "" && (salaryAmount === null || monthlySalary === null)) ||
+      (savingsRaw !== "" && (savingsAmount === null || monthlySavings === null))
+    ) {
       status.textContent = locale==="hi"
-        ? "मासिक सैलरी और बचत में शून्य या उससे अधिक वैध राशि दर्ज करें।"
-        : "Enter valid non-negative monthly salary and savings amounts.";
+        ? "मासिक सैलरी और बचत में शून्य या उससे अधिक राशि दर्ज करें, या खाली छोड़ें।"
+        : "Enter non-negative monthly salary and savings amounts, or leave either field blank.";
       return;
     }
 
@@ -706,15 +752,19 @@ import {
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
     const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount);
-    const savingsRate = monthlySalary > 0 ? monthlySavings/monthlySalary*100 : null;
+    const savingsRate = monthlySalary !== null && monthlySalary > 0 && monthlySavings !== null
+      ? monthlySavings/monthlySalary*100
+      : null;
     const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
+    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
       ownFormatted: formatNetWorth(personal,currency),
-      salaryFormatted:formatMonthlyFlow(salaryAmount,currency),
-      savingsFormatted:formatMonthlyFlow(savingsAmount,currency),
+      salaryFormatted:salaryAmount===null?copy.notEntered:formatMonthlyFlow(salaryAmount,currency),
+      savingsFormatted:savingsAmount===null?copy.notEntered:formatMonthlyFlow(savingsAmount,currency),
       savingsRateFormatted,
       comparisons,
+      inputTableHtml: inputTable.outerHTML,
       chartsHtml: chartContainer.outerHTML,
       financeTableHtml: financeTable.outerHTML
     };
@@ -729,23 +779,9 @@ import {
     summary.textContent = copy.ownWorth + ": " + latestReport.ownFormatted;
     output.append(summary);
 
-    const summaryGrid = document.createElement("div");
-    summaryGrid.className="compare-money-grid";
-    [
-      [copy.salary,latestReport.salaryFormatted],
-      [copy.savings,latestReport.savingsFormatted],
-      [copy.savingsRate,savingsRateFormatted]
-    ].forEach(([label,value])=>{
-      const stat=document.createElement("div");
-      stat.className="compare-money-stat";
-      const small=document.createElement("small");
-      small.textContent=label;
-      const strong=document.createElement("strong");
-      strong.textContent=value;
-      stat.append(small,strong);
-      summaryGrid.append(stat);
-    });
-    output.append(summaryGrid);
+    const inputsHeading=document.createElement("h2");
+    inputsHeading.textContent=copy.inputs;
+    output.append(inputsHeading,inputTable);
 
     const chartHeading = document.createElement("h2");
     chartHeading.textContent = copy.charts;

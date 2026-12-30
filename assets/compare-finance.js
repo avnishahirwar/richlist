@@ -30,18 +30,24 @@ export function baseToMonthlyFlow(amount, currency) {
 }
 
 export function financialTimeline({ target, current, monthlySalary, monthlySavings }) {
-  for (const value of [target, current, monthlySalary, monthlySavings]) {
-    if (!Number.isFinite(value) || value < 0) return null;
+  if (!Number.isFinite(target) || target <= 0 || !Number.isFinite(current) || current < 0) {
+    return null;
   }
-  if (target <= 0) return null;
+  for (const value of [monthlySalary, monthlySavings]) {
+    if (value !== null && (!Number.isFinite(value) || value < 0)) return null;
+  }
   const gap = Math.max(0, target - current);
+  const hasSalary = monthlySalary !== null && monthlySalary > 0;
+  const hasSavings = monthlySavings !== null && monthlySavings > 0;
   return {
     gap,
     progressPercent: current / target * 100,
-    savingsRatePercent: monthlySalary > 0 ? monthlySavings / monthlySalary * 100 : null,
-    grossMonthsFromZero: monthlySalary > 0 ? target / monthlySalary : null,
-    grossMonthsForGap: monthlySalary > 0 ? gap / monthlySalary : null,
-    savingsMonthsForGap: gap === 0 ? 0 : (monthlySavings > 0 ? gap / monthlySavings : null),
+    savingsRatePercent: hasSalary && monthlySavings !== null
+      ? monthlySavings / monthlySalary * 100
+      : null,
+    grossMonthsFromZero: hasSalary ? target / monthlySalary : null,
+    grossMonthsForGap: hasSalary ? gap / monthlySalary : null,
+    savingsMonthsForGap: gap === 0 ? 0 : (hasSavings ? gap / monthlySavings : null),
     requiredMonthlySavings: {
       oneYear: gap / 12,
       fiveYears: gap / 60,
