@@ -8,11 +8,39 @@ import {
   isIndividuallyComparable,
   comparisonMetrics
 } from "../assets/compare-core.js";
+import {
+  userNetWorthToBase,
+  monthlyFlowToBase,
+  baseToMonthlyFlow,
+  financialTimeline,
+  durationBreakdown
+} from "../assets/compare-finance.js";
 
 assert.equal(numberValue("1,234.5"), 1234.5);
 assert.equal(numberValue("0"), 0);
 assert.equal(numberValue("-1"), null);
 assert.equal(numberValue("not a number"), null);
+
+assert.equal(userNetWorthToBase(100, "INR", "lakh"), 1);
+assert.equal(userNetWorthToBase(2.5, "INR", "crore"), 2.5);
+assert.equal(userNetWorthToBase(250, "USD", "million"), 0.25);
+assert.equal(userNetWorthToBase(0.5, "USD", "billion"), 0.5);
+assert.equal(userNetWorthToBase(10, "INR", "million"), null);
+assert.equal(monthlyFlowToBase(10000000, "INR"), 1);
+assert.equal(monthlyFlowToBase(1000000000, "USD"), 1);
+assert.equal(baseToMonthlyFlow(0.01, "INR"), 100000);
+const timeline = financialTimeline({target:100,current:25,monthlySalary:5,monthlySavings:2});
+assert.equal(timeline.gap,75);
+assert.equal(timeline.progressPercent,25);
+assert.equal(timeline.savingsRatePercent,40);
+assert.equal(timeline.grossMonthsFromZero,20);
+assert.equal(timeline.grossMonthsForGap,15);
+assert.equal(timeline.savingsMonthsForGap,37.5);
+assert.equal(timeline.requiredMonthlySavings.oneYear,6.25);
+assert.equal(timeline.requiredMonthlySavings.fiveYears,1.25);
+assert.equal(timeline.requiredMonthlySavings.tenYears,0.625);
+assert.deepEqual(durationBreakdown(12),{days:366,months:12,years:1});
+assert.equal(financialTimeline({target:10,current:10,monthlySalary:0,monthlySavings:0}).savingsMonthsForGap,0);
 
 const profiles = JSON.parse(readFileSync(new URL("../data/billionaires.json", import.meta.url), "utf8"));
 const published = profiles.filter(profile => profile && profile.status === "published");
@@ -70,11 +98,35 @@ assert.ok(ui.includes('noMatch:"No published profiles match the selected filters
 assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
   "The report must include its charts in exported HTML and scroll into view.");
 
+assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.includes("savingsRatePercent"),
+  "The report must include pie charts, a comparison table and a savings-rate percentage.");
+assert.ok(ui.includes("copy.grossTime") && ui.includes("copy.grossGapTime") && ui.includes("copy.savingsTime"),
+  "The report must distinguish total salary time, salary time for the remaining gap and savings time.");
+assert.ok(ui.includes("copy.saveOneYear") && ui.includes("copy.saveFiveYears") && ui.includes("copy.saveTenYears"),
+  "The table must show required monthly savings for 1, 5 and 10 year target horizons.");
+assert.ok(ui.includes("localeNumber(duration.days,0)") && ui.includes("localeNumber(duration.months,1)") && ui.includes("localeNumber(duration.years,2)"),
+  "Durations must display days, months and years.");
+assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
+  "The comparison table and report must show monthly salary and monthly savings.");
+assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
+  "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
+assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount)") &&
+  ui.includes("report.financeTableHtml"),
+  "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
+assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
+  "The report must disclose that timelines exclude expenses, taxes and returns and do not treat gross salary as savings.");
+assert.ok(ui.includes("monthly-salary") && ui.includes("monthly-savings") && ui.includes("personal-net-worth-unit"),
+  "The comparison flow must collect salary, monthly savings and the net-worth unit.");
+assert.ok(ui.includes("report.financeTableHtml") && ui.includes("report.chartsHtml"),
+  "Both charts and the financial comparison table must be included in downloaded HTML.");
+
 for (const path of ["../compare.html", "../hi/compare.html"]) {
   const html = readFileSync(new URL(path, import.meta.url), "utf8");
   assert.ok(html.includes('id="comparison-profiles-count"'), path + " must show the published profile count.");
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
+  assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
+  assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
 }
 
 console.log("RICHLIST comparison directory and chart tests passed.");
