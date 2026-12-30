@@ -25467,6 +25467,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Official personal website — Adv. Mangal Prabhat Lodha",
+        "publisher": "Mangal Prabhat Lodha",
+        "url": "https://www.mangalprabhatlodha.com/",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Mangal Prabhat Lodha — official YouTube channel",
+        "publisher": "YouTube",
+        "url": "https://www.youtube.com/channel/UCmdJZ0a6yejzoNjVlCvDOQQ",
+        "accessed_date": "2026-12-30"
       }
     ],
     "public_reference_sources": [
@@ -25504,11 +25516,11 @@
       },
       {
         "platform": "official_website",
-        "status": "research_pending",
-        "url": null,
-        "evidence_url": null,
-        "reviewed_at": null,
-        "notes": "Not independently matched in this release; no account or identity link has been inferred."
+        "status": "verified",
+        "url": "https://www.mangalprabhatlodha.com/",
+        "evidence_url": "https://www.mangalprabhatlodha.com/",
+        "reviewed_at": "2026-12-30",
+        "notes": "The official personal website identifies Adv. Mangal Prabhat Lodha as MLA and describes his public mission and achievements. It is used as a first-party identity and official website reference."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -25545,6 +25557,16 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Mangal Prabhat Lodha at source rank #39. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "youtube",
+        "label": "YouTube — official public channel; platform badge not checked",
+        "url": "https://www.youtube.com/channel/UCmdJZ0a6yejzoNjVlCvDOQQ",
+        "official": true,
+        "platform_verified": false,
+        "evidence_url": "https://www.mangalprabhatlodha.com/"
       }
     ]
   },
