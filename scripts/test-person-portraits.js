@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { buildWorldMovers } from "../assets/world-intelligence.js";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -14,6 +15,38 @@ assert.ok(materializer.includes("[429, 500, 502, 503, 504]"),"Portrait importer 
 const withPortraits=people.filter(person=>person.image?.url);
 
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
+const worldPortrait = {
+  url: "https://richlist.pages.dev/assets/library/people/test-person/portrait.webp?v=aaaaaaaaaaaa",
+  thumbnail_url: "https://richlist.pages.dev/assets/library/people/test-person/portrait-128.webp?v=bbbbbbbbbbbb",
+  alt: "Test Person portrait",
+  credit: "Test creator",
+  license: "Creative Commons Attribution 4.0",
+  license_url: "https://creativecommons.org/licenses/by/4.0/",
+  source_url: "https://commons.wikimedia.org/wiki/File:Test.jpg",
+  storage: "first_party_static_asset"
+};
+const worldMover = buildWorldMovers([{
+  slug: "test-person", name: "Test Person", name_hi: "टेस्ट व्यक्ति", country: "India",
+  status: "published", image: worldPortrait,
+  global_realtime_snapshot: {
+    currency: "USD", as_of_date: "2026-12-30",
+    source_url: "https://example.com/wealth",
+    daily_change_usd_million: 100, daily_change_percent: 1
+  }
+}]);
+assert.equal(worldMover.gainers[0].image.url, worldPortrait.url,
+  "Global wealth mover entries must retain their verified person's approved portrait.");
+const worldPlaceholderMover = buildWorldMovers([{
+  slug: "test-unpictured", name: "Test Unpictured", status: "published",
+  global_realtime_snapshot: {
+    currency: "USD", as_of_date: "2026-12-30",
+    source_url: "https://example.com/wealth",
+    daily_change_usd_million: 50, daily_change_percent: 0.5
+  }
+}]);
+assert.equal(worldPlaceholderMover.gainers[0].image, null,
+  "Unpictured global mover entries must use the initials fallback rather than an unverified image.");
+
 function collectHtmlFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
     if (entry.name.startsWith(".") || ["node_modules","assets","functions","data"].includes(entry.name)) continue;
@@ -191,9 +224,9 @@ for(const person of withPortraits){
     person.slug+" featured homepage cards should use a verified first-party portrait derivative.");
 }
 
-const profilesBySlug=new Map(people.filter(person=>person?.image?.url).map(person=>[person.slug,person]));
+const profilesBySlug=new Map(people.filter(person=>person?.status==="published"&&person?.slug).map(person=>[person.slug,person]));
 let checkedPersonLinks=0;
-const portraitClassPattern=/<img\b[^>]*class=["'][^"']*(?:rich-person-inline-photo|directory-photo|ranking-person-portrait|country-person-photo|today-mover-photo|comparison-person-portrait|compare-result-person-photo|research-person-photo)["'][^>]*>/i;
+const portraitClassPattern=/<(?:img|span)\b[^>]*class=["'][^"']*(?:rich-person-inline-photo|directory-photo|ranking-person-portrait|country-person-photo|today-mover-photo|comparison-person-portrait|compare-result-person-photo|research-person-photo)["'][^>]*>/i;
 for(const file of collectHtmlFiles(root)){
   const html=read(path.relative(root,file));
   const anchors=[...html.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)];
@@ -206,11 +239,13 @@ for(const file of collectHtmlFiles(root)){
     if(!profile)continue;
     checkedPersonLinks++;
     const hasMarkedPortrait=portraitClassPattern.test(anchor);
+    const hasInlinePlaceholder=/<span\b[^>]*class=["'][^"']*\brich-person-inline-placeholder\b[^"']*["']/i.test(anchor);
     const hasHomeAvatar=/<span\b[^>]*class=["']market-avatar["'][^>]*>[\s\S]*?<img\b/i.test(anchor);
     const openingClasses=opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2]||"";
     const hasDedicatedRuntimeRenderer=/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(openingClasses);
-    assert.ok(hasMarkedPortrait||hasHomeAvatar||hasDedicatedRuntimeRenderer,
-      path.relative(root,file)+" links to "+profile.name+" without a portrait thumbnail.");
+    const hasIdentityVisual=hasMarkedPortrait||hasInlinePlaceholder||hasHomeAvatar||hasDedicatedRuntimeRenderer;
+    assert.ok(hasIdentityVisual,
+      path.relative(root,file)+" links to "+profile.name+" without a portrait or initials placeholder.");
   }
 }
 assert.ok(checkedPersonLinks>0,"Public HTML should include linked people with portraits.");
@@ -265,6 +300,11 @@ const profileJs=read("assets/profile.js");
 assert.ok(profileJs.includes("Portrait not yet available from a verified reusable source."),"Missing portrait must be disclosed on individual profile pages.");
 assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages must disclose portrait resizing/conversion.");
 assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
+const worldIntelligence=read("assets/world-intelligence.js");
+assert.ok(worldIntelligence.includes("wealth-mover-photo"),"Global Top 100 daily mover names must show portraits or initials.");
+assert.ok(worldIntelligence.includes("row.image && safeHttps(row.image.url)"),"Global Top 100 mover portraits must use the approved portrait record.");
+const worldCss=read("assets/world-intelligence.css");
+assert.ok(worldCss.includes(".wealth-mover-photo"),"Global Top 100 mover portraits need a styled image/fallback.");
 const homeJs=read("app.js");
 assert.ok(homeJs.includes("profile.image.thumbnail_url || profile.image.url"),
   "Homepage 48px avatars must use the dedicated portrait thumbnail.");
@@ -290,13 +330,26 @@ assert.ok(researchJs.includes("portrait.src = image.thumbnail_url || image.url")
   researchJs.includes("portrait.thumbnail_url || portrait.url"),
   "Research identities and reports must use the dedicated portrait variant.");
 const staticSync=read("scripts/sync-profile-static-content.js");
+assert.ok(staticSync.includes("rich-person-inline-placeholder"),
+  "Every unpictured static profile link must get a labelled initials placeholder.");
+assert.ok(staticSync.includes("placeholdersAdded"),
+  "Static portrait sync must report placeholder coverage.");
 assert.ok(staticSync.includes("portrait.thumbnailSrc || portrait.src"),
   "Small inline person links must use the dedicated portrait variant.");
 assert.ok(staticSync.includes("updateDirectoryCardPortraits"),
   "Static content sync must refresh featured cards to use 320px portrait images.");
 assert.ok(homeJs.includes("portraitInitials"),"Homepage must use a person-specific placeholder where no photo is licensed.");
+assert.ok(rankingJs.includes("ranking-person-placeholder"),"Ranking rows must show initials when a portrait is unavailable.");
+assert.ok(countriesJs.includes("country-person-photo-placeholder"),"Country rows must show initials when a portrait is unavailable.");
+assert.ok(todayJs.includes("today-mover-photo-placeholder"),"Today movers must show initials when a portrait is unavailable.");
+assert.ok(compareJs.includes("compare-result-person-placeholder"),"Free comparison results must show initials when a portrait is unavailable.");
+assert.ok(premiumJs.includes("comparison-person-placeholder"),"Premium comparison must show initials when a portrait is unavailable.");
+assert.ok(researchJs.includes("research-person-photo-placeholder"),"Research identities must show initials when a portrait is unavailable.");
+assert.ok(profileJs.includes("portraitInitials"),"Individual profile headers must show person-specific initials when a portrait is unavailable.");
 
 const css=read("styles.css");
+assert.ok(css.includes(".rich-person-inline-placeholder"),
+  "Shared stylesheet must style static initials fallbacks.");
 for(const token of [
  ".ranking-person-portrait",".country-person-photo",".today-mover-photo",
  ".comparison-person-portrait",".compare-result-person-photo",".research-person-photo"

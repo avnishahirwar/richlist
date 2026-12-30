@@ -261,30 +261,51 @@ function profileSlugFromHref(href) {
 
 function insertInlinePersonPortraits(html, profilesBySlug) {
   let added = 0;
+  let placeholdersAdded = 0;
   const updated = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
     const opening = anchor.match(/^<a\b[^>]*>/i)?.[0];
     if (!opening) return anchor;
     const classValue = opening.match(/\bclass=(["'])([^"']*)\1/i)?.[2] || "";
+    // These components already render a licensed portrait or a labelled initials fallback.
     if (/(?:^|\s)(?:person-link|person-link-with-portrait|market-person-link|profile-card|directory-card|social-profile-link|directory-social-link|country-person-link|today-mover-link|research-person-link)(?:\s|$)/i.test(classValue)) return anchor;
     const href = opening.match(/\bhref=(["'])(.*?)\1/i)?.[2];
     const slug = profileSlugFromHref(href);
     const profile = slug ? profilesBySlug.get(slug) : null;
-    const portrait = profile && getPortraitSource(profile);
-    if (!portrait) return anchor;
-    const existingInlinePortrait = anchor.match(/<img\b[^>]*class=["'][^"']*\brich-person-inline-photo\b[^"']*["'][^>]*>/i);
-    if (existingInlinePortrait) {
-      const updatedImage = setAttribute(existingInlinePortrait[0], "src", portrait.thumbnailSrc || portrait.src);
-      return anchor.replace(existingInlinePortrait[0], updatedImage);
+    if (!profile) return anchor;
+
+    const portrait = getPortraitSource(profile);
+    const existingPhoto = anchor.match(/<img\b[^>]*class=["'][^"']*\brich-person-inline-photo\b[^"']*["'][^>]*>/i);
+    const existingPlaceholder = anchor.match(/<span\b[^>]*class=["'][^"']*\brich-person-inline-placeholder\b[^"']*["'][^>]*>[\s\S]*?<\/span>/i);
+    const hasOtherImage = /<img\b/i.test(anchor) && !existingPhoto;
+    if (hasOtherImage) return anchor;
+
+    if (portrait) {
+      const title = [profile.image.credit, profile.image.license, profile.image.transformation_note].filter(Boolean).join(" · ");
+      const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.thumbnailSrc || portrait.src) +
+        '" alt="' + escapeHtml(profile.image.alt || profile.name + " portrait") +
+        '" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
+        (title ? ' title="' + escapeHtml(title) + '"' : "") + '>';
+      let next = existingPhoto
+        ? anchor.replace(existingPhoto[0], image)
+        : anchor.replace(opening, opening + image);
+      if (existingPlaceholder) next = next.replace(existingPlaceholder[0], "");
+      if (!existingPhoto) added++;
+      return next;
     }
-    if (/<img\b/i.test(anchor)) return anchor;
-    const title = [profile.image.credit, profile.image.license].filter(Boolean).join(" · ");
-    const image = '<img class="rich-person-inline-photo" src="' + escapeHtml(portrait.thumbnailSrc || portrait.src) +
-      '" alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="no-referrer"' +
-      (title ? ' title="' + escapeHtml(title) + '"' : "") + '>';
-    added++;
-    return anchor.replace(opening, opening + image);
+
+    const initials = String(profile.name || "R").split(/\s+/).slice(0, 2)
+      .map(part => part[0] || "").join("").toUpperCase();
+    const placeholder = '<span class="rich-person-inline-placeholder" role="img" aria-label="' +
+      escapeHtml(profile.name + " — portrait not yet available from a verified reusable source") +
+      '">' + escapeHtml(initials) + "</span>";
+    if (existingPlaceholder) return anchor.replace(existingPlaceholder[0], placeholder);
+    const next = existingPhoto
+      ? anchor.replace(existingPhoto[0], placeholder)
+      : anchor.replace(opening, opening + placeholder);
+    placeholdersAdded++;
+    return next;
   });
-  return { html: updated, added };
+  return { html: updated, added, placeholdersAdded };
 }
 
 function updateDirectoryCardPortraits(html, profilesBySlug) {
@@ -316,11 +337,13 @@ function listPublicHtmlFiles(directory, output = []) {
 }
 
 function syncInlinePersonPortraits(profiles) {
+  // Include every published person so unpictured profiles receive an explicit initials fallback.
   const profilesBySlug = new Map(profiles
-    .filter(profile => profile && profile.status === "published" && getPortraitSource(profile))
+    .filter(profile => profile && profile.status === "published" && profile.slug)
     .map(profile => [profile.slug, profile]));
   let filesChanged = 0;
   let added = 0;
+  let placeholdersAdded = 0;
   const files = listPublicHtmlFiles(ROOT);
   let directoryCardsUpdated = 0;
   for (const file of files) {
@@ -332,9 +355,10 @@ function syncInlinePersonPortraits(profiles) {
       fs.writeFileSync(file, result.html);
       filesChanged++;
       added += result.added;
+      placeholdersAdded += result.placeholdersAdded;
     }
   }
-  return { filesChecked: files.length, filesChanged, portraitsAdded: added, directoryCardsUpdated };
+  return { filesChecked: files.length, filesChanged, portraitsAdded: added, placeholdersAdded, directoryCardsUpdated };
 }
 
 function buildSocialMarkup(profile, hindi) {

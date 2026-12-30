@@ -44,6 +44,17 @@ export function buildWorldMovers(profiles, limit = 5) {
         industryHi: profile.industry_hi || "",
         changeUsdMillion: Number(snapshot.daily_change_usd_million),
         changePercent: Number(snapshot.daily_change_percent),
+        image: (() => {
+          const image = profile.image;
+          const approvedStorage = ["first_party_static_asset", "wikimedia_commons_remote", "pib_free_reproduction"];
+          return image &&
+            approvedStorage.includes(image.storage) &&
+            safeHttps(image.url) &&
+            image.alt && image.credit && image.license &&
+            safeHttps(image.license_url) && safeHttps(image.source_url)
+            ? image
+            : null;
+        })(),
         asOfDate
       };
     })
@@ -100,15 +111,36 @@ function renderMoverList(host, rows, hindi, emptyText) {
     const rank = document.createElement("span");
     rank.className = "wealth-mover-rank";
     rank.textContent = "#" + (index + 1);
+    const displayName = hindi ? row.nameHi : row.name;
+    const portrait = row.image && safeHttps(row.image.url)
+      ? document.createElement("img")
+      : document.createElement("span");
+    if (row.image && safeHttps(row.image.url)) {
+      portrait.className = "wealth-mover-photo";
+      portrait.src = safeHttps(row.image.thumbnail_url) || row.image.url;
+      portrait.alt = row.image.alt || displayName + " portrait";
+      portrait.loading = "lazy";
+      portrait.decoding = "async";
+      portrait.referrerPolicy = "no-referrer";
+      portrait.title = [row.image.credit,row.image.license,row.image.transformation_note].filter(Boolean).join(" · ");
+      if (row.image.license_url) portrait.dataset.licenseUrl = row.image.license_url;
+      if (row.image.source_url) portrait.dataset.sourceUrl = row.image.source_url;
+    } else {
+      portrait.className = "wealth-mover-photo wealth-mover-photo-placeholder";
+      portrait.textContent = String(displayName || "R").split(/\s+/).slice(0,2)
+        .map(part => part[0] || "").join("").toUpperCase();
+      portrait.setAttribute("role", "img");
+      portrait.setAttribute("aria-label", displayName + " — portrait not yet available from a verified reusable source");
+    }
     const identity = document.createElement("span");
     identity.className = "wealth-mover-identity";
     const name = document.createElement("strong");
-    name.textContent = hindi ? row.nameHi : row.name;
+    name.textContent = displayName;
     const detail = document.createElement("small");
     const hindiCountries = { "India": "भारत", "United States": "अमेरिका", "China": "चीन", "France": "फ्रांस", "Mexico": "मेक्सिको", "Italy": "इटली", "Japan": "जापान", "Germany": "जर्मनी", "Canada": "कनाडा", "Nigeria": "नाइजीरिया", "Hong Kong": "हांगकांग", "Spain": "स्पेन", "United Kingdom": "यूनाइटेड किंगडम" };
     detail.textContent = [hindi ? (row.countryHi || hindiCountries[row.country] || row.country) : row.country, hindi ? (row.industryHi || row.industry) : row.industry].filter(Boolean).join(" · ");
     identity.append(name, detail);
-    link.append(rank, identity);
+    link.append(rank, portrait, identity);
     const change = document.createElement("span");
     change.className = "wealth-mover-change";
     const amount = document.createElement("strong");
