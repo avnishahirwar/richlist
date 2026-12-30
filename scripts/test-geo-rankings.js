@@ -450,3 +450,23 @@ const profileRankingScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(profileRankingScript.includes("function renderProfileRankingSummary"), "Individual profiles must render a four-rank summary.");
 assert.ok(profileRankingScript.includes('profile-ranking-summary'), "The four-rank summary must have a stable page anchor.");
 assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);"), "The four-rank summary must use each person's merged profile data.");
+
+
+const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const homepageRankBindings = [
+  ["World Rank", "profile.rank_global_2026"],
+  ["India Rank", "profile.rank_india_2026"],
+  ["MP Rank", "profile.regional_rankings?.madhya_pradesh_2026"],
+  ["Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
+];
+for (const [label, field] of homepageRankBindings) {
+  assert.ok(homepageDirectoryRenderer.includes("makeGeographicRankCell(" + field),
+    "Homepage directory must render each person's " + label + " from the reviewed person-level field.");
+}
+assert.ok(homepageDirectoryRenderer.includes("market-geographic-rank-cell"),
+  "Homepage geographic ranks must have a dedicated table-cell style.");
+assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(numeric) && numeric > 0") &&
+  homepageDirectoryRenderer.includes('"—"'),
+  "Homepage directory must display unavailable ranks as a dash, never as zero.");
+assert.ok(homepageDirectoryRenderer.includes('"सूची रैंक", "विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"'),
+  "Homepage directory must localise all four geographic rank headers in Hindi.");
