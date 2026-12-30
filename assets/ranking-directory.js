@@ -56,26 +56,34 @@
   }
   async function updateAges() {
     try {
-      const [response]=await Promise.all([fetch(root+"data/billionaires.json",{cache:"force-cache"})]);
-      if(!response.ok)throw new Error("Profile data unavailable");
-      const records=await response.json();
+      const [profileResponse, forbesResponse] = await Promise.all([
+        fetch(root+"data/billionaires.json",{cache:"force-cache"}),
+        fetch(root+"data/forbes-india-rich-list-2026.json",{cache:"force-cache"}).catch(()=>null)
+      ]);
+      if(!profileResponse.ok)throw new Error("Profile data unavailable");
+      const records=await profileResponse.json();
       const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
+      let forbesBySlug=new Map();
+      if(forbesResponse && forbesResponse.ok) {
+        const snapshot=await forbesResponse.json();
+        forbesBySlug=new Map((snapshot.entries||[]).map(entry=>[entry.profile_slug,entry]));
+      }
       rows.forEach(row=>{
         const link=row.querySelector(".person-link");
         const href=link?.getAttribute("href")||"";
-        const slug=decodeURIComponent(href.split("/").pop().replace(/\.html?$/i,""));
+        const slug=decodeURIComponent(href.split("/").pop().replace(/\\.html?$/i,""));
         const profile=bySlug.get(slug);
         const cell=row.querySelector(".ranking-age");
         if(!profile||!cell)return;
 
         if(hindi) {
-          const genderCell=row.querySelector("td:nth-child(4)");
+          const genderCell=row.querySelector(".ranking-gender")||row.querySelector("td:nth-child(7)");
           if(genderCell) genderCell.textContent=genderLabels[profile.gender]||undisclosed;
           const position=row.querySelector(".person-sub");
           if(position && profile.position_hi) position.textContent=profile.position_hi;
-          const industry=row.querySelector("td:nth-child(7)");
+          const industry=row.querySelector(".ranking-industry")||row.querySelector("td:nth-child(10)");
           if(industry && profile.industry_hi) industry.textContent=profile.industry_hi;
-          const location=row.querySelector("td:nth-child(6)");
+          const location=row.querySelector(".ranking-location")||row.querySelector("td:nth-child(9)");
           if(location) {
             const city=cityLabels[profile.city]||profile.city;
             const state=stateLabels[profile.state]||profile.state;
@@ -103,19 +111,37 @@
           } else {
             portrait=document.createElement("span");
             portrait.className="ranking-person-portrait ranking-person-placeholder";
-            portrait.textContent=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
+            portrait.textContent=String(profile.name||"R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
             portrait.setAttribute("role","img");
             portrait.setAttribute("aria-label",(profile.name||"Person")+" — portrait not yet available from a verified reusable source");
           }
           link.classList.add("person-link-with-portrait");
           link.prepend(portrait);
         }
-        const socialCell = link?.parentElement;
-        if (socialCell && window.RICHLIST_SOCIAL_LINKS && !socialCell.querySelector(".directory-social-links")) {
-          const socialLinks = window.RICHLIST_SOCIAL_LINKS.create(profile, hindi ? "hi" : "en");
-          if (socialLinks) link.insertAdjacentElement("afterend", socialLinks);
+        const socialCell=link?.parentElement;
+        if(socialCell && window.RICHLIST_SOCIAL_LINKS && !socialCell.querySelector(".directory-social-links")) {
+          const socialLinks=window.RICHLIST_SOCIAL_LINKS.create(profile,hindi?"hi":"en");
+          if(socialLinks)link.insertAdjacentElement("afterend",socialLinks);
         }
 
+        const forbesEntry=forbesBySlug.get(slug);
+        if(forbesEntry) {
+          const reportedAge=Number(forbesEntry.age_filter_value);
+          if(Number.isInteger(reportedAge) && reportedAge>=0 && reportedAge<125) {
+            row.dataset.age=String(reportedAge);
+            cell.textContent=reportedAge+(hindi?" वर्ष":" years");
+            cell.title=hindi?"Forbes India की 2026 सूची में रिपोर्टेड आयु":"Age reported by Forbes India in its 2026 list";
+          } else {
+            row.dataset.age="";
+            cell.textContent=String(forbesEntry.age_as_published||"").includes(",")
+              ? (hindi?"एक से अधिक सदस्य":"Multiple members")
+              : undisclosed;
+            cell.title=String(forbesEntry.age_as_published||"").includes(",")
+              ? (hindi?"कई सूचीबद्ध सदस्यों की आयु; एकल आयु लागू नहीं":"Multiple listed members; no single age applies")
+              : (hindi?"आयु प्रकाशित नहीं":"Age not reported in the Forbes 2026 list");
+          }
+          return;
+        }
         const value=window.RICHLIST_AGE?.getAge(profile);
         if(Number.isInteger(value)) {
           row.dataset.age=String(value);
