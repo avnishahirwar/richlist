@@ -366,7 +366,11 @@ assert.ok(profileLoader.includes("function isReusableWikimediaPortrait"), "Runti
 assert.ok(profileLoader.includes("isReusableWikimediaPortrait(profile.image)"), "Runtime rendering must preserve remote portraits after API hydration.");
 assert.ok(staticProfileSync.includes("wikimedia_commons_remote"), "Static prerendering must support remote Wikimedia Commons portraits.");
 assert.ok(staticProfileSync.includes("cc0 1\\.0 universal public domain dedication"), "Static prerendering must accept the verified CC0 1.0 licence.");
-assert.equal(remotePortraits.length, 4, "This portrait update must add exactly four licensed Wikimedia portraits.");
+const expectedPortraitSlugs = ["anand-mahindra", "ma-yusuff-ali", "venu-srinivasan", "joy-alukkas"];
+const expectedPortraitSet = new Set(expectedPortraitSlugs);
+const updatedPortraits = remotePortraits.filter(profile => expectedPortraitSet.has(profile.slug));
+assert.equal(updatedPortraits.length, expectedPortraitSlugs.length,
+  "The four targeted India profiles must retain their licensed Wikimedia source records.");
 for (const profile of remotePortraits) {
   const image = profile.image;
   const originStorage = image.source_storage || image.storage;
@@ -384,6 +388,6 @@ for (const profile of remotePortraits) {
   assert.ok(/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication)$/i.test(image.license),
     "Portrait licence is outside the approved reuse allowlist: " + profile.slug);
 }
-for (const slug of ["anand-mahindra","ma-yusuff-ali","venu-srinivasan","joy-alukkas"]) {
-  assert.ok(remotePortraits.some(profile => profile.slug === slug), "Licensed portrait coverage missing for " + slug);
+for (const slug of expectedPortraitSlugs) {
+  assert.ok(updatedPortraits.some(profile => profile.slug === slug), "Licensed portrait coverage missing for " + slug);
 }
