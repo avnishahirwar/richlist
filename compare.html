@@ -18,7 +18,7 @@
 <main class="directory-section ranking-page">
 <div class="ranking-hero">
 <div class="eyebrow">RICHLIST · FREE COMPARISON TOOL</div>
-<h1>Compare your net worth</h1><p>Enter your net worth in lakh or crore, optionally add your monthly salary and savings, then compare with up to four published profiles. See salary and savings timelines, compounded wealth projections, inflation-adjusted targets, required monthly savings and charts. Leave return/inflation assumptions blank to use 0%. Your entries stay in this browser.</p><p class="profile-meta">This tool is free to use. No account or subscription is required.</p>
+<h1>Compare your net worth</h1><p>Enter your net worth in lakh or crore, optionally add your monthly salary and savings, then compare with up to four profiles that have a source-backed personal estimate or published reference. The report shows available salary and savings calculations, compound-growth projections, inflation-adjusted targets, and charts. Download a PNG report image or share it directly. Your entries stay in this browser.</p><p class="profile-meta">This tool is free to use. No account or subscription is required.</p>
 </div>
 <div class="ranking-layout">
 <div class="ranking-main">
@@ -61,8 +61,9 @@
 </form>
 <p id="comparison-status" class="membership-message" role="status">Loading…</p>
 <section id="comparison-output" class="compare-result hidden" aria-live="polite"></section>
-<div class="report-toolbar">
-<button id="download-report-html" class="button button-outline" type="button" disabled>Download HTML report</button>
+<div class="report-toolbar" hidden>
+<button id="download-report-image" class="button button-gold" type="button" disabled>Download report image</button>
+<button id="share-report" class="button button-outline" type="button" disabled>Share report</button>
 <button id="print-report-pdf" class="button button-outline" type="button" disabled>Print / Save as PDF</button>
 </div>
 <p class="report-disclaimer">Your amount is processed locally in your browser. Comparisons use public estimates that may have different valuation dates and sources.</p>
