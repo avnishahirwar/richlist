@@ -2293,22 +2293,6 @@
         "evidence_url": "https://www.adani.com/about-us/leadership/gautam-adani",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/adanigautam",
-        "evidence_url": "https://in.linkedin.com/in/adanigautam",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search-indexed LinkedIn profile matches Gautam Adani, Adani Group and Ahmedabad; identity aligns with the official Adani Group leadership biography. Platform verification badge was not checked, so this link is reported only."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/gautam_adani",
-        "evidence_url": "https://x.com/gautam_adani",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public X profile uses @gautam_adani, describes the account as Chairman of Adani Group and links to adani.com. This is an identity match from the public profile, not a check of an X verification badge."
       }
     ],
     "personal_assets": [
@@ -6152,22 +6136,6 @@
         "evidence_url": "https://kiranshaw.blog/home/",
         "reviewed_at": "2026-12-28",
         "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/kmazumdarshaw",
-        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search-indexed LinkedIn profile matches Kiran Mazumdar Shaw, Biocon Group and Bengaluru; profile activity and identity align with Biocon's official Executive Chairperson biography. Platform verification badge was not checked."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/kiranshaw",
-        "evidence_url": "https://x.com/kiranshaw",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public X profile uses @kiranshaw, describes the account as Executive Chairperson of Biocon Limited and links to biocon.com. This is an identity match from the public profile, not a check of an X verification badge."
       }
     ],
     "media_mentions": [
@@ -6376,14 +6344,6 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
-        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search-indexed LinkedIn profile matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh; the profile posts and company references align with the corporation's official CMD biography. Platform verification badge was not checked."
       }
     ],
     "reported_age": 57,
@@ -7181,14 +7141,6 @@
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
-        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search-indexed LinkedIn profile matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal; this aligns with the company's official Chairman and Managing Director biography. Platform verification badge was not checked."
       }
     ],
     "date_of_birth_status": "verified",
@@ -10400,30 +10352,6 @@
         "evidence_url": "https://www.gatesfoundation.org/about/leadership/bill-gates",
         "reviewed_at": "2026-12-28",
         "notes": "Official Gates Foundation biography covers his current foundation role and public work; Microsoft founder status is also separately source-linked."
-      },
-      {
-        "platform": "x",
-        "status": "verified",
-        "url": "https://x.com/BillGates",
-        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
-        "reviewed_at": "2026-12-30",
-        "notes": "Listed in the Gates Foundation's official directory of verified Bill Gates accounts."
-      },
-      {
-        "platform": "linkedin",
-        "status": "verified",
-        "url": "https://www.linkedin.com/in/williamhgates",
-        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts",
-        "reviewed_at": "2026-12-30",
-        "notes": "Listed in the Gates Foundation's official directory of verified Bill Gates accounts."
-      },
-      {
-        "platform": "youtube",
-        "status": "verified",
-        "url": "https://www.youtube.com/@BillGates",
-        "evidence_url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw",
-        "reviewed_at": "2026-12-30",
-        "notes": "Listed in the Gates Foundation's official directory of verified Bill Gates accounts."
       }
     ],
     "image": {
@@ -16272,14 +16200,6 @@
         "evidence_url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/udaykotak",
-        "evidence_url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india",
-        "reviewed_at": "2026-12-30",
-        "notes": "X/Twitter's official 2014 India year-end article names @udaykotak among prominent Indian personalities who joined Twitter in 2014. The direct account URL is recorded as reported; current profile identity and verification badge were not rechecked."
       }
     ],
     "date_of_birth_source": {
@@ -21803,14 +21723,6 @@
         "evidence_url": "https://thesage.co.in/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
-        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search-indexed LinkedIn profile matches Sanjeev Kumar Agrawal, The SAGE Group India and Bhopal; the profile identifies MANIT and aligns with the group's official Chairman and Chancellor biographies. Platform verification badge was not checked."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -23169,14 +23081,6 @@
         "evidence_url": "https://www.joyalukkas.in/about-us-board-members",
         "reviewed_at": "2026-12-30",
         "notes": "Official company or personal biography reviewed for role and organisation; it does not independently establish a private net-worth amount."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/drjoyalukkas",
-        "evidence_url": "https://in.linkedin.com/in/drjoyalukkas",
-        "reviewed_at": "2026-12-30",
-        "notes": "Public LinkedIn profile uses Joy Alukkas, lists Joyalukkas, and contains a first-person business history beginning in 1987. The match is consistent with Joyalukkas' official founder/board biography. Platform verification badge was not checked."
       }
     ],
     "compare_eligible": true,
@@ -24164,14 +24068,6 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
-      },
-      {
-        "platform": "linkedin",
-        "status": "reported",
-        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
-        "evidence_url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
-        "reviewed_at": "2026-12-30",
-        "notes": "Search result identifies Satyanarayan Nuwal in Nagpur and lists Solar Industries India Limited as the organisation. This is an identity-matched public LinkedIn profile, but the platform verification badge and direct linkage from the company's official site were not checked."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -29903,14 +29799,6 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
-      },
-      {
-        "platform": "x",
-        "status": "reported",
-        "url": "https://x.com/anandmahindra",
-        "evidence_url": "https://blog.x.com/en/events/brands-on-2018",
-        "reviewed_at": "2026-12-30",
-        "notes": "X/Twitter's official India brand-voices article identifies Anand Mahindra and cites @anandmahindra as his account. The direct account URL is recorded as reported; current profile identity and verification badge were not rechecked."
       }
     ],
     "reviewed_at": "2026-12-30",
