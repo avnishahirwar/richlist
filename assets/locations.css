@@ -10,6 +10,7 @@
 .country-launch-panel p{color:var(--muted);font-size:13px;max-width:680px;margin:0}
 .location-explorer{padding:30px clamp(20px,8vw,120px) 10px}
 .location-controls{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,.32fr) minmax(190px,.38fr);gap:10px}
+.location-controls.location-controls-two{grid-template-columns:minmax(220px,1fr) minmax(190px,.4fr)}
 .location-controls input,.location-controls select{min-width:0;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:13px 14px;font:inherit;font-size:12px}
 .location-empty{margin:18px 0;padding:22px;border:1px dashed var(--line);color:var(--muted);text-align:center}
 .geo-section{padding:48px clamp(20px,8vw,120px)}
@@ -31,4 +32,4 @@
 .location-sources p{font-size:12px;color:var(--muted);max-width:900px}
 .location-sources a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.geo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.location-controls{grid-template-columns:1fr 1fr}.location-controls input{grid-column:1/-1}}
-@media(max-width:560px){.geo-grid{grid-template-columns:1fr}.country-launch-panel{margin-inline:20px;padding:22px;align-items:flex-start;flex-direction:column}.location-controls{grid-template-columns:1fr}.location-controls input{grid-column:auto}.geo-card-top{align-items:flex-start;flex-direction:column}.location-hero{padding-top:45px}}
+@media(max-width:560px){.location-controls.location-controls-two{grid-template-columns:1fr}.geo-grid{grid-template-columns:1fr}.country-launch-panel{margin-inline:20px;padding:22px;align-items:flex-start;flex-direction:column}.location-controls{grid-template-columns:1fr}.location-controls input{grid-column:auto}.geo-card-top{align-items:flex-start;flex-direction:column}.location-hero{padding-top:45px}}
