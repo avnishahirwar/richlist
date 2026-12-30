@@ -459,6 +459,84 @@ function syncProfileSources(html, profile, hindi) {
   return { html: html.replace(placeholder[0], section), added: additions.length };
 }
 
+
+function replaceElementTextById(html, tagName, id, value) {
+  const pattern = new RegExp("(<" + tagName + "\\b(?=[^>]*\\bid=[\\"']" + id +
+    "[\\"'])[^>]*>)[\\s\\S]*?(<\\/" + tagName + ">)", "i");
+  if (!pattern.test(html)) return html;
+  return html.replace(pattern, "$1" + escapeHtml(value) + "$2");
+}
+
+function syncProfileNetWorth(html, profile, hindi) {
+  const snapshot = profile?.global_realtime_snapshot;
+  if (!snapshot || snapshot.currency !== "USD" ||
+      !Number.isFinite(Number(snapshot.net_worth_usd_billion)) ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(snapshot.as_of_date || ""))) {
+    return { html, updated: false };
+  }
+  const amount = Number(snapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  const date = snapshot.as_of_date;
+  const time = snapshot.as_of_time || "";
+  const ist = snapshot.as_of_time_ist ? " (" + snapshot.as_of_time_ist + ")" : "";
+  const dateLabel = (hindi ? "Forbes Real-Time snapshot: " : "Forbes Real-Time snapshot: ") +
+    date + (time ? " · " + time : "") + ist;
+  const defaultScope = hindi
+    ? "Forbes का तृतीय-पक्ष अनुमान; ऑडिटेड व्यक्तिगत बैलेंस शीट या नकद राशि नहीं।"
+    : "Forbes third-party estimate; not an audited personal balance sheet or liquid cash.";
+  const scope = profile.wealth_scope || defaultScope;
+  let next = replaceElementTextById(html, "h3", "profile-networth", "USD " + amount + " billion");
+  next = replaceElementTextById(next, "p", "profile-worth-date", dateLabel);
+  next = replaceElementTextById(next, "p", "profile-wealth-scope", scope);
+  return { html: next, updated: next !== html };
+}
+
+function syncProfileIndependentEstimates(html, profile, hindi) {
+  const estimates = (Array.isArray(profile?.third_party_wealth_estimates)
+    ? profile.third_party_wealth_estimates : []).filter(item =>
+      item && item.publisher && item.list_name &&
+      Number.isFinite(Number(item.estimate_usd_billion)) &&
+      Number(item.estimate_usd_billion) >= 0 &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(item.valuation_date || "")) &&
+      safeHttps(item.source_url)
+    );
+  const sectionPattern = /<section\\b[^>]*\\bid=["']profile-independent-estimates["'][^>]*>[\\s\\S]*?<\\/section>/i;
+  if (!estimates.length) return { html, added: false };
+  const heading = hindi ? "अन्य प्रकाशकों के संपत्ति अनुमान" : "Other publisher estimates";
+  const intro = hindi
+    ? "हर प्रकाशक की पद्धति और मूल्यांकन तारीख अलग हो सकती है। इन आंकड़ों को एक ही वर्तमान मूल्य न मानें।"
+    : "Publisher estimates use different methods and valuation dates. Treat these as separate observations, not one interchangeable current value.";
+  const tableHead = hindi
+    ? ["प्रकाशक / सूची", "अनुमान", "मूल्यांकन तारीख", "दायरा", "मूल स्रोत"]
+    : ["Publisher / list", "Estimate", "Valuation date", "Scope", "Source"];
+  const rows = estimates.map(item => {
+    const href = safeHttps(item.source_url);
+    const amount = Number(item.estimate_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const published = item.published_date
+      ? (hindi ? "प्रकाशित: " : "Published: ") + item.published_date
+      : "";
+    return "<tr><td><strong>" + escapeHtml(item.publisher) + "</strong><div class=\\"profile-meta\\">" +
+      escapeHtml(item.list_name) + (published ? " · " + escapeHtml(published) : "") + "</div></td><td>USD " +
+      escapeHtml(amount) + " billion</td><td>" + escapeHtml(item.valuation_date) + "</td><td>" +
+      escapeHtml(item.wealth_scope || (hindi ? "प्रकाशक का अनुमान" : "Publisher estimate")) + "</td><td><a class=\\"source-link\\" href=\\"" +
+      escapeHtml(href) + "\\" target=\\"_blank\\" rel=\\"noopener noreferrer nofollow\\">" +
+      (hindi ? "स्रोत ↗" : "Original source ↗") + "</a></td></tr>";
+  }).join("");
+  const note = estimates.map(item => item.note).filter(Boolean);
+  const section = '<section id="profile-independent-estimates" class="profile-detail-section">' +
+    '<h2 class="detail-heading">' + escapeHtml(heading) + '</h2>' +
+    '<p class="profile-meta">' + escapeHtml(intro) + '</p>' +
+    '<div class="wealth-estimate-table-wrap"><table class="wealth-estimate-table"><thead><tr>' +
+    tableHead.map(label => "<th scope=\\"col\\">" + escapeHtml(label) + "</th>").join("") +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    (note.length ? '<p class="wealth-chart-footnote">' + escapeHtml(note.join(" ")) + '</p>' : "") +
+    '</section>';
+  if (sectionPattern.test(html)) return { html: html.replace(sectionPattern, section), added: true };
+  const overviewPattern = /<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-overview\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/section>/i;
+  const overview = html.match(overviewPattern);
+  if (!overview) return { html, added: false };
+  return { html: html.replace(overview[0], overview[0] + section), added: true };
+}
+
 function insertComparisonLink(html, profile, hindi) {
   const actionRowPattern = /(<div\b[^>]*class=["'][^"']*\bprofile-action-row\b[^"']*["'][^>]*>)([\s\S]*?)(<\/div>)/i;
   const row = html.match(actionRowPattern);
@@ -516,7 +594,9 @@ function main() {
       const before = fs.readFileSync(file, "utf8");
       const portraitResult = insertProfilePortrait(before, profile, hindi);
       const sourceResult = syncProfileSources(portraitResult.html, profile, hindi);
-      const socialResult = insertSocialIcons(sourceResult.html, profile, hindi);
+      const wealthResult = syncProfileNetWorth(sourceResult.html, profile, hindi);
+      const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
+      const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
       const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);
       sourceLinksAdded += sourceResult.added;
       if (socialResult.added) socialBlocksAdded++;
