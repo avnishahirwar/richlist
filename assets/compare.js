@@ -1,4 +1,4 @@
-import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics, publishedReferenceEstimates } from "/assets/compare-core.js?v=20261230-published-reference-1";
+import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics, publishedReferenceEstimates } from "/assets/compare-core.js?v=dc49241a9b89171e";
 import {
   userNetWorthToBase,
   monthlyFlowToBase,
@@ -7,7 +7,7 @@ import {
   advancedProjection,
   durationBreakdown,
   incomeRateBreakdown
-} from "/assets/compare-finance.js?v=20261230-income-time-breakdown-1";
+} from "/assets/compare-finance.js?v=c4168c21ee297dd2";
 
 (() => {
   "use strict";
