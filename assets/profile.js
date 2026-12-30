@@ -60,6 +60,34 @@
     }
   }
 
+  function isReusableWikimediaPortrait(image) {
+    if (!image || image.storage !== "wikimedia_commons_remote") return false;
+    const url = safeHttps(image.url);
+    const original = safeHttps(image.original_url);
+    const source = safeHttps(image.source_url);
+    const licenseUrl = safeHttps(image.license_url);
+    if (!url || !original || !source || !licenseUrl) return false;
+    let imageUrl, originalUrl, sourceUrl;
+    try {
+      imageUrl = new URL(url);
+      originalUrl = new URL(original);
+      sourceUrl = new URL(source);
+    } catch {
+      return false;
+    }
+    const allowedLicense = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication|public domain|government open data license - india(?: \(godl-india\))?)$/i;
+    return imageUrl.protocol === "https:" &&
+      imageUrl.hostname === "upload.wikimedia.org" &&
+      originalUrl.protocol === "https:" &&
+      originalUrl.hostname === "upload.wikimedia.org" &&
+      sourceUrl.protocol === "https:" &&
+      sourceUrl.hostname === "commons.wikimedia.org" &&
+      sourceUrl.pathname.includes("/wiki/File:") &&
+      allowedLicense.test(String(image.license || "")) &&
+      typeof image.credit === "string" && image.credit.trim().length > 0 &&
+      /image\/(?:jpeg|png|webp)/i.test(String(image.mime_type || ""));
+  }
+
   function ensureAgeHelper() {
     if (window.RICHLIST_AGE) return Promise.resolve();
     return new Promise(resolve => {
@@ -1580,7 +1608,7 @@
     placeholder.setAttribute("role","img");
     placeholder.setAttribute("aria-label",profile.name+" — portrait not yet available from a verified reusable source");
 
-    if (profile.image && profile.image.storage === "first_party_static_asset" && safeHttps(profile.image.url)) {
+    if (profile.image && ((profile.image.storage === "first_party_static_asset" && safeHttps(profile.image.url)) || isReusableWikimediaPortrait(profile.image))) {
       photo.src = profile.image.url;
       photo.alt = profile.image.alt || profile.name + " portrait";
       photo.referrerPolicy = "no-referrer";

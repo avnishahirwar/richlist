@@ -111,7 +111,7 @@ function getPortraitSource(profile) {
   } catch {
     return null;
   }
-  const allowedLicense = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?)$/i;
+  const allowedLicense = /^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|cc0 1\.0 universal public domain dedication|public domain|government open data license - india(?: \(godl-india\))?)$/i;
   if (image.storage !== "wikimedia_commons_remote" ||
       remoteUrl.protocol !== "https:" || remoteUrl.hostname !== "upload.wikimedia.org" ||
       originalUrl.protocol !== "https:" || originalUrl.hostname !== "upload.wikimedia.org" ||

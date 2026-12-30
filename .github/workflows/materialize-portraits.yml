@@ -9,6 +9,7 @@ on:
       - perf/portrait-thumbnails-20261229
       - perf/homepage-card-images-20261229
       - main
+      - research/india-top-100-licensed-portraits-2026-12-30
     paths:
       - "scripts/materialize-portraits.js"
       - "scripts/sync-profile-static-content.js"
