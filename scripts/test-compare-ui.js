@@ -232,7 +232,8 @@ assert.ok(ui.includes("createReportImageBlob") && ui.includes("image/svg+xml") &
   ui.includes('canvas.toBlob(resolve,"image/png")') && ui.includes("downloadReportImage"),
   "The report must render a browser-native PNG image without an external screenshot service.");
 assert.ok(ui.includes("navigator.share") && ui.includes("navigator.canShare") &&
-  ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport"),
+  ui.includes("navigator.clipboard.writeText") && ui.includes("shareReport") &&
+  ui.includes("copy.shareUnavailable"),
   "The share action must share the PNG when supported and fall back to a page link.");
 assert.ok(!ui.includes("createReportHtml") && !ui.includes("download-report-html") &&
   !ui.includes("text/html;charset=utf-8"),
