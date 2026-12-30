@@ -358,6 +358,7 @@ import {
           '<p><span>' + escapeHtml(copy.grossGapTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.grossMonthsForGap)) + '</strong></p>' +
           '<p><span>' + escapeHtml(copy.savingsTime) + '</span><strong>' + escapeHtml(formatDuration(item.finance.savingsMonthsForGap)) + '</strong></p>' +
           '<p><span>' + escapeHtml(copy.savingsRate) + '</span><strong>' + escapeHtml(item.finance.savingsRatePercent===null?copy.notAvailable:localeNumber(item.finance.savingsRatePercent,1)+"%") + '</strong></p>' +
+          '<p><span>' + escapeHtml(copy.projectedTimeToTarget) + '</span><strong>' + escapeHtml(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)) + '</strong></p>' +
           '</div>'
         : '<p class="compare-result-unavailable">' + escapeHtml(item.financeUnavailable || copy.notAvailable) + '</p>';
       const sources = item.sources.map(source =>
@@ -411,7 +412,7 @@ import {
       escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
       (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
       '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
-      (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
+      '<h2>' + escapeHtml(copy.advancedProjection) + '</h2>' + (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
       (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><p>' + escapeHtml(copy.projectionAssumptions) + '</p><footer>' +
       escapeHtml(copy.disclaimer) + '</footer></body></html>';
   }
@@ -654,7 +655,7 @@ import {
     wrapper.append(table);
     const note=document.createElement("p");
     note.className="finance-table-note";
-    note.textContent=copy.assumptions;
+    note.textContent=copy.assumptions + " " + copy.projectionAssumptions;
     const container=document.createElement("div");
     container.append(wrapper,note);
     return container;
@@ -1036,7 +1037,9 @@ import {
 
     const chartHeading = document.createElement("h2");
     chartHeading.textContent = copy.charts;
-    output.append(chartHeading, chartContainer);
+    const projectionHeading = document.createElement("h2");
+    projectionHeading.textContent = copy.advancedProjection;
+    output.append(chartHeading, projectionHeading, chartContainer);
 
     const tableHeading=document.createElement("h2");
     tableHeading.textContent=copy.table;
