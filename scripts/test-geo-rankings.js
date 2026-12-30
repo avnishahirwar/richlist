@@ -455,9 +455,9 @@ const rankFieldForTest = {
 const rankKeysForTest = ["world", "india", "madhya-pradesh", "bhopal"];
 for (const item of fourRankDirectoryCases) {
   const html = fs.readFileSync(new URL("../" + item.path, import.meta.url), "utf8");
-  const headers = html.match(/<thead[\\s\\S]*?<\\/thead>/)?.[0] || "";
+  const headers = html.match(/<thead[\s\S]*?<\/thead>/)?.[0] || "";
   for (const label of item.labels) assert.ok(headers.includes(label), item.path + " must show " + label + ".");
-  const rows = [...html.matchAll(/<tr class="ranking-row"[\\s\\S]*?<\\/tr>/g)].map(match => match[0]);
+  const rows = [...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/g)].map(match => match[0]);
   assert.equal(rows.length, item.count, item.path + " must retain every reviewed directory entry.");
   if (item.stacked) {
     assert.ok(html.includes('id="ranking-rank-filter"'), item.path + " must offer rank-scope filters.");
@@ -468,11 +468,11 @@ for (const item of fourRankDirectoryCases) {
   }
   for (const row of rows) {
     const href = row.match(/class="person-link" href="([^"]+)"/)?.[1] || "";
-    const slug = decodeURIComponent(href.split("/").pop().replace(/\\.html?$/i, ""));
+    const slug = decodeURIComponent(href.split("/").pop().replace(/\.html?$/i, ""));
     const person = published.find(profile => profile.slug === slug);
     assert.ok(person, item.path + " must link to a published person: " + slug);
     if (item.stacked) {
-      const entries = [...row.matchAll(/<span class="rank-entry" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>[\\s\\S]*?<strong class="rank-value(?: rank-number)?">([^<]*)<\\/strong><\\/span>/g)];
+      const entries = [...row.matchAll(/<span class="rank-entry" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>[\s\S]*?<strong class="rank-value(?: rank-number)?">([^<]*)<\/strong><\/span>/g)];
       assert.equal(entries.length, 4, item.path + " must show four stacked rank entries for " + slug + ".");
       const byKey = new Map(entries.map(match => [match[1], match]));
       for (const key of rankKeysForTest) {
@@ -484,7 +484,7 @@ for (const item of fourRankDirectoryCases) {
         assert.equal(entry[3], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
       }
     } else {
-      const cells = [...row.matchAll(/<td class="([^"]*rank-cell[^"]*)" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>([^<]*)<\\/td>/g)];
+      const cells = [...row.matchAll(/<td class="([^"]*rank-cell[^"]*)" data-rank-key="([^"]+)" data-rank-value="([^"]*)"[^>]*>([^<]*)<\/td>/g)];
       assert.equal(cells.length, 4, item.path + " must render exactly four rank cells for " + slug + ".");
       const byKey = new Map(cells.map(match => [match[2], match]));
       for (const key of rankKeysForTest) {

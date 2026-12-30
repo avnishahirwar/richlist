@@ -952,7 +952,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
 /* Compact geographic personal-rank presentation for the Bhopal directory. */
 .ranking-page-bhopal .ranking-scope-filter{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:18px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#111824}
 .ranking-page-bhopal .ranking-scope-filter-label{margin-right:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.ranking-page-bhopal .ranking-scope-filter button{min-height:34px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#0c131e;color:#c5ced7;font:600 11px inherit;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.ranking-page-bhopal .ranking-scope-filter button{min-height:34px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#0c131e;color:#c5ced7;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
 .ranking-page-bhopal .ranking-scope-filter button:hover,.ranking-page-bhopal .ranking-scope-filter button:focus-visible{border-color:var(--gold);outline:none;color:var(--gold2)}
 .ranking-page-bhopal .ranking-scope-filter button[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,182,110,.14);color:var(--gold2)}
 .ranking-table-bhopal{min-width:870px}
