@@ -1,4 +1,4 @@
-import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics, publishedReferenceEstimates } from "/assets/compare-core.js?v=dc49241a9b89171e";
+import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics, publishedReferenceEstimates } from "/assets/compare-core.js?v=fca1738287ac9bb3";
 import {
   userNetWorthToBase,
   monthlyFlowToBase,
