@@ -81,6 +81,9 @@
   const moneySymbol = currency => ({USD:"$",INR:"₹",EUR:"€",GBP:"£",JPY:"¥",CHF:"CHF "})[currency] || ((currency || "USD") + " ");
 
   function formatNetWorth(profile) {
+    if (!isIndividualWealthProfile(profile)) {
+      return hindi ? "एक व्यक्ति से संबद्ध नहीं" : "Not attributable to one individual";
+    }
     const raw = String(profile.estimated_net_worth || "").trim();
     const match = raw.match(/([\d,.]+)\s*(trillion|billion|million)\b/i);
     if (!match) return raw ? moneySymbol(profile.currency) + raw : "Not published";
