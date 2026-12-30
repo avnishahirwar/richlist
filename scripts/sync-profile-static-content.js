@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { versionHtmlFiles } from "./lib/static-asset-versioning.js";
+import { syncPublishedProfilePagesAndWorldDirectory } from "./sync-published-global-profiles.js";
 
 const ROOT = process.cwd();
 const DATA_PATH = path.join(ROOT, "data", "billionaires.json");
@@ -589,6 +590,11 @@ function insertSocialIcons(html, profile, hindi) {
 function main() {
   const people = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(people)) throw new Error("data/billionaires.json must contain an array.");
+  const publicationSync = syncPublishedProfilePagesAndWorldDirectory(people);
+  console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " bilingual profile pages created.");
+  for (const page of publicationSync.worldPages) {
+    console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " new rows, " + page.finalRows + " total rows.");
+  }
   let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0, comparisonLinksAdded = 0;
   for (const profile of people.filter(person => person && person.status === "published")) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
