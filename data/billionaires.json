@@ -20579,7 +20579,24 @@
     "as_of_time": null,
     "religion": null,
     "public_business_address": null,
-    "image": null,
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/PNC_Menon_Chairman_Emeritus_Sobha_Developers.jpg",
+      "alt": "P. N. C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait",
+      "credit": "Girish.unnithan via Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PNC_Menon_Chairman_Emeritus_Sobha_Developers.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/PNC_Menon_Chairman_Emeritus_Sobha_Developers.jpg",
+      "title": "P.N.C. Menon — Chairman Emeritus of Sobha Developers",
+      "caption": "P.N.C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait.",
+      "keywords": [
+        "P. N. C. Menon",
+        "PNC Menon portrait",
+        "RICHLIST profile",
+        "Sobha Developers"
+      ],
+      "storage": "wikimedia_commons_remote"
+    },
     "social_profiles": [],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
@@ -20705,7 +20722,28 @@
       }
     ],
     "compare_eligible": true,
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "pnc-menon-forbes-middle-east-2026",
+        "publisher": "Forbes Middle East",
+        "title": "Richest Residents in the UAE 2026 — P.N.C. Menon",
+        "url": "https://www.forbesmiddleeast.com/lists/richest-residents-in-the-uae-2026/p-n-c-menon/",
+        "published_date": "2026-05-08",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "pnc-menon-kerala-kaumudi-2026",
+        "publisher": "Kerala Kaumudi",
+        "title": "Forbes 2026 Rich List — P.N.C. Menon among Indian wealth profiles",
+        "url": "https://news.keralakaumudi.com/en/business/general/m-a-yusuff-ali-tops-malayalis-in-forbes-2026-rich-list-1810745",
+        "published_date": "2026-10-04",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "status": "published",
