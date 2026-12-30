@@ -66,6 +66,11 @@ function ensureProfileShells(people) {
         ? '<a class="text-link" href="../' + escapeHtml(profile.slug) + '.html">English</a>'
         : '<a class="text-link" href="./hi/' + escapeHtml(profile.slug) + '.html">हिन्दी</a>';
       html = html.replace(/<a class="text-link" href="\.\/">[\s\S]*?<\/a>/, backLink + languageLink);
+      if (hindi) {
+        for (const sharedPage of ["my-updates.html", "membership.html", "methodology.html", "editorial-policy.html", "privacy.html", "terms.html"]) {
+          html = html.replaceAll('href="./' + sharedPage + '"', 'href="../' + sharedPage + '"');
+        }
+      }
       fs.mkdirSync(path.dirname(target), { recursive: true });
       fs.writeFileSync(target, html);
       created++;
