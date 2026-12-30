@@ -157,7 +157,7 @@ for (const sectionId of ["profile-photo-placeholder", "profile-education", "prof
   assert.ok(profileTemplate.includes('id="' + sectionId + '"'), "Every profile must expose the " + sectionId + " section.");
 }
 const profileRenderer = fs.readFileSync(path.join(ROOT, "assets", "profile.js"), "utf8");
-for (const requiredSection of ["renderHistoricalTimeline(profile)", "renderMediaMentions(profile)", "renderVehicleCollection(profile)", "renderPersonalAssets(profile)", "addSocialProfiles("]) {
+for (const requiredSection of ["renderHistoricalTimeline(profile)", "renderMediaMentions(profile)", "renderVehicleCollection(profile)", "renderPersonalAssets(profile)", "addSocialProfiles(", "Car Collection & Luxury Vehicles", "mansions & luxury properties"]) {
   assert.ok(profileRenderer.includes(requiredSection), "Profile renderer must support " + requiredSection + ".");
 }
 const ageEligible = snapshot.entries.filter(entry =>
