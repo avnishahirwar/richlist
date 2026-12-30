@@ -37,6 +37,7 @@ import {
   const imageButton = $("download-report-image");
   const shareButton = $("share-report");
   const printButton = $("print-report-pdf");
+  const reportToolbar = document.querySelector(".report-toolbar");
   let profiles = [];
   let latestReport = null;
   let latestReportImageBlob = null;
@@ -348,7 +349,7 @@ import {
       scope: scopeInput.value,
       gender: genderInput.value,
       query: searchInput.value
-    });
+    }).filter(profile => isIndividuallyComparable(profile) || publishedReferenceEstimates(profile).length > 0);
 
     matches.forEach(profile => {
       const option = document.createElement("option");
@@ -1252,6 +1253,7 @@ import {
     notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
+    if(reportToolbar)reportToolbar.hidden=false;
     status.textContent = copy.preparingImage;
     imageButton.disabled = true;
     shareButton.disabled = true;
@@ -1438,6 +1440,7 @@ import {
     imageButton.disabled = true;
     shareButton.disabled = true;
     printButton.disabled = true;
+    if(reportToolbar)reportToolbar.hidden=true;
   }
 
   configureCurrencyUnits();
@@ -1459,6 +1462,7 @@ import {
     imageButton.disabled = true;
     shareButton.disabled = true;
     printButton.disabled = true;
+    if(reportToolbar)reportToolbar.hidden=true;
   });
   [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
     control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
@@ -1469,6 +1473,7 @@ import {
       imageButton.disabled=true;
       shareButton.disabled=true;
       printButton.disabled=true;
+      if(reportToolbar)reportToolbar.hidden=true;
     });
   });
   form.addEventListener("submit", buildReport);
