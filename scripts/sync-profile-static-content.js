@@ -505,6 +505,41 @@ function profileEvidenceLink(url, title, hindi) {
     escapeHtml(title || (hindi ? "स्रोत ↗" : "Evidence ↗")) + '</a>';
 }
 
+function syncProfileFacts(html, profile, hindi) {
+  const group = profile?.profile_type === "family_wealth_group";
+  const fields = [];
+  const add = (label, value) => {
+    if (value !== null && value !== undefined && String(value).trim()) {
+      fields.push('<div class="detail-row"><div class="detail-label">' + escapeHtml(label) +
+        '</div><div class="detail-value">' + escapeHtml(value) + '</div></div>');
+    }
+  };
+  add(hindi ? "पद / भूमिका" : "Position", (hindi ? profile?.position_hi : profile?.position) || profile?.position);
+  add(hindi ? "संगठन" : "Organization", (hindi ? profile?.organization_hi : profile?.organization) || profile?.organization);
+  if (profile?.gender && profile.gender !== "Not publicly disclosed") {
+    add(hindi ? "लिंग" : "Gender", profile.gender);
+  }
+  add(hindi ? "देश" : "Country", profile?.country);
+  add(hindi ? "उद्योग" : "Industry", (hindi ? profile?.industry_hi : profile?.industry) || profile?.industry);
+  if (Array.isArray(profile?.companies) && profile.companies.length) {
+    add(hindi ? "कंपनियाँ" : "Companies", profile.companies.join(", "));
+  }
+  add(hindi ? "संपत्ति का स्रोत" : "Source of wealth", profile?.source_of_wealth);
+  if (!group && profile?.date_of_birth_status === "verified" &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.date_of_birth || "")) &&
+      safeHttps(profile.date_of_birth_source?.url)) {
+    add(hindi ? "जन्मतिथि" : "Date of birth", profile.date_of_birth);
+  } else if (!group && Number.isInteger(Number(profile?.reported_age)) &&
+      Number(profile.reported_age) >= 0 && Number(profile.reported_age) < 125 &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile?.reported_age_as_of || "")) &&
+      safeHttps(profile?.reported_age_source?.url)) {
+    add(hindi ? "रिपोर्टेड आयु" : "Reported age",
+      Number(profile.reported_age) + (hindi ? " वर्ष (तारीख " : " years (as of ") +
+      profile.reported_age_as_of + ")");
+  }
+  return replaceContainerContentById(html, "profile-facts", fields.join(""));
+}
+
 function syncProfileEducation(html, profile, hindi) {
   const education = Array.isArray(profile?.education)
     ? profile.education.filter(item => item && (item.qualification || item.degree || item.institution))
@@ -754,7 +789,8 @@ function main() {
       const before = fs.readFileSync(file, "utf8");
       const portraitResult = insertProfilePortrait(before, profile, hindi);
       const staticFields = syncProfileStaticFields(portraitResult.html, profile, hindi);
-      const educationResult = syncProfileEducation(staticFields, profile, hindi);
+      const factsResult = syncProfileFacts(staticFields, profile, hindi);
+      const educationResult = syncProfileEducation(factsResult, profile, hindi);
       const timelineResult = syncProfileTimeline(educationResult, profile, hindi);
       const sourceResult = syncProfileSources(timelineResult, profile, hindi);
       const wealthResult = syncProfileNetWorth(sourceResult.html, profile, hindi);
