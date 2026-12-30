@@ -5,6 +5,11 @@ import { fileURLToPath } from "node:url";
 import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_lib/site-shell.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const functionRoutes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
+assert.ok(functionRoutes.include.includes("/*"),
+  "Cloudflare Pages middleware must run on every HTML route so the shared shell is injected.");
+assert.deepEqual(functionRoutes.exclude, [],
+  "No public HTML page should be excluded from shared shell middleware.");
 function assertRouteExists(route) {
   const relative = route === "/" ? "index.html" : (route.startsWith("/") ? route.slice(1) : route);
   const file = path.join(root, relative.endsWith("/") ? relative + "index.html" : relative);
