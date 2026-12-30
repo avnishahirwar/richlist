@@ -176,7 +176,7 @@
     },
     "social_profiles": {
       "type": "array",
-      "description": "Official URLs only. Mark platform_verified only when the platform badge/status has been checked, the evidence URL recorded and a review date supplied.",
+      "description": "Public social/profile URLs with identity evidence. Set official=true only for first-party or explicitly official accounts. Third-party-attributed matches may be published with official=false and a matching public_reference_sources item marked reported. Set platform_verified=true only after the live platform verification badge/status is checked and evidence_url and verification_checked_at are recorded. Do not infer identity from name-only matches.",
       "items": {
         "type": "object",
         "properties": {
