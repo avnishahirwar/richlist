@@ -116,6 +116,16 @@ Background push delivery is best-effort within the current Cloudflare Workers Fr
 
 ## Indian state and Madhya Pradesh district directories — 30 December 2026
 
+## One-person-per-region rich lists — 30 December 2026
+
+- `/locations` now covers the 28 Indian states only and displays at most one person per state. Union territories are not included in this state list.
+- `/madhya-pradesh-districts` lists all 55 MP districts, with at most one person per district. No separate person-profile pages are linked from these region cards.
+- Current source-backed regional leaders are shown with valuation scope/date and geographic basis. Origin-only or business-location references are explicitly labelled and are not presented as resident #1. A district/state with no comparable evidence displays “Not yet verified”; the page does not manufacture names.
+- Current MP district leaders: Indore — Vinod Kumar Agarwal; Bhopal — Dilip Suryavanshi. Dhar displays Dinesh Patidar only as a business-location candidate (Shakti Pumps facility evidence), not as a verified district-wide #1. Remaining 52 districts are pending.
+- State entries are limited to 2026 documented rich-list leaders plus clearly labelled candidates/origin references; 12 states remain pending in this review. A pending label is preferable to a false ranking.
+- Machine-readable data source: `data/regional-richest.json`. All regional cards display at most one person and include direct source links.
+
+
 - The bilingual `/locations.html` and `/hi/locations.html` pages are titled **Richest by Indian State** and list only India's 28 states and 8 union territories. The separate 195-country directory remains at `/countries.html`.
 - A dedicated bilingual Madhya Pradesh district directory is available at `/madhya-pradesh-districts.html` and `/hi/madhya-pradesh-districts.html`; it lists all 55 districts separately from the Madhya Pradesh-wide list.
 - Four districts (Bhopal, Indore, Dhar and Dewas) currently link to source-reviewed business-location profile pages; 51 districts remain research-pending. The four districts contain 16 overlapping person/district associations, not 16 unique people and not a district wealth ranking.
