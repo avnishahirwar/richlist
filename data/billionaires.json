@@ -6439,7 +6439,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6459,7 +6459,14 @@
         "source_url": "https://www.ujaas.com/board-of-directors/"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Ujaas Energy",
+        "date": "1998",
+        "description": "Ujaas Energy's official board biography records Anurag Mundhra joining the company in 1998 and describes his finance and corporate-finance leadership.",
+        "source_url": "https://www.ujaas.com/board-of-directors/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -7056,7 +7063,14 @@
         "source_url": "https://dilipbuildcon.com/company/leadership/"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Served as President of the Madhya Pradesh Builders Association",
+        "date": "Previous professional role",
+        "description": "Dilip Buildcon's official leadership biography records that Dilip Suryavanshi served as President of the Madhya Pradesh Builders Association.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "social_profiles": [
       {
         "platform": "linkedin",
@@ -7220,7 +7234,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -7230,7 +7244,14 @@
         "source_url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Dilip Builders as an engineering graduate",
+        "date": "1995",
+        "description": "Dilip Buildcon's official leadership biography states that Devendra Jain joined Dilip Builders in 1995 as a fresh engineering graduate and later became Managing Director and CEO.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -7637,11 +7658,24 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Founded Sagar Group",
+        "date": "1983",
+        "description": "Sagar Group's official history states that the group came into existence in 1983 under the leadership of its founder and chairman, Sudhir Kumar Agrawal.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
+      },
+      {
+        "title": "Expanded Sagar Group across healthcare, industry, education and real estate",
+        "date": "Group development timeline",
+        "description": "The Group's official history describes operations across healthcare, textile and food-processing industries, education and real estate; this is a group milestone and not a personal wealth valuation.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -15980,7 +16014,7 @@
     "currency": "USD",
     "as_of_date": "2026-09-11",
     "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
-    "reviewed_at": "2026-12-28",
+    "reviewed_at": "2026-12-30",
     "regional_rankings": {},
     "compare_eligible": true,
     "achievements": [
@@ -16038,6 +16072,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -16055,7 +16095,15 @@
       }
     ],
     "family_members": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/udaykotak",
+        "official": false,
+        "evidence_url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india"
+      }
+    ],
     "image": {
       "url": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Uday_Kotak.jpeg",
@@ -16136,6 +16184,14 @@
         "evidence_url": "https://www.kotak.bank.in/en/investor-relations/governance.html",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/udaykotak",
+        "evidence_url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india",
+        "reviewed_at": "2026-12-30",
+        "notes": "X/Twitter's official 2014 India year-end article names @udaykotak among prominent Indian personalities who joined Twitter in 2014. The direct account URL is recorded as reported; current profile identity and verification badge were not rechecked."
       }
     ],
     "date_of_birth_source": {
@@ -21593,6 +21649,12 @@
         "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
         "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
         "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "The SAGE Group",
+        "title": "Dr. Sanjeev Agrawal — leadership timeline",
+        "url": "https://thesage.co.in/core-member",
+        "source_type": "official_biography"
       }
     ],
     "status": "published",
@@ -21681,6 +21743,26 @@
         "institution": "Maulana Azad National Institute of Technology (MANIT), Bhopal",
         "source_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
       }
+    ],
+    "achievements": [
+      {
+        "title": "Spearheaded SAGE University Bhopal's establishment",
+        "date": "2017",
+        "description": "The SAGE Group's leadership timeline attributes the establishment of SAGE University Bhopal to its institution-building timeline led by Dr. Sanjeev Agrawal.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Expanded the SAGE education footprint to Indore",
+        "date": "2020",
+        "description": "The SAGE Group timeline records the Indore campus expansion, adding AI, computing, design and business incubation centres.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Launched Apollo SAGE Hospitals in Bhopal",
+        "date": "2023",
+        "description": "The SAGE Group's leadership timeline records the launch of the Apollo SAGE tertiary super-speciality hospital partnership in Bhopal.",
+        "source_url": "https://thesage.co.in/core-member"
+      }
     ]
   },
   {
@@ -21712,6 +21794,12 @@
         "publisher": "Tanman India",
         "url": "https://tanmanindia.com/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "publisher": "Tanman India / BVPPL",
+        "title": "Exclusive Interview — Govind Goyal, Founder of BVPPL",
+        "url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl",
+        "source_type": "official_interview"
       }
     ],
     "status": "published",
@@ -21766,7 +21854,7 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29",
+    "reviewed_at": "2026-12-30",
     "media_mentions": [
       {
         "mention_id": "govind-goyal-tanman-india-bvppl-1",
@@ -21776,6 +21864,20 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Started BVPPL's local FMCG business with Bhaskar Salt",
+        "date": "2006",
+        "description": "A first-person interview on the company's official brand website describes the BVPPL journey as beginning in 2006 with the launch of Bhaskar Salt; the About Us page separately describes an earlier one-person operating history from 1969, so the dates refer to different stages rather than a single incorporation claim.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Expanded BVPPL into detergent and spice product categories",
+        "date": "2008 and 2018",
+        "description": "The company-published founder interview records expansion into detergents in 2008 and launch of Big Boss Spices in 2018. This describes business development, not personal wealth.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
       }
     ]
   },
@@ -23848,8 +23950,28 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
-    "achievements": [],
+    "education": [
+      {
+        "qualification": "Matriculation completed in 1967",
+        "institution": "School not identified in the Government of India Padma Shri citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Entered the explosives supply trade",
+        "date": "1979",
+        "description": "The Government of India Padma Shri citation states that he entered the explosives supply trade in 1979, laying the foundation for the Solar Group.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      },
+      {
+        "title": "Established the Solar Group's first explosives manufacturing unit",
+        "date": "1995",
+        "description": "The Government of India Padma Shri citation records that he established the Solar Group's first explosives manufacturing unit in 1995.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      }
+    ],
     "source_of_wealth": "Business interests associated with Solar Industries India, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.15 billion",
     "wealth_scope": "Individual third-party estimate reported by Forbes India; it is not an audited personal balance sheet or liquid cash.",
@@ -23872,6 +23994,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "Government of India, Padma Awards",
+        "title": "Padma Shri citation — Satyanarayan Nandlal Nuwal (2026)",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1",
+        "source_type": "official_biography"
       }
     ],
     "public_reference_sources": [
@@ -29559,6 +29687,12 @@
       {
         "url": "https://www.mahindra.com/annual-report-FY2026/512/",
         "source_type": "official_biography"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/events/brands-on-2018",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -29601,6 +29735,14 @@
         "evidence_url": null,
         "reviewed_at": null,
         "notes": "Not independently matched in this release; no account or identity link has been inferred."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/anandmahindra",
+        "evidence_url": "https://blog.x.com/en/events/brands-on-2018",
+        "reviewed_at": "2026-12-30",
+        "notes": "X/Twitter's official India brand-voices article identifies Anand Mahindra and cites @anandmahindra as his account. The direct account URL is recorded as reported; current profile identity and verification badge were not rechecked."
       }
     ],
     "reviewed_at": "2026-12-30",
@@ -29637,6 +29779,15 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/anandmahindra",
+        "official": false,
+        "evidence_url": "https://blog.x.com/en/events/brands-on-2018"
       }
     ]
   },
