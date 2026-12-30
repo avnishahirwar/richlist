@@ -205,7 +205,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
 /* Market-style net-worth directory */
 .market-table-container { display:block; min-width:0; }
 .market-table-scroll { width:100%; overflow-x:auto; border:1px solid var(--line); background:#0d141f; }
-.market-table { width:100%; min-width:920px; border-collapse:collapse; text-align:left; }
+.market-table { width:100%; min-width:1320px; border-collapse:collapse; text-align:left; }
 .market-table th { padding:15px 16px; border-bottom:1px solid #3a4553; color:#9ba6b4; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; background:#111a27; }
 .market-table td { padding:14px 16px; border-bottom:1px solid rgba(144,157,174,.2); vertical-align:middle; }
 .market-table tbody tr:last-child td { border-bottom:0; }
@@ -214,6 +214,8 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .market-rank-cell { width:76px; text-align:center; }
 .market-rank-cell strong { display:block; color:#f0e7d5; font:22px var(--serif); }
 .market-rank-cell small,.market-person-details small,.market-worth-cell small,.market-change-cell small { display:block; margin-top:4px; color:#8995a4; font-size:10px; line-height:1.4; }
+.market-geographic-rank-cell { width:90px; text-align:center; white-space:nowrap; }
+.market-geographic-rank-cell strong { display:block; color:#e7d8b8; font:16px var(--serif); }
 .market-person-cell { min-width:250px; }
 .market-person-link { display:flex; align-items:center; gap:13px; min-width:220px; }
 .market-avatar { width:48px; height:48px; flex:0 0 48px; display:grid; place-items:center; overflow:hidden; border-radius:4px; color:var(--gold); background:#172333; font:18px var(--serif); }

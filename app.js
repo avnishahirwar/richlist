@@ -156,6 +156,18 @@
     row.append(cell);
   }
 
+  function makeGeographicRankCell(value, label) {
+    const cell = document.createElement("td");
+    cell.className = "market-geographic-rank-cell";
+    const numeric = Number(value);
+    const ranked = Number.isInteger(numeric) && numeric > 0;
+    const number = document.createElement("strong");
+    number.textContent = ranked ? "#" + numeric : "—";
+    number.setAttribute("aria-label", ranked ? label + " #" + numeric : label + ": Not ranked");
+    cell.append(number);
+    return cell;
+  }
+
   function makeRow(profile) {
     const row = document.createElement("tr");
     row.className = "market-row";
@@ -166,8 +178,14 @@
     const rankNumber = document.createElement("strong");
     rankNumber.textContent = rank ? String(rank) : "—";
     const rankScope = document.createElement("small");
-    rankScope.textContent = profile.rank_scope === "Global" ? "World" : "India";
+    const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
+    rankScope.textContent = profile.rank_scope === "Global" ? (hindi ? "विश्व" : "World") : (hindi ? "भारत" : "India");
     rankCell.append(rankNumber,rankScope);
+
+    const worldRankCell = makeGeographicRankCell(profile.rank_global_2026, hindi ? "विश्व रैंक" : "World Rank");
+    const indiaRankCell = makeGeographicRankCell(profile.rank_india_2026, hindi ? "भारत रैंक" : "India Rank");
+    const mpRankCell = makeGeographicRankCell(profile.regional_rankings?.madhya_pradesh_2026, hindi ? "मध्य प्रदेश रैंक" : "MP Rank");
+    const bhopalRankCell = makeGeographicRankCell(profile.regional_rankings?.bhopal_2026, hindi ? "भोपाल रैंक" : "Bhopal Rank");
 
     const personCell = document.createElement("td");
     personCell.className = "market-person-cell";
@@ -229,7 +247,7 @@
     worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
     worthCell.append(worth,worthDate);
 
-    row.append(rankCell,personCell,ageCell,worthCell);
+    row.append(rankCell,worldRankCell,indiaRankCell,mpRankCell,bhopalRankCell,personCell,ageCell,worthCell);
     const trend = analysis(profile);
     addChangeCell(row,trend.last,"Awaiting verified history");
     addChangeCell(row,trend.yoy,"One-year history unavailable");
@@ -271,7 +289,11 @@
     table.className = "market-table";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    ["Rank","Person","Age","Net worth","Last change","Year-over-year","Trend"].forEach(label => {
+    const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
+    const columnLabels = hindi
+      ? ["सूची रैंक", "विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक", "व्यक्ति", "आयु", "कुल संपत्ति", "हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
+      : ["List Rank", "World Rank", "India Rank", "MP Rank", "Bhopal Rank", "Person", "Age", "Net worth", "Last change", "Year-over-year", "Trend"];
+    columnLabels.forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
       th.textContent = label;
