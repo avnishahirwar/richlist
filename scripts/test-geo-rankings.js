@@ -62,6 +62,29 @@ const bhopal = published.filter(profile =>
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
 assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
+const annualForbesProfiles = published.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026));
+assert.equal(annualForbesProfiles.length, 47,
+  "The 47 additional global candidate profiles must be separately identified as Forbes annual-source records.");
+for (const profile of annualForbesProfiles) {
+  assert.ok(profile.forbes_annual_rank_2026 >= 1 && profile.forbes_annual_rank_2026 <= 100,
+    profile.slug + " must retain its Forbes annual source rank.");
+  assert.equal(profile.rank_global_2026, null,
+    profile.slug + " must not mix the March annual rank into the current World rank field.");
+  assert.equal(profile.rank_global_personal_2026, null,
+    profile.slug + " must not receive a RICHLIST personal-rank assignment from a third-party annual rank.");
+  assert.equal(profile.estimated_net_worth, null,
+    profile.slug + " must keep the Forbes annual value in the separate third-party-estimate field.");
+  assert.equal(profile.compare_eligible, false,
+    profile.slug + " must not enter current-date personal wealth comparisons.");
+  const estimate = (profile.third_party_wealth_estimates || []).find(item =>
+    item.publisher === "Forbes" && item.list_name === "World's Billionaires 2026");
+  assert.ok(estimate, profile.slug + " must retain the separate Forbes annual estimate.");
+  assert.equal(estimate.valuation_date, "2026-03-01");
+  assert.equal(estimate.published_date, "2026-03-10");
+  assert.ok(estimate.source_url && /^https:\/\//.test(estimate.source_url));
+}
+
+
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
   "bajaj-family": 12,
