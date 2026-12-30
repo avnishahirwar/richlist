@@ -2119,6 +2119,20 @@
         "label": "Instagram — reported account",
         "url": "https://www.instagram.com/gautam.adani/",
         "official": false
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/adanigautam"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/gautam_adani",
+        "official": false,
+        "evidence_url": "https://x.com/gautam_adani"
       }
     ],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
@@ -2134,7 +2148,7 @@
       "Adani Ports"
     ],
     "rank_india_2026": 1,
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "2026 India rich-list release — valuation date and family-linked estimate",
@@ -2203,6 +2217,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "X",
+        "title": "X — reported public account — public identity match; platform badge not checked",
+        "url": "https://x.com/gautam_adani",
+        "source_type": "reported_social_reference"
       }
     ],
     "rank_scope": "India",
@@ -2267,6 +2293,22 @@
         "evidence_url": "https://www.adani.com/about-us/leadership/gautam-adani",
         "reviewed_at": "2026-12-28",
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "evidence_url": "https://in.linkedin.com/in/adanigautam",
+        "reviewed_at": "2026-12-30",
+        "notes": "Search-indexed LinkedIn profile matches Gautam Adani, Adani Group and Ahmedabad; identity aligns with the official Adani Group leadership biography. Platform verification badge was not checked, so this link is reported only."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/gautam_adani",
+        "evidence_url": "https://x.com/gautam_adani",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile uses @gautam_adani, describes the account as Chairman of Adani Group and links to adani.com. This is an identity match from the public profile, not a check of an X verification badge."
       }
     ],
     "personal_assets": [
@@ -5926,7 +5968,22 @@
       "card_for_sha256": "9ac46e60a020857ebdbb447e84f76d1f700a95ac27aa9086a64f23db06919b41",
       "card_url": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait-320.webp?v=1120321aa9e9"
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/kiranshaw",
+        "official": false,
+        "evidence_url": "https://x.com/kiranshaw"
+      }
+    ],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
     "estimated_net_worth": "3.28 billion",
     "wealth_scope": "Estimate reported for Kiran Mazumdar-Shaw in the 2026 India rich-list; it is a dated third-party estimate, not a verified statement of liquid wealth.",
@@ -5939,7 +5996,7 @@
       "Biocon Biologics",
       "Syngene International"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -6022,6 +6079,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "X",
+        "title": "X — reported public account — public identity match; platform badge not checked",
+        "url": "https://x.com/kiranshaw",
+        "source_type": "reported_social_reference"
       }
     ],
     "regional_rankings": {},
@@ -6083,6 +6152,22 @@
         "evidence_url": "https://kiranshaw.blog/home/",
         "reviewed_at": "2026-12-28",
         "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Search-indexed LinkedIn profile matches Kiran Mazumdar Shaw, Biocon Group and Bengaluru; profile activity and identity align with Biocon's official Executive Chairperson biography. Platform verification badge was not checked."
+      },
+      {
+        "platform": "x",
+        "status": "reported",
+        "url": "https://x.com/kiranshaw",
+        "evidence_url": "https://x.com/kiranshaw",
+        "reviewed_at": "2026-12-30",
+        "notes": "Public X profile uses @kiranshaw, describes the account as Executive Chairperson of Biocon Limited and links to biocon.com. This is an identity match from the public profile, not a check of an X verification badge."
       }
     ],
     "media_mentions": [
@@ -6168,12 +6253,20 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1"
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6216,6 +6309,12 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -6258,6 +6357,14 @@
         "evidence_url": "https://agarwalcoal.com/cmd-corner",
         "reviewed_at": "2026-12-28",
         "notes": "Official chairman's corner at Agarwal Coal identifies Vinod K. Agarwal and confirms his current company role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "reviewed_at": "2026-12-30",
+        "notes": "Search-indexed LinkedIn profile matches Vinod Agarwal, Agarwal Coal Corporation and Madhya Pradesh; the profile posts and company references align with the corporation's official CMD biography. Platform verification badge was not checked."
       }
     ],
     "reported_age": 57,
@@ -6934,7 +7041,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6950,7 +7057,15 @@
       }
     ],
     "achievements": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4"
+      }
+    ],
     "sources": [
       {
         "title": "Leadership — Dilip Suryavanshi",
@@ -6985,6 +7100,12 @@
         "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -7027,6 +7148,14 @@
         "evidence_url": "https://dilipbuildcon.com/company/leadership/",
         "reviewed_at": "2026-12-28",
         "notes": "Official company leadership profile names the chairman and confirms civil engineering education."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "reviewed_at": "2026-12-30",
+        "notes": "Search-indexed LinkedIn profile matches Dilip Suryavanshi, Dilip Buildcon Ltd. and Bhopal; this aligns with the company's official Chairman and Managing Director biography. Platform verification badge was not checked."
       }
     ],
     "date_of_birth_status": "verified",
@@ -21458,6 +21587,12 @@
         "publisher": "The SAGE Group",
         "url": "https://thesage.co.in/experience-with-er-sanjeev-agrawal",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "source_type": "reported_social_reference"
       }
     ],
     "status": "published",
@@ -21469,7 +21604,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21510,9 +21653,17 @@
         "evidence_url": "https://thesage.co.in/about-us/",
         "reviewed_at": "2026-12-29",
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
+      },
+      {
+        "platform": "linkedin",
+        "status": "reported",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "reviewed_at": "2026-12-30",
+        "notes": "Search-indexed LinkedIn profile matches Sanjeev Kumar Agrawal, The SAGE Group India and Bhopal; the profile identifies MANIT and aligns with the group's official Chairman and Chancellor biographies. Platform verification badge was not checked."
       }
     ],
-    "reviewed_at": "2026-12-29",
+    "reviewed_at": "2026-12-30",
     "media_mentions": [
       {
         "mention_id": "sanjeev-agrawal-sage-international-school-bhopal-1",
@@ -21522,6 +21673,13 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Institution listed on public professional profile; qualification and study dates not stated",
+        "institution": "Maulana Azad National Institute of Technology (MANIT), Bhopal",
+        "source_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
       }
     ]
   },
@@ -24714,8 +24872,26 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
-    "achievements": [],
+    "education": [
+      {
+        "qualification": "Engineering degree",
+        "institution": "College of Engineering, Chennai",
+        "source_url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan"
+      },
+      {
+        "qualification": "Master's degree in Management (MBA)",
+        "institution": "Purdue University, USA",
+        "source_url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Honorary Doctorate of Management from Purdue University",
+        "date": "2014",
+        "description": "Purdue University conferred an honorary Doctorate of Management in recognition of his contributions to management.",
+        "source_url": "https://www.tvsmotor.com/media/press-release/purdue-university-usa-honours-mr-venu-srinivasan"
+      }
+    ],
     "source_of_wealth": "Business interests associated with TVS Motor Company, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "7.2 billion",
     "wealth_scope": "Individual third-party estimate reported by Forbes India; it is not an audited personal balance sheet or liquid cash.",
@@ -24738,6 +24914,10 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan",
+        "source_type": "official_biography"
       }
     ],
     "public_reference_sources": [
@@ -29338,7 +29518,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts, magna cum laude",
+        "institution": "Harvard College",
+        "year": "1977",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Harvard Business School",
+        "year": "1981",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Mahindra & Mahindra, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.65 billion",
@@ -29362,6 +29555,10 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.mahindra.com/annual-report-FY2026/512/",
+        "source_type": "official_biography"
       }
     ],
     "public_reference_sources": [
