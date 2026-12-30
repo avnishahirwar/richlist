@@ -14,7 +14,8 @@ import {
   baseToMonthlyFlow,
   financialTimeline,
   advancedProjection,
-  durationBreakdown
+  durationBreakdown,
+  incomeRateBreakdown
 } from "../assets/compare-finance.js";
 
 assert.equal(numberValue("1,234.5"), 1234.5);
@@ -40,6 +41,9 @@ assert.equal(timeline.savingsMonthsForGap,37.5);
 assert.equal(timeline.requiredMonthlySavings.oneYear,6.25);
 assert.equal(timeline.requiredMonthlySavings.fiveYears,1.25);
 assert.equal(timeline.requiredMonthlySavings.tenYears,0.625);
+const personalTimeline = financialTimeline({target:2,current:0,monthlySalary:0.2,monthlySavings:0.1});
+assert.equal(personalTimeline.grossMonthsFromZero,10);
+assert.equal(personalTimeline.savingsMonthsForGap,20);
 const salaryOnlyTimeline = financialTimeline({target:100,current:25,monthlySalary:5,monthlySavings:null});
 assert.equal(salaryOnlyTimeline.grossMonthsForGap,15);
 assert.equal(salaryOnlyTimeline.savingsMonthsForGap,null);
@@ -52,7 +56,24 @@ const noMonthlyInputsTimeline = financialTimeline({target:100,current:25,monthly
 assert.equal(noMonthlyInputsTimeline.gap,75);
 assert.equal(noMonthlyInputsTimeline.requiredMonthlySavings.oneYear,6.25);
 assert.equal(noMonthlyInputsTimeline.savingsMonthsForGap,null);
-assert.deepEqual(durationBreakdown(12),{days:366,months:12,years:1});
+const oneYearDuration = durationBreakdown(12);
+assert.ok(Math.abs(oneYearDuration.days - 365.2425) < 1e-9);
+assert.ok(Math.abs(oneYearDuration.weeks - 365.2425 / 7) < 1e-9);
+assert.ok(Math.abs(oneYearDuration.hours - 365.2425 * 24) < 1e-9);
+assert.equal(oneYearDuration.months,12);
+assert.equal(oneYearDuration.years,1);
+assert.ok(oneYearDuration.seconds > oneYearDuration.minutes);
+assert.ok(oneYearDuration.minutes > oneYearDuration.hours);
+
+const salaryRates = incomeRateBreakdown(20000);
+assert.equal(salaryRates.perMonth,20000);
+assert.equal(salaryRates.perYear,240000);
+assert.ok(Math.abs(salaryRates.perDay - 20000 / (365.2425 / 12)) < 1e-9);
+assert.ok(Math.abs(salaryRates.perHour - salaryRates.perDay / 24) < 1e-9);
+assert.ok(Math.abs(salaryRates.perMinute - salaryRates.perHour / 60) < 1e-9);
+assert.ok(Math.abs(salaryRates.perSecond - salaryRates.perMinute / 60) < 1e-12);
+assert.ok(Math.abs(salaryRates.perWeek - salaryRates.perDay * 7) < 1e-9);
+assert.equal(incomeRateBreakdown(-1),null);
 assert.equal(financialTimeline({target:10,current:10,monthlySalary:0,monthlySavings:0}).savingsMonthsForGap,0);
 
 const flatProjection = advancedProjection({
@@ -177,13 +198,21 @@ assert.ok(ui.includes("copy.grossTime") && ui.includes("copy.grossGapTime") && u
   "The report must distinguish total salary time, salary time for the remaining gap and savings time.");
 assert.ok(ui.includes("copy.saveOneYear") && ui.includes("copy.saveFiveYears") && ui.includes("copy.saveTenYears"),
   "The table must show required monthly savings for 1, 5 and 10 year target horizons.");
-assert.ok(ui.includes("localeNumber(duration.days,0)") && ui.includes("localeNumber(duration.months,1)") && ui.includes("localeNumber(duration.years,2)"),
-  "Durations must display days, months and years.");
+assert.ok(ui.includes("duration.seconds") && ui.includes("duration.minutes") && ui.includes("duration.hours") &&
+  ui.includes("duration.days") && ui.includes("duration.weeks") && ui.includes("duration.months") && ui.includes("duration.years"),
+  "Durations must display seconds, minutes, hours, days, weeks, months and years.");
+assert.ok(ui.includes("incomeRateBreakdown") && ui.includes("createIncomeRateTable") &&
+  ui.includes("earningsRateTableHtml") && ui.includes("copy.perSecond") && ui.includes("copy.perYear"),
+  "The report and HTML export must show salary-equivalent earnings per second through year.");
+assert.ok(ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
+  ui.includes("comparisons.map(()=>savingsRateFormatted)"),
+  "Personal earning/savings timelines and savings percentage must remain available without a published comparison estimate.");
 assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
   "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
-assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent)") &&
+assert.ok(ui.includes("const financeTable = createFinanceTable(") &&
+  ui.includes("personalSalaryTime") && ui.includes("personalSavingsTime") &&
   ui.includes("report.financeTableHtml"),
   "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
 assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
@@ -212,4 +241,7 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(savingsInput && !/\brequired\b/.test(savingsInput[0]), path + " monthly savings must be optional.");
 }
 
-console.log("RICHLIST comparison directory and chart tests passed.");
+assert.ok(ui.includes("copy.incomeRateTitle") && ui.includes("copy.personalSalaryTime") &&
+  ui.includes("copy.personalSavingsTime"),
+  "Bilingual report labels must cover income rates and personal salary/savings timelines.");
+console.log("RICHLIST comparison directory, earnings-rate and chart tests passed.");

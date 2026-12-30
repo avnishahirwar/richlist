@@ -153,12 +153,35 @@ export function advancedProjection({
   };
 }
 
-export function durationBreakdown(months) {
-  if (months === 0) return { days: 0, months: 0, years: 0 };
-  if (!Number.isFinite(months) || months < 0) return null;
+export function incomeRateBreakdown(monthlyAmount) {
+  if (!Number.isFinite(monthlyAmount) || monthlyAmount < 0) return null;
+  const daysPerYear = 365.2425;
+  const daysPerMonth = daysPerYear / 12;
+  const perDay = monthlyAmount / daysPerMonth;
+  const perHour = perDay / 24;
   return {
-    days: Math.ceil(months * 365.2425 / 12),
+    perSecond: perHour / 3600,
+    perMinute: perHour / 60,
+    perHour,
+    perDay,
+    perWeek: perDay * 7,
+    perMonth: monthlyAmount,
+    perYear: monthlyAmount * 12
+  };
+}
+
+export function durationBreakdown(months) {
+  if (!Number.isFinite(months) || months < 0) return null;
+  const years = months / 12;
+  const days = years * 365.2425;
+  const hours = days * 24;
+  return {
+    seconds: hours * 3600,
+    minutes: hours * 60,
+    hours,
+    days,
+    weeks: days / 7,
     months,
-    years: months / 12
+    years
   };
 }

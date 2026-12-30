@@ -5,8 +5,9 @@ import {
   baseToMonthlyFlow,
   financialTimeline,
   advancedProjection,
-  durationBreakdown
-} from "/assets/compare-finance.js?v=20261230-advanced-report-2";
+  durationBreakdown,
+  incomeRateBreakdown
+} from "/assets/compare-finance.js?v=20261230-income-time-breakdown-1";
 
 (() => {
   "use strict";
@@ -89,9 +90,25 @@ import {
     grossGapTime:"बाकी अंतर सैलरी से कमाने का समय",
     savingsTime:"मौजूदा बचत से लक्ष्य तक समय",
     savingTarget:"लक्ष्य तक पहुँचने के लिए मासिक बचत",
+    seconds:"सेकंड",
+    minutes:"मिनट",
+    hours:"घंटे",
     days:"दिन",
+    weeks:"वीक",
     months:"माह",
     years:"वर्ष",
+    perSecond:"प्रति सेकंड",
+    perMinute:"प्रति मिनट",
+    perHour:"प्रति घंटे",
+    perDay:"प्रति दिन",
+    perWeek:"प्रति सप्ताह",
+    perMonth:"प्रति माह",
+    perYear:"प्रति वर्ष",
+    incomeRateTitle:"समय के अनुसार आपकी अनुमानित सकल कमाई",
+    period:"समय अवधि",
+    grossIncome:"अनुमानित सकल कमाई",
+    personalSalaryTime:"आपकी मौजूदा संपत्ति जितनी सैलरी कमाने का समय",
+    personalSavingsTime:"उतनी राशि बचत से जमा करने का समय",
     table:"वित्तीय तुलना तालिका",
     profile:"प्रोफ़ाइल",
     targetWorth:"प्रकाशित संपत्ति",
@@ -107,7 +124,7 @@ import {
     pieTitle:"संपत्ति लक्ष्य का Pie Chart",
     currentShare:"आपकी मौजूदा संपत्ति",
     gapShare:"लक्ष्य तक बाकी",
-    assumptions:"समय केवल सीधी salary/savings जमा करने का गणित है। इसमें tax, खर्च, महँगाई, ब्याज, निवेश रिटर्न या संपत्ति के मूल्य में बदलाव शामिल नहीं हैं। Gross salary को बचत नहीं माना गया है।",
+    assumptions:"समय केवल सीधी salary/savings जमा करने का गणित है। इसमें tax, खर्च, महँगाई, ब्याज, निवेश रिटर्न या संपत्ति के मूल्य में बदलाव शामिल नहीं हैं। Gross salary को बचत नहीं माना गया है। कमाई की प्रति-समय-दर 365.2425 दिन प्रति वर्ष और 12 औसत कैलेंडर महीनों पर आधारित सकल सैलरी का सीधा विभाजन है।",
     annualReturn:"मान्य सालाना रिटर्न",
     annualInflation:"मान्य सालाना महँगाई दर",
     advancedProjection:"Compound Growth और महँगाई के आधार पर प्रोजेक्शन",
@@ -184,9 +201,25 @@ import {
     grossGapTime:"Gross salary time for the remaining gap",
     savingsTime:"Time to match using current savings",
     savingTarget:"Monthly savings needed to reach the target",
+    seconds:"seconds",
+    minutes:"minutes",
+    hours:"hours",
     days:"days",
+    weeks:"weeks",
     months:"months",
     years:"years",
+    perSecond:"Per second",
+    perMinute:"Per minute",
+    perHour:"Per hour",
+    perDay:"Per day",
+    perWeek:"Per week",
+    perMonth:"Per month",
+    perYear:"Per year",
+    incomeRateTitle:"Estimated gross earnings by time unit",
+    period:"Time period",
+    grossIncome:"Estimated gross earnings",
+    personalSalaryTime:"Time to earn your current net worth from salary",
+    personalSavingsTime:"Time to accumulate the same amount through savings",
     table:"Financial comparison table",
     profile:"Profile",
     targetWorth:"Published net worth",
@@ -202,7 +235,7 @@ import {
     pieTitle:"Net-worth target pie chart",
     currentShare:"Your current net worth",
     gapShare:"Remaining to target",
-    assumptions:"Timelines are straight-line salary/savings arithmetic only. They exclude tax, living costs, inflation, interest, investment returns and changes in wealth estimates. Gross salary is not treated as savings.",
+    assumptions:"Timelines are straight-line salary/savings arithmetic only. They exclude tax, living costs, inflation, interest, investment returns and changes in wealth estimates. Gross salary is not treated as savings. Earnings per time unit divide gross monthly salary evenly across 12 average calendar months and 365.2425 days per year.",
     annualReturn:"Assumed annual return",
     annualInflation:"Assumed annual inflation",
     advancedProjection:"Compound-growth and inflation-adjusted projection",
@@ -316,9 +349,23 @@ import {
     if (months === null || !Number.isFinite(months)) return copy.notAvailable;
     const duration = durationBreakdown(months);
     if (!duration) return copy.notAvailable;
-    return localeNumber(duration.days,0) + " " + copy.days + " · " +
-      localeNumber(duration.months,1) + " " + copy.months + " · " +
-      localeNumber(duration.years,2) + " " + copy.years;
+    return [
+      [duration.seconds,copy.seconds,0],
+      [duration.minutes,copy.minutes,0],
+      [duration.hours,copy.hours,1],
+      [duration.days,copy.days,1],
+      [duration.weeks,copy.weeks,1],
+      [duration.months,copy.months,1],
+      [duration.years,copy.years,2]
+    ].map(([value,label,digits])=>localeNumber(value,digits)+" "+label).join(" · ");
+  }
+
+  function formatCurrencyAmount(value,currency) {
+    return new Intl.NumberFormat(locale === "hi" ? "hi-IN" : "en-IN", {
+      style:"currency",
+      currency,
+      maximumFractionDigits:6
+    }).format(value);
   }
 
   function configureCurrencyUnits() {
@@ -412,7 +459,8 @@ import {
       ': ' + escapeHtml(report.created) + '</div><h1>' + escapeHtml(copy.report) + '</h1><h2>' +
       escapeHtml(copy.ownWorth) + ': ' + escapeHtml(report.ownFormatted) + '</h2><p>' +
       escapeHtml(copy.private) + '</p></section><h2>' + escapeHtml(copy.inputs) + '</h2>' +
-      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
+      (report.inputTableHtml || "") + '<h2>' + escapeHtml(copy.incomeRateTitle) + '</h2>' +
+      (report.earningsRateTableHtml || "") + '<h2>' + escapeHtml(copy.profileResults) + '</h2>' +
       '<div class="compare-result-grid">' + cards + '</div><h2>' + escapeHtml(copy.charts) + '</h2>' +
       '<h2>' + escapeHtml(copy.advancedProjection) + '</h2>' + (report.chartsHtml || "") + '<h2>' + escapeHtml(copy.table) + '</h2>' +
       (report.financeTableHtml || "") + '<p>' + escapeHtml(copy.assumptions) + '</p><p>' + escapeHtml(copy.projectionAssumptions) + '</p><footer>' +
@@ -594,7 +642,48 @@ import {
     return wrapper;
   }
 
-  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount, annualReturnPercent, annualInflationPercent) {
+  function createIncomeRateTable(salaryAmount,currency) {
+    const wrapper=document.createElement("div");
+    wrapper.className="finance-table-wrap";
+    const table=document.createElement("table");
+    table.className="finance-table finance-input-table income-rate-table";
+    table.setAttribute("aria-label",copy.incomeRateTitle);
+    const thead=document.createElement("thead");
+    const header=document.createElement("tr");
+    [copy.period,copy.grossIncome].forEach(label=>{
+      const th=document.createElement("th");
+      th.scope="col";
+      th.textContent=label;
+      header.append(th);
+    });
+    thead.append(header);
+    const tbody=document.createElement("tbody");
+    const rates=salaryAmount===null?null:incomeRateBreakdown(salaryAmount);
+    const rows=[
+      [copy.perSecond,rates?formatCurrencyAmount(rates.perSecond,currency):copy.notEntered],
+      [copy.perMinute,rates?formatCurrencyAmount(rates.perMinute,currency):copy.notEntered],
+      [copy.perHour,rates?formatCurrencyAmount(rates.perHour,currency):copy.notEntered],
+      [copy.perDay,rates?formatCurrencyAmount(rates.perDay,currency):copy.notEntered],
+      [copy.perWeek,rates?formatCurrencyAmount(rates.perWeek,currency):copy.notEntered],
+      [copy.perMonth,rates?formatCurrencyAmount(rates.perMonth,currency):copy.notEntered],
+      [copy.perYear,rates?formatCurrencyAmount(rates.perYear,currency):copy.notEntered]
+    ];
+    rows.forEach(([label,value])=>{
+      const row=document.createElement("tr");
+      const heading=document.createElement("th");
+      heading.scope="row";
+      heading.textContent=label;
+      const cell=document.createElement("td");
+      cell.textContent=value;
+      row.append(heading,cell);
+      tbody.append(row);
+    });
+    table.append(thead,tbody);
+    wrapper.append(table);
+    return wrapper;
+  }
+
+  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount, annualReturnPercent, annualInflationPercent, savingsRateFormatted, personalSalaryTime, personalSavingsTime) {
     const wrapper=document.createElement("div");
     wrapper.className="finance-table-wrap";
     const table=document.createElement("table");
@@ -616,28 +705,30 @@ import {
     const rows=[
       {label:copy.targetWorth,values:comparisons.map(item=>item.formatted)},
       {label:copy.yourWorth,values:comparisons.map(()=>formatNetWorth(ownWorth,currency))},
-      {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):copy.notAvailable)},
-      {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":copy.notAvailable)},
+      {label:copy.gap,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.gap,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.percentReached,values:comparisons.map(item=>item.finance?localeNumber(item.finance.progressPercent,1)+"%":(item.financeUnavailable||copy.notAvailable))},
       {label:copy.salary,values:comparisons.map(()=>salaryValue)},
       {label:copy.savings,values:comparisons.map(()=>savingsValue)},
-      {label:copy.savingsRate,values:comparisons.map(item=>item.finance&&item.finance.savingsRatePercent!==null?localeNumber(item.finance.savingsRatePercent,1)+"%":copy.notAvailable)},
+      {label:copy.savingsRate,values:comparisons.map(()=>savingsRateFormatted)},
+      {label:copy.personalSalaryTime,values:comparisons.map(()=>personalSalaryTime)},
+      {label:copy.personalSavingsTime,values:comparisons.map(()=>personalSavingsTime)},
       {label:copy.annualReturn,values:comparisons.map(()=>localeNumber(annualReturnPercent,1)+"%")},
       {label:copy.annualInflation,values:comparisons.map(()=>localeNumber(annualInflationPercent,1)+"%")},
-      {label:copy.earnFull,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):copy.notAvailable)},
-      {label:copy.earnGap,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):copy.notAvailable)},
-      {label:copy.saveEta,values:comparisons.map(item=>item.finance&&item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):copy.notAvailable)},
-      {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):copy.notAvailable)},
-      {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):copy.notAvailable)},
-      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):copy.notAvailable)},
-      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):copy.notAvailable)},
-      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):copy.notAvailable)},
-      {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):copy.notAvailable)},
-      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):copy.notAvailable)},
-      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):copy.notAvailable)},
-      {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):copy.notAvailable)},
-      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):copy.notAvailable)},
-      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):copy.notAvailable)},
-      {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):copy.notAvailable)},
+      {label:copy.earnFull,values:comparisons.map(item=>item.finance?(item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.earnGap,values:comparisons.map(item=>item.finance?(item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.saveEta,values:comparisons.map(item=>item.finance?(item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):copy.notAvailable):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):(item.financeUnavailable||copy.notAvailable))},
+      {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):(item.financeUnavailable||copy.notAvailable))},
       {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):copy.notAvailable)}
     ];
     rows.forEach(entry=>{
@@ -884,11 +975,28 @@ import {
     });
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
-    const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent);
     const savingsRate = monthlySalary !== null && monthlySalary > 0 && monthlySavings !== null
       ? monthlySavings/monthlySalary*100
       : null;
     const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
+    const personalTimeline = financialTimeline({
+      target:personal,
+      current:0,
+      monthlySalary,
+      monthlySavings
+    });
+    const personalSalaryTime = personalTimeline && personalTimeline.grossMonthsFromZero !== null
+      ? formatDuration(personalTimeline.grossMonthsFromZero)
+      : copy.notAvailable;
+    const personalSavingsTime = personalTimeline && personalTimeline.savingsMonthsForGap !== null
+      ? formatDuration(personalTimeline.savingsMonthsForGap)
+      : copy.notAvailable;
+    const incomeRateTable = createIncomeRateTable(salaryAmount,currency);
+    const financeTable = createFinanceTable(
+      comparisons,personal,currency,salaryAmount,savingsAmount,
+      annualReturnPercent,annualInflationPercent,savingsRateFormatted,
+      personalSalaryTime,personalSavingsTime
+    );
     const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted,annualReturnPercent,annualInflationPercent);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
@@ -900,6 +1008,7 @@ import {
       annualInflationPercent,
       comparisons,
       inputTableHtml: inputTable.outerHTML,
+      earningsRateTableHtml: incomeRateTable.outerHTML,
       chartsHtml: chartContainer.outerHTML,
       financeTableHtml: financeTable.outerHTML
     };
@@ -917,6 +1026,10 @@ import {
     const inputsHeading=document.createElement("h2");
     inputsHeading.textContent=copy.inputs;
     output.append(inputsHeading,inputTable);
+
+    const incomeRateHeading=document.createElement("h2");
+    incomeRateHeading.textContent=copy.incomeRateTitle;
+    output.append(incomeRateHeading,incomeRateTable);
 
     const profilesHeading=document.createElement("h2");
     profilesHeading.textContent=copy.profileResults;
