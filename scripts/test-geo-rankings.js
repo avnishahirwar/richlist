@@ -47,10 +47,10 @@ assert.equal(mergedWithNewPerson.find(profile => profile.slug === "existing-api-
 
 
 const globalTop100 = published.filter(profile =>
-  Number(profile.rank_global_2026) > 0 && Number(profile.rank_global_2026) <= 100
+  Number(profile.rank_global_personal_2026) > 0 && Number(profile.rank_global_personal_2026) <= 100
 );
 const indiaTop100 = published.filter(profile =>
-  profile.rank_scope === "India" && Number(profile.rank_india_2026) > 0 && Number(profile.rank_india_2026) <= 100
+  profile.rank_scope === "India" && Number(profile.rank_india_personal_2026) > 0 && Number(profile.rank_india_personal_2026) <= 100
 );
 const madhyaPradesh = published.filter(profile =>
   Number(profile.regional_rankings?.madhya_pradesh_2026) > 0
@@ -59,8 +59,8 @@ const bhopal = published.filter(profile =>
   Number(profile.regional_rankings?.bhopal_2026) > 0
 );
 
-assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
-assert.equal(indiaTop100.length, 41, "The India Top 100 currently includes forty-one source-reviewed profiles.");
+assert.equal(globalTop100.length, 41, "The World personal ranking excludes combined family fortunes and contains forty-one individually attributable profiles.");
+assert.equal(indiaTop100.length, 60, "The India personal ranking currently includes sixty individually attributable Forbes India estimates.");
 
 const newIndiaProfiles = {
   "radhakishan-damani-family": 11,
@@ -415,8 +415,8 @@ const fourRankDirectoryCases = [
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
 ];
 const rankFieldForTest = {
-  world: profile => profile.rank_global_2026,
-  india: profile => profile.rank_india_2026,
+  world: profile => profile.rank_global_personal_2026,
+  india: profile => profile.rank_india_personal_2026,
   "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
   bhopal: profile => profile.regional_rankings?.bhopal_2026
 };
