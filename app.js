@@ -281,7 +281,8 @@
     worthDate.textContent = profile.as_of_date ? "As of " + dateLabel(profile.as_of_date) + (profile.as_of_time ? " · " + profile.as_of_time : "") : "Valuation date unavailable";
     worthCell.append(worth,worthDate);
 
-    row.append(...rankCells,personCell,ageCell,worthCell);
+    const [primaryRankCell, ...secondaryRankCells] = rankCells;
+    row.append(primaryRankCell,personCell,worthCell,ageCell,...secondaryRankCells);
     const trend = analysis(profile);
     addChangeCell(row,trend.last,"Awaiting verified history");
     addChangeCell(row,trend.yoy,"One-year history unavailable");
@@ -325,10 +326,12 @@
     const headerRow = document.createElement("tr");
     const orderedRankScopes = [selectedRankScope, ...rankScopes.filter(scope => scope !== selectedRankScope)];
     const columnLabels = [
-      ...orderedRankScopes.map(scope => rankScopeLabels[scope]),
+      rankScopeLabels[orderedRankScopes[0]],
+      ...(hindi ? ["व्यक्ति", "कुल संपत्ति", "आयु"] : ["Person", "Net worth", "Age"]),
+      ...orderedRankScopes.slice(1).map(scope => rankScopeLabels[scope]),
       ...(hindi
-        ? ["व्यक्ति", "आयु", "कुल संपत्ति", "हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
-        : ["Person", "Age", "Net worth", "Last change", "Year-over-year", "Trend"])
+        ? ["हालिया बदलाव", "वर्ष-दर-वर्ष", "रुझान"]
+        : ["Last change", "Year-over-year", "Trend"])
     ];
     columnLabels.forEach(label => {
       const th = document.createElement("th");
@@ -341,7 +344,12 @@
     visible.forEach(profile=>body.append(makeRow(profile, orderedRankScopes)));
     table.append(head,body);
     scroll.append(table);
-    grid.append(scroll);
+    const note = document.createElement("p");
+    note.className = "market-table-note";
+    note.textContent = hindi
+      ? "— का अर्थ है कि व्यक्ति उस क्षेत्र की सूची में रैंक नहीं है। शेष कॉलम देखने के लिए तालिका को क्षैतिज रूप से स्क्रॉल करें।"
+      : "A dash means the person is not ranked in that region. Scroll horizontally to see the remaining columns.";
+    grid.append(scroll,note);
   }
 
   function render() {
