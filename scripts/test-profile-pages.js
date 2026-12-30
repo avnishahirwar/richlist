@@ -387,6 +387,6 @@ for (const [slug, url] of Object.entries(bloombergProfileSources)) {
   assert.ok(source, "Profile must link its verified Bloomberg external profile: " + slug);
   assert.equal(source.accessed_date, "2026-12-30",
     "Bloomberg source link must carry its actual access date: " + slug);
-  assert.match(source.title || "", /^Bloomberg Billionaires Index profile/,
+  assert.match(source.title || "", /^Bloomberg Billionaires Index (?:individual )?profile/,
     "Bloomberg links must be labelled as external source references, not copied ranking fields: " + slug);
 }
