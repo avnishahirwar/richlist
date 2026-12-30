@@ -1,4 +1,4 @@
-import { REGIONS, dateKeyInTimeZone, getDailyMovers, getRegionalLeader } from "/assets/today-data.js?v=8895fccc2f7f30be";
+import { REGIONS, dateKeyInTimeZone, getDailyMovers, getRegionalLeader, getTopMover } from "/assets/today-data.js?v=8895fccc2f7f30be";
 
 const TIME_ZONE = "Asia/Kolkata";
 const HINDI = document.documentElement.lang.toLowerCase().startsWith("hi");
@@ -75,7 +75,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
   }
 
   const list = make("ol", "today-mover-items");
-  movers.forEach(move => {
+  getTopMover(movers).forEach(move => {
     const item = make("li", "today-mover-item");
     const displayName = HINDI ? (move.name_hi || move.name) : move.name;
     const person = move.slug
