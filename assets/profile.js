@@ -414,6 +414,7 @@
 
   function renderSources(container, sources) {
     if (!container) return;
+    container.replaceChildren();
 
     const section = make("section", "profile-detail-section");
     section.append(make("h2", "detail-heading", "Sources & verification"));
@@ -680,42 +681,8 @@
     heading.append(asOf);
     panel.append(heading);
 
-    const independentEstimates = (Array.isArray(profile.third_party_wealth_estimates)
-      ? profile.third_party_wealth_estimates : []).filter(item =>
-        item && item.publisher && item.list_name &&
-        Number.isFinite(Number(item.estimate_usd_billion)) &&
-        Number(item.estimate_usd_billion) >= 0 &&
-        /^\d{4}-\d{2}-\d{2}$/.test(String(item.valuation_date || "")) &&
-        safeHttps(item.source_url)
-      );
-    if (independentEstimates.length && !document.getElementById("profile-independent-estimates")) {
-      const estimatesSection = make("section","wealth-source-comparison");
-      estimatesSection.id = "profile-independent-estimates";
-      estimatesSection.append(make("h3","",locale === "hi" ? "अन्य प्रकाशकों के संपत्ति अनुमान" : "Other publisher estimates"));
-      estimatesSection.append(make("p","profile-meta",locale === "hi"
-        ? "हर अनुमान की तारीख और पद्धति अलग हो सकती है। इन्हें एक ही वर्तमान मूल्य न मानें।"
-        : "Publisher estimates use different methods and valuation dates. They are separate observations, not one interchangeable current value."));
-      const estimateList = make("div","wealth-estimate-grid");
-      independentEstimates.forEach(item => {
-        const card = make("article","wealth-estimate-card");
-        card.append(make("strong","wealth-estimate-publisher",item.publisher));
-        card.append(make("span","wealth-estimate-list-name",item.list_name));
-        card.append(make("b","wealth-estimate-value","USD " + Number(item.estimate_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) + " billion"));
-        card.append(make("span","wealth-estimate-date",(locale === "hi" ? "मूल्यांकन तारीख: " : "Valuation date: ") + item.valuation_date));
-        card.append(make("span","wealth-estimate-scope",item.wealth_scope));
-        const sourceLink = make("a","wealth-source-link",locale === "hi" ? "मूल स्रोत ↗" : "Original source ↗");
-        sourceLink.href = safeHttps(item.source_url);
-        sourceLink.target = "_blank";
-        sourceLink.rel = "noopener noreferrer nofollow";
-        card.append(sourceLink);
-        estimateList.append(card);
-      });
-      estimatesSection.append(estimateList);
-      if (independentEstimates.some(item => item.note)) {
-        estimatesSection.append(make("p","wealth-chart-footnote",independentEstimates.map(item => item.note).filter(Boolean).join(" ")));
-      }
-      panel.append(estimatesSection);
-    }
+    // External publisher list cards are not reproduced on RICHLIST. Any source evidence
+    // remains in the person's own RICHLIST profile citations.
 
     const metrics = make("div","wealth-metrics");
     const addMetric = (label,value,note,positive) => {
@@ -726,7 +693,7 @@
       metrics.append(card);
     };
     const currency = profile.currency || "USD";
-    addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published","Third-party estimate · not liquid cash",null);
+    addMetric(tr("netWorth"),byId("profile-networth")?.textContent || "Not published",(locale === "hi" ? "दिनांकित स्रोत-आधारित अनुमान · नकद राशि नहीं" : "Dated source-based estimate · not liquid cash"),null);
     const lastChangeNote = !changes.last ? tr("awaiting")
       : changes.last.reference === "previous trading-day close"
         ? (locale === "hi" ? "पिछले कारोबारी दिन के बंद मूल्य की तुलना में; कंपनी का शेयर रिटर्न नहीं।" : "vs previous trading-day close; not the company's share-price return.")
@@ -774,7 +741,7 @@
       renderRange(hasYearRange ? 365*86400000 : null);
       chartFrame.append(chart);
       const first = history[0], latest = history[history.length-1];
-      const sourceLink = make("a","wealth-source-link","Data source: "+latest.source_name);
+      const sourceLink = make("span","wealth-source-link",locale === "hi" ? "RICHLIST में दर्ज स्रोत-तिथि वाला संपत्ति रिकॉर्ड" : "Source-dated wealth record in RICHLIST");
       sourceLink.href = latest.source_url;
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer nofollow";
@@ -1706,7 +1673,7 @@
         (profile.global_net_worth_currency || "USD") + " " + profile.global_estimated_net_worth);
     }
     if (profile.global_realtime_snapshot) {
-      addField(facts, locale === "hi" ? "Forbes Real-Time snapshot" : "Forbes Real-Time snapshot",
+      addField(facts, locale === "hi" ? "दैनिक संपत्ति स्नैपशॉट" : "Daily wealth snapshot",
         "USD " + Number(profile.global_realtime_snapshot.net_worth_usd_billion).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
           " billion · " + profile.global_realtime_snapshot.as_of_date + " · " + profile.global_realtime_snapshot.as_of_time);
     }
