@@ -265,6 +265,33 @@
           "url": "https://environmentclearance.nic.in/state/FB_ECGeneral_Report.aspx?pid=188884"
         }
       ]
+    },
+    {
+      "profile_slug": "suresh-singh-bhadoria",
+      "district_slug": "dewas",
+      "association_type": "institution_founder_and_campus",
+      "company": "Amaltas Educational Welfare Society; Amaltas University",
+      "location_label_en": "Founder-led institution / campus · Dewas",
+      "location_label_hi": "संस्थापक-नेतृत्व वाला संस्थान / परिसर · देवास",
+      "evidence_en": "Amaltas University's official founder-chairman page identifies Suresh Singh Bhadoria as the founding society's Founder Chairman. The university's official institutional information and UGC disclosure place the campus at Village Bangar, Dewas. This supports an institutional business-base association, not personal residence or personal net worth.",
+      "evidence_hi": "Amaltas University का आधिकारिक Founder Chairman पृष्ठ Suresh Singh Bhadoria को संस्थापक सोसायटी का Founder Chairman बताता है। विश्वविद्यालय की आधिकारिक जानकारी और UGC disclosure परिसर का पता Village Bangar, Dewas बताते हैं। यह संस्थागत/व्यवसायिक स्थान-संबंध का प्रमाण है, निजी निवास या व्यक्तिगत नेट-वर्थ का नहीं।",
+      "sources": [
+        {
+          "publisher": "Amaltas University",
+          "title": "Founder Chairman's Message — Suresh Singh Bhadoria",
+          "url": "https://amaltasuniversity.in/leadership/founder-chairman"
+        },
+        {
+          "publisher": "Amaltas University",
+          "title": "The University — established 2022, Dewas campus",
+          "url": "https://amaltasuniversity.in/about/university"
+        },
+        {
+          "publisher": "University Grants Commission",
+          "title": "Amaltas University, Dewas — university address and headquarters disclosure",
+          "url": "https://www.ugc.gov.in/pdfnews/Amaltas_University_Dewas_MP.pdf"
+        }
+      ]
     }
   ]
 }
