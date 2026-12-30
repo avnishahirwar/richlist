@@ -18,6 +18,16 @@ for (const [slug, expected] of [
     url: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
     source: "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
     license: "Creative Commons Attribution-ShareAlike 3.0 Unported"
+  }],
+  ["joy-alukkas", {
+    url: "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+    license: "Creative Commons CC0 1.0 Universal Public Domain Dedication"
+  }],
+  ["venu-srinivasan", {
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+    license: "Creative Commons Attribution-ShareAlike 3.0 Unported"
   }]
 ]) {
   const person=people.find(item=>item.slug===slug);
