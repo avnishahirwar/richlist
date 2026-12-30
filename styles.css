@@ -1067,3 +1067,27 @@ button:disabled{opacity:.48;cursor:not-allowed}
 }
 @media(max-width:640px){.compare-money-grid{grid-template-columns:1fr}.compare-pie-panel{grid-template-columns:1fr}.compare-pie-svg{margin-inline:auto}}
 @media print{.compare-money-stat,.compare-pie-panel{background:#fff!important;border-color:#bbb!important}.compare-money-stat strong,.finance-table td:first-child{color:#111!important}.compare-pie-center{fill:#111!important}.compare-pie-current{fill:#b58b42}.compare-pie-gap{fill:#8797a8}}
+
+
+/* Polished comparison report actions, clean page and complete print export. */
+.report-toolbar[hidden]{display:none!important}
+.report-toolbar{align-items:center;gap:10px;flex-wrap:wrap}
+.report-toolbar button{min-height:44px}
+#download-report-image{font-weight:700}
+.comparison-page .ranking-layout{display:block;max-width:1120px;margin-inline:auto}
+.comparison-page .ranking-main{width:100%;min-width:0}
+.comparison-page .report-toolbar{gap:10px}
+@media(max-width:560px){
+ .comparison-page .report-toolbar{display:grid;grid-template-columns:1fr}
+ .comparison-page .report-toolbar button{width:100%}
+}
+@media print{
+ .comparison-page .ranking-hero,.comparison-page .compare-form,.comparison-page #comparison-status,
+ .comparison-page .report-toolbar,.comparison-page .site-header,.comparison-page .site-footer{display:none!important}
+ .comparison-page .ranking-layout{display:block;max-width:none}
+ .comparison-page .compare-result{margin:0;padding:0;border:0;background:#fff}
+ .comparison-page .compare-result>h2{color:#17202b!important}
+ .comparison-page .compare-result-card,.comparison-page .compare-result-reference,
+ .comparison-page .compare-result-finance,.comparison-page .compare-result-reference-finance,
+ .comparison-page .compare-pie-panel,.comparison-page .compare-chart-panel{break-inside:avoid}
+}

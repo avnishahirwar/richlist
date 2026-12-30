@@ -33,8 +33,11 @@ import {
   const imageButton = $("download-report-image");
   const shareButton = $("share-report");
   const printButton = $("print-report-pdf");
+  const reportToolbar = document.querySelector(".report-toolbar");
   let profiles = [];
   let latestReport = null;
+  let latestReportImageBlob = null;
+  let latestReportImagePromise = null;
 
   const copy = locale === "hi" ? {
     loading:"प्रोफ़ाइल डेटा लोड हो रहा है…",
@@ -346,7 +349,7 @@ import {
       scope: scopeInput.value,
       gender: genderInput.value,
       query: searchInput.value
-    });
+    }).filter(profile => isIndividuallyComparable(profile) || publishedReferenceEstimates(profile).length > 0);
 
     matches.forEach(profile => {
       const option = document.createElement("option");
@@ -581,35 +584,84 @@ import {
     }finally{mount.remove();}
   }
   function reportImageFilename(){return "richlist-comparison-report-"+new Date().toISOString().slice(0,10)+".png";}
-  async function downloadReportImage() {
+  function downloadBlob(blob){
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download=reportImageFilename();document.body.append(link);link.click();link.remove();
+    window.setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  async function prepareReportImage(reportSnapshot){
+    latestReportImageBlob=null;
+    const pending=createReportImageBlob();
+    latestReportImagePromise=pending;
+    try{
+      const blob=await pending;
+      if(latestReport!==reportSnapshot)return null;
+      if(!blob||blob.type!=="image/png")throw new Error("empty-report");
+      latestReportImageBlob=blob;
+      imageButton.disabled=false;
+      shareButton.disabled=false;
+      status.textContent=copy.generated;
+      return blob;
+    }catch(error){
+      if(latestReport===reportSnapshot){
+        imageButton.disabled=true;
+        shareButton.disabled=false;
+        status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.generated+" "+copy.imageError;
+      }
+      return null;
+    }finally{
+      if(latestReportImagePromise===pending)latestReportImagePromise=null;
+    }
+  }
+  async function downloadReportImage(){
     if(!latestReport)return;
+    const reportSnapshot=latestReport;
     imageButton.disabled=true;status.textContent=copy.loading;
     try{
-      const blob=await createReportImageBlob();if(!blob)throw new Error("empty-report");
-      const url=URL.createObjectURL(blob),link=document.createElement("a");
-      link.href=url;link.download=reportImageFilename();document.body.append(link);link.click();link.remove();
-      window.setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent=copy.generated;
+      const blob=latestReportImageBlob||await latestReportImagePromise||await createReportImageBlob();
+      if(!blob)throw new Error("empty-report");
+      latestReportImageBlob=blob;downloadBlob(blob);status.textContent=copy.generated;
     }catch(error){status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.imageError;}
-    finally{imageButton.disabled=false;}
+    finally{if(latestReport===reportSnapshot)imageButton.disabled=false;}
   }
-  async function shareReport() {
+  async function shareReport(){
     if(!latestReport)return;
+    const reportSnapshot=latestReport;
     shareButton.disabled=true;status.textContent=copy.loading;
+    const filename=reportImageFilename();
+    const shareUrl=window.location.origin+window.location.pathname;
     try{
-      const blob=await createReportImageBlob();if(!blob)throw new Error("empty-report");
-      const file=new File([blob],reportImageFilename(),{type:"image/png"});
-      const fileShareAvailable=typeof navigator.share==="function"&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]});
-      if(fileShareAvailable){
-        await navigator.share({title:copy.report,text:copy.shareText,files:[file]});status.textContent=copy.shared;
+      const blob=latestReportImageBlob;
+      const file=blob&&typeof File==="function"?new File([blob],filename,{type:"image/png"}):null;
+      const canShareFile=Boolean(file&&typeof navigator.canShare==="function"&&navigator.canShare({files:[file]}));
+      if(canShareFile&&typeof navigator.share==="function"){
+        const sharePromise=navigator.share({title:copy.report,text:copy.shareText,files:[file]});
+        await sharePromise;status.textContent=copy.shared;
       }else if(typeof navigator.share==="function"){
-        await navigator.share({title:copy.report,text:copy.shareText,url:window.location.href});status.textContent=copy.shareLinkFallback;
+        const sharePromise=navigator.share({title:copy.report,text:copy.shareText,url:shareUrl});
+        await sharePromise;status.textContent=copy.shareLinkFallback;
       }else if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
-        await navigator.clipboard.writeText(window.location.href);status.textContent=copy.shareCopied;
-      }else{status.textContent=copy.shareUnavailable;}
+        const copyPromise=navigator.clipboard.writeText(shareUrl);
+        await copyPromise;
+        if(blob)downloadBlob(blob);
+        status.textContent=blob?copy.shareCopied+" "+copy.shareUnavailable:copy.shareCopied;
+      }else{
+        if(blob)downloadBlob(blob);
+        status.textContent=copy.shareUnavailable;
+      }
     }catch(error){
       if(error&&error.name==="AbortError")status.textContent=copy.shareCancelled;
-      else status.textContent=error&&error.message==="report-too-long"?copy.imageTooLong:copy.shareError;
-    }finally{shareButton.disabled=false;}
+      else if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+        try{
+          const copyPromise=navigator.clipboard.writeText(shareUrl);await copyPromise;
+          if(latestReportImageBlob)downloadBlob(latestReportImageBlob);
+          status.textContent=copy.shareCopied+" "+copy.shareUnavailable;
+        }catch{status.textContent=copy.shareError;}
+      }else{
+        if(latestReportImageBlob)downloadBlob(latestReportImageBlob);
+        status.textContent=copy.shareError;
+      }
+    }finally{if(latestReport===reportSnapshot)shareButton.disabled=false;}
   }
 
   function createSvgBarChart(rows, description) {
@@ -1233,10 +1285,13 @@ import {
     notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
-    status.textContent = copy.generated;
-    imageButton.disabled = false;
-    shareButton.disabled = false;
-    printButton.disabled = false;
+    if(reportToolbar)reportToolbar.hidden=false;
+    imageButton.disabled=true;
+    shareButton.disabled=true;
+    printButton.disabled=false;
+    status.textContent=copy.loading;
+    const reportSnapshot=latestReport;
+    prepareReportImage(reportSnapshot);
     if (typeof output.scrollIntoView === "function") {
       output.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1279,13 +1334,19 @@ import {
     }
   }
 
+  function resetReport(){
+    latestReport=null;
+    latestReportImageBlob=null;
+    latestReportImagePromise=null;
+    output.classList.add("hidden");
+    imageButton.disabled=true;
+    shareButton.disabled=true;
+    printButton.disabled=true;
+    if(reportToolbar)reportToolbar.hidden=true;
+  }
   function refreshOptions() {
     renderOptions();
-    latestReport = null;
-    output.classList.add("hidden");
-    imageButton.disabled = true;
-    shareButton.disabled = true;
-    printButton.disabled = true;
+    resetReport();
   }
 
   configureCurrencyUnits();
@@ -1299,21 +1360,9 @@ import {
   [scopeInput, genderInput, searchInput].forEach(control => {
     control.addEventListener(control.tagName === "INPUT" ? "input" : "change", refreshOptions);
   });
-  profilesInput.addEventListener("change", () => {
-    latestReport = null;
-    output.classList.add("hidden");
-    imageButton.disabled = true;
-    shareButton.disabled = true;
-    printButton.disabled = true;
-  });
+  profilesInput.addEventListener("change", resetReport);
   [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
-    control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
-      latestReport=null;
-      output.classList.add("hidden");
-      imageButton.disabled=true;
-      shareButton.disabled=true;
-      printButton.disabled=true;
-    });
+    control.addEventListener(control.tagName==="INPUT"?"input":"change",resetReport);
   });
   form.addEventListener("submit", buildReport);
   imageButton.addEventListener("click",downloadReportImage);
