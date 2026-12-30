@@ -8,10 +8,10 @@ assert.equal(map.schema_version,1);
 assert.equal(map.reviewed_at,"2026-12-30");
 assert.match(map.basis,/not a person's residence/i);
 assert.match(map.rank_policy,/No district-specific personal wealth rank/i);
-assert.equal(map.profiles.length,15,"Bhopal 6 + Indore 6 + Dhar 3 business-location associations");
+assert.equal(map.profiles.length,16,"Bhopal 6 + Indore 6 + Dhar 3 + Dewas 1 business-location associations");
 for(const item of map.profiles) {
   assert.ok(bySlug.has(item.profile_slug),"Unknown profile: "+item.profile_slug);
-  assert.ok(["bhopal","indore","dhar"].includes(item.district_slug));
+  assert.ok(["bhopal","indore","dhar","dewas"].includes(item.district_slug));
   assert.ok(item.company && item.evidence_en && item.evidence_hi);
   assert.ok(Array.isArray(item.sources) && item.sources.length>0);
   for(const source of item.sources) assert.match(source.url,/^https:\/\//);
@@ -38,19 +38,33 @@ for(const [district,slugs] of Object.entries(expected)) {
     for(const row of rows) assert.equal((row.match(/class="rank-cell/g)||[]).length,3,"District pages must show only MP rank and business-location evidence");
   }
 }
-for(const district of ["bhopal","indore","dhar"]) {
+for(const district of ["bhopal","indore","dhar","dewas"]) {
   const entries=map.profiles.filter(x=>x.district_slug===district);
-  assert.equal(entries.length,district==="dhar"?3:6);
+  assert.equal(entries.length,district==="dhar"?3:district==="dewas"?1:6);
+}
+for(const lang of ["","hi/"]) {
+  const path=lang+"dewas-rich-person-profiles.html";
+  const html=readFileSync(path,"utf8");
+  assert.match(html,/suresh-singh-bhadoria\.html/);
+  assert.match(html,/not ranked|रैंक नहीं/i);
+  assert.match(html,/personal net worth|व्यक्तिगत नेट-वर्थ|व्यक्तिगत संपत्ति/i);
+  assert.doesNotMatch(html,/data-ranking-snapshot-region=/);
+  assert.match(html,/amaltasuniversity\.in\/leadership\/founder-chairman/);
+  assert.match(html,/ugc\.gov\.in/);
 }
 const en=readFileSync("locations.html","utf8"), hi=readFileSync("hi/locations.html","utf8");
 for(const path of [
   "https://richlist.pages.dev/indore-rich-person-profiles",
   "https://richlist.pages.dev/hi/indore-rich-person-profiles",
   "https://richlist.pages.dev/dhar-rich-person-profiles",
-  "https://richlist.pages.dev/hi/dhar-rich-person-profiles"
+  "https://richlist.pages.dev/hi/dhar-rich-person-profiles",
+  "https://richlist.pages.dev/dewas-rich-person-profiles",
+  "https://richlist.pages.dev/hi/dewas-rich-person-profiles"
 ]) assert.ok(readFileSync("sitemap.xml","utf8").includes("<loc>"+path+"</loc>"),"Missing sitemap URL "+path);
 assert.match(en,/id="geo-bhopal"[\s\S]*?href="\.\/bhopal-top-100\.html"/);
 assert.match(en,/id="geo-indore"[\s\S]*?href="\.\/indore-rich-person-profiles\.html"/);
 assert.match(en,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
 assert.match(hi,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
+assert.match(en,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
+assert.match(hi,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
 console.log("RICHLIST district profile pages: Indore 6, Dhar 3; sourced associations, bilingual pages, MP ranks only, and no district rank or residence claim.");
