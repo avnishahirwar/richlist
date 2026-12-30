@@ -339,7 +339,7 @@ function syncInlinePersonPortraits(profiles) {
 function buildSocialMarkup(profile, hindi) {
   const items = Array.isArray(profile.social_profiles) ? profile.social_profiles : [];
   if (!items.length) return "";
-  const records = Array.isArray(profile.public_reference_sources) ? profile.public_reference_sources : [];
+  const records = Array.isArray(profile.social_reference_sources) ? profile.social_reference_sources : [];
   const names = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn",
     x: "X", twitter: "X", youtube: "YouTube", website: hindi ? "वेबसाइट" : "Website" };
   const allowedHosts = {
@@ -355,7 +355,7 @@ function buildSocialMarkup(profile, hindi) {
     const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
     const accepted = allowedHosts[platform];
     if (accepted.length && !accepted.some(domain => host === domain || host.endsWith("." + domain))) continue;
-    const reference = records.find(row => row?.platform === platform);
+    const reference = records.find(row => row?.platform === platform && row?.url === href);
     if (!reference || reference.url !== href) continue;
     const evidence = safeHttps(item.evidence_url || reference.evidence_url);
     const verified = item.platform_verified === true && !!evidence && !!item.verification_checked_at;
@@ -430,6 +430,26 @@ function syncProfileSources(html, profile, hindi) {
     }[status] || (hindi ? "शोध बाकी" : "Research pending");
     add({ url: reference.url, title: platformLabel(reference.platform, hindi) + " — " + statusText,
       details: reference.reviewed_at ? (hindi ? "जाँच तारीख: " : "Reviewed: ") + reference.reviewed_at : "" });
+    if (reference.evidence_url) add({
+      url: reference.evidence_url,
+      title: platformLabel(reference.platform, hindi) + (hindi ? " — पहचान साक्ष्य" : " — identity evidence"),
+      details: reference.reviewed_at || ""
+    });
+  }
+  for (const reference of Array.isArray(profile.social_reference_sources) ? profile.social_reference_sources : []) {
+    const status = reference.status || "research_pending";
+    const statusText = {
+      verified: hindi ? "सत्यापित" : "Verified",
+      reported: hindi ? "रिपोर्टेड — पुष्टि शेष" : "Reported — confirmation pending",
+      not_verified: hindi ? "पहचान की पुष्टि शेष" : "Identity match pending",
+      not_found: hindi ? "सार्वजनिक लिंक नहीं मिला" : "No public link found",
+      research_pending: hindi ? "शोध बाकी" : "Research pending"
+    }[status] || (hindi ? "शोध बाकी" : "Research pending");
+    if (reference.url) add({
+      url: reference.url,
+      title: platformLabel(reference.platform, hindi) + " — " + statusText,
+      details: reference.reviewed_at ? (hindi ? "जाँच तारीख: " : "Reviewed: ") + reference.reviewed_at : ""
+    });
     if (reference.evidence_url) add({
       url: reference.evidence_url,
       title: platformLabel(reference.platform, hindi) + (hindi ? " — पहचान साक्ष्य" : " — identity evidence"),

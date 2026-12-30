@@ -291,13 +291,15 @@
       const host = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
       if (allowed.length && !allowed.some(domain => host === domain || host.endsWith("." + domain))) return;
 
-      const reference = Array.isArray(profile.public_reference_sources)
-        ? profile.public_reference_sources.find(source => source && source.platform === platform)
+      const reference = Array.isArray(profile.social_reference_sources)
+        ? profile.social_reference_sources.find(source => source && source.platform === platform && source.url === href)
         : null;
-      const evidenceUrl = safeHttps(item.evidence_url || reference?.evidence_url);
-      const verified = item.platform_verified === true && !!evidenceUrl && !!item.verification_checked_at;
-      const official = item.official === true;
-      const reported = !official || reference?.status === "reported";
+      if (!reference || !["verified","reported"].includes(reference.status)) return;
+      const evidenceUrl = safeHttps(item.evidence_url || reference.evidence_url);
+      const verified = reference.status === "verified" && item.platform_verified === true &&
+        item.official === true && !!evidenceUrl && !!item.verification_checked_at;
+      const official = verified;
+      const reported = reference.status === "reported";
       const platformName = names[platform] || "Website";
       const statusText = verified
         ? (locale === "hi" ? "प्लेटफ़ॉर्म सत्यापित" : "Platform verified")
@@ -1800,6 +1802,7 @@
           ...(Array.isArray(local.historical_events) ? { historical_events: local.historical_events } : {}),
           ...(Array.isArray(local.public_reference_sources) ? { public_reference_sources: local.public_reference_sources } : {}),
           ...(Array.isArray(local.social_profiles) ? { social_profiles: local.social_profiles } : {}),
+          ...(Array.isArray(local.social_reference_sources) ? { social_reference_sources: local.social_reference_sources } : {}),
           ...(Array.isArray(local.media_mentions) ? { media_mentions: local.media_mentions } : {})
         };
       });

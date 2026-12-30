@@ -99,6 +99,58 @@ export function auditDatasets(data) {
     for (const platform of requiredReferencePlatforms) {
       if (referenceCounts.get(platform) !== 1) issue("error", "public_reference_coverage_missing", "Published profile must have exactly one record for each of the five public reference categories.", { slug: person.slug, platform, count: referenceCounts.get(platform) || 0 });
     }
+
+    const socialReferencePlatforms = ["linkedin","facebook","instagram","x","twitter","youtube"];
+    const socialReferenceStatuses = ["verified","reported","not_found","not_verified","research_pending"];
+    const socialReferences = Array.isArray(person.social_reference_sources) ? person.social_reference_sources : [];
+    const socialReferenceKeys = new Set();
+    for (const reference of socialReferences) {
+      const platform = String(reference?.platform || "");
+      const url = String(reference?.url || "");
+      const key = platform + "|" + url;
+      if (!socialReferencePlatforms.includes(platform)) {
+        issue("error", "invalid_social_reference_platform", "Unsupported per-account social platform.", { slug: person.slug, platform });
+      }
+      if (!socialReferenceStatuses.includes(reference?.status)) {
+        issue("error", "invalid_social_reference_status", "Social account needs a valid research status.", { slug: person.slug, platform });
+      }
+      if (url && socialReferenceKeys.has(key)) {
+        issue("error", "duplicate_social_reference", "Duplicate social-account source record detected.", { slug: person.slug, platform, url });
+      }
+      if (url) socialReferenceKeys.add(key);
+      if (reference?.status === "research_pending" && (reference.url || reference.reviewed_at)) {
+        issue("error", "pending_social_reference_claims_data", "Research-pending social reference must not claim a URL or review date.", { slug: person.slug, platform });
+      }
+      if (["verified","reported","not_found","not_verified"].includes(reference?.status) && !reference?.reviewed_at) {
+        issue("error", "social_reference_review_date_missing", "Completed social-account research needs a review date.", { slug: person.slug, platform });
+      }
+      if (["verified","reported"].includes(reference?.status) && (!reference.url || !reference.evidence_url)) {
+        issue("error", "social_reference_evidence_missing", "Clickable social-account records need both an account URL and identity evidence.", { slug: person.slug, platform });
+      }
+      for (const field of ["url","evidence_url"]) {
+        if (!reference?.[field]) continue;
+        try { if (new URL(reference[field]).protocol !== "https:") throw new Error("non-https"); }
+        catch { issue("error", "invalid_social_reference_url", "Social-account and evidence links must be valid HTTPS URLs.", { slug: person.slug, platform, field }); }
+      }
+    }
+
+    const socialProfiles = Array.isArray(person.social_profiles) ? person.social_profiles : [];
+    for (const item of socialProfiles) {
+      const platform = String(item?.platform || "");
+      const url = String(item?.url || "");
+      const reference = socialReferences.find(entry => entry?.platform === platform && entry?.url === url);
+      if (!reference || !["verified","reported"].includes(reference.status)) {
+        issue("error", "social_profile_without_publishable_reference", "Every rendered social account must have a matching verified or reported per-account source record.", { slug: person.slug, platform, url });
+        continue;
+      }
+      if (reference.status === "reported" && (item.official === true || item.platform_verified === true)) {
+        issue("error", "reported_social_profile_overclaims_verification", "Reported social accounts must not be marked official or platform-verified.", { slug: person.slug, platform, url });
+      }
+      if (reference.status === "verified" &&
+          (item.official !== true || item.platform_verified !== true || !item.verification_checked_at)) {
+        issue("error", "verified_social_profile_missing_badge_evidence", "Verified social accounts need an official flag, platform verification and a dated badge check.", { slug: person.slug, platform, url });
+      }
+    }
     const eventKeys = new Set();
     for (const event of person.historical_events || []) {
       const eventKey = String(event?.date || "") + "|" + normaliseIdentity(event?.title || "");
