@@ -296,6 +296,58 @@
             "evidence_type": "reputable_reporting"
           }
         ]
+      },
+      {
+        "asset_id": "elon-musk-bmw-320i-1978-historical",
+        "asset_type": "car",
+        "public_name": "1978 BMW 320i",
+        "manufacturer": "BMW",
+        "model": "320i",
+        "model_year": 1978,
+        "vehicle_category": "other",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Elon Musk",
+        "ownership_basis": "Observer reports Musk bought a used 1978 BMW 320i in 1994 for $1,400 and drove it for about two years. Its later disposition is not established; this is a historical record, not a claim of current ownership.",
+        "description": "Musk’s first documented used car in the public account. Observer says he repaired it himself, drove it for about two years, and later lent it to a company intern; whether it was repaired, sold or scrapped is not publicly confirmed.",
+        "lifecycle_status": "unknown",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "sources": [
+          {
+            "title": "Every Iconic Car Owned by Elon Musk: From His First Used BMW to a McLaren F1",
+            "publisher": "Observer",
+            "url": "https://observer.com/2026/08/elon-musk-car-collection/",
+            "published_date": "2026-08-01",
+            "accessed_date": "2026-12-30",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
+      },
+      {
+        "asset_id": "elon-musk-mclaren-f1-1997-sold",
+        "asset_type": "car",
+        "public_name": "1997 McLaren F1 — Chassis 067",
+        "manufacturer": "McLaren",
+        "model": "F1, Chassis 067",
+        "model_year": 1997,
+        "vehicle_category": "hypercar",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Elon Musk",
+        "ownership_basis": "Observer reports Musk bought the 1997 McLaren F1 for about $1 million in 1999, later had it restored after a crash, and eventually sold it. No exact sale date is claimed.",
+        "description": "Historical vehicle in Musk’s collection. Observer reports that he used it regularly, it sustained extensive damage in a 2000 crash, was restored, and was later sold.",
+        "lifecycle_status": "sold",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "sources": [
+          {
+            "title": "Every Iconic Car Owned by Elon Musk: From His First Used BMW to a McLaren F1",
+            "publisher": "Observer",
+            "url": "https://observer.com/2026/08/elon-musk-car-collection/",
+            "published_date": "2026-08-01",
+            "accessed_date": "2026-12-30",
+            "evidence_type": "reputable_reporting"
+          }
+        ]
       }
     ],
     "global_realtime_snapshot": {
@@ -311,7 +363,28 @@
       "daily_change_percent": -0.67,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "elon-musk-the-economist-1",
+        "publisher": "The Economist",
+        "title": "The full-length interview with Elon Musk",
+        "url": "https://www.youtube.com/watch?v=XuoqKYxDHVc",
+        "mention_type": "interview",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-07-29"
+      },
+      {
+        "mention_id": "elon-musk-biography-com-2",
+        "publisher": "Biography.com",
+        "title": "Elon Musk — Biography",
+        "url": "https://www.biography.com/business-leaders/elon-musk",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-10-05"
+      }
+    ]
   },
   {
     "slug": "jeff-bezos",
@@ -863,7 +936,27 @@
       "daily_change_percent": -0.04,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "jeff-bezos-lex-fridman-podcast-1",
+        "publisher": "Lex Fridman Podcast",
+        "title": "#405 — Jeff Bezos: Amazon and Blue Origin",
+        "url": "https://lexfridman.com/jeff-bezos/",
+        "mention_type": "podcast",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2023-12-14"
+      },
+      {
+        "mention_id": "jeff-bezos-biography-com-2",
+        "publisher": "Biography.com",
+        "title": "Jeff Bezos — Biography",
+        "url": "https://www.biography.com/business-leaders/jeff-bezos",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "mark-zuckerberg",
@@ -1290,7 +1383,17 @@
       "daily_change_percent": -1.04,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "mark-zuckerberg-biography-com-1",
+        "publisher": "Biography.com",
+        "title": "Mark Zuckerberg — Biography",
+        "url": "https://www.biography.com/business-leaders/mark-zuckerberg",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "larry-page",
@@ -1561,7 +1664,26 @@
       "daily_change_percent": -1,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "larry-page-academy-of-achievement-1",
+        "publisher": "Academy of Achievement",
+        "title": "Larry Page — Achiever profile and interview",
+        "url": "https://achievement.org/achiever/larry-page/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "larry-page-google-research-2",
+        "publisher": "Google Research",
+        "title": "Lawrence Page — Google research profile",
+        "url": "https://research.google/people/lawrencepage/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "sergey-brin",
@@ -1870,7 +1992,26 @@
       "daily_change_percent": -1,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "sergey-brin-academy-of-achievement-1",
+        "publisher": "Academy of Achievement",
+        "title": "Sergey Brin — Achiever profile and interview",
+        "url": "https://achievement.org/achiever/sergey-brin/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "sergey-brin-google-research-2",
+        "publisher": "Google Research",
+        "title": "Sergey Brin — Google research profile",
+        "url": "https://research.google/people/sergeybrin/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "gautam-adani",
@@ -8777,7 +8918,26 @@
       "daily_change_percent": -0.25,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "alice-walton-crystal-bridges-museum-of-american-art-1",
+        "publisher": "Crystal Bridges Museum of American Art",
+        "title": "Alice Walton — Leadership biography",
+        "url": "https://crystalbridges.org/about/leadership/alice-walton",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "alice-walton-forbes-2",
+        "publisher": "Forbes",
+        "title": "Alice Walton — Forbes profile",
+        "url": "https://www.forbes.com/profile/alice-walton/?ctpv=rtb&list=rtb",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "jensen-huang",
@@ -9468,6 +9628,33 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-10"
+      }
+    ],
+    "personal_assets": [
+      {
+        "asset_id": "bill-gates-porsche-911-first-car",
+        "asset_type": "car",
+        "public_name": "Used Porsche 911 — first car",
+        "manufacturer": "Porsche",
+        "model": "911",
+        "vehicle_category": "sports_car",
+        "relationship": "personal_ownership",
+        "ownership_entity": "Bill Gates",
+        "ownership_basis": "Gates stated in the 2016 David Rubenstein Show interview that his first car he owned was a used Porsche 911. The model year, exact variant and current disposition were not specified.",
+        "description": "A historical first-car ownership statement by Bill Gates. It is not evidence of current ownership.",
+        "lifecycle_status": "unknown",
+        "verification_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "sources": [
+          {
+            "title": "Bill Gates discusses early Microsoft days and his first car",
+            "publisher": "GeekWire — David Rubenstein Show interview coverage",
+            "url": "https://www.geekwire.com/2016/bill-gates-discusses-maniacal-early-days-microsoft-caught-off-guard-future-wife-awkward-control-alt-delete/",
+            "published_date": "2016-10-17",
+            "accessed_date": "2026-12-30",
+            "evidence_type": "owner_statement"
+          }
+        ]
       }
     ]
   },
@@ -10485,7 +10672,26 @@
       "daily_change_percent": null,
       "comparison_basis": "Forbes daily movement versus previous trading-day market close."
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "michael-bloomberg-bloomberg-citylab-1",
+        "publisher": "Bloomberg CityLab",
+        "title": "Michael R. Bloomberg — Biography",
+        "url": "https://citylab.bloomberg.org/people/michael-r-bloomberg/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "michael-bloomberg-new-york-city-government-2",
+        "publisher": "New York City Government",
+        "title": "Michael R. Bloomberg — Mayor and public-service biography",
+        "url": "https://www.nyc.gov/html/unccp/scp/html/about/bio_bloomberg.shtml",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "hinduja-family",
@@ -10668,7 +10874,17 @@
       "card_for_sha256": "b4322d196ce549f59471cea842eb679f2c998ec340849872ace8e0b44a4422ed",
       "card_url": "https://richlist.pages.dev/assets/library/people/hinduja-family/portrait-320.webp?v=6c487c2bb799"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "hinduja-family-hinduja-group-1",
+        "publisher": "Hinduja Group",
+        "title": "Hinduja Brothers Family Tree — family biographies and leadership roles",
+        "url": "https://www.hindujagroup.com/family-tree.php",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "azim-premji",
@@ -11401,7 +11617,28 @@
       "card_for_sha256": "e23cb8d13750baf1c55603763afbeabed0727b3b6e2d54c2c665733799ebcebf",
       "card_url": "https://richlist.pages.dev/assets/library/people/krishna-chivukula/portrait-320.webp?v=7964fbc2f400"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "krishna-chivukula-forbes-1",
+        "publisher": "Forbes",
+        "title": "Aerospace Engineer Behind Maker Of Precision Metal Parts Joins The Ranks Of India’s Richest",
+        "url": "https://www.forbes.com/sites/anuraghunathan/2026/10/01/aerospace-engineer-behind-maker-of-precision-metal-parts-joins-the-ranks-of-indias-richest/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-10-01"
+      },
+      {
+        "mention_id": "krishna-chivukula-forbes-asia-2",
+        "publisher": "Forbes Asia",
+        "title": "India’s 100 Richest 2026 — Krishna Chivukula among four newcomers",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/?streamIndex=0",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -11534,7 +11771,18 @@
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "kushal-chaitanya-desai-forbes-asia-1",
+        "publisher": "Forbes Asia",
+        "title": "India’s 100 Richest 2026 — Kushal and Chaitanya Desai among four newcomers",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/?streamIndex=0",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "narayana-murthy",
@@ -11706,7 +11954,27 @@
       "card_for_sha256": "09905070373b821d8a8cc4779a19ca3e71a21304e7eb0276110403e74b863642",
       "card_url": "https://richlist.pages.dev/assets/library/people/narayana-murthy/portrait-320.webp?v=751135e33fe9"
     },
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "narayana-murthy-forbes-asia-1",
+        "publisher": "Forbes Asia",
+        "title": "India’s 100 Richest 2026 — Infosys cofounder N.R. Narayana Murthy",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/?streamIndex=0",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "narayana-murthy-infosys-2",
+        "publisher": "Infosys",
+        "title": "N.R. Narayana Murthy — Founder profile",
+        "url": "https://www.infosys.com/about/management-profiles/narayana-murthy.html",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "aditya-khemka-family",
@@ -11832,7 +12100,18 @@
         "notes": "Official Aditya Infotech board page is associated with the company named in Forbes' family profile; the wealth record is family-linked, so this does not establish each family member's ownership."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "aditya-khemka-family-forbes-asia-1",
+        "publisher": "Forbes Asia",
+        "title": "India’s 100 Richest 2026 — Aditya Khemka and family fortune",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/?streamIndex=0",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      }
+    ]
   },
   {
     "slug": "virani-brothers-family",
@@ -11952,7 +12231,28 @@
         "notes": "Official company history documents the Virani family's founding journey but not each member's ownership share."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "virani-brothers-family-forbes-asia-1",
+        "publisher": "Forbes Asia",
+        "title": "India’s 100 Richest 2026 — Bhikhabhai, Chandubhai and Kanjibhai Virani",
+        "url": "https://tollbit.forbes.com/sites/anuraghunathan/2026/09/30/indias-100-richest-2026-tycoons-wealth-holds-firm-at-1-trillion-gautam-adani-reclaims-no1-spot/?streamIndex=0",
+        "mention_type": "ranking",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "virani-brothers-family-general-atlantic-2",
+        "publisher": "General Atlantic",
+        "title": "Balaji Wafers Announces Strategic Investment from General Atlantic",
+        "url": "https://www.generalatlantic.com/media-article/balaji-wafers-announces-strategic-investment-from-general-atlantic/",
+        "mention_type": "news_report",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-01-21"
+      }
+    ]
   },
   {
     "slug": "sudhir-samir-mehta",
@@ -14706,7 +15006,7 @@
     "city": "London",
     "state": "United Kingdom",
     "date_of_birth": null,
-    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_status": "conflicting",
     "reported_age": 95,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
@@ -14772,6 +15072,13 @@
         "url": "https://forbeseuropes.uk/profile/kushal-pal-singh/",
         "source_type": "publisher_biography",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "KP Singh: The city builder — interview and biography",
+        "publisher": "Mint Lounge / LiveMint",
+        "url": "https://www.livemint.com/mint-lounge/business-of-life/kp-singh-dlf-chairman-emeritus-profile-mint-business-lounge-11741405136086.html",
+        "published_date": "2025-03-08",
+        "accessed_date": "2026-12-30"
       }
     ],
     "status": "published",
@@ -14823,7 +15130,7 @@
       "card_url": "https://richlist.pages.dev/assets/library/people/kushal-pal-singh/portrait-320.webp?v=622513cb56ed"
     },
     "net_worth_history": [],
-    "date_of_birth_note": "Only a source-reported age was available; no exact birth date is added.",
+    "date_of_birth_note": "Conflicting public records: DLF's official founder profile states 15 August 1931, while a 2025 Mint Lounge interview reports K.P. Singh himself said he was born on 19 November 1929 and that the online date was wrong. Exact DOB withheld pending primary civil/identity evidence.",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -14877,7 +15184,8 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "date_of_birth_source": null
   },
   {
     "slug": "madhukar-parekh-family",
@@ -17194,7 +17502,7 @@
     "position_hi": "प्रेसिडेंट, Ferrero International S.A.",
     "organization": "Ferrero Group; Ferrero International S.A.",
     "gender": "Male",
-    "date_of_birth": null,
+    "date_of_birth": "1964-09-21",
     "country": "Italy",
     "religion": null,
     "public_business_address": null,
@@ -17268,13 +17576,24 @@
         "source_type": "university_biography",
         "published_date": "2022-07-07",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "title": "Giovanni Ferrero — Authoritative Entity record; Date of birth",
+        "publisher": "OCLC WorldCat Entities",
+        "url": "https://entities.oclc.org/worldcat/entity/E39PBJkhJddW8jm8t3ggm6RqcP.html",
+        "accessed_date": "2026-12-30"
       }
     ],
     "regional_rankings": {},
     "compare_eligible": true,
-    "date_of_birth_status": "age_reported_only",
-    "date_of_birth_note": "Forbes reports age 62 in its profile as of 2026-12-26; an exact date of birth is not added because it was not verified in the sources reviewed.",
-    "date_of_birth_source": null,
+    "date_of_birth_status": "verified",
+    "date_of_birth_note": null,
+    "date_of_birth_source": {
+      "title": "Giovanni Ferrero — Authoritative Entity record; Date of birth",
+      "publisher": "OCLC WorldCat Entities",
+      "url": "https://entities.oclc.org/worldcat/entity/E39PBJkhJddW8jm8t3ggm6RqcP.html",
+      "accessed_date": "2026-12-30"
+    },
     "reported_age": 62,
     "reported_age_as_of": "2026-12-26",
     "reported_age_source": {
@@ -19611,7 +19930,17 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "sanjeev-agrawal-sage-international-school-bhopal-1",
+        "publisher": "SAGE International School, Bhopal",
+        "title": "Er. Sanjeev Agrawal — Founder’s Message",
+        "url": "https://sisbhopal.edu.in/sanjeev-agrawal",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "govind-goyal",
@@ -19697,7 +20026,17 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "govind-goyal-tanman-india-bvppl-1",
+        "publisher": "Tanman India / BVPPL",
+        "title": "About Us — Govind Goyal, Founder & Chairman",
+        "url": "https://tanmanindia.com/pages/about-us",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "pradeep-karambelkar",
@@ -19799,7 +20138,26 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "pradeep-karambelkar-all-india-management-association-1",
+        "publisher": "All India Management Association",
+        "title": "Mentor biography — Pradeep Karambelkar",
+        "url": "https://ylc.aima.in/mentors/pradeep-k.php",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "pradeep-karambelkar-pradeep-karambelkar-2",
+        "publisher": "Pradeep Karambelkar",
+        "title": "About — Professional biography",
+        "url": "https://pradeepkarambelkar.com/index.php/about-us/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "suresh-singh-bhadoria",
@@ -19892,7 +20250,17 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "suresh-singh-bhadoria-amaltas-university-1",
+        "publisher": "Amaltas University",
+        "title": "Founder Chairman’s Message — Suresh Singh Bhadoria",
+        "url": "https://amaltasuniversity.in/leadership/founder-chairman",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "govind-agrawal",
@@ -19984,7 +20352,17 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "govind-agrawal-anaxee-digital-runners-1",
+        "publisher": "Anaxee Digital Runners",
+        "title": "Govind Agrawal — Co-founder and CEO leadership profile",
+        "url": "https://anaxee.com/about/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "arti-agrawal",
@@ -20076,7 +20454,26 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "arti-agrawal-anaxee-digital-runners-1",
+        "publisher": "Anaxee Digital Runners",
+        "title": "Arti Agrawal — Co-founder and COO leadership profile",
+        "url": "https://anaxee.com/about/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "arti-agrawal-arti-agrawal-anaxee-2",
+        "publisher": "Arti Agrawal / Anaxee",
+        "title": "Arti Agrawal — Press, media and speaker profile",
+        "url": "https://artiagrawal.com/press/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "slug": "siddharth-sethi",
@@ -20174,7 +20571,28 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": [],
+    "media_mentions": [
+      {
+        "mention_id": "siddharth-sethi-infobeans-technologies-limited-1",
+        "publisher": "InfoBeans Technologies Limited",
+        "title": "InfoBeans Annual Report FY2025–26 — Managing Director and board disclosures",
+        "url": "https://infobeans.ai/wp-content/uploads/2026/07/Infobeans-AR26.pdf",
+        "mention_type": "other",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-07-15"
+      },
+      {
+        "mention_id": "siddharth-sethi-national-stock-exchange-of-india-2",
+        "publisher": "National Stock Exchange of India",
+        "title": "InfoBeans Q2 FY27 earnings-call transcript — September 30 2026",
+        "url": "https://nsearchives.nseindia.com/corporate/INFOBEAN_30102026220728_IntimationTranscript.pdf#page=2",
+        "mention_type": "other",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30",
+        "published_date": "2026-10-30"
+      }
+    ],
     "date_of_birth": "1975-02-13",
     "date_of_birth_status": "verified",
     "date_of_birth_note": null,
@@ -20269,7 +20687,17 @@
       }
     ],
     "reviewed_at": "2026-12-29",
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "tapan-agarwal-emerald-developers-1",
+        "publisher": "Emerald Developers",
+        "title": "Tapan Agarwal — Founder and CEO, leadership profile",
+        "url": "https://emeralddevelopers.com/team/",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      }
+    ]
   },
   {
     "status": "published",
@@ -20588,10 +21016,15 @@
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
-    "date_of_birth": null,
-    "date_of_birth_source": null,
-    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
-    "date_of_birth_status": "age_reported_only",
+    "date_of_birth": "1956-10-29",
+    "date_of_birth_source": {
+      "title": "Spreading Joy: How Joyalukkas Became the World’s Favourite Jeweller — author’s first-person birth account",
+      "publisher": "HarperCollins India",
+      "url": "https://www.everand.com/book/785286008/Spreading-Joy-How-Joyalukkas-Became-the-World-s-Favourite-Jeweller",
+      "accessed_date": "2026-12-30"
+    },
+    "date_of_birth_note": null,
+    "date_of_birth_status": "verified",
     "reported_age": 70,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
@@ -20661,6 +21094,12 @@
         "title": "About Us — Chairman's message and company leadership",
         "publisher": "Joyalukkas",
         "url": "https://www.joyalukkas.in/about-us",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Spreading Joy: How Joyalukkas Became the World’s Favourite Jeweller — author’s first-person birth account",
+        "publisher": "HarperCollins India",
+        "url": "https://www.everand.com/book/785286008/Spreading-Joy-How-Joyalukkas-Became-the-World-s-Favourite-Jeweller",
         "accessed_date": "2026-12-30"
       }
     ],
@@ -20734,10 +21173,15 @@
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
-    "date_of_birth": null,
-    "date_of_birth_source": null,
-    "date_of_birth_note": "Only a reported age is available in the cited profile; a birth date is not inferred.",
-    "date_of_birth_status": "age_reported_only",
+    "date_of_birth": "1953-09-02",
+    "date_of_birth_source": {
+      "title": "Ravi Pillai — Panache People 101 biography, Birth Details",
+      "publisher": "The Economic Times",
+      "url": "https://economictimes.indiatimes.com/panache/panache-people-101/ravi-pillai/profileshow/81723539.cms",
+      "accessed_date": "2026-12-30"
+    },
+    "date_of_birth_note": null,
+    "date_of_birth_status": "verified",
     "reported_age": 73,
     "reported_age_as_of": "2026-09-30",
     "reported_age_source": {
@@ -20802,6 +21246,12 @@
         "publisher": "The New Indian Express",
         "url": "https://www.newindianexpress.com/amp/story/states/kerala/2026/Feb/08/interview-in-kerala-people-are-against-wealth-creators-just-the-opposite-in-gulf-ravi-pillai",
         "published_date": "2026-02-08",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "Ravi Pillai — Panache People 101 biography, Birth Details",
+        "publisher": "The Economic Times",
+        "url": "https://economictimes.indiatimes.com/panache/panache-people-101/ravi-pillai/profileshow/81723539.cms",
         "accessed_date": "2026-12-30"
       }
     ],
