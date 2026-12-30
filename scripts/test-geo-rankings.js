@@ -406,11 +406,11 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
   { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: 60, labels: ["World Rank", "India Personal Rank", "MP Rank", "Bhopal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
   { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
-  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: 60, labels: ["विश्व रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
 ];
@@ -438,7 +438,8 @@ for (const item of fourRankDirectoryCases) {
     for (const key of rankKeysForTest) {
       const cell = byKey.get(key);
       assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-      const numeric = Number(rankFieldForTest[key](person));
+      const rankValue = key === "india" && item.scope === "india" ? person.rank_india_personal_2026 : rankFieldForTest[key](person);
+      const numeric = Number(rankValue);
       const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
       assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
       assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
@@ -447,6 +448,7 @@ for (const item of fourRankDirectoryCases) {
   }
 }
 const profileRankingScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
+assert.ok(profileRankingScript.includes("india-personal"), "Individual profiles must expose their India personal-wealth rank.");
 assert.ok(profileRankingScript.includes("function renderProfileRankingSummary"), "Individual profiles must render a four-rank summary.");
 assert.ok(profileRankingScript.includes('profile-ranking-summary'), "The four-rank summary must have a stable page anchor.");
 assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);"), "The four-rank summary must use each person's merged profile data.");
