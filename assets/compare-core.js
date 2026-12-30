@@ -109,3 +109,82 @@ export function comparisonMetrics(profile, personalAmount, personalCurrency, sco
     ratio: sameCurrency && personalAmount > 0 ? worth.value / personalAmount : null
   };
 }
+
+/**
+ * Published estimates that are not the current individually attributable
+ * comparison value. Family-linked profile amounts and annual third-party
+ * snapshots stay separate so they cannot be mistaken for live personal wealth.
+ */
+export function publishedReferenceEstimates(profile) {
+  if (!profile || typeof profile !== "object") return [];
+  const references = [];
+  const currentValue = wealthValue(profile);
+  if (currentValue && !isIndividuallyComparable(profile)) {
+    const sources = Array.isArray(profile.sources) ? profile.sources : [];
+    const source = sources.find(item =>
+      /wealth|rich.?list|hurun|forbes|net.?worth/i.test(
+        [item.title, item.publisher].filter(Boolean).join(" ")
+      )
+    ) || sources[0] || {};
+    references.push({
+      publisher: source.publisher || source.title || "Published profile source",
+      listName: source.title || "Published profile estimate",
+      value: currentValue.value,
+      currency: currentValue.currency,
+      valuationDate: profile.as_of_date || null,
+      publishedDate: source.published_date || null,
+      scope: profile.wealth_scope || "Attribution not independently established",
+      individual: false,
+      note: "This profile value is intentionally excluded from individual net-worth arithmetic.",
+      sourceUrl: source.url || null,
+      referenceType: "profile"
+    });
+  }
+
+  const annualEstimates = Array.isArray(profile.third_party_wealth_estimates)
+    ? profile.third_party_wealth_estimates
+    : [];
+  annualEstimates.forEach(estimate => {
+    if (!estimate || typeof estimate !== "object") return;
+    let value = null;
+    let currency = null;
+    if (Number.isFinite(estimate.estimate_usd_billion) && estimate.estimate_usd_billion > 0) {
+      value = estimate.estimate_usd_billion;
+      currency = "USD";
+    } else if (Number.isFinite(estimate.estimate_inr_crore) && estimate.estimate_inr_crore > 0) {
+      value = estimate.estimate_inr_crore;
+      currency = "INR";
+    }
+    if (value === null || currency === null) return;
+    const scope = String(estimate.wealth_scope || "");
+    const individual = /^individual estimate$/i.test(scope.trim());
+    references.push({
+      publisher: estimate.publisher || "Third-party publisher",
+      listName: estimate.list_name || "Annual published estimate",
+      value,
+      currency,
+      valuationDate: estimate.valuation_date || null,
+      publishedDate: estimate.published_date || null,
+      scope: scope || "Attribution not specified",
+      individual,
+      note: estimate.note || "",
+      sourceUrl: estimate.source_url || null,
+      referenceType: "third_party"
+    });
+  });
+
+  const seen = new Set();
+  return references.filter(reference => {
+    const key = [
+      reference.publisher, reference.listName, reference.value,
+      reference.currency, reference.valuationDate, reference.publishedDate
+    ].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).sort((a, b) => {
+    const dateA = Date.parse(a.publishedDate || a.valuationDate || "") || 0;
+    const dateB = Date.parse(b.publishedDate || b.valuationDate || "") || 0;
+    return dateB - dateA || a.publisher.localeCompare(b.publisher);
+  });
+}
