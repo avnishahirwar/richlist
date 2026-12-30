@@ -1213,6 +1213,83 @@
         },
         "additionalProperties": false
       }
+    },
+    "rank_india_personal_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "RICHLIST India personal-wealth rank based only on source-backed individual wealth estimates. Excludes family/group fortunes and explicitly family-linked estimates; never uses company revenue or enterprise value."
+    },
+    "personal_rank_basis": {
+      "type": "string",
+      "description": "Methodology and source scope for RICHLIST individual personal-wealth rank."
+    },
+    "personal_rank_as_of": {
+      "type": "string",
+      "format": "date",
+      "description": "Valuation date for the personal-wealth ranking input."
+    },
+    "rank_global_personal_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "RICHLIST world personal-wealth rank for source-backed individual estimates only; family/group fortunes and explicitly family-linked valuations are excluded."
+    },
+    "global_personal_rank_basis": {
+      "type": "string",
+      "description": "Methodology and source scope for RICHLIST individual global-wealth rank."
+    },
+    "global_personal_rank_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Source valuation date used for the individual's global personal-wealth estimate."
+    },
+    "rank_madhya_pradesh_personal_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Madhya Pradesh personal-wealth rank using source-backed individually attributable INR wealth estimates; joint family valuations and profiles with no personal estimate are excluded."
+    },
+    "rank_bhopal_personal_2026": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Bhopal personal-wealth rank using source-backed individually attributable INR wealth estimates; joint family valuations and profiles with no personal estimate are excluded."
+    },
+    "madhya_pradesh_personal_rank_basis": {
+      "type": "string"
+    },
+    "madhya_pradesh_personal_rank_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "bhopal_personal_rank_basis": {
+      "type": "string"
+    },
+    "bhopal_personal_rank_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
     }
   }
 }

@@ -9,6 +9,8 @@ const overview = readFileSync(new URL("../functions/api/premium/overview.js", im
 assert.match(html, /Personal Wealth Terminal/);
 assert.match(html, /Find an individual/);
 assert.match(html, /wealth-region-filter/);
+assert.match(html, /<option value="madhya pradesh">Madhya Pradesh<\/option>/);
+assert.match(html, /<option value="bhopal">Bhopal<\/option>/);
 assert.match(html, /wealth-sort/);
 assert.match(html, /Disclosed holdings by individual/);
 assert.doesNotMatch(html, /Companies, stakes and control/);
@@ -16,6 +18,8 @@ assert.match(html, /company names, share classes, governance roles and ownership
 
 assert.match(renderer, /buildPersonalWealthRecord\(/);
 assert.match(renderer, /renderPersonCard\(record\)/);
+assert.match(renderer, /Array\.isArray\(record\.rankings\)/,
+  "The person card must show all available individual world, India, MP and Bhopal ranks.");
 assert.match(renderer, /function renderOwnership\(records\)/);
 assert.match(renderer, /\(records \|\| \[\]\)\.forEach\(record => \{/);
 assert.match(renderer, /personIdentity\(record\.slug, record\.name/);

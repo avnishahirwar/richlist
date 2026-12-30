@@ -164,7 +164,10 @@
     header.append(identity);
 
     const tags = el("div", null, "wealth-terminal-tags");
-    tags.append(el("span", record.rank.label, "wealth-terminal-tag"));
+    const rankItems = Array.isArray(record.rankings) && record.rankings.length
+      ? record.rankings
+      : [record.rank];
+    rankItems.forEach(item => tags.append(el("span", item.label, "wealth-terminal-tag")));
     tags.append(el("span", record.region, "wealth-terminal-tag"));
     if (record.profileType === "family_wealth_group") tags.append(el("span", "Family wealth group", "wealth-terminal-tag"));
     header.append(tags);

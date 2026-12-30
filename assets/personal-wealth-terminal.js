@@ -97,6 +97,23 @@ function formatDailyChange(snapshot) {
 }
 
 function getNetWorth(profile, dossier) {
+  const scope = String(profile?.wealth_scope || dossier?.wealth_scope || "");
+  const familyLinked = profile?.profile_type === "family_wealth_group" ||
+    /family-linked estimate|joint family estimate|combined family estimate|not attributable to one individual|not attributable to a single individual|family\/group-linked interests may be included|may include family-linked interests/i.test(scope);
+  if (familyLinked) {
+    return {
+      display: "Not attributable to one individual",
+      amount: null,
+      currency: null,
+      asOf: profile?.as_of_date || dossier?.valuation_date || null,
+      time: null,
+      sourceName: null,
+      sourceUrl: null,
+      basis: scope || "Joint/family wealth is not an individual personal net-worth estimate.",
+      dailyChange: null,
+      kind: "family_or_group_estimate"
+    };
+  }
   const snapshot = profile?.global_realtime_snapshot;
   if (
     snapshot &&
@@ -166,11 +183,19 @@ function buildPersonalWealthRecord(dossier, profile, companies = [], now = new D
       .filter(item => item && typeof item.slug === "string")
       .map(item => [item.slug, item])
   );
-  const rank = Number.isInteger(Number(profile.rank_global_2026)) && Number(profile.rank_global_2026) > 0
-    ? { scope: "Global", value: Number(profile.rank_global_2026), label: "Global #" + Number(profile.rank_global_2026) }
-    : Number.isInteger(Number(profile.rank_india_2026)) && Number(profile.rank_india_2026) > 0
-      ? { scope: "India", value: Number(profile.rank_india_2026), label: "India #" + Number(profile.rank_india_2026) }
-      : { scope: null, value: null, label: "Not ranked in the published lists" };
+  const rankings = [
+    { scope: "Global", value: profile.rank_global_personal_2026, label: "World Personal #" },
+    { scope: "India", value: profile.rank_india_personal_2026, label: "India Personal #" },
+    { scope: "Madhya Pradesh", value: profile.rank_madhya_pradesh_personal_2026, label: "MP Personal #" },
+    { scope: "Bhopal", value: profile.rank_bhopal_personal_2026, label: "Bhopal Personal #" }
+  ].filter(item => Number.isInteger(Number(item.value)) && Number(item.value) > 0)
+    .map(item => ({ ...item, value: Number(item.value), label: item.label + Number(item.value) }));
+  const requestedScope = String(dossier.region || "").toLowerCase();
+  const preferredScope = requestedScope.includes("bhopal") ? "Bhopal" :
+    requestedScope.includes("madhya") ? "Madhya Pradesh" :
+    requestedScope.includes("india") ? "India" : "Global";
+  const rank = rankings.find(item => item.scope === preferredScope) || rankings[0] ||
+    { scope: null, value: null, label: "Not ranked in the published personal-wealth lists" };
 
   const holdings = (Array.isArray(dossier.ownership_findings) ? dossier.ownership_findings : [])
     .map(item => {
@@ -221,6 +246,7 @@ function buildPersonalWealthRecord(dossier, profile, companies = [], now = new D
     sourceOfWealth: profile.source_of_wealth || dossier.wealth_creation || "Not publicly disclosed",
     incomeStatus: profile.income_status || "Not publicly disclosed",
     rank,
+    rankings,
     netWorth,
     wealthScope: profile.wealth_scope || dossier.wealth_scope || netWorth.basis,
     headline: dossier.headline || "",

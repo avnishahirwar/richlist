@@ -27,13 +27,24 @@ assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
   "The world chart must order by the latest available source snapshot.");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962.5B");
-assert.ok(india.length >= 8, "India chart should show source-backed USD snapshots.");
-assert.ok(mp.length >= 7, "MP chart should show comparable published estimates only.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].rank, 1,
+  "World chart rank must use the personal-wealth rank.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, -6500,
+  "World snapshots must display estimated individual daily net-worth movement.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.67,
+  "The daily change percentage must match the individual's Forbes wealth snapshot.");
+assert.ok(india.length >= 8, "India chart should show source-backed USD personal estimates.");
+assert.equal(india[0].slug, "mukesh-ambani", "India chart must rank individuals by person-level net worth.");
+assert.equal(india[0].rank, 1, "India chart must use the India personal-wealth rank, not the publisher's source-list rank.");
+assert.ok(india.every(row => {
+  const profile = profiles.find(item => item.slug === row.slug);
+  return profile && Number(profile.rank_india_personal_2026) === row.rank &&
+    profile.profile_type !== "family_wealth_group" && profile.compare_eligible !== false;
+}), "India chart must exclude family/group estimates from individual ranking.");
+assert.ok(mp.length >= 5, "MP chart should show individually attributable published estimates only.");
 assert.ok(bhopal.length >= 3, "Bhopal chart should show comparable published estimates only.");
-assert.equal(mp.filter(row => row.familyGroup && row.name.includes("Anil and Sunil Bansal")).length, 1,
-  "The combined Bansal family estimate must appear once, never be double-counted.");
-assert.equal(bhopal.filter(row => row.familyGroup && row.name.includes("Anil and Sunil Bansal")).length, 1,
-  "Bhopal combined Bansal estimate must appear once.");
+assert.ok(![...world, ...india, ...mp, ...bhopal].some(row => row.familyGroup),
+  "Person-level wealth charts must exclude joint family fortunes rather than assigning them to one person.");
 assert.ok(!bhopal.some(row => row.slug === "sudhir-agarwal"),
   "An individual without a public personal estimate must not be assigned a numeric value.");
 for (const [path, region, script] of pages) {
@@ -54,4 +65,4 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
 assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires/").length, 20);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
-console.log("RICHLIST snapshot charts: all four regions use source-backed values; family estimates are not double-counted and no synthetic history is plotted.");
+console.log("RICHLIST charts: source-backed individual personal wealth only; family groups, company valuations and synthetic history excluded.");

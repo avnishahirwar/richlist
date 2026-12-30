@@ -19,6 +19,14 @@ const profile = {
   source_of_wealth: "Founder equity",
   income_status: "Personal income not publicly disclosed.",
   rank_global_2026: 9,
+  rank_global_personal_2026: 7,
+  rank_india_personal_2026: 13,
+  rank_madhya_pradesh_personal_2026: 4,
+  rank_bhopal_personal_2026: 2,
+  rank_global_personal_2026: 7,
+  rank_india_personal_2026: 13,
+  rank_madhya_pradesh_personal_2026: 4,
+  rank_bhopal_personal_2026: 2,
   currency: "USD",
   estimated_net_worth: "10 billion",
   as_of_date: "2026-12-27",
@@ -69,7 +77,10 @@ const companies = [{
 
 const built = buildPersonalWealthRecord(dossier, profile, companies, now);
 assert.equal(built.name, "Sample Person");
-assert.equal(built.rank.label, "Global #9");
+assert.equal(built.rank.label, "World Personal #7");
+assert.deepEqual(built.rankings.map(item => item.label), [
+  "World Personal #7", "India Personal #13", "MP Personal #4", "Bhopal Personal #2"
+]);
 assert.equal(built.netWorth.display, "USD 10.5B", "A valid dated daily snapshot should take precedence over an older profile estimate.");
 assert.equal(built.netWorth.dailyChange.direction, "up");
 assert.equal(built.netWorth.dailyChange.amountUsd, "+$1.20B");
@@ -115,6 +126,24 @@ const family = getPublicAge({
   date_of_birth_source: { url: "https://example.com/bio" }
 }, now);
 assert.equal(family.value, null, "A group profile must never inherit one member's age.");
+const familyWorth = getNetWorth({
+  profile_type: "family_wealth_group",
+  currency: "USD",
+  estimated_net_worth: "100 billion",
+  global_realtime_snapshot: profile.global_realtime_snapshot,
+  wealth_scope: "Combined family estimate; not attributable to one individual."
+}, dossier);
+assert.equal(familyWorth.amount, null, "Joint family wealth must never be counted as one person's net worth.");
+assert.equal(familyWorth.dailyChange, null, "Family wealth must not inherit an individual daily market movement.");
+assert.equal(familyWorth.kind, "family_or_group_estimate");
+const unpricedIndividual = getNetWorth({
+  profile_type: "person",
+  compare_eligible: false,
+  estimated_net_worth: null,
+  wealth_scope: "No independently attributable personal net-worth estimate is published."
+}, dossier);
+assert.equal(unpricedIndividual.kind, "undisclosed", "An unpriced person must not be mislabeled as a family fortune.");
+assert.equal(unpricedIndividual.display, "Not publicly disclosed");
 
 const incompleteSnapshot = getNetWorth({
   estimated_net_worth: "10 billion",
