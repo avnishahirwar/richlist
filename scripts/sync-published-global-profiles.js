@@ -82,6 +82,20 @@ function ensureProfileShells(people) {
       html = html.replace('<html lang="en">', '<html lang="' + (hindi ? "hi-IN" : "en-IN") + '">');
       html = html.replace("<body>", '<body data-profile-slug="' + escapeHtml(profile.slug) +
         '" data-locale="' + (hindi ? "hi" : "en") + '">');
+      const displayName = hindi ? (profile.name_hi || profile.name) : profile.name;
+      const summary = hindi ? (profile.summary_hi || profile.summary) : profile.summary;
+      const descriptionPrefix = hindi
+        ? displayName + " की RICHLIST प्रोफ़ाइल — "
+        : displayName + " — RICHLIST public profile: ";
+      const descriptionSuffix = hindi
+        ? " यह 1 मार्च 2026 का अलग वार्षिक स्रोत-स्नैपशॉट है, वर्तमान रियल-टाइम संपत्ति रैंक नहीं।"
+        : " The annual valuation date is 1 March 2026, separate from current real-time wealth ranks.";
+      const rawDescription = clean(descriptionPrefix + summary + descriptionSuffix);
+      const description = rawDescription.length > 160
+        ? rawDescription.slice(0, 159).replace(/\\s+\\S*$/, "") + "…"
+        : rawDescription;
+      html = html.replace(/<meta\\b(?=[^>]*name=["']description["'])[^>]*>/i,
+        tag => tag.replace(/content=(["'])[^"']*\\1/i, 'content="' + escapeHtml(description) + '"'));
       html = html.replace('<meta name="robots" content="noindex,follow">', '<meta name="robots" content="index,follow">');
       const backLink = hindi
         ? '<a class="text-link" href="./global-top-100.html">← वैश्विक सूची</a>'
