@@ -60,7 +60,7 @@ assert.ok(filterProfiles(profiles, { scope: "all", gender: byGender.gender }).ev
 const ui = readFileSync(new URL("../assets/compare.js", import.meta.url), "utf8");
 assert.ok(ui.includes("buildReportCharts") && ui.includes("compare-chart-svg"),
   "The report must render chart SVGs below the comparison form.");
-assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(personal)"),
+assert.ok(ui.startsWith("import { numberValue,") && ui.includes("numberValue(amountInput.value)"),
   "The comparison form must import and use the validated numeric input parser on submit.");
 assert.ok(ui.includes("filterProfiles(profiles") && !ui.includes("wealth.currency !== currency"),
   "Profile discovery must include all currencies in All lists.");
