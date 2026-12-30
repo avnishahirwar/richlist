@@ -31,7 +31,23 @@ jobs:
           node-version: 24
       - name: Validate source datasets and relationships
         run: node scripts/test-intelligence-data.js
+      - name: Check private production sync configuration
+        id: d1_config
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          RICHLIST_INTELLIGENCE_DATABASE_ID: ${{ vars.RICHLIST_INTELLIGENCE_DATABASE_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$RICHLIST_INTELLIGENCE_DATABASE_ID" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Production D1 sync skipped: configure the private Cloudflare token and the account/database variables in repository Actions settings." 
+            echo "Source-data validation passed. Production D1 was not changed by this run." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Private Cloudflare D1 sync configuration is present." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Import an immutable first-party data release
+        if: steps.d1_config.outputs.ready == 'true'
         run: node scripts/sync-intelligence.js
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
