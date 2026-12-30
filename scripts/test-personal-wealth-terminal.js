@@ -85,7 +85,8 @@ assert.equal(built.profileUrl, "/sample-person");
 
 const indiaRanked = buildPersonalWealthRecord(dossier, {
   ...profile,
-  rank_global_2026: null,
+  rank_global_2026: 9,
+  rank_global_personal_2026: null,
   rank_india_2026: 67,
   rank_india_personal_2026: 3
 }, companies, now);
@@ -143,6 +144,16 @@ const incompleteSnapshot = getNetWorth({
 }, dossier);
 assert.equal(incompleteSnapshot.kind, "dated_estimate", "A snapshot without a valid source must not be treated as a daily market figure.");
 assert.equal(incompleteSnapshot.dailyChange, null);
+const unavailableDailyMovement = getNetWorth({
+  ...profile,
+  global_realtime_snapshot: {
+    ...profile.global_realtime_snapshot,
+    daily_change_usd_million: null,
+    daily_change_percent: null
+  }
+}, dossier);
+assert.equal(unavailableDailyMovement.dailyChange, null,
+  "Missing daily movement must remain undisclosed, not be rendered as a zero change.");
 
 const invalidDossier = buildPersonalWealthRecord({ slug: "another" }, profile, companies, now);
 assert.equal(invalidDossier, null);
