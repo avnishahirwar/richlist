@@ -115,7 +115,12 @@ for (const [slug, [rank, wealth, type]] of Object.entries(india2026Expansion)) {
   assert.equal(profile.compare_eligible, type !== "family_wealth_group");
   if (profile.reported_age !== null) {
     assert.ok(profile.reported_age_as_of);
-    assert.equal(profile.date_of_birth, null, "A reported age must not be converted into an inferred birth date: " + slug);
+    if (profile.date_of_birth) {
+      assert.equal(profile.date_of_birth_status, "verified", "An exact DOB alongside a reported-age snapshot needs its own source: " + slug);
+      assert.ok(profile.date_of_birth_source && profile.date_of_birth_source.url, "A verified DOB needs a source URL: " + slug);
+    } else {
+      assert.ok(["age_reported_only", "conflicting"].includes(profile.date_of_birth_status), "A reported age without an exact DOB must remain unconverted: " + slug);
+    }
   }
 }
 const muthoot = published.find(item => item.slug === "muthoot-family");
