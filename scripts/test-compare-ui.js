@@ -145,10 +145,10 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
-  const salaryInput = html.match(/<input\\b[^>]*id="monthly-salary"[^>]*>/);
-  const savingsInput = html.match(/<input\\b[^>]*id="monthly-savings"[^>]*>/);
-  assert.ok(salaryInput && !/\\brequired\\b/.test(salaryInput[0]), path + " monthly salary must be optional.");
-  assert.ok(savingsInput && !/\\brequired\\b/.test(savingsInput[0]), path + " monthly savings must be optional.");
+  const salaryInput = html.match(/<input\b[^>]*id="monthly-salary"[^>]*>/);
+  const savingsInput = html.match(/<input\b[^>]*id="monthly-savings"[^>]*>/);
+  assert.ok(salaryInput && !/\brequired\b/.test(salaryInput[0]), path + " monthly salary must be optional.");
+  assert.ok(savingsInput && !/\brequired\b/.test(savingsInput[0]), path + " monthly savings must be optional.");
 }
 
 console.log("RICHLIST comparison directory and chart tests passed.");
