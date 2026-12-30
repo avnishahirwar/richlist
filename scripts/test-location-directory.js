@@ -43,7 +43,7 @@ assert.match(countries,/href="\.\/locations\.html">Richest by Indian State/);
 assert.match(countries,/href="\.\/madhya-pradesh-districts\.html">MP Districts/);
 assert.match(hiCountries,/href="\.\/locations\.html">भारतीय राज्य/);
 assert.match(hiCountries,/href="\.\/madhya-pradesh-districts\.html">मध्य प्रदेश के जिले/);
-assert.match(script,/data-label/);
+assert.match(script,/dataset\\.label/);
 assert.match(script,/location-search/);
 assert.match(css,/location-controls-two/);
 console.log("RICHLIST state/district directories: 28 states, 8 UTs, 55 MP districts (4 available/51 pending); bilingual routes, nav, search and sitemap pass.");
