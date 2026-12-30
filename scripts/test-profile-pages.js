@@ -451,3 +451,66 @@ const arnaultHurun = data.find(person => person.slug === "bernard-arnault-family
   .third_party_wealth_estimates.find(item => item.publisher === "Hurun Research Institute");
 assert.match(arnaultHurun.wealth_scope, /family-linked|scope is not identical/i,
   "The Hurun estimate on a family-linked RICHLIST profile must retain the scope caveat.");
+
+// Bloomberg source gateway: link to the publisher's original list without mirroring its ranking data.
+const bloombergCrossReference = [
+  "gautam-adani",
+  "mukesh-ambani",
+  "savitri-jindal",
+  "lakshmi-mittal",
+  "sunil-bharti-mittal",
+  "cyrus-poonawalla",
+  "shiv-nadar",
+  "dilip-shanghvi",
+  "kumar-mangalam-birla",
+  "radhakishan-damani-family",
+  "uday-kotak",
+  "shapoor-mistry-family",
+  "nusli-wadia"
+];
+assert.equal(new Set(bloombergCrossReference).size, 13,
+  "Bloomberg cross-reference must not repeat a RICHLIST profile slug.");
+for (const slug of bloombergCrossReference) {
+  const person = data.find(profile => profile.slug === slug);
+  assert.ok(person, "Bloomberg cross-reference must point to an existing profile: " + slug);
+  const bloombergSources = (person.sources || []).filter(source =>
+    source.publisher === "Bloomberg" &&
+    /^https:\/\/www\.bloomberg\.com\/billionaires\/profiles\//.test(source.url || ""));
+  assert.equal(bloombergSources.length, 1,
+    "Each cross-referenced profile must have exactly one Bloomberg profile source: " + slug);
+}
+const bloombergUrlOwners = data.flatMap(person =>
+  (person.sources || [])
+    .filter(source => source.publisher === "Bloomberg" &&
+      /^https:\/\/www\.bloomberg\.com\/billionaires\/profiles\//.test(source.url || ""))
+    .map(source => ({ slug: person.slug, url: source.url })));
+assert.equal(new Set(bloombergUrlOwners.map(item => item.url)).size, bloombergUrlOwners.length,
+  "A Bloomberg profile URL must not be assigned to duplicate RICHLIST profile records.");
+
+const bloombergSeo = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "seo-page-metadata.json"), "utf8"));
+for (const relative of ["bloomberg-index.html", "hi/bloomberg-index.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  assert.ok(bloombergSeo.pages[relative], relative + " must have an SEO manifest entry.");
+  assert.ok(sitemap.includes("https://richlist.pages.dev/" + relative.replace(/\.html$/i, "")),
+    relative + " must have a canonical sitemap entry.");
+  assert.match(html, /https:\/\/www\.bloomberg\.com\/billionaires/,
+    relative + " must link to the official Bloomberg Billionaires Index.");
+  assert.match(html, /target=["']_blank["']/i,
+    relative + " must open the publisher source separately.");
+  assert.doesNotMatch(html, /<(?:iframe|object|embed)\b/i,
+    relative + " must not frame or embed Bloomberg's site.");
+  assert.doesNotMatch(html, /\b(?:net worth|net-worth|wealth)\s*[:=]\s*\$?[0-9]/i,
+    relative + " must not reproduce Bloomberg wealth values.");
+  assert.doesNotMatch(html, /Bloomberg (?:Top )?500\s*(?:rank|ranking|list)\s*[:=]/i,
+    relative + " must not reproduce Bloomberg ranking rows.");
+  for (const slug of bloombergCrossReference) {
+    assert.ok(html.includes((relative.startsWith("hi/") ? "../" : "./") + slug + ".html"),
+      relative + " must link exactly to the existing profile: " + slug);
+  }
+}
+for (const relative of ["index.html", "hi/index.html", "global-top-100.html", "hi/global-top-100.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  assert.ok(html.includes("bloomberg-index.html"),
+    relative + " must expose the Bloomberg source page in site navigation.");
+}
+
