@@ -22,8 +22,10 @@ function getValue(profile, region) {
       asOf: live?.as_of_date || profile.global_net_worth_as_of_date || profile.as_of_date || null,
       asOfTime: live?.as_of_time ? live.as_of_time + (live.as_of_time_ist ? " / " + live.as_of_time_ist : "") : null,
       sourceName: live?.source_name || "Profile estimate",
-      dailyChangeUsdMillion: live?.daily_change_usd_million ?? null,
-      dailyChangePercent: live?.daily_change_percent ?? null };
+      dailyChangeUsdMillion: live?.daily_change_usd_million !== null && live?.daily_change_usd_million !== undefined && Number.isFinite(Number(live.daily_change_usd_million))
+        ? Number(live.daily_change_usd_million) : null,
+      dailyChangePercent: live?.daily_change_percent !== null && live?.daily_change_percent !== undefined && Number.isFinite(Number(live.daily_change_percent))
+        ? Number(live.daily_change_percent) : null };
   }
   if (region === "india") {
     const amount = parseBillions(profile.estimated_net_worth);
@@ -99,20 +101,29 @@ function formatDate(value, hindi) {
   }).format(parsed);
 }
 
-function copyFor(region, hindi, count) {
+function copyFor(region, hindi, count, profiles = []) {
   const labels = {
     world: hindi ? "विश्व संपत्ति स्नैपशॉट" : "World wealth snapshot",
     india: hindi ? "भारत संपत्ति स्नैपशॉट" : "India wealth snapshot",
     "madhya-pradesh": hindi ? "मध्य प्रदेश संपत्ति स्नैपशॉट" : "Madhya Pradesh wealth snapshot",
     bhopal: hindi ? "भोपाल संपत्ति स्नैपशॉट" : "Bhopal wealth snapshot"
   };
+  const currentSnapshot = region === "world"
+    ? profiles.find(profile => profile?.global_realtime_snapshot)?.global_realtime_snapshot
+    : null;
+  const snapshotDate = currentSnapshot?.as_of_date ? formatDate(currentSnapshot.as_of_date, hindi) : "";
+  const snapshotTime = currentSnapshot?.as_of_time || "";
+  const istTime = currentSnapshot?.as_of_time_ist || "";
+  const worldSubtitle = hindi
+    ? "Forbes Real-Time शीर्ष-20 व्यक्तिगत संपत्ति: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + "। दैनिक बदलाव व्यक्ति की अनुमानित कुल संपत्ति का है, कंपनी के शेयर भाव का नहीं।"
+    : "Forbes Real-Time top-20 personal net worth: " + snapshotDate + (snapshotTime ? ", " + snapshotTime : "") +
+      (istTime ? " / " + istTime : "") + ". Daily change is the person's estimated wealth movement, not the company's share price.";
   return {
     eyebrow: hindi ? "स्रोत-आधारित संपत्ति चार्ट" : "SOURCE-DATED WEALTH CHART",
     title: labels[region],
     subtitle: region === "world"
-      ? (hindi
-        ? "Forbes Real-Time Top-20 snapshot: 29 दिसंबर 2026, 06:30 EST / 17:00 IST। यह RICHLIST की streaming data feed नहीं है।"
-        : "Forbes Real-Time Top-20 snapshot: 29 Dec 2026, 06:30 EST / 17:00 IST. This is not a RICHLIST streaming data feed.")
+      ? worldSubtitle
       : (hindi ? "प्रकाशित अनुमान की तुलना — यह शेयर का भाव या लाइव ट्रेडिंग स्क्रीन नहीं है।" :
         "Comparison of published estimates — this is not a stock quote or a live trading screen."),
     count: hindi ? count + " तुलनीय सार्वजनिक अनुमान" : count + " comparable public estimates",
@@ -129,7 +140,7 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
   const host = panel.querySelector("[data-snapshot-rows]");
   const status = panel.querySelector("[data-snapshot-status]");
   const rows = getComparableSnapshotRows(profiles, region, 10);
-  const copy = copyFor(region, hindi, rows.length);
+  const copy = copyFor(region, hindi, rows.length, profiles);
   panel.querySelector("[data-snapshot-eyebrow]").textContent = copy.eyebrow;
   panel.querySelector("[data-snapshot-title]").textContent = copy.title;
   panel.querySelector("[data-snapshot-subtitle]").textContent = copy.subtitle;
@@ -169,6 +180,20 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
     amount.className = "ranking-snapshot-value";
     amount.textContent = row.label;
     header.append(link, amount);
+    if (row.dailyChangeUsdMillion !== null && row.dailyChangeUsdMillion !== undefined) {
+      const change = document.createElement("span");
+      const positive = row.dailyChangeUsdMillion >= 0;
+      const absolute = Math.abs(row.dailyChangeUsdMillion);
+      const magnitude = absolute >= 1000
+        ? "$" + (absolute / 1000).toFixed(2) + "B"
+        : "$" + absolute.toFixed(1) + "M";
+      const percent = row.dailyChangePercent === null || row.dailyChangePercent === undefined
+        ? "" : " (" + (positive ? "+" : "") + row.dailyChangePercent.toFixed(2) + "%)";
+      change.className = "ranking-snapshot-change " + (positive ? "is-positive" : "is-negative");
+      change.textContent = (positive ? "+" : "−") + magnitude + percent;
+      change.title = "Estimated change in this person's net worth versus the previous trading-day close; not a company share-price move.";
+      header.append(change);
+    }
 
     const track = document.createElement("div");
     track.className = "ranking-snapshot-track";
