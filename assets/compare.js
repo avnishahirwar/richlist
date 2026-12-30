@@ -48,7 +48,7 @@ import {
     created:"रिपोर्ट बनाई गई",
     joint:"संयुक्त पारिवारिक अनुमान — व्यक्तिगत हिस्सा प्रकाशित नहीं",
     notDisclosed:"प्रकाशित नहीं",
-    private:"आपकी संपत्ति की राशि केवल इस ब्राउज़र में गणना के लिए उपयोग की जाती है। यह सर्वर पर नहीं भेजी जाती और सेव नहीं होती।",
+    private:"आपकी संपत्ति, मासिक सैलरी और बचत की राशि केवल इसी ब्राउज़र में गणना के लिए उपयोग होती है। इन्हें सर्वर पर नहीं भेजा जाता और सेव नहीं किया जाता।",
     disclaimer:"यह तुलना केवल शैक्षिक और सूचनात्मक है। संपत्ति अनुमान अलग-अलग तारीखों और स्रोतों पर आधारित हैं। यह निवेश, कर, कानूनी या वित्तीय सलाह नहीं है।",
     download:"HTML रिपोर्ट डाउनलोड करें",
     print:"PDF के रूप में प्रिंट / सेव करें",
@@ -121,7 +121,7 @@ import {
     created:"Report generated",
     joint:"Joint family estimate — individual allocation not published",
     notDisclosed:"Not published",
-    private:"Your net-worth amount is processed only in this browser. It is not sent to a server or saved.",
+    private:"Your net worth, monthly salary and savings are processed only in this browser. They are not sent to a server or saved.",
     disclaimer:"This comparison is educational and informational only. Wealth estimates may use different dates and sources. It is not investment, tax, legal or financial advice.",
     download:"Download HTML report",
     print:"Print / Save as PDF",
@@ -291,7 +291,7 @@ import {
       ? current
       : options[0][0];
     const prefix = currency === "INR" ? "₹" : "$";
-    const suffix = currency === "INR" ? " / माह" : " / month";
+    const suffix = locale === "hi" ? " / माह" : " / month";
     salaryCurrencyLabel.textContent = "(" + prefix + suffix + ")";
     savingsCurrencyLabel.textContent = "(" + prefix + suffix + ")";
   }
@@ -491,13 +491,14 @@ import {
     return panel;
   }
 
-  function createFinanceTable(comparisons, ownWorth, currency) {
+  function createFinanceTable(comparisons, ownWorth, currency, salaryAmount, savingsAmount) {
     const wrapper=document.createElement("div");
     wrapper.className="finance-table-wrap";
     const table=document.createElement("table");
     table.className="finance-table";
     const headers=[
       copy.profile,copy.targetWorth,copy.yourWorth,copy.gap,copy.percentReached,
+      copy.salary,copy.savings,copy.savingsRate,
       copy.earnFull,copy.earnGap,copy.saveEta,copy.saveOneYear,copy.saveFiveYears,copy.saveTenYears
     ];
     const thead=document.createElement("thead");
@@ -519,6 +520,9 @@ import {
         formatNetWorth(ownWorth,currency),
         finance?formatNetWorth(finance.gap,currency):copy.notAvailable,
         finance?localeNumber(finance.progressPercent,1)+"%":copy.notAvailable,
+        formatMonthlyFlow(salaryAmount,currency),
+        formatMonthlyFlow(savingsAmount,currency),
+        finance && finance.savingsRatePercent!==null ? localeNumber(finance.savingsRatePercent,1)+"%" : copy.notAvailable,
         finance?formatDuration(finance.grossMonthsFromZero):copy.notAvailable,
         finance?formatDuration(finance.grossMonthsForGap):copy.notAvailable,
         finance?formatDuration(finance.savingsMonthsForGap):copy.notAvailable,
@@ -573,7 +577,7 @@ import {
         kind: "profile"
       }));
       if (groupCurrency === currency) {
-        rows.push({ label: copy.you, value: personal, formatted: formatAmount(personal, currency), kind: "you" });
+        rows.push({ label: copy.you, value: personal, formatted: formatNetWorth(personal, currency), kind: "you" });
       }
       rows.sort((a,b)=>b.value-a.value);
       const currencyName = groupCurrency === "INR" ? "INR · ₹ crore" : "USD · $ billion";
@@ -701,7 +705,7 @@ import {
     });
 
     const chartContainer = buildReportCharts(comparisons, personal, currency);
-    const financeTable = createFinanceTable(comparisons,personal,currency);
+    const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount);
     const savingsRate = monthlySalary > 0 ? monthlySavings/monthlySalary*100 : null;
     const savingsRateFormatted = savingsRate === null ? copy.notAvailable : localeNumber(savingsRate,1)+"%";
     latestReport = {
@@ -879,6 +883,7 @@ import {
           else if (rankInfo(initialProfile, "bhopal")) scopeInput.value = "bhopal";
         }
       }
+      configureCurrencyUnits();
       renderOptions();
       if (initialSlug) {
         const option = Array.from(profilesInput.options).find(item => item.value === initialSlug);
@@ -915,6 +920,14 @@ import {
     output.classList.add("hidden");
     downloadButton.disabled = true;
     printButton.disabled = true;
+  });
+  [amountInput,unitInput,salaryInput,savingsInput].forEach(control=>{
+    control.addEventListener(control.tagName==="INPUT"?"input":"change",()=>{
+      latestReport=null;
+      output.classList.add("hidden");
+      downloadButton.disabled=true;
+      printButton.disabled=true;
+    });
   });
   form.addEventListener("submit", buildReport);
   downloadButton.addEventListener("click", downloadReport);

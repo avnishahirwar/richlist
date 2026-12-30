@@ -100,6 +100,15 @@ assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
 
 assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.includes("savingsRatePercent"),
   "The report must include pie charts, a comparison table and a savings-rate percentage.");
+assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
+  "The comparison table and report must show monthly salary and monthly savings.");
+assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
+  "Switching currency must update net-worth units and clear monthly flows so they cannot be misread in a different currency.");
+assert.ok(ui.includes("const financeTable = createFinanceTable(comparisons,personal,currency,salaryAmount,savingsAmount)") &&
+  ui.includes("report.financeTableHtml"),
+  "The report table must contain monthly salary, savings and savings rate and be included in the HTML export.");
+assert.ok(ui.includes("copy.assumptions") && ui.includes("Gross salary is not treated as savings."),
+  "The report must disclose that timelines exclude expenses, taxes and returns and do not treat gross salary as savings.");
 assert.ok(ui.includes("monthly-salary") && ui.includes("monthly-savings") && ui.includes("personal-net-worth-unit"),
   "The comparison flow must collect salary, monthly savings and the net-worth unit.");
 assert.ok(ui.includes("report.financeTableHtml") && ui.includes("report.chartsHtml"),
