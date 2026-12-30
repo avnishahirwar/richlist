@@ -461,6 +461,10 @@ const homepageRankBindings = [
   ["bhopal", "Bhopal Rank", "profile.regional_rankings?.bhopal_2026"]
 ];
 assert.ok(homepageDirectoryRenderer.includes("isIndividualWealthProfile"), "Homepage ranking views must exclude family/group fortunes from personal wealth ranks.");
+assert.ok(homepageDirectoryRenderer.includes("if (!isIndividualWealthProfile(profile))"),
+  "Homepage must not display a joint/family estimate as one person's net worth.");
+assert.ok(homepageDirectoryRenderer.includes('return hindi ? "एक व्यक्ति से संबद्ध नहीं" : "Not attributable to one individual"'),
+  "Family/group estimates must be explicitly labelled as not attributable to one individual.");
 assert.ok(homepageDirectoryRenderer.includes("const rankValueForScope = {"),
   "Homepage directory must centralise the four reviewed geographic rank fields.");
 for (const [scope, label, field] of homepageRankBindings) {
