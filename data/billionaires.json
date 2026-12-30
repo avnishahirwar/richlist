@@ -6437,14 +6437,6 @@
         "evidence_url": "https://www.biocon.com/about-us/board-of-directors-biocon/kiran-mazumdar-shaw-biocon/",
         "reviewed_at": "2026-12-30",
         "notes": "Biocon's official board profile identifies Kiran Mazumdar-Shaw as Executive Chairperson and records her biotechnology career."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://kiranshaw.blog/home/",
-        "evidence_url": "https://kiranshaw.blog/home/",
-        "reviewed_at": "2026-12-28",
-        "notes": "Kiran Mazumdar-Shaw's personal blog with first-person articles and a biography identifying her as Biocon Executive Chairperson; official personal web presence."
       }
     ],
     "media_mentions": [
@@ -7010,14 +7002,6 @@
         "evidence_url": "https://shaktipumps.com/our-chairman/",
         "reviewed_at": "2026-12-30",
         "notes": "Shakti Pumps' official chairman page identifies Dinesh Patidar as Chairman cum Whole-Time Director and gives his professional biography."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://shaktipumps.com/cmd/",
-        "evidence_url": "https://shaktipumps.com/cmd/",
-        "reviewed_at": "2026-12-28",
-        "notes": "Official company biography names Dinesh Patidar and confirms his company role."
       }
     ],
     "date_of_birth_status": "verified",
@@ -8114,14 +8098,6 @@
         "evidence_url": "https://www.thesagar.in/our-team",
         "reviewed_at": "2026-12-30",
         "notes": "Sagar Group's official team page identifies Sudhir Kumar Agrawal as Founder and Chairman."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://www.thesagar.in/about-sagar-group",
-        "evidence_url": "https://www.thesagar.in/about-sagar-group",
-        "reviewed_at": "2026-12-28",
-        "notes": "Official group page identifies Mr. Sudhir Kumar Agrawal as founder and chairman and gives group history."
       }
     ],
     "media_mentions": [
@@ -8495,12 +8471,6 @@
         "url": "https://x.com/MichaelDell",
         "official": false,
         "evidence_url": "https://linktr.ee/michaeldell"
-      },
-      {
-        "platform": "facebook",
-        "label": "Facebook — reported account",
-        "url": "https://www.facebook.com/michaeldell",
-        "official": false
       }
     ],
     "source_of_wealth": "Michael Dell founded Dell Technologies and serves as its chairman and chief executive officer.",
@@ -8661,14 +8631,6 @@
         "evidence_url": "https://linktr.ee/michaeldell",
         "reviewed_at": "2026-12-30",
         "notes": "The person's Linktree page titled @michaeldell directly links this platform URL; Linktree identifies the account as a technology executive and links Dell.com and his public professional channels. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
-      },
-      {
-        "platform": "facebook",
-        "status": "reported",
-        "url": "https://www.facebook.com/michaeldell",
-        "evidence_url": "https://linktr.ee/michaeldell",
-        "reviewed_at": "2026-12-28",
-        "notes": "The same @michaeldell Linktree lists Facebook alongside the Dell personal website and other professional channels. No platform badge was independently checked; status remains reported."
       }
     ],
     "image": {
@@ -10765,15 +10727,6 @@
         "platform": "linkedin",
         "label": "LinkedIn — listed in Gates Foundation verified-accounts directory",
         "url": "https://www.linkedin.com/in/williamhgates",
-        "official": true,
-        "platform_verified": true,
-        "verification_checked_at": "2026-12-30",
-        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
-      },
-      {
-        "platform": "x",
-        "label": "X — verified account",
-        "url": "https://x.com/BillGates",
         "official": true,
         "platform_verified": true,
         "verification_checked_at": "2026-12-30",
@@ -22491,14 +22444,6 @@
         "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage",
         "reviewed_at": "2026-12-30",
         "notes": "A public LinkedIn search result matched the individual's name and the profile's stated employer, role or professional location. The search result matches Bhopal, SAGE Group and his university/hospital leadership roles. The page's platform badge was not independently confirmed; it is shown as a reported public profile, not as a platform-verified account."
-      },
-      {
-        "platform": "official_website",
-        "status": "verified",
-        "url": "https://thesage.co.in/about-us/",
-        "evidence_url": "https://thesage.co.in/about-us/",
-        "reviewed_at": "2026-12-29",
-        "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
     "reviewed_at": "2026-12-29",
