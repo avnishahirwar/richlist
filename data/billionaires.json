@@ -2119,6 +2119,20 @@
         "label": "Instagram — reported account",
         "url": "https://www.instagram.com/gautam.adani/",
         "official": false
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/adanigautam"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/gautam_adani",
+        "official": false,
+        "evidence_url": "https://x.com/gautam_adani"
       }
     ],
     "source_of_wealth": "Infrastructure, energy, transport logistics, ports and other Adani Group businesses.",
@@ -2134,7 +2148,7 @@
       "Adani Ports"
     ],
     "rank_india_2026": 1,
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "2026 India rich-list release — valuation date and family-linked estimate",
@@ -2203,6 +2217,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/adanigautam",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "X",
+        "title": "X — reported public account — public identity match; platform badge not checked",
+        "url": "https://x.com/gautam_adani",
+        "source_type": "reported_social_reference"
       }
     ],
     "rank_scope": "India",
@@ -5432,7 +5458,15 @@
       }
     ],
     "image": null,
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/falguni-nayar-845065a0"
+      }
+    ],
     "source_of_wealth": "Equity ownership and business interests associated with Nykaa and FSN E-Commerce Ventures.",
     "estimated_net_worth": "5.45 billion",
     "wealth_scope": "Estimate reported for Falguni Nayar in the 2026 India rich-list; it is a dated third-party estimate and not liquid cash or annual income.",
@@ -5444,7 +5478,7 @@
       "Nykaa",
       "FSN E-Commerce Ventures"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -5500,6 +5534,12 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "Falguni Nayar — public LinkedIn identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/falguni-nayar-845065a0",
+        "source_type": "reported_social_reference"
       }
     ],
     "regional_rankings": {},
@@ -5926,7 +5966,22 @@
       "card_for_sha256": "9ac46e60a020857ebdbb447e84f76d1f700a95ac27aa9086a64f23db06919b41",
       "card_url": "https://richlist.pages.dev/assets/library/people/kiran-mazumdar-shaw/portrait-320.webp?v=1120321aa9e9"
     },
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/kmazumdarshaw"
+      },
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/kiranshaw",
+        "official": false,
+        "evidence_url": "https://x.com/kiranshaw"
+      }
+    ],
     "source_of_wealth": "Biotechnology and biopharmaceutical business interests associated with Biocon and Syngene International.",
     "estimated_net_worth": "3.28 billion",
     "wealth_scope": "Estimate reported for Kiran Mazumdar-Shaw in the 2026 India rich-list; it is a dated third-party estimate, not a verified statement of liquid wealth.",
@@ -5939,7 +5994,7 @@
       "Biocon Biologics",
       "Syngene International"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "India's 100 Richest 2026 — ranking and published estimate",
@@ -6022,6 +6077,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/kmazumdarshaw",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "X",
+        "title": "X — reported public account — public identity match; platform badge not checked",
+        "url": "https://x.com/kiranshaw",
+        "source_type": "reported_social_reference"
       }
     ],
     "regional_rankings": {},
@@ -6168,12 +6235,33 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
-    "achievements": [],
-    "social_profiles": [],
+    "achievements": [
+      {
+        "title": "Founded the Balaji Sewarth Vinod Agarwal Foundation",
+        "date": "2010",
+        "description": "Agarwal Coal Corporation's official CMD profile records that Vinod Agarwal founded the Balaji Sewarth Vinod Agarwal Foundation in 2010, with work across healthcare, education, infrastructure, hunger relief and environmental conservation.",
+        "source_url": "https://www.agarwalcoal.com/cmd-corner"
+      },
+      {
+        "title": "Received the Lifetime Achievement Award at India Coal Conference",
+        "date": "2024",
+        "description": "Agarwal Coal Corporation's official leadership profile states that Vinod Agarwal received a Lifetime Achievement Award at the India Coal Conference 2024.",
+        "source_url": "https://www.agarwalcoal.com/cmd-corner"
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1"
+      }
+    ],
     "sources": [
       {
         "title": "CMD Corner — Vinod K. Agarwal",
@@ -6216,6 +6304,18 @@
         "published_date": "2021-10-28",
         "accessed_date": "2026-12-29",
         "source_type": "age_evidence"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/vinod-agarwal-4b58b61b1",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Agarwal Coal Corporation",
+        "title": "CMD Corner — Vinod K. Agarwal, Founder and Chairman",
+        "url": "https://www.agarwalcoal.com/cmd-corner",
+        "source_type": "official_company_biography"
       }
     ],
     "public_reference_sources": [
@@ -6332,7 +6432,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6352,7 +6452,14 @@
         "source_url": "https://www.ujaas.com/board-of-directors/"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Ujaas Energy",
+        "date": "1998",
+        "description": "Ujaas Energy's official board biography records Anurag Mundhra joining the company in 1998 and describes his finance and corporate-finance leadership.",
+        "source_url": "https://www.ujaas.com/board-of-directors/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -6934,7 +7041,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -6949,8 +7056,23 @@
         "source_url": "https://dilipbuildcon.com/company/leadership/"
       }
     ],
-    "achievements": [],
-    "social_profiles": [],
+    "achievements": [
+      {
+        "title": "Served as President of the Madhya Pradesh Builders Association",
+        "date": "Previous professional role",
+        "description": "Dilip Buildcon's official leadership biography records that Dilip Suryavanshi served as President of the Madhya Pradesh Builders Association.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4"
+      }
+    ],
     "sources": [
       {
         "title": "Leadership — Dilip Suryavanshi",
@@ -6985,6 +7107,12 @@
         "url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3",
         "source_type": "official_director_filing",
         "accessed_date": "2026-12-28"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/dilip-suryavanshi-66b1612a4",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -7091,7 +7219,7 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [
@@ -7101,7 +7229,14 @@
         "source_url": "https://stockdiscovery.s3.amazonaws.com/insight/india/7073/Earnings%20Release/ER-Jun24.pdf#page=3"
       }
     ],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Joined Dilip Builders as an engineering graduate",
+        "date": "1995",
+        "description": "Dilip Buildcon's official leadership biography states that Devendra Jain joined Dilip Builders in 1995 as a fresh engineering graduate and later became Managing Director and CEO.",
+        "source_url": "https://dilipbuildcon.com/company/leadership/"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -7508,11 +7643,24 @@
     "currency": "INR",
     "as_of_date": "2026-09-24",
     "income_status": "Personal annual income not publicly disclosed.",
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "net_worth_history": [],
     "family_members": [],
     "education": [],
-    "achievements": [],
+    "achievements": [
+      {
+        "title": "Founded Sagar Group",
+        "date": "1983",
+        "description": "Sagar Group's official history states that the group came into existence in 1983 under the leadership of its founder and chairman, Sudhir Kumar Agrawal.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
+      },
+      {
+        "title": "Expanded Sagar Group across healthcare, industry, education and real estate",
+        "date": "Group development timeline",
+        "description": "The Group's official history describes operations across healthcare, textile and food-processing industries, education and real estate; this is a group milestone and not a personal wealth valuation.",
+        "source_url": "https://www.thesagar.in/about-sagar-group"
+      }
+    ],
     "social_profiles": [],
     "sources": [
       {
@@ -10042,6 +10190,33 @@
         "platform_verified": true,
         "verification_checked_at": "2026-12-28",
         "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "x",
+        "label": "X — verified account",
+        "url": "https://x.com/BillGates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — verified profile",
+        "url": "https://www.linkedin.com/in/williamhgates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.gatesfoundation.org/about/verified-accounts"
+      },
+      {
+        "platform": "youtube",
+        "label": "YouTube — verified channel",
+        "url": "https://www.youtube.com/@BillGates",
+        "official": true,
+        "platform_verified": true,
+        "verification_checked_at": "2026-12-30",
+        "evidence_url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw"
       }
     ],
     "source_of_wealth": "Bill Gates co-founded Microsoft and currently serves as chair and board member of the Gates Foundation.",
@@ -10057,7 +10232,7 @@
     "companies": [
       "Gates Foundation; Microsoft"
     ],
-    "reviewed_at": "2026-12-27",
+    "reviewed_at": "2026-12-30",
     "sources": [
       {
         "title": "Forbes Real-Time Billionaires snapshot — 27 December 2026, 12:25pm EST",
@@ -10129,6 +10304,12 @@
         "published_date": "2026-12-29",
         "accessed_date": "2026-12-29",
         "source_type": "global_rank_and_real_time_net_worth"
+      },
+      {
+        "publisher": "YouTube",
+        "title": "YouTube — verified channel — official verified account listing",
+        "url": "https://www.youtube.com/channel/UCnEiGCE13SUI7ZvojTAVBKw",
+        "source_type": "official_verified_social_reference"
       }
     ],
     "regional_rankings": {},
@@ -15851,7 +16032,7 @@
     "currency": "USD",
     "as_of_date": "2026-09-11",
     "income_status": "Personal annual income is not publicly disclosed in the sources reviewed.",
-    "reviewed_at": "2026-12-28",
+    "reviewed_at": "2026-12-30",
     "regional_rankings": {},
     "compare_eligible": true,
     "achievements": [
@@ -15866,6 +16047,12 @@
         "date": "2023",
         "description": "Kotak Mahindra Bank's official board page identifies Uday Kotak as Founder and Non-Executive Director and records his transition from MD & CEO in September 2023.",
         "source_url": "https://www.kotak.bank.in/en/investor-relations/governance/board-of-directors.html"
+      },
+      {
+        "title": "Conferred the Padma Bhushan",
+        "date": "2026",
+        "description": "The Government of India Padma Bhushan citation recognises Uday Sureshkumar Kotak for his contribution to banking and financial services. The official citation also states his date of birth as 15 March 1959.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/202615.pdf#page=1"
       }
     ],
     "sources": [
@@ -15909,6 +16096,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Government of India, Padma Awards",
+        "title": "Padma Bhushan citation — Uday Suresh Kotak (2026)",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/202615.pdf#page=1",
+        "source_type": "official_government_citation"
       }
     ],
     "status": "published",
@@ -15926,7 +16125,15 @@
       }
     ],
     "family_members": [],
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/udaykotak",
+        "official": false,
+        "evidence_url": "https://blog.x.com/en/company/the-2014-yearontwitter-in-india"
+      }
+    ],
     "image": {
       "url": "https://richlist.pages.dev/assets/library/people/uday-kotak/portrait.webp?v=585b967b4de5",
       "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Uday_Kotak.jpeg",
@@ -21458,6 +21665,18 @@
         "publisher": "The SAGE Group",
         "url": "https://thesage.co.in/experience-with-er-sanjeev-agrawal",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported public profile — public identity match; platform badge not checked",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "The SAGE Group",
+        "title": "Dr. Sanjeev Agrawal — leadership timeline",
+        "url": "https://thesage.co.in/core-member",
+        "source_type": "official_biography"
       }
     ],
     "status": "published",
@@ -21469,7 +21688,15 @@
     "wealth_scope": "No independently attributable personal net-worth estimate was identified in the reviewed public sources. This profile is listed as an unranked business leader, not as a wealth-ranked individual.",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
     "currency": "INR",
-    "social_profiles": [],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported public profile",
+        "url": "https://in.linkedin.com/in/sanjeevagrawalsage",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
+      }
+    ],
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -21512,7 +21739,7 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29",
+    "reviewed_at": "2026-12-30",
     "media_mentions": [
       {
         "mention_id": "sanjeev-agrawal-sage-international-school-bhopal-1",
@@ -21522,6 +21749,33 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "education": [
+      {
+        "qualification": "Institution listed on public professional profile; qualification and study dates not stated",
+        "institution": "Maulana Azad National Institute of Technology (MANIT), Bhopal",
+        "source_url": "https://in.linkedin.com/in/sanjeevagrawalsage"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Spearheaded SAGE University Bhopal's establishment",
+        "date": "2017",
+        "description": "The SAGE Group's leadership timeline attributes the establishment of SAGE University Bhopal to its institution-building timeline led by Dr. Sanjeev Agrawal.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Expanded the SAGE education footprint to Indore",
+        "date": "2020",
+        "description": "The SAGE Group timeline records the Indore campus expansion, adding AI, computing, design and business incubation centres.",
+        "source_url": "https://thesage.co.in/core-member"
+      },
+      {
+        "title": "Launched Apollo SAGE Hospitals in Bhopal",
+        "date": "2023",
+        "description": "The SAGE Group's leadership timeline records the launch of the Apollo SAGE tertiary super-speciality hospital partnership in Bhopal.",
+        "source_url": "https://thesage.co.in/core-member"
       }
     ]
   },
@@ -21554,6 +21808,12 @@
         "publisher": "Tanman India",
         "url": "https://tanmanindia.com/",
         "accessed_date": "2026-12-29"
+      },
+      {
+        "publisher": "Tanman India / BVPPL",
+        "title": "Exclusive Interview — Govind Goyal, Founder of BVPPL",
+        "url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl",
+        "source_type": "official_interview"
       }
     ],
     "status": "published",
@@ -21608,7 +21868,7 @@
         "notes": "Official organisation, institution or professional website identifies the person's public leadership role."
       }
     ],
-    "reviewed_at": "2026-12-29",
+    "reviewed_at": "2026-12-30",
     "media_mentions": [
       {
         "mention_id": "govind-goyal-tanman-india-bvppl-1",
@@ -21618,6 +21878,20 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Started BVPPL's local FMCG business with Bhaskar Salt",
+        "date": "2006",
+        "description": "A first-person interview on the company's official brand website describes the BVPPL journey as beginning in 2006 with the launch of Bhaskar Salt; the About Us page separately describes an earlier one-person operating history from 1969, so the dates refer to different stages rather than a single incorporation claim.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
+      },
+      {
+        "title": "Expanded BVPPL into detergent and spice product categories",
+        "date": "2008 and 2018",
+        "description": "The company-published founder interview records expansion into detergents in 2008 and launch of Big Boss Spices in 2018. This describes business development, not personal wealth.",
+        "source_url": "https://www.poojapaath.com/blogs/news/exclusive-govind-goyal-founder-bvppl"
       }
     ]
   },
@@ -22668,8 +22942,35 @@
     "as_of_time": null,
     "religion": null,
     "public_business_address": null,
-    "image": null,
-    "social_profiles": [],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+      "alt": "Portrait of Joy Alukkas, Indian jewellery entrepreneur",
+      "title": "Joy Alukkas portrait",
+      "caption": "Joy Alukkas, Indian businessman, photographed on 15 December 2022",
+      "credit": "Ratook / Wikimedia Commons",
+      "license": "Creative Commons CC0 1.0 Universal Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+      "storage": "wikimedia_commons_remote",
+      "mime_type": "image/jpeg",
+      "keywords": [
+        "Joy Alukkas",
+        "Joyalukkas",
+        "jewellery retail",
+        "RICHLIST profile"
+      ],
+      "transformation_note": "Original source-hosted Wikimedia Commons photograph under CC0; no content edits or face alterations."
+    },
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/drjoyalukkas",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/drjoyalukkas"
+      }
+    ],
     "regional_rankings": {},
     "reviewed_at": "2026-12-30",
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
@@ -22765,6 +23066,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported profile — reported identity-matched profile; badge not checked",
+        "url": "https://in.linkedin.com/in/drjoyalukkas",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Joy Alukkas portrait — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -23690,8 +24003,34 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
-    "achievements": [],
+    "education": [
+      {
+        "qualification": "Matriculation completed in 1967",
+        "institution": "School not identified in the Government of India Padma Shri citation",
+        "year": "1967",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Entered the explosives supply trade",
+        "date": "1979",
+        "description": "The Government of India Padma Shri citation states that he entered the explosives supply trade in 1979, laying the foundation for the Solar Group.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      },
+      {
+        "title": "Established the Solar Group's first explosives manufacturing unit",
+        "date": "1995",
+        "description": "The Government of India Padma Shri citation records that he established the Solar Group's first explosives manufacturing unit in 1995.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      },
+      {
+        "title": "Conferred the Padma Shri",
+        "date": "2026",
+        "description": "The Government of India Padma Shri citation recognises Satyanarayan Nuwal for his contribution to trade and industry.",
+        "source_url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1"
+      }
+    ],
     "source_of_wealth": "Business interests associated with Solar Industries India, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "9.15 billion",
     "wealth_scope": "Individual third-party estimate reported by Forbes India; it is not an audited personal balance sheet or liquid cash.",
@@ -23714,6 +24053,18 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "publisher": "Government of India, Padma Awards",
+        "title": "Padma Shri citation — Satyanarayan Nandlal Nuwal (2026)",
+        "url": "https://www.padmaawards.gov.in/Document/pdf/CitationsForTickets/2026/English/2026111.pdf#page=1",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "LinkedIn",
+        "title": "LinkedIn — reported profile — reported identity-matched profile; badge not checked",
+        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "source_type": "reported_social_reference"
       }
     ],
     "public_reference_sources": [
@@ -23792,6 +24143,15 @@
         "evidence_status": "verified",
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Satyanarayan Nuwal at source rank #25. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "social_profiles": [
+      {
+        "platform": "linkedin",
+        "label": "LinkedIn — reported profile",
+        "url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426",
+        "official": false,
+        "evidence_url": "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426"
       }
     ]
   },
@@ -24714,8 +25074,37 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
-    "achievements": [],
+    "education": [
+      {
+        "qualification": "Master's degree in Management (MBA)",
+        "institution": "Purdue University, USA",
+        "source_url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan"
+      },
+      {
+        "qualification": "Engineering degree",
+        "institution": "Institution not specified in the official TVS biography",
+        "source_url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Purdue University, USA",
+        "source_url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan"
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Honorary Doctorate of Management from Purdue University",
+        "date": "2014",
+        "description": "Purdue University conferred an honorary Doctorate of Management in recognition of his contributions to management.",
+        "source_url": "https://www.tvsmotor.com/media/press-release/purdue-university-usa-honours-mr-venu-srinivasan"
+      },
+      {
+        "title": "Received the CII President's Award for Lifetime Achievement",
+        "date": "2026-05-11",
+        "description": "The Confederation of Indian Industry recorded that the Government of India conferred the CII President's Award for Lifetime Achievement on Venu Srinivasan, Chairman Emeritus of TVS Motor Company.",
+        "source_url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D"
+      }
+    ],
     "source_of_wealth": "Business interests associated with TVS Motor Company, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "7.2 billion",
     "wealth_scope": "Individual third-party estimate reported by Forbes India; it is not an audited personal balance sheet or liquid cash.",
@@ -24738,6 +25127,28 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.tvsmotor.com/about-us/board-of-directors/venu-srinivasan",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "TVS Motor Company",
+        "title": "Venu Srinivasan — official board biography",
+        "url": "https://www.tvsmotor.com/en/do/about-us/board-of-directors/venu-srinivasan",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "Confederation of Indian Industry",
+        "title": "Union Minister felicitates Sunil Bharti Mittal and Venu Srinivasan with the CII President's Award (11 May 2026)",
+        "url": "https://www.cii.in/PressreleasesDetail.aspx?enc=prvePUj2bdMtgTmvPwvisd4X55e1qhUQ5cIApVFoozSpy3gIrTcVWPzfWpZVBTn8fYOsmkdKYrSLySBYxM7gicPE7UDXIyPZl587Q71oz5xQfMnB8COU6fY0hb%2FkP9YycoDrmV0QxgG7Xfosri%2FJBJYNJIUWI93p8p31u57ilkk%3D",
+        "source_type": "official_award_record"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Venu Srinivasan TVS Motor Chairman — portrait source and licence",
+        "url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -24817,7 +25228,26 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Venu Srinivasan at source rank #35. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "alt": "Portrait of Venu Srinivasan, Chairman Emeritus of TVS Motor Company",
+      "title": "Venu Srinivasan TVS Motor Chairman",
+      "caption": "Venu Srinivasan, Chairman of TVS Motor Company, photographed on 14 November 2011",
+      "credit": "Jishnuzz / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+      "storage": "wikimedia_commons_remote",
+      "mime_type": "image/jpeg",
+      "keywords": [
+        "Venu Srinivasan",
+        "TVS Motor Company",
+        "RICHLIST profile"
+      ],
+      "transformation_note": "Original source-hosted Wikimedia Commons photograph; no content edits or face alterations."
+    }
   },
   {
     "slug": "adi-nadir-godrej",
@@ -29338,7 +29768,20 @@
     "religion": null,
     "public_business_address": null,
     "family_members": [],
-    "education": [],
+    "education": [
+      {
+        "qualification": "Bachelor of Arts, magna cum laude",
+        "institution": "Harvard College",
+        "year": "1977",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      },
+      {
+        "qualification": "Master of Business Administration (MBA)",
+        "institution": "Harvard Business School",
+        "year": "1981",
+        "source_url": "https://www.mahindra.com/annual-report-FY2026/512/"
+      }
+    ],
     "achievements": [],
     "source_of_wealth": "Business interests associated with Mahindra & Mahindra, as listed by Forbes India. The ranking does not disclose the precise ownership share attributable to each named person.",
     "estimated_net_worth": "3.65 billion",
@@ -29362,6 +29805,22 @@
         "url": "https://www.forbesindia.com/lists/rich-list-2026",
         "published_date": "2026-09-30",
         "accessed_date": "2026-12-30"
+      },
+      {
+        "url": "https://www.mahindra.com/annual-report-FY2026/512/",
+        "source_type": "official_biography"
+      },
+      {
+        "publisher": "X / Twitter",
+        "title": "X — public account identity reference; platform badge not checked",
+        "url": "https://blog.x.com/en/events/brands-on-2018",
+        "source_type": "reported_social_reference"
+      },
+      {
+        "publisher": "Wikimedia Commons",
+        "title": "Anand Mahindra portrait — CC BY-SA 3.0",
+        "url": "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+        "source_type": "licensed_portrait"
       }
     ],
     "public_reference_sources": [
@@ -29441,7 +29900,35 @@
         "reviewed_at": "2026-12-30",
         "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
-    ]
+    ],
+    "social_profiles": [
+      {
+        "platform": "x",
+        "label": "X — reported public account",
+        "url": "https://x.com/anandmahindra",
+        "official": false,
+        "evidence_url": "https://blog.x.com/en/events/brands-on-2018"
+      }
+    ],
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
+      "alt": "Portrait of Anand Mahindra at a public event",
+      "title": "Anand Mahindra portrait",
+      "caption": "Anand Mahindra in a portrait photographed in 2007",
+      "credit": "Nikitamnm / Wikimedia Commons",
+      "license": "Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+      "storage": "wikimedia_commons_remote",
+      "mime_type": "image/jpeg",
+      "keywords": [
+        "Anand Mahindra",
+        "Mahindra Group",
+        "RICHLIST profile"
+      ],
+      "transformation_note": "Original source-hosted Wikimedia Commons photograph; no retouching or alterations. First-party WebP conversion can be performed by the existing portrait materializer."
+    }
   },
   {
     "slug": "harish-ahuja",

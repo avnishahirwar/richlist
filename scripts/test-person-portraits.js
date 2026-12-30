@@ -13,6 +13,33 @@ assert.ok(materializer.includes('response.headers.get("retry-after")'),"Portrait
 assert.ok(materializer.includes("[429, 500, 502, 503, 504]"),"Portrait importer must retry common rate-limit and transient server responses.");
 const withPortraits=people.filter(person=>person.image?.url);
 
+for (const [slug, expected] of [
+  ["anand-mahindra", {
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Anand_Mahindra.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Anand_Mahindra.jpg",
+    license: "Creative Commons Attribution-ShareAlike 3.0 Unported"
+  }],
+  ["joy-alukkas", {
+    url: "https://upload.wikimedia.org/wikipedia/commons/0/09/Joy_Alukkas.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Joy_Alukkas.jpg",
+    license: "Creative Commons CC0 1.0 Universal Public Domain Dedication"
+  }],
+  ["venu-srinivasan", {
+    url: "https://upload.wikimedia.org/wikipedia/commons/2/27/Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Venu_Srinivasan_TVS_Motor_Chairman.jpg",
+    license: "Creative Commons Attribution-ShareAlike 3.0 Unported"
+  }]
+]) {
+  const person=people.find(item=>item.slug===slug);
+  assert.ok(person?.image,slug+" must have a licensed portrait.");
+  assert.equal(person.image.url,expected.url);
+  assert.equal(person.image.source_url,expected.source);
+  assert.equal(person.image.license,expected.license);
+  assert.equal(person.image.storage,"wikimedia_commons_remote");
+  assert.ok(person.image.credit&&person.image.license_url&&person.image.alt);
+}
+
+
 assert.ok(withPortraits.length>0,"At least one profile must carry a sourced portrait.");
 function collectHtmlFiles(dir, out = []) {
   for (const entry of fs.readdirSync(dir, {withFileTypes:true})) {
@@ -41,7 +68,7 @@ function personSlugFromHref(href) {
     return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)?slug:null;
   }catch{return null;}
 }
-const allowedRemoteLicense=/^(creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i;
+const allowedRemoteLicense=/^(creative commons cc0 1\.0 universal public domain dedication|creative commons attribution(?:-sharealike)? (?:2\.0|3\.0|4\.0)(?: generic| unported| international)?|public domain|government open data license - india(?: \(godl-india\))?|pib copyright policy: free reproduction of pib-owned material; third-party materials excluded)$/i;
 for(const person of withPortraits){
   const image=person.image;
   const local=image.storage==="first_party_static_asset";
