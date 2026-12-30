@@ -49,3 +49,9 @@ A profile's media-mentions section is a source index, not an endorsement. Each e
 ## Personal vehicles and vessels
 
 Use the personal-assets schema for cars, aircraft, yachts and cruise ships. Record a cruise ship only when an identifiable vessel and a source-supported personal/family/company ownership, charter or use relationship is documented. Do not relabel a yacht as a cruise ship or infer a person's asset from their company's fleet. Preserve the distinction between ownership, family ownership, company ownership, leasing, chartering and use-only association. When evidence is absent, leave the array empty and show the "not yet publicly sourced" state rather than implying no asset exists.
+
+
+## Separate reference registries
+
+The five mandatory discovery categories (Wikipedia, Facebook, Instagram, Google Knowledge Panel and official website) stay in `public_reference_sources`. Individual social-account URLs and account-level identity evidence belong in `social_reference_sources`. Do not mix LinkedIn or X account URLs into the five-category registry. Every clickable `social_profiles` entry must match an account-level record by exact platform and URL. Use `reported` until the account identity is supported but the platform badge itself has not been independently checked; never infer platform verification from a name, follower count or search snippet.
+
