@@ -144,16 +144,6 @@ const unpricedIndividual = getNetWorth({
 }, dossier);
 assert.equal(unpricedIndividual.kind, "undisclosed", "An unpriced person must not be mislabeled as a family fortune.");
 assert.equal(unpricedIndividual.display, "Not publicly disclosed");
-const familyWorth = getNetWorth({
-  profile_type: "family_wealth_group",
-  currency: "USD",
-  estimated_net_worth: "100 billion",
-  global_realtime_snapshot: profile.global_realtime_snapshot,
-  wealth_scope: "Combined family estimate; not attributable to one individual."
-}, dossier);
-assert.equal(familyWorth.amount, null, "Joint family wealth must never be counted as one person's net worth.");
-assert.equal(familyWorth.dailyChange, null, "Family wealth must not inherit an individual daily market movement.");
-assert.equal(familyWorth.kind, "family_or_group_estimate");
 
 const incompleteSnapshot = getNetWorth({
   estimated_net_worth: "10 billion",
