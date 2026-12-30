@@ -9,7 +9,6 @@
 |---:|---|---|---|---|
 | 27 | `vivek-chaand-sehgal` | Graduate in Commerce; institution and graduation year not stated | [PKC Group — Board of Directors](https://www.pkcgroup.com/about-pkc-group/management/board-of-directors.html) | Official group board biography. Record only the stated qualification; do not infer the college or year. |
 | 29 | `hasmukh-chudgar` | Graduated from L. M. College of Pharmacy, batch of 1954 | [L. M. College of Pharmacy — alumni interview (8 Feb 2018)](https://lmcollege.wordpress.com/2018/02/08/2079/) | Direct alumni interview hosted by the college. The article says he graduated from the college; it does not name a degree title, so do not invent B.Pharm. |
-| 35 | `venu-srinivasan` | Engineering degree from College of Engineering, Chennai; Master's in Management from Purdue University | [Reserve Bank of India — Central Board Directors profile](https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4154) | Official RBI profile. This addition is already present in pending PR #179; reconcile there rather than duplicate it. |
 | 39 | `mangal-prabhat-lodha` | B.Com (1975) and LL.B. (1978), Jodhpur University | [Mangal Prabhat Lodha — personal biography](https://www.mangalprabhatlodha.com/about-mp-lodha.php); corroborating [Myneta affidavit transcription](https://myneta.info/Maharashtra2024/candidate.php?candidate_id=562) | First-party biography supplies both years and institution; election affidavit transcription corroborates. |
 | 44 | `renuka-jagtiani` | Bachelor's degree in Arts, University of Mumbai | [Retail Leaders Circle Global Forum — speaker biography](https://rlcglobalforum.com/speaker/renuka-jagtiani/) | Institutional event-speaker biography. No graduation year stated. |
 | 50 | `benu-gopal-bangur` | B.Com (Honours), Calcutta University | [Shree Cement — About Us / Chairman Emeritus biography](https://www.shreecement.com/about-us) | Official company biography. |
@@ -24,6 +23,7 @@
 To prevent duplicate additions, these have deliberately not been repeated in the candidate list above:
 
 - `satyanarayan-nuwal`: Government of India Padma Award citation states that he completed matriculation in 1967. Proposed in PR #179.
+- `venu-srinivasan`: Engineering degree from College of Engineering, Chennai and Master's in Management from Purdue University, supported by the [Reserve Bank of India profile](https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4154). Already proposed in PR #179.
 - `rekha-jhunjhunwala`, `ma-yusuff-ali`, `joy-alukkas`, `b-partha-saradhi-reddy`, `ajay-piramal`, `yusuf-hamied`, `nirmal-minda`, `ranjan-pai`, `prathap-reddy`, `sanjiv-goenka`, and `glenn-saldanha`: education additions already exist in pending PR #178.
 - `anand-mahindra`, `sanjeev-agrawal`, and `venu-srinivasan` also have additions in pending PR #179.
 
