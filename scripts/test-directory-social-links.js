@@ -98,6 +98,7 @@ assert.ok(people.find(item => item.slug === "satyanarayan-nuwal")?.education?.so
 const newlyResearchedSocial = [
   ["satyanarayan-nuwal", "linkedin", "https://in.linkedin.com/in/satyanarayan-nuwal-56b553426", "reported"],
   ["joy-alukkas", "linkedin", "https://in.linkedin.com/in/drjoyalukkas", "reported"],
+  ["falguni-nayar", "linkedin", "https://in.linkedin.com/in/falguni-nayar-845065a0", "reported"],
   ["bill-gates", "x", "https://x.com/BillGates", "verified"],
   ["bill-gates", "linkedin", "https://www.linkedin.com/in/williamhgates", "verified"],
   ["bill-gates", "youtube", "https://www.youtube.com/@BillGates", "verified"]
