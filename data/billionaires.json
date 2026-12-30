@@ -2970,7 +2970,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 1,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "savitri-jindal",
@@ -3237,7 +3240,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 2,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "lakshmi-mittal",
@@ -3595,7 +3601,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 3,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -4180,7 +4189,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 4,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shiv-nadar",
@@ -4484,7 +4496,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 5,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "dilip-shanghvi",
@@ -4673,7 +4688,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 6,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -4975,7 +4993,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2023-11-01"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 7,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "falguni-nayar",
@@ -5155,7 +5176,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 27,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "leena-tewari",
@@ -5329,7 +5353,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 54,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -5583,7 +5610,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 57,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -11210,7 +11240,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 17,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "anil-agarwal",
@@ -11445,7 +11478,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-18"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 20,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "krishna-chivukula",
@@ -11672,7 +11708,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 36,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -12008,7 +12047,10 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 46,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "aditya-khemka-family",
@@ -14872,7 +14914,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 8,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "murali-divi-family",
@@ -15219,7 +15264,10 @@
         "published_date": "2026-09-30"
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "rank_india_personal_2026": 9,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "madhukar-parekh-family",
@@ -15719,7 +15767,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 10,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "shapoor-mistry-family",
@@ -16083,7 +16134,10 @@
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 11,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "slug": "eric-schmidt",
@@ -21077,7 +21131,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 24,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21234,7 +21291,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 28,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21386,7 +21446,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 39,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21532,7 +21595,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 43,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21737,7 +21803,10 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 47,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   },
   {
     "status": "published",
@@ -21882,6 +21951,3321 @@
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
       }
-    ]
+    ],
+    "rank_india_personal_2026": 52,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "satyanarayan-nuwal",
+    "name": "Satyanarayan Nuwal",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 25,
+    "summary": "Forbes India ranked Satyanarayan Nuwal #25 on India's 100 Richest 2026. The list reported estimated wealth of USD 9.15 billion, valued on 11 September 2026, and associated the entry with Solar Industries India in Manufacturing. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Solar Industries India",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Solar Industries India. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "9.15 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Manufacturing",
+    "companies": [
+      "Solar Industries India"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Satyanarayan Nuwal",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Satyanarayan Nuwal का रैंक #25 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 9.15 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 74,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 9.15,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 12,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "rekha-jhunjhunwala",
+    "name": "Rekha Jhunjhunwala",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 26,
+    "summary": "Forbes India ranked Rekha Jhunjhunwala #26 on India's 100 Richest 2026. The list reported estimated wealth of USD 9.1 billion, valued on 11 September 2026, and associated the entry with Rare Enterprises in Finance & Investments. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Rare Enterprises",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Rare Enterprises. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "9.1 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Finance & Investments",
+    "companies": [
+      "Rare Enterprises"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Rekha Jhunjhunwala",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Rekha Jhunjhunwala का रैंक #26 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 9.1 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 63,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 9.1,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 13,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "vivek-chaand-sehgal",
+    "name": "Vivek Chaand Sehgal",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 27,
+    "summary": "Forbes India ranked Vivek Chaand Sehgal #27 on India's 100 Richest 2026. The list reported estimated wealth of USD 8.9 billion, valued on 11 September 2026, and associated the entry with Samvardhana Motherson International in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Samvardhana Motherson International",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Samvardhana Motherson International. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "8.9 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "Samvardhana Motherson International"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Vivek Chaand Sehgal",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Vivek Chaand Sehgal का रैंक #27 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 8.9 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 70,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 8.9,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 14,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "hasmukh-chudgar",
+    "name": "Hasmukh Chudgar",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 29,
+    "summary": "Forbes India ranked Hasmukh Chudgar #29 on India's 100 Richest 2026. The list reported estimated wealth of USD 8.4 billion, valued on 11 September 2026, and associated the entry with Intas Pharmaceuticals in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Intas Pharmaceuticals",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Intas Pharmaceuticals. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "8.4 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Intas Pharmaceuticals"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Hasmukh Chudgar",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Hasmukh Chudgar का रैंक #29 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 8.4 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 93,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 8.4,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 15,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "vijay-chauhan",
+    "name": "Vijay Chauhan",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 31,
+    "summary": "Forbes India ranked Vijay Chauhan #31 on India's 100 Richest 2026. The list reported estimated wealth of USD 7.9 billion, valued on 11 September 2026, and associated the entry with Parle Products in Food & Beverage. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Parle Products",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Parle Products. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "7.9 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Food & Beverage",
+    "companies": [
+      "Parle Products"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Vijay Chauhan",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Vijay Chauhan का रैंक #31 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 7.9 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 90,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 7.9,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 16,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "venu-srinivasan",
+    "name": "Venu Srinivasan",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 35,
+    "summary": "Forbes India ranked Venu Srinivasan #35 on India's 100 Richest 2026. The list reported estimated wealth of USD 7.2 billion, valued on 11 September 2026, and associated the entry with TVS Motor Company in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "TVS Motor Company",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with TVS Motor Company. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "7.2 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "TVS Motor Company"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Venu Srinivasan",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Venu Srinivasan का रैंक #35 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 7.2 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 7.2,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 18,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "mangal-prabhat-lodha",
+    "name": "Mangal Prabhat Lodha",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 39,
+    "summary": "Forbes India ranked Mangal Prabhat Lodha #39 on India's 100 Richest 2026. The list reported estimated wealth of USD 6.5 billion, valued on 11 September 2026, and associated the entry with Lodha Developers in Real Estate. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Lodha Developers",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Lodha Developers. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "6.5 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Real Estate",
+    "companies": [
+      "Lodha Developers"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Mangal Prabhat Lodha",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Mangal Prabhat Lodha का रैंक #39 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 6.5 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 70,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 6.5,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 19,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "kailashchandra-nuwal",
+    "name": "Kailashchandra Nuwal",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 42,
+    "summary": "Forbes India ranked Kailashchandra Nuwal #42 on India's 100 Richest 2026. The list reported estimated wealth of USD 6.2 billion, valued on 11 September 2026, and associated the entry with Solar Industries India in Manufacturing. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Solar Industries India",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Solar Industries India. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "6.2 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Manufacturing",
+    "companies": [
+      "Solar Industries India"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Kailashchandra Nuwal",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Kailashchandra Nuwal का रैंक #42 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 6.2 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 69,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 6.2,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 21,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "renuka-jagtiani",
+    "name": "Renuka Jagtiani",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 44,
+    "summary": "Forbes India ranked Renuka Jagtiani #44 on India's 100 Richest 2026. The list reported estimated wealth of USD 6 billion, valued on 11 September 2026, and associated the entry with Landmark Group in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Landmark Group",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Landmark Group. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "6 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Landmark Group"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Renuka Jagtiani",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Renuka Jagtiani का रैंक #44 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 6 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 72,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 6,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 22,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "balkrishan-goenka",
+    "name": "Balkrishan Goenka",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 45,
+    "summary": "Forbes India ranked Balkrishan Goenka #45 on India's 100 Richest 2026. The list reported estimated wealth of USD 5.9 billion, valued on 11 September 2026, and associated the entry with Welspun World in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Welspun World",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Welspun World. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "5.9 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Welspun World"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Balkrishan Goenka",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Balkrishan Goenka का रैंक #45 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 5.9 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 60,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 5.9,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 23,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "chandru-raheja",
+    "name": "Chandru Raheja",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 48,
+    "summary": "Forbes India ranked Chandru Raheja #48 on India's 100 Richest 2026. The list reported estimated wealth of USD 5.7 billion, valued on 11 September 2026, and associated the entry with Mindspace Business Parks REIT in Real Estate. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Mindspace Business Parks REIT",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Mindspace Business Parks REIT. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "5.7 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Real Estate",
+    "companies": [
+      "Mindspace Business Parks REIT"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Chandru Raheja",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Chandru Raheja का रैंक #48 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 5.7 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 86,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 5.7,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 25,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "benu-gopal-bangur",
+    "name": "Benu Gopal Bangur",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 50,
+    "summary": "Forbes India ranked Benu Gopal Bangur #50 on India's 100 Richest 2026. The list reported estimated wealth of USD 5.5 billion, valued on 11 September 2026, and associated the entry with Shree Cement in Manufacturing. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Shree Cement",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Shree Cement. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "5.5 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Manufacturing",
+    "companies": [
+      "Shree Cement"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Benu Gopal Bangur",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Benu Gopal Bangur का रैंक #50 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 5.5 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 95,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 5.5,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 26,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "vikas-oberoi",
+    "name": "Vikas Oberoi",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 57,
+    "summary": "Forbes India ranked Vikas Oberoi #57 on India's 100 Richest 2026. The list reported estimated wealth of USD 5.05 billion, valued on 11 September 2026, and associated the entry with Oberoi Realty in Real Estate. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Oberoi Realty",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Oberoi Realty. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "5.05 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Real Estate",
+    "companies": [
+      "Oberoi Realty"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Vikas Oberoi",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Vikas Oberoi का रैंक #57 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 5.05 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 56,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 5.05,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 29,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "baba-kalyani",
+    "name": "Baba Kalyani",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 58,
+    "summary": "Forbes India ranked Baba Kalyani #58 on India's 100 Richest 2026. The list reported estimated wealth of USD 5 billion, valued on 11 September 2026, and associated the entry with Bharat Forge in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Bharat Forge",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Bharat Forge. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "5 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "Bharat Forge"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Baba Kalyani",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Baba Kalyani का रैंक #58 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 5 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 77,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 5,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 30,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "b-partha-saradhi-reddy",
+    "name": "B. Partha Saradhi Reddy",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 59,
+    "summary": "Forbes India ranked B. Partha Saradhi Reddy #59 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.95 billion, valued on 11 September 2026, and associated the entry with Hetero Labs in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Hetero Labs",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Hetero Labs. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.95 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Hetero Labs"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "B. Partha Saradhi Reddy",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में B. Partha Saradhi Reddy का रैंक #59 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.95 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 72,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.95,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 31,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "abhay-firodia",
+    "name": "Abhay Firodia",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 60,
+    "summary": "Forbes India ranked Abhay Firodia #60 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.9 billion, valued on 11 September 2026, and associated the entry with Force Motors in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Force Motors",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Force Motors. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.9 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "Force Motors"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Abhay Firodia",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Abhay Firodia का रैंक #60 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.9 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 81,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.9,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 32,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "nusli-wadia",
+    "name": "Nusli Wadia",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 62,
+    "summary": "Forbes India ranked Nusli Wadia #62 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.85 billion, valued on 11 September 2026, and associated the entry with Britannia Industries in Food & Beverage. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Britannia Industries",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Britannia Industries. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.85 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Food & Beverage",
+    "companies": [
+      "Britannia Industries"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Nusli Wadia",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Nusli Wadia का रैंक #62 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.85 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 82,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.85,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 33,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "ajay-piramal",
+    "name": "Ajay Piramal",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 64,
+    "summary": "Forbes India ranked Ajay Piramal #64 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.4 billion, valued on 11 September 2026, and associated the entry with Piramal Enterprises in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Piramal Enterprises",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Piramal Enterprises. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.4 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Piramal Enterprises"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Ajay Piramal",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Ajay Piramal का रैंक #64 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.4 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.4,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 34,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "yusuf-hamied",
+    "name": "Yusuf Hamied",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 65,
+    "summary": "Forbes India ranked Yusuf Hamied #65 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.36 billion, valued on 11 September 2026, and associated the entry with Cipla in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Cipla",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Cipla. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.36 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Cipla"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Yusuf Hamied",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Yusuf Hamied का रैंक #65 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.36 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 90,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.36,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 35,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "nirmal-minda",
+    "name": "Nirmal Minda",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 67,
+    "summary": "Forbes India ranked Nirmal Minda #67 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.3 billion, valued on 11 September 2026, and associated the entry with Uno Minda in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Uno Minda",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Uno Minda. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.3 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "Uno Minda"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Nirmal Minda",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Nirmal Minda का रैंक #67 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.3 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 68,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.3,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 37,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "mahendra-choksi",
+    "name": "Mahendra Choksi",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 70,
+    "summary": "Forbes India ranked Mahendra Choksi #70 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.2 billion, valued on 11 September 2026, and associated the entry with Asian Paints in Manufacturing. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Asian Paints",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Asian Paints. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.2 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Manufacturing",
+    "companies": [
+      "Asian Paints"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Mahendra Choksi",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Mahendra Choksi का रैंक #70 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.2 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 85,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.2,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 38,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "ranjan-pai",
+    "name": "Ranjan Pai",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 72,
+    "summary": "Forbes India ranked Ranjan Pai #72 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.07 billion, valued on 11 September 2026, and associated the entry with Manipal Health Enterprises in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Manipal Health Enterprises",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Manipal Health Enterprises. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.07 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Manipal Health Enterprises"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Ranjan Pai",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Ranjan Pai का रैंक #72 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.07 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 53,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.07,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 40,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "vivek-jain",
+    "name": "Vivek Jain",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 73,
+    "summary": "Forbes India ranked Vivek Jain #73 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.06 billion, valued on 11 September 2026, and associated the entry with InoxGFL Group in Chemicals. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "InoxGFL Group",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with InoxGFL Group. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.06 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Chemicals",
+    "companies": [
+      "InoxGFL Group"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Vivek Jain",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Vivek Jain का रैंक #73 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.06 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.06,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 41,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "karsanbhai-patel",
+    "name": "Karsanbhai Patel",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 74,
+    "summary": "Forbes India ranked Karsanbhai Patel #74 on India's 100 Richest 2026. The list reported estimated wealth of USD 4.05 billion, valued on 11 September 2026, and associated the entry with Nirma in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Nirma",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Nirma. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "4.05 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Nirma"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Karsanbhai Patel",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Karsanbhai Patel का रैंक #74 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 4.05 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 82,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 4.05,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 42,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "p-v-ramprasad-reddy",
+    "name": "P.V. Ramprasad Reddy",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 76,
+    "summary": "Forbes India ranked P.V. Ramprasad Reddy #76 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.99 billion, valued on 11 September 2026, and associated the entry with Aurobindo Pharma in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Aurobindo Pharma",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Aurobindo Pharma. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.99 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Aurobindo Pharma"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "P.V. Ramprasad Reddy",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में P.V. Ramprasad Reddy का रैंक #76 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.99 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 68,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.99,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 44,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "prathap-reddy",
+    "name": "Prathap Reddy",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 77,
+    "summary": "Forbes India ranked Prathap Reddy #77 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.98 billion, valued on 11 September 2026, and associated the entry with Apollo Hospitals Enterprise in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Apollo Hospitals Enterprise",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Apollo Hospitals Enterprise. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.98 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Apollo Hospitals Enterprise"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Prathap Reddy",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Prathap Reddy का रैंक #77 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.98 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 94,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.98,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 45,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "sanjiv-goenka",
+    "name": "Sanjiv Goenka",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 80,
+    "summary": "Forbes India ranked Sanjiv Goenka #80 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.7 billion, valued on 11 September 2026, and associated the entry with RP-Sanjiv Goenka Group in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "RP-Sanjiv Goenka Group",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with RP-Sanjiv Goenka Group. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.7 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "RP-Sanjiv Goenka Group"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Sanjiv Goenka",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Sanjiv Goenka का रैंक #80 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.7 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 65,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.7,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 48,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "anand-mahindra",
+    "name": "Anand Mahindra",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 81,
+    "summary": "Forbes India ranked Anand Mahindra #81 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.65 billion, valued on 11 September 2026, and associated the entry with Mahindra & Mahindra in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Mahindra & Mahindra",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Mahindra & Mahindra. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.65 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Mahindra & Mahindra"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Anand Mahindra",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Anand Mahindra का रैंक #81 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.65 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.65,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 49,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "harish-ahuja",
+    "name": "Harish Ahuja",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 82,
+    "summary": "Forbes India ranked Harish Ahuja #82 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.62 billion, valued on 11 September 2026, and associated the entry with Shahi Exports in Manufacturing. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Shahi Exports",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Shahi Exports. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.62 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Manufacturing",
+    "companies": [
+      "Shahi Exports"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Harish Ahuja",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Harish Ahuja का रैंक #82 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.62 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.62,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 50,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "g-m-rao",
+    "name": "G.M.Rao",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 86,
+    "summary": "Forbes India ranked G.M.Rao #86 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.57 billion, valued on 11 September 2026, and associated the entry with GMR Airports in Construction & Engineering. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "GMR Airports",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with GMR Airports. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.57 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Construction & Engineering",
+    "companies": [
+      "GMR Airports"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "G.M.Rao",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में G.M.Rao का रैंक #86 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.57 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 76,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.57,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 51,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "alpana-dangi",
+    "name": "Alpana Dangi",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 88,
+    "summary": "Forbes India ranked Alpana Dangi #88 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.53 billion, valued on 11 September 2026, and associated the entry with Authum Investment & Infrastructure in Finance & Investments. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Authum Investment & Infrastructure",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Authum Investment & Infrastructure. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.53 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Finance & Investments",
+    "companies": [
+      "Authum Investment & Infrastructure"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Alpana Dangi",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Alpana Dangi का रैंक #88 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.53 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 53,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.53,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 53,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "glenn-saldanha",
+    "name": "Glenn Saldanha",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 92,
+    "summary": "Forbes India ranked Glenn Saldanha #92 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.3 billion, valued on 11 September 2026, and associated the entry with Glenmark Pharmaceuticals in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Glenmark Pharmaceuticals",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Glenmark Pharmaceuticals. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.3 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Glenmark Pharmaceuticals"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Glenn Saldanha",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Glenn Saldanha का रैंक #92 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.3 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 55,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.3,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 55,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "lachhman-das-mittal",
+    "name": "Lachhman Das Mittal",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 93,
+    "summary": "Forbes India ranked Lachhman Das Mittal #93 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.29 billion, valued on 11 September 2026, and associated the entry with Sonalika Group in Automotive. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Sonalika Group",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Sonalika Group. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.29 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Automotive",
+    "companies": [
+      "Sonalika Group"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Lachhman Das Mittal",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Lachhman Das Mittal का रैंक #93 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.29 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 95,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.29,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 56,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "rajan-raheja",
+    "name": "Rajan Raheja",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 95,
+    "summary": "Forbes India ranked Rajan Raheja #95 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.27 billion, valued on 11 September 2026, and associated the entry with Exide Industries in Diversified. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Exide Industries",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Exide Industries. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.27 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Diversified",
+    "companies": [
+      "Exide Industries"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Rajan Raheja",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Rajan Raheja का रैंक #95 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.27 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 72,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.27,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 58,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "satish-mehta",
+    "name": "Satish Mehta",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 98,
+    "summary": "Forbes India ranked Satish Mehta #98 on India's 100 Richest 2026. The list reported estimated wealth of USD 3.1 billion, valued on 11 September 2026, and associated the entry with Emcure Pharmaceuticals in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Emcure Pharmaceuticals",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Emcure Pharmaceuticals. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3.1 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Emcure Pharmaceuticals"
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Satish Mehta",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Satish Mehta का रैंक #98 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3.1 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 75,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3.1,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 59,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
+  },
+  {
+    "slug": "mahima-datla",
+    "name": "Mahima Datla",
+    "status": "published",
+    "profile_type": "person",
+    "rank_scope": "India",
+    "rank_india_2026": 100,
+    "summary": "Forbes India ranked Mahima Datla #100 on India's 100 Richest 2026. The list reported estimated wealth of USD 3 billion, valued on 11 September 2026, and associated the entry with Biological E. in Healthcare. This is a dated third-party estimate, not an audited personal financial statement or liquid cash.",
+    "position": "",
+    "organization": "Biological E.",
+    "gender": "Not publicly disclosed",
+    "date_of_birth": null,
+    "country": "India",
+    "religion": null,
+    "public_business_address": null,
+    "family_members": [],
+    "education": [],
+    "achievements": [],
+    "social_profiles": [],
+    "source_of_wealth": "Forbes India associates this entry with Biological E.. The list does not provide a separate audited breakdown of the individual's personal assets.",
+    "estimated_net_worth": "3 billion",
+    "wealth_scope": "Third-party estimate reported in Forbes India's 100 Richest 2026; not an audited personal balance sheet or liquid cash.",
+    "currency": "USD",
+    "as_of_date": "2026-09-11",
+    "as_of_time": null,
+    "income_status": "Personal annual income is not separately disclosed in the Forbes India list.",
+    "industry": "Healthcare",
+    "companies": [
+      "Biological E."
+    ],
+    "reviewed_at": "2026-12-30",
+    "sources": [
+      {
+        "title": "India's 100 Richest 2026 — full ranking table",
+        "publisher": "Forbes India",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      },
+      {
+        "title": "India's Richest 2026 — Forbes global list edition",
+        "publisher": "Forbes",
+        "url": "https://www.forbes.com/lists/india-billionaires/",
+        "published_date": "2026-09-30",
+        "accessed_date": "2026-12-30"
+      }
+    ],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "notes": "Not yet individually checked for this profile; no URL or match is asserted."
+      }
+    ],
+    "name_hi": "Mahima Datla",
+    "summary_hi": "Forbes India की India's 100 Richest 2026 सूची में Mahima Datla का रैंक #100 है। सूची में 11 सितंबर 2026 के मूल्यांकन के आधार पर अनुमानित संपत्ति USD 3 billion दी गई है। यह तीसरे पक्ष का अनुमान है, ऑडिटेड व्यक्तिगत वित्तीय विवरण या नकद राशि नहीं।",
+    "compare_eligible": true,
+    "directory_classification": "wealth_ranked",
+    "reported_age": 49,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "date_of_birth_status": "age_reported_only",
+    "date_of_birth_note": "Forbes India reported an age in the 2026 list; exact date of birth has not been verified.",
+    "date_of_birth_source": "https://www.forbesindia.com/lists/rich-list-2026",
+    "rank_global_2026": null,
+    "rank_global_as_of_date": null,
+    "wealth_estimate_value": 3,
+    "wealth_estimate_unit": "billion",
+    "rank_india_personal_2026": 60,
+    "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
+    "personal_rank_as_of": "2026-09-11"
   }
 ]
