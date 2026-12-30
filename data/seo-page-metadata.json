@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T01:18:44.284Z",
+  "generated_at": "2026-12-30T01:19:28.443Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -3679,7 +3679,25 @@
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/library/people/pnc-menon/portrait.webp?v=56c688eb62cc",
       "image_alt": "P. N. C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait",
-      "page_images": []
+      "page_images": [
+        {
+          "src": "/assets/library/people/pnc-menon/portrait-128.webp?v=0fe8fc55e9d9",
+          "alt": "",
+          "title": "Girish.unnithan via Wikimedia Commons · Creative Commons Attribution-ShareAlike 3.0 Unported",
+          "keywords": []
+        },
+        {
+          "src": "/assets/library/people/pnc-menon/portrait.webp?v=56c688eb62cc",
+          "alt": "P. N. C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait",
+          "title": "P.N.C. Menon — Chairman Emeritus of Sobha Developers",
+          "keywords": [
+            "P.N.C. Menon",
+            "P.N.C. Menon portrait",
+            "P.N.C. Menon RICHLIST profile",
+            "Real estate development and construction portrait"
+          ]
+        }
+      ]
     },
     "hi/pradeep-karambelkar.html": {
       "language": "hi",
@@ -6090,7 +6108,25 @@
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/library/people/pnc-menon/portrait.webp?v=56c688eb62cc",
       "image_alt": "P. N. C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait",
-      "page_images": []
+      "page_images": [
+        {
+          "src": "/assets/library/people/pnc-menon/portrait-128.webp?v=0fe8fc55e9d9",
+          "alt": "",
+          "title": "Girish.unnithan via Wikimedia Commons · Creative Commons Attribution-ShareAlike 3.0 Unported",
+          "keywords": []
+        },
+        {
+          "src": "/assets/library/people/pnc-menon/portrait.webp?v=56c688eb62cc",
+          "alt": "P. N. C. Menon, Chairman Emeritus of Sobha Developers, in a public corporate portrait",
+          "title": "P.N.C. Menon — Chairman Emeritus of Sobha Developers",
+          "keywords": [
+            "P.N.C. Menon",
+            "P.N.C. Menon portrait",
+            "P.N.C. Menon RICHLIST profile",
+            "Real estate development and construction portrait"
+          ]
+        }
+      ]
     },
     "pradeep-karambelkar.html": {
       "language": "en",
