@@ -92,6 +92,19 @@ for (const relativePath of pages) {
   const adSlot = html.indexOf('<aside class="ad-slot"');
   assert.ok(layoutStart >= 0 && adSlot > layoutStart,
     relativePath + " must place its reserved ad slot beside the ranking content, not before it.");
+  if (relativePath.endsWith("global-top-100.html")) {
+    const bloombergPanel = html.match(/<section class="ranking-snapshot-panel bloomberg-publisher-panel"[\s\S]*?<\/section>/i);
+    assert.ok(bloombergPanel, relativePath + " must surface the Bloomberg publisher source inside the World ranking page.");
+    const panelHtml = bloombergPanel[0];
+    assert.match(panelHtml, /href="https:\/\/www\.bloomberg\.com\/billionaires\//i,
+      relativePath + " must link directly to Bloomberg’s official public index.");
+    assert.match(panelHtml, /href="\.\/bloomberg-index\.html"/i,
+      relativePath + " must link to RICHLIST’s source notes and matched profiles.");
+    assert.equal((panelHtml.match(/href="https:\/\/www\.bloomberg\.com\/billionaires\//gi) || []).length, 1,
+      relativePath + " must expose one direct official Bloomberg link, not duplicate source entries.");
+    assert.doesNotMatch(panelHtml, /<iframe\b|<embed\b|<img\b|<script\b/i,
+      relativePath + " must link out instead of framing or mirroring Bloomberg content.");
+  }
   totalItems += rowCount;
 }
 console.log("RICHLIST regional ItemList schema checks passed for " + pages.length +
