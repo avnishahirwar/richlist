@@ -1,4 +1,4 @@
-import { filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics } from "/assets/compare-core.js?v=e84e4cc8d01ba135";
+import { numberValue, filterProfiles, rankInfo, wealthValue, isIndividuallyComparable, comparisonMetrics } from "/assets/compare-core.js?v=e84e4cc8d01ba135";
 
 (() => {
   "use strict";
