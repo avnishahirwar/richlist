@@ -100,6 +100,12 @@ assert.ok(ui.includes("report.chartsHtml") && ui.includes("scrollIntoView"),
 
 assert.ok(ui.includes("createPieChart") && ui.includes("finance-table") && ui.includes("savingsRatePercent"),
   "The report must include pie charts, a comparison table and a savings-rate percentage.");
+assert.ok(ui.includes("copy.grossTime") && ui.includes("copy.grossGapTime") && ui.includes("copy.savingsTime"),
+  "The report must distinguish total salary time, salary time for the remaining gap and savings time.");
+assert.ok(ui.includes("copy.saveOneYear") && ui.includes("copy.saveFiveYears") && ui.includes("copy.saveTenYears"),
+  "The table must show required monthly savings for 1, 5 and 10 year target horizons.");
+assert.ok(ui.includes("formatDuration(duration.days") && ui.includes("duration.months") && ui.includes("duration.years"),
+  "Durations must display days, months and years.");
 assert.ok(ui.includes('copy.salary') && ui.includes('copy.savings') && ui.includes("formatMonthlyFlow(salaryAmount,currency)"),
   "The comparison table and report must show monthly salary and monthly savings.");
 assert.ok(ui.includes('configureCurrencyUnits();') && ui.includes('salaryInput.value = ""') && ui.includes('savingsInput.value = ""'),
