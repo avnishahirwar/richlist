@@ -41,7 +41,7 @@ for (const [slug, links] of Object.entries(newlyResearchedProfiles)) {
   const hi = read("hi/" + slug + ".html");
   for (const [platform, url] of Object.entries(links)) {
     const item = (person.social_profiles || []).find(link => link.platform === platform && link.url === url);
-    const ref = (person.public_reference_sources || []).find(source =>
+    const ref = (person.social_reference_sources || []).find(source =>
       source.platform === platform && source.url === url
     );
     assert.ok(item && item.official === false, slug + " " + platform + " must remain a reported link.");
