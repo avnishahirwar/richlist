@@ -12,7 +12,11 @@ const newlyResearchedProfiles = {
     x: "https://x.com/gautam_adani"
   },
   "kiran-mazumdar-shaw": {
-    linkedin: "https://in.linkedin.com/in/kmazumdarshaw"
+    linkedin: "https://in.linkedin.com/in/kmazumdarshaw",
+    x: "https://x.com/kiranshaw"
+  },
+  "dinesh-patidar": {
+    linkedin: "https://in.linkedin.com/in/dinesh-patidar-shaktipumps"
   },
   "falguni-nayar": {
     linkedin: "https://in.linkedin.com/in/falguni-nayar-845065a0"
