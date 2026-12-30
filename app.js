@@ -26,22 +26,28 @@
 
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
   const rankViewOptions = [
-    { value: "world", english: "World Wise", hindi: "विश्व के अनुसार" },
-    { value: "india", english: "India Wise", hindi: "भारत के अनुसार" },
-    { value: "madhya-pradesh", english: "Madhya Pradesh Wise", hindi: "मध्य प्रदेश के अनुसार" },
-    { value: "bhopal", english: "Bhopal Wise", hindi: "भोपाल के अनुसार" }
+    { value: "world", english: "World Personal Wealth", hindi: "विश्व व्यक्तिगत संपत्ति" },
+    { value: "india", english: "India Personal Net Worth", hindi: "भारत व्यक्तिगत संपत्ति" },
+    { value: "madhya-pradesh", english: "Madhya Pradesh Personal Wealth", hindi: "मध्य प्रदेश व्यक्तिगत संपत्ति" },
+    { value: "bhopal", english: "Bhopal Personal Wealth", hindi: "भोपाल व्यक्तिगत संपत्ति" }
   ];
   const rankScopeLabels = {
-    world: hindi ? "विश्व रैंक" : "World Rank",
-    india: hindi ? "भारत रैंक" : "India Rank",
-    "madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh Rank",
-    bhopal: hindi ? "भोपाल रैंक" : "Bhopal Rank"
+    world: hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank",
+    india: hindi ? "भारत व्यक्तिगत रैंक" : "India Personal Rank",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "Madhya Pradesh Personal Rank",
+    bhopal: hindi ? "भोपाल व्यक्तिगत रैंक" : "Bhopal Personal Rank"
+  };
+  const isIndividualWealthProfile = profile => {
+    const scope = String(profile?.wealth_scope || "");
+    return profile?.profile_type !== "family_wealth_group" &&
+      profile?.compare_eligible !== false &&
+      !/family-linked estimate|joint family estimate|combined family estimate|not attributable to a single individual/i.test(scope);
   };
   const rankValueForScope = {
-    world: profile => profile.rank_global_2026,
-    india: profile => profile.rank_india_2026,
-    "madhya-pradesh": profile => profile.regional_rankings?.madhya_pradesh_2026,
-    bhopal: profile => profile.regional_rankings?.bhopal_2026
+    world: profile => isIndividualWealthProfile(profile) ? profile.rank_global_2026 : null,
+    india: profile => isIndividualWealthProfile(profile) ? profile.rank_india_personal_2026 : null,
+    "madhya-pradesh": profile => isIndividualWealthProfile(profile) ? profile.regional_rankings?.madhya_pradesh_2026 : null,
+    bhopal: profile => isIndividualWealthProfile(profile) ? profile.regional_rankings?.bhopal_2026 : null
   };
   const rankScopes = Object.keys(rankScopeLabels);
   const getRankValue = (profile, scope) => {
