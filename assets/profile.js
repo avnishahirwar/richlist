@@ -94,6 +94,7 @@
 
     const hindi = locale === "hi";
     const items = [
+      { key: "india-personal", label: hindi ? "भारत व्यक्तिगत रैंक · 2026" : "INDIA PERSONAL RANK · 2026", value: profile.rank_india_personal_2026 },
       { key: "world", label: hindi ? "विश्व रैंक · 2026" : "WORLD RANK · 2026", value: profile.rank_global_2026 },
       { key: "india", label: hindi ? "भारत रैंक · 2026" : "INDIA RANK · 2026", value: profile.rank_india_2026 },
       { key: "madhya-pradesh", label: hindi ? "मध्य प्रदेश रैंक · 2026" : "MADHYA PRADESH RANK · 2026", value: profile.regional_rankings?.madhya_pradesh_2026 },
