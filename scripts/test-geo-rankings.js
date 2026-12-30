@@ -405,11 +405,11 @@ for (const [age, label] of batchTwoAgeChecks) {
 
 // Every regional directory publishes all four person-level rank columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
+  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "MP Rank", "Bhopal Rank"] },
   { path: "india-top-100.html", scope: "india", count: 60, labels: ["World Rank", "India Personal Rank", "MP Rank", "Bhopal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["World Rank", "India Rank", "MP Rank", "Bhopal Rank"] },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
+  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/india-top-100.html", scope: "india", count: 60, labels: ["विश्व रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] },
   { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["विश्व रैंक", "भारत रैंक", "मध्य प्रदेश रैंक", "भोपाल रैंक"] }
@@ -449,6 +449,7 @@ for (const item of fourRankDirectoryCases) {
 }
 const profileRankingScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
 assert.ok(profileRankingScript.includes("india-personal"), "Individual profiles must expose their India personal-wealth rank.");
+assert.ok(profileRankingScript.includes("profile.rank_global_personal_2026"), "Individual profiles must expose their World personal-wealth rank.");
 assert.ok(profileRankingScript.includes("function renderProfileRankingSummary"), "Individual profiles must render a four-rank summary.");
 assert.ok(profileRankingScript.includes('profile-ranking-summary'), "The four-rank summary must have a stable page anchor.");
 assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);"), "The four-rank summary must use each person's merged profile data.");
