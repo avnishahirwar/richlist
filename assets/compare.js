@@ -939,7 +939,7 @@ import {
       const primaryReference = references[0] || null;
       const formatted = worth
         ? formatNetWorth(worth.value,worth.currency)
-        : primaryReference.amountText;
+        : (primaryReference ? primaryReference.amountText : null);
       const timeline = worth && worth.currency === currency
         ? financialTimeline({
             target:worth.value,
@@ -1026,7 +1026,6 @@ import {
     const savingsRate = monthlySalary !== null && monthlySalary > 0 && monthlySavings !== null
       ? monthlySavings/monthlySalary*100
       : null;
-    const savingsRateFormatted = savingsRate === null ? null : localeNumber(savingsRate,1)+"%";
     const personalTimeline = financialTimeline({
       target:personal,
       current:0,
@@ -1042,10 +1041,10 @@ import {
     const incomeRateTable = createIncomeRateTable(salaryAmount,currency);
     const financeTable = createFinanceTable(
       comparisons,personal,currency,salaryAmount,savingsAmount,
-      annualReturnPercent,annualInflationPercent,savingsRateFormatted,
+      annualReturnPercent,annualInflationPercent,savingsRate,
       personalSalaryTime,personalSavingsTime
     );
-    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRateFormatted,annualReturnPercent,annualInflationPercent);
+    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
       ownFormatted: formatNetWorth(personal,currency),
