@@ -47,8 +47,33 @@ for (const [relative, locale] of [["india-top-100.html","en"],["hi/india-top-100
     const end = row.indexOf('"', valueStart);
     return row.slice(valueStart, end).replace(/\.html?$/i, "");
   });
-  assert.deepEqual(slugs, snapshot.entries.map(entry => entry.profile_slug),
-    relative + " must preserve official rank order without duplicates.");
+  const expectedPersonalOrder = snapshot.entries
+    .map(entry => entry.profile_slug)
+    .sort((left, right) => {
+      const leftProfile = bySlug.get(left);
+      const rightProfile = bySlug.get(right);
+      const leftRank = Number.isInteger(leftProfile?.rank_india_personal_2026)
+        ? leftProfile.rank_india_personal_2026 : null;
+      const rightRank = Number.isInteger(rightProfile?.rank_india_personal_2026)
+        ? rightProfile.rank_india_personal_2026 : null;
+      if (leftRank !== null && rightRank !== null) return leftRank - rightRank;
+      if (leftRank !== null) return -1;
+      if (rightRank !== null) return 1;
+      return leftProfile.rank_india_2026 - rightProfile.rank_india_2026;
+    });
+  assert.deepEqual(slugs, expectedPersonalOrder,
+    relative + " must sort individually attributable profiles by personal wealth rank, then retain the Forbes source order for unranked family/group entries.");
+  for (const row of rows) {
+    const slug = row.match(/class="person-link" href="\.\/([^"#?]+)"/)?.[1]?.replace(/\.html?$/i, "");
+    const profile = bySlug.get(slug);
+    assert.ok(profile, relative + " row must retain its source-linked profile.");
+    const personalRank = Number.isInteger(profile.rank_india_personal_2026)
+      ? String(profile.rank_india_personal_2026) : "";
+    assert.ok(row.includes('data-rank-key="india" data-rank-value="' + personalRank + '"'),
+      relative + " must display the individual personal-wealth rank or an empty value for non-attributable estimates: " + slug);
+    assert.equal(profile.rank_india_2026, snapshot.entries.find(entry => entry.profile_slug === slug)?.rank,
+      "Forbes source-list rank must remain available separately from personal rank: " + slug);
+  }
   assert.equal(new Set(slugs).size, 100);
   assert.ok(rows.every(row => row.includes("ranking-gender") && row.includes("ranking-location") && row.includes("ranking-industry")),
     relative + " must expose stable gender/location/industry cells for localization.");
