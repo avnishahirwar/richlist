@@ -4890,10 +4890,10 @@
     "date_of_birth_status": "verified",
     "date_of_birth_note": null,
     "date_of_birth_source": {
-      "title": "Ms. Falguni Sanjay Nayar — Founder & CEO of Nykaa",
-      "publisher": "Embassy of India, Bucharest",
-      "url": "https://www.eoibucharest.gov.in/docs/1750082843Ms.%20Falguni%20Sanjay%20Nayar%2C%20Founder%20%26%20CEO%20of%20Nykaa.pdf",
-      "accessed_date": "2026-12-27"
+      "title": "FSN E-Commerce Ventures Limited — 2025 Postal Ballot Notice, Annexure I",
+      "publisher": "Nykaa / FSN E-Commerce Ventures Limited",
+      "url": "https://www.nykaa.com/media/wysiwyg/uiTools/2025-12/Postal-Ballot-Notice-dated-December-26-2025.pdf#page=7",
+      "accessed_date": "2026-12-30"
     },
     "reported_age": null,
     "reported_age_as_of": null,
@@ -4940,7 +4940,19 @@
         "notes": "Official company, institutional or personal biography page located and matched to the named profile. This source supports the public professional identity only within its stated scope."
       }
     ],
-    "media_mentions": []
+    "media_mentions": [
+      {
+        "mention_id": "falguni-nayar-forbes-feature-2022",
+        "publisher": "Forbes",
+        "title": "How To Quit Your Job At 49 And Make A $6 Billion Fortune",
+        "url": "https://www.forbes.com/sites/anuraghunathan/2022/04/14/falguni-nayar-henry-kravis-how-to-quit-your-job-at-49-and-make-a-6-billion-fortune/",
+        "published_date": "2022-04-14",
+        "mention_type": "profile_feature",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes feature covering Falguni Nayar’s move from investment banking to founding Nykaa."
+      }
+    ]
   },
   {
     "slug": "leena-tewari",
@@ -5777,6 +5789,16 @@
     },
     "date_of_birth_note": "Exact date taken from a public company / stock-exchange filing reviewed on 28 December 2026.",
     "media_mentions": [
+      {
+        "mention_id": "dinesh-patidar-bhaskar-feature-2025",
+        "publisher": "Dainik Bhaskar",
+        "title": "Shakti Pumps: Dinesh Patidar’s industrial journey and Made in India focus",
+        "url": "https://www.bhaskar.com/local/mp/indore/news/indore-we-were-shaken-by-we-dont-want-made-in-india-products-135709129.html",
+        "published_date": "2025-08-19",
+        "mention_type": "profile_feature",
+        "evidence_status": "reported",
+        "reviewed_at": "2026-12-30"
+      },
       {
         "mention_id": "dinesh-patidar-1",
         "publisher": "The Sootr",
