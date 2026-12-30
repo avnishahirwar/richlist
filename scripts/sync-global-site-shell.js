@@ -119,7 +119,7 @@ function footerLinks(root, hindi) {
 function createHeader(root, relativePath, hindi) {
   const home = hindi ? "/hi/index.html" : "/";
   const navId = "primary-nav";
-  const rankingNav = /(?:^|\\/)(?:global-top-100|india-top-100|madhya-pradesh-top-100|bhopal-top-100)\\.html$/i.test(relativePath);
+  const rankingNav = /(?:^|\/)(?:global-top-100|india-top-100|madhya-pradesh-top-100|bhopal-top-100)\.html$/i.test(relativePath);
   const navClass = rankingNav ? "site-primary-nav ranking-nav" : "site-primary-nav";
   const navLabel = hindi ? "मुख्य नेविगेशन" : "Primary navigation";
   const menuLabel = hindi ? "मेन्यू खोलें" : "Open navigation";
