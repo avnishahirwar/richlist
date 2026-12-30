@@ -1037,7 +1037,8 @@
               "google_knowledge_panel",
               "official_website",
               "linkedin",
-              "x"
+              "x",
+              "youtube"
             ],
             "description": "One of the five mandatory reference categories, or an optional LinkedIn/X/YouTube identity-matched public profile."
           },
