@@ -311,7 +311,7 @@ import {
       const photo = item.image
         ? '<img class="compare-result-person-photo" src="' + escapeHtml(item.image.cardUrl||item.image.thumbnailUrl||item.image.url) + '" alt="' + escapeHtml(item.image.alt || item.name) + '" loading="lazy" decoding="async">'
         : '<span class="compare-result-person-photo compare-result-person-placeholder" aria-hidden="true">' +
-          escapeHtml(String(item.name || "R").split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()) + '</span>';
+          escapeHtml(String(item.name || "R").split(/ +/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase()) + '</span>';
       const rankText = item.rank === null ? copy.unranked : "#" + item.rank;
       const companyText = item.companies && item.companies.length
         ? item.companies.join(", ")
@@ -837,7 +837,7 @@ import {
       } else {
         const fallback = document.createElement("span");
         fallback.className = "compare-result-person-photo compare-result-person-placeholder";
-        fallback.textContent = String(item.name || "R").split(/\\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+        fallback.textContent = String(item.name || "R").split(/ +/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
         fallback.setAttribute("role","img");
         fallback.setAttribute("aria-label",item.name+" — portrait not yet available from a verified reusable source");
         identity.append(fallback);
