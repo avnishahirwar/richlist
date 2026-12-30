@@ -119,6 +119,8 @@ function footerLinks(root, hindi) {
 function createHeader(root, relativePath, hindi) {
   const home = hindi ? "/hi/index.html" : "/";
   const navId = "primary-nav";
+  const rankingNav = /(?:^|\\/)(?:global-top-100|india-top-100|madhya-pradesh-top-100|bhopal-top-100)\\.html$/i.test(relativePath);
+  const navClass = rankingNav ? "site-primary-nav ranking-nav" : "site-primary-nav";
   const navLabel = hindi ? "मुख्य नेविगेशन" : "Primary navigation";
   const menuLabel = hindi ? "मेन्यू खोलें" : "Open navigation";
   return '<header class="site-header" data-site-shell="header">\n' +
@@ -132,7 +134,7 @@ function createHeader(root, relativePath, hindi) {
     '    <span data-menu-symbol aria-hidden="true">☰</span>\n' +
     '    <span class="sr-only">' + menuLabel + '</span>\n' +
     '  </button>\n' +
-    '  <nav id="' + navId + '" class="site-primary-nav" aria-label="' + navLabel + '">\n' +
+    '  <nav id="' + navId + '" class="' + navClass + '" aria-label="' + navLabel + '">\n' +
     navigationItems(root, relativePath, hindi) + '\n' +
     '  </nav>\n' +
     '</header>';
