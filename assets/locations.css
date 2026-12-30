@@ -33,3 +33,21 @@
 .location-sources a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.geo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.location-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.location-controls{grid-template-columns:1fr 1fr}.location-controls input{grid-column:1/-1}}
 @media(max-width:560px){.location-controls.location-controls-two{grid-template-columns:1fr}.geo-grid{grid-template-columns:1fr}.country-launch-panel{margin-inline:20px;padding:22px;align-items:flex-start;flex-direction:column}.location-controls{grid-template-columns:1fr}.location-controls input{grid-column:auto}.geo-card-top{align-items:flex-start;flex-direction:column}.location-hero{padding-top:45px}}
+
+/* One-person-per-region cards */
+.geo-card.regional-card{gap:9px}
+.regional-person{width:100%;border-top:1px solid var(--line);padding-top:12px;margin-top:3px}
+.regional-person-name{font:20px/1.2 var(--serif);color:var(--text)}
+.regional-person-company{font-size:11px;color:var(--muted);margin-top:4px}
+.regional-person-wealth{font-size:15px;font-weight:800;color:var(--gold2);margin-top:8px}
+.regional-person-wealth span{font-size:9px;font-weight:500;color:var(--muted)}
+.regional-person-date{font-size:9px;color:var(--muted);margin-top:3px}
+.regional-person-note{font-size:11px;line-height:1.6;color:var(--muted);margin:9px 0}
+.regional-person-sources{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+.regional-source-link{color:var(--gold2);font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.regional-person-empty{color:var(--muted);font-size:11px;line-height:1.6}
+.geo-status-leader{border-color:rgba(121,198,160,.42);color:#a2d4b8}
+.geo-status-origin{border-color:rgba(217,182,110,.42);color:#d8bd83}
+.geo-status-candidate{border-color:rgba(228,156,95,.48);color:#edb37e}
+.location-controls.location-controls-state{grid-template-columns:minmax(220px,1fr) minmax(190px,.4fr)}
+@media(max-width:560px){.location-controls.location-controls-state{grid-template-columns:1fr}}

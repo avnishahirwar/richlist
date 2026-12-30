@@ -52,6 +52,17 @@ for(const lang of ["","hi/"]) {
   assert.match(html,/amaltasuniversity\.in\/leadership\/founder-chairman/);
   assert.match(html,/ugc\.gov\.in/);
 }
+const consolidated=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
+assert.equal(consolidated.states.length,28);
+assert.equal(consolidated.districts.length,55);
+assert.equal(consolidated.districts.filter(r=>r.person).length,3);
+assert.equal(consolidated.districts.filter(r=>r.status==="leader").length,2);
+assert.equal(consolidated.districts.filter(r=>r.status==="candidate").length,1);
+assert.equal(consolidated.districts.filter(r=>r.status==="pending").length,52);
+for(const r of consolidated.districts) {
+ assert.ok(r.person ? r.person.sources?.length>0 : r.status==="pending");
+ if(r.person) assert.ok(r.person.name && r.person.basis_en && r.person.basis_hi);
+}
 const en=readFileSync("madhya-pradesh-districts.html","utf8"), hi=readFileSync("hi/madhya-pradesh-districts.html","utf8");
 for(const path of [
   "https://richlist.pages.dev/indore-rich-person-profiles",
@@ -61,10 +72,10 @@ for(const path of [
   "https://richlist.pages.dev/dewas-rich-person-profiles",
   "https://richlist.pages.dev/hi/dewas-rich-person-profiles"
 ]) assert.ok(readFileSync("sitemap.xml","utf8").includes("<loc>"+path+"</loc>"),"Missing sitemap URL "+path);
-assert.match(en,/id="geo-bhopal"[\s\S]*?href="\.\/bhopal-top-100\.html"/);
-assert.match(en,/id="geo-indore"[\s\S]*?href="\.\/indore-rich-person-profiles\.html"/);
-assert.match(en,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
-assert.match(hi,/id="geo-dhar"[\s\S]*?href="\.\/dhar-rich-person-profiles\.html"/);
-assert.match(en,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
-assert.match(hi,/id="geo-dewas"[\s\S]*?href="\.\/dewas-rich-person-profiles\.html"/);
-console.log("RICHLIST district profile pages: Indore 6, Dhar 3; sourced associations, bilingual pages, MP ranks only, and no district rank or residence claim.");
+assert.equal((en.match(/data-person-count="1"/g)||[]).length,3);
+assert.match(en,/data-status="candidate"/);
+assert.match(en,/Dinesh Patidar/);
+assert.match(en,/Vinod Kumar Agarwal/);
+assert.match(en,/Dilip Suryavanshi/);
+assert.doesNotMatch(en,/regional-person-name[^<]*Suresh Singh Bhadoria/);
+console.log("District source-profile dataset remains valid; consolidated district directory exposes no more than one sourced person per district.");

@@ -1,0 +1,841 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-30",
+  "editorial_rule": "At most one person per state or district. Use status leader only where cited evidence identifies the regional leader; origin-only and candidate records must not be presented as a current-resident #1. Null means not independently verified. Company location is not proof of residence.",
+  "states": [
+    {
+      "slug": "andhra-pradesh",
+      "name_en": "Andhra Pradesh",
+      "name_hi": "Andhra Pradesh",
+      "status": "leader",
+      "status_en": "2026 rich-list leader identified",
+      "status_hi": "2026 rich-list में राज्य का शीर्ष नाम",
+      "person": {
+        "name": "N. Visweswara Reddy & family",
+        "name_hi": "एन. विश्वेश्वर रेड्डी एवं परिवार",
+        "company": "Shirdi Sai Electricals",
+        "wealth": null,
+        "valuation_date": "2026",
+        "basis_en": "Named as Andhra Pradesh’s wealthiest rich-list residents in the 2026 Hurun analysis; no separate personal valuation was published.",
+        "basis_hi": "2026 Hurun विश्लेषण में आंध्र प्रदेश के सबसे धनी rich-list निवासियों में शीर्ष नाम; अलग व्यक्तिगत संपत्ति राशि प्रकाशित नहीं हुई।",
+        "sources": [
+          {
+            "label": "Hyderabad Mail — Hurun 2026 state analysis",
+            "url": "https://hyderabadmail.com/hyderabad-hurun-rich-list-2026-telangana-andhra-pradesh-wealth/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "arunachal-pradesh",
+      "name_en": "Arunachal Pradesh",
+      "name_hi": "Arunachal Pradesh",
+      "status": "pending"
+    },
+    {
+      "slug": "assam",
+      "name_en": "Assam",
+      "name_hi": "Assam",
+      "status": "candidate",
+      "status_en": "Declared-asset candidate — not a state-wide #1 ranking",
+      "status_hi": "घोषित संपत्ति वाला उम्मीदवार — राज्य का #1 सत्यापित नहीं",
+      "person": {
+        "name": "Badruddin Ajmal",
+        "name_hi": "बदरुद्दीन अजमल",
+        "company": "Ajmal Group / Ajmal Perfumes",
+        "wealth": "₹226 crore declared assets",
+        "valuation_date": "2026-05",
+        "basis_en": "Mint reports the highest declared assets among Assam’s 2026 MLAs. This is an election-affidavit disclosure, not proof that he is Assam’s richest person.",
+        "basis_hi": "Mint के अनुसार 2026 में असम के विधायकों में सबसे अधिक घोषित संपत्ति। यह चुनावी हलफनामे का आँकड़ा है, असम के सबसे अमीर व्यक्ति होने का प्रमाण नहीं।",
+        "sources": [
+          {
+            "label": "Mint — declared assets and MLA comparison",
+            "url": "https://www.livemint.com/elections/inside-226-cr-empire-of-badruddin-ajmal-luxury-cars-mumbai-flats-and-more-in-assam-s-richest-mla-s-net-worth-11777983949399.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "bihar",
+      "name_en": "Bihar",
+      "name_hi": "Bihar",
+      "status": "origin",
+      "status_en": "Bihar-born; current residence outside the state",
+      "status_hi": "जन्म बिहार में; वर्तमान निवास राज्य से बाहर",
+      "person": {
+        "name": "Anil Agarwal & family",
+        "name_hi": "अनिल अग्रवाल एवं परिवार",
+        "company": "Vedanta Resources",
+        "wealth": "$6.4B",
+        "valuation_date": "2026-09-30",
+        "basis_en": "Born in Patna, Bihar; Forbes lists residence in London. Shown as an origin connection only, not as Bihar’s resident richest person.",
+        "basis_hi": "जन्म पटना, बिहार में; Forbes में निवास लंदन दर्ज है। केवल जन्म-स्थान का संबंध, बिहार के निवासी सबसे अमीर व्यक्ति के रूप में नहीं।",
+        "sources": [
+          {
+            "label": "Forbes — 2026 India rich list profile",
+            "url": "https://www.forbes.com/profile/anil-agarwal/"
+          },
+          {
+            "label": "The Times of India — Patna origins",
+            "url": "https://timesofindia.indiatimes.com/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "chhattisgarh",
+      "name_en": "Chhattisgarh",
+      "name_hi": "Chhattisgarh",
+      "status": "pending"
+    },
+    {
+      "slug": "goa",
+      "name_en": "Goa",
+      "name_hi": "Goa",
+      "status": "pending"
+    },
+    {
+      "slug": "gujarat",
+      "name_en": "Gujarat",
+      "name_hi": "Gujarat",
+      "status": "leader",
+      "status_en": "Highest listed resident in the 2026 benchmark",
+      "status_hi": "2026 सूची के अनुसार शीर्ष निवासी",
+      "person": {
+        "name": "Gautam Adani & family",
+        "name_hi": "गौतम अदाणी एवं परिवार",
+        "company": "Adani Group",
+        "wealth": "₹9,22,800 crore",
+        "valuation_date": "2026-08-24",
+        "basis_en": "The 2026 Hurun national top-10 table lists Ahmedabad as the family’s city of residence and ranks them first nationally.",
+        "basis_hi": "2026 Hurun राष्ट्रीय टॉप-10 तालिका में परिवार का निवास अहमदाबाद और राष्ट्रीय रैंक #1 दर्ज है।",
+        "sources": [
+          {
+            "label": "The Indian Express — M3M Hurun India Rich List 2026",
+            "url": "https://indianexpress.com/article/trending/top-10-listing/m3m-hurun-india-rich-list-2026-gautam-adani-reclaims-top-spot-from-mukesh-ambani-in-m3m-hurun-india-rich-list-10890781/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "haryana",
+      "name_en": "Haryana",
+      "name_hi": "Haryana",
+      "status": "leader",
+      "status_en": "Forbes 2026 resident and national rank",
+      "status_hi": "Forbes 2026 में राज्य-निवासी और राष्ट्रीय रैंक",
+      "person": {
+        "name": "Savitri Jindal & family",
+        "name_hi": "सावित्री जिंदल एवं परिवार",
+        "company": "O.P. Jindal Group",
+        "wealth": "$39.8B",
+        "valuation_date": "2026-09-30",
+        "basis_en": "Forbes’ 2026 India profile records Hisar, Haryana as residence and ranks her third among India’s richest.",
+        "basis_hi": "Forbes की 2026 भारत सूची में हिसार, हरियाणा निवास और भारत में तीसरी रैंक दर्ज है।",
+        "sources": [
+          {
+            "label": "Forbes — Savitri Jindal & family, 2026 profile",
+            "url": "https://www.forbes.com/profile/savitri-jindal/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "himachal-pradesh",
+      "name_en": "Himachal Pradesh",
+      "name_hi": "Himachal Pradesh",
+      "status": "pending"
+    },
+    {
+      "slug": "jharkhand",
+      "name_en": "Jharkhand",
+      "name_hi": "Jharkhand",
+      "status": "pending"
+    },
+    {
+      "slug": "karnataka",
+      "name_en": "Karnataka",
+      "name_hi": "Karnataka",
+      "status": "leader",
+      "status_en": "Highest identified Bengaluru resident in the 2026 top-10 table",
+      "status_hi": "2026 टॉप-10 तालिका में बेंगलुरु का शीर्ष नाम",
+      "person": {
+        "name": "Azim Premji & family",
+        "name_hi": "अज़ीम प्रेमजी एवं परिवार",
+        "company": "Wipro",
+        "wealth": "₹2,62,800 crore",
+        "valuation_date": "2026-08-24",
+        "basis_en": "The 2026 Hurun national top-10 table lists Bengaluru as residence and places him eighth nationally; the directory uses this as the strongest verified Karnataka-resident benchmark available.",
+        "basis_hi": "2026 Hurun राष्ट्रीय टॉप-10 तालिका में बेंगलुरु निवास और राष्ट्रीय रैंक 8 है; उपलब्ध प्रमाणों में इसे कर्नाटक का मजबूत resident benchmark माना गया है।",
+        "sources": [
+          {
+            "label": "The Indian Express — M3M Hurun India Rich List 2026",
+            "url": "https://indianexpress.com/article/trending/top-10-listing/m3m-hurun-india-rich-list-2026-gautam-adani-reclaims-top-spot-from-mukesh-ambani-in-m3m-hurun-india-rich-list-10890781/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "kerala",
+      "name_en": "Kerala",
+      "name_hi": "Kerala",
+      "status": "origin",
+      "status_en": "Kerala origin; current residence Abu Dhabi",
+      "status_hi": "मूल केरल; वर्तमान निवास अबू धाबी",
+      "person": {
+        "name": "M.A. Yusuff Ali",
+        "name_hi": "एम. ए. यूसुफ अली",
+        "company": "LuLu Group International",
+        "wealth": "$5.75B",
+        "valuation_date": "2026-09-30",
+        "basis_en": "A Forbes India 2026-listed entrepreneur from Kerala whose current residence is Abu Dhabi; not presented as a Kerala resident ranking.",
+        "basis_hi": "Forbes India 2026 में केरल-मूल के उद्यमी; वर्तमान निवास अबू धाबी है। इसे केरल के निवासी-आधारित #1 के रूप में नहीं दिखाया गया है।",
+        "sources": [
+          {
+            "label": "Forbes — M.A. Yusuff Ali, 2026 India profile",
+            "url": "https://www.forbes.com/profile/ma-yusuff-ali/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "madhya-pradesh",
+      "name_en": "Madhya Pradesh",
+      "name_hi": "Madhya Pradesh",
+      "status": "leader",
+      "status_en": "Hurun 2026 — Madhya Pradesh #1",
+      "status_hi": "Hurun 2026 — मध्य प्रदेश #1",
+      "person": {
+        "name": "Vinod Kumar Agarwal",
+        "name_hi": "विनोद कुमार अग्रवाल",
+        "company": "Agarwal Coal Corporation",
+        "wealth": "₹10,200 crore",
+        "valuation_date": "2026-09-23",
+        "basis_en": "Hurun 2026 and local reporting identify him as Madhya Pradesh’s richest; the same report identifies Indore as his base.",
+        "basis_hi": "Hurun 2026 और स्थानीय रिपोर्ट उन्हें मध्य प्रदेश का सबसे अमीर बताते हैं; रिपोर्ट उनका आधार इंदौर बताती है।",
+        "sources": [
+          {
+            "label": "Jagran — MP richest person, Hurun 2026",
+            "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html"
+          },
+          {
+            "label": "NewsTak — Indore and Bhopal rich-list context",
+            "url": "https://www.newstak.in/madhya-pradesh/story/hurun-india-rich-list-2026-vinod-agarwal-richest-man-in-madhya-pradesh-indore-bhopal-bussinessmen-news-mpytgc-3287721-2026-09-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "maharashtra",
+      "name_en": "Maharashtra",
+      "name_hi": "Maharashtra",
+      "status": "leader",
+      "status_en": "Highest listed Mumbai resident in the 2026 benchmark",
+      "status_hi": "2026 सूची के अनुसार मुंबई का शीर्ष निवासी",
+      "person": {
+        "name": "Mukesh Ambani & family",
+        "name_hi": "मुकेश अंबानी एवं परिवार",
+        "company": "Reliance Industries",
+        "wealth": "₹8,63,400 crore",
+        "valuation_date": "2026-08-24",
+        "basis_en": "The 2026 Hurun national top-10 table lists Mumbai as residence and ranks the family second nationally.",
+        "basis_hi": "2026 Hurun राष्ट्रीय टॉप-10 तालिका में मुंबई निवास और राष्ट्रीय रैंक 2 दर्ज है।",
+        "sources": [
+          {
+            "label": "The Indian Express — M3M Hurun India Rich List 2026",
+            "url": "https://indianexpress.com/article/trending/top-10-listing/m3m-hurun-rich-list-2026-gautam-adani-reclaims-top-spot-from-mukesh-ambani-in-m3m-hurun-rich-list-10890781/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "manipur",
+      "name_en": "Manipur",
+      "name_hi": "Manipur",
+      "status": "pending"
+    },
+    {
+      "slug": "meghalaya",
+      "name_en": "Meghalaya",
+      "name_hi": "Meghalaya",
+      "status": "pending"
+    },
+    {
+      "slug": "mizoram",
+      "name_en": "Mizoram",
+      "name_hi": "Mizoram",
+      "status": "pending"
+    },
+    {
+      "slug": "nagaland",
+      "name_en": "Nagaland",
+      "name_hi": "Nagaland",
+      "status": "pending"
+    },
+    {
+      "slug": "odisha",
+      "name_en": "Odisha",
+      "name_hi": "Odisha",
+      "status": "pending"
+    },
+    {
+      "slug": "punjab",
+      "name_en": "Punjab",
+      "name_hi": "Punjab",
+      "status": "candidate",
+      "status_en": "State-linked business candidate — not a proven state-wide #1",
+      "status_hi": "राज्य से जुड़ा कारोबारी उम्मीदवार — #1 का प्रमाण नहीं",
+      "person": {
+        "name": "Rajinder Gupta",
+        "name_hi": "राजिंदर गुप्ता",
+        "company": "Trident Group",
+        "wealth": "$1.2B (Forbes 2026 profile)",
+        "valuation_date": "2026-04",
+        "basis_en": "Born in Bathinda and built Trident, headquartered in Ludhiana; reporting calls him Punjab’s richest politician, not the verified richest resident across all sectors.",
+        "basis_hi": "जन्म बठिंडा में और Trident समूह का मुख्यालय लुधियाना में; रिपोर्ट उन्हें पंजाब का सबसे अमीर राजनेता कहती है, सभी क्षेत्रों में सबसे अमीर निवासी नहीं।",
+        "sources": [
+          {
+            "label": "The Indian Express — Rajinder Gupta profile",
+            "url": "https://indianexpress.com/article/cities/chandigarh/rajinder-gupta-trident-group-billionaire-mp-joins-bjp-aap-punjab-politics-10654172/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "rajasthan",
+      "name_en": "Rajasthan",
+      "name_hi": "Rajasthan",
+      "status": "origin",
+      "status_en": "Born in Rajasthan; long-term business base outside the state",
+      "status_hi": "जन्म राजस्थान में; कारोबार/निवास राज्य से बाहर",
+      "person": {
+        "name": "Lakshmi N. Mittal & family",
+        "name_hi": "लक्ष्मी एन. मित्तल एवं परिवार",
+        "company": "ArcelorMittal",
+        "wealth": "₹3,39,300 crore",
+        "valuation_date": "2026-08-24",
+        "basis_en": "Born in Sadulpur, Rajasthan; Hurun 2026 lists London as residence. Shown as an origin connection only.",
+        "basis_hi": "जन्म सादुलपुर, राजस्थान में; Hurun 2026 में निवास लंदन दर्ज है। केवल मूल-स्थान का संबंध।",
+        "sources": [
+          {
+            "label": "ArcelorMittal — official biography and Rajasthan birthplace",
+            "url": "https://corporate.arcelormittal.com/about-us/leadership/profiles/lakshmi-n-mittal"
+          },
+          {
+            "label": "The Indian Express — Hurun 2026 wealth table",
+            "url": "https://indianexpress.com/article/trending/top-10-listing/m3m-hurun-india-rich-list-2026-gautam-adani-reclaims-top-spot-from-mukesh-ambani-in-m3m-hurun-india-rich-list-10890781/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "sikkim",
+      "name_en": "Sikkim",
+      "name_hi": "Sikkim",
+      "status": "pending"
+    },
+    {
+      "slug": "tamil-nadu",
+      "name_en": "Tamil Nadu",
+      "name_hi": "Tamil Nadu",
+      "status": "leader",
+      "status_en": "Reported state leader — Forbes 2026 estimate",
+      "status_hi": "रिपोर्टेड राज्य शीर्ष नाम — Forbes 2026 अनुमान",
+      "person": {
+        "name": "Venu Srinivasan",
+        "name_hi": "वेनु श्रीनिवासन",
+        "company": "TVS Motor Company",
+        "wealth": "$7.2B",
+        "valuation_date": "2026-09-30",
+        "basis_en": "Forbes records Chennai as residence and a $7.2B 2026 India-richest estimate; a December 2026 state comparison identifies him as Tamil Nadu’s richest businessman.",
+        "basis_hi": "Forbes में चेन्नई निवास और 2026 का $7.2B अनुमान; दिसंबर 2026 की राज्य तुलना उन्हें तमिलनाडु का सबसे अमीर कारोबारी बताती है।",
+        "sources": [
+          {
+            "label": "Forbes — Venu Srinivasan 2026 profile",
+            "url": "https://www.forbes.com/profile/venu-srinivasan-1/"
+          },
+          {
+            "label": "Global Cover Story — Tamil Nadu 2026 business ranking",
+            "url": "https://globalcoverstory.com/articles/top-10-businessmen-in-chennai-and-tamil-nadu-2026"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "telangana",
+      "name_en": "Telangana",
+      "name_hi": "Telangana",
+      "status": "leader",
+      "status_en": "2026 Hurun — Hyderabad / Telugu states #1",
+      "status_hi": "Hurun 2026 — हैदराबाद / तेलुगु राज्यों में #1",
+      "person": {
+        "name": "Murali Divi & family",
+        "name_hi": "मुरली दिवी एवं परिवार",
+        "company": "Divi’s Laboratories",
+        "wealth": "₹1,25,400 crore",
+        "valuation_date": "2026-08-24",
+        "basis_en": "The 2026 Hurun analysis names him and family as the wealthiest Hyderabad residents and leaders across the two Telugu states; Hyderabad is in Telangana.",
+        "basis_hi": "2026 Hurun विश्लेषण उन्हें हैदराबाद और दोनों तेलुगु राज्यों के सबसे धनी निवासी बताता है; हैदराबाद तेलंगाना में है।",
+        "sources": [
+          {
+            "label": "Hyderabad Mail — Hurun 2026 city/state breakdown",
+            "url": "https://hyderabadmail.com/hyderabad-hurun-rich-list-2026-telangana-andhra-pradesh-wealth/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tripura",
+      "name_en": "Tripura",
+      "name_hi": "Tripura",
+      "status": "pending"
+    },
+    {
+      "slug": "uttar-pradesh",
+      "name_en": "Uttar Pradesh",
+      "name_hi": "Uttar Pradesh",
+      "status": "leader",
+      "status_en": "UP Rich List 2026 — Noida #1",
+      "status_hi": "UP Rich List 2026 — नोएडा #1",
+      "person": {
+        "name": "Aditya Khemka",
+        "name_hi": "आदित्य खेमका",
+        "company": "Aditya Infotech",
+        "wealth": "₹32,200 crore",
+        "valuation_date": "2026-10-07",
+        "basis_en": "The 2026 Hurun state list is reported to place Noida-based Aditya Khemka first in Uttar Pradesh.",
+        "basis_hi": "2026 Hurun की राज्य सूची की रिपोर्ट में नोएडा के आदित्य खेमका को उत्तर प्रदेश में प्रथम बताया गया है।",
+        "sources": [
+          {
+            "label": "Jagran — UP richest persons 2026",
+            "url": "https://www.jagran.com/business/biz-up-richest-persons-2026-first-ranker-from-noida-aditya-khemka-kanpur-rspl-founder-check-list-40397287.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "uttarakhand",
+      "name_en": "Uttarakhand",
+      "name_hi": "Uttarakhand",
+      "status": "pending"
+    },
+    {
+      "slug": "west-bengal",
+      "name_en": "West Bengal",
+      "name_hi": "West Bengal",
+      "status": "leader",
+      "status_en": "Forbes 2026 — Kolkata resident",
+      "status_hi": "Forbes 2026 — कोलकाता निवासी",
+      "person": {
+        "name": "Benu Gopal Bangur",
+        "name_hi": "बेनु गोपाल बंगुर",
+        "company": "Shree Cement",
+        "wealth": "$5.5B",
+        "valuation_date": "2026-09-30",
+        "basis_en": "Forbes’ 2026 India profile records Kolkata as residence and estimates $5.5B; this is the strongest sourced West Bengal resident benchmark found in this pass.",
+        "basis_hi": "Forbes की 2026 भारत प्रोफाइल में कोलकाता निवास और $5.5B अनुमान दर्ज है; इस शोध चरण में पश्चिम बंगाल के लिए यही सबसे मजबूत स्रोत-युक्त benchmark मिला।",
+        "sources": [
+          {
+            "label": "Forbes — Benu Gopal Bangur 2026 profile",
+            "url": "https://www.forbes.com/profile/benu-gopal-bangur/"
+          }
+        ]
+      }
+    }
+  ],
+  "districts": [
+    {
+      "slug": "agar-malwa",
+      "name_en": "Agar Malwa",
+      "name_hi": "Agar Malwa",
+      "status": "pending"
+    },
+    {
+      "slug": "alirajpur",
+      "name_en": "Alirajpur",
+      "name_hi": "Alirajpur",
+      "status": "pending"
+    },
+    {
+      "slug": "anuppur",
+      "name_en": "Anuppur",
+      "name_hi": "Anuppur",
+      "status": "pending"
+    },
+    {
+      "slug": "ashoknagar",
+      "name_en": "Ashoknagar",
+      "name_hi": "Ashoknagar",
+      "status": "pending"
+    },
+    {
+      "slug": "balaghat",
+      "name_en": "Balaghat",
+      "name_hi": "Balaghat",
+      "status": "pending"
+    },
+    {
+      "slug": "barwani",
+      "name_en": "Barwani",
+      "name_hi": "Barwani",
+      "status": "pending"
+    },
+    {
+      "slug": "betul",
+      "name_en": "Betul",
+      "name_hi": "Betul",
+      "status": "pending"
+    },
+    {
+      "slug": "bhind",
+      "name_en": "Bhind",
+      "name_hi": "Bhind",
+      "status": "pending"
+    },
+    {
+      "slug": "bhopal",
+      "name_en": "Bhopal",
+      "name_hi": "Bhopal",
+      "status": "leader",
+      "status_en": "Reported Bhopal leader in the 2026 MP rich list",
+      "status_hi": "2026 MP rich list में भोपाल का शीर्ष नाम",
+      "person": {
+        "name": "Dilip Suryavanshi",
+        "name_hi": "दिलीप सूर्यवंशी",
+        "company": "Dilip Buildcon",
+        "wealth": "₹3,500 crore",
+        "valuation_date": "2026-09-24",
+        "basis_en": "Local reporting identifies him as Bhopal’s richest listed businessman in the Hurun 2026 MP list; it does not establish a full census of all district wealth.",
+        "basis_hi": "स्थानीय रिपोर्ट उन्हें Hurun 2026 MP सूची में भोपाल का सबसे अमीर सूचीबद्ध कारोबारी बताती है; यह जिले के सभी लोगों की पूर्ण गणना नहीं है।",
+        "sources": [
+          {
+            "label": "Navbharat Times — Bhopal leader in Hurun 2026",
+            "url": "https://navbharattimes.indiatimes.com/state/madhya-pradesh/indore/mp-richest-man-vinod-agarwal-on-top-in-madhya-pradesh-hurun-india-rich-list/articleshow/134451328.cms"
+          },
+          {
+            "label": "NewsTak — Bhopal’s top listed businessman",
+            "url": "https://www.newstak.in/madhya-pradesh/story/hurun-india-rich-list-2026-vinod-agarwal-richest-man-in-madhya-pradesh-indore-bhopal-bussinessmen-news-mpytgc-3287721-2026-09-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "burhanpur",
+      "name_en": "Burhanpur",
+      "name_hi": "Burhanpur",
+      "status": "pending"
+    },
+    {
+      "slug": "chhatarpur",
+      "name_en": "Chhatarpur",
+      "name_hi": "Chhatarpur",
+      "status": "pending"
+    },
+    {
+      "slug": "chhindwara",
+      "name_en": "Chhindwara",
+      "name_hi": "Chhindwara",
+      "status": "pending"
+    },
+    {
+      "slug": "damoh",
+      "name_en": "Damoh",
+      "name_hi": "Damoh",
+      "status": "pending"
+    },
+    {
+      "slug": "datia",
+      "name_en": "Datia",
+      "name_hi": "Datia",
+      "status": "pending"
+    },
+    {
+      "slug": "dewas",
+      "name_en": "Dewas",
+      "name_hi": "Dewas",
+      "status": "pending"
+    },
+    {
+      "slug": "dhar",
+      "name_en": "Dhar",
+      "name_hi": "Dhar",
+      "status": "candidate",
+      "status_en": "Business-location candidate only — not a verified district #1",
+      "status_hi": "केवल व्यवसायिक-स्थान उम्मीदवार — जिले का सत्यापित #1 नहीं",
+      "person": {
+        "name": "Dinesh Patidar",
+        "name_hi": "दिनेश पाटीदार",
+        "company": "Shakti Pumps (India) Limited",
+        "wealth": "₹3,100 crore",
+        "valuation_date": "2026-09-24",
+        "basis_en": "Hurun 2026 places him among MP’s top listed businesspeople and Shakti Pumps documents a Pithampur/Dhar facility. That proves a business-location link, not residence or district-level richest status.",
+        "basis_hi": "Hurun 2026 उन्हें MP के प्रमुख सूचीबद्ध कारोबारियों में रखता है और Shakti Pumps का पिथमपुर/धार संयंत्र दर्ज है। यह व्यवसायिक स्थान का प्रमाण है, निवास या जिले का #1 होने का नहीं।",
+        "sources": [
+          {
+            "label": "Jagran — MP rich list 2026",
+            "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html"
+          },
+          {
+            "label": "Shakti Pumps — official facility information",
+            "url": "https://shaktipumps.com/press-kit/"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dindori",
+      "name_en": "Dindori",
+      "name_hi": "Dindori",
+      "status": "pending"
+    },
+    {
+      "slug": "guna",
+      "name_en": "Guna",
+      "name_hi": "Guna",
+      "status": "pending"
+    },
+    {
+      "slug": "gwalior",
+      "name_en": "Gwalior",
+      "name_hi": "Gwalior",
+      "status": "pending"
+    },
+    {
+      "slug": "harda",
+      "name_en": "Harda",
+      "name_hi": "Harda",
+      "status": "pending"
+    },
+    {
+      "slug": "indore",
+      "name_en": "Indore",
+      "name_hi": "Indore",
+      "status": "leader",
+      "status_en": "MP #1 and Indore-based in Hurun 2026",
+      "status_hi": "Hurun 2026 में MP #1 और इंदौर-आधारित",
+      "person": {
+        "name": "Vinod Kumar Agarwal",
+        "name_hi": "विनोद कुमार अग्रवाल",
+        "company": "Agarwal Coal Corporation",
+        "wealth": "₹10,200 crore",
+        "valuation_date": "2026-09-23",
+        "basis_en": "Hurun 2026 and local reports identify him as Madhya Pradesh’s richest person and Indore-based businessman.",
+        "basis_hi": "Hurun 2026 और स्थानीय रिपोर्ट उन्हें मध्य प्रदेश का सबसे अमीर व्यक्ति और इंदौर-आधारित कारोबारी बताते हैं।",
+        "sources": [
+          {
+            "label": "Jagran — Vinod Agarwal is MP’s richest in 2026",
+            "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html"
+          },
+          {
+            "label": "NewsTak — Hurun MP and Indore list",
+            "url": "https://www.newstak.in/madhya-pradesh/story/hurun-india-rich-list-2026-vinod-agarwal-richest-man-in-madhya-pradesh-indore-bhopal-bussinessmen-news-mpytgc-3287721-2026-09-25"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "jabalpur",
+      "name_en": "Jabalpur",
+      "name_hi": "Jabalpur",
+      "status": "pending"
+    },
+    {
+      "slug": "jhabua",
+      "name_en": "Jhabua",
+      "name_hi": "Jhabua",
+      "status": "pending"
+    },
+    {
+      "slug": "katni",
+      "name_en": "Katni",
+      "name_hi": "Katni",
+      "status": "pending"
+    },
+    {
+      "slug": "khandwa",
+      "name_en": "Khandwa",
+      "name_hi": "Khandwa",
+      "status": "pending"
+    },
+    {
+      "slug": "khargone",
+      "name_en": "Khargone",
+      "name_hi": "Khargone",
+      "status": "pending"
+    },
+    {
+      "slug": "maihar",
+      "name_en": "Maihar",
+      "name_hi": "Maihar",
+      "status": "pending"
+    },
+    {
+      "slug": "mandla",
+      "name_en": "Mandla",
+      "name_hi": "Mandla",
+      "status": "pending"
+    },
+    {
+      "slug": "mandsaur",
+      "name_en": "Mandsaur",
+      "name_hi": "Mandsaur",
+      "status": "pending"
+    },
+    {
+      "slug": "mauganj",
+      "name_en": "Mauganj",
+      "name_hi": "Mauganj",
+      "status": "pending"
+    },
+    {
+      "slug": "morena",
+      "name_en": "Morena",
+      "name_hi": "Morena",
+      "status": "pending"
+    },
+    {
+      "slug": "narmadapuram",
+      "name_en": "Narmadapuram",
+      "name_hi": "Narmadapuram",
+      "status": "pending"
+    },
+    {
+      "slug": "narsinghpur",
+      "name_en": "Narsinghpur",
+      "name_hi": "Narsinghpur",
+      "status": "pending"
+    },
+    {
+      "slug": "neemuch",
+      "name_en": "Neemuch",
+      "name_hi": "Neemuch",
+      "status": "pending"
+    },
+    {
+      "slug": "niwari",
+      "name_en": "Niwari",
+      "name_hi": "Niwari",
+      "status": "pending"
+    },
+    {
+      "slug": "pandhurna",
+      "name_en": "Pandhurna",
+      "name_hi": "Pandhurna",
+      "status": "pending"
+    },
+    {
+      "slug": "panna",
+      "name_en": "Panna",
+      "name_hi": "Panna",
+      "status": "pending"
+    },
+    {
+      "slug": "raisen",
+      "name_en": "Raisen",
+      "name_hi": "Raisen",
+      "status": "pending"
+    },
+    {
+      "slug": "rajgarh",
+      "name_en": "Rajgarh",
+      "name_hi": "Rajgarh",
+      "status": "pending"
+    },
+    {
+      "slug": "ratlam",
+      "name_en": "Ratlam",
+      "name_hi": "Ratlam",
+      "status": "pending"
+    },
+    {
+      "slug": "rewa",
+      "name_en": "Rewa",
+      "name_hi": "Rewa",
+      "status": "pending"
+    },
+    {
+      "slug": "sagar",
+      "name_en": "Sagar",
+      "name_hi": "Sagar",
+      "status": "pending"
+    },
+    {
+      "slug": "satna",
+      "name_en": "Satna",
+      "name_hi": "Satna",
+      "status": "pending"
+    },
+    {
+      "slug": "sehore",
+      "name_en": "Sehore",
+      "name_hi": "Sehore",
+      "status": "pending"
+    },
+    {
+      "slug": "seoni",
+      "name_en": "Seoni",
+      "name_hi": "Seoni",
+      "status": "pending"
+    },
+    {
+      "slug": "shahdol",
+      "name_en": "Shahdol",
+      "name_hi": "Shahdol",
+      "status": "pending"
+    },
+    {
+      "slug": "shajapur",
+      "name_en": "Shajapur",
+      "name_hi": "Shajapur",
+      "status": "pending"
+    },
+    {
+      "slug": "sheopur",
+      "name_en": "Sheopur",
+      "name_hi": "Sheopur",
+      "status": "pending"
+    },
+    {
+      "slug": "shivpuri",
+      "name_en": "Shivpuri",
+      "name_hi": "Shivpuri",
+      "status": "pending"
+    },
+    {
+      "slug": "sidhi",
+      "name_en": "Sidhi",
+      "name_hi": "Sidhi",
+      "status": "pending"
+    },
+    {
+      "slug": "singrauli",
+      "name_en": "Singrauli",
+      "name_hi": "Singrauli",
+      "status": "pending"
+    },
+    {
+      "slug": "tikamgarh",
+      "name_en": "Tikamgarh",
+      "name_hi": "Tikamgarh",
+      "status": "pending"
+    },
+    {
+      "slug": "ujjain",
+      "name_en": "Ujjain",
+      "name_hi": "Ujjain",
+      "status": "pending"
+    },
+    {
+      "slug": "umaria",
+      "name_en": "Umaria",
+      "name_hi": "Umaria",
+      "status": "pending"
+    },
+    {
+      "slug": "vidisha",
+      "name_en": "Vidisha",
+      "name_hi": "Vidisha",
+      "status": "pending"
+    }
+  ]
+}
