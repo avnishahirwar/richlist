@@ -29,6 +29,23 @@ function hasVerifiedDob(profile) {
   );
 }
 
+function mergeUniqueRows(apiRows, localRows, fields) {
+  const output = Array.isArray(apiRows) ? apiRows.filter(item => item && typeof item === "object").slice() : [];
+  const makeKey = item => fields.map(field => String(item?.[field] ?? "").trim().toLowerCase());
+  const seen = new Set(output.map(item => makeKey(item).join("|")));
+  for (const item of Array.isArray(localRows) ? localRows : []) {
+    if (!item || typeof item !== "object") continue;
+    const values = makeKey(item);
+    if (values.every(value => !value)) continue;
+    const key = values.join("|");
+    if (!seen.has(key)) {
+      output.push(item);
+      seen.add(key);
+    }
+  }
+  return output;
+}
+
 function hasSourcedReportedAge(profile) {
   const age = Number(profile?.reported_age);
   return Boolean(
@@ -82,6 +99,17 @@ export function mergeMissingProfileFieldsFromLocal(apiRecords, localRecords) {
       patch.reported_age = local.reported_age;
       patch.reported_age_as_of = local.reported_age_as_of;
       patch.reported_age_source = local.reported_age_source;
+    }
+
+    for (const [field, keyFields] of [
+      ["education", ["qualification", "institution", "year", "source_url"]],
+      ["family_members", ["name", "relationship", "source_url"]],
+      ["achievements", ["title", "date", "source_url"]]
+    ]) {
+      if (Array.isArray(local[field]) && local[field].length) {
+        const merged = mergeUniqueRows(record[field], local[field], keyFields);
+        if (merged.length) patch[field] = merged;
+      }
     }
 
     return Object.keys(patch).length ? { ...record, ...patch } : record;

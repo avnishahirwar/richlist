@@ -2386,9 +2386,38 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Gautam Adani & Family at source rank #1. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "compare_eligible": false
+    "compare_eligible": false,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Gautam Adani & Family at source rank #1. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "mukesh-ambani",
@@ -2588,9 +2617,14 @@
       "url": "https://rilstaticasset.akamaized.net/sites/default/files/2024-07/CG_June2024.pdf",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 69,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #2",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "personal_assets": [
       {
         "asset_id": "reliance-global-7500-fleet",
@@ -2999,6 +3033,17 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Mukesh Ambani at source rank #2. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 17,
@@ -3006,7 +3051,25 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Mukesh Ambani at source rank #2. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "savitri-jindal",
@@ -3279,6 +3342,17 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Savitri Jindal at source rank #3. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 37,
@@ -3286,7 +3360,33 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "reported_age": 76,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #3",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Savitri Jindal at source rank #3. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "lakshmi-mittal",
@@ -3442,9 +3542,14 @@
       "url": "https://entities.oclc.org/worldcat/entity/E39PBJdcy3HmGVYwbRjmfcvfv3.html",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 76,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #4",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "rank_global_2026": 85,
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "29.7 billion",
@@ -3650,6 +3755,17 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Lakshmi Mittal at source rank #4. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 41,
@@ -3657,7 +3773,25 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Lakshmi Mittal at source rank #4. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "sunil-bharti-mittal",
@@ -3881,9 +4015,38 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Sunil Mittal & Family at source rank #5. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "compare_eligible": false
+    "compare_eligible": false,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Sunil Mittal & Family at source rank #5. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "cyrus-poonawalla",
@@ -4077,9 +4240,14 @@
       "url": "https://www.financialexpress.com/business/news/how-a-pune-horse-breeder-built-a-20-bn-global-vaccine-empire/4249554/",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 85,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #6",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "rank_global_2026": 77,
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "32.6 billion",
@@ -4256,6 +4424,17 @@
         "mention_type": "news_report",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-27"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Cyrus Poonawalla at source rank #6. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 38,
@@ -4263,7 +4442,25 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Cyrus Poonawalla at source rank #6. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "shiv-nadar",
@@ -4427,9 +4624,14 @@
       "url": "https://indianexpress.com/about/shiv-nadar/",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 81,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #7",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "rank_global_2026": 80,
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "31.3 billion",
@@ -4573,6 +4775,17 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Shiv Nadar at source rank #7. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 39,
@@ -4580,7 +4793,25 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Shiv Nadar at source rank #7. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "dilip-shanghvi",
@@ -4695,9 +4926,14 @@
       "url": "https://economictimes.indiatimes.com/panache/panache-people-101/dilip-shanghvi/profileshow/79679876.cms",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #8",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "rank_global_2026": 82,
     "rank_global_as_of_date": "2026-12-27",
     "global_estimated_net_worth": "30.6 billion",
@@ -4775,6 +5011,17 @@
         "mention_type": "ranking",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Dilip Shanghvi at source rank #8. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_global_personal_2026": 40,
@@ -4782,7 +5029,25 @@
     "global_personal_rank_basis": "Forbes Real-Time/Forbes 2026 individual estimate ranking; family/group and explicitly family-linked estimates excluded",
     "global_personal_rank_as_of": "2026-12-27",
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Dilip Shanghvi at source rank #8. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "kumar-mangalam-birla",
@@ -4957,9 +5222,14 @@
       "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1909685&lang=2&reg=3",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 59,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #9",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -5090,11 +5360,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2023-11-01"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kumar Birla at source rank #9. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 7,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kumar Birla at source rank #9. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "falguni-nayar",
@@ -5214,9 +5513,14 @@
       "url": "https://www.nykaa.com/media/wysiwyg/uiTools/2025-12/Postal-Ballot-Notice-dated-December-26-2025.pdf#page=7",
       "accessed_date": "2026-12-30"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 63,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #51",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -5280,11 +5584,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Falguni Nayar at source rank #51. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 27,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Falguni Nayar at source rank #51. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "leena-tewari",
@@ -5464,11 +5797,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Leena Tewari at source rank #89. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 54,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Leena Tewari at source rank #89. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "kiran-mazumdar-shaw",
@@ -5673,9 +6035,14 @@
       "url": "https://www.indiascienceandtechnology.gov.in/sites/default/files/pdfs/vigyan-vidushi.pdf",
       "accessed_date": "2026-12-27"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #94",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -5728,11 +6095,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kiran Mazumdar-Shaw at source rank #94. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 57,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kiran Mazumdar-Shaw at source rank #94. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "vinod-kumar-agarwal",
@@ -11125,6 +11521,35 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Hinduja Family at source rank #10. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Hinduja Family at source rank #10. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -11424,11 +11849,40 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Azim Premji at source rank #32. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 17,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Azim Premji at source rank #32. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "anil-agarwal",
@@ -11619,9 +12073,14 @@
         "notes": "Official Vedanta leadership page identifies Anil Agarwal and his founder/chair role."
       }
     ],
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 73,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #41",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "image": {
       "url": "https://richlist.pages.dev/assets/library/people/anil-agarwal/portrait.webp?v=45d83403b6bd",
       "alt": "Anil Agarwal at the 2017 FICCI and IIFA Global Business Forum",
@@ -11669,11 +12128,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-03-18"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Anil Agarwal at source rank #41. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 20,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Anil Agarwal at source rank #41. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "krishna-chivukula",
@@ -11906,11 +12394,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Krishna Chivukula at source rank #66. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 36,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Krishna Chivukula at source rank #66. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "kushal-chaitanya-desai",
@@ -12060,6 +12577,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kushal & Chaitanya Desai at source rank #69. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kushal & Chaitanya Desai at source rank #69. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -12158,9 +12704,14 @@
       "url": "https://iitk.ac.in/dora/new_profile/sri-narayan-murthy",
       "accessed_date": "2026-12-28"
     },
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 80,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #78",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -12259,11 +12810,40 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes N.R. Narayana Murthy at source rank #78. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 46,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included N.R. Narayana Murthy at source rank #78. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "aditya-khemka-family",
@@ -12411,6 +12991,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Aditya Khemka & Family at source rank #83. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Aditya Khemka & Family at source rank #83. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -12559,6 +13168,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-01-21"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Bhikhabhai, Chandubhai & Kanjibhai Virani at source rank #90. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Bhikhabhai, Chandubhai & Kanjibhai Virani at source rank #90. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -12771,9 +13409,38 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Sudhir & Samir Mehta at source rank #13. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Sudhir & Samir Mehta at source rank #13. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "vikram-lal-family",
@@ -12983,6 +13650,35 @@
         "mention_type": "profile_feature",
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vikram Lal at source rank #18. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vikram Lal at source rank #18. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -13169,9 +13865,38 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kapil & Rahul Bhatia at source rank #23. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kapil & Rahul Bhatia at source rank #23. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "inder-jaisinghani-family",
@@ -13330,6 +14055,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Inder Jaisinghani at source rank #28. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Inder Jaisinghani at source rank #28. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -14780,9 +15534,38 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Radhakishan Damani & Family at source rank #11. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Radhakishan Damani & Family at source rank #11. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "bajaj-family",
@@ -14992,12 +15775,41 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Bajaj Family at source rank #12. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Bajaj Family at source rank #12. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "uday-kotak",
@@ -15213,11 +16025,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Uday Kotak at source rank #14. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 8,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Uday Kotak at source rank #14. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "murali-divi-family",
@@ -15372,6 +16213,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Murali Divi at source rank #15. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Murali Divi at source rank #15. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -15576,12 +16446,41 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kushal Pal Singh at source rank #16. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "date_of_birth_source": null,
     "rank_india_personal_2026": 9,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kushal Pal Singh at source rank #16. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "madhukar-parekh-family",
@@ -15740,6 +16639,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Madhukar Parekh at source rank #17. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Madhukar Parekh at source rank #17. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -15930,12 +16858,41 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Jamshyd Godrej & Smita Godrej Crishna at source rank #19. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
     "date_of_birth_source": null,
     "reported_age": null,
     "reported_age_as_of": null,
-    "reported_age_source": null
+    "reported_age_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Jamshyd Godrej & Smita Godrej Crishna at source rank #19. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "ravi-jaipuria",
@@ -15955,9 +16912,14 @@
     "state": "Delhi",
     "date_of_birth": "1954-11-28",
     "date_of_birth_status": "verified",
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "reported_age": 71,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #20",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "industry": "Food, beverages and hospitality",
     "industry_hi": "खाद्य, पेय पदार्थ और आतिथ्य",
     "companies": [
@@ -16105,11 +17067,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Ravi Jaipuria at source rank #20. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 10,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Ravi Jaipuria at source rank #20. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "shapoor-mistry-family",
@@ -16276,9 +17267,38 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Shapoor Mistry & Family at source rank #21. This entry represents a family or joint fortune and is not one person's attributable net worth."
       }
     ],
-    "date_of_birth_source": null
+    "date_of_birth_source": null,
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Shapoor Mistry & Family at source rank #21. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "pankaj-patel",
@@ -16487,11 +17507,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-28",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Pankaj Patel at source rank #22. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 11,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Pankaj Patel at source rank #22. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "eric-schmidt",
@@ -21393,6 +22442,35 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Muthoot Family at source rank #24. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ],
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Muthoot Family at source rank #24. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
       }
     ]
   },
@@ -21546,11 +22624,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes M.A. Yusuff Ali at source rank #47. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 24,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included M.A. Yusuff Ali at source rank #47. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -21713,11 +22820,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Joy Alukkas at source rank #52. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 28,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Joy Alukkas at source rank #52. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -21875,11 +23011,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Ravi Pillai at source rank #71. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 39,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Ravi Pillai at source rank #71. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -22031,11 +23196,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Sunny Varkey at source rank #75. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 43,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Sunny Varkey at source rank #75. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -22090,11 +23284,16 @@
     "income_status": "Personal annual income is not separately disclosed in the sources reviewed.",
     "date_of_birth": null,
     "date_of_birth_source": null,
-    "date_of_birth_note": "No reliable public age or date of birth was independently confirmed for this family or individual profile.",
-    "date_of_birth_status": "not_verified",
-    "reported_age": null,
-    "reported_age_as_of": null,
-    "reported_age_source": null,
+    "date_of_birth_note": "Exact date of birth is not verified; age is reported as published in Forbes India 2026 and is displayed only as a dated age snapshot.",
+    "date_of_birth_status": "age_reported_only",
+    "reported_age": 77,
+    "reported_age_as_of": "2026-09-30",
+    "reported_age_source": {
+      "title": "India's 100 Richest 2026 — age as published for rank #79",
+      "publisher": "Forbes India",
+      "url": "https://www.forbesindia.com/lists/rich-list-2026",
+      "accessed_date": "2026-12-30"
+    },
     "slug": "pnc-menon",
     "name": "P.N.C. Menon",
     "name_hi": "पी. एन. सी. मेनन",
@@ -22246,11 +23445,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes P.N.C. Menon at source rank #79. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 47,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included P.N.C. Menon at source rank #79. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "status": "published",
@@ -22401,11 +23629,40 @@
         "evidence_status": "reported",
         "reviewed_at": "2026-12-30",
         "published_date": "2026-09-30"
+      },
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes T.S. Kalyanaraman at source rank #87. The published wealth figure is a third-party estimate, not a verified personal financial statement."
       }
     ],
     "rank_india_personal_2026": 52,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included T.S. Kalyanaraman at source rank #87. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "satyanarayan-nuwal",
@@ -22505,7 +23762,38 @@
     "name_hi": "सत्यनारायण नूवाल",
     "rank_india_personal_2026": 12,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Satyanarayan Nuwal at source rank #25. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Satyanarayan Nuwal at source rank #25. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "rekha-jhunjhunwala",
@@ -22605,7 +23893,38 @@
     "name_hi": "रेखा झुनझुनवाला",
     "rank_india_personal_2026": 13,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Rekha Jhunjhunwala at source rank #26. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Rekha Jhunjhunwala at source rank #26. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "vivek-chaand-sehgal",
@@ -22705,7 +24024,38 @@
     "name_hi": "विवेक चांद सहगल",
     "rank_india_personal_2026": 14,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vivek Chaand Sehgal at source rank #27. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vivek Chaand Sehgal at source rank #27. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "hasmukh-chudgar",
@@ -22805,7 +24155,38 @@
     "name_hi": "हसमुख चुडगर",
     "rank_india_personal_2026": 15,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Hasmukh Chudgar at source rank #29. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Hasmukh Chudgar at source rank #29. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "shiv-kishan-agarwal-manohar-lal-madhusudan-agarwal",
@@ -22897,7 +24278,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "शिव किशन अग्रवाल, मनोहर लाल और मधुसूदन अग्रवाल"
+    "name_hi": "शिव किशन अग्रवाल, मनोहर लाल और मधुसूदन अग्रवाल",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Shiv Kishan Agarwal, Manohar Lal & Madhusudan Agarwal at source rank #30. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Shiv Kishan Agarwal, Manohar Lal & Madhusudan Agarwal at source rank #30. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "vijay-chauhan",
@@ -22997,7 +24409,38 @@
     "name_hi": "विजय चौहान",
     "rank_india_personal_2026": 16,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vijay Chauhan at source rank #31. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vijay Chauhan at source rank #31. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "nithin-nikhil-kamath",
@@ -23089,7 +24532,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "नितिन और निखिल कामथ"
+    "name_hi": "नितिन और निखिल कामथ",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Nithin & Nikhil Kamath at source rank #33. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Nithin & Nikhil Kamath at source rank #33. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "ramesh-rajeev-juneja",
@@ -23181,7 +24655,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "रमेश और राजीव जुनेजा"
+    "name_hi": "रमेश और राजीव जुनेजा",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Ramesh & Rajeev Juneja at source rank #34. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Ramesh & Rajeev Juneja at source rank #34. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "venu-srinivasan",
@@ -23281,7 +24786,38 @@
     "name_hi": "वेणु श्रीनिवासन",
     "rank_india_personal_2026": 18,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Venu Srinivasan at source rank #35. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Venu Srinivasan at source rank #35. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "adi-nadir-godrej",
@@ -23373,7 +24909,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "आदि और नादिर गोदरेज"
+    "name_hi": "आदि और नादिर गोदरेज",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Adi & Nadir Godrej at source rank #36. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Adi & Nadir Godrej at source rank #36. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "harsh-mariwala-family",
@@ -23470,7 +25037,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "हर्ष मारीवाला एवं परिवार"
+    "name_hi": "हर्ष मारीवाला एवं परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Harsh Mariwala & Family at source rank #37. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Harsh Mariwala & Family at source rank #37. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "girdhari-lal-bawri-banwari-lal-bawri-rajendra-agarwal",
@@ -23562,7 +25160,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "गिरधारी लाल बावरी, बनवारी लाल बावरी और राजेंद्र अग्रवाल"
+    "name_hi": "गिरधारी लाल बावरी, बनवारी लाल बावरी और राजेंद्र अग्रवाल",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Girdhari Lal Bawri, Banwari Lal Bawri & Rajendra Agarwal at source rank #38. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Girdhari Lal Bawri, Banwari Lal Bawri & Rajendra Agarwal at source rank #38. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "mangal-prabhat-lodha",
@@ -23662,7 +25291,38 @@
     "name_hi": "मंगल प्रभात लोढ़ा",
     "rank_india_personal_2026": 19,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Mangal Prabhat Lodha at source rank #39. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Mangal Prabhat Lodha at source rank #39. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "murugappa-family",
@@ -23754,7 +25414,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "मुरुगप्पा परिवार"
+    "name_hi": "मुरुगप्पा परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Murugappa Family at source rank #40. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Murugappa Family at source rank #40. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "kailashchandra-nuwal",
@@ -23854,7 +25545,38 @@
     "name_hi": "कैलाशचंद्र नूवाल",
     "rank_india_personal_2026": 21,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kailashchandra Nuwal at source rank #42. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kailashchandra Nuwal at source rank #42. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "burman-family",
@@ -23946,7 +25668,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "बर्मन परिवार"
+    "name_hi": "बर्मन परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Burman Family at source rank #43. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Burman Family at source rank #43. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "renuka-jagtiani",
@@ -24046,7 +25799,38 @@
     "name_hi": "रेणुका जगतियानी",
     "rank_india_personal_2026": 22,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Renuka Jagtiani at source rank #44. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Renuka Jagtiani at source rank #44. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "balkrishan-goenka",
@@ -24146,7 +25930,38 @@
     "name_hi": "बालकृष्ण गोयनका",
     "rank_india_personal_2026": 23,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Balkrishan Goenka at source rank #45. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Balkrishan Goenka at source rank #45. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "sridhar-vembu-siblings",
@@ -24243,7 +26058,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "श्रीधर वेम्बु एवं भाई-बहन"
+    "name_hi": "श्रीधर वेम्बु एवं भाई-बहन",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Sridhar Vembu & Siblings at source rank #46. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Sridhar Vembu & Siblings at source rank #46. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "chandru-raheja",
@@ -24343,7 +26189,38 @@
     "name_hi": "चंद्रू रहेजा",
     "rank_india_personal_2026": 25,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Chandru Raheja at source rank #48. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Chandru Raheja at source rank #48. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "singh-family",
@@ -24435,7 +26312,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "सिंह परिवार"
+    "name_hi": "सिंह परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Singh Family at source rank #49. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Singh Family at source rank #49. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "benu-gopal-bangur",
@@ -24535,7 +26443,38 @@
     "name_hi": "बेनु गोपाल बंगुर",
     "rank_india_personal_2026": 26,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Benu Gopal Bangur at source rank #50. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Benu Gopal Bangur at source rank #50. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "dani-family",
@@ -24627,7 +26566,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "दानी परिवार"
+    "name_hi": "दानी परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Dani Family at source rank #53. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Dani Family at source rank #53. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "pawan-munjal-family",
@@ -24724,7 +26694,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "पवन मुंजाल एवं परिवार"
+    "name_hi": "पवन मुंजाल एवं परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Pawan Munjal & Family at source rank #54. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Pawan Munjal & Family at source rank #54. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "doshi-siblings",
@@ -24816,7 +26817,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "दोषी भाई-बहन"
+    "name_hi": "दोषी भाई-बहन",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Doshi Siblings at source rank #55. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Doshi Siblings at source rank #55. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "kuldip-singh-gurbachan-singh-dhingra",
@@ -24908,7 +26940,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "कुलदीप सिंह और गुरबचन सिंह ढींगरा"
+    "name_hi": "कुलदीप सिंह और गुरबचन सिंह ढींगरा",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Kuldip Singh & Gurbachan Singh Dhingra at source rank #56. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Kuldip Singh & Gurbachan Singh Dhingra at source rank #56. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "vikas-oberoi",
@@ -25008,7 +27071,38 @@
     "name_hi": "विकास ओबेरॉय",
     "rank_india_personal_2026": 29,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vikas Oberoi at source rank #57. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vikas Oberoi at source rank #57. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "baba-kalyani",
@@ -25108,7 +27202,38 @@
     "name_hi": "बाबा कल्याणी",
     "rank_india_personal_2026": 30,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Baba Kalyani at source rank #58. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Baba Kalyani at source rank #58. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "b-partha-saradhi-reddy",
@@ -25208,7 +27333,38 @@
     "name_hi": "बी. पार्थ सारथी रेड्डी",
     "rank_india_personal_2026": 31,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included B. Partha Saradhi Reddy at source rank #59. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes B. Partha Saradhi Reddy at source rank #59. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "abhay-firodia",
@@ -25308,7 +27464,38 @@
     "name_hi": "अभय फिरोदिया",
     "rank_india_personal_2026": 32,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Abhay Firodia at source rank #60. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Abhay Firodia at source rank #60. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "vinod-anil-rai-gupta",
@@ -25400,7 +27587,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "विनोद और अनिल राय गुप्ता"
+    "name_hi": "विनोद और अनिल राय गुप्ता",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vinod & Anil Rai Gupta at source rank #61. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vinod & Anil Rai Gupta at source rank #61. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "nusli-wadia",
@@ -25500,7 +27718,38 @@
     "name_hi": "नुस्ली वाडिया",
     "rank_india_personal_2026": 33,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Nusli Wadia at source rank #62. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Nusli Wadia at source rank #62. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "gupta-family",
@@ -25592,7 +27841,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "गुप्ता परिवार"
+    "name_hi": "गुप्ता परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Gupta Family at source rank #63. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Gupta Family at source rank #63. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "ajay-piramal",
@@ -25692,7 +27972,38 @@
     "name_hi": "अजय पीरामल",
     "rank_india_personal_2026": 34,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Ajay Piramal at source rank #64. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Ajay Piramal at source rank #64. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "yusuf-hamied",
@@ -25792,7 +28103,38 @@
     "name_hi": "यूसुफ हमीद",
     "rank_india_personal_2026": 35,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Yusuf Hamied at source rank #65. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Yusuf Hamied at source rank #65. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "nirmal-minda",
@@ -25892,7 +28234,38 @@
     "name_hi": "निर्मल मिंडा",
     "rank_india_personal_2026": 37,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Nirmal Minda at source rank #67. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Nirmal Minda at source rank #67. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "irfan-razack-siblings",
@@ -25989,7 +28362,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "इरफान रज़ाक एवं भाई-बहन"
+    "name_hi": "इरफान रज़ाक एवं भाई-बहन",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Irfan Razack & Siblings at source rank #68. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Irfan Razack & Siblings at source rank #68. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "mahendra-choksi",
@@ -26089,7 +28493,38 @@
     "name_hi": "महेंद्र चोकसी",
     "rank_india_personal_2026": 38,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Mahendra Choksi at source rank #70. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Mahendra Choksi at source rank #70. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "ranjan-pai",
@@ -26189,7 +28624,38 @@
     "name_hi": "रंजन पई",
     "rank_india_personal_2026": 40,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Ranjan Pai at source rank #72. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Ranjan Pai at source rank #72. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "vivek-jain",
@@ -26289,7 +28755,38 @@
     "name_hi": "विवेक जैन",
     "rank_india_personal_2026": 41,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vivek Jain at source rank #73. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vivek Jain at source rank #73. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "karsanbhai-patel",
@@ -26389,7 +28886,38 @@
     "name_hi": "करसनभाई पटेल",
     "rank_india_personal_2026": 42,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Karsanbhai Patel at source rank #74. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Karsanbhai Patel at source rank #74. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "p-v-ramprasad-reddy",
@@ -26489,7 +29017,38 @@
     "name_hi": "पी.वी. रामप्रसाद रेड्डी",
     "rank_india_personal_2026": 44,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included P.V. Ramprasad Reddy at source rank #76. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes P.V. Ramprasad Reddy at source rank #76. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "prathap-reddy",
@@ -26589,7 +29148,38 @@
     "name_hi": "प्रताप रेड्डी",
     "rank_india_personal_2026": 45,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Prathap Reddy at source rank #77. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Prathap Reddy at source rank #77. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "sanjiv-goenka",
@@ -26689,7 +29279,38 @@
     "name_hi": "संजीव गोयनका",
     "rank_india_personal_2026": 48,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Sanjiv Goenka at source rank #80. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Sanjiv Goenka at source rank #80. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "anand-mahindra",
@@ -26789,7 +29410,38 @@
     "name_hi": "आनंद महिंद्रा",
     "rank_india_personal_2026": 49,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Anand Mahindra at source rank #81. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Anand Mahindra at source rank #81. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "harish-ahuja",
@@ -26889,7 +29541,38 @@
     "name_hi": "हरीश आहूजा",
     "rank_india_personal_2026": 50,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Harish Ahuja at source rank #82. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Harish Ahuja at source rank #82. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "vakil-family",
@@ -26981,7 +29664,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "वकील परिवार"
+    "name_hi": "वकील परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Vakil Family at source rank #84. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Vakil Family at source rank #84. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "anurang-jain-family",
@@ -27078,7 +29792,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "अनुरंग जैन एवं परिवार"
+    "name_hi": "अनुरंग जैन एवं परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Anurang Jain & Family at source rank #85. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Anurang Jain & Family at source rank #85. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "g-m-rao",
@@ -27178,7 +29923,38 @@
     "name_hi": "जी.एम. राव",
     "rank_india_personal_2026": 51,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included G.M.Rao at source rank #86. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes G.M.Rao at source rank #86. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "alpana-dangi",
@@ -27278,7 +30054,38 @@
     "name_hi": "अल्पना डांगी",
     "rank_india_personal_2026": 53,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Alpana Dangi at source rank #88. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Alpana Dangi at source rank #88. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "shyam-hari-bhartia",
@@ -27370,7 +30177,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "श्याम और हरि भारतीया"
+    "name_hi": "श्याम और हरि भारतीया",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Shyam & Hari Bhartia at source rank #91. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Shyam & Hari Bhartia at source rank #91. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "glenn-saldanha",
@@ -27470,7 +30308,38 @@
     "name_hi": "ग्लेन साल्दान्हा",
     "rank_india_personal_2026": 55,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Glenn Saldanha at source rank #92. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Glenn Saldanha at source rank #92. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "lachhman-das-mittal",
@@ -27570,7 +30439,38 @@
     "name_hi": "लछमन दास मित्तल",
     "rank_india_personal_2026": 56,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Lachhman Das Mittal at source rank #93. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Lachhman Das Mittal at source rank #93. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "rajan-raheja",
@@ -27670,7 +30570,38 @@
     "name_hi": "राजन रहेजा",
     "rank_india_personal_2026": 58,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Rajan Raheja at source rank #95. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Rajan Raheja at source rank #95. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "amalgamations-family",
@@ -27762,7 +30693,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "अमलगमेशंस परिवार"
+    "name_hi": "अमलगमेशंस परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Amalgamations Family at source rank #96. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Amalgamations Family at source rank #96. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "p-p-reddy-p-v-krishna-reddy",
@@ -27854,7 +30816,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "पी.पी. रेड्डी और पी.वी. कृष्ण रेड्डी"
+    "name_hi": "पी.पी. रेड्डी और पी.वी. कृष्ण रेड्डी",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included P.P. Reddy & P.V. Krishna Reddy at source rank #97. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes P.P. Reddy & P.V. Krishna Reddy at source rank #97. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "satish-mehta",
@@ -27954,7 +30947,38 @@
     "name_hi": "सतीश मेहता",
     "rank_india_personal_2026": 59,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Satish Mehta at source rank #98. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Satish Mehta at source rank #98. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   },
   {
     "slug": "k-p-ramasamy-family",
@@ -28051,7 +31075,38 @@
       }
     ],
     "reviewed_at": "2026-12-30",
-    "name_hi": "के.पी. रामासामी एवं परिवार"
+    "name_hi": "के.पी. रामासामी एवं परिवार",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included K.P. Ramasamy & Family at source rank #99. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes K.P. Ramasamy & Family at source rank #99. This entry represents a family or joint fortune and is not one person's attributable net worth."
+      }
+    ]
   },
   {
     "slug": "mahima-datla",
@@ -28151,6 +31206,37 @@
     "name_hi": "महिमा दाटला",
     "rank_india_personal_2026": 60,
     "personal_rank_basis": "Forbes India 2026 individual wealth estimate in USD; family/group and explicitly family-linked estimates excluded",
-    "personal_rank_as_of": "2026-09-11"
+    "personal_rank_as_of": "2026-09-11",
+    "historical_events": [
+      {
+        "date": "2026-09-30",
+        "title": "Listed in Forbes India's 100 Richest 2026",
+        "description": "Forbes India published its 2026 India rich list on 2026-09-30 and included Mahima Datla at source rank #100. This is a publisher ranking record, not a personal achievement or an independently audited personal-wealth statement. The wealth estimate uses the publisher's 11 September 2026 market-close valuation basis.",
+        "category": "public_record",
+        "evidence_status": "documented",
+        "sources": [
+          {
+            "title": "Forbes India — India's 100 Richest 2026",
+            "publisher": "Forbes India",
+            "url": "https://www.forbesindia.com/lists/rich-list-2026",
+            "published_date": "2026-09-30",
+            "accessed_date": "2026-12-30"
+          }
+        ]
+      }
+    ],
+    "media_mentions": [
+      {
+        "mention_id": "forbes-india-rich-list-2026",
+        "publisher": "Forbes India",
+        "title": "India's 100 Richest 2026",
+        "url": "https://www.forbesindia.com/lists/rich-list-2026",
+        "published_date": "2026-09-30",
+        "mention_type": "ranking",
+        "evidence_status": "verified",
+        "reviewed_at": "2026-12-30",
+        "summary": "Forbes India's 2026 rich list includes Mahima Datla at source rank #100. The published wealth figure is a third-party estimate, not a verified personal financial statement."
+      }
+    ]
   }
 ]

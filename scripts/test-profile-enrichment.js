@@ -55,6 +55,35 @@ assert.equal(api[0].image, null, "The source API array must not be mutated.");
 assert.equal(mergeMissingProfileFieldsFromLocal(api, null), api);
 assert.equal(mergeMissingProfileFieldsFromLocal(null, local), local);
 
+const arrayApi = [{
+  slug: "array-person",
+  profile_type: "person",
+  education: [{ qualification: "B.Com", institution: "City College", year: "1990", source_url: "https://example.com/degree-1" }],
+  family_members: [{ name: "Public Adult Relative", relationship: "spouse", source_url: "https://example.com/family-1" }],
+  achievements: [{ title: "Founded Example Co.", date: "1995", source_url: "https://example.com/event-1" }]
+}];
+const arrayLocal = [{
+  slug: "array-person",
+  profile_type: "person",
+  education: [
+    { qualification: "B.Com", institution: "City College", year: "1990", source_url: "https://example.com/degree-1" },
+    { qualification: "MBA", institution: "Business School", year: "1993", source_url: "https://example.com/degree-2" }
+  ],
+  family_members: [
+    { name: "Public Adult Relative", relationship: "spouse", source_url: "https://example.com/family-1" },
+    { name: "Public Adult Child", relationship: "adult child", source_url: "https://example.com/family-2" }
+  ],
+  achievements: [
+    { title: "Founded Example Co.", date: "1995", source_url: "https://example.com/event-1" },
+    { title: "Opened Example plant", date: "2001", source_url: "https://example.com/event-2" }
+  ]
+}];
+const mergedArrays = mergeMissingProfileFieldsFromLocal(arrayApi, arrayLocal)[0];
+assert.equal(mergedArrays.education.length, 2, "New source-reviewed education rows should be added without duplicating API records.");
+assert.equal(mergedArrays.family_members.length, 2, "New public adult-family rows should be added without duplication.");
+assert.equal(mergedArrays.achievements.length, 2, "New source-linked milestones should be added without duplication.");
+assert.equal(arrayApi[0].education.length, 1, "Merging must not mutate the first-party API data.");
+
 const {
   getPublicBirthPresentation
 } = await import("../assets/profile-enrichment.js");
