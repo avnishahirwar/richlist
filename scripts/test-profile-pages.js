@@ -19,6 +19,9 @@ assert.ok(profileSchema.properties.personal_assets.items.properties.asset_type.e
 assert.ok(profileSchema.properties.public_reference_sources, "Profile schema must define the mandatory five-source reference register.");
 assert.ok(profileLoader.includes("renderPublicReferenceSources"), "Every profile must render its public reference register.");
 assert.ok(profileLoader.includes("profile.global_realtime_snapshot"), "Profiles must render a separately dated Forbes real-time snapshot when available.");
+assert.ok(profileLoader.includes("PERSONAL WEALTH PERFORMANCE"), "Profile wealth panel must explicitly show the individual's personal wealth.");
+assert.ok(profileLoader.includes("not the company's share-price return"), "Person-level daily movement must not be confused with a company share-price return.");
+assert.ok(profileLoader.includes("function isFamilyWealthRecord"), "Family/group estimates must not be rendered as individual personal wealth history.");
 assert.ok(profileLoader.includes("Forbes Real-Time snapshot"), "The real-time snapshot source and time must be visible.");
 assert.ok(profileLoader.includes("getUnconfirmedStatusPersonalAssets"),
   "Historical asset reports with unknown current status must be displayed separately, not mislabeled as current or former.");
@@ -344,3 +347,10 @@ for (const file of ["compare.html", "hi/compare.html"]) {
 }
 console.log("RICHLIST profile-page and directory consistency checks passed.");
 console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
+
+assert.ok(profileLoader.includes("PERSONAL WEALTH PERFORMANCE"), "Profile wealth panel must be explicitly about the individual's personal wealth.");
+assert.ok(profileLoader.includes("not the company's share-price return"), "Person-level daily movement must not be confused with a company share-price return.");
+assert.ok(profileLoader.includes("function isFamilyWealthRecord"), "Family/group estimates must not be charted as an individual's personal wealth history.");
+
+assert.ok(profileLoader.includes("snapshot.daily_change_usd_million"), "Verified Forbes individual wealth movement must appear on the profile.");
+assert.ok(profileLoader.includes("previous trading-day close"), "Daily personal wealth movement must identify its comparison basis.");
