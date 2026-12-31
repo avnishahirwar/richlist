@@ -1,0 +1,23 @@
+.kaggle-history-section{margin:42px clamp(18px,4vw,56px) 56px;padding:clamp(22px,4vw,42px);border:1px solid rgba(217,182,110,.32);background:linear-gradient(145deg,rgba(20,29,42,.92),rgba(10,15,23,.92));min-width:0}
+.kaggle-history-section h2{font:clamp(29px,3.4vw,42px)/1.15 Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.025em;margin:10px 0}
+.kaggle-history-intro{max-width:920px;color:#b6bfca;font-size:13px;line-height:1.8}
+.kaggle-history-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px 0}
+.kaggle-history-stat{min-width:0;padding:14px;border:1px solid rgba(217,182,110,.2);background:rgba(9,13,21,.56)}
+.kaggle-history-stat strong{display:block;color:#f2d89e;font:24px Georgia,serif;font-weight:400;overflow-wrap:anywhere}
+.kaggle-history-stat small{display:block;margin-top:5px;color:#a6adba;font-size:10px;line-height:1.45}
+.kaggle-history-note{margin:18px 0;padding:13px 16px;border-left:2px solid var(--gold);background:rgba(217,182,110,.065);color:#c8cbd1;font-size:12px;line-height:1.8}
+.kaggle-history-sources{display:flex;gap:10px 18px;flex-wrap:wrap;margin:16px 0 22px;font-size:11px;color:#d8c18e}
+.kaggle-history-sources a{text-decoration:underline;text-underline-offset:3px}
+.kaggle-history-tools{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(2,minmax(170px,1fr));gap:10px;margin:22px 0 8px}
+.kaggle-history-tools input,.kaggle-history-tools select{width:100%;min-width:0;min-height:42px;border:1px solid var(--line);background:#111824;color:var(--text);padding:10px 12px;font:inherit;font-size:12px}
+.kaggle-history-count{min-height:22px;color:#a6adba;font-size:11px;margin:7px 0}
+.kaggle-history-table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);background:rgba(8,12,18,.55)}
+.kaggle-history-table{width:100%;min-width:1040px;border-collapse:collapse;font-size:11px;line-height:1.55}
+.kaggle-history-table th,.kaggle-history-table td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.075)}
+.kaggle-history-table th{position:sticky;top:0;background:#172131;color:#f2d89e;font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.kaggle-history-table td:nth-child(2){white-space:nowrap;color:#e6d2a5;font-variant-numeric:tabular-nums}
+.kaggle-history-table tbody tr:hover{background:rgba(217,182,110,.055)}
+.kaggle-history-table tbody tr:last-child td{border-bottom:0}
+.kaggle-history-status{min-height:18px;color:#b7c0cc;font-size:11px}
+@media(max-width:760px){.kaggle-history-meta{grid-template-columns:repeat(2,minmax(0,1fr))}.kaggle-history-tools{grid-template-columns:1fr}.kaggle-history-section{margin-inline:14px;padding:20px 14px}}
+@media(prefers-reduced-motion:reduce){.kaggle-history-table tbody tr{scroll-behavior:auto}}
