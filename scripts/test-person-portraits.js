@@ -318,7 +318,8 @@ assert.ok(profileJs.includes("profile.image.transformation_note"),"Profile pages
 assert.ok(compare.includes("item.image.transformationNote"),"Downloadable comparison reports must disclose portrait transformations.");
 const worldIntelligence=read("assets/world-intelligence.js");
 assert.ok(worldIntelligence.includes("wealth-mover-photo"),"Global Top 100 daily mover names must show portraits or initials.");
-assert.ok(worldIntelligence.includes("getWorldMoverPortraitUrl(row.image)") && worldIntelligence.includes("safeHttps(image.thumbnail_url) ? image.thumbnail_url : image.url"),"Global Top 100 mover portraits must use a validated image URL string from the approved portrait record.");\nassert.ok(!worldIntelligence.includes("portrait.src = safeHttps(row.image.thumbnail_url)"),"A boolean HTTPS validation result must never be assigned to an image source.");
+assert.ok(worldIntelligence.includes("getWorldMoverPortraitUrl(row.image)") && worldIntelligence.includes("safeHttps(image.thumbnail_url) ? image.thumbnail_url : image.url"),"Global Top 100 mover portraits must use a validated image URL string from the approved portrait record.");
+assert.ok(!worldIntelligence.includes("portrait.src = safeHttps(row.image.thumbnail_url)"),"A boolean HTTPS validation result must never be assigned to an image source.");
 const worldCss=read("assets/world-intelligence.css");
 assert.ok(worldCss.includes(".wealth-mover-photo"),"Global Top 100 mover portraits need a styled image/fallback.");
 const homeJs=read("app.js");
