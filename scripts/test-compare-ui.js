@@ -313,7 +313,8 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
   assert.ok(html.includes('type="module" src="/assets/compare.js'), path + " must load the shared comparison module.");
   assert.ok(html.includes('id="personal-net-worth-unit"') && html.includes('id="monthly-salary"') && html.includes('id="monthly-savings"'), path + " must include lakh/crore, salary and savings inputs.");
-  assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include optional return and inflation assumptions.");
+  assert.ok(html.includes('id="annual-return-rate"') && html.includes('id="fd-interest-rate"') && html.includes('id="annual-inflation-rate"'), path + " must include SIP, FD / RD and inflation assumptions.");
+  assert.ok(html.includes('value="12"') && html.includes('value="7"'), path + " must prefill editable illustrative SIP and FD / RD assumptions.");
   assert.ok(html.includes('id="download-report-image"') && html.includes('id="share-report"'), path + " must include image-save and share actions.");
   assert.ok(/class="report-toolbar"[^>]*hidden/.test(html), path + " report actions must be hidden until a report is completed.");
   assert.ok(!html.includes('class="technical-locked"'), path + " must omit the unfinished Premium teaser from the comparison page.");
@@ -332,4 +333,23 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
 assert.ok(ui.includes("copy.incomeRateTitle") && ui.includes("copy.personalSalaryTime") &&
   ui.includes("copy.personalSavingsTime"),
   "Bilingual report labels must cover income rates and personal salary/savings timelines.");
-console.log("RICHLIST comparison directory, earnings-rate and chart tests passed.");
+
+const fdIllustration = advancedProjection({
+  target:100,current:25,monthlySavings:2,annualReturnPercent:7,annualInflationPercent:3
+});
+const sipIllustration = advancedProjection({
+  target:100,current:25,monthlySavings:2,annualReturnPercent:12,annualInflationPercent:3
+});
+assert.ok(fdIllustration && sipIllustration);
+assert.ok(sipIllustration.tenYears.projectedWealth > fdIllustration.tenYears.projectedWealth,
+  "The illustrative SIP rate should produce a distinct projection from the FD / RD-style rate.");
+assert.ok(ui.includes('fdInterestInput') && ui.includes('annualReturnPercent:fdInterestPercent'),
+  "The comparison engine must calculate an independently assumed FD / RD-style scenario.");
+assert.ok(ui.includes('item.finance.fdProjection.tenYears.projectedWealth') &&
+  ui.includes('item.finance.projection.tenYears.projectedWealth') &&
+  ui.includes('copy.fdTargetTime') && ui.includes('copy.sipTargetTime'),
+  "The report must show FD and SIP amounts and separate time-to-target calculations.");
+assert.ok(ui.includes('copy.fdProjectionAssumptions') && ui.includes('copy.sipProjectionAssumptions'),
+  "The report must explain FD/RD approximation and the non-guaranteed, market-linked nature of SIP returns.");
+
+console.log("RICHLIST comparison directory, earnings-rate, FD/SIP and chart tests passed.");

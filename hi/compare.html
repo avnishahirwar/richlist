@@ -18,7 +18,7 @@
 <main class="directory-section ranking-page">
 <div class="ranking-hero">
 <div class="eyebrow">RICHLIST · निःशुल्क तुलना</div>
-<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी संपत्ति लाख या करोड़ में दर्ज करें, मासिक सैलरी और बचत जोड़ें, फिर अधिकतम चार ऐसे प्रोफ़ाइल चुनें जिनके पास स्रोत-आधारित संपत्ति अनुमान या प्रकाशित संदर्भ आँकड़ा हो। रिपोर्ट में उपलब्ध सैलरी/बचत गणना, Compound Growth, महँगाई-समायोजित लक्ष्य और चार्ट देखें। PNG रिपोर्ट इमेज डाउनलोड करें, समर्थित डिवाइस से सीधे शेयर करें या PDF के रूप में सेव करें। रिटर्न/महँगाई खाली छोड़ने पर 0% माना जाएगा। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
+<h1>अपनी संपत्ति की तुलना करें</h1><p>अपनी कुल संपत्ति, मासिक सैलरी और मासिक बचत/निवेश दर्ज करें, फिर अधिकतम चार स्रोत-आधारित अमीर व्यक्तियों से तुलना करें। रिपोर्ट बताएगी कि उनकी संपत्ति के बराबर सकल सैलरी या बचत जमा करने में सेकंड से वर्ष तक कितना समय लगेगा। साथ में 1, 5 और 10 वर्ष के FD / RD-जैसे और SIP अनुमान देखें। ब्याज, रिटर्न और महँगाई की मान्यताएँ बदलें। PNG रिपोर्ट डाउनलोड करें, समर्थित डिवाइस पर शेयर करें या PDF सेव करें। आपकी जानकारी इसी ब्राउज़र में रहती है।</p><p class="profile-meta">यह टूल निःशुल्क है। अकाउंट या सदस्यता की आवश्यकता नहीं है।</p>
 </div>
 <div class="ranking-layout">
 <div class="ranking-main">
@@ -35,11 +35,14 @@
 <label for="monthly-salary">मासिक सैलरी (ऐच्छिक) <span id="monthly-salary-currency">(₹ / माह)</span>
 <input id="monthly-salary" name="monthly_salary" type="number" min="0" step="any" placeholder="उदाहरण: 50000" inputmode="decimal">
 </label>
-<label for="monthly-savings">हर महीने की बचत (ऐच्छिक) <span id="monthly-savings-currency">(₹ / माह)</span>
+<label for="monthly-savings">हर महीने की बचत / निवेश (ऐच्छिक) <span id="monthly-savings-currency">(₹ / माह)</span>
 <input id="monthly-savings" name="monthly_savings" type="number" min="0" step="any" placeholder="उदाहरण: 10000" inputmode="decimal">
 </label>
-<label for="annual-return-rate">मान्य सालाना निवेश रिटर्न (ऐच्छिक, %)
-<input id="annual-return-rate" name="annual_return_rate" type="number" min="-99.9" max="100" step="0.1" placeholder="खाली छोड़ें = 0%" inputmode="decimal">
+<label for="annual-return-rate">उदाहरण के लिए सालाना SIP रिटर्न (%)
+<input id="annual-return-rate" name="annual_return_rate" type="number" min="-99.9" max="100" step="0.1" value="12" placeholder="12" inputmode="decimal">
+</label>
+<label for="fd-interest-rate">उदाहरण के लिए सालाना FD / RD ब्याज (%)
+<input id="fd-interest-rate" name="fd_interest_rate" type="number" min="0" max="20" step="0.1" value="7" placeholder="7" inputmode="decimal">
 </label>
 <label for="annual-inflation-rate">मान्य सालाना महँगाई दर (ऐच्छिक, %)
 <input id="annual-inflation-rate" name="annual_inflation_rate" type="number" min="0" max="50" step="0.1" placeholder="खाली छोड़ें = 0%" inputmode="decimal">
@@ -71,5 +74,5 @@
 </div>
 </main>
 <footer class="site-footer"><a href="../">RICHLIST home</a><div class="footer-links"><a href="../methodology.html">Methodology</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
-<script type="module" src="/assets/compare.js?v=898e23d96256fc48"></script>
+<script type="module" src="/assets/compare.js?v=fd-sip-20261231"></script>
 </body></html>

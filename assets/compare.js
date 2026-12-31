@@ -22,6 +22,7 @@ import {
   const savingsInput = $("monthly-savings");
   const annualReturnInput = $("annual-return-rate");
   const annualInflationInput = $("annual-inflation-rate");
+  const fdInterestInput = $("fd-interest-rate");
   const salaryCurrencyLabel = $("monthly-salary-currency");
   const savingsCurrencyLabel = $("monthly-savings-currency");
   const scopeInput = $("comparison-scope");
@@ -70,7 +71,7 @@ import {
     imageTooLong:"रिपोर्ट बहुत लंबी है। इमेज बनाने के लिए कम प्रोफ़ाइल चुनें।",
     noComparableProfiles:"चुनी गई प्रोफ़ाइलों में कोई स्रोत-आधारित संपत्ति अनुमान नहीं मिला। कृपया अन्य प्रोफ़ाइल चुनें।",
     omittedProfiles:count=>count+" अधूरी प्रोफ़ाइलों को रिपोर्ट से हटाया गया क्योंकि उनका तुलनीय प्रकाशित संपत्ति डेटा उपलब्ध नहीं था।",
-    shareText:"RICHLIST पर मेरी संपत्ति तुलना रिपोर्ट देखें।",
+    shareText:"RICHLIST पर मेरी net worth, कमाई का समय और FD बनाम SIP अनुमान देखें।",
     print:"PDF के रूप में प्रिंट / सेव करें",
     search:"नाम, कंपनी या उद्योग खोजें",
     selected:"तुलना के लिए प्रोफ़ाइल चुनें",
@@ -125,7 +126,7 @@ import {
     minutes:"मिनट",
     hours:"घंटे",
     days:"दिन",
-    weeks:"वीक",
+    weeks:"सप्ताह",
     months:"माह",
     years:"वर्ष",
     perSecond:"प्रति सेकंड",
@@ -156,11 +157,20 @@ import {
     currentShare:"आपकी मौजूदा संपत्ति",
     gapShare:"लक्ष्य तक बाकी",
     assumptions:"समय केवल सीधी salary/savings जमा करने का गणित है। इसमें tax, खर्च, महँगाई, ब्याज, निवेश रिटर्न या संपत्ति के मूल्य में बदलाव शामिल नहीं हैं। Gross salary को बचत नहीं माना गया है। कमाई की प्रति-समय-दर 365.2425 दिन प्रति वर्ष और 12 औसत कैलेंडर महीनों पर आधारित सकल सैलरी का सीधा विभाजन है।",
-    annualReturn:"मान्य सालाना रिटर्न",
+    annualReturn:"मान्य सालाना SIP रिटर्न",
+    fdInterest:"उदाहरण FD / RD सालाना ब्याज दर",
+    fdProjectedOneYear:"FD / RD-जैसा अनुमानित मूल्य · 1 वर्ष",
+    fdProjectedFiveYears:"FD / RD-जैसा अनुमानित मूल्य · 5 वर्ष",
+    fdProjectedTenYears:"10 वर्ष बाद FD / RD-जैसा अनुमानित मूल्य",
+    sipProjectedOneYear:"SIP का अनुमानित मूल्य · 1 वर्ष",
+    sipProjectedFiveYears:"SIP का अनुमानित मूल्य · 5 वर्ष",
+    sipProjectedTenYears:"10 वर्ष बाद SIP का अनुमानित मूल्य",
+    fdTargetTime:"FD / RD-जैसे अनुमान के अनुसार लक्ष्य तक समय",
+    sipTargetTime:"SIP अनुमान के अनुसार लक्ष्य तक समय",
     annualInflation:"मान्य सालाना महँगाई दर",
     advancedProjection:"Compound Growth और महँगाई के आधार पर प्रोजेक्शन",
-    projectionChart:"10 वर्ष बाद अनुमानित संपत्ति बनाम महँगाई से बढ़ा लक्ष्य",
-    projectionChartNote:"हरा बार आपकी मान्यताओं के आधार पर अनुमानित संपत्ति है; सुनहरा बार लक्ष्य का महँगाई-समायोजित भविष्य मूल्य है।",
+    projectionChart:"10 वर्ष का FD बनाम SIP अनुमान",
+    projectionChartNote:"हरे बार FD / RD-जैसे और SIP अनुमानित मूल्य दिखाते हैं; सुनहरा बार महँगाई-समायोजित लक्ष्य दिखाता है।",
     ourProjection:"आपकी अनुमानित संपत्ति",
     targetAfterInflation:"महँगाई के बाद लक्ष्य",
     projectedNetWorth:"अनुमानित संपत्ति",
@@ -170,8 +180,10 @@ import {
     compoundSaveFiveYears:"Compound गणना से 5 वर्ष की मासिक बचत",
     compoundSaveTenYears:"Compound गणना से 10 वर्ष की मासिक बचत",
     notReached:"100 वर्ष में लक्ष्य तक नहीं पहुँचा",
-    projectionAssumptions:"Compound प्रोजेक्शन में पूरी मौजूदा संपत्ति पर समान सालाना रिटर्न, मासिक बचत महीने के अंत में निवेश और लक्ष्य पर समान सालाना महँगाई मानी गई है। टैक्स, शुल्क, निकासी, आय/बचत में बढ़ोतरी और रिटर्न के उतार-चढ़ाव शामिल नहीं हैं। ये केवल मान्यताओं पर आधारित उदाहरण हैं, गारंटी या निवेश सलाह नहीं।",
-    rateValidation:"रिटर्न -99.9% से 100% और महँगाई 0% से 50% के बीच दर्ज करें।",
+    projectionAssumptions:"Compound प्रोजेक्शन में पूरी मौजूदा संपत्ति पर समान सालाना SIP रिटर्न, मासिक निवेश महीने के अंत में और लक्ष्य पर समान सालाना महँगाई मानी गई है। टैक्स, शुल्क, निकासी, आय/बचत में बढ़ोतरी और रिटर्न के उतार-चढ़ाव शामिल नहीं हैं।",
+    fdProjectionAssumptions:"FD / RD-जैसे उदाहरण में पूरी शुरुआती संपत्ति को एकमुश्त निवेश और हर महीने की बचत को महीने के अंत में recurring deposit माना गया है। वास्तविक FD/RD दर, अवधि, compounding, टैक्स, TDS और बैंक की शर्तें अलग हो सकती हैं; यह बैंक ऑफर नहीं है।",
+    sipProjectionAssumptions:"SIP उदाहरण में शुरुआती संपत्ति को शुरुआती निवेश और मासिक बचत को महीने के अंत में SIP माना गया है। दर्ज रिटर्न केवल editable अनुमान है; mutual fund returns market-linked हैं और guaranteed नहीं हैं।",
+    rateValidation:"FD / RD ब्याज 0%–20%, SIP रिटर्न -99.9%–100% और महँगाई 0%–50% के बीच दर्ज करें।",
     currencyReset:"मुद्रा बदली गई है। कृपया उसी नई मुद्रा में मासिक सैलरी और बचत दोबारा दर्ज करें।",
     unitLakh:"लाख",
     unitCrore:"करोड़",
@@ -208,7 +220,7 @@ import {
     imageTooLong:"The report is too long to render as one image. Select fewer profiles and try again.",
     noComparableProfiles:"The selected profiles have no source-backed wealth estimate to compare. Please choose other profiles.",
     omittedProfiles:count=>count+" incomplete profile(s) were omitted because no comparable published wealth data was available.",
-    shareText:"View my wealth comparison report on RICHLIST.",
+    shareText:"View my net-worth comparison, earnings timeline and FD vs SIP scenarios on RICHLIST.",
     print:"Print / Save as PDF",
     search:"Search a name, company or industry",
     selected:"Select profiles to compare",
@@ -294,11 +306,20 @@ import {
     currentShare:"Your current net worth",
     gapShare:"Remaining to target",
     assumptions:"Timelines are straight-line salary/savings arithmetic only. They exclude tax, living costs, inflation, interest, investment returns and changes in wealth estimates. Gross salary is not treated as savings. Earnings per time unit divide gross monthly salary evenly across 12 average calendar months and 365.2425 days per year.",
-    annualReturn:"Assumed annual return",
+    annualReturn:"Assumed annual SIP return",
+    fdInterest:"Illustrative annual FD / RD interest",
+    fdProjectedOneYear:"FD / RD-style estimated value · 1 year",
+    fdProjectedFiveYears:"FD / RD-style estimated value · 5 years",
+    fdProjectedTenYears:"10-year FD / RD-style estimated value",
+    sipProjectedOneYear:"SIP projected value · 1 year",
+    sipProjectedFiveYears:"SIP projected value · 5 years",
+    sipProjectedTenYears:"10-year SIP projected value",
+    fdTargetTime:"Time to target under FD / RD-style assumptions",
+    sipTargetTime:"Time to target under SIP assumptions",
     annualInflation:"Assumed annual inflation",
     advancedProjection:"Compound-growth and inflation-adjusted projection",
-    projectionChart:"10-year projected wealth vs inflation-adjusted target",
-    projectionChartNote:"Green bars show projected wealth using your assumptions; gold bars show each published target increased by assumed inflation.",
+    projectionChart:"10-year FD vs SIP projection",
+    projectionChartNote:"Green bars show the FD / RD-style and SIP estimates; gold bars show the inflation-adjusted published target.",
     ourProjection:"Your projected wealth",
     targetAfterInflation:"Target after inflation",
     projectedNetWorth:"Projected net worth",
@@ -308,8 +329,10 @@ import {
     compoundSaveFiveYears:"Monthly savings needed in 5 years (compound)",
     compoundSaveTenYears:"Monthly savings needed in 10 years (compound)",
     notReached:"Target not reached within 100 years",
-    projectionAssumptions:"Compound projections assume the entire current net worth earns the same annual return, monthly savings are invested at each month-end, and the target grows at the assumed annual inflation rate. Taxes, fees, withdrawals, rising income/savings and return volatility are excluded. These are assumption-based illustrations, not guarantees or investment advice.",
-    rateValidation:"Enter annual return from -99.9% to 100% and inflation from 0% to 50%.",
+    projectionAssumptions:"The compound projection assumes the entire starting net worth is invested, monthly savings are invested at each month-end, and the target grows at the assumed annual inflation rate. Taxes, fees, withdrawals, rising income/savings and return volatility are excluded.",
+    fdProjectionAssumptions:"The FD / RD-style illustration treats the starting net worth as a lump-sum deposit and each monthly saving as a recurring-deposit-like contribution at month-end. Actual FD/RD rates, tenure, compounding, tax, TDS and bank terms vary; this is not a bank offer.",
+    sipProjectionAssumptions:"The SIP illustration treats starting net worth as an initial investment and monthly savings as month-end SIP contributions. The entered rate is an editable illustration only; mutual-fund returns are market-linked and not guaranteed.",
+    rateValidation:"Enter FD / RD interest from 0% to 20%, SIP return from -99.9% to 100%, and inflation from 0% to 50%.",
     currencyReset:"Currency changed. Please re-enter monthly salary and savings in the newly selected currency.",
     unitLakh:"lakh",
     unitCrore:"crore",
@@ -801,7 +824,7 @@ import {
     return panel;
   }
 
-  function createInputTable(ownWorth,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent) {
+  function createInputTable(ownWorth,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent,fdInterestPercent) {
     const wrapper=document.createElement("div");wrapper.className="finance-table-wrap";
     const table=document.createElement("table");table.className="finance-table finance-input-table";
     const thead=document.createElement("thead"),header=document.createElement("tr");
@@ -813,6 +836,7 @@ import {
       [copy.savings,savingsAmount===null?null:formatMonthlyFlow(savingsAmount,currency)],
       [copy.savingsRate,savingsRate===null?null:localeNumber(savingsRate,1)+"%"],
       [copy.annualReturn,localeNumber(annualReturnPercent,1)+"%"],
+      [copy.fdInterest,localeNumber(fdInterestPercent,1)+"%"],
       [copy.annualInflation,localeNumber(annualInflationPercent,1)+"%"]
     ].filter(([,value])=>value!==null&&value!==undefined&&String(value).trim()!=="").forEach(([label,value])=>{
       const row=document.createElement("tr"),heading=document.createElement("th"),cell=document.createElement("td");
@@ -839,7 +863,7 @@ import {
     table.append(thead,tbody);wrapper.append(table);return wrapper;
   }
 
-  function createFinanceTable(comparisons,ownWorth,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent,savingsRate,personalSalaryTime,personalSavingsTime) {
+  function createFinanceTable(comparisons,ownWorth,currency,salaryAmount,savingsAmount,annualReturnPercent,annualInflationPercent,savingsRate,personalSalaryTime,personalSavingsTime,fdInterestPercent) {
     const wrapper=document.createElement("div");wrapper.className="finance-table-wrap";
     const table=document.createElement("table");table.className="finance-table";table.setAttribute("aria-label",copy.table);
     const headers=[copy.particular,...comparisons.map(item=>item.name)];
@@ -863,6 +887,7 @@ import {
       {label:copy.personalSalaryTime,values:comparisons.map(()=>personalSalaryTime)},
       {label:copy.personalSavingsTime,values:comparisons.map(()=>personalSavingsTime)},
       {label:copy.annualReturn,values:comparisons.map(()=>localeNumber(annualReturnPercent,1)+"%")},
+      {label:copy.fdInterest,values:comparisons.map(()=>localeNumber(fdInterestPercent,1)+"%")},
       {label:copy.annualInflation,values:comparisons.map(()=>localeNumber(annualInflationPercent,1)+"%")},
       {label:copy.earnFull,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsFromZero!==null?formatDuration(item.finance.grossMonthsFromZero):null)},
       {label:copy.earnGap,values:comparisons.map(item=>item.finance&&item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):null)},
@@ -870,16 +895,20 @@ import {
       {label:copy.saveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.oneYear,currency),currency):null)},
       {label:copy.saveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.fiveYears,currency),currency):null)},
       {label:copy.saveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.requiredMonthlySavings.tenYears,currency),currency):null)},
-      {label:copy.projectedNetWorth+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,currency):null)},
-      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,currency):null)},
+      {label:copy.fdProjectedOneYear,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.fdProjection.oneYear.projectedWealth,item.valueCurrency):null)},
+      {label:copy.sipProjectedOneYear,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.projectedWealth,item.valueCurrency):null)},
+      {label:copy.inflationAdjustedTarget+" · 1 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.oneYear.inflationAdjustedTarget,item.valueCurrency):null)},
       {label:copy.compoundSaveOneYear,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.oneYear.requiredMonthlySavings,currency),currency):null)},
-      {label:copy.projectedNetWorth+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,currency):null)},
-      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,currency):null)},
+      {label:copy.fdProjectedFiveYears,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.fdProjection.fiveYears.projectedWealth,item.valueCurrency):null)},
+      {label:copy.sipProjectedFiveYears,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.projectedWealth,item.valueCurrency):null)},
+      {label:copy.inflationAdjustedTarget+" · 5 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.fiveYears.inflationAdjustedTarget,item.valueCurrency):null)},
       {label:copy.compoundSaveFiveYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.fiveYears.requiredMonthlySavings,currency),currency):null)},
-      {label:copy.projectedNetWorth+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,currency):null)},
-      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,currency):null)},
+      {label:copy.fdProjectedTenYears,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.fdProjection.tenYears.projectedWealth,item.valueCurrency):null)},
+      {label:copy.sipProjectedTenYears,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.projectedWealth,item.valueCurrency):null)},
+      {label:copy.inflationAdjustedTarget+" · 10 "+copy.years,values:comparisons.map(item=>item.finance?formatNetWorth(item.finance.projection.tenYears.inflationAdjustedTarget,item.valueCurrency):null)},
       {label:copy.compoundSaveTenYears,values:comparisons.map(item=>item.finance?formatMonthlyFlow(baseToMonthlyFlow(item.finance.projection.tenYears.requiredMonthlySavings,currency),currency):null)},
-      {label:copy.projectedTimeToTarget,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):null)}
+      {label:copy.fdTargetTime,values:comparisons.map(item=>item.finance?(item.finance.fdProjection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.fdProjection.monthsToTarget)):null)},
+      {label:copy.sipTargetTime,values:comparisons.map(item=>item.finance?(item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)):null)}
     ].map(entry=>({...entry,values:entry.values.map(value=>value===null||value===undefined||value===""?null:String(value))}))
      .filter(entry=>entry.values.some(value=>value!==null&&value.trim()!==""));
     const tbody=document.createElement("tbody");
@@ -892,7 +921,7 @@ import {
     if(!tbody.children.length)return null;
     table.append(thead,tbody);wrapper.append(table);
     const note=document.createElement("p");note.className="finance-table-note";
-    note.textContent=copy.assumptions+" "+copy.projectionAssumptions;
+    note.textContent=copy.assumptions+" "+copy.projectionAssumptions+" "+copy.fdProjectionAssumptions+" "+copy.sipProjectionAssumptions;
     const container=document.createElement("div");container.append(wrapper,note);return container;
   }
 
@@ -901,9 +930,11 @@ import {
     if(!eligible.length)return null;
     const rows=[];
     eligible.forEach(item=>{
-      const projection=item.finance.projection.tenYears;
-      rows.push({label:item.name+" · "+copy.ourProjection,value:projection.projectedWealth,formatted:formatNetWorth(projection.projectedWealth,item.valueCurrency),kind:"you"});
-      rows.push({label:item.name+" · "+copy.targetAfterInflation,value:projection.inflationAdjustedTarget,formatted:formatNetWorth(projection.inflationAdjustedTarget,item.valueCurrency),kind:"profile"});
+      const fdProjection=item.finance.fdProjection.tenYears;
+      const sipProjection=item.finance.projection.tenYears;
+      rows.push({label:item.name+" · "+copy.fdProjectedTenYears,value:fdProjection.projectedWealth,formatted:formatNetWorth(fdProjection.projectedWealth,item.valueCurrency),kind:"you"});
+      rows.push({label:item.name+" · "+copy.sipProjectedTenYears,value:sipProjection.projectedWealth,formatted:formatNetWorth(sipProjection.projectedWealth,item.valueCurrency),kind:"you"});
+      rows.push({label:item.name+" · "+copy.targetAfterInflation,value:sipProjection.inflationAdjustedTarget,formatted:formatNetWorth(sipProjection.inflationAdjustedTarget,item.valueCurrency),kind:"profile"});
     });
     return createChartPanel(copy.projectionChart,copy.projectionChartNote,rows.sort((a,b)=>b.value-a.value),copy.projectionChart);
   }
@@ -935,10 +966,12 @@ import {
     const salaryRaw = salaryInput.value.trim();
     const savingsRaw = savingsInput.value.trim();
     const annualReturnRaw = annualReturnInput.value.trim();
+    const fdInterestRaw = fdInterestInput.value.trim();
     const annualInflationRaw = annualInflationInput.value.trim();
     const salaryAmount = salaryRaw === "" ? null : numberValue(salaryRaw);
     const savingsAmount = savingsRaw === "" ? null : numberValue(savingsRaw);
-    const annualReturnPercent = annualReturnRaw === "" ? 0 : Number(annualReturnRaw);
+    const annualReturnPercent = annualReturnRaw === "" ? 12 : Number(annualReturnRaw);
+    const fdInterestPercent = fdInterestRaw === "" ? 7 : Number(fdInterestRaw);
     const annualInflationPercent = annualInflationRaw === "" ? 0 : Number(annualInflationRaw);
     const currency = currencyInput.value;
     const personal = userNetWorthToBase(personalAmount,currency,unitInput.value);
@@ -959,6 +992,7 @@ import {
     }
     if (
       !Number.isFinite(annualReturnPercent) || annualReturnPercent <= -100 || annualReturnPercent > 100 ||
+      !Number.isFinite(fdInterestPercent) || fdInterestPercent < 0 || fdInterestPercent > 20 ||
       !Number.isFinite(annualInflationPercent) || annualInflationPercent < 0 || annualInflationPercent > 50
     ) {
       status.textContent = copy.rateValidation;
@@ -1011,7 +1045,16 @@ import {
             annualInflationPercent
           })
         : null;
-      const finance = timeline && projection ? { ...timeline, projection } : null;
+      const fdProjection = worth && worth.currency === currency
+        ? advancedProjection({
+            target:worth.value,
+            current:personal,
+            monthlySavings,
+            annualReturnPercent:fdInterestPercent,
+            annualInflationPercent
+          })
+        : null;
+      const finance = timeline && projection && fdProjection ? { ...timeline, projection, fdProjection } : null;
       const gapText = metrics.difference === null
         ? null
         : (metrics.difference >= 0 ? "+" : "−") + formatNetWorth(Math.abs(metrics.difference),currency);
@@ -1096,13 +1139,14 @@ import {
     const financeTable = createFinanceTable(
       comparisons,personal,currency,salaryAmount,savingsAmount,
       annualReturnPercent,annualInflationPercent,savingsRate,
-      personalSalaryTime,personalSavingsTime
+      personalSalaryTime,personalSavingsTime,fdInterestPercent
     );
-    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent);
+    const inputTable = createInputTable(personal,currency,salaryAmount,savingsAmount,savingsRate,annualReturnPercent,annualInflationPercent,fdInterestPercent);
     latestReport = {
       created: new Date().toLocaleString(locale === "hi" ? "hi-IN" : "en-IN"),
       ownFormatted: formatNetWorth(personal,currency),
       annualReturnPercent,
+      fdInterestPercent,
       annualInflationPercent,
       comparisons,
       omittedProfiles
@@ -1204,7 +1248,10 @@ import {
           [copy.grossGapTime,item.finance.grossMonthsForGap!==null?formatDuration(item.finance.grossMonthsForGap):null],
           [copy.savingsTime,item.finance.savingsMonthsForGap!==null?formatDuration(item.finance.savingsMonthsForGap):null],
           [copy.savingsRate,item.finance.savingsRatePercent!==null?localeNumber(item.finance.savingsRatePercent,1)+"%":null],
-          [copy.projectedTimeToTarget,item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)]
+          [copy.fdTargetTime,item.finance.fdProjection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.fdProjection.monthsToTarget)],
+          [copy.sipTargetTime,item.finance.projection.monthsToTarget===null?copy.notReached:formatDuration(item.finance.projection.monthsToTarget)],
+          [copy.fdProjectedTenYears,formatNetWorth(item.finance.fdProjection.tenYears.projectedWealth,item.valueCurrency)],
+          [copy.sipProjectedTenYears,formatNetWorth(item.finance.projection.tenYears.projectedWealth,item.valueCurrency)]
         ].filter(([,value])=>value!==null&&value!==undefined&&value!=="");
         if(availableMetrics.length){
           financeSummary=document.createElement("div");financeSummary.className="compare-result-finance";
@@ -1282,7 +1329,7 @@ import {
 
     const notice = document.createElement("p");
     notice.className = "report-disclaimer";
-    notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.disclaimer;
+    notice.textContent = copy.private + " " + copy.assumptions + " " + copy.projectionAssumptions + " " + copy.fdProjectionAssumptions + " " + copy.sipProjectionAssumptions + " " + copy.disclaimer;
     output.append(notice);
     output.classList.remove("hidden");
     if(reportToolbar)reportToolbar.hidden=false;
@@ -1361,7 +1408,7 @@ import {
     control.addEventListener(control.tagName === "INPUT" ? "input" : "change", refreshOptions);
   });
   profilesInput.addEventListener("change", resetReport);
-  [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,annualInflationInput].forEach(control=>{
+  [amountInput,unitInput,salaryInput,savingsInput,annualReturnInput,fdInterestInput,annualInflationInput].forEach(control=>{
     control.addEventListener(control.tagName==="INPUT"?"input":"change",resetReport);
   });
   form.addEventListener("submit", buildReport);
