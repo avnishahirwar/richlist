@@ -1,0 +1,934 @@
+{
+  "dataset_name": "100 Richest People In World",
+  "original_source_url": "https://www.kaggle.com/datasets/tarundalal/100-richest-people-in-world",
+  "original_publisher": "Tarun Dalal (Kaggle)",
+  "mirror_source_url": "https://huggingface.co/datasets/nateraw/100-richest-people-in-world",
+  "mirror_license": "CC0-1.0 (shown on the Hugging Face mirror; original Kaggle page remains the primary source)",
+  "fields": [
+    "Name",
+    "NetWorth",
+    "Age",
+    "Country/Territory",
+    "Source",
+    "Industry"
+  ],
+  "row_count": 101,
+  "country_count": 19,
+  "industry_count": 16,
+  "india_entry_count": 7,
+  "snapshot_note": "The Kaggle dataset card does not state a valuation date or collection method. Its displayed figures and ordering match the 2022 Forbes World's Billionaires dataset as corroborated by the 11 June 2022 ListFist page. Treat the values as historical 2022-era figures, not current estimates.",
+  "corroborating_source_url": "https://listfist.com/list-of-the-richest-people-in-the-world",
+  "corroborating_source_published_date": "2022-06-11",
+  "currency": "USD",
+  "records": [
+    {
+      "order": 1,
+      "name": "Elon Musk",
+      "net_worth_usd": 219000000000,
+      "age": 50,
+      "country_territory": "United States",
+      "source_of_wealth": "Tesla, SpaceX",
+      "industry": "Automotive"
+    },
+    {
+      "order": 2,
+      "name": "Jeff Bezos",
+      "net_worth_usd": 171000000000,
+      "age": 58,
+      "country_territory": "United States",
+      "source_of_wealth": "Amazon",
+      "industry": "Technology"
+    },
+    {
+      "order": 3,
+      "name": "Bernard Arnault & family",
+      "net_worth_usd": 158000000000,
+      "age": 73,
+      "country_territory": "France",
+      "source_of_wealth": "LVMH",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 4,
+      "name": "Bill Gates",
+      "net_worth_usd": 129000000000,
+      "age": 66,
+      "country_territory": "United States",
+      "source_of_wealth": "Microsoft",
+      "industry": "Technology"
+    },
+    {
+      "order": 5,
+      "name": "Warren Buffett",
+      "net_worth_usd": 118000000000,
+      "age": 91,
+      "country_territory": "United States",
+      "source_of_wealth": "Berkshire Hathaway",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 6,
+      "name": "Larry Page",
+      "net_worth_usd": 111000000000,
+      "age": 49,
+      "country_territory": "United States",
+      "source_of_wealth": "Google",
+      "industry": "Technology"
+    },
+    {
+      "order": 7,
+      "name": "Sergey Brin",
+      "net_worth_usd": 107000000000,
+      "age": 48,
+      "country_territory": "United States",
+      "source_of_wealth": "Google",
+      "industry": "Technology"
+    },
+    {
+      "order": 8,
+      "name": "Larry Ellison",
+      "net_worth_usd": 106000000000,
+      "age": 77,
+      "country_territory": "United States",
+      "source_of_wealth": "software",
+      "industry": "Technology"
+    },
+    {
+      "order": 9,
+      "name": "Steve Ballmer",
+      "net_worth_usd": 91400000000,
+      "age": 66,
+      "country_territory": "United States",
+      "source_of_wealth": "Microsoft",
+      "industry": "Technology"
+    },
+    {
+      "order": 10,
+      "name": "Mukesh Ambani",
+      "net_worth_usd": 90700000000,
+      "age": 64,
+      "country_territory": "India",
+      "source_of_wealth": "diversified",
+      "industry": "Diversified"
+    },
+    {
+      "order": 11,
+      "name": "Gautam Adani & family",
+      "net_worth_usd": 90000000000,
+      "age": 59,
+      "country_territory": "India",
+      "source_of_wealth": "infrastructure, commodities",
+      "industry": "Diversified"
+    },
+    {
+      "order": 12,
+      "name": "Michael Bloomberg",
+      "net_worth_usd": 82000000000,
+      "age": 80,
+      "country_territory": "United States",
+      "source_of_wealth": "Bloomberg LP",
+      "industry": "Media & Entertainment"
+    },
+    {
+      "order": 13,
+      "name": "Carlos Slim Helu & family",
+      "net_worth_usd": 81200000000,
+      "age": 82,
+      "country_territory": "Mexico",
+      "source_of_wealth": "telecom",
+      "industry": "Telecom"
+    },
+    {
+      "order": 14,
+      "name": "Francoise Bettencourt Meyers & family",
+      "net_worth_usd": 74800000000,
+      "age": 68,
+      "country_territory": "France",
+      "source_of_wealth": "L'Oréal",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 15,
+      "name": "Mark Zuckerberg",
+      "net_worth_usd": 67300000000,
+      "age": 37,
+      "country_territory": "United States",
+      "source_of_wealth": "Facebook",
+      "industry": "Technology"
+    },
+    {
+      "order": 16,
+      "name": "Jim Walton",
+      "net_worth_usd": 66200000000,
+      "age": 73,
+      "country_territory": "United States",
+      "source_of_wealth": "Walmart",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 17,
+      "name": "Zhong Shanshan",
+      "net_worth_usd": 65700000000,
+      "age": 67,
+      "country_territory": "China",
+      "source_of_wealth": "beverages, pharmaceuticals",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 18,
+      "name": "Alice Walton",
+      "net_worth_usd": 65300000000,
+      "age": 72,
+      "country_territory": "United States",
+      "source_of_wealth": "Walmart",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 19,
+      "name": "Rob Walton",
+      "net_worth_usd": 65000000000,
+      "age": 77,
+      "country_territory": "United States",
+      "source_of_wealth": "Walmart",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 20,
+      "name": "Changpeng Zhao",
+      "net_worth_usd": 65000000000,
+      "age": 44,
+      "country_territory": "Canada",
+      "source_of_wealth": "cryptocurrency exchange",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 21,
+      "name": "Charles Koch",
+      "net_worth_usd": 60000000000,
+      "age": 86,
+      "country_territory": "United States",
+      "source_of_wealth": "Koch Industries",
+      "industry": "Diversified"
+    },
+    {
+      "order": 22,
+      "name": "Julia Koch & family",
+      "net_worth_usd": 60000000000,
+      "age": 59,
+      "country_territory": "United States",
+      "source_of_wealth": "Koch Industries",
+      "industry": "Diversified"
+    },
+    {
+      "order": 23,
+      "name": "Amancio Ortega",
+      "net_worth_usd": 59600000000,
+      "age": 86,
+      "country_territory": "Spain",
+      "source_of_wealth": "Zara",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 24,
+      "name": "Michael Dell",
+      "net_worth_usd": 55100000000,
+      "age": 57,
+      "country_territory": "United States",
+      "source_of_wealth": "Dell computers",
+      "industry": "Technology"
+    },
+    {
+      "order": 25,
+      "name": "Zhang Yiming",
+      "net_worth_usd": 50000000000,
+      "age": 38,
+      "country_territory": "China",
+      "source_of_wealth": "TikTok",
+      "industry": "Media & Entertainment"
+    },
+    {
+      "order": 26,
+      "name": "David Thomson & family",
+      "net_worth_usd": 49200000000,
+      "age": 64,
+      "country_territory": "Canada",
+      "source_of_wealth": "media",
+      "industry": "Media & Entertainment"
+    },
+    {
+      "order": 27,
+      "name": "Phil Knight & family",
+      "net_worth_usd": 47300000000,
+      "age": 84,
+      "country_territory": "United States",
+      "source_of_wealth": "Nike",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 28,
+      "name": "Dieter Schwarz",
+      "net_worth_usd": 47100000000,
+      "age": 82,
+      "country_territory": "Germany",
+      "source_of_wealth": "retail",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 29,
+      "name": "Robin Zeng",
+      "net_worth_usd": 44800000000,
+      "age": 53,
+      "country_territory": "Hong Kong",
+      "source_of_wealth": "batteries",
+      "industry": "Automotive"
+    },
+    {
+      "order": 30,
+      "name": "MacKenzie Scott",
+      "net_worth_usd": 43600000000,
+      "age": 51,
+      "country_territory": "United States",
+      "source_of_wealth": "Amazon",
+      "industry": "Technology"
+    },
+    {
+      "order": 31,
+      "name": "Rodolphe Saadé & family",
+      "net_worth_usd": 41400000000,
+      "age": 52,
+      "country_territory": "France",
+      "source_of_wealth": "shipping",
+      "industry": "Logistics"
+    },
+    {
+      "order": 32,
+      "name": "François Pinault & family",
+      "net_worth_usd": 40400000000,
+      "age": 85,
+      "country_territory": "France",
+      "source_of_wealth": "luxury goods",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 33,
+      "name": "Klaus-Michael Kuehne",
+      "net_worth_usd": 37300000000,
+      "age": 84,
+      "country_territory": "Germany",
+      "source_of_wealth": "shipping",
+      "industry": "Logistics"
+    },
+    {
+      "order": 34,
+      "name": "Ma Huateng",
+      "net_worth_usd": 37200000000,
+      "age": 50,
+      "country_territory": "China",
+      "source_of_wealth": "internet media",
+      "industry": "Technology"
+    },
+    {
+      "order": 35,
+      "name": "Beate Heister & Karl Albrecht Jr. & family",
+      "net_worth_usd": 36800000000,
+      "age": 50,
+      "country_territory": "Germany",
+      "source_of_wealth": "supermarkets",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 36,
+      "name": "Giovanni Ferrero",
+      "net_worth_usd": 36200000000,
+      "age": 57,
+      "country_territory": "Italy",
+      "source_of_wealth": "Nutella, chocolates",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 37,
+      "name": "Li Ka-shing",
+      "net_worth_usd": 34800000000,
+      "age": 93,
+      "country_territory": "Hong Kong",
+      "source_of_wealth": "diversified",
+      "industry": "Diversified"
+    },
+    {
+      "order": 38,
+      "name": "Stephen Schwarzman",
+      "net_worth_usd": 34800000000,
+      "age": 75,
+      "country_territory": "United States",
+      "source_of_wealth": "investments",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 39,
+      "name": "Lee Shau Kee",
+      "net_worth_usd": 32600000000,
+      "age": 94,
+      "country_territory": "Hong Kong",
+      "source_of_wealth": "real estate",
+      "industry": "Real Estate"
+    },
+    {
+      "order": 40,
+      "name": "Len Blavatnik",
+      "net_worth_usd": 32500000000,
+      "age": 64,
+      "country_territory": "United States",
+      "source_of_wealth": "music, chemicals",
+      "industry": "Diversified"
+    },
+    {
+      "order": 41,
+      "name": "Jacqueline Mars",
+      "net_worth_usd": 31700000000,
+      "age": 82,
+      "country_territory": "United States",
+      "source_of_wealth": "candy, pet food",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 42,
+      "name": "John Mars",
+      "net_worth_usd": 31700000000,
+      "age": 86,
+      "country_territory": "United States",
+      "source_of_wealth": "candy, pet food",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 43,
+      "name": "Alain Wertheimer",
+      "net_worth_usd": 31200000000,
+      "age": 73,
+      "country_territory": "France",
+      "source_of_wealth": "Chanel",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 44,
+      "name": "Gerard Wertheimer",
+      "net_worth_usd": 31200000000,
+      "age": 71,
+      "country_territory": "France",
+      "source_of_wealth": "Chanel",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 45,
+      "name": "German Larrea Mota Velasco & family",
+      "net_worth_usd": 30800000000,
+      "age": 68,
+      "country_territory": "Mexico",
+      "source_of_wealth": "mining",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 46,
+      "name": "Gina Rinehart",
+      "net_worth_usd": 30200000000,
+      "age": 68,
+      "country_territory": "Australia",
+      "source_of_wealth": "mining",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 47,
+      "name": "Shiv Nadar",
+      "net_worth_usd": 28700000000,
+      "age": 76,
+      "country_territory": "India",
+      "source_of_wealth": "software services",
+      "industry": "Technology"
+    },
+    {
+      "order": 48,
+      "name": "Jim Simons",
+      "net_worth_usd": 28600000000,
+      "age": 83,
+      "country_territory": "United States",
+      "source_of_wealth": "hedge funds",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 49,
+      "name": "He Xiangjian",
+      "net_worth_usd": 28300000000,
+      "age": 79,
+      "country_territory": "China",
+      "source_of_wealth": "home appliances",
+      "industry": "Manufacturing"
+    },
+    {
+      "order": 50,
+      "name": "Miriam Adelson",
+      "net_worth_usd": 27500000000,
+      "age": 76,
+      "country_territory": "United States",
+      "source_of_wealth": "casinos",
+      "industry": "Gambling & Casinos"
+    },
+    {
+      "order": 51,
+      "name": "Dietrich Mateschitz",
+      "net_worth_usd": 27400000000,
+      "age": 77,
+      "country_territory": "Austria",
+      "source_of_wealth": "Red Bull",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 52,
+      "name": "Leonardo Del Vecchio & family",
+      "net_worth_usd": 27300000000,
+      "age": 86,
+      "country_territory": "Italy",
+      "source_of_wealth": "eyeglasses",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 53,
+      "name": "Ken Griffin",
+      "net_worth_usd": 27200000000,
+      "age": 53,
+      "country_territory": "United States",
+      "source_of_wealth": "hedge funds",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 54,
+      "name": "Tadashi Yanai & family",
+      "net_worth_usd": 26100000000,
+      "age": 73,
+      "country_territory": "Japan",
+      "source_of_wealth": "fashion retail",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 55,
+      "name": "William Lei Ding",
+      "net_worth_usd": 25200000000,
+      "age": 50,
+      "country_territory": "China",
+      "source_of_wealth": "online games",
+      "industry": "Technology"
+    },
+    {
+      "order": 56,
+      "name": "Susanne Klatten",
+      "net_worth_usd": 24300000000,
+      "age": 59,
+      "country_territory": "Germany",
+      "source_of_wealth": "BMW, pharmaceuticals",
+      "industry": "Automotive"
+    },
+    {
+      "order": 57,
+      "name": "Cyrus Poonawalla",
+      "net_worth_usd": 24300000000,
+      "age": 80,
+      "country_territory": "India",
+      "source_of_wealth": "vaccines",
+      "industry": "Healthcare"
+    },
+    {
+      "order": 58,
+      "name": "Wang Wei",
+      "net_worth_usd": 24300000000,
+      "age": 51,
+      "country_territory": "China",
+      "source_of_wealth": "package delivery",
+      "industry": "Service"
+    },
+    {
+      "order": 59,
+      "name": "Qin Yinglin",
+      "net_worth_usd": 24100000000,
+      "age": 56,
+      "country_territory": "China",
+      "source_of_wealth": "pig breeding",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 60,
+      "name": "Sam Bankman-Fried",
+      "net_worth_usd": 24000000000,
+      "age": 30,
+      "country_territory": "United States",
+      "source_of_wealth": "cryptocurrency exchange",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 61,
+      "name": "Takemitsu Takizaki",
+      "net_worth_usd": 23900000000,
+      "age": 76,
+      "country_territory": "Japan",
+      "source_of_wealth": "sensors",
+      "industry": "Manufacturing"
+    },
+    {
+      "order": 62,
+      "name": "Li Shufu",
+      "net_worth_usd": 23700000000,
+      "age": 58,
+      "country_territory": "China",
+      "source_of_wealth": "automobiles",
+      "industry": "Automotive"
+    },
+    {
+      "order": 63,
+      "name": "Emmanuel Besnier",
+      "net_worth_usd": 23500000000,
+      "age": 51,
+      "country_territory": "France",
+      "source_of_wealth": "cheese",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 64,
+      "name": "R. Budi Hartono",
+      "net_worth_usd": 23200000000,
+      "age": 81,
+      "country_territory": "Indonesia",
+      "source_of_wealth": "banking, tobacco",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 65,
+      "name": "Leonard Lauder",
+      "net_worth_usd": 23100000000,
+      "age": 89,
+      "country_territory": "United States",
+      "source_of_wealth": "Estee Lauder",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 66,
+      "name": "Guillaume Pousaz",
+      "net_worth_usd": 23000000000,
+      "age": 40,
+      "country_territory": "Switzerland",
+      "source_of_wealth": "fintech",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 67,
+      "name": "Iris Fontbona & family",
+      "net_worth_usd": 22800000000,
+      "age": 79,
+      "country_territory": "Chile",
+      "source_of_wealth": "mining",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 68,
+      "name": "Jack Ma",
+      "net_worth_usd": 22800000000,
+      "age": 57,
+      "country_territory": "China",
+      "source_of_wealth": "e-commerce",
+      "industry": "Technology"
+    },
+    {
+      "order": 69,
+      "name": "Michael Hartono",
+      "net_worth_usd": 22300000000,
+      "age": 82,
+      "country_territory": "Indonesia",
+      "source_of_wealth": "banking, tobacco",
+      "industry": "Manufacturing"
+    },
+    {
+      "order": 70,
+      "name": "Eric Schmidt",
+      "net_worth_usd": 22100000000,
+      "age": 66,
+      "country_territory": "United States",
+      "source_of_wealth": "Google",
+      "industry": "Technology"
+    },
+    {
+      "order": 71,
+      "name": "Ray Dalio",
+      "net_worth_usd": 22000000000,
+      "age": 72,
+      "country_territory": "United States",
+      "source_of_wealth": "hedge funds",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 72,
+      "name": "Daniel Gilbert",
+      "net_worth_usd": 22000000000,
+      "age": 60,
+      "country_territory": "United States",
+      "source_of_wealth": "Quicken Loans",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 73,
+      "name": "Thomas Frist, Jr. & family",
+      "net_worth_usd": 21800000000,
+      "age": 83,
+      "country_territory": "United States",
+      "source_of_wealth": "hospitals",
+      "industry": "Healthcare"
+    },
+    {
+      "order": 74,
+      "name": "Masayoshi Son",
+      "net_worth_usd": 21300000000,
+      "age": 64,
+      "country_territory": "Japan",
+      "source_of_wealth": "internet, telecom",
+      "industry": "Telecom"
+    },
+    {
+      "order": 75,
+      "name": "Abigail Johnson",
+      "net_worth_usd": 21200000000,
+      "age": 60,
+      "country_territory": "United States",
+      "source_of_wealth": "money management",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 76,
+      "name": "Rupert Murdoch & family",
+      "net_worth_usd": 20800000000,
+      "age": 91,
+      "country_territory": "United States",
+      "source_of_wealth": "newspapers, TV network",
+      "industry": "Media & Entertainment"
+    },
+    {
+      "order": 77,
+      "name": "Stefan Quandt",
+      "net_worth_usd": 20700000000,
+      "age": 55,
+      "country_territory": "Germany",
+      "source_of_wealth": "BMW",
+      "industry": "Automotive"
+    },
+    {
+      "order": 78,
+      "name": "Jensen Huang",
+      "net_worth_usd": 20600000000,
+      "age": 59,
+      "country_territory": "United States",
+      "source_of_wealth": "semiconductors",
+      "industry": "Technology"
+    },
+    {
+      "order": 79,
+      "name": "Huang Shilin",
+      "net_worth_usd": 20300000000,
+      "age": 55,
+      "country_territory": "China",
+      "source_of_wealth": "batteries",
+      "industry": "Automotive"
+    },
+    {
+      "order": 80,
+      "name": "Thomas Peterffy",
+      "net_worth_usd": 20100000000,
+      "age": 77,
+      "country_territory": "United States",
+      "source_of_wealth": "discount brokerage",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 81,
+      "name": "Radhakishan Damani",
+      "net_worth_usd": 20000000000,
+      "age": 67,
+      "country_territory": "India",
+      "source_of_wealth": "retail, investments",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 82,
+      "name": "Pang Kang",
+      "net_worth_usd": 19600000000,
+      "age": 66,
+      "country_territory": "China",
+      "source_of_wealth": "soy sauce",
+      "industry": "Food & Beverage"
+    },
+    {
+      "order": 83,
+      "name": "Wang Chuanfu",
+      "net_worth_usd": 19500000000,
+      "age": 56,
+      "country_territory": "China",
+      "source_of_wealth": "batteries, automobiles",
+      "industry": "Automotive"
+    },
+    {
+      "order": 84,
+      "name": "Reinhold Wuerth & family",
+      "net_worth_usd": 19000000000,
+      "age": 86,
+      "country_territory": "Germany",
+      "source_of_wealth": "fasteners",
+      "industry": "Manufacturing"
+    },
+    {
+      "order": 85,
+      "name": "Theo Albrecht, Jr. & family",
+      "net_worth_usd": 18700000000,
+      "age": 71,
+      "country_territory": "Germany",
+      "source_of_wealth": "Aldi, Trader Joe's",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 86,
+      "name": "Yang Huiyan & family",
+      "net_worth_usd": 18700000000,
+      "age": 40,
+      "country_territory": "China",
+      "source_of_wealth": "real estate",
+      "industry": "Real Estate"
+    },
+    {
+      "order": 87,
+      "name": "Vladimir Lisin",
+      "net_worth_usd": 18400000000,
+      "age": 65,
+      "country_territory": "Russia",
+      "source_of_wealth": "steel, transport",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 88,
+      "name": "Fan Hongwei & family",
+      "net_worth_usd": 18200000000,
+      "age": 55,
+      "country_territory": "China",
+      "source_of_wealth": "petrochemicals",
+      "industry": "Energy"
+    },
+    {
+      "order": 89,
+      "name": "Lakshmi Mittal",
+      "net_worth_usd": 17900000000,
+      "age": 71,
+      "country_territory": "India",
+      "source_of_wealth": "steel",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 90,
+      "name": "Andrew Forrest",
+      "net_worth_usd": 17800000000,
+      "age": 60,
+      "country_territory": "Australia",
+      "source_of_wealth": "mining",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 91,
+      "name": "Jiang Rensheng & family",
+      "net_worth_usd": 17700000000,
+      "age": 68,
+      "country_territory": "China",
+      "source_of_wealth": "vaccines",
+      "industry": "Healthcare"
+    },
+    {
+      "order": 92,
+      "name": "Savitri Jindal & family",
+      "net_worth_usd": 17700000000,
+      "age": 72,
+      "country_territory": "India",
+      "source_of_wealth": "steel",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 93,
+      "name": "Wang Wenyin",
+      "net_worth_usd": 17700000000,
+      "age": 54,
+      "country_territory": "China",
+      "source_of_wealth": "mining, copper products",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 94,
+      "name": "Li Xiting",
+      "net_worth_usd": 17600000000,
+      "age": 71,
+      "country_territory": "Singapore",
+      "source_of_wealth": "medical devices",
+      "industry": "Healthcare"
+    },
+    {
+      "order": 95,
+      "name": "Stefan Persson",
+      "net_worth_usd": 17600000000,
+      "age": 74,
+      "country_territory": "Sweden",
+      "source_of_wealth": "H&M",
+      "industry": "Fashion & Retail"
+    },
+    {
+      "order": 96,
+      "name": "Steve Cohen",
+      "net_worth_usd": 17400000000,
+      "age": 65,
+      "country_territory": "United States",
+      "source_of_wealth": "hedge funds",
+      "industry": "Finance & Investments"
+    },
+    {
+      "order": 97,
+      "name": "Vladimir Potanin",
+      "net_worth_usd": 17300000000,
+      "age": 61,
+      "country_territory": "Russia",
+      "source_of_wealth": "metals",
+      "industry": "Metals & Mining"
+    },
+    {
+      "order": 98,
+      "name": "Harold Hamm & family",
+      "net_worth_usd": 17200000000,
+      "age": 76,
+      "country_territory": "United States",
+      "source_of_wealth": "oil & gas",
+      "industry": "Energy"
+    },
+    {
+      "order": 99,
+      "name": "Sun Piaoyang",
+      "net_worth_usd": 17100000000,
+      "age": 63,
+      "country_territory": "China",
+      "source_of_wealth": "pharmaceuticals",
+      "industry": "Healthcare"
+    },
+    {
+      "order": 100,
+      "name": "Luo Liguo & family",
+      "net_worth_usd": 17000000000,
+      "age": 66,
+      "country_territory": "China",
+      "source_of_wealth": "chemicals",
+      "industry": "Manufacturing"
+    },
+    {
+      "order": 101,
+      "name": "Peter Woo",
+      "net_worth_usd": 17000000000,
+      "age": 75,
+      "country_territory": "Hong Kong",
+      "source_of_wealth": "real estate",
+      "industry": "Real Estate"
+    }
+  ]
+}
