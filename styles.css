@@ -1193,3 +1193,145 @@ input,select,textarea{font-family:inherit}
     outline-offset:3px;
   }
 }
+
+
+/* Global Top 100: show all four geographic personal ranks together on phones. */
+.ranking-table-global .rank-stack-mobile,
+.ranking-table-global .rank-stack-mobile-heading{display:none}
+
+@media(max-width:760px){
+  .ranking-table-scroll:has(>.ranking-table-global){overflow-x:visible;border:0;border-radius:0}
+  .ranking-table-global{
+    display:block;
+    width:100%;
+    min-width:0;
+    border-collapse:separate;
+    background:transparent;
+  }
+  .ranking-table-global thead,
+  .ranking-table-global thead tr{display:block;width:100%}
+  .ranking-table-global thead tr{border-bottom:1px solid var(--line);background:#151e2b}
+  .ranking-table-global thead th{display:none}
+  .ranking-table-global thead th.rank-stack-mobile-heading{
+    display:block;
+    width:100%;
+    padding:17px 22px 16px;
+    color:#c5cbd4;
+    font-size:20px;
+    font-weight:800;
+    letter-spacing:.045em;
+    text-align:left;
+  }
+  .ranking-table-global tbody{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    width:100%;
+  }
+  .ranking-table-global tbody .ranking-row{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    margin:0;
+    border:0;
+    border-bottom:1px solid var(--line);
+    border-radius:0;
+    background:transparent;
+  }
+  .ranking-table-global tbody .ranking-row>td{
+    display:block;
+    min-width:0;
+    padding:12px 18px;
+    border-bottom:0;
+    color:#d3d9e0;
+    font-size:13px;
+    text-align:left;
+    overflow-wrap:anywhere;
+  }
+  .ranking-table-global tbody .ranking-row>td[data-rank-key]{display:none}
+  .ranking-table-global tbody .ranking-row>td.rank-stack-mobile{
+    display:block;
+    grid-column:1/-1;
+    padding:19px 22px 20px;
+    border-bottom:1px solid rgba(255,255,255,.055);
+    background:rgba(9,13,21,.16);
+  }
+  .ranking-table-global .rank-stack-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px 12px;
+    width:100%;
+  }
+  .ranking-table-global .rank-entry{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+    min-height:58px;
+    padding:10px 14px;
+    border:1px solid rgba(255,255,255,.075);
+    border-radius:12px;
+    background:#151e2b;
+  }
+  .ranking-table-global .rank-label{
+    overflow:hidden;
+    color:#a6adba;
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:.025em;
+    text-overflow:ellipsis;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .ranking-table-global .rank-value{
+    flex:0 0 auto;
+    color:#d3d9e0;
+    font:700 21px Georgia,"Times New Roman",serif;
+    white-space:nowrap;
+  }
+  .ranking-table-global .rank-entry[data-rank-value=""] .rank-value{color:#8994a3}
+  .ranking-table-global .rank-entry[data-rank-key="bhopal"] .rank-value{color:var(--gold2)}
+  .ranking-table-global .rank-entry[data-rank-key="world"] .rank-value{color:#d3d9e0}
+  .ranking-table-global tbody .ranking-row>td:nth-child(6){
+    grid-column:1/-1;
+    padding:15px 22px 4px;
+  }
+  .ranking-table-global .person-link{font-size:16px}
+  .ranking-table-global .person-sub{margin-top:4px;font-size:11px;line-height:1.55}
+  .ranking-table-global tbody .ranking-row>td:nth-child(7){grid-column:1/-1;padding:7px 22px 13px}
+  .ranking-table-global tbody .ranking-row>td:nth-child(8),
+  .ranking-table-global tbody .ranking-row>td:nth-child(9){padding:10px 22px 13px;border-top:1px solid rgba(255,255,255,.055)}
+  .ranking-table-global tbody .ranking-row>td:nth-child(10),
+  .ranking-table-global tbody .ranking-row>td:nth-child(11){grid-column:1/-1;padding:9px 22px 12px;border-top:1px solid rgba(255,255,255,.055)}
+  .ranking-table-global tbody .ranking-row>td:nth-child(7)::before,
+  .ranking-table-global tbody .ranking-row>td:nth-child(8)::before,
+  .ranking-table-global tbody .ranking-row>td:nth-child(9)::before,
+  .ranking-table-global tbody .ranking-row>td:nth-child(10)::before,
+  .ranking-table-global tbody .ranking-row>td:nth-child(11)::before{
+    display:block;
+    margin-bottom:4px;
+    color:#8995a4;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  .ranking-table-global tbody .ranking-row>td:nth-child(7)::before{content:"Estimated net worth"}
+  .ranking-table-global tbody .ranking-row>td:nth-child(8)::before{content:"Gender"}
+  .ranking-table-global tbody .ranking-row>td:nth-child(9)::before{content:"Age"}
+  .ranking-table-global tbody .ranking-row>td:nth-child(10)::before{content:"Location"}
+  .ranking-table-global tbody .ranking-row>td:nth-child(11)::before{content:"Industry"}
+  html[lang^="hi"] .ranking-table-global tbody .ranking-row>td:nth-child(7)::before{content:"अनुमानित संपत्ति"}
+  html[lang^="hi"] .ranking-table-global tbody .ranking-row>td:nth-child(8)::before{content:"जेंडर"}
+  html[lang^="hi"] .ranking-table-global tbody .ranking-row>td:nth-child(9)::before{content:"आयु"}
+  html[lang^="hi"] .ranking-table-global tbody .ranking-row>td:nth-child(10)::before{content:"स्थान"}
+  html[lang^="hi"] .ranking-table-global tbody .ranking-row>td:nth-child(11)::before{content:"उद्योग"}
+}
+
+@media(max-width:380px){
+  .ranking-table-global thead th.rank-stack-mobile-heading{padding-left:17px;padding-right:17px}
+  .ranking-table-global tbody .ranking-row>td.rank-stack-mobile{padding-left:17px;padding-right:17px}
+  .ranking-table-global .rank-stack-grid{gap:8px}
+  .ranking-table-global .rank-entry{padding-left:11px;padding-right:11px}
+  .ranking-table-global .rank-label{font-size:13px}
+}
