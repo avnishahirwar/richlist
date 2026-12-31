@@ -1,5 +1,5 @@
 const encoder = new TextEncoder();
-const EMAIL_RE = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function isSmtpConfigured(env) {
   const host = String(env?.SMTP_HOST || "").trim();
@@ -53,7 +53,7 @@ async function readReply(reader, state) {
     const lines = [];
     let code = "";
     while (true) {
-      const boundary = state.buffer.indexOf("\\r\\n");
+      const boundary = state.buffer.indexOf("\r\n");
       if (boundary < 0) {
         const chunk = await reader.read();
         if (chunk.done) throw new Error("SMTP connection closed unexpectedly.");
@@ -63,7 +63,7 @@ async function readReply(reader, state) {
       const line = state.buffer.slice(0, boundary);
       state.buffer = state.buffer.slice(boundary + 2);
       lines.push(line);
-      const match = line.match(/^(\\d{3})([ -])/);
+      const match = line.match(/^(\d{3})([ -])/);
       if (!match) throw new Error("SMTP server returned an invalid response.");
       if (!code) code = match[1];
       if (match[1] !== code) throw new Error("SMTP server returned an inconsistent response.");
@@ -78,7 +78,7 @@ function assertReply(reply, allowed) {
 }
 
 async function command(writer, reader, state, value, allowed) {
-  await writer.write(encoder.encode(value + "\\r\\n"));
+  await writer.write(encoder.encode(value + "\r\n"));
   const reply = await readReply(reader, state);
   assertReply(reply, allowed);
   return reply;
@@ -94,7 +94,7 @@ export async function sendSmtpEmail(env, { to, subject, text }) {
   const password = String(env.SMTP_PASSWORD);
   const safeSubject = String(subject || "");
   const safeText = String(text || "");
-  if (!EMAIL_RE.test(recipient) || /[\\r\\n]/.test(safeSubject) || !safeSubject || !safeText || safeText.length > 12000) {
+  if (!EMAIL_RE.test(recipient) || /[\r\n]/.test(safeSubject) || !safeSubject || !safeText || safeText.length > 12000) {
     throw new Error("Email message is invalid.");
   }
 
@@ -119,8 +119,8 @@ export async function sendSmtpEmail(env, { to, subject, text }) {
 
     const subjectHeader = "=?UTF-8?B?" + base64(safeSubject) + "?=";
     const messageId = "<" + crypto.randomUUID() + "@richlist.pages.dev>";
-    const body = safeText.replace(/\\r\\n/g, "\\n").replace(/\\r/g, "\\n")
-      .split("\\n").map(line => line.startsWith(".") ? "." + line : line).join("\\r\\n");
+    const body = safeText.replace(/\r\n/g, "\n").replace(/\r/g, "\n")
+      .split("\n").map(line => line.startsWith(".") ? "." + line : line).join("\r\n");
     const message = [
       "From: RICHLIST <" + from + ">",
       "To: <" + recipient + ">",
@@ -133,8 +133,8 @@ export async function sendSmtpEmail(env, { to, subject, text }) {
       "",
       body,
       "."
-    ].join("\\r\\n");
-    await writer.write(encoder.encode(message + "\\r\\n"));
+    ].join("\r\n");
+    await writer.write(encoder.encode(message + "\r\n"));
     assertReply(await readReply(reader, state), [250]);
     await command(writer, reader, state, "QUIT", [221]);
     return { ok: true };
