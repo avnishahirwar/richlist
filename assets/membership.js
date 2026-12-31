@@ -96,12 +96,22 @@
   function setAuthControlsDisabled(disabled) {
     authBusy = disabled;
     const localEmailEnabled = config?.localEmailAuthEnabled === true;
-    ["auth-name", "auth-email", "auth-password", "email-password-signin", "email-signup"].forEach(id => {
+    const emailOtpEnabled = config?.emailOtpEnabled === true;
+    const emailInputEnabled = localEmailEnabled || emailOtpEnabled;
+    ["auth-name", "auth-email", "auth-password"].forEach(id => {
       const control = byId(id);
-      if (control) control.disabled = disabled || !localEmailEnabled;
+      if (control) control.disabled = disabled || !emailInputEnabled;
     });
-    const magicLink = byId("email-magic-link");
-    if (magicLink) magicLink.disabled = disabled || config?.emailOtpDelivery !== "custom_smtp_configured";
+    const passwordSignIn = byId("email-password-signin");
+    if (passwordSignIn) passwordSignIn.disabled = disabled || !localEmailEnabled;
+    const signup = byId("email-signup");
+    if (signup) signup.disabled = disabled || !emailOtpEnabled || !localEmailEnabled;
+    ["email-magic-link", "email-otp-code", "email-otp-verify"].forEach(id => {
+      const control = byId(id);
+      if (control) control.disabled = disabled || !emailOtpEnabled;
+    });
+    const forgotPassword = byId("forgot-password");
+    if (forgotPassword) forgotPassword.disabled = disabled || config?.passwordResetEnabled !== true;
     renderProviderButtons();
     renderGoogleButton();
   }
@@ -405,48 +415,93 @@
     }
   }
 
-  async function emailSignUp() {
-    if (!config?.localEmailAuthEnabled || authBusy) return say("Free email/password registration is not enabled yet.", true);
+  async function requestEmailOtp() {
+    if (config?.emailOtpEnabled !== true || authBusy) {
+      return say("Email OTP is not enabled yet.", true);
+    }
     const email = (byId("auth-email")?.value || "").trim();
     const password = byId("auth-password")?.value || "";
-    const fullName = (byId("auth-name")?.value || "").trim();
-    if (!email || password.length < 12) return say("Enter a valid email login ID and a password with at least 12 characters.", true);
+    if (!email) return say("Enter your email address first.", true);
+    if (password && password.length < 12) {
+      return say("For a new password account, use at least 12 characters. Leave the password blank for OTP-only sign-in.", true);
+    }
+
     setAuthControlsDisabled(true);
-    say("Creating your free RICHLIST account…");
+    say("Sending your secure email code…");
     try {
-      await api("/api/auth/register", { method: "POST", body: JSON.stringify({ email, password, fullName }) });
-      await loadStatus();
-      say("Your free account is ready. No email was sent; this address is only your login ID.");
-      afterLogin();
+      await api("/api/auth/email-otp/request", {
+        method: "POST",
+        body: JSON.stringify({ email })
+      });
+      say("An 8-digit code has been sent. Enter it below and select Verify code.");
+      byId("email-otp-code")?.focus();
     } catch (error) {
-      say(error.message || "Account registration failed.", true);
+      say(error.message || "The email code could not be sent.", true);
     } finally {
       setAuthControlsDisabled(false);
     }
   }
 
-  async function emailMagicLink() {
-    if (!authClient || authBusy) return;
-    const email = (byId("auth-email")?.value || "").trim();
+  async function emailSignUp() {
+    const password = byId("auth-password")?.value || "";
+    if (!config?.emailOtpEnabled || !config?.localEmailAuthEnabled) return say("Email/password account creation is not enabled yet.", true);
+    if (!password || password.length < 12) {
+      return say("Enter a password with at least 12 characters, then create your account and verify the email code.", true);
+    }
+    await requestEmailOtp();
+  }
 
-    if (!email) return say("Enter your email address first.", true);
-    if (config.emailOtpDelivery !== "custom_smtp_configured") {
-      return say("Public email sign-in delivery needs a custom SMTP sender. Use an enabled social sign-in option for now.", true);
+  async function emailMagicLink() {
+    await requestEmailOtp();
+  }
+
+  async function verifyEmailOtp() {
+    if (config?.emailOtpEnabled !== true || authBusy) return say("Email OTP is not enabled yet.", true);
+    const email = (byId("auth-email")?.value || "").trim();
+    const code = (byId("email-otp-code")?.value || "").trim();
+    const password = byId("auth-password")?.value || "";
+    const fullName = (byId("auth-name")?.value || "").trim();
+    if (!email || !/^\\d{8}$/.test(code)) return say("Enter your email address and the 8-digit code.", true);
+    if (password && password.length < 12) {
+      return say("Use at least 12 characters for a password, or leave it blank for OTP-only sign-in.", true);
     }
 
     setAuthControlsDisabled(true);
+    say("Verifying your email code…");
     try {
-      const { error } = await authClient.auth.signInWithOtp({
-        email,
-        options: {
-          emailRedirectTo: getRedirectUrl(),
-          shouldCreateUser: true
-        }
+      await api("/api/auth/email-otp/verify", {
+        method: "POST",
+        body: JSON.stringify({ email, code, fullName, ...(password ? { password } : {}) })
       });
-      if (error) throw error;
-      say("Check your inbox for the secure one-time sign-in link.");
+      await loadStatus();
+      const otpField = byId("email-otp-code");
+      if (otpField) otpField.value = "";
+      say("Your email is verified and you are signed in to RICHLIST.");
+      afterLogin();
     } catch (error) {
-      say(error.message || "Email sign-in link could not be sent.", true);
+      say(error.message || "Email verification failed.", true);
+    } finally {
+      setAuthControlsDisabled(false);
+    }
+  }
+
+  async function forgotPassword() {
+    if (config?.passwordResetEnabled !== true || authBusy) {
+      return say("Password recovery is not enabled yet.", true);
+    }
+    const email = (byId("auth-email")?.value || "").trim();
+    if (!email) return say("Enter your account email address first.", true);
+
+    setAuthControlsDisabled(true);
+    say("Requesting a secure password recovery email…");
+    try {
+      const result = await api("/api/auth/password-reset/request", {
+        method: "POST",
+        body: JSON.stringify({ email })
+      });
+      say(result.message || "If an email/password account exists, a recovery link has been sent.");
+    } catch (error) {
+      say(error.message || "The recovery request could not be processed.", true);
     } finally {
       setAuthControlsDisabled(false);
     }
@@ -582,10 +637,14 @@
     const emailSignin = byId("email-password-signin");
     const emailSignup = byId("email-signup");
     const magicLink = byId("email-magic-link");
+    const otpVerify = byId("email-otp-verify");
+    const resetPassword = byId("forgot-password");
 
     if (emailSignin) emailSignin.addEventListener("click", emailSignIn);
     if (emailSignup) emailSignup.addEventListener("click", emailSignUp);
     if (magicLink) magicLink.addEventListener("click", emailMagicLink);
+    if (otpVerify) otpVerify.addEventListener("click", verifyEmailOtp);
+    if (resetPassword) resetPassword.addEventListener("click", forgotPassword);
 
     try {
       config = await api("/api/config");
@@ -623,10 +682,10 @@
       await loadStatus();
 
       if (!currentUser) {
-        if (config.localEmailAuthEnabled) {
-          say("Create a free account with email and password. No verification email is sent; password recovery is not yet available.");
+        if (config.localEmailAuthEnabled || config.emailOtpEnabled) {
+          say("Use Email OTP to verify your address. You can also create a password for future sign-ins.");
         } else if (config.authProviders?.length) {
-          say("Choose a social sign-in method to create your free RICHLIST account.");
+          say("Choose a configured social sign-in method to create your free RICHLIST account.");
         } else {
           say("Free account registration is being prepared. No payment is needed for a basic RICHLIST account.");
         }
@@ -637,17 +696,27 @@
       }
 
       const localEmailEnabled = config.localEmailAuthEnabled === true;
-      ["auth-name", "auth-email", "auth-password", "email-password-signin", "email-signup"].forEach(id => {
+      const emailOtpEnabled = config.emailOtpEnabled === true;
+      const emailInputEnabled = localEmailEnabled || emailOtpEnabled;
+      ["auth-name", "auth-email", "auth-password"].forEach(id => {
         const control = byId(id);
-        if (control) control.disabled = !localEmailEnabled;
+        if (control) control.disabled = !emailInputEnabled;
       });
-      const emailMagic = byId("email-magic-link");
+      const passwordSignin = byId("email-password-signin");
+      if (passwordSignin) passwordSignin.disabled = !localEmailEnabled;
+      const signup = byId("email-signup");
+      if (signup) signup.disabled = !emailOtpEnabled || !localEmailEnabled;
+      ["email-magic-link", "email-otp-code", "email-otp-verify"].forEach(id => {
+        const control = byId(id);
+        if (control) control.disabled = !emailOtpEnabled;
+      });
+      const resetPassword = byId("forgot-password");
+      if (resetPassword) resetPassword.disabled = config.passwordResetEnabled !== true;
       const emailNote = byId("email-delivery-note");
-      if (emailMagic) emailMagic.disabled = config.emailOtpDelivery !== "custom_smtp_configured";
       if (emailNote) {
-        emailNote.textContent = localEmailEnabled
-          ? "Your email is only a login ID. No verification or password-reset email is sent. Forgotten passwords cannot currently be recovered."
-          : "Email/password registration is not yet active. Social login also needs an enabled provider with verified OAuth credentials.";
+        emailNote.textContent = emailOtpEnabled
+          ? "Secure OTP and recovery email delivery are enabled. Enter an email, request a code, then verify it. Password accounts can use the Forgot Password link."
+          : "Email OTP, email/password registration and Forgot Password are not active until the RICHLIST email sender and launch settings are configured.";
       }
 
       if (subscribeButton) {

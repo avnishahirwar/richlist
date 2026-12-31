@@ -1,4 +1,5 @@
 import { json } from "../_lib/auth.js";
+import { isSmtpConfigured } from "../_lib/email.js";
 
 const SOCIAL_PROVIDERS = [
   { id: "google", label: "Google" },
@@ -72,9 +73,14 @@ export async function onRequestGet({ env }) {
     }
   }
 
-  // Do not assume Supabase's default SMTP is suitable for public sign-ups.
-  // Set this flag only after a production sender has been configured and tested.
-  const localEmailAuthEnabled = env.LOCAL_EMAIL_AUTH_ENABLED === "true";
+  // First-party D1 email auth uses its own SMTP sender. Never change the shared Supabase SMTP settings.
+  const smtpReady = isSmtpConfigured(env);
+  const localEmailAuthEnabled = env.LOCAL_EMAIL_AUTH_ENABLED === "true" && smtpReady;
+  const emailOtpEnabled = env.EMAIL_OTP_ENABLED === "true" && smtpReady;
+  const passwordResetEnabled = env.PASSWORD_RESET_ENABLED === "true" &&
+    env.LOCAL_EMAIL_AUTH_ENABLED === "true" &&
+    smtpReady;
+  // Kept for older Supabase-auth UI integrations; the RICHLIST local OTP flow does not depend on it.
   const emailOtpDelivery = env.PUBLIC_EMAIL_AUTH_ENABLED === "true"
     ? "custom_smtp_configured"
     : "not_configured";
@@ -89,6 +95,8 @@ export async function onRequestGet({ env }) {
     emailEnabled,
     signupEnabled,
     localEmailAuthEnabled,
+    emailOtpEnabled,
+    passwordResetEnabled,
     emailOtpDelivery,
     subscriptionEnabled: env.MEMBERSHIP_LAUNCH_ENABLED === "true" &&
       premiumReady &&

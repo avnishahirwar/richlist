@@ -28,3 +28,12 @@ jobs:
         run: node scripts/materialize-portraits.js
       - name: Validate JavaScript and site content
         run: npm run check
+      - name: Validate first-party email authentication
+        run: |
+          node --check functions/_lib/email.js
+          node --check functions/api/auth/email-otp/request.js
+          node --check functions/api/auth/email-otp/verify.js
+          node --check functions/api/auth/password-reset/request.js
+          node --check functions/api/auth/password-reset/complete.js
+          node --check assets/password-reset.js
+          node scripts/test-email-auth.js

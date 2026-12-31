@@ -1,5 +1,6 @@
 import { json, sameOrigin, createSession } from "../../_lib/auth.js";
 import { verifyPasswordCredential, consumeAuthRateLimit } from "../../_lib/local_auth.js";
+import { isSmtpConfigured } from "../../_lib/email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DUMMY_RECORD = {
@@ -10,7 +11,7 @@ const DUMMY_RECORD = {
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);
-  if (env.LOCAL_EMAIL_AUTH_ENABLED !== "true") return json({ error: "Free email/password sign-in is not enabled yet." }, 503);
+  if (env.LOCAL_EMAIL_AUTH_ENABLED !== "true" || !isSmtpConfigured(env)) return json({ error: "Free email/password sign-in is not enabled yet." }, 503);
   if (!env.RICHDB) return json({ error: "Account storage is unavailable." }, 503);
 
   const contentLength = Number(request.headers.get("Content-Length") || 0);
