@@ -10,6 +10,21 @@ function safeHttps(value) {
   try { return new URL(value).protocol === "https:"; } catch { return false; }
 }
 
+export function getWorldMoverPortraitUrl(image) {
+  if (!image || !safeHttps(image.url)) return null;
+  return safeHttps(image.thumbnail_url) ? image.thumbnail_url : image.url;
+}
+
+function makeWorldMoverPortraitPlaceholder(displayName) {
+  const fallback = document.createElement("span");
+  fallback.className = "wealth-mover-photo wealth-mover-photo-placeholder";
+  fallback.textContent = String(displayName || "R").split(/\s+/).slice(0,2)
+    .map(part => part[0] || "").join("").toUpperCase();
+  fallback.setAttribute("role", "img");
+  fallback.setAttribute("aria-label", displayName + " — portrait not yet available from a verified reusable source");
+  return fallback;
+}
+
 function isFamilyEstimate(profile) {
   return profile?.profile_type === "family_wealth_group" ||
     /family-linked estimate|joint family estimate|combined family estimate|not attributable to a single individual/i.test(String(profile?.wealth_scope || ""));
@@ -112,12 +127,13 @@ function renderMoverList(host, rows, hindi, emptyText) {
     rank.className = "wealth-mover-rank";
     rank.textContent = "#" + (index + 1);
     const displayName = hindi ? row.nameHi : row.name;
-    const portrait = row.image && safeHttps(row.image.url)
-      ? document.createElement("img")
-      : document.createElement("span");
-    if (row.image && safeHttps(row.image.url)) {
+    const portraitUrl = getWorldMoverPortraitUrl(row.image);
+    let portrait;
+    if (portraitUrl) {
+      portrait = document.createElement("img");
       portrait.className = "wealth-mover-photo";
-      portrait.src = safeHttps(row.image.thumbnail_url) || row.image.url;
+      let currentPortraitUrl = portraitUrl;
+      portrait.src = currentPortraitUrl;
       portrait.alt = row.image.alt || displayName + " portrait";
       portrait.loading = "lazy";
       portrait.decoding = "async";
@@ -125,12 +141,16 @@ function renderMoverList(host, rows, hindi, emptyText) {
       portrait.title = [row.image.credit,row.image.license,row.image.transformation_note].filter(Boolean).join(" · ");
       if (row.image.license_url) portrait.dataset.licenseUrl = row.image.license_url;
       if (row.image.source_url) portrait.dataset.sourceUrl = row.image.source_url;
+      portrait.addEventListener("error", () => {
+        if (currentPortraitUrl !== row.image.url && safeHttps(row.image.url)) {
+          currentPortraitUrl = row.image.url;
+          portrait.src = currentPortraitUrl;
+          return;
+        }
+        portrait.replaceWith(makeWorldMoverPortraitPlaceholder(displayName));
+      });
     } else {
-      portrait.className = "wealth-mover-photo wealth-mover-photo-placeholder";
-      portrait.textContent = String(displayName || "R").split(/\s+/).slice(0,2)
-        .map(part => part[0] || "").join("").toUpperCase();
-      portrait.setAttribute("role", "img");
-      portrait.setAttribute("aria-label", displayName + " — portrait not yet available from a verified reusable source");
+      portrait = makeWorldMoverPortraitPlaceholder(displayName);
     }
     const identity = document.createElement("span");
     identity.className = "wealth-mover-identity";
