@@ -105,7 +105,7 @@
     const passwordSignIn = byId("email-password-signin");
     if (passwordSignIn) passwordSignIn.disabled = disabled || !localEmailEnabled;
     const signup = byId("email-signup");
-    if (signup) signup.disabled = disabled || !emailOtpEnabled;
+    if (signup) signup.disabled = disabled || !emailOtpEnabled || !localEmailEnabled;
     ["email-magic-link", "email-otp-code", "email-otp-verify"].forEach(id => {
       const control = byId(id);
       if (control) control.disabled = disabled || !emailOtpEnabled;
@@ -444,7 +444,7 @@
 
   async function emailSignUp() {
     const password = byId("auth-password")?.value || "";
-    if (!config?.emailOtpEnabled) return say("New email accounts require verified SMTP and OTP setup.", true);
+    if (!config?.emailOtpEnabled || !config?.localEmailAuthEnabled) return say("Email/password account creation is not enabled yet.", true);
     if (!password || password.length < 12) {
       return say("Enter a password with at least 12 characters, then create your account and verify the email code.", true);
     }
@@ -705,7 +705,7 @@
       const passwordSignin = byId("email-password-signin");
       if (passwordSignin) passwordSignin.disabled = !localEmailEnabled;
       const signup = byId("email-signup");
-      if (signup) signup.disabled = !emailOtpEnabled;
+      if (signup) signup.disabled = !emailOtpEnabled || !localEmailEnabled;
       ["email-magic-link", "email-otp-code", "email-otp-verify"].forEach(id => {
         const control = byId(id);
         if (control) control.disabled = !emailOtpEnabled;
