@@ -17,6 +17,8 @@ assert.equal(isSmtpConfigured(base), true);
 assert.equal(isSmtpConfigured({ ...base, SMTP_PASSWORD: "" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_PORT: "587" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "smtp.zoho.in:465" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "attacker.example" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "smtp.zoho.eu" }), true);
 assert.equal(isSmtpConfigured({ ...base, SMTP_USERNAME: "not-an-email" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_FROM: "wrong" }), false);
 
