@@ -41,8 +41,8 @@ export async function onRequestPost({ request, env }) {
   const expiresAt = now + 10 * 60;
 
   await env.RICHDB.prepare(
-    "DELETE FROM auth_email_tokens WHERE email = ? COLLATE NOCASE AND purpose = 'email_otp' AND used_at IS NULL"
-  ).bind(email).run();
+    "DELETE FROM auth_email_tokens WHERE expires_at <= ? OR (email = ? COLLATE NOCASE AND purpose = 'email_otp' AND used_at IS NULL)"
+  ).bind(now, email).run();
 
   await env.RICHDB.prepare(
     "INSERT INTO auth_email_tokens (id, user_id, email, purpose, token_hash, attempts, created_at, expires_at) VALUES (?, NULL, ?, 'email_otp', ?, 0, ?, ?)"
