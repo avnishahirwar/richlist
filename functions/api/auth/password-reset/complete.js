@@ -27,17 +27,22 @@ export async function onRequestPost({ request, env }) {
   ).bind(tokenHash, now).first();
   if (!record?.user_id) return json({ error: "This recovery link is invalid or has expired." }, 400);
 
-  const credential = await createPasswordCredential(password);
-  const result = await env.RICHDB.batch([
-    env.RICHDB.prepare(
-      "UPDATE password_credentials SET password_salt = ?, password_hash = ?, password_iterations = ?, updated_at = ? WHERE user_id = ?"
-    ).bind(credential.passwordSalt, credential.passwordHash, credential.passwordIterations, now, record.user_id),
-    env.RICHDB.prepare("UPDATE auth_email_tokens SET used_at = ? WHERE id = ? AND used_at IS NULL").bind(now, record.id),
-    env.RICHDB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(record.user_id)
-  ]);
-  if (Number(result?.[0]?.meta?.changes || 0) !== 1 || Number(result?.[1]?.meta?.changes || 0) !== 1) {
+  // Claim the token first so concurrent requests cannot both reset the same account.
+  const claimed = await env.RICHDB.prepare(
+    "UPDATE auth_email_tokens SET used_at = ? WHERE id = ? AND used_at IS NULL AND expires_at > ?"
+  ).bind(now, record.id, now).run();
+  if (Number(claimed?.meta?.changes || 0) !== 1) {
     return json({ error: "This recovery link has already been used or is no longer valid." }, 409);
   }
+
+  const credential = await createPasswordCredential(password);
+  const updated = await env.RICHDB.prepare(
+    "UPDATE password_credentials SET password_salt = ?, password_hash = ?, password_iterations = ?, updated_at = ? WHERE user_id = ?"
+  ).bind(credential.passwordSalt, credential.passwordHash, credential.passwordIterations, now, record.user_id).run();
+  if (Number(updated?.meta?.changes || 0) !== 1) {
+    return json({ error: "This account no longer has a recoverable password." }, 409);
+  }
+  await env.RICHDB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(record.user_id).run();
 
   const session = await createSession(env.RICHDB, record.user_id);
   return json({ ok: true, message: "Your password has been updated." }, 200, { "set-cookie": session.cookie });
