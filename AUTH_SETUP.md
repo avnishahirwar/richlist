@@ -6,10 +6,35 @@ This guide covers RICHLIST's local email/password mode and optional Supabase soc
 
 A first-party account flow is implemented in Cloudflare Pages Functions and the dedicated RICHLIST D1 database. It uses PBKDF2-HMAC-SHA-256 (600,000 iterations with a random 16-byte salt per account), stores no plaintext password, creates HttpOnly/Secure/SameSite sessions, and rate-limits signup/sign-in attempts using one-way hashed email/IP keys.
 
-It is deliberately **not active in production yet**. After the Privacy Policy, operating entity, public support contact and grievance contact are completed and reviewed, set this Cloudflare Pages production variable:
-`LOCAL_EMAIL_AUTH_ENABLED=true`
+It is deliberately **not active in production yet**. The first-party email flow is designed to use the site's own D1 database and a private SMTP sender; it does not depend on the shared Supabase SMTP configuration.
 
-In this mode, the email address is only a login ID. No verification email or password-reset email is sent. Password recovery is unavailable until a verified mail sender and recovery workflow are set up. The account page discloses these limits.
+- Email OTP uses an 8-digit code, expires after 10 minutes, is single-use, and is rate-limited.
+- An account may be created by verifying an email OTP. A password (12–128 characters) can be set during verification only when local password authentication is separately enabled.
+- Email/password sign-in verifies the PBKDF2-HMAC-SHA-256 credential. Forgot Password uses a random single-use recovery token that expires after 30 minutes; a successful reset revokes existing sessions.
+- OTP and recovery credentials are not logged or stored in plaintext. OTPs are stored as HMACs derived with a server-side secret; password-reset tokens are stored as SHA-256 hashes.
+
+### Private Zoho SMTP configuration
+
+The sender settings below belong only to the RICHLIST Cloudflare Pages project. Do not change the shared Supabase SMTP settings and do not put the mailbox password/App Password in chat, GitHub or Notion.
+
+1. In Zoho Mail, open **Settings → Mail Accounts → Server Configurations Details** (the exact menu label can vary). Use the SMTP hostname shown for this mailbox and its data centre. Do not guess the data centre from the email suffix.
+2. For implicit TLS, use port **465**. This implementation intentionally uses port 465 with TLS from connection start. The authenticated username and From address must be the same Zoho mailbox or an allowed alias.
+3. In Cloudflare Dashboard → Workers & Pages → **richlist** → Settings → Variables and Secrets → Production, add:
+   - `SMTP_HOST` — exact Zoho SMTP host shown inside this mailbox's account.
+   - `SMTP_PORT` — `465`.
+   - `SMTP_USERNAME` — `avnishahirwar@zohomail.in`.
+   - `SMTP_FROM` — `avnishahirwar@zohomail.in`.
+   - `SMTP_PASSWORD` — choose **Secret** / encrypted secret, and enter the Zoho App Password (or the mailbox password if Zoho explicitly permits it). Never add this value as plain text.
+4. Keep all three launch switches OFF until the mail connection and legal launch gates are ready. After testing, the switches are:
+   - `EMAIL_OTP_ENABLED=true` — email verification codes.
+   - `LOCAL_EMAIL_AUTH_ENABLED=true` — password account creation/sign-in and password recovery.
+   - `PASSWORD_RESET_ENABLED=true` — Forgot Password email and recovery form.
+
+Zoho may require an Application-specific Password when 2-factor authentication is enabled. The exact host, authentication username, sender and security mode are account/data-centre specific. See [Zoho's official SMTP configuration instructions](https://www.zoho.com/mail/help/zoho-smtp.html).
+
+### First-party email tests before enabling
+
+Test a real OTP delivery to an inbox you control, wrong and expired OTP rejection, OTP single-use, account creation, password sign-in, password recovery for a known and unknown email (same public response), expired/used recovery-link rejection, logout and sign-in on a second browser/device. Do not turn on the flags just because the SMTP fields are present; confirm delivery and the legal launch review first.
 
 ## RICHLIST first-party Google sign-in
 
@@ -46,19 +71,7 @@ Other optional social providers still use Supabase Auth. Before enabling one, co
 
 If you later choose Supabase email/password or magic-link sign-in instead of the local D1 mode, Supabase's default SMTP is testing-only: it sends only to pre-authorised team email addresses and has a low hourly limit. It is not suitable for public registration.
 
-A no-monthly-fee SMTP option to evaluate is Brevo Free, currently advertised at 300 sends/day. Verify your sender domain and complete the provider's account approval before using it. Free-plan limits and branding may apply.
-
-After custom SMTP is configured in Supabase Authentication settings, test:
-1. New email/password signup and confirmation
-2. Password sign-in
-3. Magic-link sign-in
-4. Password-reset emails
-5. Email address change confirmation
-
-Only after all tests succeed, add this Cloudflare Pages plain-text variable:
-`PUBLIC_EMAIL_AUTH_ENABLED=true`
-
-Do not enable the flag before SMTP is working. It unlocks public email signup and magic-link options.
+RICHLIST's new first-party D1 email OTP and password recovery flow does not use Supabase email delivery. Keep `PUBLIC_EMAIL_AUTH_ENABLED` unset for this implementation. Do not add SMTP settings to the shared Supabase project just for RICHLIST. If another site needs that project's email settings, review the cross-site impact separately before any change.
 
 ## Provider setup remains owner-controlled
 
