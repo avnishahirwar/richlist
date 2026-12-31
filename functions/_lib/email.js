@@ -46,8 +46,9 @@ function base64(value) {
 }
 
 async function readReply(reader, state) {
+  let timeoutId;
   const timeout = new Promise((_, reject) => {
-    setTimeout(() => reject(new Error("SMTP server response timed out.")), 15000);
+    timeoutId = setTimeout(() => reject(new Error("SMTP server response timed out.")), 15000);
   });
   const read = (async () => {
     const lines = [];
@@ -55,6 +56,7 @@ async function readReply(reader, state) {
     while (true) {
       const boundary = state.buffer.indexOf("\r\n");
       if (boundary < 0) {
+        if (state.buffer.length > 8192) throw new Error("SMTP server response is too large.");
         const chunk = await reader.read();
         if (chunk.done) throw new Error("SMTP connection closed unexpectedly.");
         state.buffer += new TextDecoder().decode(chunk.value, { stream: true });
@@ -62,6 +64,7 @@ async function readReply(reader, state) {
       }
       const line = state.buffer.slice(0, boundary);
       state.buffer = state.buffer.slice(boundary + 2);
+      if (line.length > 1000 || lines.length >= 20) throw new Error("SMTP server response is too large.");
       lines.push(line);
       const match = line.match(/^(\d{3})([ -])/);
       if (!match) throw new Error("SMTP server returned an invalid response.");
@@ -70,7 +73,11 @@ async function readReply(reader, state) {
       if (match[2] === " ") return { code: Number(code), lines };
     }
   })();
-  return await Promise.race([read, timeout]);
+  try {
+    return await Promise.race([read, timeout]);
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
 
 function assertReply(reply, allowed) {
