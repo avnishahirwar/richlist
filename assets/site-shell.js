@@ -9,17 +9,24 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   if (menu && nav) {
-    const setMenuOpen = open => {
+    const setMenuOpen = (open, options = {}) => {
       menu.setAttribute("aria-expanded", String(open));
       menu.setAttribute("aria-label", open
         ? (hindi ? "नेविगेशन बंद करें" : "Close navigation")
         : (hindi ? "नेविगेशन खोलें" : "Open navigation"));
       menu.textContent = open ? "×" : "☰";
       nav.classList.toggle("open", open);
+      if (open && options.focusFirst) {
+        nav.querySelector("a[href]")?.focus({ preventScroll: true });
+      }
+      if (!open && options.restoreFocus) {
+        menu.focus({ preventScroll: true });
+      }
     };
 
     menu.addEventListener("click", () => {
-      setMenuOpen(menu.getAttribute("aria-expanded") !== "true");
+      const open = menu.getAttribute("aria-expanded") !== "true";
+      setMenuOpen(open, { focusFirst: open });
     });
 
     nav.addEventListener("click", event => {
@@ -27,7 +34,9 @@
     });
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false, { restoreFocus: true });
+      }
     });
 
     document.addEventListener("click", event => {
