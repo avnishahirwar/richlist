@@ -16,6 +16,8 @@ export async function onRequestPost({ request, env }) {
   }
   if (!env.RICHDB) return json({ error: "Account storage is unavailable." }, 503);
 
+  const contentLength = Number(request.headers.get("Content-Length") || 0);
+  if (contentLength > 2048) return json({ error: "Request is too large." }, 413);
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -39,8 +41,8 @@ export async function onRequestPost({ request, env }) {
     const id = crypto.randomUUID();
     const expiresAt = now + 30 * 60;
     await env.RICHDB.prepare(
-      "DELETE FROM auth_email_tokens WHERE user_id = ? AND purpose = 'password_reset' AND used_at IS NULL"
-    ).bind(user.id).run();
+      "DELETE FROM auth_email_tokens WHERE expires_at <= ? OR (user_id = ? AND purpose = 'password_reset' AND used_at IS NULL)"
+    ).bind(now, user.id).run();
     await env.RICHDB.prepare(
       "INSERT INTO auth_email_tokens (id, user_id, email, purpose, token_hash, attempts, created_at, expires_at) VALUES (?, ?, ?, 'password_reset', ?, 0, ?, ?)"
     ).bind(id, user.id, user.email, tokenHash, now, expiresAt).run();
