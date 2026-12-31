@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const code = typeof body.code === "string" ? body.code.trim() : "";
   const fullName = typeof body.fullName === "string" ? body.fullName.trim().slice(0, 120) : "";
-  const requestedPassword = typeof body.password === "string" ? body.password : "";
+  const requestedPassword = env.LOCAL_EMAIL_AUTH_ENABLED === "true" && typeof body.password === "string" ? body.password : "";
   if (email.length > 254 || !EMAIL_RE.test(email) || !/^\d{8}$/.test(code)) {
     return json({ error: "Enter the email address and the 8-digit code." }, 400);
   }
