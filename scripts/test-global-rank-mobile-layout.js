@@ -26,7 +26,8 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
     assert.ok(mobileCell,path+" row "+(i+1)+" must have a mobile rank stack.");
     const mobile=[...mobileCell[0].matchAll(/class="rank-entry" data-rank-key="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(mobile,keys,path+" row "+(i+1)+" must show World, India, MP and Bhopal in order.");
-    assert.match(mobileCell[0],/rank-value rank-number/,path+" row "+(i+1)+" must retain the world rank sorting hook.");
+    const worldHasRank=/<td class="rank-cell rank-number" data-rank-key="world"/.test(row);
+    assert.equal(mobileCell[0].includes('class="rank-value rank-number"'),worldHasRank,path+" row "+(i+1)+" must preserve the source world-rank availability.");
   }
 }
 
