@@ -27,6 +27,6 @@ assert.notEqual(await hmacSha256Hex(base.SMTP_PASSWORD, "otp-token@example.com:8
 assert.equal(constantTimeEqual(digest, digest), true);
 assert.equal(constantTimeEqual(digest, "0".repeat(64)), false);
 assert.equal(constantTimeEqual(digest, digest.slice(1)), false);
-assert.throws(() => isSmtpConfigured(null) && hmacSha256Hex("short", "x"));
+await assert.rejects(() => hmacSha256Hex("short", "x"), /not configured/i);
 
 console.log("RICHLIST first-party email-auth helper checks passed.");
