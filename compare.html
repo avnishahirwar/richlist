@@ -18,7 +18,7 @@
 <main class="directory-section ranking-page">
 <div class="ranking-hero">
 <div class="eyebrow">RICHLIST · FREE COMPARISON TOOL</div>
-<h1>Compare your net worth</h1><p>Enter your net worth in lakh or crore, optionally add your monthly salary and savings, then compare with up to four profiles that have a source-backed wealth estimate or published reference. Your report includes available salary/savings timelines, compound-growth projections, inflation-adjusted targets and charts. Download a high-resolution PNG report, share it from supported devices, or print/save as PDF. Leave return/inflation assumptions blank to use 0%. Your entries stay in this browser.</p><p class="profile-meta">This tool is free to use. No account or subscription is required.</p>
+<h1>Compare your net worth</h1><p>Enter your net worth, monthly salary and monthly savings/investment, then compare with up to four source-backed rich-person profiles. The report shows how long the target equals your gross salary or savings (seconds through years), plus illustrative FD / RD-style and SIP projections for 1, 5 and 10 years. Edit the example interest/return assumptions and inflation. Download the PNG report, share it from supported devices, or print/save as PDF. Your entries stay in this browser.</p><p class="profile-meta">This tool is free to use. No account or subscription is required.</p>
 </div>
 <div class="ranking-layout">
 <div class="ranking-main">
@@ -35,11 +35,14 @@
 <label for="monthly-salary">Monthly salary (optional) <span id="monthly-salary-currency">(₹ / month)</span>
 <input id="monthly-salary" name="monthly_salary" type="number" min="0" step="any" placeholder="e.g. 50000" inputmode="decimal">
 </label>
-<label for="monthly-savings">Monthly savings (optional) <span id="monthly-savings-currency">(₹ / month)</span>
+<label for="monthly-savings">Monthly savings / monthly investment (optional) <span id="monthly-savings-currency">(₹ / month)</span>
 <input id="monthly-savings" name="monthly_savings" type="number" min="0" step="any" placeholder="e.g. 10000" inputmode="decimal">
 </label>
-<label for="annual-return-rate">Assumed annual investment return (optional, %)
-<input id="annual-return-rate" name="annual_return_rate" type="number" min="-99.9" max="100" step="0.1" placeholder="Leave blank for 0%" inputmode="decimal">
+<label for="annual-return-rate">Illustrative annual SIP return (%)
+<input id="annual-return-rate" name="annual_return_rate" type="number" min="-99.9" max="100" step="0.1" value="12" placeholder="12" inputmode="decimal">
+</label>
+<label for="fd-interest-rate">Illustrative annual FD / RD interest (%)
+<input id="fd-interest-rate" name="fd_interest_rate" type="number" min="0" max="20" step="0.1" value="7" placeholder="7" inputmode="decimal">
 </label>
 <label for="annual-inflation-rate">Assumed annual inflation (optional, %)
 <input id="annual-inflation-rate" name="annual_inflation_rate" type="number" min="0" max="50" step="0.1" placeholder="Leave blank for 0%" inputmode="decimal">
@@ -71,5 +74,5 @@
 </div>
 </main>
 <footer class="site-footer"><a href="./">RICHLIST home</a><div class="footer-links"><a href="./methodology.html">Methodology</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></div><p>RICHLIST comparison is informational only and does not verify an individual's personal financial position.</p></footer>
-<script type="module" src="/assets/compare.js?v=898e23d96256fc48"></script>
+<script type="module" src="/assets/compare.js?v=fd-sip-20261231"></script>
 </body></html>
