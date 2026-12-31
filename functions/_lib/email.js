@@ -7,7 +7,7 @@ export function isSmtpConfigured(env) {
   const password = String(env?.SMTP_PASSWORD || "");
   const from = String(env?.SMTP_FROM || username).trim();
   const port = Number(env?.SMTP_PORT || 465);
-  const allowedZohoHost = /^smtp(?:pro)?\\.zoho\\.(?:com|in|eu|jp|sa|com\\.au|com\\.cn)$/i.test(host);
+  const allowedZohoHost = /^smtp(?:pro)?\.zoho\.(?:com|in|eu|jp|sa|com\.au|com\.cn)$/i.test(host);
   return allowedZohoHost &&
     EMAIL_RE.test(username) &&
     EMAIL_RE.test(from) &&
