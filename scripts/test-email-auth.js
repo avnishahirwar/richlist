@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { webcrypto } from "node:crypto";
+
+if (!globalThis.crypto) globalThis.crypto = webcrypto;
+
+const { isSmtpConfigured, hmacSha256Hex, constantTimeEqual } = await import("../functions/_lib/email.js");
+
+const base = {
+  SMTP_HOST: "smtp.zoho.in",
+  SMTP_PORT: "465",
+  SMTP_USERNAME: "avnishahirwar@zohomail.in",
+  SMTP_FROM: "avnishahirwar@zohomail.in",
+  SMTP_PASSWORD: "test-only-placeholder-secret"
+};
+
+assert.equal(isSmtpConfigured(base), true);
+assert.equal(isSmtpConfigured({ ...base, SMTP_PASSWORD: "" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_PORT: "587" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "smtp.zoho.in:465" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_USERNAME: "not-an-email" }), false);
+assert.equal(isSmtpConfigured({ ...base, SMTP_FROM: "wrong" }), false);
+
+const digest = await hmacSha256Hex(base.SMTP_PASSWORD, "otp-token@example.com:12345678");
+assert.match(digest, /^[a-f0-9]{64}$/);
+assert.equal(await hmacSha256Hex(base.SMTP_PASSWORD, "otp-token@example.com:12345678"), digest);
+assert.notEqual(await hmacSha256Hex(base.SMTP_PASSWORD, "otp-token@example.com:87654321"), digest);
+assert.equal(constantTimeEqual(digest, digest), true);
+assert.equal(constantTimeEqual(digest, "0".repeat(64)), false);
+assert.equal(constantTimeEqual(digest, digest.slice(1)), false);
+assert.throws(() => isSmtpConfigured(null) && hmacSha256Hex("short", "x"));
+
+console.log("RICHLIST first-party email-auth helper checks passed.");
