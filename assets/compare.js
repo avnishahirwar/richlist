@@ -126,7 +126,7 @@ import {
     minutes:"मिनट",
     hours:"घंटे",
     days:"दिन",
-    weeks:"वीक",
+    weeks:"सप्ताह",
     months:"माह",
     years:"वर्ष",
     perSecond:"प्रति सेकंड",
@@ -169,8 +169,8 @@ import {
     sipTargetTime:"SIP अनुमान के अनुसार लक्ष्य तक समय",
     annualInflation:"मान्य सालाना महँगाई दर",
     advancedProjection:"Compound Growth और महँगाई के आधार पर प्रोजेक्शन",
-    projectionChart:"10 वर्ष बाद अनुमानित संपत्ति बनाम महँगाई से बढ़ा लक्ष्य",
-    projectionChartNote:"हरा बार आपकी मान्यताओं के आधार पर अनुमानित संपत्ति है; सुनहरा बार लक्ष्य का महँगाई-समायोजित भविष्य मूल्य है।",
+    projectionChart:"10 वर्ष का FD बनाम SIP अनुमान",
+    projectionChartNote:"हरे बार FD / RD-जैसे और SIP अनुमानित मूल्य दिखाते हैं; सुनहरा बार महँगाई-समायोजित लक्ष्य दिखाता है।",
     ourProjection:"आपकी अनुमानित संपत्ति",
     targetAfterInflation:"महँगाई के बाद लक्ष्य",
     projectedNetWorth:"अनुमानित संपत्ति",
@@ -182,9 +182,8 @@ import {
     notReached:"100 वर्ष में लक्ष्य तक नहीं पहुँचा",
     projectionAssumptions:"Compound प्रोजेक्शन में पूरी मौजूदा संपत्ति पर समान सालाना SIP रिटर्न, मासिक निवेश महीने के अंत में और लक्ष्य पर समान सालाना महँगाई मानी गई है। टैक्स, शुल्क, निकासी, आय/बचत में बढ़ोतरी और रिटर्न के उतार-चढ़ाव शामिल नहीं हैं।",
     fdProjectionAssumptions:"FD / RD-जैसे उदाहरण में पूरी शुरुआती संपत्ति को एकमुश्त निवेश और हर महीने की बचत को महीने के अंत में recurring deposit माना गया है। वास्तविक FD/RD दर, अवधि, compounding, टैक्स, TDS और बैंक की शर्तें अलग हो सकती हैं; यह बैंक ऑफर नहीं है।",
-    sipProjectionAssumptions:"SIP उदाहरण में शुरुआती संपत्ति को शुरुआती निवेश और मासिक बचत को महीने के अंत में SIP माना गया है। 12% केवल editable अनुमान है; mutual fund returns market-linked हैं और guaranteed नहीं हैं।",
+    sipProjectionAssumptions:"SIP उदाहरण में शुरुआती संपत्ति को शुरुआती निवेश और मासिक बचत को महीने के अंत में SIP माना गया है। दर्ज रिटर्न केवल editable अनुमान है; mutual fund returns market-linked हैं और guaranteed नहीं हैं।",
     rateValidation:"FD / RD ब्याज 0%–20%, SIP रिटर्न -99.9%–100% और महँगाई 0%–50% के बीच दर्ज करें।",
-    rateValidation:"रिटर्न -99.9% से 100% और महँगाई 0% से 50% के बीच दर्ज करें।",
     currencyReset:"मुद्रा बदली गई है। कृपया उसी नई मुद्रा में मासिक सैलरी और बचत दोबारा दर्ज करें।",
     unitLakh:"लाख",
     unitCrore:"करोड़",
@@ -319,8 +318,8 @@ import {
     sipTargetTime:"Time to target under SIP assumptions",
     annualInflation:"Assumed annual inflation",
     advancedProjection:"Compound-growth and inflation-adjusted projection",
-    projectionChart:"10-year projected wealth vs inflation-adjusted target",
-    projectionChartNote:"Green bars show projected wealth using your assumptions; gold bars show each published target increased by assumed inflation.",
+    projectionChart:"10-year FD vs SIP projection",
+    projectionChartNote:"Green bars show the FD / RD-style and SIP estimates; gold bars show the inflation-adjusted published target.",
     ourProjection:"Your projected wealth",
     targetAfterInflation:"Target after inflation",
     projectedNetWorth:"Projected net worth",
@@ -332,9 +331,8 @@ import {
     notReached:"Target not reached within 100 years",
     projectionAssumptions:"The compound projection assumes the entire starting net worth is invested, monthly savings are invested at each month-end, and the target grows at the assumed annual inflation rate. Taxes, fees, withdrawals, rising income/savings and return volatility are excluded.",
     fdProjectionAssumptions:"The FD / RD-style illustration treats the starting net worth as a lump-sum deposit and each monthly saving as a recurring-deposit-like contribution at month-end. Actual FD/RD rates, tenure, compounding, tax, TDS and bank terms vary; this is not a bank offer.",
-    sipProjectionAssumptions:"The SIP illustration treats starting net worth as an initial investment and monthly savings as month-end SIP contributions. 12% is an editable illustration only; mutual-fund returns are market-linked and not guaranteed.",
+    sipProjectionAssumptions:"The SIP illustration treats starting net worth as an initial investment and monthly savings as month-end SIP contributions. The entered rate is an editable illustration only; mutual-fund returns are market-linked and not guaranteed.",
     rateValidation:"Enter FD / RD interest from 0% to 20%, SIP return from -99.9% to 100%, and inflation from 0% to 50%.",
-    rateValidation:"Enter annual return from -99.9% to 100% and inflation from 0% to 50%.",
     currencyReset:"Currency changed. Please re-enter monthly salary and savings in the newly selected currency.",
     unitLakh:"lakh",
     unitCrore:"crore",
@@ -934,7 +932,7 @@ import {
     eligible.forEach(item=>{
       const fdProjection=item.finance.fdProjection.tenYears;
       const sipProjection=item.finance.projection.tenYears;
-      rows.push({label:item.name+" · "+copy.fdProjectedTenYears,value:fdProjection.projectedWealth,formatted:formatNetWorth(fdProjection.projectedWealth,item.valueCurrency),kind:"profile"});
+      rows.push({label:item.name+" · "+copy.fdProjectedTenYears,value:fdProjection.projectedWealth,formatted:formatNetWorth(fdProjection.projectedWealth,item.valueCurrency),kind:"you"});
       rows.push({label:item.name+" · "+copy.sipProjectedTenYears,value:sipProjection.projectedWealth,formatted:formatNetWorth(sipProjection.projectedWealth,item.valueCurrency),kind:"you"});
       rows.push({label:item.name+" · "+copy.targetAfterInflation,value:sipProjection.inflationAdjustedTarget,formatted:formatNetWorth(sipProjection.inflationAdjustedTarget,item.valueCurrency),kind:"profile"});
     });
