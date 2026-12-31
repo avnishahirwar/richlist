@@ -24,8 +24,12 @@ for(const row of data.records){
     assert.equal(row.photo_status,"not_available_under_verified_reuse_license");
   }
 }
-assert.doesNotMatch(JSON.stringify(data),/estimated_net_worth|rank_global_2026|as_of_date/i,
-  "Annual list data must remain separate from current RICHLIST profile values.");
+for(const row of data.records){
+  assert.ok(!Object.hasOwn(row,"estimated_net_worth"),"Annual rows must not copy current profile wealth.");
+  assert.ok(!Object.hasOwn(row,"rank_global_2026"),"Annual rows must not overwrite current global ranks.");
+  assert.ok(!Object.hasOwn(row,"as_of_date"),"Annual rows must not reuse current profile valuation dates.");
+}
+assert.equal(data.valuation_as_of_date,"2026-03-01","Annual valuation date belongs to the annual source dataset.");
 
 for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   const html=fs.readFileSync(path,"utf8");
