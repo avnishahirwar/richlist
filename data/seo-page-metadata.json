@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T11:23:51.289Z",
+  "generated_at": "2026-12-31T11:31:56.517Z",
   "source": "RICHLIST HTML and first-party billionaire profile records",
   "note": "Target keyword planning and legacy meta keywords are descriptive metadata, not a Google ranking guarantee. Google Search does not use the meta keywords tag for indexing or ranking.",
   "social_card": {
@@ -10887,6 +10887,28 @@
         "Renuka Jagtiani business profile",
         "Landmark Group",
         "dated wealth estimate"
+      ],
+      "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
+      "image_alt": "RICHLIST — Global Billionaire Intelligence",
+      "page_images": []
+    },
+    "reset-password.html": {
+      "language": "en",
+      "title": "Reset password — RICHLIST",
+      "description": "Choose a new password for your RICHLIST account. The recovery link can be used once and expires after 30 minutes. After a successful reset, other active…",
+      "canonical": "https://richlist.pages.dev/reset-password",
+      "robots": "noindex,nofollow",
+      "focus_keyword": "Reset your password.",
+      "secondary_keywords": [
+        "Reset your password. RICHLIST",
+        "billionaire intelligence",
+        "business research"
+      ],
+      "meta_keywords": [
+        "Reset your password.",
+        "Reset your password. RICHLIST",
+        "billionaire intelligence",
+        "business research"
       ],
       "open_graph_image": "https://richlist.pages.dev/assets/seo/richlist-social-card.png",
       "image_alt": "RICHLIST — Global Billionaire Intelligence",
