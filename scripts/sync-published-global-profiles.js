@@ -21,11 +21,27 @@ function slugFromRow(row) {
 }
 
 function rankFromRow(row) {
-  const source = row.match(/\bdata-source-rank=["'](\d+)["']/i);
-  if (source) return Number(source[1]);
   const match = row.match(/data-rank-key=["']world["'][^>]*data-rank-value=["'](\d+)["']/i);
-  if (match) return Number(match[1]);
-  return Number.POSITIVE_INFINITY;
+  return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
+}
+
+function hasDatedIndividualWealth(profile) {
+  if (!profile || profile.compare_eligible === false) return false;
+  const scope = String(profile.wealth_scope || "").toLowerCase();
+  if (/family|group|joint|combined/.test(scope)) return false;
+  if (!String(profile.estimated_net_worth || "").trim() ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(String(profile.as_of_date || ""))) return false;
+  return Array.isArray(profile.sources) && profile.sources.some(source => {
+    try { return new URL(source?.url || "").protocol === "https:"; }
+    catch { return false; }
+  });
+}
+
+function isWorldPersonalRankEligible(profile) {
+  return Boolean(profile &&
+    Number.isInteger(profile.rank_global_personal_2026) &&
+    profile.rank_global_personal_2026 > 0 &&
+    hasDatedIndividualWealth(profile));
 }
 
 function syncPersonalRankCell(row, profile, hindi) {
@@ -301,7 +317,7 @@ function syncOneWorldPage(relativePath, people, hindi) {
   }).map(row => {
     const profile = peopleBySlug.get(slugFromRow(row));
     return profile ? syncPersonalRankCell(row, profile, hindi) : row;
-  });
+  }).filter(row => isWorldPersonalRankEligible(peopleBySlug.get(slugFromRow(row))));
   deduped.sort((a, b) => {
     const rankDiff = rankFromRow(a) - rankFromRow(b);
     if (Number.isFinite(rankDiff) && rankDiff !== 0) return rankDiff;
