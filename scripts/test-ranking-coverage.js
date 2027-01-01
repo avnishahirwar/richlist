@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { buildRankingCoverage } from "../functions/_lib/ranking-coverage.js";
 
 const rows = [
@@ -37,3 +38,34 @@ assert.equal(byKey.bhopal.candidates.find(person => person.slug === "fake-rank")
 assert.ok(byKey.bhopal.ranked.find(person => person.slug === "bhopal-two").familyLinked);
 assert.equal(buildRankingCoverage(rows, 500).target, 50);
 console.log("RICHLIST four-scope ranking coverage tests passed.");
+
+import fs from "node:fs";
+
+const regionalResearchQueue = JSON.parse(
+  fs.readFileSync(new URL("../data/regional-research-leads.json", import.meta.url), "utf8")
+);
+assert.equal(regionalResearchQueue.reviewed_at, "2027-01-01");
+assert.equal(regionalResearchQueue.source.published_date, "2025-10-02");
+assert.equal(regionalResearchQueue.candidates.length, 5);
+assert.equal(
+  new Set(regionalResearchQueue.candidates.map(candidate => candidate.candidate_id)).size,
+  regionalResearchQueue.candidates.length,
+  "Historical research candidates must have unique stable IDs."
+);
+for (const candidate of regionalResearchQueue.candidates) {
+  assert.ok(candidate.name && candidate.company, "Every historical lead needs a name and business disambiguator.");
+  assert.equal(candidate.city, "Indore");
+  assert.equal(candidate.state, "Madhya Pradesh");
+  assert.equal(candidate.status, "historical_research_candidate");
+  assert.ok(["needs_primary_source", "ambiguous_name_collision"].includes(candidate.identity_status));
+  assert.ok(!("estimated_net_worth" in candidate), "Historical leads must not receive an invented wealth estimate.");
+  assert.ok(!("wealth_estimate_value" in candidate), "Historical leads must not receive a numeric wealth value.");
+  assert.ok(!("rank" in candidate) && !("regional_rankings" in candidate),
+    "Historical leads must not be assigned a current wealth rank.");
+}
+const ambiguousLead = regionalResearchQueue.candidates.find(candidate =>
+  candidate.candidate_id === "vinod-kumar-agarwal-gr-infra"
+);
+assert.equal(ambiguousLead?.identity_status, "ambiguous_name_collision");
+assert.match(ambiguousLead.review_note, /do not merge/i);
+
