@@ -48,6 +48,22 @@ function getAttr(tag, name) {
   return match ? decode(match[2]) : null;
 }
 
+function removeRetiredHindiLinks(html, relative) {
+  const pageUrl = new URL(ORIGIN + "/" + relative.replace(/^\/+/, ""));
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+    const openingTag = anchor.match(/^<a\b[^>]*>/i)?.[0] || "";
+    const href = getAttr(openingTag, "href");
+    if (!href) return anchor;
+    try {
+      const target = new URL(href, pageUrl);
+      const retiredHindiRoute = target.pathname === "/hi" || target.pathname.startsWith("/hi/");
+      return target.origin === ORIGIN && retiredHindiRoute ? "" : anchor;
+    } catch {
+      return anchor;
+    }
+  });
+}
+
 function setAttr(tag, name, value) {
   const escaped = escapeHtml(value);
   const re = new RegExp("(\\b" + name + "\\s*=\\s*)(['\"])([\\s\\S]*?)\\2", "i");
@@ -507,6 +523,7 @@ for (const file of htmlFiles) {
     return /^(?:\/|\.\/|\.\.\/)?hi(?:\/|$)/i.test(relativeHref) ? "" : tag;
   });
 
+  html = removeRetiredHindiLinks(html, relative);
   fs.writeFileSync(file, html);
 
   const imageList = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => {
