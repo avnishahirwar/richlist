@@ -236,29 +236,14 @@ function buildAnnualRow(profile, hindi) {
     '</tr>';
 }
 
-function replaceCandidateSection(html, people, hindi) {
+function replaceCandidateSection(html) {
   const start = html.indexOf(START);
   const end = start >= 0 ? html.indexOf(END, start) : -1;
   if (start < 0 || end < 0) return html;
-  const annualProfiles = people.filter(profile =>
-    profile && profile.status === "published" && Number.isInteger(profile.forbes_annual_rank_2026)
-  ).sort((a,b) => a.forbes_annual_rank_2026 - b.forbes_annual_rank_2026 ||
-    String(a.name || "").localeCompare(String(b.name || "")));
-  const rows = annualProfiles.map(profile => buildAnnualRow(profile, hindi)).join("\n");
-  const section = hindi
-    ? '<section class="additional-profiles-section" id="annual-global-snapshot" aria-labelledby="additional-global-profiles">' +
-      '<div class="eyebrow">अलग वार्षिक स्रोत-स्नैपशॉट · 1 मार्च 2026</div>' +
-      '<h2 id="additional-global-profiles">अतिरिक्त वैश्विक वार्षिक प्रोफ़ाइल</h2>' +
-      '<p class="ranking-note">पहले पहचाने गए सभी 47 वैश्विक नामों के लिए अब द्विभाषी, स्रोत-आधारित प्रोफ़ाइल उपलब्ध हैं। नीचे दी गई वार्षिक संपत्ति और स्रोत रैंक 1 मार्च 2026 के मूल्यांकन आधार पर हैं; इन्हें 30 दिसंबर 2026 के रियल-टाइम व्यक्तिगत रैंक, दैनिक बदलाव या तुलना में नहीं मिलाया गया है। संयुक्त पारिवारिक अनुमान व्यक्तिगत संपत्ति नहीं हैं। प्रत्येक प्रोफ़ाइल में स्रोत और मूल्यांकन तारीख अलग से दी गई है।</p>' +
-      '<table class="ranking-table annual-global-table" id="forbes-annual-profile-table"><thead><tr><th>वार्षिक स्रोत रैंक</th><th>व्यक्ति / प्रोफ़ाइल</th><th>वार्षिक तीसरे-पक्ष का अनुमान</th><th>1 मार्च 2026 की रिपोर्टेड आयु</th><th>देश</th><th>उद्योग</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="profile-meta">परिवार प्रोफ़ाइल में दिखाई गई आयु केवल नामित प्रमुख व्यक्ति की है; परिवार के सभी सदस्यों की नहीं।</p></section>'
-    : '<section class="additional-profiles-section" id="annual-global-snapshot" aria-labelledby="additional-global-profiles">' +
-      '<div class="eyebrow">SEPARATE ANNUAL SOURCE SNAPSHOT · 1 MARCH 2026</div>' +
-      '<h2 id="additional-global-profiles">Additional global annual profiles</h2>' +
-      '<p class="ranking-note">All 47 previously identified global names now have bilingual, source-backed profiles. The annual wealth estimates and source ranks below use a 1 March 2026 valuation basis; they are not mixed into the 30 December 2026 real-time personal-rank column, daily movers or current-date comparisons. Combined family fortunes are not treated as individual wealth. Each profile carries its own source and valuation date.</p>' +
-      '<table class="ranking-table annual-global-table" id="forbes-annual-profile-table"><thead><tr><th>Annual source rank</th><th>Person / profile</th><th>Annual third-party estimate</th><th>Reported age on 1 March 2026</th><th>Country</th><th>Industry</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="profile-meta">For family profiles, the age shown belongs only to the principal person named in the entry, not every family member.</p></section>';
-  return html.slice(0,start) + START + "\n" + section + "\n" + END + html.slice(end + END.length);
+  // The public World page is a strict 50-row list. Annual-source research profiles
+  // remain published as separate profile records and in Admin research, not as
+  // a second, extra 47-row section beneath the Top 50.
+  return html.slice(0, start) + START + "\n" + END + html.slice(end + END.length);
 }
 
 function updateItemList(html, slugs, peopleBySlug, hindi) {
@@ -324,31 +309,34 @@ function syncOneWorldPage(relativePath, people, hindi) {
     if (!Number.isFinite(rankDiff) && Number.isFinite(rankFromRow(b))) return 1;
     return rowName(a).localeCompare(rowName(b), hindi ? "hi" : "en");
   });
-  const nextBody = '<tbody id="ranking-table-body">\n' + deduped.join("\n") + '\n</tbody>';
+  // Keep the published World list at the requested maximum of 50.
+  // Tied source ranks may yield more candidates; order deterministically by
+  // source rank and name, then show only the first 50 public profile rows.
+  const topFiftyRows = deduped.slice(0, 50);
+  const nextBody = '<tbody id="ranking-table-body">' + "\n" +
+    topFiftyRows.join("\n") + "\n</tbody>";
   html = html.replace(bodyPattern, nextBody);
 
-
-
   const note = hindi
-    ? '<p class="ranking-note" data-annual-snapshot-note="true">इस निर्देशिका में प्रकाशक-रैंक और संपत्ति अनुमान अलग-अलग मूल्यांकन तारीखों के हो सकते हैं। नए Forbes वार्षिक प्रोफ़ाइलों का मूल्यांकन आधार 1 मार्च 2026 है; ये 30 दिसंबर 2026 के Forbes Real-Time स्नैपशॉट से अलग हैं। संयुक्त पारिवारिक संपत्ति की पंक्तियों में व्यक्तिगत रैंक उपलब्ध नहीं होगी; उन्हें व्यक्तिगत तुलना से बाहर रखा गया है। रैंक टाई होने पर 100 स्रोत-रैंक स्थानों में 100 से अधिक प्रोफ़ाइल दिख सकती हैं।</p>'
-    : '<p class="ranking-note" data-annual-snapshot-note="true">Publisher ranks and wealth estimates in this directory may use different valuation dates. The newly added Forbes annual profiles are valued as of 1 March 2026 and are separate from the 30 December 2026 Forbes Real-Time snapshot. Family-linked entries do not receive an individual personal rank and are excluded from individual comparisons. Tied publisher ranks can produce more than 100 profile rows within the first 100 rank positions.</p>';
-  if (!html.includes("data-annual-snapshot-note")) {
-    html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
-  }
+    ? '<p class="ranking-note" data-annual-snapshot-note="true">यह सार्वजनिक विश्व सूची अधिकतम 50 प्रोफ़ाइल दिखाती है। अलग वार्षिक स्रोत-सूची वाले अन्य शोध रिकॉर्ड उनकी व्यक्तिगत प्रोफ़ाइल और Admin research में उपलब्ध रहते हैं; उन्हें वर्तमान व्यक्तिगत संपत्ति रैंक में नहीं मिलाया जाता। परिवार/समूह की संयुक्त संपत्ति को व्यक्तिगत संपत्ति नहीं माना जाता।</p>'
+    : '<p class="ranking-note" data-annual-snapshot-note="true">This public World list shows at most 50 profiles. Other annual-source research records remain on their individual profiles and in Admin research; they are not mixed into current personal wealth ranks. Combined family/group wealth is not presented as an individual's personal fortune.</p>';
+  const notePattern = /<p\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\s\S]*?<\/p>/i;
+  if (notePattern.test(html)) html = html.replace(notePattern, note);
+  else html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
 
-  const statValues = [String(deduped.length), "100", deduped.length + "/100"];
+  const statValues = [String(topFiftyRows.length), "50", topFiftyRows.length + "/50"];
   let statIndex = 0;
   html = html.replace(/(<div class="ranking-stat"><strong>)([\s\S]*?)(<\/strong>)/g,
     (full, open, oldValue, close) => statIndex < 3
       ? open + statValues[statIndex++] + close
       : full);
   html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\s\S]*?(<\/span>)/,
-    "$1" + deduped.length + (hindi ? " प्रोफ़ाइलें" : " profiles") + "$2");
-  const orderedSlugs = deduped.map(slugFromRow);
+    "$1" + topFiftyRows.length + (hindi ? " प्रोफ़ाइलें" : " profiles") + "$2");
+  const orderedSlugs = topFiftyRows.map(slugFromRow);
   html = updateItemList(html, orderedSlugs, peopleBySlug, hindi);
-  html = replaceCandidateSection(html, people, hindi);
+  html = replaceCandidateSection(html);
   fs.writeFileSync(file, html);
-  return { file: relativePath, existingRows: existingRows.length, newRows: additions.length, finalRows: deduped.length, annualRows: people.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026)).length };
+  return { file: relativePath, existingRows: existingRows.length, newRows: additions.length, finalRows: topFiftyRows.length, annualRows: 0, annualSourceProfilesRetainedInResearch: people.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026)).length };
 }
 
 export function syncPublishedProfilePagesAndWorldDirectory(people) {
