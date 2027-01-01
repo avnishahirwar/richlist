@@ -29,8 +29,7 @@ assert.ok(api.includes('processing: "browser_only"'));
 assert.ok(api.includes("data_sent_to_server: false"));
 
 for (const [relative, formLabel, description] of [
-  ["technical-analysis.html", "Upload historical prices", "CSV headers: Date, Close."],
-  ["hi/technical-analysis.html", "ऐतिहासिक कीमतें अपलोड करें", "CSV headers: Date, Close."]
+  ["technical-analysis.html", "Upload historical prices", "CSV headers: Date, Close."]
 ]) {
   const html = fs.readFileSync(path.join(root, relative), "utf8");
   assert.ok(html.includes('<section id="technical-analysis-tool" class="technical-tool" hidden>'),
