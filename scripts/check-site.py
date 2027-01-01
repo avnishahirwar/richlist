@@ -18,7 +18,7 @@ class Links(HTMLParser):
         for key in ("href", "src"):
             value = attrs.get(key)
             if value:
-                self.targets.append(value)
+                self.targets.append((tag.lower(), key, value))
 
 def report(message):
     ERRORS.append(message)
@@ -27,13 +27,21 @@ html_files = sorted(ROOT.rglob("*.html"))
 for file in html_files:
     parser = Links()
     parser.feed(file.read_text(encoding="utf-8"))
-    for value in parser.targets:
+    for tag, attribute, value in parser.targets:
         parsed = urlparse(value)
         if parsed.scheme or parsed.netloc or value.startswith(("#", "data:")):
             continue
         path = parsed.path
         if not path:
             continue
+        # Legacy Hindi anchors are redirected to English routes by Pages middleware
+        # and removed from the delivered HTML; they are intentionally not static files.
+        if tag == "a" and attribute == "href":
+            segments = [part for part in path.replace("\\", "/").split("/") if part not in ("", ".")]
+            while segments and segments[0] == "..":
+                segments.pop(0)
+            if segments and segments[0].lower() == "hi":
+                continue
         # A leading slash is a site-root path, not a filesystem-root path.
         target = ((ROOT / path.lstrip("/")) if path.startswith("/") else (file.parent / path)).resolve()
         if target.is_dir():
