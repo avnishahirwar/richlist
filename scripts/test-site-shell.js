@@ -79,6 +79,7 @@ assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(english.header.includes('<option value="en" selected>English</option>'));
 assert.ok(english.header.includes('<option value="hi">हिन्दी</option>'));
 const englishNav = english.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+assert.ok(!englishNav.includes('href="/locations.html"'), "English Menu must not show Indian States.");
 assert.ok(!englishNav.includes('href="/hi/"'), "Language switching must not be inside the collapsible menu.");
 assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'),
   "The language selector must be positioned in the top header row.");
@@ -104,6 +105,7 @@ assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
 assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
 assert.ok(hindi.header.includes('<option value="hi" selected>हिन्दी</option>'));
 const hindiNav = hindi.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+assert.ok(!hindiNav.includes('href="/hi/locations.html"'), "Hindi Menu must not show भारतीय राज्य.");
 
 for (const href of ["/madhya-pradesh-districts.html", "/about.html"]) {
   assert.ok(!englishNav.includes('href="' + href + '"'), "English Menu must not show " + href + ".");
