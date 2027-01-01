@@ -184,10 +184,17 @@ assert.equal(sudhirAgarwal.regional_rankings.bhopal_2026, 6);
 assert.equal(sudhirAgarwal.estimated_net_worth, null, "Do not infer individual wealth from family or company holdings.");
 assert.equal(sudhirAgarwal.date_of_birth, "1967-07-20");
 assert.equal(sudhirAgarwal.date_of_birth_source.publisher, "D.B. Corp Ltd.");
+for (const path of ["sudhir-agarwal.html","hi/sudhir-agarwal.html"]) {
+  const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  assert.ok(html.includes('"birthDate":"1967-07-20"'), path + " must retain the source-verified birth date in Person structured data.");
+  assert.ok(html.includes("AGM Notice FY 2025-26"), path + " must retain the company's public DOB source.");
+  assert.ok(html.includes("No independently attributable personal net-worth estimate") ||
+    html.includes("व्यक्तिगत नेट-वर्थ का सत्यापित अनुमान उपलब्ध नहीं"),
+    path + " must disclose that a personal wealth estimate is not verified.");
+}
 for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"]) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
-  assert.ok(html.includes('data-age="59" data-age-band="50-59"'), path + " must show the officially disclosed age.");
-  assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
+  assert.ok(!html.includes("sudhir-agarwal"), path + " must not rank a person whose individual net-worth estimate is not established.");
 }
 assert.equal(sudhirAgarwal.compare_eligible, false);
 
@@ -286,14 +293,14 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 100, "Age"],
-  ["madhya-pradesh-top-100.html", 12, "Age"],
-  ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 100, "आयु"],
-  ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
-  ["hi/bhopal-top-100.html", 6, "आयु"]
+  ["global-top-100.html", 37, "Age"],
+  ["india-top-100.html", 50, "Age"],
+  ["madhya-pradesh-top-100.html", 5, "Age"],
+  ["bhopal-top-100.html", 3, "Age"],
+  ["hi/global-top-100.html", 37, "आयु"],
+  ["hi/india-top-100.html", 50, "आयु"],
+  ["hi/madhya-pradesh-top-100.html", 5, "आयु"],
+  ["hi/bhopal-top-100.html", 3, "आयु"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
@@ -306,8 +313,8 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   const statValues = [...html.matchAll(/<div class="ranking-stat"><strong>(.*?)<\/strong>/g)]
     .map(match => match[1]);
   assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
-  assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
-  assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
+  assert.equal(statValues[1], "50", path + " must preserve the intended Top 50 list capacity.");
+  assert.equal(statValues[2], expectedRows + "/50", path + " coverage badge must match actual list rows and the 50-profile target.");
   const visibleCountText = path.startsWith("hi/") ? expectedRows + " प्रोफ़ाइलें" : expectedRows + " profiles";
   assert.ok(html.includes('id="ranking-result-count">' + visibleCountText),
     path + " visible result count must match the static profile rows.");
@@ -321,6 +328,15 @@ const globalHtml = fs.readFileSync(new URL("../global-top-100.html", import.meta
 for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,"53 years"]]) {
   assert.ok(globalHtml.includes('data-age="' + age + '"'), "Global list must include source-derived age " + age + ".");
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
+}
+
+const globalRows = [...globalHtml.matchAll(/<tr class="ranking-row"[^>]*>[\s\S]*?<\/tr>/gi)].map(match => match[0]);
+for (const slug of ["larry-page", "sergey-brin"]) {
+  const row = globalRows.find(item =>
+    item.includes('href="./' + slug + '"') || item.includes('href="./' + slug + '.html"'));
+  assert.ok(row, "Global list must retain the published profile row for " + slug + ".");
+  assert.ok(row.includes('data-age="53"'), slug + " must calculate age 53 from its verified date of birth at the valuation date.");
+  assert.ok(row.includes("53 years"), slug + " must render the calculated age label.");
 }
 
 
@@ -375,13 +391,46 @@ for (const [slug,[rank,wealth,isFamily]] of Object.entries(worldBatchThree)) {
   assert.ok(isFamily?html.includes("Individual comparison unavailable")||html.includes("व्यक्तिगत तुलना उपलब्ध नहीं"):html.includes("Individual wealth comparison")||html.includes("व्यक्तिगत संपत्ति तुलना"),relative+" must disclose comparison eligibility.");
  }
 }
-const newWorldAges=[[87,"87 years"],[91,"91 years"],[40,"40 years"],[34,"34 years"],[44,"44 years"],[55,"55 years"]];
 const worldHtmlHiBatchThree=fs.readFileSync(new URL("../hi/global-top-100.html",import.meta.url),"utf8");
-for(const [age,label] of newWorldAges){
- assert.ok(globalHtml.includes('data-age="'+age+'"'),"English World directory must expose age "+age+".");
- assert.ok(globalHtml.includes(label),"English World directory must display "+label+".");
- assert.ok(worldHtmlHiBatchThree.includes('data-age="'+age+'"'),"Hindi World directory must expose age "+age+".");
- assert.ok(worldHtmlHiBatchThree.includes(age+" वर्ष"),"Hindi World directory must display "+age+" वर्ष.");
+const strictWorldAgeProfiles = published
+  .filter(profile => Number.isInteger(profile.rank_global_personal_2026) &&
+    profile.rank_global_personal_2026 > 0 &&
+    String(profile.estimated_net_worth || "").trim() &&
+    String(profile.as_of_date || "").trim() &&
+    profile.compare_eligible !== false &&
+    !/family|group|joint|combined/i.test(String(profile.wealth_scope || "")) &&
+    profile.sources?.some(source => String(source.url || "").startsWith("https://")))
+  .sort((a,b) => a.rank_global_personal_2026 - b.rank_global_personal_2026)
+  .slice(0,50);
+assert.equal(strictWorldAgeProfiles.length,37);
+function expectedAgeAtValuation(profile) {
+  const parseDate = value => {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+    if (!match) return null;
+    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() + 1 !== month || check.getUTCDate() !== day) return null;
+    return { year, month, day };
+  };
+  const valuation = parseDate(profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01");
+  const birth = profile.date_of_birth_status === "verified" ? parseDate(profile.date_of_birth) : null;
+  if (valuation && birth) {
+    let age = valuation.year - birth.year;
+    if (valuation.month < birth.month || (valuation.month === birth.month && valuation.day < birth.day)) age--;
+    return age >= 0 && age < 125 ? age : null;
+  }
+  if (profile.date_of_birth_status === "age_reported_only" &&
+      Number.isInteger(profile.reported_age) && profile.reported_age >= 0 && profile.reported_age < 125 &&
+      parseDate(profile.reported_age_as_of)) return profile.reported_age;
+  return null;
+}
+for (const profile of strictWorldAgeProfiles) {
+  const age = expectedAgeAtValuation(profile);
+  if (age === null) continue;
+  assert.ok(globalHtml.includes('data-age="' + age + '"') && globalHtml.includes(age + " years"),
+    "English World directory must show the valuation-date age for " + profile.slug + ".");
+  assert.ok(worldHtmlHiBatchThree.includes('data-age="' + age + '"') && worldHtmlHiBatchThree.includes(age + " वर्ष"),
+    "Hindi World directory must show the valuation-date age for " + profile.slug + ".");
 }
 
 const personalRankFieldCounts = {
@@ -438,14 +487,14 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Regional directories preserve every person-level rank. Bhopal uses one compact
 // Rank cell with four stacked values and a scope filter; other directories keep columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["रैंक"], stacked: true }
+  { path: "global-top-100.html", scope: "world", count: 37, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: 50, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: 5, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "bhopal-top-100.html", scope: "bhopal", count: 3, labels: ["Rank"], stacked: true },
+  { path: "hi/global-top-100.html", scope: "world", count: 37, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: 50, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: 5, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: 3, labels: ["रैंक"], stacked: true }
 ];
 const rankFieldForTest = {
   world: profile => profile.rank_global_personal_2026,
@@ -512,6 +561,7 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+assert.ok(homepageDirectoryRenderer.includes("visible = visible.slice(0, 50);"), "The Home directory must cap every geographic scope at 50 entries.");
 assert.ok(homepageDirectoryRenderer.includes("profile.rank_india_personal_2026") &&
   homepageDirectoryRenderer.includes("profile.rank_global_personal_2026"),
   "The homepage rank selector must use person-level ranks rather than source-list ranks.");
@@ -559,10 +609,11 @@ assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
 assert.ok(rankViewRenderer.includes("const getHomepageRankRecord = (profile, scope) =>") &&
-  rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]") &&
+  rankViewRenderer.includes("personalValue !== null && hasDatedIndividualWealth(profile)") &&
   rankViewRenderer.includes("getHomepageRankRecord(profile, selectedRankScope).value !== null") &&
-  rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>"),
-  "Homepage visibility must be driven by a personal rank or a publisher rank for the selected scope, never a global featured override.");
+  rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>") &&
+  rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]"),
+  "Homepage visibility must require a reviewed personal rank backed by a dated, individually attributable estimate; publisher-only and global featured ranks must not stand in for personal eligibility.");
 const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
 assert.equal(gautamAdani.rank_india_2026, 1, "The Forbes India family-list rank remains separately recorded.");

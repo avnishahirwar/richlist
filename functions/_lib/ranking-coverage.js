@@ -75,8 +75,30 @@ export function buildRankingCoverage(rows, target = 50) {
       .sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name));
 
     const rankedSlugs = new Set(ranked.map(item => item.person.slug));
+    const fieldRankedSlugs = new Set(fieldRanked.map(item => item.person.slug));
+    const excludedRanked = fieldRanked
+      .filter(item => !rankedSlugs.has(item.person.slug))
+      .sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name))
+      .slice(0, limit)
+      .map(item => {
+        const familyLinked = isFamilyLinked(item.person);
+        const datedWealthEstimate = hasWealthEstimate(item.person);
+        return {
+          slug: item.person.slug,
+          name: item.person.name,
+          rank: item.rank,
+          location: locationText(item.person),
+          familyLinked,
+          hasWealthEstimate: datedWealthEstimate,
+          reason: familyLinked
+            ? "Family/group-linked estimate is not an individual wealth figure"
+            : "A dated, source-backed personal net-worth estimate is not established",
+          asOfDate: item.person.as_of_date || null,
+          wealthScope: item.person.wealth_scope || "Not independently established"
+        };
+      });
     const candidates = people
-      .filter(person => !rankedSlugs.has(person.slug) && isCandidateForScope(person, scope.key))
+      .filter(person => !fieldRankedSlugs.has(person.slug) && isCandidateForScope(person, scope.key))
       .map(person => {
         const recordedRank = positiveRank(readPath(person, scope.rankPath));
         const familyLinked = isFamilyLinked(person);
@@ -122,6 +144,7 @@ export function buildRankingCoverage(rows, target = 50) {
         hasWealthEstimate: true,
         asOfDate: item.person.as_of_date || null
       })),
+      excludedRanked,
       candidates
     };
   });
@@ -130,6 +153,6 @@ export function buildRankingCoverage(rows, target = 50) {
     target: limit,
     publishedPeopleReviewed: people.length,
     scopes,
-    policy: "Only published profiles with a positive integer geographic/personal rank, a dated net-worth estimate and at least one HTTPS source count toward the target. Family/group-linked estimates and profiles without a dated, source-backed personal estimate are excluded; they remain research leads, not ranked rich-person claims."
+    policy: "Only published profiles with a positive integer scope-specific rank, a dated net-worth estimate and at least one HTTPS source count toward a 50-person individual target. Profiles with an existing positive rank field but family/group-linked wealth or incomplete estimate evidence are recorded separately under excludedRanked and are never returned as unranked research candidates. Truly unranked profiles remain research leads."
   };
 }

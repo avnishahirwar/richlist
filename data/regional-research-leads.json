@@ -221,5 +221,210 @@
       "published_date": "2024-08-30",
       "source_type": "historical_secondary_name_collision_discovery"
     }
-  ]
+  ],
+  "current_regional_benchmark": {
+    "list_name": "M3M Hurun India Rich List 2026 — Madhya Pradesh regional entries",
+    "publisher": "Hurun India (regional names/ranks reported by secondary publishers)",
+    "source_publication_date": "2026-09-23",
+    "reviewed_at": "2027-01-01",
+    "economic_entities_count": 11,
+    "named_people_count": 12,
+    "distribution": {
+      "indore_entities": 6,
+      "bhopal_entities": 5,
+      "bhopal_named_people": 6
+    },
+    "source_policy": "The ranks below are reported national list positions from the 2026 source list, not RICHLIST Bhopal/MP rank fields. No net-worth amounts are copied into this benchmark. Each person profile keeps its own evidence, valuation date and family/personal scope. The Anil/Sunil Bansal pair is one combined family wealth entity and must never be counted twice.",
+    "sources": [
+      {
+        "publisher": "Dainik Jagran",
+        "title": "Hurun Rich List 2026: Indore's Vinod Agarwal leads Madhya Pradesh; names and national list ranks",
+        "url": "https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html",
+        "published_date": "2026-09-23",
+        "source_type": "regional_list_secondary_report"
+      },
+      {
+        "publisher": "NewsTak",
+        "title": "Hurun India Rich List 2026: Vinod Agarwal tops Madhya Pradesh; 11 listed business people across Indore and Bhopal",
+        "url": "https://www.newstak.in/madhya-pradesh/story/hurun-india-rich-list-2026-vinod-agarwal-richest-man-in-madhya-pradesh-indore-bhopal-bussinessmen-news-mpytgc-3287721-2026-09-25",
+        "published_date": "2026-09-25",
+        "source_type": "regional_list_secondary_cross_check"
+      },
+      {
+        "publisher": "Agarwal Coal Corporation",
+        "title": "CMD Corner — Vinod K. Agarwal, Chairman & Managing Director",
+        "url": "https://agarwalcoal.com/cmd-corner",
+        "source_type": "official_business_identity_source"
+      }
+    ],
+    "entries": [
+      {
+        "entry_id": "indore-vinod-kumar-agarwal",
+        "people": [
+          "Vinod Kumar Agarwal"
+        ],
+        "profile_slugs": [
+          "vinod-kumar-agarwal"
+        ],
+        "company": "Agarwal Coal Corporation",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 365,
+        "wealth_entity_id": "vinod-agarwal-business-interest",
+        "scope_note": "The source-reported national position is not an MP regional rank. Verify profile-level personal versus family-linked attribution before counting it toward the personal target."
+      },
+      {
+        "entry_id": "indore-anurag-mundhra",
+        "people": [
+          "Anurag Mundhra"
+        ],
+        "profile_slugs": [
+          "anurag-mundhra"
+        ],
+        "company": "Ujaas Energy",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 665,
+        "wealth_entity_id": "anurag-mundhra",
+        "scope_note": "Source-list national position only; use the profile's dated valuation and primary-source evidence for RICHLIST personal ranking."
+      },
+      {
+        "entry_id": "indore-dinesh-patidar",
+        "people": [
+          "Dinesh Patidar"
+        ],
+        "profile_slugs": [
+          "dinesh-patidar"
+        ],
+        "company": "Shakti Pumps",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 941,
+        "wealth_entity_id": "dinesh-patidar",
+        "scope_note": "Source-list national position only; not a local RICHLIST rank."
+      },
+      {
+        "entry_id": "indore-nitin-agrawal",
+        "people": [
+          "Nitin Agrawal"
+        ],
+        "profile_slugs": [
+          "nitin-agrawal"
+        ],
+        "company": "Prakash Asphaltings & Toll Highways / Path Group",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1139,
+        "wealth_entity_id": "nitin-agrawal",
+        "scope_note": "Name and business association need profile-specific primary-source disambiguation before a personal wealth rank is counted."
+      },
+      {
+        "entry_id": "indore-sunil-chordia",
+        "people": [
+          "Sunil Chordia"
+        ],
+        "profile_slugs": [
+          "sunil-chordia"
+        ],
+        "company": "Rajratan Global Wire",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1276,
+        "wealth_entity_id": "sunil-chordia-business-interest",
+        "scope_note": "Source-list national position only; profile wealth scope must remain family-linked where the source does not allocate personal assets."
+      },
+      {
+        "entry_id": "indore-vimal-todi",
+        "people": [
+          "Vimal Todi"
+        ],
+        "profile_slugs": [
+          "vimal-todi"
+        ],
+        "company": "Jaideep Ispat and Alloys",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1425,
+        "wealth_entity_id": "vimal-todi-business-interest",
+        "scope_note": "Source-list national position only; profile wealth scope must remain explicit where it includes family/group interests."
+      },
+      {
+        "entry_id": "bhopal-dilip-suryavanshi",
+        "people": [
+          "Dilip Suryavanshi"
+        ],
+        "profile_slugs": [
+          "dilip-suryavanshi"
+        ],
+        "company": "Dilip Buildcon",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 852,
+        "wealth_entity_id": "dilip-suryavanshi",
+        "scope_note": "Source-list national position only; not a Bhopal regional rank."
+      },
+      {
+        "entry_id": "bhopal-devendra-jain",
+        "people": [
+          "Devendra Jain"
+        ],
+        "profile_slugs": [
+          "devendra-jain"
+        ],
+        "company": "Dilip Buildcon",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1112,
+        "wealth_entity_id": "devendra-jain",
+        "scope_note": "Source-list national position only; not a Bhopal regional rank."
+      },
+      {
+        "entry_id": "bhopal-bansal-family",
+        "people": [
+          "Anil Bansal",
+          "Sunil Bansal"
+        ],
+        "profile_slugs": [
+          "anil-bansal",
+          "sunil-bansal"
+        ],
+        "company": "Bansal Group",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1139,
+        "wealth_entity_id": "bansal-group-joint-family",
+        "scope_note": "One joint family wealth estimate for two named people. Count as one wealth entity; do not duplicate the same estimate or treat it as two independently valued personal fortunes."
+      },
+      {
+        "entry_id": "bhopal-sudhir-kumar-agrawal",
+        "people": [
+          "Sudhir Kumar Agrawal"
+        ],
+        "profile_slugs": [
+          "sudhir-kumar-agarwal"
+        ],
+        "company": "Sagar Manufacturers / Sagar Group",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1276,
+        "wealth_entity_id": "sudhir-kumar-agarwal",
+        "scope_note": "Source-list national position only; use the profile-specific valuation date and personal wealth qualification."
+      },
+      {
+        "entry_id": "bhopal-sudhir-agarwal",
+        "people": [
+          "Sudhir Agarwal"
+        ],
+        "profile_slugs": [
+          "sudhir-agarwal"
+        ],
+        "company": "D.B. Corp Ltd.",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "source_national_rank": 1607,
+        "wealth_entity_id": "sudhir-agarwal",
+        "scope_note": "Source-list national position only. The underlying RICHLIST profile does not currently have a separately attributable dated personal wealth estimate."
+      }
+    ]
+  }
 }

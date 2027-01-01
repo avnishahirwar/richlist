@@ -369,3 +369,31 @@ console.log("RICHLIST page and image SEO checks passed.");
 console.log("HTML pages: " + htmlFiles.length + "; indexable: " + indexableCount + "; noindex: " + (htmlFiles.length - indexableCount));
 console.log("Unique titles and descriptions, clean canonicals, reciprocal hreflang, OG/Twitter, schema, sitemap and image metadata verified.");
 console.log("First-party portrait records: " + portraits.length + "; image-sitemap entries: " + expectedImageCount + ".");
+
+
+const rankingPageExpectations = [
+  ["global-top-100.html", "Top 50 Richest People in the World", 37],
+  ["hi/global-top-100.html", "दुनिया के 50 सबसे अमीर लोग", 37],
+  ["india-top-100.html", "Top 50 Richest People in India", 50],
+  ["hi/india-top-100.html", "भारत के 50 सबसे अमीर लोग", 50],
+  ["madhya-pradesh-top-100.html", "Madhya Pradesh Wealth Profiles", 5],
+  ["hi/madhya-pradesh-top-100.html", "मध्य प्रदेश की धन-संपत्ति प्रोफ़ाइलें", 5],
+  ["bhopal-top-100.html", "Bhopal Wealth Profiles", 3],
+  ["hi/bhopal-top-100.html", "भोपाल की धन-संपत्ति प्रोफ़ाइलें", 3]
+];
+for (const [relative, expectedHeading, expectedCount] of rankingPageExpectations) {
+  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
+  const heading = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || "");
+  assert.equal(heading, expectedHeading, relative + " must present its actual ranking scope and target.");
+  const rowCount = (html.match(/class="ranking-row"/g) || []).length;
+  assert.equal(rowCount, expectedCount, relative + " must only show its verified profile count within the 50-entry limit.");
+  const itemList = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+    .map(match => { try { return JSON.parse(match[1]); } catch { return null; } })
+    .find(schema => schema && schema["@type"] === "ItemList");
+  assert.ok(itemList, relative + " must have an ItemList schema.");
+  assert.equal(itemList.numberOfItems, expectedCount, relative + " ItemList count must match the visible rows.");
+  assert.equal(itemList.itemListElement.length, expectedCount, relative + " ItemList elements must match the visible rows.");
+  const stats = [...html.matchAll(/<div class="ranking-stat"><strong>(.*?)<\/strong><small>(.*?)<\/small><\/div>/g)].map(x => x[1]);
+  assert.deepEqual(stats, [String(expectedCount), "50", expectedCount + "/50"],
+    relative + " summary stats must match the visible count and target.");
+}

@@ -69,9 +69,24 @@
     return Number.isInteger(value) && value > 0 ? value : null;
   };
 
+  const hasDatedIndividualWealth = profile => {
+    if (!profile || profile.compare_eligible === false) return false;
+    const scope = String(profile.wealth_scope || "").toLowerCase();
+    if (/family|group|joint|combined/.test(scope)) return false;
+    if (!String(profile.estimated_net_worth || "").trim() ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(String(profile.as_of_date || ""))) return false;
+    return Array.isArray(profile.sources) && profile.sources.some(source => {
+      try { return new URL(source?.url || "").protocol === "https:"; }
+      catch { return false; }
+    });
+  };
   const getHomepageRankRecord = (profile, scope) => {
     const personalValue = getRankValue(profile, scope);
-    if (personalValue !== null) return { value: personalValue, sourceRanking: null };
+    if (personalValue !== null && hasDatedIndividualWealth(profile)) {
+      return { value: personalValue, sourceRanking: null };
+    }
+    // Keep a publisher's rank scoped to its own geography and label it as a source rank.
+    // This does not convert family-shared or publisher rankings into personal wealth ranks.
     const sourceRanking = profile.source_rankings && profile.source_rankings[scope];
     const sourceValue = Number(sourceRanking && sourceRanking.rank);
     return Number.isInteger(sourceValue) && sourceValue > 0
@@ -327,6 +342,9 @@
         getHomepageRankRecord(a, selectedRankScope).value - getHomepageRankRecord(b, selectedRankScope).value
       );
     }
+
+    // Every geographic scope shows at most 50 entries; smaller regional lists stay at their verified size.
+    visible = visible.slice(0, 50);
 
     const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
     count.textContent = hindi

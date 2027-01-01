@@ -35,12 +35,18 @@ assert.equal(byKey.india.rankedCount, 1);
 assert.equal(byKey.world.rankedCount, 1);
 assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "draft-local"));
 assert.ok(byKey.bhopal.candidates.some(person => person.slug === "fake-rank"));
-assert.ok(byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"));
+assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"),
+  "A record with an existing positive rank must not reappear as an unranked research lead.");
+assert.equal(byKey.bhopal.excludedRanked.length, 1);
+assert.equal(byKey.bhopal.excludedRanked[0].slug, "bhopal-two");
+assert.equal(byKey.bhopal.excludedRanked[0].rank, 2);
+assert.match(byKey.bhopal.excludedRanked[0].reason, /Family\/group-linked/);
+assert.equal(byKey["madhya-pradesh"].excludedRanked.length, 2);
+assert.ok(byKey["madhya-pradesh"].excludedRanked.some(person => person.slug === "mp-indore"),
+  "A previously ranked profile without a dated wealth estimate belongs in the excluded-ranked audit, not the candidate queue.");
 assert.equal(byKey.bhopal.ranked[0].rank, 1);
 assert.ok(byKey.bhopal.ranked.every(person => Number.isInteger(person.rank) && person.rank > 0));
 assert.equal(byKey.bhopal.candidates.find(person => person.slug === "fake-rank").hasWealthEstimate, false);
-assert.ok(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").familyLinked);
-assert.match(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").excludedRankReason, /Family\/group-linked/);
 assert.equal(byKey.bhopal.ranked[0].slug, "bhopal-one");
 assert.equal(buildRankingCoverage(rows, 500).target, 50);
 const regionalResearchQueue = JSON.parse(
@@ -49,6 +55,26 @@ const regionalResearchQueue = JSON.parse(
 assert.equal(regionalResearchQueue.reviewed_at, "2027-01-01");
 assert.equal(regionalResearchQueue.source.published_date, "2025-10-02");
 assert.equal(regionalResearchQueue.candidates.length, 5);
+const benchmark = regionalResearchQueue.current_regional_benchmark;
+assert.equal(benchmark.reviewed_at, "2027-01-01");
+assert.equal(benchmark.economic_entities_count, 11);
+assert.equal(benchmark.named_people_count, 12);
+assert.equal(benchmark.distribution.indore_entities, 6);
+assert.equal(benchmark.distribution.bhopal_entities, 5);
+assert.equal(benchmark.entries.length, 11);
+assert.equal(benchmark.entries.reduce((total, entry) => total + entry.people.length, 0), 12);
+assert.ok(benchmark.sources.length >= 2 && benchmark.sources.every(source => source.url.startsWith("https://")));
+const jointBansal = benchmark.entries.find(entry => entry.entry_id === "bhopal-bansal-family");
+assert.deepEqual(jointBansal.people, ["Anil Bansal", "Sunil Bansal"]);
+assert.equal(jointBansal.source_national_rank, 1139);
+assert.match(jointBansal.scope_note, /one joint family wealth estimate/i);
+for (const entry of benchmark.entries) {
+  assert.ok(entry.people.length > 0 && entry.company && entry.city);
+  assert.ok(Number.isInteger(entry.source_national_rank) && entry.source_national_rank > 0);
+  assert.ok(entry.profile_slugs.length > 0);
+  assert.ok(!("estimated_net_worth" in entry) && !("rank" in entry) && !("regional_rankings" in entry),
+    "Source-list benchmarks must not be converted into RICHLIST net-worth or local-rank fields.");
+}
 assert.equal(
   new Set(regionalResearchQueue.candidates.map(candidate => candidate.candidate_id)).size,
   regionalResearchQueue.candidates.length,
@@ -92,6 +118,10 @@ assert.match(ambiguousLead.review_note, /do not merge/i);
 const adminScript = fs.readFileSync(new URL("../assets/admin.js", import.meta.url), "utf8");
 assert.ok(adminScript.includes("/data/regional-research-leads.json"),
   "Admin coverage must load the separate historical research queue.");
+assert.ok(adminScript.includes("2026 Madhya Pradesh source-list benchmark"),
+  "Admin coverage must show the current 2026 MP/Bhopal source-list benchmark.");
+assert.ok(adminScript.includes("source_national_rank") && adminScript.includes("source_policy"),
+  "The Admin benchmark must label source-list ranks and their limitations.");
 assert.ok(adminScript.includes("Historical Indore research leads"),
   "Admin coverage must label the historical lead section clearly.");
 assert.ok(adminScript.includes("individually attributable personal wealth is not established"),

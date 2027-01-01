@@ -855,7 +855,7 @@ function main() {
   const publicationSync = syncPublishedProfilePagesAndWorldDirectory(people);
   console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " bilingual profile pages created.");
   for (const page of publicationSync.worldPages) {
-    console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " real-time rows, " + page.finalRows + " real-time total, " + page.annualRows + " separate annual profiles.");
+    console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " new source rows, " + page.finalRows + " shown (maximum 50), " + page.annualSourceProfilesRetainedInResearch + " annual-source research profiles retained outside the public Top 50.");
   }
   let checked = 0, filesChanged = 0, sourceLinksAdded = 0, socialBlocksAdded = 0, comparisonLinksAdded = 0;
   for (const profile of people.filter(person => person && person.status === "published")) {
