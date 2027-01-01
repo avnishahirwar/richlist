@@ -59,6 +59,21 @@ assert.ok(!englishHomeHtml.includes('class="principles"'), "English homepage pri
 assert.ok(!hindiHomeHtml.includes('class="principles"'), "Hindi homepage principles cards must be removed.");
 assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
 assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
+const removedHomepageClasses = ["feature-band","india-note","membership-teaser","methodology-strip","avnish-creator-promo"];
+for (const page of [englishHomeHtml,hindiHomeHtml]) {
+  for (const className of removedHomepageClasses) {
+    assert.ok(!page.includes('class="' + className + '"'),
+      "Homepage must not render removed promotional/editorial section: " + className);
+  }
+  assert.ok(!page.includes('id="research-faq"'), "Homepage FAQ section must be removed.");
+  assert.ok(page.includes('<footer class="site-footer"'), "Homepage footer must remain.");
+}
+assert.ok(!englishHomeHtml.includes('id="research-faq-jsonld"'),
+  "English homepage must not retain FAQ structured data after its FAQ section is removed.");
+assert.ok(!englishHomeHtml.includes("₹999"),
+  "Homepage must not show the obsolete ₹999 Premium teaser.");
+assert.ok(englishHomeHtml.includes('id="directory"') && hindiHomeHtml.includes('id="directory"'),
+  "Both Home pages must keep the main directory.");
 const openingTagForId = (html, id) => {
   const marker = 'id="' + id + '"';
   const markerAt = html.indexOf(marker);
