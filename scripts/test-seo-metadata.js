@@ -23,6 +23,15 @@ assert.equal(new Set(locs).size,locs.length,"Sitemap canonical URLs must be uniq
 for(const file of files){
  const html=fs.readFileSync(file,"utf8");
  const relative=path.relative(ROOT,file).split(path.sep).join("/");
+ for(const anchor of html.matchAll(/<a\b[^>]*>/gi)){
+  const href=anchor[0].match(/\bhref\s*=\s*(["'])([\s\S]*?)\1/i)?.[2];
+  if(!href)continue;
+  try{
+   const target=new URL(href,new URL(relative,ORIGIN+"/"));
+   assert.ok(!(target.origin===ORIGIN&&(target.pathname==="/hi"||target.pathname.startsWith("/hi/"))),
+    relative+" must not link to a retired Hindi route.");
+  }catch{}
+ }
  if(relative==="404.html")continue;
  assert.match(html,/<html\b[^>]*lang=["']en(?:-IN)?["']/i,relative+" must declare English page language.");
  assert.doesNotMatch(html,/<link\b[^>]*hreflang=["']hi-IN["']/i,relative+" must not advertise Hindi alternate content.");
