@@ -41,6 +41,7 @@ assert.deepEqual(missingViewport, [],
 const styles = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8");
 const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
+const shellMarkup = fs.readFileSync(path.join(root, "functions/_lib/site-shell.js"), "utf8");
 const middleware = fs.readFileSync(path.join(root, "functions/_middleware.js"), "utf8");
 const routes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
 
@@ -96,6 +97,17 @@ assert.ok(mobileFooterCss.includes("min-height: 44px;") && mobileFooterCss.inclu
   "Mobile footer labels must remain readable and retain touch-sized links.");
 assert.match(shellCss, /min-height:\s*44px/,
   "Collapsed navigation controls must have comfortable touch targets.");
+assert.match(shellCss, /@media\s*\(max-width:\s*720px\)[\s\S]*?footer\.site-footer\[data-site-shell="footer"\]\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/,
+  "The footer must stack its brand and links on narrow screens.");
+assert.match(shellCss, /footer\.site-footer\[data-site-shell="footer"\] \.footer-links\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+  "Mobile footer links must use a balanced two-column grid.");
+assert.match(shellCss, /footer\.site-footer\[data-site-shell="footer"\] \.footer-links>a\s*\{[^}]*overflow-wrap:\s*normal;[^}]*word-break:\s*normal;/,
+  "Footer labels must wrap at spaces instead of breaking words.");
+assert.ok(shellMarkup.includes('aria-hidden="true" inert'),
+  "The server-rendered collapsed navigation must start hidden and inert.");
+assert.ok(shellJs.includes('nav.setAttribute("aria-hidden", String(!open));') &&
+  shellJs.includes('nav.toggleAttribute("inert", !open);'),
+  "Opening and closing Menu must update navigation accessibility state.");
 assert.match(shellCss, /safe-area-inset-(?:left|right)/,
   "The shared header and footer must respect notched-device safe areas.");
 assert.match(shellCss, /@media\s*\(pointer:\s*coarse\)/,

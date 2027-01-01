@@ -27,7 +27,7 @@ export function buildSiteHeader() {
     '<span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>' +
     '<div class="site-header-actions">' + currencyControl +
     '<button class="menu-toggle" type="button" data-site-shell-managed data-site-shell-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button></div>' +
-    '<nav id="primary-nav" aria-label="Primary navigation" aria-hidden="true">' +
+    '<nav id="primary-nav" aria-label="Primary navigation" aria-hidden="true" inert>' +
     EN_LINKS.map(([href,label]) => '<a href="' + href + '">' + label + '</a>').join("") +
     '</nav></header>';
 }
