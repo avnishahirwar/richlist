@@ -141,12 +141,11 @@ assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(english.header.includes('<option value="en" selected>English</option>'));
 assert.ok(english.header.includes('<option value="hi">हिन्दी</option>'));
 const englishNav = english.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
-const englishMenuLinks = [...englishNav.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)]
-  .map(match => ({ href: match[1], label: match[2] }));
-assert.deepEqual(englishMenuLinks, [
-  { href: "/", label: "Home" },
-  { href: "/membership.html", label: "Premium Account" }
-], "English Menu must contain only Home and Premium Account.");
+const englishMenuHrefs = (englishNav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
+assert.deepEqual(englishMenuHrefs, ["/", "/membership.html"],
+  "English Menu must contain only Home and Premium Account.");
+assert.ok(englishNav.includes(">Home</a>"));
+assert.ok(englishNav.includes(">Premium Account</a>"));
 assert.ok(!englishNav.includes('href="/locations.html"'), "English Menu must not show Indian States.");
 assert.ok(!englishNav.includes('href="/hi/"'), "Language switching must not be inside the collapsible menu.");
 assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'),
@@ -173,12 +172,11 @@ assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
 assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
 assert.ok(hindi.header.includes('<option value="hi" selected>हिन्दी</option>'));
 const hindiNav = hindi.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
-const hindiMenuLinks = [...hindiNav.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)]
-  .map(match => ({ href: match[1], label: match[2] }));
-assert.deepEqual(hindiMenuLinks, [
-  { href: "/hi/", label: "होम" },
-  { href: "/membership.html", label: "Premium / खाता" }
-], "Hindi Menu must contain only Home and Premium Account.");
+const hindiMenuHrefs = (hindiNav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
+assert.deepEqual(hindiMenuHrefs, ["/hi/", "/membership.html"],
+  "Hindi Menu must contain only Home and Premium Account.");
+assert.ok(hindiNav.includes(">होम</a>"));
+assert.ok(hindiNav.includes(">Premium / खाता</a>"));
 assert.ok(!hindiNav.includes('href="/hi/locations.html"'), "Hindi Menu must not show भारतीय राज्य.");
 
 for (const href of ["/madhya-pradesh-districts.html", "/about.html"]) {
