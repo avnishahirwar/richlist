@@ -17,6 +17,10 @@ The Admin Ranking Coverage panel uses a target of 50 source-reviewed personal/ge
 
 India has more than 50 eligible rank records, so the requested Top 50 can be selected from its existing individual-rank data. The other three scopes do not yet have 50 independently ranked entries.
 
+## Production data-sync boundary
+
+The GitHub source dataset currently contains 214 published person profiles. The latest confirmed production D1 release recorded in the 1 January 2027 execution report still contains 167 people. Admin Coverage reads the active D1 release, not the raw GitHub JSON, so its live counts may lag behind the source dataset until a new immutable D1 release is imported and read back. The automatic import still requires the private repository configuration (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and `RICHLIST_INTELLIGENCE_DATABASE_ID`). Configure those only in the repository's private Actions settings; never commit or paste credentials into source code, Notion or chat.
+
 ## Published directory profiles — separate coverage measure
 
 The existing Top 100 directory pages have these published profile counts:
