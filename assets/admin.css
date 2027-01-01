@@ -17,3 +17,10 @@
 .admin-candidate-list small{font-size:10px;line-height:1.5;color:var(--muted)}
 .admin-coverage-policy{grid-column:1/-1;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:760px){.admin-coverage-grid{grid-template-columns:1fr}}
+
+/* Live record actions */
+.admin-record-entry{display:flex;align-items:stretch;gap:8px;margin:0 0 8px}
+.admin-record-entry .admin-record-item{flex:1;min-width:0;margin:0;text-align:left}
+.admin-record-delete{flex:0 0 auto;align-self:center;padding:8px 10px;border-color:#76504c;color:#e7a69d}
+.admin-record-delete:hover{border-color:#c57f74;color:#ffd1ca}
+@media(max-width:640px){.admin-record-entry{gap:6px}.admin-record-delete{padding:8px;font-size:10px}}
