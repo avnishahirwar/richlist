@@ -59,9 +59,6 @@
     });
 
     window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 1201px)").matches) setMenuOpen(false);
-    });
   }
 
   document.documentElement.classList.add("site-shell-ready");

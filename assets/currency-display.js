@@ -279,50 +279,59 @@ function installStyles() {
   const style = document.createElement("style");
   style.id = "richlist-currency-styles";
   style.textContent = `
-    .richlist-currency-control{display:flex;flex:0 0 auto;flex-direction:column;gap:2px;margin:0 14px 0 8px;min-width:94px;color:var(--muted,#a6adba);font:inherit}
+    .richlist-currency-control{display:flex;flex:0 1 auto;flex-direction:column;gap:2px;margin:0;min-width:0;color:var(--muted,#a6adba);font:inherit}
     .richlist-currency-control>span{font-size:9px;line-height:1.1;letter-spacing:.08em;text-transform:uppercase}
-    .richlist-currency-control select{width:116px;max-width:24vw;border:1px solid var(--line,#283241);border-radius:3px;background:var(--panel,#111824);color:var(--text,#f3f0e8);padding:7px 8px;font:inherit;font-size:11px;line-height:1.2}
+    .richlist-currency-control select{width:104px;max-width:100%;min-height:38px;border:1px solid var(--line,#283241);border-radius:8px;background:var(--panel,#111824);color:var(--text,#f3f0e8);padding:7px 8px;font:inherit;font-size:11px;line-height:1.2}
     .richlist-currency-control select:focus{outline:2px solid var(--gold,#d9b66e);outline-offset:2px}
     .richlist-currency-status{font-size:8px;line-height:1;color:var(--muted,#a6adba);white-space:nowrap}
-    @media(max-width:1100px) and (min-width:761px){.site-header{padding-left:20px;padding-right:20px}nav{gap:10px;font-size:10px}.richlist-currency-control{margin-left:4px;margin-right:8px}.richlist-currency-control select{width:96px;font-size:10px}}
-    @media(max-width:760px){.richlist-currency-control{margin:0 8px 0 auto;min-width:0;gap:0}.richlist-currency-control.richlist-currency-has-menu{position:absolute;right:60px;top:50%;transform:translateY(-50%);margin:0}.richlist-currency-control>span,.richlist-currency-status{display:none}.richlist-currency-control select{width:84px;max-width:none;padding:8px 6px;font-size:10px}.site-header{gap:6px}}
-    @media(max-width:360px){.richlist-currency-control.richlist-currency-has-menu select{width:76px}.richlist-currency-control.richlist-currency-has-menu{right:58px}}
+    @media(max-width:1100px) and (min-width:761px){.richlist-currency-control{min-width:0}.richlist-currency-control select{width:88px;font-size:10px}}
+    @media(max-width:760px){.site-header-actions .richlist-currency-control{margin:0;min-width:0;gap:0;flex:0 1 auto}.richlist-currency-control>span,.richlist-currency-status{display:none}.richlist-currency-control select{width:78px;max-width:78px;min-height:42px;padding:8px 5px;font-size:10px}}
+    @media(max-width:380px){.site-header-actions .richlist-currency-control select{width:64px;max-width:64px;padding:5px 2px;font-size:9px}}
   `;
   document.head.append(style);
 }
 
 function installControl(initialCurrency) {
-  const header = document.querySelector(".site-header");
-  if (!header || header.querySelector(".richlist-currency-control")) return null;
+  const header = document.querySelector('header.site-header[data-site-shell="header"]');
+  if (!header) return null;
 
   const isHindi = document.documentElement.lang.toLowerCase().startsWith("hi") ||
+    location.pathname.toLowerCase() === "/hi" ||
     location.pathname.toLowerCase().startsWith("/hi/");
-  const labelText = isHindi ? "मुद्रा" : "Currency";
-  const control = document.createElement("label");
-  control.className = "richlist-currency-control";
+  let control = header.querySelector(".richlist-currency-control");
+  let select = control?.querySelector("#richlist-display-currency");
+  let status = control?.querySelector(".richlist-currency-status");
 
-  const label = document.createElement("span");
-  label.textContent = labelText;
-  const select = document.createElement("select");
-  select.id = "richlist-display-currency";
+  if (!control || !select || !status) {
+    control = document.createElement("label");
+    control.className = "richlist-currency-control";
+
+    const label = document.createElement("span");
+    label.textContent = isHindi ? "मुद्रा" : "Currency";
+    select = document.createElement("select");
+    select.id = "richlist-display-currency";
+    status = document.createElement("small");
+    status.className = "richlist-currency-status";
+    status.setAttribute("aria-live", "polite");
+    status.textContent = isHindi ? "दरें लोड हो रही हैं…" : "Loading FX rates…";
+    control.append(label, select, status);
+
+    const actions = header.querySelector(".site-header-actions");
+    const menu = actions?.querySelector(".menu-toggle");
+    if (actions) {
+      if (menu) actions.insertBefore(control, menu);
+      else actions.append(control);
+    } else {
+      const nav = header.querySelector("#primary-nav");
+      if (nav) header.insertBefore(control, nav);
+      else header.append(control);
+    }
+  }
+
   select.setAttribute("aria-label", isHindi ? "प्रदर्शित मुद्रा चुनें" : "Choose display currency");
   select.title = isHindi
     ? "मूल संपत्ति अनुमान नहीं बदलेगा। दिखाई गई मुद्रा नवीनतम प्रकाशित reference FX दरों से बदली जाती है।"
     : "Display-only conversion using the latest published reference FX rates. Original source estimates and valuation dates are unchanged.";
-
-  const status = document.createElement("small");
-  status.className = "richlist-currency-status";
-  status.setAttribute("aria-live", "polite");
-  status.textContent = isHindi ? "दरें लोड हो रही हैं…" : "Loading FX rates…";
-
-  control.append(label, select, status);
-  const nav = header.querySelector("nav");
-  const menu = header.querySelector(".menu-toggle");
-  if (menu) control.classList.add("richlist-currency-has-menu");
-  const backLink = header.querySelector(".text-link");
-  const anchor = menu || nav || backLink;
-  if (anchor) header.insertBefore(control, anchor);
-  else header.append(control);
 
   return { control, select, status, isHindi };
 }
