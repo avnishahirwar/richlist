@@ -26,6 +26,8 @@ for(const file of files){
  if(relative==="404.html")continue;
  assert.match(html,/<html\b[^>]*lang=["']en(?:-IN)?["']/i,relative+" must declare English page language.");
  assert.doesNotMatch(html,/<link\b[^>]*hreflang=["']hi-IN["']/i,relative+" must not advertise Hindi alternate content.");
+ 
+ assert.doesNotMatch(html, /<a\b[^>]*href=["'][^"']*\/hi(?:\/|["'?#])[^"']*["'][^>]*>/i, relative + " must not link to retired Hindi routes.");
  const title=html.match(/<title>([^<]+)<\/title>/i);
  assert.ok(title&&title[1].trim().length>10,relative+" needs a descriptive title.");
  const description=html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
