@@ -29,7 +29,8 @@ assert.ok(membership.includes('id="subscriber-email"'));
 assert.ok(membership.includes('id="subscription-consent"'));
 assert.ok(membership.includes('id="subscribe-button"'));
 assert.ok(membership.includes("/assets/subscription.js"));
-assert.ok(membership.includes("account is created only after"));
+assert.ok(membership.includes("Account creation happens only after payment"));
+assert.ok(membership.includes("Only then is your account record created."));
 assert.ok(!membership.includes("₹999"));
 assert.ok(!membership.includes("Create a free RICHLIST account"));
 
