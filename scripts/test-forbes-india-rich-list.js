@@ -19,7 +19,7 @@ const hasDatedIndividualWealth = (profile, rankField) => {
   const scope = String(profile?.wealth_scope || "").toLowerCase();
   return Boolean(profile && Number.isInteger(profile[rankField]) && profile[rankField] > 0 &&
     String(profile.estimated_net_worth || "").trim() &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.as_of_date || "")) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(String(profile.as_of_date || "")) &&
     profile.compare_eligible !== false &&
     !/family|group|joint|combined/.test(scope) &&
     Array.isArray(profile.sources) &&
