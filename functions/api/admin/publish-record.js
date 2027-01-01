@@ -92,6 +92,13 @@ async function existsEffective(db, releaseId, recordType, recordKey) {
   return current.records.some(item => item.recordKey === recordKey);
 }
 
+async function accessSourceExists(db, releaseId, sourceId) {
+  const row = await db.prepare(
+    "SELECT source_id FROM intel_sources WHERE release_id=? AND source_id=? LIMIT 1"
+  ).bind(releaseId,sourceId).first();
+  return row ? "" : "The selected source reference is not present in the active release.";
+}
+
 async function validateOwnershipLinks(db, releaseId, payload) {
   const [person, company] = await Promise.all([
     existsEffective(db, releaseId, "person", payload.person_slug),
@@ -100,8 +107,10 @@ async function validateOwnershipLinks(db, releaseId, payload) {
   if (!person || !company) {
     return "Ownership records must reference a published person and company in the current release.";
   }
-  if (!hasHttpsEvidence(payload) && !payload.source_id) {
-    return "Ownership changes need an HTTPS source URL or evidence reference.";
+  if (!hasHttpsEvidence(payload)) {
+    const sourceId = String(payload.source_id || "").trim();
+    if (!sourceId) return "Ownership changes need a verified HTTPS source URL or source reference.";
+    return accessSourceExists(db,releaseId,sourceId);
   }
   return "";
 }
