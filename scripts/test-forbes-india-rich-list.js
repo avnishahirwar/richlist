@@ -82,7 +82,16 @@ for (const relative of ["india-top-100.html"]) {
   assert.deepEqual(slugs, expectedPersonalOrder,
     relative + " must sort individually attributable profiles by personal wealth rank, then retain the Forbes source order for unranked family/group entries.");
   for (const row of rows) {
-    const slug = row.match(/class="person-link" href="\.\/([^"#?]+)"/)?.[1]?.replace(/\.html?$/i, "");
+    const anchorStart = row.indexOf('<a class="person-link"');
+    assert.ok(anchorStart >= 0, relative + " row must link to a first-party English profile.");
+    const hrefStart = row.indexOf('href="', anchorStart);
+    const hrefValueStart = hrefStart + 'href="'.length;
+    const hrefEnd = row.indexOf('"', hrefValueStart);
+    assert.ok(hrefStart > anchorStart && hrefEnd > hrefValueStart, relative + " row profile link must have a valid href.");
+    const href = row.slice(hrefValueStart, hrefEnd);
+    const profilePath = href.split("?")[0].split("#")[0];
+    const lastSegment = profilePath.split("/").pop();
+    const slug = lastSegment.endsWith(".html") ? lastSegment.slice(0, -5) : lastSegment;
     const profile = bySlug.get(slug);
     assert.ok(profile, relative + " row must retain its source-linked profile.");
     const personalRank = Number.isInteger(profile.rank_india_personal_2026)
@@ -113,6 +122,7 @@ for (const relative of ["india-top-100.html"]) {
   });
   assert.deepEqual(itemList.itemListElement.map(item=>item.name), expectedDisplayNames,
   assert.deepEqual(itemList.itemListElement.map(item => item.name), expectedDisplayNames,
+    relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
     relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
 }
 for (const entry of snapshot.entries) {
