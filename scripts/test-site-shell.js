@@ -91,7 +91,7 @@ for (const href of ["/global-top-100.html", "/india-top-100.html", "/madhya-prad
 assert.ok(english.header.includes('href="/compare.html"'));
 assert.ok(english.header.includes('href="/membership.html"'));
 assert.ok(english.header.includes("Premium & Account"));
-assert.equal((englishNav.match(/href="\\/membership\\.html"/g) || []).length, 1);
+assert.equal(englishNav.split('href="/membership.html"').length - 1, 1);
 assert.ok(!englishNav.includes('href="/account.html"'), "Premium and Account must share one Menu entry.");
 assert.ok(hindi.header.includes('href="/membership.html"'));
 assert.ok(hindi.header.includes("Premium / खाता"));
