@@ -94,8 +94,8 @@ assert.ok(adminScript.includes("/data/regional-research-leads.json"),
   "Admin coverage must load the separate historical research queue.");
 assert.ok(adminScript.includes("Historical Indore research leads"),
   "Admin coverage must label the historical lead section clearly.");
-assert.ok(adminScript.includes("not current RICHLIST wealth ranks"),
-  "Admin coverage must distinguish historical leads from current ranks.");
+assert.ok(adminScript.includes("individually attributable personal wealth is not established"),
+  "Admin coverage must distinguish historical research records from eligible current ranks.");
 assert.match(coverage.policy, /dated net-worth estimate/);
 assert.match(coverage.policy, /family\/group-linked/i);
 console.log("RICHLIST four-scope ranking coverage and historical lead tests passed.");
