@@ -794,7 +794,7 @@ function syncPremiumProfileTeaser(html, hindi) {
   const markup = '<section class="membership-teaser profile-premium-teaser">' +
     '<div><div class="eyebrow">RICHLIST PREMIUM</div><h2>' + heading + '</h2><p>' + description + '</p></div>' +
     '<div class="teaser-price"><strong>₹28</strong><span>/ month</span>' +
-    '<a class="button button-gold" href="./membership.html">' + button + '</a><small>' + freeNote + '</small></div></section>';
+    '<a class="button button-gold" href="' + (hindi ? "../membership.html" : "./membership.html") + '">' + button + '</a><small>' + freeNote + '</small></div></section>';
   return html.replace(pattern, markup);
 }
 
