@@ -72,7 +72,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             # Generated HTML/SEO files are shared with the SEO workflow. Start
-            # each attempt from the latest main and regenerate on top of it;
+            # each attempt from the latest branch tip and regenerate on top of it;
             # do not rebase stale generated HTML over concurrent updates.
             if ! git fetch origin "${GITHUB_REF_NAME}"; then
               sleep "$((attempt * 2))"
@@ -85,7 +85,7 @@ jobs:
             node scripts/test-profile-pages.js
             node scripts/test-person-portraits.js
             node scripts/test-seo-metadata.js
-            git add data/billionaires.json assets/library/people '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
+            git add data/billionaires.json assets/library/people '*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
             # Static generation also cache-versions tracked JavaScript imports.
             git add -u
             if git diff --cached --quiet; then
@@ -99,12 +99,4 @@ jobs:
             sleep "$((attempt * 2))"
           done
           echo "Portrait asset update could not be published after three safe refresh attempts." >&2
-          exit 1
-            fi
-            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              exit 0
-            fi
-            sleep "$((attempt * 2))"
-          done
-          echo "Portrait asset push was rejected after three safe retries." >&2
           exit 1
