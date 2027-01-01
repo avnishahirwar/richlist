@@ -9,6 +9,7 @@ const config = read("functions/api/config.js");
 const googleRoute = read("functions/api/auth/google.js");
 const authLib = read("functions/_lib/auth.js");
 const membership = read("assets/membership.js");
+const subscription = read("assets/subscription.js");
 const setup = read("AUTH_SETUP.md");
 
 assert.ok(config.includes('googleClientId: env.GOOGLE_CLIENT_ID || ""'), "Only the public Google OAuth client ID may be exposed to the browser.");
@@ -26,11 +27,20 @@ assert.ok(authLib.includes("claims.email_verified !== true"), "Google email must
 assert.ok(authLib.includes("audiences.includes(clientId)"), "Google token audience must match the configured client ID.");
 assert.ok(authLib.includes('["accounts.google.com", "https://accounts.google.com"]'), "Google token issuer must be checked.");
 
-for (const page of ["account.html", "membership.html"]) {
-  const html = read(page);
-  assert.ok(html.includes('id="google-signin-button"'), page + " must provide a Google sign-in mount point.");
-  assert.ok(html.includes('id="auth-provider-buttons"'), page + " must preserve the other social provider mount point.");
-}
+const accountHtml = read("account.html");
+assert.ok(accountHtml.includes('id="google-signin-button"'), "Paid-account sign-in must provide a Google sign-in mount point.");
+assert.ok(accountHtml.includes('id="auth-provider-buttons"'), "Paid-account sign-in must preserve the other social provider mount point.");
+
+const membershipCheckoutHtml = read("membership.html");
+assert.ok(!membershipCheckoutHtml.includes('id="google-signin-button"'),
+  "Guest checkout must not offer account creation or sign-in before payment.");
+assert.ok(!membershipCheckoutHtml.includes('id="auth-provider-buttons"'),
+  "Social sign-in belongs on the paid-account page, after payment.");
+assert.ok(membershipCheckoutHtml.includes('id="subscriber-name"'));
+assert.ok(membershipCheckoutHtml.includes('id="subscriber-email"'));
+assert.ok(membershipCheckoutHtml.includes('id="subscription-consent"'));
+assert.ok(membershipCheckoutHtml.includes('id="subscribe-button"'));
+assert.ok(membershipCheckoutHtml.includes('href="./account.html"'), "Existing paid members must retain a sign-in path.");
 
 assert.ok(setup.includes("GOOGLE_CLIENT_ID"), "The owner setup instructions must explain the Cloudflare variable.");
 assert.ok(setup.includes("do not change global defaults"), "The shared Supabase project must remain isolated.");
@@ -61,8 +71,12 @@ assert.match(membership, /currentUser\.name/);
 assert.match(membership, /currentUser\.email/);
 assert.match(membership, /data-personal-membership/);
 assert.match(membership, /data-personal-payment/);
-assert.match(membership, /prefill:[\s\S]*email: currentUser\.email,[\s\S]*name: currentUser\.name/,
-  "Razorpay checkout must prefill the actual member's name and email.");
+assert.match(subscription, /prefill: \{ name: fullName, email \}/,
+  "Guest Razorpay checkout must prefill the name and email supplied before account creation.");
+assert.match(subscription, /subscription_id: created\.subscriptionId/,
+  "Guest Razorpay checkout must use the server-created subscription reference.");
+assert.match(subscription, /status\.paymentVerified && status\.accountReady/,
+  "The checkout UI must wait for verified payment and server-provisioned account status.");
 assert.match(membershipPageCopy(), /Person-linked holdings evidence/);
 const membershipPage = membershipPageCopy();
 const benefitStart = membershipPage.indexOf('<ul class="plan-benefits">');
