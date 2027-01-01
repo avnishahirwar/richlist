@@ -25,7 +25,8 @@ RICHLIST can send OTP and password-reset emails using the Gmail mailbox you sele
    - **SMTP_USERNAME** — **avnishahirwar415@gmail.com**
    - **SMTP_FROM** — **avnishahirwar415@gmail.com**
    - **SMTP_PASSWORD** — choose **Secret** / encrypted secret and enter the new Google App Password. Never add this value as a plain-text variable.
-4. Save the settings. Keep all authentication launch switches OFF until a real email-delivery and end-to-end test succeeds and the legal launch review is complete.
+4. For a short, owner-directed OTP delivery test, set the optional `EMAIL_OTP_ALLOWED_EMAIL` environment variable to the one mailbox being tested. When this variable is present, OTP requests and verification are restricted to that exact address. Set `EMAIL_OTP_ENABLED=true` only for the test window, then set it back to `false` (or remove it) and remove `EMAIL_OTP_ALLOWED_EMAIL` afterwards. Keep `LOCAL_EMAIL_AUTH_ENABLED` and `PASSWORD_RESET_ENABLED` OFF until separate end-to-end and legal launch reviews are complete.
+5. Save the settings. A test delivery request alone does not create an account; an account can be created only after the emailed code is verified.
 
 Google documents **smtp.gmail.com** with port **465** for implicit SSL/TLS. This RICHLIST sender uses implicit TLS from connection start, and therefore intentionally accepts port 465 only. The authenticated username and From address are set to the same Gmail mailbox. Google's App Passwords are a compatibility credential for apps that cannot use Sign in with Google; protect it as a secret and revoke it when no longer needed. See [Google's SMTP settings](https://developers.google.com/workspace/gmail/imap/imap-smtp) and [Google's App Password instructions](https://support.google.com/mail/answer/185833).
 

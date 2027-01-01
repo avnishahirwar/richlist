@@ -1,6 +1,6 @@
 import { json, sameOrigin } from "../../../_lib/auth.js";
 import { consumeAuthRateLimit } from "../../../_lib/local_auth.js";
-import { isSmtpConfigured, hmacSha256Hex, sendSmtpEmail } from "../../../_lib/email.js";
+import { isSmtpConfigured, isOtpRecipientAllowed, hmacSha256Hex, sendSmtpEmail } from "../../../_lib/email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -25,6 +25,9 @@ export async function onRequestPost({ request, env }) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   if (email.length > 254 || !EMAIL_RE.test(email)) {
     return json({ error: "Enter a valid email address." }, 400);
+  }
+  if (!isOtpRecipientAllowed(env, email)) {
+    return json({ error: "Email verification is temporarily limited to the configured test mailbox." }, 403);
   }
 
   const now = Math.floor(Date.now() / 1000);

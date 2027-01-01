@@ -1,6 +1,12 @@
 const encoder = new TextEncoder();
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+export function isOtpRecipientAllowed(env, email) {
+  const allowlistedEmail = String(env?.EMAIL_OTP_ALLOWED_EMAIL || "").trim().toLowerCase();
+  if (!allowlistedEmail) return true;
+  return String(email || "").trim().toLowerCase() === allowlistedEmail;
+}
+
 export function isSmtpConfigured(env) {
   const host = String(env?.SMTP_HOST || "").trim();
   const username = String(env?.SMTP_USERNAME || "").trim();

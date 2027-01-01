@@ -1,6 +1,6 @@
 import { json, sameOrigin, createSession } from "../../../_lib/auth.js";
 import { createPasswordCredential, consumeAuthRateLimit } from "../../../_lib/local_auth.js";
-import { isSmtpConfigured, hmacSha256Hex, constantTimeEqual } from "../../../_lib/email.js";
+import { isSmtpConfigured, isOtpRecipientAllowed, hmacSha256Hex, constantTimeEqual } from "../../../_lib/email.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
