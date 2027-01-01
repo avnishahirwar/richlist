@@ -122,7 +122,6 @@ for (const relative of ["india-top-100.html"]) {
   });
   assert.deepEqual(itemList.itemListElement.map(item => item.name), expectedDisplayNames,
     relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
-    relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
 }
 for (const entry of snapshot.entries) {
   assert.ok(fs.existsSync(path.join(ROOT, entry.profile_slug + ".html")));
