@@ -1005,14 +1005,14 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .home-rank-scope-filter button:hover,.home-rank-scope-filter button:focus-visible{border-color:var(--gold);outline:none;color:var(--gold2)}
 .home-rank-scope-filter button[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,182,110,.14);color:var(--gold2)}
 .market-table-home{min-width:900px}
-.market-rank-stack-cell{width:190px;min-width:190px;padding:10px 11px!important}
-.market-rank-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:165px}
+.market-rank-stack-cell{width:130px;min-width:130px;padding:10px 11px!important}
+.market-rank-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
 .market-rank-entry{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;border:1px solid rgba(255,255,255,.055);border-radius:6px;background:rgba(255,255,255,.025)}
 .market-rank-label{overflow:hidden;color:#9ca8b7;font-size:9px;font-weight:800;letter-spacing:.045em;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
 .market-rank-value{flex:0 0 auto;color:#d3d9e0;font:700 13px var(--serif)}
 .market-rank-entry[data-rank-value=""] .market-rank-value{color:#808c9b}
 .market-rank-entry[data-rank-key="bhopal"] .market-rank-value{color:var(--gold2)}
-@media(max-width:760px){.home-rank-scope-filter{gap:6px}.home-rank-scope-filter-label{width:100%;margin:0 0 2px}.home-rank-scope-filter button{flex:1 1 72px;padding-inline:9px}.market-table-home{min-width:820px}.market-rank-stack-cell{width:175px;min-width:175px}}
+@media(max-width:760px){.home-rank-scope-filter{gap:6px}.home-rank-scope-filter-label{width:100%;margin:0 0 2px}.home-rank-scope-filter button{flex:1 1 72px;padding-inline:9px}.market-table-home{min-width:820px}.market-rank-stack-cell{width:125px;min-width:125px}}
 
 /* Rich-person comparison profile picker and on-page chart report. */
 #comparison-profiles{min-height:260px;max-height:390px;font-size:12px;line-height:1.55}

@@ -527,9 +527,17 @@ for (const [scope, label, field] of homepageRankBindings) {
   assert.ok(homepageDirectoryRenderer.includes(property + ": profile => " + field),
     "Homepage directory must map " + label + " to the reviewed person-level field.");
 }
-assert.ok(homepageDirectoryRenderer.includes("market-rank-stack-cell") &&
-  homepageDirectoryRenderer.includes("market-rank-entry"),
-  "Homepage must show all four geographic ranks inside one compact Rank cell.");
+assert.ok(homepageDirectoryRenderer.includes("function makeGeographicRankStack(profile)") &&
+  homepageDirectoryRenderer.includes("const scope = selectedRankScope;") &&
+  homepageDirectoryRenderer.includes("const value = getRankValue(profile, scope);") &&
+  homepageDirectoryRenderer.includes("entry.dataset.rankKey = scope;") &&
+  !homepageDirectoryRenderer.includes("rankScopes.forEach(scope =>"),
+  "Homepage must render only one rank: the rank matching the selected geographic scope.");
+assert.ok(homepageDirectoryRenderer.includes("const selectedRankColumnLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal"),
+  "The Rank column heading must identify the currently selected geographic scope.");
+assert.ok(homepageDirectoryRenderer.includes('Only the " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal).toLowerCase() + " is shown.') &&
+  homepageDirectoryRenderer.includes("यहाँ केवल "),
+  "The explanatory note must state that only the selected region's rank is shown.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(value) && value > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");

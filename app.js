@@ -63,7 +63,6 @@
     "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
     bhopal: profile => profile.rank_bhopal_personal_2026
   };
-  const rankScopes = Object.keys(rankValueForScope);
   const getRankValue = (profile, scope) => {
     const value = Number(rankValueForScope[scope]?.(profile));
     return Number.isInteger(value) && value > 0 ? value : null;
@@ -96,28 +95,33 @@
   }
 
   function makeGeographicRankStack(profile) {
+    const scope = selectedRankScope;
+    const value = getRankValue(profile, scope);
+    const labelText = rankShortLabels[scope];
+    const fullLabel = rankScopeLabels[scope];
     const cell = document.createElement("td");
     cell.className = "market-rank-stack-cell";
-    cell.setAttribute("aria-label", hindi ? "चार भौगोलिक व्यक्तिगत रैंक" : "Four geographic personal ranks");
+    cell.setAttribute("aria-label", fullLabel);
     const stack = document.createElement("div");
     stack.className = "market-rank-stack";
-    rankScopes.forEach(scope => {
-      const value = getRankValue(profile, scope);
-      const entry = document.createElement("span");
-      entry.className = "market-rank-entry";
-      entry.dataset.rankKey = scope;
-      entry.dataset.rankValue = value === null ? "" : String(value);
-      entry.title = value === null ? rankScopeLabels[scope] + (hindi ? ": रैंक उपलब्ध नहीं" : ": not available") : rankScopeLabels[scope] + " · #" + value;
-      const label = document.createElement("span");
-      label.className = "market-rank-label";
-      label.textContent = rankShortLabels[scope];
-      const number = document.createElement("strong");
-      number.className = "market-rank-value";
-      number.textContent = value === null ? "—" : "#" + value;
-      entry.setAttribute("aria-label", value === null ? rankScopeLabels[scope] + (hindi ? ": उपलब्ध नहीं" : ": not available") : rankScopeLabels[scope] + " #" + value);
-      entry.append(label,number);
-      stack.append(entry);
-    });
+    const entry = document.createElement("span");
+    entry.className = "market-rank-entry";
+    entry.dataset.rankKey = scope;
+    entry.dataset.rankValue = value === null ? "" : String(value);
+    entry.title = value === null
+      ? fullLabel + (hindi ? ": रैंक उपलब्ध नहीं" : ": not available")
+      : fullLabel + " · #" + value;
+    const label = document.createElement("span");
+    label.className = "market-rank-label";
+    label.textContent = labelText;
+    const number = document.createElement("strong");
+    number.className = "market-rank-value";
+    number.textContent = value === null ? "—" : "#" + value;
+    entry.setAttribute("aria-label", value === null
+      ? fullLabel + (hindi ? ": उपलब्ध नहीं" : ": not available")
+      : fullLabel + " #" + value);
+    entry.append(label,number);
+    stack.append(entry);
     cell.append(stack);
     return cell;
   }
@@ -222,9 +226,10 @@
     table.className = "market-table market-table-home";
     const head = document.createElement("thead");
     const headerRow = document.createElement("tr");
+    const selectedRankColumnLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
     const columnLabels = hindi
-      ? ["रैंक","व्यक्ति","कुल संपत्ति","आयु"]
-      : ["Rank","Person","Net worth","Age"];
+      ? [selectedRankColumnLabel,"व्यक्ति","कुल संपत्ति","आयु"]
+      : [selectedRankColumnLabel.replace(/^./, letter => letter.toUpperCase()),"Person","Net worth","Age"];
     columnLabels.forEach(label => {
       const th = document.createElement("th");
       th.scope = "col";
@@ -239,8 +244,8 @@
     const note = document.createElement("p");
     note.className = "market-table-note";
     note.textContent = hindi
-      ? "हर व्यक्ति की विश्व, भारत, मध्य प्रदेश और भोपाल की रैंक साथ दिखाई जाती है। — का अर्थ है कि उस क्षेत्र की सत्यापित प्रकाशित रैंक उपलब्ध नहीं है।"
-      : "Each person shows World, India, Madhya Pradesh and Bhopal personal ranks together. A dash means no verified published rank is available for that region.";
+      ? "यहाँ केवल " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal) + " दिखाई जाती है।"
+      : "Only the " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal).toLowerCase() + " is shown.";
     grid.append(scroll,note);
   }
 
