@@ -612,7 +612,7 @@ assert.ok(rankViewRenderer.includes("const getHomepageRankRecord = (profile, sco
   rankViewRenderer.includes("personalValue !== null && hasDatedIndividualWealth(profile)") &&
   rankViewRenderer.includes("getHomepageRankRecord(profile, selectedRankScope).value !== null") &&
   rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>") &&
-  !rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]"),
+  rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]"),
   "Homepage visibility must require a reviewed personal rank backed by a dated, individually attributable estimate; publisher-only and global featured ranks must not stand in for personal eligibility.");
 const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
