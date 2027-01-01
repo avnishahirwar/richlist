@@ -192,11 +192,63 @@ function renderSnapshotChart(panel, profiles, region, hindi) {
   });
 }
 
+function renderRankingUpdateStatus(panel, status, regionKey, hindi) {
+  const region = status?.regions?.[regionKey];
+  if (!region || panel.parentNode.querySelector(".ranking-update-status-panel")) return;
+  const box = document.createElement("section");
+  box.className = "ranking-update-status-panel";
+  box.setAttribute("role", "status");
+  box.style.border = "1px solid var(--line)";
+  box.style.borderRadius = "12px";
+  box.style.background = "var(--panel)";
+  box.style.padding = "12px 14px";
+  box.style.margin = "12px 0 18px";
+  box.style.display = "grid";
+  box.style.gap = "6px";
+
+  const title = document.createElement("strong");
+  title.textContent = hindi ? "मुफ़्त साप्ताहिक स्रोत-जाँच" : "Free weekly source audit";
+  title.style.fontSize = "13px";
+  const coverage = document.createElement("span");
+  coverage.textContent = hindi
+    ? region.published_entries + "/" + region.target_entries + " प्रकाशित entries · " +
+      region.individually_ranked_profiles + " व्यक्तिगत संपत्ति ranks"
+    : region.published_entries + "/" + region.target_entries + " published entries · " +
+      region.individually_ranked_profiles + " individually ranked profiles";
+  coverage.style.fontSize = "12px";
+  const valuation = document.createElement("span");
+  const sourceDate = region.source_valuation_as_of || (hindi ? "तारीख़ उपलब्ध नहीं" : "date not available");
+  const auditDate = status.generated_at ? new Date(status.generated_at) : null;
+  const auditLabel = auditDate && !Number.isNaN(auditDate.getTime())
+    ? auditDate.toLocaleDateString(hindi ? "hi-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })
+    : (hindi ? "तारीख़ उपलब्ध नहीं" : "date unavailable");
+  valuation.textContent = hindi
+    ? "स्रोत valuation: " + sourceDate + " · ऑडिट: " + auditLabel
+    : "Source valuation: " + sourceDate + " · Audited: " + auditLabel;
+  valuation.style.fontSize = "11px";
+  valuation.style.color = "var(--muted)";
+  const note = document.createElement("p");
+  note.textContent = hindi ? region.note_hi : region.note_en;
+  note.style.fontSize = "11px";
+  note.style.lineHeight = "1.5";
+  note.style.color = "var(--muted)";
+  note.style.margin = "0";
+  box.append(title, coverage, valuation, note);
+  panel.parentNode.insertBefore(box, panel);
+}
+
 if (typeof document !== "undefined") {
 const panel = document.querySelector("[data-ranking-snapshot-region]");
 if (panel) {
   const region = panel.dataset.rankingSnapshotRegion;
   const hindi = document.documentElement.lang.toLowerCase().startsWith("hi");
+  fetch("/data/ranking-update-status.json", { cache: "no-store" })
+    .then(response => {
+      if (!response.ok) throw new Error("Ranking audit status unavailable");
+      return response.json();
+    })
+    .then(status => renderRankingUpdateStatus(panel, status, region, hindi))
+    .catch(() => {});
   fetch("/data/billionaires.json", { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error("Public profile dataset unavailable");
