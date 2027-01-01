@@ -530,10 +530,11 @@ for (const [scope, label, field] of homepageRankBindings) {
 }
 assert.ok(homepageDirectoryRenderer.includes("function makeGeographicRankStack(profile)") &&
   homepageDirectoryRenderer.includes("const scope = selectedRankScope;") &&
-  homepageDirectoryRenderer.includes("const value = getRankValue(profile, scope);") &&
+  homepageDirectoryRenderer.includes("const rankRecord = getHomepageRankRecord(profile, scope);") &&
+  homepageDirectoryRenderer.includes("const value = rankRecord.value;") &&
   homepageDirectoryRenderer.includes("entry.dataset.rankKey = scope;") &&
   !homepageDirectoryRenderer.includes("rankScopes.forEach(scope =>"),
-  "Homepage must render only one rank: the rank matching the selected geographic scope.");
+  "Homepage must render only one rank: the rank matching the selected geographic scope, with publisher source ranks kept distinct.");
 assert.ok(homepageDirectoryRenderer.includes("const selectedRankColumnLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal"),
   "The Rank column heading must identify the currently selected geographic scope.");
 assert.ok(homepageDirectoryRenderer.includes("Only source-backed ranks for the selected scope are shown.") &&
