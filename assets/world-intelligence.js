@@ -182,9 +182,35 @@ async function renderWorldWealthMovers() {
   const declinersHost = panel.querySelector("[data-mover-decliners]");
   const note = panel.querySelector("[data-movers-note]");
   try {
-    const response = await fetch("/data/billionaires.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error("Published profile dataset unavailable");
-    const profiles = await response.json();
+    const [apiResult, staticResult] = await Promise.all([
+      fetch("/api/intelligence/people?limit=500", { cache: "no-store" }).then(async response => {
+        if (!response.ok) throw new Error("Live profile API unavailable");
+        const payload = await response.json();
+        if (!Array.isArray(payload.data)) throw new Error("Invalid live profile response");
+        return payload;
+      }).catch(() => null),
+      fetch("/data/billionaires.json", { cache: "no-cache" }).then(async response => {
+        if (!response.ok) throw new Error("Published profile dataset unavailable");
+        return response.json();
+      }).catch(() => null)
+    ]);
+    let profiles;
+    if (apiResult) {
+      const deleted = new Set(apiResult.deleted_record_keys || []);
+      const combined = new Map((Array.isArray(staticResult) ? staticResult : [])
+        .filter(profile => profile && profile.slug && !deleted.has(profile.slug))
+        .map(profile => [profile.slug,profile]));
+      for (const profile of apiResult.data) {
+        if (profile && profile.slug && !deleted.has(profile.slug)) {
+          combined.set(profile.slug,{ ...(combined.get(profile.slug) || {}), ...profile });
+        }
+      }
+      profiles = [...combined.values()];
+    } else if (Array.isArray(staticResult)) {
+      profiles = staticResult;
+    } else {
+      throw new Error("Published profile dataset unavailable");
+    }
     const data = buildWorldMovers(profiles, 5);
     const asOf = data.asOfDate ? formatDate(data.asOfDate, hindi) : "";
     status.textContent = data.availableCount
