@@ -9,11 +9,11 @@ const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const menuEn = buildSiteHeader("/");
 const menuHi = buildSiteHeader("/hi/");
 
-assert.equal((menuEn.match(/href="\\/membership\\.html"/g) || []).length, 1,
+assert.equal(menuEn.split('href="/membership.html"').length - 1, 1,
   "English navigation must have one Premium & Account entry.");
 assert.ok(menuEn.includes("Premium & Account"));
 assert.ok(!menuEn.includes('href="/account.html"'));
-assert.equal((menuHi.match(/href="\\/membership\\.html"/g) || []).length, 1,
+assert.equal(menuHi.split('href="/membership.html"').length - 1, 1,
   "Hindi navigation must have one Premium/Account entry.");
 assert.ok(menuHi.includes("Premium / खाता"));
 assert.ok(!menuHi.includes('href="/account.html"'));
