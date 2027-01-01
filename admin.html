@@ -29,6 +29,7 @@
     <nav class="admin-tabs" aria-label="Admin sections">
       <button type="button" class="admin-tab active" data-panel="overview-panel">Overview</button>
       <button type="button" class="admin-tab" data-panel="records-panel">Records</button>
+      <button type="button" class="admin-tab" data-panel="coverage-panel">Ranking coverage</button>
       <button type="button" class="admin-tab" data-panel="events-panel">Events & updates</button>
       <button type="button" class="admin-tab" data-panel="drafts-panel">Draft review</button>
       <button type="button" class="admin-tab" data-panel="assets-panel">Assets & rights</button>
@@ -86,7 +87,18 @@
       </div>
     </section>
 
-    <section id="events-panel" class="admin-panel">
+        <section id="coverage-panel" class="admin-panel">
+      <div class="admin-panel-heading">
+        <div><div class="eyebrow">50-PROFILE TARGETS · SOURCE-REVIEWED ONLY</div><h2>Ranking coverage</h2></div>
+        <button id="coverage-refresh" class="button button-outline" type="button">Refresh coverage</button>
+      </div>
+      <p class="admin-note">Target: 50 ranked profile entries in each scope. Only published profiles with a verified positive integer rank count. Unranked candidates are research leads, not ranked rich-person claims. Family-linked estimates are identified separately.</p>
+      <div id="coverage-summary" class="admin-muted" aria-live="polite">Checking the active research release…</div>
+      <div id="coverage-grid" class="admin-coverage-grid" aria-live="polite"></div>
+      <p class="admin-note">Research standard: use Google Search to discover leads, then verify identity, business location, source date, personal-versus-family wealth scope and valuation methodology against authoritative open sources. Company turnover, family assets, awards and name-only search snippets do not establish personal net worth.</p>
+    </section>
+
+<section id="events-panel" class="admin-panel">
       <div class="admin-panel-heading">
         <div><div class="eyebrow">PERSON-SPECIFIC UPDATES</div><h2>Events & announcements</h2></div>
         <button id="events-refresh" class="button button-outline" type="button">Refresh events</button>
