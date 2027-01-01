@@ -5,13 +5,21 @@
   const countryFilter=document.getElementById("ranking-country");
   const industryFilter=document.getElementById("ranking-industry");
   const sort=document.getElementById("ranking-sort");
-  const rows=[...document.querySelectorAll(".ranking-row")];
+  let rows=[...document.querySelectorAll(".ranking-row")];
   const body=document.getElementById("ranking-table-body");
   const count=document.getElementById("ranking-result-count");
   const rankScopeFilter=document.getElementById("ranking-rank-filter");
   const rankScopeButtons=[...document.querySelectorAll("[data-rank-scope]")];
   const emptyState=document.getElementById("ranking-empty-state");
   let selectedRankScope=rankScopeFilter?"all":"";
+  const pageScope = (() => {
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes("bhopal-top-100")) return "bhopal";
+    if (path.includes("madhya-pradesh-top-100")) return "madhya-pradesh";
+    if (path.includes("india-top-100")) return "india";
+    if (path.includes("global-top-100")) return "world";
+    return "";
+  })();
   const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
   const root=hindi?"../":"./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
@@ -122,14 +130,192 @@
     populateFilter(countryFilter,[...byCountry].sort((a,b)=>a[1].localeCompare(b[1],hindi?"hi":"en")).map(([value,label])=>({value,label})));
     populateFilter(industryFilter,[...byIndustry].sort((a,b)=>a[1].localeCompare(b[1],hindi?"hi":"en")).map(([value,label])=>({value,label})));
   }
+  function getPersonRank(profile, scope) {
+    const values = {
+      world: profile.rank_global_personal_2026,
+      india: profile.rank_india_personal_2026,
+      "madhya-pradesh": profile.rank_madhya_pradesh_personal_2026,
+      bhopal: profile.rank_bhopal_personal_2026
+    };
+    const value = Number(values[scope]);
+    return Number.isInteger(value) && value > 0 ? value : null;
+  }
+  function scopeForPage() {
+    const path = window.location.pathname.toLowerCase();
+    if (path.includes("bhopal-top-100")) return "bhopal";
+    if (path.includes("madhya-pradesh-top-100")) return "madhya-pradesh";
+    if (path.includes("india-top-100")) return "india";
+    if (path.includes("global-top-100")) return "world";
+    return "";
+  }
+  function setRankCell(cell, scope, profile) {
+    if (!cell) return;
+    const rank = getPersonRank(profile, scope);
+    cell.dataset.rankValue = rank === null ? "" : String(rank);
+    cell.textContent = rank === null ? "—" : "#" + rank;
+    cell.classList.toggle("rank-number", rank !== null && scope === pageScope);
+    cell.title = rank === null ? "No verified personal rank" : "Reviewed individual personal wealth rank · 2026";
+    cell.setAttribute("aria-label", (scope === "world" ? "World" : scope === "india" ? "India" : scope === "madhya-pradesh" ? "Madhya Pradesh" : "Bhopal") +
+      " Personal Rank: " + (rank === null ? "not available" : "#" + rank));
+  }
+  function updateRankStack(cell, profile) {
+    if (!cell) return;
+    cell.querySelectorAll(".rank-entry[data-rank-key]").forEach(entry => {
+      const scope = entry.dataset.rankKey;
+      const rank = getPersonRank(profile, scope);
+      entry.dataset.rankValue = rank === null ? "" : String(rank);
+      const value = entry.querySelector(".rank-value");
+      if (value) {
+        value.textContent = rank === null ? "—" : "#" + rank;
+        value.classList.toggle("rank-number", rank !== null && scope === pageScope);
+      }
+      entry.title = rank === null ? "No verified personal rank" : "Reviewed individual personal wealth rank · 2026";
+      entry.setAttribute("aria-label", (scope === "world" ? "World" : scope === "india" ? "India" : scope === "madhya-pradesh" ? "Madhya Pradesh" : "Bhopal") +
+        " Personal Rank: " + (rank === null ? "not available" : "#" + rank));
+    });
+    const selected = cell.querySelector('.rank-entry[data-rank-key="' + pageScope + '"] .rank-value');
+    if (selected) selected.classList.add("rank-number");
+  }
+  function formatPublicWorth(profile) {
+    const value = String(profile.estimated_net_worth || "").trim();
+    if (!value) return undisclosed;
+    const currency = String(profile.currency || "").trim();
+    if (/^(USD|INR|EUR|GBP|AED|CNY)\s/i.test(value)) return value;
+    return (currency ? currency + " " : "") + value;
+  }
+  function updateRankingRow(row, profile) {
+    const cells = [...row.cells];
+    const firstCell = cells[0];
+    const hasStack = Boolean(firstCell?.querySelector(".rank-entry[data-rank-key]"));
+    if (hasStack) updateRankStack(firstCell, profile);
+    cells.forEach(cell => {
+      const scope = cell.dataset.rankKey;
+      if (scope) setRankCell(cell, scope, profile);
+    });
+    const personIndex = hasStack ? (cells.length >= 11 ? 5 : 1) : 4;
+    const personCell = cells[personIndex];
+    if (!personCell) return;
+    let link = personCell.querySelector(".person-link");
+    if (!link) {
+      link = document.createElement("a");
+      link.className = "person-link";
+      personCell.prepend(link);
+    }
+    link.classList.remove("person-link-with-portrait");
+    link.replaceChildren(document.createTextNode(hindi ? (profile.name_hi || profile.name || "") : (profile.name || "")));
+    link.href = profile.__richlist_live_override
+      ? root + "profile.html?slug=" + encodeURIComponent(profile.slug)
+      : root + encodeURIComponent(profile.slug);
+    let position = personCell.querySelector(".person-sub");
+    if (!position) {
+      position = document.createElement("span");
+      position.className = "person-sub";
+      link.insertAdjacentElement("afterend", position);
+    }
+    position.textContent = hindi ? (profile.position_hi || profile.position || profile.organization || "") :
+      [profile.position,profile.organization].filter(Boolean).join(" · ");
+    row.dataset.name = [profile.name,profile.name_hi,profile.organization,profile.industry,profile.city,profile.state].filter(Boolean).join(" ").toLowerCase();
+    row.dataset.gender = profile.gender || "";
+    row.dataset.city = profile.city || "";
+    row.dataset.countryKey = profile.country || "";
+    row.dataset.industryKey = profile.industry || "";
+    row.dataset.currency = profile.currency || "";
+    if (cells[personIndex+1]) cells[personIndex+1].textContent = formatPublicWorth(profile);
+    const genderCell = cells[personIndex+2];
+    if (genderCell) genderCell.textContent = profile.gender ? (hindi ? (genderLabels[profile.gender] || profile.gender) : profile.gender) : undisclosed;
+    const locationCell = cells[personIndex+4];
+    if (locationCell) {
+      const city = cityLabels[profile.city] || profile.city;
+      const state = stateLabels[profile.state] || profile.state;
+      const country = countryLabels[profile.country] || profile.country;
+      locationCell.textContent = [city,profile.city ? (state || country) : (state || country)].filter(Boolean).join(", ") || undisclosed;
+    }
+    const industryCell = cells[personIndex+5];
+    if (industryCell) industryCell.textContent = hindi ? (profile.industry_hi || profile.industry || undisclosed) : (profile.industry || undisclosed);
+    row.dataset.liveProfileSlug = profile.slug;
+  }
+  function createRankingRow(profile) {
+    const template = rows[0];
+    if (!template) return null;
+    const row = template.cloneNode(true);
+    row.hidden = false;
+    row.removeAttribute("id");
+    row.querySelectorAll("img").forEach(image => image.remove());
+    updateRankingRow(row, profile);
+    return row;
+  }
+  function mergeProfilesForRanking(apiRecords, localRecords, deletedKeys) {
+    const deleted = new Set(deletedKeys || []);
+    const local = new Map((localRecords || []).filter(item => item && item.slug && !deleted.has(item.slug)).map(item => [item.slug,item]));
+    const merged = new Map(local);
+    for (const record of apiRecords || []) {
+      if (!record || !record.slug || deleted.has(record.slug)) continue;
+      merged.set(record.slug, { ...(local.get(record.slug) || {}), ...record });
+    }
+    return [...merged.values()].filter(item => item && item.status === "published" && item.slug);
+  }
+  function applyLiveRankingRecords(records, deletedKeys) {
+    const deleted = new Set(deletedKeys || []);
+    const existing = new Map();
+    rows.forEach(row => {
+      const link = row.querySelector(".person-link");
+      const href = link?.getAttribute("href") || "";
+      const slug = decodeURIComponent(href.split("/").pop().split("?")[0].replace(/\.html?$/i,""));
+      if (slug) existing.set(slug,row);
+    });
+    deleted.forEach(slug => {
+      const row = existing.get(slug);
+      if (row) row.remove();
+    });
+    rows = rows.filter(row => {
+      const slug = row.dataset.liveProfileSlug || decodeURIComponent((row.querySelector(".person-link")?.getAttribute("href") || "").split("/").pop().split("?")[0].replace(/\.html?$/i,""));
+      return !deleted.has(slug);
+    });
+
+    const nextBySlug = new Map();
+    for (const profile of records) {
+      if (!profile || !profile.slug) continue;
+      const row = existing.get(profile.slug);
+      if (row) {
+        updateRankingRow(row,profile);
+        nextBySlug.set(profile.slug,row);
+      } else if (pageScope && getPersonRank(profile,pageScope) !== null &&
+          getPersonRank(profile,pageScope) <= 100) {
+        const created = createRankingRow(profile);
+        if (created) {
+          body.append(created);
+          rows.push(created);
+          nextBySlug.set(profile.slug,created);
+        }
+      }
+    }
+    if (pageScope) {
+      rows.forEach(row => {
+        const slug = row.dataset.liveProfileSlug || decodeURIComponent((row.querySelector(".person-link")?.getAttribute("href") || "").split("/").pop().split("?")[0].replace(/\.html?$/i,""));
+        const profile = records.find(item => item.slug === slug);
+        if (profile && getPersonRank(profile,pageScope) === null) row.remove();
+      });
+      rows = rows.filter(row => row.isConnected);
+    }
+  }
   async function updateAges() {
     try {
-      const [profileResponse, forbesResponse] = await Promise.all([
-        fetch(root+"data/billionaires.json",{cache:"force-cache"}),
-        fetch(root+"data/forbes-india-rich-list-2026.json",{cache:"force-cache"}).catch(()=>null)
+      const [apiResult, forbesResponse, localResponse] = await Promise.all([
+        fetch("/api/intelligence/people?limit=500",{cache:"no-store"}).then(async response => {
+          if (!response.ok) throw new Error("Live profile API unavailable");
+          const payload = await response.json();
+          if (!Array.isArray(payload.data)) throw new Error("Invalid live profile response");
+          return payload;
+        }).catch(() => null),
+        fetch(root+"data/forbes-india-rich-list-2026.json",{cache:"force-cache"}).catch(()=>null),
+        fetch(root+"data/billionaires.json",{cache:"force-cache"}).catch(()=>null)
       ]);
-      if(!profileResponse.ok)throw new Error("Profile data unavailable");
-      const records=await profileResponse.json();
+      const localRecords = localResponse && localResponse.ok ? await localResponse.json().catch(()=>null) : null;
+      const records = apiResult
+        ? mergeProfilesForRanking(apiResult.data, localRecords, apiResult.deleted_record_keys || [])
+        : Array.isArray(localRecords) ? localRecords : [];
+      if(!records.length)throw new Error("Profile data unavailable");
+      applyLiveRankingRecords(records, apiResult?.deleted_record_keys || []);
       const bySlug=new Map(records.map(profile=>[profile.slug,profile]));
       const latestMovementDate = records.reduce((latest, profile) => {
         const snapshot = profile?.global_realtime_snapshot || {};
