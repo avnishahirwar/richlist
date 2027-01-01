@@ -267,7 +267,7 @@ for (const [slug, expectedRank] of Object.entries(newGlobalProfiles)) {
   assert.ok(!globalRanksSeen.has(expectedRank), "New global ranks must not duplicate each other.");
   globalRanksSeen.add(expectedRank);
   for (const path of [slug + ".html"]) {
-    assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " bilingual route must exist.");
+    assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " English profile route must exist.");
   }
 }
 assert.equal(globalRanksSeen.size, 7);
@@ -282,7 +282,7 @@ const regionalPages = [
   ["global-top-100.html", 54, "Age"],
   ["india-top-100.html", 100, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
-  ["bhopal-top-100.html", 6, "Age"],
+  ["bhopal-top-100.html", 6, "Age"]
 ];
 
 for (const [path, expectedRows, ageHeading] of regionalPages) {
@@ -314,7 +314,7 @@ for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,
 
 
 const directoryRouteChecks = [
-  "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html",
+  "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html"
 ];
 for (const directoryPath of directoryRouteChecks) {
   const html = fs.readFileSync(new URL("../" + directoryPath, import.meta.url), "utf8");
@@ -404,7 +404,7 @@ for (const [slug, [rank, wealth, age, gender]] of Object.entries(verifiedWorldBa
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
   assert.ok(profile.sources.some(source => source.source_type === "reported_age" || source.evidence_types?.includes("reported_age")));
   for (const path of [slug + ".html"]) {
-    assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " bilingual route must exist.");
+    assert.ok(fs.existsSync(new URL("../" + path, import.meta.url)), path + " English profile route must exist.");
   }
 }
 const batchTwoAgeChecks = [[41,"41 years"],[87,"87 years"],[62,"62 years"],[65,"65 years"],[79,"79 years"]];
@@ -420,7 +420,7 @@ const fourRankDirectoryCases = [
   { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true },
+  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true }
 ];
 const rankFieldForTest = {
   world: profile => profile.rank_global_personal_2026,
@@ -514,9 +514,7 @@ assert.ok(homepageDirectoryRenderer.includes("const selectedRankColumnLabel = ra
   "The Rank column heading must identify the currently selected geographic scope.");
 assert.ok(homepageDirectoryRenderer.includes("Only source-backed ranks for the selected scope are shown.") &&
   homepageDirectoryRenderer.includes("Forbes India's 2026 list rank for Gautam Adani & family") &&
-  homepageDirectoryRenderer.includes("Forbes Real-Time snapshot for 31 December 2026") &&
-  homepageDirectoryRenderer.includes("गौतम अडानी का भारत #1") &&
-  homepageDirectoryRenderer.includes("गौतम अडानी का World #27"),
+  homepageDirectoryRenderer.includes("Forbes Real-Time snapshot for 31 December 2026"),
   "Homepage notes must attribute Gautam Adani's India and World source ranks with their distinct valuation dates and scopes.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(value) && value > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
