@@ -206,7 +206,7 @@
     link.classList.remove("person-link-with-portrait");
     link.replaceChildren(document.createTextNode(hindi ? (profile.name_hi || profile.name || "") : (profile.name || "")));
     link.href = profile.__richlist_live_override
-      ? root + "profile.html?slug=" + encodeURIComponent(profile.slug)
+      ? root + "profile.html?" + (hindi ? "lang=hi&" : "") + "slug=" + encodeURIComponent(profile.slug)
       : root + encodeURIComponent(profile.slug);
     let position = personCell.querySelector(".person-sub");
     if (!position) {
