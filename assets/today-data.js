@@ -75,7 +75,7 @@ function getComparableLatestMove(profile, todayKey, timeZone) {
   if (!Number.isFinite(changePercent) || changePercent === 0) return null;
 
   return {
-    slug: profile.slug, name: profile.name, name_hi: profile.name_hi || profile.name,
+    slug: profile.slug, name: profile.name,
     currency: current.currency, unit: current.unit,
     previousValue: previous.value, currentValue: current.value,
     change, changePercent, asOf: current.as_of,

@@ -5,7 +5,7 @@
   const count=document.getElementById("location-result-count");
   const empty=document.getElementById("location-empty");
   const cards=[...document.querySelectorAll(".geo-card")];
-  const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
+  
   const normalize=value=>String(value||"").toLocaleLowerCase().trim();
   function filter() {
     const query=normalize(search?.value);
@@ -18,7 +18,7 @@
       card.hidden=!show;
       if(show)visible++;
     });
-    if(count) { const label=count.dataset.label||(hindi?"स्थान":"locations"); count.textContent=visible+" / "+cards.length+" "+label; }
+    if(count) { const label=count.dataset.label||"locations"; count.textContent=visible+" / "+cards.length+" "+label; }
     if(empty) empty.hidden=visible!==0;
   }
   search?.addEventListener("input",filter);

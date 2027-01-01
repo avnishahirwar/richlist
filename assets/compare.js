@@ -11,8 +11,8 @@ import {
 
 (() => {
   "use strict";
-  const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
-  const root = locale === "hi" ? "../" : "./";
+  const locale = "en";
+  const root = "./";
   const $ = id => document.getElementById(id);
   const form = $("personal-comparison-form");
   const amountInput = $("personal-net-worth");

@@ -74,7 +74,7 @@ function ensureProfileShells(people) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
       throw new Error("Invalid published profile slug: " + String(profile.slug));
     }
-    for (const hindi of [false, true]) {
+    for (const hindi of [false]) {
       const relative = (hindi ? "hi/" : "") + profile.slug + ".html";
       const target = path.join(ROOT, relative);
       if (fs.existsSync(target)) continue;
@@ -100,10 +100,7 @@ function ensureProfileShells(people) {
       const backLink = hindi
         ? '<a class="text-link" href="./global-top-100.html">← वैश्विक सूची</a>'
         : '<a class="text-link" href="./global-top-100.html">← Global Top 100</a>';
-      const languageLink = hindi
-        ? '<a class="text-link" href="../' + escapeHtml(profile.slug) + '.html">English</a>'
-        : '<a class="text-link" href="./hi/' + escapeHtml(profile.slug) + '.html">हिन्दी</a>';
-      html = html.replace(/<a class="text-link" href="\.\/">[\s\S]*?<\/a>/, backLink + languageLink);
+      html = html.replace(/<a class="text-link" href="\.\/">[\s\S]*?<\/a>/, backLink);
       if (hindi) {
         for (const sharedPage of ["my-updates.html", "membership.html", "methodology.html", "editorial-policy.html", "privacy.html", "terms.html"]) {
           html = html.replaceAll('href="./' + sharedPage + '"', 'href="../' + sharedPage + '"');
@@ -354,6 +351,5 @@ function syncOneWorldPage(relativePath, people, hindi) {
 export function syncPublishedProfilePagesAndWorldDirectory(people) {
   const createdProfilePages = ensureProfileShells(people);
   const english = syncOneWorldPage("global-top-100.html", people, false);
-  const hindi = syncOneWorldPage("hi/global-top-100.html", people, true);
-  return { createdProfilePages, worldPages: [english, hindi] };
+  return { createdProfilePages, worldPages: [english] };
 }

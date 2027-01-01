@@ -92,7 +92,7 @@ for (const profile of published) {
   assert.ok(!bySlug.has(profile.slug), "Duplicate published profile slug: " + profile.slug);
   bySlug.set(profile.slug, profile);
 
-  for (const localePath of [profile.slug + ".html", path.join("hi", profile.slug + ".html")]) {
+  for (const localePath of [profile.slug + ".html"]) {
     const absolute = path.join(ROOT, localePath);
     assert.ok(fs.existsSync(absolute), "Missing published profile page: " + localePath);
     const html = fs.readFileSync(absolute, "utf8");
@@ -143,7 +143,7 @@ for (const profile of published) {
         localePath + " must expose every researched social profile URL in static HTML.");
     }
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/i);
-    const expectedUrl = BASE_URL + (localePath.startsWith("hi" + path.sep) ? "/hi/" : "/") + profile.slug;
+    const expectedUrl = BASE_URL + "/" + profile.slug;
     assert.ok(canonical && canonical[1] === expectedUrl, "Profile canonical URL mismatch: " + localePath);
 
     assert.match(String(profile.reviewed_at || ""), /^\d{4}-\d{2}-\d{2}$/,
@@ -197,7 +197,7 @@ for (const profile of published) {
   }
 
   assert.ok(sitemap.includes("<loc>" + BASE_URL + "/" + profile.slug + "</loc>"), "English profile missing from sitemap: " + profile.slug);
-  assert.ok(sitemap.includes("<loc>" + BASE_URL + "/hi/" + profile.slug + "</loc>"), "Hindi profile missing from sitemap: " + profile.slug);
+
 }
 
 const directories = [
@@ -206,10 +206,10 @@ const directories = [
   { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
   { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
 ];
-const hindiDirectories = directories.map(directory => ({ ...directory, file: "hi/" + directory.file }));
+
 
 const coverage = {};
-for (const directory of [...directories, ...hindiDirectories]) {
+for (const directory of directories) {
   const filePath = path.join(ROOT, directory.file);
   assert.ok(fs.existsSync(filePath), "Missing ranking directory: " + directory.file);
   const html = fs.readFileSync(filePath, "utf8");
@@ -279,21 +279,19 @@ for (const profile of unrankedLocalLeaders) {
 }
 const regionalUnrankedGroups = [
   { file:"madhya-pradesh-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar","suresh-singh-bhadoria","govind-agrawal","arti-agrawal","siddharth-sethi","tapan-agarwal"] },
-  { file:"hi/madhya-pradesh-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar","suresh-singh-bhadoria","govind-agrawal","arti-agrawal","siddharth-sethi","tapan-agarwal"] },
   { file:"bhopal-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar"] },
-  { file:"hi/bhopal-top-100.html", slugs:["sanjeev-agrawal","govind-goyal","pradeep-karambelkar"] }
 ];
 for (const group of regionalUnrankedGroups) {
   const html = fs.readFileSync(path.join(ROOT,group.file),"utf8");
   assert.ok(html.includes('id="additional-local-business-leaders"'), "Regional page must clearly separate supplemental local business leaders: " + group.file);
   for (const slug of group.slugs) {
     assert.ok(html.includes('data-regional-unranked-profile="' + slug + '"'), "Missing unranked local profile card: " + group.file + " / " + slug);
-    assert.ok(html.includes(slug + (group.file.startsWith("hi/") ? ".html" : "")), "Supplemental card must link to its published profile: " + group.file + " / " + slug);
+    assert.ok(html.includes(slug), "Supplemental card must link to its published profile: " + group.file + " / " + slug);
   }
   const sectionStart = html.indexOf('id="additional-local-business-leaders"');
   const sectionEnd = html.indexOf("</section>", sectionStart);
   const section = html.slice(sectionStart, sectionEnd + 10);
-  assert.ok(section.includes(group.file.startsWith("hi/") ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed"), "Unranked cards must disclose unavailable personal wealth: " + group.file);
+  assert.ok(section.includes("Not publicly disclosed"), "Unranked cards must disclose unavailable personal wealth: " + group.file);
   assert.doesNotMatch(section, /class="ranking-row"/, "Unranked profiles must remain outside wealth-ranked table rows: " + group.file);
 }
 assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT,"data","profile-schema.json"),"utf8")).properties.directory_classification,
@@ -304,74 +302,7 @@ assert.ok(companyRecords.every(company => company && company.name &&
   Array.isArray(company.connections) && company.connections.length > 0 &&
   Array.isArray(company.sources) && company.sources.length > 0),
   "Every Premium company record must include at least one profile connection and source.");
-const indiaProfilesWithBilingualShell = [
-  "radhakishan-damani-family",
-  "bajaj-family",
-  "uday-kotak",
-  "murali-divi-family",
-  "kushal-pal-singh",
-  "madhukar-parekh-family",
-  "jamshyd-godrej-smita-godrej-crishna",
-  "ravi-jaipuria",
-  "shapoor-mistry-family",
-  "pankaj-patel"
-];
-for (const slug of indiaProfilesWithBilingualShell) {
-  const english = fs.readFileSync(path.join(ROOT, slug + ".html"), "utf8");
-  const hindi = fs.readFileSync(path.join(ROOT, "hi", slug + ".html"), "utf8");
-  for (const [relative, html] of [[slug + ".html", english], ["hi/" + slug + ".html", hindi]]) {
-    assert.match(html, /<header\b[\s\S]*?<\/header>/i, relative + " must preserve the site header.");
-    assert.match(html, /<footer\b[\s\S]*?<\/footer>/i, relative + " must preserve the site footer.");
-    assert.match(html, /data-prerendered="true"/, relative + " must expose pre-rendered content.");
-  }
-  assert.ok(english.includes('href="./hi/' + slug + '.html"'), slug + " English page must link to its Hindi counterpart.");
-  assert.ok(hindi.includes('href="../' + slug + '"'), slug + " Hindi page must link to its English counterpart.");
-}
-
-
-const worldProfilesWithBilingualShell=[
- "german-larrea-mota-velasco-family","jacqueline-mars","john-mars","lukas-walton",
- "andreas-von-bechtolsheim-family","mark-mateschitz","thomas-frist-jr-family","eduardo-saverin","he-xiangjian-family","ma-huateng"
-];
-for(const slug of worldProfilesWithBilingualShell){
- const english=fs.readFileSync(path.join(ROOT,slug+".html"),"utf8");
- const hindi=fs.readFileSync(path.join(ROOT,"hi",slug+".html"),"utf8");
- for(const [relative,html] of [[slug+".html",english],["hi/"+slug+".html",hindi]]){
-  assert.match(html,/<header\b[\s\S]*?<\/header>/i,relative+" must preserve site header.");
-  assert.match(html,/<footer\b[\s\S]*?<\/footer>/i,relative+" must preserve site footer.");
-  assert.match(html,/data-prerendered="true"/,relative+" must be pre-rendered.");
- }
- assert.ok(english.includes('href="./hi/'+slug+'.html"'),slug+" English page must link to Hindi counterpart.");
- assert.ok(hindi.includes('href="../'+slug+'"'),slug+" Hindi page must link to English counterpart.");
-}
-
-const hindiRankingPages = [
-  "hi/global-top-100.html",
-  "hi/india-top-100.html",
-  "hi/madhya-pradesh-top-100.html",
-  "hi/bhopal-top-100.html"
-];
-for (const relative of hindiRankingPages) {
-  const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
-  assert.match(html, /<html lang="hi-IN">/, relative + " must declare Hindi locale.");
-  assert.match(html, /<option value="Male">पुरुष<\/option>/, relative + " must localize Male without changing the filter value.");
-  assert.match(html, /<option value="Female">महिला<\/option>/, relative + " must localize Female without changing the filter value.");
-  assert.match(html, /<option value="Not publicly disclosed">सार्वजनिक रूप से उपलब्ध नहीं<\/option>/,
-    relative + " must localize undisclosed gender without changing the filter value.");
-  assert.doesNotMatch(html, /<td>(?:Male|Female|Not publicly disclosed)<\/td>/,
-    relative + " must not expose English gender values in rendered ranking rows.");
-  assert.match(html, /<div class="eyebrow" data-snapshot-eyebrow>स्रोत और तारीख सहित संपत्ति चार्ट<\/div>/,
-    relative + " must localize the wealth chart label.");
-}
-const hindiCompare = fs.readFileSync(path.join(ROOT, "hi", "compare.html"), "utf8");
-assert.match(hindiCompare, /<option value="Male">पुरुष<\/option>/);
-assert.match(hindiCompare, /<option value="Female">महिला<\/option>/);
-const hindiRankingScript = fs.readFileSync(path.join(ROOT, "assets", "ranking-directory.js"), "utf8");
-assert.ok(hindiRankingScript.includes("genderLabels[profile.gender]"), "Hindi ranking must localize gender values using the original filter keys.");
-assert.ok(hindiRankingScript.includes("profile.position_hi"), "Hindi ranking must use reviewed Hindi role labels where available.");
-assert.ok(hindiRankingScript.includes("profile.industry_hi"), "Hindi ranking must use reviewed Hindi industry labels where available.");
-
-for (const file of ["compare.html", "hi/compare.html"]) {
+for (const file of ["compare.html"]) {
   const html = fs.readFileSync(path.join(ROOT, file), "utf8");
   const genderSelect = html.match(/<select id="comparison-gender"[^>]*>[\s\S]*?<\/select>/i);
   assert.ok(genderSelect, "Comparison page must include its gender filter: " + file);
@@ -381,7 +312,7 @@ for (const file of ["compare.html", "hi/compare.html"]) {
   }
 }
 console.log("RICHLIST profile-page and directory consistency checks passed.");
-console.log(JSON.stringify({ publishedProfiles: published.length, bilingualPages: published.length * 2, coverage }, null, 2));
+console.log(JSON.stringify({ publishedProfiles: published.length, language: "English", coverage }, null, 2));
 
 
 const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
@@ -467,7 +398,7 @@ for (const [slug, expectedValue] of Object.entries(hurunEstimates)) {
     source.source_type === "third_party_wealth_estimate" &&
     source.url === estimate.source_url),
     "Hurun estimate must also appear in the profile source register: " + slug);
-  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+  for (const relative of [slug + ".html"]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
     assert.match(html, /id="profile-independent-estimates"/,
       relative + " must pre-render independent wealth estimates for search engines.");
@@ -515,9 +446,7 @@ assert.equal(new Set(publisherCitationOwners.map(item => item.url)).size, publis
   "A third-party profile citation must not map to multiple RICHLIST people.");
 assert.ok(!fs.existsSync(path.join(ROOT, "bloomberg-index.html")),
   "Third-party promotional source landing page must be removed.");
-assert.ok(!fs.existsSync(path.join(ROOT, "hi", "bloomberg-index.html")),
-  "Hindi third-party promotional source landing page must be removed.");
-for (const relativePath of ["index.html", "hi/index.html", "global-top-100.html", "hi/global-top-100.html"]) {
+for (const relativePath of ["index.html", "global-top-100.html"]) {
   const html = fs.readFileSync(path.join(ROOT, relativePath), "utf8");
   assert.doesNotMatch(html, /bloomberg-index\.html|bloomberg-publisher-panel|https:\/\/www\.bloomberg\.com\/billionaires\//i,
     relativePath + " must not promote a third-party publisher or its index page.");
@@ -553,7 +482,7 @@ const gautamRecordForProfile = published.find(profile => profile.slug === "gauta
 assert.equal(gautamRecordForProfile.source_rankings.india.rank, 1);
 assert.equal(gautamRecordForProfile.source_rankings.world.rank, 27);
 assert.equal(gautamRecordForProfile.compare_eligible, false);
-for (const localePath of ["gautam-adani.html","hi/gautam-adani.html"]) {
+for (const localePath of ["gautam-adani.html"]) {
   const html = fs.readFileSync(path.join(ROOT, localePath), "utf8");
   assert.ok(html.includes("RANK #1*") || html.includes("रैंक #1*"), localePath + " must label the India family-list source rank.");
   assert.ok(html.includes("RANK #27") || html.includes("रैंक #27"), localePath + " must include the distinct World source rank.");
@@ -568,11 +497,10 @@ for (const [slug,expectedName,expectedWealth,expectedRank] of [
     slug + " static profile must preserve the source-backed wealth estimate.");
   assert.equal(profile.rank_india_2026, Number(expectedRank.match(/#(\d+)/)?.[1]),
     slug + " static profile must preserve its India rank.");
-  for (const relative of [slug + ".html", path.join("hi", slug + ".html")]) {
+  for (const relative of [slug + ".html"]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
-    const hindi = relative.startsWith("hi" + path.sep);
-    const localizedName = hindi ? (profile.name_hi || expectedName) : expectedName;
-    const localizedRank = hindi ? "भारत रैंक #" + profile.rank_india_2026 : expectedRank;
+    const localizedName = expectedName;
+    const localizedRank = expectedRank;
     assert.ok(html.includes(localizedName), relative + " must render the correct localized profile name.");
     assert.ok(html.includes(expectedWealth), relative + " must render the dated wealth estimate.");
     assert.ok(html.includes(localizedRank), relative + " must render the source-backed rank in its profile hero.");
@@ -590,14 +518,14 @@ for (const [slug,expectedName,expectedWealth,expectedRank] of [
     assert.notEqual(renderedWealth, "Not published", relative + " must not show Not published when a sourced estimate exists.");
   }
 }
-for (const relative of ["kiran-mazumdar-shaw.html","hi/kiran-mazumdar-shaw.html"]) {
+for (const relative of ["kiran-mazumdar-shaw.html"]) {
   const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
   const education = getStaticProfileElement(html, "profile-education");
   assert.ok(education.includes("Honorary Doctor of Philosophy in Applied Life Sciences") &&
     education.includes("Keck Graduate Institute") && education.includes("2026"),
     relative + " must pre-render Kiran's source-backed 2026 honorary doctorate in Education.");
 }
-for (const relative of ["joy-alukkas.html","hi/joy-alukkas.html"]) {
+for (const relative of ["joy-alukkas.html"]) {
   const html = fs.readFileSync(path.join(ROOT,relative),"utf8");
   const timeline = getStaticProfileElement(html, "profile-achievements");
   assert.ok(timeline.includes("Announced a ₹100 crore charitable allocation") &&

@@ -85,7 +85,7 @@ assert.equal(movers.losers[0].slug, "test-loss");
 assert.equal(movers.losers[0].changePercent, -10);
 assert.equal(movers.comparedCount, 2);
 
-for (const [file, lang] of [["today.html", "en-IN"], ["hi/today.html", "hi-IN"]]) {
+for (const [file, lang] of [["today.html", "en-IN"]]) {
   const html = read(file);
   assert.ok(html.includes('lang="' + lang + '"'));
   assert.ok(html.includes("assets/today.js"));
@@ -100,20 +100,14 @@ for (const [file, lang] of [["today.html", "en-IN"], ["hi/today.html", "hi-IN"]]
   assert.ok(html.includes('<nav id="today-nav"'), file + " must keep the primary navigation.");
 }
 assert.ok(read("index.html").includes("./today.html"));
-assert.ok(read("hi/index.html").includes("./today.html"));
 const sitemap = read("sitemap.xml");
 assert.ok(sitemap.includes("https://richlist.pages.dev/today"));
-assert.ok(sitemap.includes("https://richlist.pages.dev/hi/today"));
 
 
 const moverSnapshot = JSON.parse(read("data/today-movers.json"));
 assert.equal(moverSnapshot.snapshot_date, day);
 assert.equal(moverSnapshot.timezone, "Asia/Kolkata");
 assert.equal(moverSnapshot.regions.world.gainers.length, 5);
-assert.ok(moverSnapshot.overview_hi.includes("कुल नेट-वर्थ"));
-assert.ok(moverSnapshot.regions.india.metric_label_hi.includes("कुल नेट-वर्थ नहीं"));
-assert.ok(moverSnapshot.regions.india.empty_note_gains_hi.includes("सत्यापित दैनिक बढ़त"));
-assert.ok(moverSnapshot.overview_hi.includes("25 दिसंबर"));
 assert.equal(moverSnapshot.regions.world.losers.length, 5);
 assert.equal(moverSnapshot.regions.india.gainers.length, 0);
 assert.equal(moverSnapshot.regions.india.losers.length, 2);
@@ -148,4 +142,4 @@ assert.ok(moverSnapshot.regions.world.metric_label.includes("Daily net-worth cha
 assert.ok(moverSnapshot.regions.india.losers.every(item => item.source_links.length >= 2));
 assert.ok(moverSnapshot.regions.world.losers.every(item => item.display_value.startsWith("-$")));
 
-console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, English/Hindi routes and persistent navigation safeguards passed.");
+console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, English-only route and persistent navigation safeguards passed.");

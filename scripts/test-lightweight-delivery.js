@@ -7,11 +7,7 @@ const rankingPages = [
   "global-top-100.html",
   "india-top-100.html",
   "madhya-pradesh-top-100.html",
-  "bhopal-top-100.html",
-  "hi/global-top-100.html",
-  "hi/india-top-100.html",
-  "hi/madhya-pradesh-top-100.html",
-  "hi/bhopal-top-100.html"
+  "bhopal-top-100.html"
 ];
 
 function read(file) {
@@ -32,7 +28,7 @@ function hasScriptTag(matches, src) {
 
 for (const page of rankingPages) {
   const html = read(page);
-  const prefix = page.startsWith("hi/") ? "../" : "./";
+  const prefix = "./";
   const matches = scripts(html);
   const executableInline = matches.filter(([, attributes, body]) =>
     !/\btype=["']application\/ld\+json["']/i.test(attributes) && body.trim()
@@ -97,4 +93,4 @@ assert.equal(blockingStylesheet, undefined,
   "Homepage must not leave a render-blocking stylesheet link outside noscript.");
 
 console.log("RICHLIST lightweight-delivery checks passed.");
-console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts, guest checkout and account SDK order.");
+console.log("Verified 4 English ranking pages, shared deferred ranking code, homepage scripts, guest checkout and account SDK order.");

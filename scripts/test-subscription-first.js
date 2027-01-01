@@ -7,24 +7,25 @@ import { buildSiteHeader } from "../functions/_lib/site-shell.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const menuEn = buildSiteHeader("/");
-const menuHi = buildSiteHeader("/hi/");
+const legacyRouteMenu = buildSiteHeader("/hi/");
 
 assert.equal(menuEn.split('href="/membership.html"').length - 1, 1,
   "English navigation must have one Premium Account entry.");
 assert.ok(menuEn.includes("Premium Account"));
-assert.ok(menuEn.includes('href="/"' ));
+assert.ok(menuEn.includes('href="/"'));
 assert.ok(!menuEn.includes('href="/today.html"'));
 assert.ok(!menuEn.includes('href="/compare.html"'));
 assert.ok(!menuEn.includes('href="/account.html"'));
-assert.equal(menuHi.split('href="/membership.html"').length - 1, 1,
-  "Hindi navigation must have one Premium/Account entry.");
-assert.ok(menuHi.includes("Premium / खाता"));
-assert.ok(!menuHi.includes('href="/account.html"'));
-
+assert.equal(legacyRouteMenu, menuEn,
+  "Legacy Hindi paths must not produce a separate Hindi navigation.");
+assert.ok(legacyRouteMenu.includes("Premium Account"));
+assert.ok(!legacyRouteMenu.includes("Premium / खाता"));
+ 
 const shell = read("functions/_lib/site-shell.js");
 assert.ok(shell.includes('["/membership.html", "Premium Account"]'));
 assert.ok(shell.includes('["/", "Home"]'));
-assert.ok(shell.includes('["/membership.html", "Premium / खाता"]'));
+assert.ok(!shell.includes("Premium / खाता"));
+assert.ok(!shell.includes("हिन्दी"));
 
 const membership = read("membership.html");
 assert.ok(membership.includes("₹28"));

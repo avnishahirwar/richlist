@@ -18,7 +18,7 @@ class Links(HTMLParser):
         for key in ("href", "src"):
             value = attrs.get(key)
             if value:
-                self.targets.append(value)
+                self.targets.append((tag.lower(), key, value))
 
 def report(message):
     ERRORS.append(message)
@@ -27,13 +27,21 @@ html_files = sorted(ROOT.rglob("*.html"))
 for file in html_files:
     parser = Links()
     parser.feed(file.read_text(encoding="utf-8"))
-    for value in parser.targets:
+    for tag, attribute, value in parser.targets:
         parsed = urlparse(value)
         if parsed.scheme or parsed.netloc or value.startswith(("#", "data:")):
             continue
         path = parsed.path
         if not path:
             continue
+        # Legacy Hindi anchors are redirected to English routes by Pages middleware
+        # and removed from the delivered HTML; they are intentionally not static files.
+        if tag == "a" and attribute == "href":
+            segments = [part for part in path.replace("\\", "/").split("/") if part not in ("", ".")]
+            while segments and segments[0] == "..":
+                segments.pop(0)
+            if segments and segments[0].lower() == "hi":
+                continue
         # A leading slash is a site-root path, not a filesystem-root path.
         target = ((ROOT / path.lstrip("/")) if path.startswith("/") else (file.parent / path)).resolve()
         if target.is_dir():
@@ -43,6 +51,25 @@ for file in html_files:
             if clean_route.exists():
                 target = clean_route
         if not target.exists():
+            # Retired Hindi URLs are intentionally kept as inbound link targets:
+            # Cloudflare Pages middleware permanently redirects /hi/... to the
+            # English canonical route. Validate that the redirect destination
+            # exists instead of requiring the removed Hindi file to exist.
+            try:
+                relative_target = target.relative_to(ROOT)
+            except ValueError:
+                relative_target = None
+            if relative_target and relative_target.parts and relative_target.parts[0] == "hi":
+                english_target = ROOT.joinpath(*relative_target.parts[1:])
+                if english_target.is_dir():
+                    english_target = english_target / "index.html"
+                if not english_target.exists() and not english_target.suffix:
+                    clean_route = english_target.with_suffix(".html")
+                    if clean_route.exists():
+                        english_target = clean_route
+                if not english_target.exists():
+                    report(f"{file.relative_to(ROOT)} references a retired Hindi route without an English redirect destination: {value}")
+                continue
             report(f"{file.relative_to(ROOT)} references missing local asset/page: {value}")
 
 try:
@@ -142,9 +169,6 @@ try:
                 route = ROOT / f"{slug}.html"
                 if not route.exists():
                     report(f"Published profile {slug} is missing its English static route: {route.name}")
-                hindi_route = ROOT / "hi" / f"{slug}.html"
-                if not hindi_route.exists():
-                    report(f"Published profile {slug} is missing its Hindi static route: hi/{slug}.html")
                 if profile.get("image"):
                     image = profile["image"]
                     if not all(image.get(key) for key in ("url", "credit", "license", "license_url", "source_url")):
@@ -262,28 +286,22 @@ try:
         if header_route_positions.get(versioned_route, -1) <= header_route_positions.get("/assets/*", -1):
             report(f"The versioned cache rule for {versioned_route} must follow /assets/* so it can detach and replace Cache-Control.")
     sitemap_locs = {node.text for node in sitemap_root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    if any("/hi/" in value or value.endswith("/hi") for value in sitemap_locs):
+        report("English-only sitemap must not contain Hindi routes.")
+    if (ROOT / "hi").exists():
+        report("English-only release must not contain a published hi/ directory.")
     for profile in json.loads((ROOT / "data/billionaires.json").read_text(encoding="utf-8")):
         if profile.get("status") == "published":
             expected = f"https://richlist.pages.dev/{profile['slug']}"
-            expected_hi = f"https://richlist.pages.dev/hi/{profile['slug']}"
             if expected not in sitemap_locs:
                 report(f"Published profile {profile['slug']} is missing from sitemap.xml")
-            if expected_hi not in sitemap_locs:
-                report(f"Published Hindi profile {profile['slug']} is missing from sitemap.xml")
     for expected_page in (
         "https://richlist.pages.dev/global-top-100.html",
         "https://richlist.pages.dev/india-top-100.html",
         "https://richlist.pages.dev/madhya-pradesh-top-100.html",
         "https://richlist.pages.dev/bhopal-top-100.html",
         "https://richlist.pages.dev/compare.html",
-        "https://richlist.pages.dev/hi/",
-        "https://richlist.pages.dev/hi/global-top-100.html",
-        "https://richlist.pages.dev/hi/india-top-100.html",
-        "https://richlist.pages.dev/hi/madhya-pradesh-top-100.html",
-        "https://richlist.pages.dev/hi/bhopal-top-100.html",
-        "https://richlist.pages.dev/hi/compare.html",
         "https://richlist.pages.dev/today.html",
-        "https://richlist.pages.dev/hi/today.html",
     ):
         # .html source files redirect to clean routes; sitemaps must list only final canonical URLs.
         clean_page = expected_page[:-5] if expected_page.endswith(".html") else expected_page
@@ -314,10 +332,8 @@ for required in (
     "global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html",
     "compare.html", "assets/compare.js", "technical-analysis.html",
     "assets/technical-analysis.js", "assets/technical-analysis-core.js", "scripts/test-technical-analysis.js", "scripts/test-technical-analysis-ui.js",
-    "today.html", "hi/today.html", "assets/today.js", "assets/today-data.js", "data/today-movers.json", "scripts/test-today-dashboard.js",
+    "today.html", "assets/today.js", "assets/today-data.js", "data/today-movers.json", "scripts/test-today-dashboard.js",
     "assets/countries.js", "data/countries-195.json", "scripts/test-country-directory.js",
-    "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
-    "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html", "hi/compare.html", "hi/technical-analysis.html",
     "functions/api/premium/technical-analysis.js",
     "admin.html", "assets/admin.js", "assets/admin.css", "assets/library/README.md",
     "functions/_middleware.js", "functions/_lib/admin.js", "functions/_lib/editor-validation.js",

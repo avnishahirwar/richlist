@@ -6,7 +6,6 @@ import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const englishHomeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const hindiHomeHtml = fs.readFileSync(path.join(root, "hi/index.html"), "utf8");
 const functionRoutes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
 const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8");
 const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
@@ -37,30 +36,19 @@ function assertRouteExists(route) {
 }
 
 for (const route of [
-  "/", "/today.html", "/locations.html",
-  "/madhya-pradesh-districts.html", "/global-top-100.html",
-  "/india-top-100.html", "/madhya-pradesh-top-100.html",
-  "/bhopal-top-100.html", "/compare.html", "/about.html",
-  "/membership.html", "/account.html", "/hi/",
-  "/hi/today.html", "/hi/locations.html",
-  "/hi/madhya-pradesh-districts.html", "/hi/global-top-100.html",
-  "/hi/india-top-100.html", "/hi/madhya-pradesh-top-100.html",
-  "/hi/bhopal-top-100.html", "/hi/compare.html", "/methodology.html",
-  "/editorial-policy.html", "/privacy.html", "/terms.html",
-  "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html",
-  "/elon-musk.html", "/hi/elon-musk.html"
+  "/", "/today.html", "/locations.html", "/madhya-pradesh-districts.html",
+  "/global-top-100.html", "/india-top-100.html", "/madhya-pradesh-top-100.html",
+  "/bhopal-top-100.html", "/compare.html", "/about.html", "/membership.html",
+  "/account.html", "/methodology.html", "/editorial-policy.html", "/privacy.html",
+  "/terms.html", "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html", "/elon-musk.html"
 ]) assertRouteExists(route);
 
 assert.ok(!englishHomeHtml.includes('class="ranking-shortcuts"'), "English homepage shortcut tiles must be removed.");
-assert.ok(!hindiHomeHtml.includes('class="ranking-shortcuts"'), "Hindi homepage shortcut tiles must be removed.");
 assert.ok(!englishHomeHtml.includes('class="hero"'), "English homepage hero must be removed.");
-assert.ok(!hindiHomeHtml.includes('class="hero"'), "Hindi homepage hero must be removed.");
 assert.ok(!englishHomeHtml.includes('class="principles"'), "English homepage principles cards must be removed.");
-assert.ok(!hindiHomeHtml.includes('class="principles"'), "Hindi homepage principles cards must be removed.");
 assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
-assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
 const removedHomepageClasses = ["feature-band","india-note","membership-teaser","methodology-strip","avnish-creator-promo"];
-for (const page of [englishHomeHtml,hindiHomeHtml]) {
+for (const page of [englishHomeHtml]) {
   for (const className of removedHomepageClasses) {
     assert.ok(!page.includes('class="' + className + '"'),
       "Homepage must not render removed promotional/editorial section: " + className);
@@ -72,8 +60,7 @@ assert.ok(!englishHomeHtml.includes('id="research-faq-jsonld"'),
   "English homepage must not retain FAQ structured data after its FAQ section is removed.");
 assert.ok(!englishHomeHtml.includes("₹999"),
   "Homepage must not show the obsolete ₹999 Premium teaser.");
-assert.ok(englishHomeHtml.includes('id="directory"') && hindiHomeHtml.includes('id="directory"'),
-  "Both Home pages must keep the main directory.");
+assert.ok(englishHomeHtml.includes('id="directory"'), "English home page must keep the main directory.");
 const openingTagForId = (html, id) => {
   const marker = 'id="' + id + '"';
   const markerAt = html.indexOf(marker);
@@ -82,11 +69,8 @@ const openingTagForId = (html, id) => {
   return start >= 0 && end >= 0 ? html.slice(start, end + 1) : "";
 };
 const englishDirectoryTag = openingTagForId(englishHomeHtml, "profile-grid");
-const hindiDirectoryTag = openingTagForId(hindiHomeHtml, "profile-grid");
 assert.ok(englishDirectoryTag.includes('class="market-table-container"') && englishDirectoryTag.includes('aria-busy="true"') && englishHomeHtml.includes('class="directory-loading-state"'),
   "English homepage must show one explicit loading state before the directory table arrives.");
-assert.ok(hindiDirectoryTag.includes('class="market-table-container"') && hindiDirectoryTag.includes('aria-busy="true"') && hindiHomeHtml.includes('class="directory-loading-state"'),
-  "Hindi homepage must show one explicit loading state before the directory table arrives.");
 const noScriptStart = englishHomeHtml.lastIndexOf("<noscript>");
 const noScriptClose = englishHomeHtml.indexOf("</noscript>", noScriptStart);
 const englishDirectoryFallback = noScriptStart >= 0 && noScriptClose >= 0
@@ -118,28 +102,22 @@ assert.ok(!homepageRenderer.includes('link.target = "_blank"'),
   "Generated homepage profile links must stay in the current tab.");
 
 const english = buildSiteShell("/");
-const hindi = buildSiteShell("/hi/global-top-100.html");
+const legacyPathShell = buildSiteShell("/hi/global-top-100.html");
+assert.deepEqual(legacyPathShell, english, "Legacy Hindi paths must render the same English-only shell.");
 
 assert.ok(english.header.includes('data-site-shell="header"'));
 assert.ok(english.header.includes("data-site-shell-managed"));
 assert.ok(english.header.includes('aria-controls="primary-nav"'));
 assert.ok(english.header.includes('id="primary-nav"'));
 assert.ok(english.header.includes('class="site-header-actions"'));
-assert.ok(english.header.includes('data-site-language-select'));
+assert.ok(!english.header.includes("data-site-language-select"));
+assert.ok(!english.header.includes("data-language-en") && !english.header.includes("data-language-hi") && !english.header.includes("हिन्दी"));
 assert.ok(english.header.includes('class="richlist-currency-control"'));
 assert.ok(english.header.includes('data-site-currency-select'));
 assert.ok(english.header.includes('id="richlist-display-currency"'));
 assert.ok(english.header.includes('INR — Indian Rupee'));
 const englishActions = english.header.match(/<div class="site-header-actions">([\s\S]*?)<\/div>/)?.[1] || "";
-assert.ok(englishActions.indexOf("data-site-language-select") < englishActions.indexOf("data-site-currency-select"));
 assert.ok(englishActions.indexOf("data-site-currency-select") < englishActions.indexOf("data-site-shell-toggle"));
-const hindiActions = hindi.header.match(/<div class="site-header-actions">([\s\S]*?)<\/div>/)?.[1] || "";
-assert.ok(hindiActions.includes("मुद्रा"));
-assert.ok(hindiActions.includes("Currency") === false);
-assert.ok(english.header.includes('data-language-en="/"'));
-assert.ok(english.header.includes('data-language-hi="/hi/"'));
-assert.ok(english.header.includes('<option value="en" selected>English</option>'));
-assert.ok(english.header.includes('<option value="hi">हिन्दी</option>'));
 const englishNav = english.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
 const englishMenuHrefs = (englishNav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
 assert.deepEqual(englishMenuHrefs, ["/", "/membership.html"],
@@ -147,49 +125,21 @@ assert.deepEqual(englishMenuHrefs, ["/", "/membership.html"],
 assert.ok(englishNav.includes(">Home</a>"));
 assert.ok(englishNav.includes(">Premium Account</a>"));
 assert.ok(!englishNav.includes('href="/locations.html"'), "English Menu must not show Indian States.");
-assert.ok(!englishNav.includes('href="/hi/"'), "Language switching must not be inside the collapsible menu.");
-assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'),
-  "The language selector must be positioned in the top header row.");
+assert.ok(!englishNav.includes('href="/hi/"'), "Retired language routes must not appear in the Menu.");
+assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'), "Header actions must appear before the collapsible navigation.");
 assert.ok(!englishNav.includes('href="/today.html"'), "Today must not appear in the English Menu.");
 assert.ok(!english.header.includes('href="/countries.html"'), "The shared Menu must not link to the removed country directory.");
 for (const href of ["/global-top-100.html", "/india-top-100.html", "/madhya-pradesh-top-100.html", "/bhopal-top-100.html"]) {
   assert.ok(!english.header.includes('href="' + href + '"'), "The shared Menu must not show " + href + ".");
-  assert.ok(!hindi.header.includes('href="/hi' + href + '"'), "Hindi Menu must not show /hi" + href + ".");
 }
 assert.ok(!englishNav.includes('href="/compare.html"'), "Compare must not appear in the English Menu.");
 assert.ok(english.header.includes('href="/membership.html"'));
 assert.ok(englishNav.includes("Premium Account"));
 assert.equal(englishNav.split('href="/membership.html"').length - 1, 1);
 assert.ok(!englishNav.includes('href="/account.html"'), "Premium and Account must share one Menu entry.");
-assert.ok(hindi.header.includes('href="/membership.html"'));
-assert.ok(hindi.header.includes("Premium / खाता"));
-assert.ok(!hindi.header.includes('href="/account.html"'), "Hindi Menu must have one combined Premium/Account entry.");
-assert.ok(english.header.includes('data-language-hi="/hi/"'));
-assert.ok(!hindi.header.includes('href="/hi/today.html"'), "Today must not appear in the Hindi Menu.");
-assert.ok(!hindi.header.includes('href="/hi/countries.html"'), "Hindi shared Menu must not link to the removed country directory.");
-assert.ok(!hindi.header.includes('href="/hi/compare.html"'), "Compare must not appear in the Hindi Menu.");
-assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
-assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
-assert.ok(hindi.header.includes('<option value="hi" selected>हिन्दी</option>'));
-const hindiNav = hindi.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
-const hindiMenuHrefs = (hindiNav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
-assert.deepEqual(hindiMenuHrefs, ["/hi/", "/membership.html"],
-  "Hindi Menu must contain only Home and Premium Account.");
-assert.ok(hindiNav.includes(">होम</a>"));
-assert.ok(hindiNav.includes(">Premium / खाता</a>"));
-assert.ok(!hindiNav.includes('href="/hi/locations.html"'), "Hindi Menu must not show भारतीय राज्य.");
 
-for (const href of ["/madhya-pradesh-districts.html", "/about.html"]) {
-  assert.ok(!englishNav.includes('href="' + href + '"'), "English Menu must not show " + href + ".");
-}
-for (const href of ["/hi/madhya-pradesh-districts.html", "/about.html"]) {
-  assert.ok(!hindiNav.includes('href="' + href + '"'), "Hindi Menu must not show " + href + ".");
-}
 assert.ok(english.footer.includes('href="/about.html"'), "About must remain available in the English footer.");
-assert.ok(hindi.footer.includes('href="/about.html"'), "About must remain available in the Hindi footer.");
-assert.ok(!hindiNav.includes(">English</a>"), "English switching must not be inside the collapsible menu.");
 assert.ok(english.footer.includes('data-site-shell="footer"'));
-assert.ok(hindi.footer.includes('data-site-shell="footer"'));
 
 for (const path of [
   "/methodology.html", "/editorial-policy.html", "/about.html",
@@ -197,18 +147,10 @@ for (const path of [
   "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html"
 ]) {
   assert.ok(english.footer.includes('href="' + path + '"'), "English footer missing " + path);
-  assert.ok(hindi.footer.includes('href="' + path + '"'), "Hindi footer missing " + path);
 }
 
 assert.ok(english.footer.includes("dated public-source estimates"));
-assert.ok(hindi.footer.includes("सार्वजनिक शोध"));
-assert.ok(buildSiteHeader("/elon-musk.html").includes('data-language-hi="/hi/elon-musk.html"'));
-assert.ok(buildSiteHeader("/hi/elon-musk.html").includes('data-language-en="/elon-musk.html"'));
-assert.ok(buildSiteHeader("/about.html").includes('data-language-hi="/hi/"'));
-assert.ok(buildSiteHeader("/elon-musk.html").includes('data-language-hi="/hi/elon-musk.html"'));
-assert.ok(buildSiteHeader("/hi/elon-musk.html").includes('data-language-en="/elon-musk.html"'));
-assert.ok(buildSiteFooter("/hi/elon-musk.html").includes('href="/hi/"'));
 assert.equal(buildSiteHeader("/").match(/id="primary-nav"/g)?.length, 1);
 assert.equal(buildSiteFooter("/").match(/id="year"/g)?.length, 1);
 
-console.log("RICHLIST shared bilingual header, footer and navigation tests passed.");
+console.log("RICHLIST English-only shared header, footer and navigation tests passed.");

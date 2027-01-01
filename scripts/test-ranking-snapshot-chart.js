@@ -8,10 +8,6 @@ const pages = [
   ["india-top-100.html", "india", "./assets/ranking-snapshot-chart.js"],
   ["madhya-pradesh-top-100.html", "madhya-pradesh", "./assets/ranking-snapshot-chart.js"],
   ["bhopal-top-100.html", "bhopal", "./assets/ranking-snapshot-chart.js"],
-  ["hi/global-top-100.html", "world", "../assets/ranking-snapshot-chart.js"],
-  ["hi/india-top-100.html", "india", "../assets/ranking-snapshot-chart.js"],
-  ["hi/madhya-pradesh-top-100.html", "madhya-pradesh", "../assets/ranking-snapshot-chart.js"],
-  ["hi/bhopal-top-100.html", "bhopal", "../assets/ranking-snapshot-chart.js"]
 ];
 
 const world = getComparableSnapshotRows(profiles, "world", 10);

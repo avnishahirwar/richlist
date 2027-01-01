@@ -12,15 +12,12 @@ for (const person of people) {
   assert.ok(allowedGenders.has(person.gender),
     person.slug + " must have a verified gender value or explicitly use Not publicly disclosed.");
 }
+assert.ok(!fs.existsSync(path.join(root, "hi")), "Hindi ranking pages must be removed from the published site.");
 const pages = [
   "global-top-100.html",
   "india-top-100.html",
   "madhya-pradesh-top-100.html",
-  "bhopal-top-100.html",
-  "hi/global-top-100.html",
-  "hi/india-top-100.html",
-  "hi/madhya-pradesh-top-100.html",
-  "hi/bhopal-top-100.html"
+  "bhopal-top-100.html"
 ];
 let totalItems = 0;
 for (const relativePath of pages) {
@@ -40,22 +37,14 @@ for (const relativePath of pages) {
       value: (match[1].match(/\bvalue="([^"]*)"/i) || [])[1],
       label: match[2].replace(/<[^>]*>/g, "").trim()
     }));
-  const isHindi = relativePath.startsWith("hi/");
-  const expectedGenderOptions = isHindi
-    ? [
-        { value: "", label: "सभी जेंडर" },
-        { value: "Male", label: "पुरुष" },
-        { value: "Female", label: "महिला" },
-        { value: "Not publicly disclosed", label: "सार्वजनिक रूप से उपलब्ध नहीं" }
-      ]
-    : [
-        { value: "", label: "All genders" },
-        { value: "Male", label: "Male" },
-        { value: "Female", label: "Female" },
-        { value: "Not publicly disclosed", label: "Not publicly disclosed" }
-      ];
+  const expectedGenderOptions = [
+    { value: "", label: "All genders" },
+    { value: "Male", label: "Male" },
+    { value: "Female", label: "Female" },
+    { value: "Not publicly disclosed", label: "Not publicly disclosed" }
+  ];
   assert.deepEqual(genderOptions, expectedGenderOptions,
-    relativePath + " must offer all verified gender filter values with localized labels.");
+    relativePath + " must offer all verified gender filter values with English labels.");
   const rowTags = [...html.matchAll(/<tr\b([^>]*)class="ranking-row"([^>]*)>([\s\S]*?)<\/tr>/gi)];
   assert.equal(rowTags.length, rowCount, relativePath + " must keep one gender data record per ranking row.");
   for (const rowMatch of rowTags) {
@@ -119,8 +108,6 @@ const annualForbesProfiles = people.filter(person => Number.isInteger(person.for
 assert.equal(annualForbesProfiles.length, 47,
   "All 47 researched global candidates must have distinct annual-source profile records.");
 for (const person of annualForbesProfiles) {
-  assert.ok(person.name_hi && person.summary_hi,
-    person.slug + " must have bilingual profile identity and summary.");
   assert.equal(person.rank_global_2026, null,
     person.slug + " must not be assigned a current real-time/global rank from the annual list.");
   assert.equal(person.rank_global_personal_2026, null,
@@ -134,7 +121,7 @@ for (const person of annualForbesProfiles) {
   assert.ok(estimate && estimate.valuation_date === "2026-03-01" && estimate.source_url,
     person.slug + " must retain the dated Forbes annual estimate and source.");
 }
-for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
+for (const relativePath of ["global-top-100.html"]) {
   const html = fs.readFileSync(path.join(root, relativePath), "utf8");
   const annualTable = html.match(/<table[^>]*id="forbes-annual-profile-table"[^>]*>([\s\S]*?)<\/table>/i);
   assert.ok(annualTable, relativePath + " must show the separate annual-source profile table.");
@@ -147,8 +134,12 @@ for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
     assert.ok(person, relativePath + " annual table must link only to a published profile: " + match[1]);
     assert.equal(Number(match[2]), person.forbes_annual_rank_2026,
       relativePath + " annual source rank must match the profile record: " + person.slug);
-    assert.ok(annualTable[1].includes('href="./' + person.slug + (relativePath.startsWith("hi/") ? ".html" : "") + '"'),
-      relativePath + " annual table must use first-party profile links: " + person.slug);
+    const cleanProfileHref = 'href="./' + person.slug + '"';
+    const htmlProfileHref = 'href="./' + person.slug + '.html"';
+    assert.ok(annualTable[1].includes(cleanProfileHref) || annualTable[1].includes(htmlProfileHref),
+      relativePath + " annual table must use a first-party clean profile route: " + person.slug);
+    assert.ok(fs.existsSync(path.join(root, person.slug + ".html")),
+      relativePath + " annual candidate must have a published English profile page: " + person.slug);
   }
   const currentRows = [...html.matchAll(/<tr\b[^>]*class="ranking-row"[^>]*>/gi)];
   assert.equal(currentRows.length, 54,
@@ -171,4 +162,4 @@ assert.equal(new Set([...moverSnapshot.gainers, ...moverSnapshot.decliners].map(
   moverSnapshot.gainers.length + moverSnapshot.decliners.length,
   "The daily movers panel must not duplicate a profile.");
 console.log("RICHLIST regional ItemList and personal wealth mover checks passed for " + pages.length +
-  " English/Hindi ranking pages, " + totalItems + " visible profile rows and " + moverSnapshot.availableCount + " dated movements.");
+  " English ranking pages, " + totalItems + " visible profile rows and " + moverSnapshot.availableCount + " dated movements.");

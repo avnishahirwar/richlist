@@ -20,8 +20,8 @@
     if (path.includes("global-top-100")) return "world";
     return "";
   })();
-  const hindi=document.documentElement.lang.toLowerCase().startsWith("hi");
-  const root=hindi?"../":"./";
+  const hindi=false;
+  const root="./";
   const undisclosed=hindi?"सार्वजनिक रूप से उपलब्ध नहीं":"Not publicly disclosed";
   const genderLabels={Male:"पुरुष",Female:"महिला","Not publicly disclosed":undisclosed};
   const countryLabels={"India":"भारत","United States":"अमेरिका","China":"चीन","France":"फ्रांस","Mexico":"मेक्सिको","Italy":"इटली","Japan":"जापान","Germany":"जर्मनी","Canada":"कनाडा","Nigeria":"नाइजीरिया","Hong Kong":"हांगकांग","Spain":"स्पेन","United Kingdom":"यूनाइटेड किंगडम","Not publicly disclosed":"सार्वजनिक रूप से उपलब्ध नहीं"};

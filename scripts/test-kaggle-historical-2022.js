@@ -24,7 +24,7 @@ for (let index = 0; index < rows.length; index += 1) {
 assert.doesNotMatch(JSON.stringify(dataset), /rank_global_2026|estimated_net_worth|as_of_date/i,
   "Historical dataset must not overwrite or masquerade as current profile estimates.");
 
-for (const path of ["global-top-100.html", "hi/global-top-100.html"]) {
+for (const path of ["global-top-100.html"]) {
   const html = fs.readFileSync(path, "utf8");
   assert.equal((html.match(/id="kaggle-2022-history"/g) || []).length, 1, path + " has one archive section.");
   assert.ok(html.includes('href="#kaggle-2022-history"'), path + " links to the archive from the page introduction.");
@@ -34,4 +34,4 @@ for (const path of ["global-top-100.html", "hi/global-top-100.html"]) {
   assert.ok(html.includes("id=\"kaggle-2022-table\""), path + " has the historical table.");
 }
 
-console.log("RICHLIST Kaggle historical dataset checks passed: 101 records, 19 countries/territories, 16 industries, 7 India entries, EN/HI archive UI.");
+console.log("RICHLIST Kaggle historical dataset checks passed: 101 records, 19 countries/territories, 16 industries, 7 India entries, English archive UI.");

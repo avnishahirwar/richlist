@@ -1,7 +1,7 @@
 import { REGIONS, dateKeyInTimeZone, getDailyMovers, getTopMover } from "/assets/today-data.js?v=46001bbeb192c188";
 
 const TIME_ZONE = "Asia/Kolkata";
-const HINDI = document.documentElement.lang.toLowerCase().startsWith("hi");
+const HINDI = false;
 const COPY = HINDI ? {
   refreshed: "अंतिम जाँच",
   gainsEmpty: "आज कोई सत्यापित गेनर उपलब्ध नहीं है।",
@@ -36,34 +36,34 @@ function formatDate(value) {
   const raw = String(value);
   const date = new Date(raw.length === 10 ? raw + "T12:00:00Z" : raw);
   if (Number.isNaN(date.getTime())) return raw;
-  return new Intl.DateTimeFormat(HINDI ? "hi-IN" : "en-IN", {
+  return new Intl.DateTimeFormat("en-IN", {
     timeZone: TIME_ZONE, day: "2-digit", month: "short", year: "numeric"
   }).format(date);
 }
 function formatNumber(value) {
-  return new Intl.NumberFormat(HINDI ? "hi-IN" : "en-IN", {
+  return new Intl.NumberFormat("en-IN", {
     maximumFractionDigits: 2
   }).format(value);
 }
-function renderEmpty(host, isGain, emptyNote = "", emptyNoteHi = "") {
+function renderEmpty(host, isGain, emptyNote = "") {
   host.replaceChildren();
   const state = make("div", "today-empty-state");
   state.append(make("span", "today-empty-mark", "—"));
   state.append(make("p", "today-empty-title", isGain ? COPY.gainsEmpty : COPY.lossesEmpty));
-  state.append(make("small", "today-empty-note", (HINDI ? emptyNoteHi : emptyNote) || COPY.noHistory));
+  state.append(make("small", "today-empty-note", emptyNote || COPY.noHistory));
   host.append(state);
 }
 function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug = new Map()) {
   host.replaceChildren();
   if (!Array.isArray(movers) || !movers.length) {
-    renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses, isGain ? regionSnapshot.empty_note_gains_hi : regionSnapshot.empty_note_losses_hi);
+    renderEmpty(host, isGain, isGain ? regionSnapshot.empty_note_gains : regionSnapshot.empty_note_losses);
     return;
   }
 
   const list = make("ol", "today-mover-items");
   getTopMover(movers).forEach(move => {
     const item = make("li", "today-mover-item");
-    const displayName = HINDI ? (move.name_hi || move.name) : move.name;
+    const displayName = move.name;
     const person = move.slug
       ? make("a", "today-mover-name", displayName)
       : make("strong", "today-mover-name", displayName);
@@ -102,9 +102,9 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
     item.append(person, line);
     const asOf = move.as_of_date || move.asOf || regionSnapshot.as_of_date;
     const time = regionSnapshot.as_of_time ? " · " + regionSnapshot.as_of_time : "";
-    const measure = HINDI ? (move.measure_label_hi || regionSnapshot.metric_label_hi || move.measure_label || regionSnapshot.metric_label || COPY.historyFoot) : (move.measure_label || regionSnapshot.metric_label || COPY.historyFoot);
+    const measure = move.measure_label || regionSnapshot.metric_label || COPY.historyFoot;
     item.append(make("small", "today-mover-date", formatDate(asOf) + time + " · " + measure));
-    const note = HINDI ? (move.note_hi || move.note) : move.note;
+    const note = move.note;
     if (note) item.append(make("small", "today-mover-note", note));
 
     const links = Array.isArray(move.source_links) && move.source_links.length
@@ -112,7 +112,7 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
       : (Array.isArray(regionSnapshot.source_links) ? regionSnapshot.source_links : []);
     links.forEach(source => {
       if (!source || !/^https:\/\//i.test(source.url || "")) return;
-      const link = make("a", "today-mover-source", (HINDI ? (source.label_hi || source.label) : source.label) || (HINDI ? "स्रोत विवरण ↗" : "Source details ↗"));
+      const link = make("a", "today-mover-source", source.label || "Source details ↗");
       link.href = source.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
@@ -124,11 +124,11 @@ function renderMovers(host, movers, isGain, regionSnapshot = {}, profilesBySlug 
 }
 function refreshTimeText() {
   const now = new Date();
-  $("today-date").textContent = new Intl.DateTimeFormat(HINDI ? "hi-IN" : "en-IN", {
+  $("today-date").textContent = new Intl.DateTimeFormat("en-IN", {
     timeZone: TIME_ZONE, weekday: "long", day: "2-digit", month: "long", year: "numeric"
   }).format(now);
   $("today-refreshed").textContent = COPY.refreshed + ": " +
-    new Intl.DateTimeFormat(HINDI ? "hi-IN" : "en-IN", {
+    new Intl.DateTimeFormat("en-IN", {
       timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", timeZoneName: "short"
     }).format(now);
 }
@@ -148,7 +148,7 @@ function renderDashboard(profiles, snapshot) {
   });
 
   if (snapshot?.overview) {
-    $("today-method-note").textContent = HINDI ? (snapshot.overview_hi || snapshot.overview) : snapshot.overview;
+    $("today-method-note").textContent = snapshot.overview;
   } else {
     const currentSnapshots = profiles.filter(profile =>
       profile.status === "published" &&
@@ -157,15 +157,13 @@ function renderDashboard(profiles, snapshot) {
         dateKeyInTimeZone(point.as_of, TIME_ZONE) === todayKey)
     ).length;
     $("today-method-note").textContent = COPY.status + " " +
-      (currentSnapshots ? currentSnapshots + (HINDI
-        ? " प्रोफ़ाइलों में आज की तारीख वाला इतिहास मिला है।"
-        : " profiles have at least one history point dated today.")
+      (currentSnapshots ? currentSnapshots + " profiles have at least one history point dated today."
         : COPY.noCurrent);
   }
 }
 async function loadDashboard() {
   const button = $("today-refresh");
-  if (button) { button.disabled = true; button.textContent = HINDI ? "लोड हो रहा है…" : "Loading…"; }
+  if (button) { button.disabled = true; button.textContent = "Loading…"; }
   refreshTimeText();
   try {
     async function loadDataset(apiUrl, fallbackUrl) {

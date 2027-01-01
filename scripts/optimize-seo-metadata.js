@@ -48,6 +48,22 @@ function getAttr(tag, name) {
   return match ? decode(match[2]) : null;
 }
 
+function removeRetiredHindiLinks(html, relative) {
+  const pageUrl = new URL(ORIGIN + "/" + relative.replace(/^\/+/, ""));
+  return html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, anchor => {
+    const openingTag = anchor.match(/^<a\b[^>]*>/i)?.[0] || "";
+    const href = getAttr(openingTag, "href");
+    if (!href) return anchor;
+    try {
+      const target = new URL(href, pageUrl);
+      const retiredHindiRoute = target.pathname === "/hi" || target.pathname.startsWith("/hi/");
+      return target.origin === ORIGIN && retiredHindiRoute ? "" : anchor;
+    } catch {
+      return anchor;
+    }
+  });
+}
+
 function setAttr(tag, name, value) {
   const escaped = escapeHtml(value);
   const re = new RegExp("(\\b" + name + "\\s*=\\s*)(['\"])([\\s\\S]*?)\\2", "i");
@@ -484,19 +500,10 @@ for (const file of htmlFiles) {
     }
   }
 
-  const pairs = pairPaths(relative, fileSet);
-  if (pairs && !noindex) {
-    const enCanon = canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
-    const hiCanon = canonicalFor(pairs.hindi, "", false, peopleBySlug.get(pairs.hindi.replace(/^hi\//, "").replace(/\.html$/i, "")));
-
-
-
-
-    html = upsertLink(html, { rel: "alternate", hreflang: "en-IN" }, { href: enCanon });
-    html = upsertLink(html, { rel: "alternate", hreflang: "hi-IN" }, { href: hiCanon });
-    html = upsertLink(html, { rel: "alternate", hreflang: "x-default" }, { href: enCanon });
-  }
-
+  // RICHLIST is English-only. Remove legacy Hindi alternate URLs from every canonical page.
+  html = html.replace(/<link\b(?=[^>]*\bhreflang=.hi-IN)[^>]*>\s*/gi, "");
+  html = html.replace(/<link\b(?=[^>]*\bhreflang=.x-default)[^>]*>\s*/gi, "");
+  html = removeRetiredHindiLinks(html, relative);
   fs.writeFileSync(file, html);
 
   const imageList = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => {
@@ -515,7 +522,7 @@ for (const file of htmlFiles) {
   }).filter(item => item.src);
 
   manifest[relative] = {
-    language: isHindi ? "hi" : "en",
+    language: "en",
     title: finalTitle,
     description: descriptionValue,
     canonical: canonical || null,

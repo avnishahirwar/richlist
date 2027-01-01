@@ -14,7 +14,7 @@ assert.equal(data.records[0].name,"Elon Musk");
 assert.equal(data.records[9].name,"Amancio Ortega");
 assert.equal(data.records.filter(x=>x.photo_url).length,9);
 for(const row of data.records){
-  assert.ok(row.slug && row.name && row.name_hi && row.nationality && row.wealth_source);
+  assert.ok(row.slug && row.name && row.nationality && row.wealth_source);
   if(row.photo_url){
     assert.match(row.photo_url,/^https:\/\/richlist\.pages\.dev\/assets\/library\/people\//);
     assert.ok(row.photo_credit && row.photo_source_url && row.photo_license && row.photo_license_url);
@@ -31,7 +31,7 @@ for(const row of data.records){
 }
 assert.equal(data.valuation_as_of_date,"2026-03-01","Annual valuation date belongs to the annual source dataset.");
 
-for(const path of ["global-top-100.html","hi/global-top-100.html"]){
+for(const path of ["global-top-100.html"]){
   const html=fs.readFileSync(path,"utf8");
   assert.equal((html.match(/id="forbes-annual-2026"/g)||[]).length,1,path+" must have exactly one 2026 annual photo section.");
   assert.ok(html.includes('id="forbes-annual-2026-grid"'),path+" must include the card grid.");
@@ -43,4 +43,4 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
 const styles=fs.readFileSync("styles.css","utf8");
 assert.match(styles,/\.forbes-annual-2026-grid\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
 assert.match(styles,/@media\(max-width:760px\)\{\.forbes-annual-2026\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-console.log("RICHLIST Forbes 2026 annual photo checks passed: source dates, 10 ranks, 9 reusable portraits, 1 transparent no-photo placeholder, EN/HI cards and responsive layout.");
+console.log("RICHLIST Forbes 2026 annual photo checks passed: source dates, 10 ranks, 9 reusable portraits, 1 transparent no-photo placeholder, English cards and responsive layout.");

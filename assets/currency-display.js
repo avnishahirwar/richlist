@@ -244,17 +244,7 @@ function persistPreferredCurrency(value) {
   try { localStorage.setItem(PREFERENCE_KEY, value); } catch { /* Storage may be unavailable. */ }
 }
 
-function formatLocale() {
-  const language = document.documentElement.lang || "";
-  if (language.toLowerCase().startsWith("hi")) return "hi-IN";
-  const browserLocale = navigator.languages?.[0] || navigator.language || "en-IN";
-  try {
-    new Intl.NumberFormat(browserLocale).format(1234.5);
-    return browserLocale;
-  } catch {
-    return "en-IN";
-  }
-}
+function formatLocale() { return "en-IN"; }
 
 function setCurrencyOptions(select, list, selected) {
   const preferredOrder = new Map(COMMON_CURRENCIES.map((code, index) => [code, index]));
@@ -295,9 +285,6 @@ function installControl(initialCurrency) {
   const header = document.querySelector('header.site-header[data-site-shell="header"]');
   if (!header) return null;
 
-  const isHindi = document.documentElement.lang.toLowerCase().startsWith("hi") ||
-    location.pathname.toLowerCase() === "/hi" ||
-    location.pathname.toLowerCase().startsWith("/hi/");
   let control = header.querySelector(".richlist-currency-control");
   let select = control?.querySelector("#richlist-display-currency");
   let status = control?.querySelector(".richlist-currency-status");
@@ -307,13 +294,13 @@ function installControl(initialCurrency) {
     control.className = "richlist-currency-control";
 
     const label = document.createElement("span");
-    label.textContent = isHindi ? "मुद्रा" : "Currency";
+    label.textContent = "Currency";
     select = document.createElement("select");
     select.id = "richlist-display-currency";
     status = document.createElement("small");
     status.className = "richlist-currency-status";
     status.setAttribute("aria-live", "polite");
-    status.textContent = isHindi ? "दरें लोड हो रही हैं…" : "Loading FX rates…";
+    status.textContent = "Loading FX rates…";
     control.append(label, select, status);
 
     const actions = header.querySelector(".site-header-actions");
@@ -328,12 +315,10 @@ function installControl(initialCurrency) {
     }
   }
 
-  select.setAttribute("aria-label", isHindi ? "प्रदर्शित मुद्रा चुनें" : "Choose display currency");
-  select.title = isHindi
-    ? "मूल संपत्ति अनुमान नहीं बदलेगा। दिखाई गई मुद्रा नवीनतम प्रकाशित reference FX दरों से बदली जाती है।"
-    : "Display-only conversion using the latest published reference FX rates. Original source estimates and valuation dates are unchanged.";
+  select.setAttribute("aria-label", "Choose display currency");
+  select.title = "Display-only conversion using the latest published reference FX rates. Original source estimates and valuation dates are unchanged.";
 
-  return { control, select, status, isHindi };
+  return { control, select, status };
 }
 
 function installNodeFormatter(rates, getTargetCurrency, getLocale) {
@@ -467,14 +452,12 @@ async function initializeCurrencyDisplay() {
   function updateStatus() {
     const date = rateData?.rateDate;
     const note = date
-      ? (ui.isHindi ? "FX दर " : "FX ") + date
-      : (ui.isHindi ? "मूल मुद्रा दिखाई जा रही है" : "Source currency shown");
+      ? "FX " + date
+      : "Source currency shown";
     ui.status.textContent = note;
     ui.select.title = date
-      ? (ui.isHindi
-          ? "संपत्ति estimates केवल display के लिए बदले गए हैं। नवीनतम उपलब्ध reference FX दर: " + date + "। मूल source estimates अपरिवर्तित हैं।"
-          : "Display-only conversion using the latest available reference FX rates dated " + date + ". Original source estimates and valuation dates are unchanged. Source: Frankfurter (frankfurter.dev).")
-      : (ui.isHindi ? "FX दर उपलब्ध नहीं है; मूल source currency दिखाई जा रही है।" : "Reference FX rates are unavailable; original source currencies are shown.");
+      ? "Display-only conversion using the latest available reference FX rates dated " + date + ". Original source estimates and valuation dates are unchanged. Source: Frankfurter (frankfurter.dev)."
+      : "Reference FX rates are unavailable; original source currencies are shown.";
   }
 
   try {
@@ -489,10 +472,8 @@ async function initializeCurrencyDisplay() {
     formatter.refresh();
     updateStatus();
   } catch {
-    ui.status.textContent = ui.isHindi ? "FX दर उपलब्ध नहीं" : "FX rates unavailable";
-    ui.select.title = ui.isHindi
-      ? "FX दर उपलब्ध नहीं है। मूल मुद्रा दिखाई जा रही है।"
-      : "FX rates are unavailable. Original source currencies are shown.";
+    ui.status.textContent = "FX rates unavailable";
+    ui.select.title = "FX rates are unavailable. Original source currencies are shown.";
   }
 }
 

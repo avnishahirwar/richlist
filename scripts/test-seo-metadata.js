@@ -39,7 +39,6 @@ function fileForFirstPartyUrl(url) {
 
 function cleanCanonical(relative) {
   if (relative === "index.html") return ORIGIN + "/";
-  if (relative === "hi/index.html") return ORIGIN + "/hi/";
   return ORIGIN + "/" + relative.replace(/\\/g, "/").replace(/\.html$/i, "");
 }
 
@@ -142,19 +141,11 @@ for (const relative of htmlPaths) {
     canonicalSet.add(canonical);
     assert.equal(ogUrl, canonical, relative + " Open Graph URL must match canonical URL.");
 
-    const english = relative.startsWith("hi/") ? relative.slice(3) : relative;
-    const hindi = relative.startsWith("hi/") ? relative : "hi/" + relative;
-    if (pathSet.has(english) && pathSet.has(hindi)) {
-      const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(x => x[0]);
-      const getAlternate = code => {
-        const match = links.find(tag => (attr(tag, "rel") || "").toLowerCase() === "alternate" &&
-          (attr(tag, "hreflang") || "").toLowerCase() === code.toLowerCase());
-        return match ? attr(match, "href") : null;
-      };
-      assert.equal(getAlternate("en-IN"), cleanCanonical(english), relative + " must declare the English target.");
-      assert.equal(getAlternate("hi-IN"), cleanCanonical(hindi), relative + " must declare the Hindi target.");
-      assert.equal(getAlternate("x-default"), cleanCanonical(english), relative + " must declare the x-default English URL.");
-    }
+    const alternates = [...html.matchAll(/<link\b[^>]*>/gi)].map(x => x[0])
+      .filter(tag => (attr(tag, "rel") || "").toLowerCase() === "alternate");
+    assert.ok(alternates.every(tag => !["hi-in", "x-default"].includes(
+      (attr(tag, "hreflang") || "").toLowerCase()
+    )), relative + " must not advertise retired Hindi or x-default alternate routes.");
   }
 
   // Runtime-filled placeholders (for example profile-photo before sign-in) have no src yet and are not sitemap images.
@@ -195,7 +186,7 @@ assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Sitemap URLs must b
 assert.equal(sitemapImages.length, expectedImageCount,
   "Image sitemap must include all on-page images from indexable pages.");
 for (const url of sitemapUrls) assert.ok(canonicalSet.has(url), "Sitemap URL must match a clean canonical: " + url);
-for (const relative of ["index.html", "hi/index.html", "methodology.html"]) {
+for (const relative of ["index.html", "methodology.html"]) {
   const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
   const schemaBlocks = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   const webpage = schemaBlocks
@@ -246,7 +237,7 @@ assert.equal(png.readUInt32BE(20), 630);
 const people = JSON.parse(fs.readFileSync(path.join(ROOT, "data/billionaires.json"), "utf8"));
 const defaultSocialImage = metadata.social_card.url;
 for (const person of people.filter(item => item.image && item.image.url && !item.image.local_path)) {
-  for (const relative of [person.slug + ".html", "hi/" + person.slug + ".html"]) {
+  for (const relative of [person.slug + ".html"]) {
     const page = metadata.pages[relative];
     assert.ok(page, relative + " must retain its metadata entry.");
     assert.equal(page.open_graph_image, defaultSocialImage,
@@ -273,7 +264,7 @@ for (const slug of ["sudhir-agarwal", "nitin-agrawal"]) {
   const person = people.find(item => item.slug === slug);
   assert.ok(person, slug + " must remain in the published profile data.");
   assert.equal(person.estimated_net_worth, null, slug + " must not carry an unsupported personal net-worth estimate.");
-  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+  for (const relative of [slug + ".html"]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
     const titleStart = html.indexOf("<title>");
     const titleEnd = html.indexOf("</title>", titleStart);
@@ -308,7 +299,7 @@ for (const slug of jointAndFamilyProfiles) {
   assert.equal(person.profile_type, "family_wealth_group");
   assert.equal(person.compare_eligible, false, slug + " must not be treated as an individual wealth comparison subject.");
   assert.ok(person.estimated_net_worth && person.as_of_date, slug + " needs a dated combined estimate.");
-  for (const relative of [slug + ".html", "hi/" + slug + ".html"]) {
+  for (const relative of [slug + ".html"]) {
     const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
     assert.match(html, /<body[^>]*data-prerendered="true"/,
       relative + " must expose a pre-rendered profile without depending on client-side data fetches.");
@@ -341,12 +332,6 @@ const technicalSeoExpectations = {
     "SMA EMA RSI MACD indicators",
     "RICHLIST Premium CSV analysis",
     "Bollinger Bands ATR"
-  ],
-  "hi/technical-analysis.html": [
-    "CSV टेक्निकल एनालिसिस",
-    "ऐतिहासिक कीमत CSV संकेतक",
-    "SMA EMA RSI MACD विश्लेषण",
-    "RICHLIST Premium"
   ]
 };
 for (const [relative, expectedKeywords] of Object.entries(technicalSeoExpectations)) {
@@ -367,5 +352,5 @@ for (const [relative, expectedKeywords] of Object.entries(technicalSeoExpectatio
 
 console.log("RICHLIST page and image SEO checks passed.");
 console.log("HTML pages: " + htmlFiles.length + "; indexable: " + indexableCount + "; noindex: " + (htmlFiles.length - indexableCount));
-console.log("Unique titles and descriptions, clean canonicals, reciprocal hreflang, OG/Twitter, schema, sitemap and image metadata verified.");
+console.log("Unique titles and descriptions, clean canonicals, English-only language metadata, OG/Twitter, schema, sitemap and image metadata verified.");
 console.log("First-party portrait records: " + portraits.length + "; image-sitemap entries: " + expectedImageCount + ".");

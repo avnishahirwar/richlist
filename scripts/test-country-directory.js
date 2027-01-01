@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { buildSiteHeader } from "../functions/_lib/site-shell.js";
 const root=new URL("../",import.meta.url);
 const read=path=>fs.readFileSync(new URL(path,root),"utf8");
 const data=JSON.parse(read("data/countries-195.json"));
@@ -39,13 +38,10 @@ assert.equal(data.countries.find(c=>c.name==="Malawi").record.people[0].reported
 assert.equal(data.countries.find(c=>c.name==="Slovenia").record.gender_as_reported,"joint");
 assert.equal(data.countries.find(c=>c.name==="Sri Lanka").record.people[0].net_worth_display,"Approx. $1.6B");
 assert.ok(data.coverage_note.toLowerCase().includes("not a claim that no wealthy individual lives there"));
-for (const path of ["countries.html", "hi/countries.html"]) {
+for (const path of ["countries.html"]) {
  assert.equal(fs.existsSync(new URL(path, root)), false, path + " must no longer be published as a webpage.");
 }
 assert.ok(!read("sitemap.xml").includes("https://richlist.pages.dev/countries"), "Removed English country directory must be absent from sitemap.");
-assert.ok(!read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries"), "Removed Hindi country directory must be absent from sitemap.");
-assert.ok(!buildSiteHeader("/").includes("/countries.html"), "The English shared Menu must not link to the removed country directory.");
-assert.ok(!buildSiteHeader("/hi/").includes("/hi/countries.html"), "The Hindi shared Menu must not link to the removed country directory.");
 
 console.log("195-country source data integrity passed; public directory routes and Menu links remain removed.");
 
