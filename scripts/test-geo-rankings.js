@@ -609,10 +609,11 @@ assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
 assert.ok(rankViewRenderer.includes("const getHomepageRankRecord = (profile, scope) =>") &&
-  rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]") &&
+  rankViewRenderer.includes("personalValue !== null && hasDatedIndividualWealth(profile)") &&
   rankViewRenderer.includes("getHomepageRankRecord(profile, selectedRankScope).value !== null") &&
-  rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>"),
-  "Homepage visibility must be driven by a personal rank or a publisher rank for the selected scope, never a global featured override.");
+  rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>") &&
+  !rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]"),
+  "Homepage visibility must require a reviewed personal rank backed by a dated, individually attributable estimate; publisher-only and global featured ranks must not stand in for personal eligibility.");
 const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
 assert.equal(gautamAdani.rank_india_2026, 1, "The Forbes India family-list rank remains separately recorded.");
