@@ -49,12 +49,25 @@ function syncPersonalRankCell(row, profile, hindi) {
   const personalRank = Number.isInteger(profile.rank_global_personal_2026) &&
     profile.rank_global_personal_2026 > 0 ? profile.rank_global_personal_2026 : null;
   const date = profile.global_net_worth_as_of_date || profile.as_of_date || "";
+  const age = Number.isInteger(profile.reported_age) ? profile.reported_age : "";
   row = row.replace(/^<tr\b([^>]*)>/i, (full, attributes) => {
-    attributes = attributes.replace(/\sdata-source-rank=["'][^"']*["']/i, "")
-      .replace(/\sdata-source-date=["'][^"']*["']/i, "");
-    return '<tr' + attributes + ' data-source-rank="' + sourceRank +
+    attributes = attributes
+      .replace(/\sdata-source-rank=["'][^"']*["']/i, "")
+      .replace(/\sdata-source-date=["'][^"']*["']/i, "")
+      .replace(/\sdata-age=["'][^"']*["']/i, "")
+      .replace(/\sdata-age-band=["'][^"']*["']/i, "");
+    return '<tr' + attributes + ' data-age="' + age + '" data-age-band="' +
+      ageBand(age === "" ? null : age) + '" data-source-rank="' + sourceRank +
       '" data-source-date="' + escapeHtml(date) + '">';
   });
+  const ageText = age === ""
+    ? (hindi ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed")
+    : age + (hindi ? " वर्ष" : " years");
+  const ageTitle = hindi
+    ? "1 मार्च 2026 वार्षिक स्रोत में रिपोर्टेड आयु; जन्मतिथि नहीं।"
+    : "Age reported in the 1 March 2026 annual source; not a verified birth date.";
+  row = row.replace(/<td class="ranking-age"[^>]*>[\s\S]*?<\/td>/i,
+    '<td class="ranking-age" title="' + escapeHtml(ageTitle) + '">' + escapeHtml(ageText) + '</td>');
   const labels = {
     world: hindi ? "विश्व" : "World",
     india: hindi ? "भारत" : "India",
