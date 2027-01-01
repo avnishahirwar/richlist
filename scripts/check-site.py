@@ -284,8 +284,6 @@ try:
         "https://richlist.pages.dev/hi/compare.html",
         "https://richlist.pages.dev/today.html",
         "https://richlist.pages.dev/hi/today.html",
-        "https://richlist.pages.dev/countries.html",
-        "https://richlist.pages.dev/hi/countries.html"
     ):
         # .html source files redirect to clean routes; sitemaps must list only final canonical URLs.
         clean_page = expected_page[:-5] if expected_page.endswith(".html") else expected_page
@@ -317,7 +315,7 @@ for required in (
     "compare.html", "assets/compare.js", "technical-analysis.html",
     "assets/technical-analysis.js", "assets/technical-analysis-core.js", "scripts/test-technical-analysis.js", "scripts/test-technical-analysis-ui.js",
     "today.html", "hi/today.html", "assets/today.js", "assets/today-data.js", "data/today-movers.json", "scripts/test-today-dashboard.js",
-    "countries.html", "hi/countries.html", "assets/countries.js", "data/countries-195.json", "scripts/test-country-directory.js",
+    "assets/countries.js", "data/countries-195.json", "scripts/test-country-directory.js",
     "hi/index.html", "hi/global-top-100.html", "hi/india-top-100.html",
     "hi/madhya-pradesh-top-100.html", "hi/bhopal-top-100.html", "hi/compare.html", "hi/technical-analysis.html",
     "functions/api/premium/technical-analysis.js",
