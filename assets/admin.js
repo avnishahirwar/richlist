@@ -363,6 +363,7 @@
     let payload;
     try { payload = JSON.parse(byId("record-json").value); }
     catch { byId("record-save-status").textContent = "Record JSON is not valid."; return; }
+    if ((state.recordType === "person" || state.recordType === "company") && !payload.slug) payload.slug = key;
     if (state.recordType === "person" && !payload.status) payload.status = "published";
     const body = {
       recordType: state.recordType,
@@ -494,7 +495,9 @@
     byId("record-key").value = draft.record_key;
     byId("record-json").value = JSON.stringify(draft.payload || {}, null, 2);
     byId("record-reason").value = draft.change_reason || "";
-    byId("record-save-status").textContent = "Editing saved draft. Save creates an audit revision.";
+    byId("record-key").disabled = false;
+    byId("save-draft").disabled = false;
+    byId("record-save-status").textContent = "Draft loaded. Save & Publish Live applies this version to the public data layer and records an audit entry.";
     loadRecords();
   }
 
