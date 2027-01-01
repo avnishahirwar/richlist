@@ -51,7 +51,7 @@ assert.ok(middleware.includes("buildSiteShell") &&
 
 assert.match(shellCss, /@media\s*\(max-width:\s*1200px\)/,
   "The shared header must collapse to its accessible menu at tablet/small-laptop widths.");
-assert.match(shellCss, /site-header-actions[\\s\\S]*?menu-toggle[\\s\\S]*?display:\\s*inline-grid/,
+assert.ok(shellCss.includes('header.site-header[data-site-shell="header"] > .site-header-actions > .menu-toggle {\\n  display: inline-grid;'),
   "The Menu button must remain visible at desktop, tablet and phone widths.");
 assert.doesNotMatch(shellJs, /min-width:\\s*1201px/,
   "Desktop resizing must not disable the persistent Menu interaction.");
