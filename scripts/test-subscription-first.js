@@ -55,6 +55,9 @@ assert.ok(webhook.includes("Number(payment.amount) === APPROVED_AMOUNT_PAISE"));
 assert.ok(webhook.includes('String(payment.currency || "").toUpperCase() === "INR"'));
 assert.ok(webhook.includes("pending_subscriptions"));
 assert.ok(webhook.includes("INSERT OR IGNORE INTO users"));
+assert.ok(webhook.includes("statementsToCreateUser"), "New users should be staged as a D1 batch statement.");
+assert.ok(webhook.includes("if (statementsToCreateUser) statements.push(statementsToCreateUser)"),
+  "Account creation must be atomic with the paid subscription entitlement.");
 assert.ok(webhook.includes("payment_verified_at = ?"));
 assert.ok(webhook.includes("env.RICHDB.batch(statements)"));
 assert.ok(webhook.includes("subscription.authenticated"));
