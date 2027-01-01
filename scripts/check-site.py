@@ -43,6 +43,25 @@ for file in html_files:
             if clean_route.exists():
                 target = clean_route
         if not target.exists():
+            # Retired Hindi URLs are intentionally kept as inbound link targets:
+            # Cloudflare Pages middleware permanently redirects /hi/... to the
+            # English canonical route. Validate that the redirect destination
+            # exists instead of requiring the removed Hindi file to exist.
+            try:
+                relative_target = target.relative_to(ROOT)
+            except ValueError:
+                relative_target = None
+            if relative_target and relative_target.parts and relative_target.parts[0] == "hi":
+                english_target = ROOT.joinpath(*relative_target.parts[1:])
+                if english_target.is_dir():
+                    english_target = english_target / "index.html"
+                if not english_target.exists() and not english_target.suffix:
+                    clean_route = english_target.with_suffix(".html")
+                    if clean_route.exists():
+                        english_target = clean_route
+                if not english_target.exists():
+                    report(f"{file.relative_to(ROOT)} references a retired Hindi route without an English redirect destination: {value}")
+                continue
             report(f"{file.relative_to(ROOT)} references missing local asset/page: {value}")
 
 try:
