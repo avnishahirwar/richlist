@@ -1,4 +1,5 @@
 import { adminGuard, adminResponse, getActiveRelease } from "../../_lib/admin.js";
+import { getEffectiveRecords } from "../../_lib/live_overrides.js";
 
 export async function onRequestGet({ request, env }) {
   const access = await adminGuard(request, env);
@@ -8,13 +9,11 @@ export async function onRequestGet({ request, env }) {
     const release = await getActiveRelease(access.db);
     if (!release) return adminResponse({ error: "No active research release is available." }, 503);
 
-    const [recordRows, ownership, draftRows, assetRows, eventRows] = await Promise.all([
-      access.db.prepare(
-        "SELECT record_type,COUNT(*) AS total FROM intel_records WHERE release_id=? GROUP BY record_type"
-      ).bind(release.release_id).all(),
-      access.db.prepare(
-        "SELECT COUNT(*) AS total FROM intel_ownership_relationships WHERE release_id=?"
-      ).bind(release.release_id).first(),
+    const [people, companies, countries, ownerships, draftRows, assetRows, eventRows] = await Promise.all([
+      getEffectiveRecords(access.db,release.release_id,"person"),
+      getEffectiveRecords(access.db,release.release_id,"company"),
+      getEffectiveRecords(access.db,release.release_id,"country"),
+      getEffectiveRecords(access.db,release.release_id,"ownership"),
       access.db.prepare(
         "SELECT status,COUNT(*) AS total FROM intel_editor_drafts GROUP BY status"
       ).all(),
@@ -26,7 +25,11 @@ export async function onRequestGet({ request, env }) {
       ).all()
     ]);
 
-    const records = Object.fromEntries((recordRows.results || []).map(row => [row.record_type, Number(row.total || 0)]));
+    const records = {
+      person: people.records.length,
+      company: companies.records.length,
+      country: countries.records.length
+    };
     const drafts = Object.fromEntries((draftRows.results || []).map(row => [row.status, Number(row.total || 0)]));
     const assets = Object.fromEntries((assetRows.results || []).map(row => [row.permission_status, Number(row.total || 0)]));
     const events = Object.fromEntries((eventRows.results || []).map(row => [row.status, Number(row.total || 0)]));
@@ -50,7 +53,7 @@ export async function onRequestGet({ request, env }) {
         people: records.person || 0,
         companies: records.company || 0,
         countries: records.country || 0,
-        ownership: Number(ownership?.total || 0)
+        ownership: ownerships.records.length
       },
       drafts: {
         open: drafts.draft || 0,
