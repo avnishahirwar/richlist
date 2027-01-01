@@ -3,7 +3,7 @@ import { webcrypto } from "node:crypto";
 
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 
-const { isSmtpConfigured, hmacSha256Hex, constantTimeEqual } = await import("../functions/_lib/email.js");
+const { isSmtpConfigured, isOtpRecipientAllowed, hmacSha256Hex, constantTimeEqual } = await import("../functions/_lib/email.js");
 
 const base = {
   SMTP_HOST: "smtp.zoho.in",
@@ -32,6 +32,10 @@ assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "attacker.example" }), false
 assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "smtp.zoho.eu" }), true);
 assert.equal(isSmtpConfigured({ ...base, SMTP_USERNAME: "not-an-email" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_FROM: "wrong" }), false);
+assert.equal(isOtpRecipientAllowed({ EMAIL_OTP_ALLOWED_EMAIL: "avnishahirwar415@gmail.com" }, "avnishahirwar415@gmail.com"), true);
+assert.equal(isOtpRecipientAllowed({ EMAIL_OTP_ALLOWED_EMAIL: "avnishahirwar415@gmail.com" }, "other@example.com"), false);
+assert.equal(isOtpRecipientAllowed({ EMAIL_OTP_ALLOWED_EMAIL: "avnishahirwar415@gmail.com" }, " AVNISHAHIRWAR415@GMAIL.COM "), true);
+assert.equal(isOtpRecipientAllowed({}, "anyone@example.com"), true);
 
 const digest = await hmacSha256Hex(base.SMTP_PASSWORD, "otp-token@example.com:12345678");
 assert.match(digest, /^[a-f0-9]{64}$/);
