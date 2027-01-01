@@ -332,9 +332,8 @@ const countriesJs=read("assets/countries.js");
 assert.ok(countriesJs.includes("image.thumbnail_url||image.url"),
   "Country directory portraits must use the dedicated thumbnail.");
 const todayJs=read("assets/today.js");
-assert.ok(todayJs.includes("image.thumbnail_url||image.url") &&
-  todayJs.includes("profile.image?.thumbnail_url || profile.image?.url"),
-  "Today dashboard thumbnails must use the dedicated portrait variant.");
+assert.ok(todayJs.includes("portrait.src=image.thumbnail_url||image.url"),
+  "Today daily-mover portraits must use the dedicated thumbnail; regional leader cards are no longer rendered.");
 const compareJs=read("assets/compare.js");
 assert.ok(compareJs.includes("thumbnailUrl: safeHttpsUrl(profile.image.thumbnail_url)") &&
   compareJs.includes("item.image.thumbnailUrl||item.image.url"),
