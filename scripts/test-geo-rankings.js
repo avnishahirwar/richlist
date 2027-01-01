@@ -330,6 +330,14 @@ for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
 }
 
+const globalRows = [...globalHtml.matchAll(/<tr class="ranking-row"[\\s\\S]*?<\\/tr>/gi)].map(match => match[0]);
+for (const slug of ["larry-page", "sergey-brin"]) {
+  const row = globalRows.find(item => item.includes('href="./' + slug + '.html"'));
+  assert.ok(row, "Global list must retain the published profile row for " + slug + ".");
+  assert.ok(row.includes('data-age="53"'), slug + " must calculate age 53 from its verified date of birth at the valuation date.");
+  assert.ok(row.includes("53 years"), slug + " must render the calculated age label.");
+}
+
 
 const directoryRouteChecks = [
   "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html",
