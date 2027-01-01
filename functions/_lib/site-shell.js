@@ -122,10 +122,21 @@ export function buildSiteHeader(pathname = "/") {
     '<select data-site-language-select aria-label="' + languageLabel + '" data-language-en="' + englishHref + '" data-language-hi="' + hindiHref + '">' +
     '<option value="en"' + (isHindi ? "" : " selected") + '>English</option>' +
     '<option value="hi"' + (isHindi ? " selected" : "") + '>हिन्दी</option></select></label>';
+  const currencyLabel = isHindi ? "मुद्रा" : "Currency";
+  const currencyControl =
+    '<label class="richlist-currency-control"><span>' + currencyLabel + '</span>' +
+    '<select id="richlist-display-currency" data-site-currency-select aria-label="' +
+    (isHindi ? "प्रदर्शित मुद्रा चुनें" : "Choose display currency") + '" title="' +
+    (isHindi
+      ? "मूल संपत्ति अनुमान नहीं बदलेगा। दिखाई गई मुद्रा reference FX दरों से बदली जाती है।"
+      : "Display-only conversion using reference FX rates. Original source estimates and valuation dates are unchanged.") +
+    '"><option value="INR" selected>INR — Indian Rupee</option></select>' +
+    '<small class="richlist-currency-status" aria-live="polite">' +
+    (isHindi ? "दरें लोड हो रही हैं…" : "Loading FX rates…") + '</small></label>';
   return '<header class="site-header" data-site-shell="header">' +
     '<a class="brand" href="' + brandHome + '" aria-label="RICHLIST home">' +
     '<span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>' +
-    '<div class="site-header-actions">' + languageControl +
+    '<div class="site-header-actions">' + languageControl + currencyControl +
     '<button class="menu-toggle" type="button" data-site-shell-managed data-site-shell-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="' + menuLabel + '">☰</button></div>' +
     '<nav id="primary-nav" aria-label="' + (isHindi ? "मुख्य नेविगेशन" : "Primary navigation") + '">' +
     renderLinks(links, currentPath) + "</nav></header>";
