@@ -48,7 +48,7 @@ export function mergeProfileRankingFieldsFromLocal(apiRecords, localRecords) {
   const merged = apiRecords.map(apiRecord => {
     if (!apiRecord || typeof apiRecord.slug !== "string") return apiRecord;
     const local = localBySlug.get(apiRecord.slug);
-    if (!local) return apiRecord;
+    if (!local || apiRecord.__richlist_live_override === true) return apiRecord;
 
     const next = { ...apiRecord };
     for (const key of RANKING_FIELDS) {

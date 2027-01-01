@@ -9,6 +9,8 @@ on:
       - "data/dossiers.json"
       - "data/sec-filings.json"
       - "data/country-directory.json"
+      - "migrations/0012_live_record_overrides.sql"
+      - "scripts/sync-intelligence.js"
       - ".github/workflows/sync-intelligence.yml"
   workflow_dispatch:
 

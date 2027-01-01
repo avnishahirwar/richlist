@@ -1,8 +1,9 @@
 (() => {
   const byId = id => document.getElementById(id);
   const isPrerendered = document.body.dataset.prerendered === "true";
-  const locale = document.body.dataset.locale === "hi" ? "hi" : "en";
-  const rootPrefix = locale === "hi" ? "../" : "./";
+  const requestedLocale = new URLSearchParams(window.location.search).get("lang");
+  const locale = document.body.dataset.locale === "hi" || requestedLocale === "hi" ? "hi" : "en";
+  const rootPrefix = window.location.pathname.toLowerCase().startsWith("/hi/") ? "../" : "./";
   const translations = {
     hi: {
       "profileNotFound":"यह प्रोफ़ाइल उपलब्ध नहीं है।",
@@ -1820,7 +1821,7 @@
         if (!response.ok) throw new Error("First-party profile API unavailable");
         const payload = await response.json();
         if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-        return payload.data;
+        return { records: payload.data, deletedRecordKeys: payload.deleted_record_keys || [] };
       }),
       fetch(rootPrefix + "data/billionaires.json", { cache: "no-store" }).then(async response => {
         if (!response.ok) throw new Error("Static profile dataset unavailable");
@@ -1832,30 +1833,33 @@
 
     const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
     if (apiResult.status === "fulfilled") {
-      if (!localRecords) return apiResult.value;
-      let mergedRecords = apiResult.value;
+      const deletedSlugs = new Set(apiResult.value.deletedRecordKeys);
+      const apiRecords = apiResult.value.records;
+      if (!localRecords) return apiRecords;
+      const safeLocalRecords = localRecords.filter(item => item && !deletedSlugs.has(item.slug));
+      let mergedRecords = apiRecords;
       try {
         const { mergePersonalAssetsFromLocal } = await import("/assets/personal-assets.js?v=2f8c2f6874149913");
-        mergedRecords = mergePersonalAssetsFromLocal(mergedRecords, localRecords);
+        mergedRecords = mergePersonalAssetsFromLocal(mergedRecords, safeLocalRecords);
       } catch {
         // The first-party profile data remains available if optional asset enrichment fails.
       }
       try {
         const { mergeMissingProfileFieldsFromLocal } = await import("/assets/profile-enrichment.js?v=5c1d8ab3cb79611d");
-        mergedRecords = mergeMissingProfileFieldsFromLocal(mergedRecords, localRecords);
+        mergedRecords = mergeMissingProfileFieldsFromLocal(mergedRecords, safeLocalRecords);
       } catch {
         // Missing verified enrichment must not break the first-party profile API.
       }
       try {
         const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=60b13e585b0c923a");
-        mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, localRecords);
+        mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, safeLocalRecords);
       } catch {
         // Rank metadata is supplemental; a temporary module failure must not break profiles.
       }
-      const localBySlug = new Map(localRecords.filter(item => item && item.slug).map(item => [item.slug, item]));
+      const localBySlug = new Map(safeLocalRecords.filter(item => item && item.slug).map(item => [item.slug, item]));
       mergedRecords = mergedRecords.map(record => {
         const local = localBySlug.get(record && record.slug);
-        if (!local) return record;
+        if (!local || record.__richlist_live_override === true) return record;
         const mergedSources = [
           ...(Array.isArray(record.sources) ? record.sources : []),
           ...(Array.isArray(local.sources) ? local.sources : [])
@@ -1892,7 +1896,7 @@
       // Add newly reviewed static profiles not yet present in the immutable D1 release.
       // Existing API profile facts remain authoritative; only reviewed rank metadata is overlaid.
       const apiSlugs = new Set(mergedRecords.map(item => item && item.slug).filter(Boolean));
-      const supplementalProfiles = localRecords.filter(item =>
+      const supplementalProfiles = safeLocalRecords.filter(item =>
         item && item.status === "published" && item.slug && !apiSlugs.has(item.slug)
       );
       return mergedRecords.concat(supplementalProfiles);

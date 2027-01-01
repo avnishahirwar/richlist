@@ -53,7 +53,7 @@
 
     <section id="records-panel" class="admin-panel">
       <div class="admin-panel-heading">
-        <div><div class="eyebrow">PUBLISHED RELEASE · READ / PROPOSE EDIT</div><h2>Record editor</h2></div>
+        <div><div class="eyebrow">LIVE PUBLIC DATA · ADD / EDIT / DELETE</div><h2>Record editor</h2></div>
         <button id="records-refresh" class="button button-outline" type="button">Refresh records</button>
       </div>
       <div class="admin-toolbar">
@@ -72,17 +72,17 @@
         </div>
         <form id="record-form" class="admin-editor-form">
           <div class="admin-form-heading">
-            <div><div class="eyebrow">EDITORIAL DRAFT</div><h3 id="editor-title">Select a record</h3></div>
-            <button id="new-record" class="button button-outline" type="button">New draft</button>
+            <div><div class="eyebrow">LIVE RECORD EDITOR</div><h3 id="editor-title">Select a record</h3></div>
+            <button id="new-record" class="button button-outline" type="button">Add new</button>
           </div>
           <label>Record key <input id="record-key" type="text" maxlength="160" required placeholder="stable-record-slug"></label>
           <label>Record JSON <textarea id="record-json" rows="20" spellcheck="false" required placeholder="Select a published record or create a new draft, then edit its JSON."></textarea></label>
           <label>Reason for change <textarea id="record-reason" rows="2" maxlength="500" required placeholder="Source, correction or editorial reason for this change."></textarea></label>
           <div class="admin-form-actions">
-            <button id="save-draft" class="button button-gold" type="submit">Save draft</button>
+            <button id="save-draft" class="button button-gold" type="submit">Save &amp; Publish Live</button>
             <span id="record-save-status" class="admin-muted" role="status"></span>
           </div>
-          <p class="admin-note">Saving creates a private proposal only. Do not paste personal contact details, private home addresses, customer data or confidential records into public profile fields.</p>
+          <p class="admin-note">Save publishes the record to the live public data layer immediately. Delete removes it from public API lists but preserves the immutable release and audit history. Add HTTPS sources; do not paste private contact details, home addresses, customer data or confidential records.</p>
         </form>
       </div>
     </section>
