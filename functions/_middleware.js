@@ -163,9 +163,17 @@ export async function onRequest(context) {
       .on("a[href]", {
         element(element) {
           const href = String(element.getAttribute("href") || "");
-          if (href === "/hi" || href.startsWith("/hi/") ||
-              href.includes("/hi/") || href.startsWith("./hi/") || href.startsWith("../hi/")) {
-            element.remove();
+          if (!href) return;
+          try {
+            const target = new URL(href, url.href);
+            const isSiteOrigin = target.origin === url.origin ||
+              target.origin === "https://richlist.pages.dev";
+            if (isSiteOrigin &&
+                (target.pathname === "/hi" || target.pathname.startsWith("/hi/"))) {
+              element.remove();
+            }
+          } catch {
+            // Preserve malformed or non-resolvable evidence links rather than deleting them.
           }
         }
       })
