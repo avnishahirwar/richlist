@@ -10,12 +10,12 @@ The Admin Ranking Coverage panel uses a target of 50 source-reviewed personal/ge
 
 | Ranking | Eligible personal ranks | Raw positive rank fields | Target | Remaining |
 | --- | ---: | ---: | ---: | ---: |
-| World | 37 | 41 | 50 | 13 |
+| World | 39 | 41 | 50 | 11 |
 | India | 58 | 60 | 50 | 0 — target met |
 | Madhya Pradesh | 5 | 12 | 50 | 45 |
 | Bhopal | 3 | 6 | 50 | 47 |
 
-A rank field alone does not qualify. To count toward the 50-person target, a published profile must also have a dated net-worth estimate and at least one HTTPS source, and the figure must not be family/group-linked or marked as not individually comparable. Positive rank fields that fail these checks remain visible as excluded research leads in Admin Coverage. India has more than 50 eligible personal ranks; the other three scopes still need independently supported entries.
+A rank field alone does not qualify. To count toward the 50-person target, a published profile must also have a dated net-worth estimate and at least one HTTPS source, and the figure must not be family/group-linked or marked as not individually comparable. An explicit `compare_eligible` value is authoritative: `true` preserves an individually attributable estimate even when its description mentions a family-owned company; `false` excludes joint/family/group wealth. Where the field is absent, the conservative text-based scope check applies. Positive rank fields that fail these checks remain visible as excluded research leads in Admin Coverage. India has more than 50 eligible personal ranks; the other three scopes still need independently supported entries.
 
 ## Production data-sync boundary
 
@@ -60,7 +60,7 @@ Source: [NDTV MPCG — Top 13 Richest Businessmen in Madhya Pradesh 2025 (articl
 
 ## Remaining work
 
-- Continue primary-source research for the 13 missing World, 45 missing Madhya Pradesh and 47 missing Bhopal personal ranks. India already meets the target of 50.
+- Continue primary-source research for the 11 missing World, 45 missing Madhya Pradesh and 47 missing Bhopal personal ranks. India already meets the target of 50.
 - Verify candidates one by one. Confirm that the record is the correct person, that the regional basis is appropriate, and that any personal wealth figure is individually attributable and dated. Do not fill remaining slots with guesses or copy stale third-party values.
 - Keep the public Top 100 pages and their current format unchanged while their verified source-backed coverage grows.
 - Add a net-worth time series only when at least two comparable, source-backed RICHLIST valuations exist. Do not generate a synthetic daily series from a stale annual estimate.
