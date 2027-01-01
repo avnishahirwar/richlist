@@ -190,7 +190,7 @@ const hasDatedIndividualWealth = profile => {
   const scope = String(profile.wealth_scope || "").toLowerCase();
   if (/family|group|joint|combined/.test(scope)) return false;
   if (!String(profile.estimated_net_worth || "").trim() ||
-      !/^d{4}-d{2}-d{2}$/.test(String(profile.as_of_date || ""))) return false;
+      !/^\d{4}-\d{2}-\d{2}$/.test(String(profile.as_of_date || ""))) return false;
   return Array.isArray(profile.sources) && profile.sources.some(source => {
     try { return new URL(source?.url || "").protocol === "https:"; }
     catch { return false; }
