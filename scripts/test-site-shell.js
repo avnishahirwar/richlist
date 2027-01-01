@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_lib/site-shell.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const englishHomeHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const hindiHomeHtml = fs.readFileSync(path.join(root, "hi/index.html"), "utf8");
 const functionRoutes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
 const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8");
 const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
@@ -46,6 +48,12 @@ for (const route of [
   "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html",
   "/elon-musk.html", "/hi/elon-musk.html"
 ]) assertRouteExists(route);
+
+for (const page of [englishHomeHtml, hindiHomeHtml]) {
+  for (const route of ["global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html"]) {
+    assert.ok(page.includes('href="./' + route + '"'), "Homepage shortcuts must continue to expose " + route + ".");
+  }
+}
 
 const english = buildSiteShell("/");
 const hindi = buildSiteShell("/hi/global-top-100.html");
