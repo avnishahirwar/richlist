@@ -540,27 +540,32 @@ assert.ok(homepageDirectoryRenderer.includes('world: hindi ? "विश्व �
   "Homepage directory must localise all four geographic rank labels.");
 
 const rankViewRenderer = homepageDirectoryRenderer;
-assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById("home-rank-scope-filter") ? "all" : "world"'),
-  "The homepage must default to All ranks.");
+assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById("home-rank-scope-filter") ? "bhopal" : "world"'),
+  "The homepage must default to Bhopal ranks.");
 assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
-assert.ok(rankViewRenderer.includes('selectedRankScope === "all"') &&
-  rankViewRenderer.includes('profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
-  "All shows every published profile while regional views include only profiles with a reviewed rank.");
+assert.ok(rankViewRenderer.includes('const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
+  "The homepage must show only profiles with a reviewed rank in the selected region.");
+assert.ok(!rankViewRenderer.includes('selectedRankScope === "all"') &&
+  !rankViewRenderer.includes("rankScopeNames.all"),
+  "The homepage rank selector must not contain an All-ranks state.");
 assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
   "The homepage directory must sort regional views by the selected personal rank.");
-assert.ok(rankViewRenderer.includes('selectedRankScope = button.dataset.homeRankScope || "all"') &&
+assert.ok(rankViewRenderer.includes('selectedRankScope = button.dataset.homeRankScope || "bhopal"') &&
   rankViewRenderer.includes("setRankScopeButtonState()"),
   "Changing a rank filter button must refresh the visible profiles and active state.");
-assert.ok(rankViewRenderer.includes('selectedRankScope = "all"'),
-  "Clear filters must restore All ranks.");
+assert.ok(rankViewRenderer.includes('selectedRankScope = "bhopal"'),
+  "Clear filters must restore Bhopal ranks.");
 for (const pagePath of ["index.html","hi/index.html"]) {
   const html = fs.readFileSync(new URL("../" + pagePath, import.meta.url), "utf8");
-  for (const scope of ["all","world","india","madhya-pradesh","bhopal"]) {
-    assert.ok(html.includes('data-home-rank-scope="' + scope + '"'),
-      pagePath + " must expose the " + scope + " rank filter.");
-  }
+  const rankScopeOrder = [...html.matchAll(/data-home-rank-scope="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(rankScopeOrder, ["bhopal","madhya-pradesh","india","world"],
+    pagePath + " must show Bhopal, Madhya Pradesh, India and World in that order.");
+  assert.ok(!html.includes('data-home-rank-scope="all"'),
+    pagePath + " must not offer an All-ranks option.");
+  assert.match(html, /data-home-rank-scope="bhopal" aria-pressed="true"/,
+    pagePath + " must mark Bhopal as the default active rank scope.");
   for (const id of ["home-rank-scope-filter","search-input","country-filter","industry-filter","gender-filter","age-filter","sort-filter","clear-filters","profile-grid","result-count"]) {
     assert.ok(html.includes('id="' + id + '"'), pagePath + " must expose " + id + " for the shared live directory.");
   }

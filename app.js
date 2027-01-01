@@ -52,7 +52,6 @@
     bhopal: hindi ? "भोपाल" : "Bhopal"
   };
   const rankScopeNames = {
-    all: hindi ? "सभी रैंक" : "All ranks",
     world: hindi ? "विश्व रैंक" : "World rank",
     india: hindi ? "भारत रैंक" : "India rank",
     "madhya-pradesh": hindi ? "मध्य प्रदेश रैंक" : "Madhya Pradesh rank",
@@ -70,7 +69,7 @@
     return Number.isInteger(value) && value > 0 ? value : null;
   };
   const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
-  let selectedRankScope = document.getElementById("home-rank-scope-filter") ? "all" : "world";
+  let selectedRankScope = document.getElementById("home-rank-scope-filter") ? "bhopal" : "world";
   const setRankScopeButtonState = () => {
     rankScopeButtons.forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.homeRankScope === selectedRankScope));
@@ -251,9 +250,7 @@
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
-    const rankedProfiles = selectedRankScope === "all"
-      ? profiles
-      : profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
+    const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
 
     let visible = rankedProfiles.filter(profile => {
       const searchable = [
@@ -283,16 +280,16 @@
         if (ageB === null) return -1;
         return direction * (ageA - ageB);
       });
-    } else if (selectedRankScope !== "all") {
+    } else {
       visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope));
     }
 
-    const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.all;
+    const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
     count.textContent = hindi
       ? visible.length + " प्रोफ़ाइल · " + rankViewLabel
       : visible.length + " profiles · " + rankViewLabel;
     const hasFilters = Boolean(term || selectedCountry || selectedIndustry || selectedGender || selectedAge ||
-      selectedRankScope !== "all" || (sort && sort.value !== "rank"));
+      selectedRankScope !== "bhopal" || (sort && sort.value !== "rank"));
     if (clear) clear.classList.toggle("visible",hasFilters);
     renderTable(visible);
   }
@@ -301,7 +298,7 @@
     if (control) control.addEventListener("input",render);
   });
   if (rankScopeButtons.length) rankScopeButtons.forEach(button => button.addEventListener("click",()=>{
-    selectedRankScope = button.dataset.homeRankScope || "all";
+    selectedRankScope = button.dataset.homeRankScope || "bhopal";
     setRankScopeButtonState();
     if (sort) sort.value = "rank";
     render();
@@ -314,7 +311,7 @@
     if (gender) gender.value = "";
     if (ageFilter) ageFilter.value = "";
     if (sort) sort.value = "rank";
-    selectedRankScope = "all";
+    selectedRankScope = "bhopal";
     setRankScopeButtonState();
     render();
   });
