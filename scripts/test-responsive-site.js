@@ -56,16 +56,16 @@ function publicRouteForHtmlFile(file) {
 for (const file of htmlFiles) {
   const route = publicRouteForHtmlFile(file);
   const header = buildSiteHeader(route);
-  const nav = header.match(/<nav id="primary-nav"[\\s\\S]*?<\\/nav>/)?.[0] || "";
-  const menuLinks = [...nav.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)];
+  const navStart = header.indexOf('<nav id="primary-nav"');
+  const navEnd = header.indexOf("</nav>", navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? header.slice(navStart, navEnd + 6) : "";
+  const menuHrefs = (nav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
   assert.ok(header.includes('data-site-shell-toggle'),
     route + " must keep the shared Menu button.");
-  assert.equal(menuLinks.length, 2,
-    route + " must have exactly two Menu options.");
-  assert.equal(menuLinks[0][2], route.startsWith("/hi/") ? "होम" : "Home",
-    route + " must keep Home as the first Menu option.");
-  assert.equal(menuLinks[1][1], "/membership.html",
-    route + " must keep Premium Account as the second Menu option.");
+  assert.deepEqual(menuHrefs, route.startsWith("/hi/")
+    ? ["/hi/", "/membership.html"]
+    : ["/", "/membership.html"],
+    route + " must show only Home and Premium Account in the Menu.");
 }
 assert.ok(middleware.includes("buildSiteShell") &&
   middleware.includes("/assets/site-shell.css") &&
