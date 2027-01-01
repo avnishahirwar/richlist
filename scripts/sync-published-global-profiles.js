@@ -58,7 +58,7 @@ function syncPersonalRankCell(row, profile, hindi) {
   const labels = {
     world: hindi ? "विश्व" : "World",
     india: hindi ? "भारत" : "India",
-    "madhya-pradesh": "MP",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश" : "MP",
     bhopal: hindi ? "भोपाल" : "Bhopal"
   };
   const ranks = {
@@ -71,16 +71,18 @@ function syncPersonalRankCell(row, profile, hindi) {
     escapeHtml(hindi ? "चार भौगोलिक व्यक्तिगत रैंक" : "Four geographic personal ranks") +
     '"><div class="rank-stack-grid">' + ["world","india","madhya-pradesh","bhopal"].map(key => {
       const value = ranks[key];
-      const label = key === "madhya-pradesh" ? (hindi ? "मध्य प्रदेश" : "MP") : labels[key];
+      const label = labels[key];
       const title = value === null
         ? (hindi ? "सत्यापित व्यक्तिगत रैंक उपलब्ध नहीं" : "No verified personal rank")
-        : (hindi ? labels[key] + " व्यक्तिगत रैंक · 2026" : labels[key] + " Personal Rank · 2026");
+        : (hindi ? label + " व्यक्तिगत रैंक · 2026" : label + " Personal Rank · 2026");
       return '<span class="rank-entry" data-rank-key="' + key + '" data-rank-value="' + (value === null ? "" : value) +
         '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(label + (value === null ? ": उपलब्ध नहीं" : ": #" + value)) +
         '"><span class="rank-label">' + escapeHtml(label) + '</span><strong class="rank-value' +
         (value === null ? "" : " rank-number") + '">' + (value === null ? "—" : "#" + value) + '</strong></span>';
     }).join("") + '</div></td>';
-  row = row.replace(/<td class="rank-cell rank-stack rank-stack-mobile"[^>]*>[\s\S]*?<\/td>/i, mobileCell);
+  const mobilePattern = /<td class="rank-cell rank-stack rank-stack-mobile"[^>]*>[\s\S]*?<\/td>/i;
+  if (mobilePattern.test(row)) row = row.replace(mobilePattern, mobileCell);
+  else row = row.replace(/(<tr\b[^>]*>)/i, "$1" + mobileCell);
   const rankTitle = personalRank === null
     ? (hindi ? "व्यक्तिगत संपत्ति रैंक उपलब्ध नहीं; स्रोत सूची रैंक अलग है" : "Individual personal wealth rank unavailable; publisher source rank is separate")
     : (hindi ? "सत्यापित व्यक्तिगत संपत्ति रैंक · 2026" : "Reviewed individual personal wealth rank · 2026");
@@ -208,6 +210,31 @@ function buildRow(profile, hindi) {
   const rankTitle = family
     ? (hindi ? "व्यक्तिगत संपत्ति रैंक उपलब्ध नहीं; Forbes संयुक्त पारिवारिक स्रोत रैंक #" : "Individual personal rank unavailable; Forbes combined-family source rank #") + sourceRank
     : "Forbes World Billionaires 2026 annual personal rank";
+  const mobileRanks = {
+    world: Number.isInteger(profile.rank_global_personal_2026) && profile.rank_global_personal_2026 > 0 ? profile.rank_global_personal_2026 : null,
+    india: Number.isInteger(profile.rank_india_personal_2026) && profile.rank_india_personal_2026 > 0 ? profile.rank_india_personal_2026 : null,
+    "madhya-pradesh": Number.isInteger(profile.rank_madhya_pradesh_personal_2026) && profile.rank_madhya_pradesh_personal_2026 > 0 ? profile.rank_madhya_pradesh_personal_2026 : null,
+    bhopal: Number.isInteger(profile.rank_bhopal_personal_2026) && profile.rank_bhopal_personal_2026 > 0 ? profile.rank_bhopal_personal_2026 : null
+  };
+  const mobileLabels = {
+    world: hindi ? "विश्व" : "World",
+    india: hindi ? "भारत" : "India",
+    "madhya-pradesh": hindi ? "मध्य प्रदेश" : "MP",
+    bhopal: hindi ? "भोपाल" : "Bhopal"
+  };
+  const mobileCell = '<td class="rank-cell rank-stack rank-stack-mobile" aria-label="' +
+    escapeHtml(hindi ? "चार भौगोलिक व्यक्तिगत रैंक" : "Four geographic personal ranks") +
+    '"><div class="rank-stack-grid">' + ["world","india","madhya-pradesh","bhopal"].map(key => {
+      const value = mobileRanks[key];
+      const label = mobileLabels[key];
+      const title = value === null
+        ? (hindi ? "सत्यापित व्यक्तिगत रैंक उपलब्ध नहीं" : "No verified personal rank")
+        : (hindi ? label + " व्यक्तिगत रैंक · 2026" : label + " Personal Rank · 2026");
+      return '<span class="rank-entry" data-rank-key="' + key + '" data-rank-value="' + (value === null ? "" : value) +
+        '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(label + (value === null ? ": उपलब्ध नहीं" : ": #" + value)) +
+        '"><span class="rank-label">' + escapeHtml(label) + '</span><strong class="rank-value' +
+        (value === null ? "" : " rank-number") + '">' + (value === null ? "—" : "#" + value) + '</strong></span>';
+    }).join("") + '</div></td>';
   return [
     mobileCell,
     '<tr class="ranking-row" data-age="' + escapeHtml(age) + '" data-age-band="' + ageBand(age === "" ? null : age) +
