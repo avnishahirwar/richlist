@@ -176,7 +176,7 @@ function renderMoverList(host, rows, hindi, emptyText) {
 async function renderWorldWealthMovers() {
   const panel = document.querySelector("[data-world-wealth-movers]");
   if (!panel) return;
-  const hindi = document.documentElement.lang.toLowerCase().startsWith("hi");
+  const hindi = false;
   const status = panel.querySelector("[data-movers-status]");
   const gainersHost = panel.querySelector("[data-mover-gainers]");
   const declinersHost = panel.querySelector("[data-mover-decliners]");

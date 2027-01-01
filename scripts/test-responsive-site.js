@@ -21,6 +21,7 @@ function walk(directory) {
 }
 
 const htmlFiles = walk(root).sort();
+assert.ok(!fs.existsSync(path.join(root,"hi")), "Hindi page directory must not be published.");
 assert.ok(htmlFiles.length >= 100, "The responsive audit must cover the full published HTML directory.");
 
 const missingViewport = [];
@@ -62,9 +63,7 @@ for (const file of htmlFiles) {
   const menuHrefs = (nav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
   assert.ok(header.includes('data-site-shell-toggle'),
     route + " must keep the shared Menu button.");
-  assert.deepEqual(menuHrefs, route.startsWith("/hi/")
-    ? ["/hi/", "/membership.html"]
-    : ["/", "/membership.html"],
+  assert.deepEqual(menuHrefs, ["/", "/membership.html"],
     route + " must show only Home and Premium Account in the Menu.");
 }
 assert.ok(middleware.includes("buildSiteShell") &&

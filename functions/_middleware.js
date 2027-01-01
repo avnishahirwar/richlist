@@ -15,7 +15,7 @@ function routeGroup(pathname) {
 
 // Bump this token whenever a public static JS/CSS asset changes. HTML responses
 // automatically receive URLs carrying this value, so only immutable URLs get a one-year TTL.
-export const STATIC_ASSET_CACHE_VERSION = "20270101-2";
+export const STATIC_ASSET_CACHE_VERSION = "20270101-3";
 
 export function versionStaticAssetUrl(assetUrl, baseUrl) {
   const value = String(assetUrl || "").trim();
@@ -122,17 +122,35 @@ async function removedProfileResponse(pathname, env) {
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  const method = context.request.method.toUpperCase();
   if (!url.pathname.startsWith("/api/")) {
+    if ((url.pathname === "/hi" || url.pathname.startsWith("/hi/")) &&
+        (method === "GET" || method === "HEAD")) {
+      let targetPath = url.pathname === "/hi" ? "/" : url.pathname.slice(3);
+      if (targetPath === "/index" || targetPath === "/index.html") targetPath = "/";
+      if (targetPath.endsWith(".html")) targetPath = targetPath.slice(0, -5);
+      if (!targetPath.startsWith("/")) targetPath = "/" + targetPath;
+      if (!targetPath) targetPath = "/";
+      const target = new URL(url.href);
+      target.pathname = targetPath || "/";
+      return new Response(null, {
+        status: 301,
+        headers: {
+          location: target.toString(),
+          "cache-control": "public, max-age=86400",
+          "x-robots-tag": "noindex"
+        }
+      });
+    }
     const removedProfile = await removedProfileResponse(url.pathname,context.env);
     if (removedProfile) return removedProfile;
-    const method = context.request.method.toUpperCase();
     const response = await context.next();
     if (method !== "GET" ||
         !String(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
       return applyStaticAssetCachePolicy(response, url.pathname, method, url.search);
     }
 
-    const shell = buildSiteShell(url.pathname);
+    const shell = buildSiteShell();
     return new HTMLRewriter()
       .on("script[src]", {
         element(element) {
@@ -142,8 +160,22 @@ export async function onRequest(context) {
           if (versioned !== original) element.setAttribute("src", versioned);
         }
       })
+      .on("a[href]", {
+        element(element) {
+          const href = String(element.getAttribute("href") || "");
+          if (href === "/hi" || href.startsWith("/hi/") ||
+              href.includes("/hi/") || href.startsWith("./hi/") || href.startsWith("../hi/")) {
+            element.remove();
+          }
+        }
+      })
       .on("link[href]", {
         element(element) {
+          const hreflang = String(element.getAttribute("hreflang") || "").toLowerCase();
+          if (hreflang === "hi-in" || hreflang === "x-default") {
+            element.remove();
+            return;
+          }
           const original = element.getAttribute("href");
           if (!original) return;
           const versioned = versionStaticAssetUrl(original, url.href);

@@ -100,10 +100,7 @@ function ensureProfileShells(people) {
       const backLink = hindi
         ? '<a class="text-link" href="./global-top-100.html">← वैश्विक सूची</a>'
         : '<a class="text-link" href="./global-top-100.html">← Global Top 100</a>';
-      const languageLink = hindi
-        ? '<a class="text-link" href="../' + escapeHtml(profile.slug) + '.html">English</a>'
-        : '<a class="text-link" href="./hi/' + escapeHtml(profile.slug) + '.html">हिन्दी</a>';
-      html = html.replace(/<a class="text-link" href="\.\/">[\s\S]*?<\/a>/, backLink + languageLink);
+      html = html.replace(/<a class="text-link" href="\.\/">[\s\S]*?<\/a>/, backLink);
       if (hindi) {
         for (const sharedPage of ["my-updates.html", "membership.html", "methodology.html", "editorial-policy.html", "privacy.html", "terms.html"]) {
           html = html.replaceAll('href="./' + sharedPage + '"', 'href="../' + sharedPage + '"');

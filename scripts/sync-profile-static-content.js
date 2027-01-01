@@ -853,7 +853,7 @@ function main() {
   const people = JSON.parse(fs.readFileSync(DATA_PATH, "utf8"));
   if (!Array.isArray(people)) throw new Error("data/billionaires.json must contain an array.");
   const publicationSync = syncPublishedProfilePagesAndWorldDirectory(people);
-  console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " bilingual profile pages created.");
+  console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " English profile pages created.");
   for (const page of publicationSync.worldPages) {
     console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " real-time rows, " + page.finalRows + " real-time total, " + page.annualRows + " separate annual profiles.");
   }
@@ -862,7 +862,7 @@ function main() {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
       throw new Error("Invalid published profile slug: " + String(profile.slug));
     }
-    for (const hindi of [false, true]) {
+    for (const hindi of [false]) {
       const relative = (hindi ? "hi/" : "") + profile.slug + ".html";
       const file = path.join(ROOT, relative);
       if (!fs.existsSync(file)) throw new Error("Missing published profile page: " + relative);
@@ -892,7 +892,7 @@ function main() {
   }
   const inline = syncInlinePersonPortraits(people);
   const cacheVersioning = versionHtmlFiles(listPublicHtmlFiles(ROOT), ROOT);
-  console.log("RICHLIST static profile sync: " + checked + " bilingual profile pages checked; " +
+  console.log("RICHLIST static profile sync: " + checked + " English profile pages checked; " +
     filesChanged + " updated; education, timelines and profile facts refreshed; " + sourceLinksAdded + " source links added; " +
     socialBlocksAdded + " social icon blocks rendered; " + comparisonLinksAdded +
     " profile comparison links added/updated.");

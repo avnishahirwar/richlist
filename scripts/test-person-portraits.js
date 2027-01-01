@@ -42,7 +42,7 @@ const worldPortrait = {
   storage: "first_party_static_asset"
 };
 const worldMover = buildWorldMovers([{
-  slug: "test-person", name: "Test Person", name_hi: "टेस्ट व्यक्ति", country: "India",
+  slug: "test-person", name: "Test Person", country: "India",
   status: "published", image: worldPortrait,
   global_realtime_snapshot: {
     currency: "USD", as_of_date: "2026-12-30",
@@ -211,14 +211,14 @@ for(const person of withPortraits){
     homeHtml.includes('href="./'+person.slug+'.html"');
   if(local)assert.ok(!homeHtml.includes(image.original_url),
     person.slug+" upstream source URL must not be hotlinked from the homepage.");
-  for(const page of [person.slug+".html","hi/"+person.slug+".html"]){
+  for(const page of [person.slug+".html"]){
     assert.ok(fs.existsSync(path.join(root,page)),page+" must exist as a pre-rendered profile page.");
     const html=read(page);
     assert.ok(html.includes('src="'+expectedSrc.replace(/&/g,"&amp;")+'"'),
       page+" profile photo must use its approved portrait URL.");
     if(local)assert.ok(!html.includes(image.original_url),
       page+" must not retain the upstream source image URL after local materialization.");
-    if(!page.startsWith("hi/")){
+    {
       assert.ok(html.includes('"image":"'+image.url+'"'),
         page+" Person JSON-LD image must use the approved absolute URL.");
       assert.ok(html.includes('property="og:image" content="'+image.url+'"'),
@@ -230,9 +230,7 @@ for(const person of withPortraits){
     const escapedSourceUrl=String(image.source_url).replace(/&/g,"&amp;");
     assert.ok(html.includes(escapedLicenseUrl),page+" must preserve the licence URL.");
     assert.ok(html.includes(escapedSourceUrl),page+" must preserve the image source URL.");
-    const displayNote = page.startsWith("hi/") && local
-      ? "640 × 640 पिक्सेल तक समान अनुपात में आकार बदलकर WebP में बदला गया। फोटो में कोई संपादन या चेहरे में बदलाव नहीं किया गया।"
-      : image.transformation_note;
+    const displayNote = image.transformation_note;
     assert.ok(html.includes(displayNote),page+" must show the image display/transformation note.");
   }
   if(local && hasHomeDirectoryCard)assert.ok(
@@ -272,10 +270,9 @@ for(const token of ["ranking-person-portrait","profile.image","loading=\"lazy\""
 }
 for(const page of [
   "global-top-100.html","india-top-100.html","madhya-pradesh-top-100.html","bhopal-top-100.html",
-  "hi/global-top-100.html","hi/india-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"
 ]){
   const html=read(page);
-  const prefix=page.startsWith("hi/")?"../":"./";
+  const prefix="./";
   assert.ok(hasVersionedScriptReference(html,prefix+"assets/ranking-directory.js"),page+" must use the shared deferred ranking script.");
 }
 

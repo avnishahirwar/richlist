@@ -12,7 +12,7 @@ assert.match(styles,/ranking-table-global tbody \.ranking-row>td\[data-rank-key\
   "The four desktop rank columns must be hidden when the mobile stack is shown.");
 
 const keys=["world","india","madhya-pradesh","bhopal"];
-for(const path of ["global-top-100.html","hi/global-top-100.html"]){
+for(const path of ["global-top-100.html"]){
   const html=fs.readFileSync(path,"utf8");
   assert.ok(html.includes('class="ranking-table ranking-table-global"'),path+" must use the global table style.");
   assert.ok(html.includes('class="rank-stack-mobile-heading"'),path+" must include the mobile Rank heading.");
@@ -31,4 +31,4 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   }
 }
 
-console.log("RICHLIST Global Top 100 mobile rank checks passed: EN + HI, 54 rows each, four geographic ranks per mobile card.");
+console.log("RICHLIST Global Top 100 mobile rank checks passed: English, 54 rows, four geographic ranks per mobile card.");

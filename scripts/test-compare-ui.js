@@ -307,7 +307,7 @@ assert.ok(ui.includes("if(chartContainer)") && ui.includes("if(financeTable)") &
 assert.ok(ui.includes("output.append(profilesHeading)") && ui.includes("output.append(tableHeading,financeTable)"),
   "The profile cards should appear before the chart and EMI-style comparison table.");
 
-for (const path of ["../compare.html", "../hi/compare.html"]) {
+for (const path of ["../compare.html"]) {
   const html = readFileSync(new URL(path, import.meta.url), "utf8");
   assert.ok(html.includes('id="comparison-profiles-count"'), path + " must show the published profile count.");
   assert.ok(html.includes('size="12"'), path + " must provide a taller profile selector.");
@@ -332,7 +332,7 @@ for (const path of ["../compare.html", "../hi/compare.html"]) {
 
 assert.ok(ui.includes("copy.incomeRateTitle") && ui.includes("copy.personalSalaryTime") &&
   ui.includes("copy.personalSavingsTime"),
-  "Bilingual report labels must cover income rates and personal salary/savings timelines.");
+  "English report labels must cover income rates and personal salary/savings timelines.");
 
 const fdIllustration = advancedProjection({
   target:100,current:25,monthlySavings:2,annualReturnPercent:7,annualInflationPercent:3

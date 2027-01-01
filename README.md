@@ -1,4 +1,6 @@
-# RICHLIST
+# RICHLIST — English-only launch
+
+**Language policy:** RICHLIST is published in English only. Hindi routes and translations are retired; legacy `/hi/...` URLs permanently redirect to their English canonical pages. Public directory tables, profile data, ranks, and source evidence remain unchanged.
 
 Global wealth intelligence platform covering public profiles, wealth origins, companies, industries and research across the world, India, Madhya Pradesh and Bhopal. The source-backed dataset currently contains 167 published profile records. Published directory coverage is World 54/100, India 100/100, Madhya Pradesh 12/100 and Bhopal 6/100; these are overlapping directories, not 167 separate ranked individuals.
 
@@ -120,7 +122,7 @@ Background push delivery is best-effort within the current Cloudflare Workers Fr
 
 ## One-person-per-region rich lists — 30 December 2026
 
-- The bilingual `/locations` pages list India's 28 states only (union territories are excluded). Each state card displays at most one person, with a status that distinguishes a source-reported leader, origin-only connection, candidate, or not-yet-verified state.
+- The English-only `/locations` pages list India's 28 states only (union territories are excluded). Each state card displays at most one person, with a status that distinguishes a source-reported leader, origin-only connection, candidate, or not-yet-verified state.
 - The bilingual `/madhya-pradesh-districts` pages list all 55 MP districts. Each district card displays at most one person; no separate person profile page is linked from these regional cards.
 - Current MP district entries: Indore — Vinod Kumar Agarwal (Hurun 2026 MP #1); Bhopal — Dilip Suryavanshi (reported top listed businessman in Bhopal); Dhar — Dinesh Patidar is shown only as a business-location candidate tied to a Pithampur/Shakti Pumps facility, not as a verified district-wide #1. The other 52 districts remain not independently verified.
 - State page counts: 10 source-reported state leaders, 3 origin-only references, 2 candidates, and 13 states still pending. A person whose birthplace or company location is linked to a state is not automatically a richest resident.

@@ -484,18 +484,10 @@ for (const file of htmlFiles) {
     }
   }
 
-  const pairs = pairPaths(relative, fileSet);
-  if (pairs && !noindex) {
-    const enCanon = canonicalFor(pairs.english, "", false, peopleBySlug.get(pairs.english.replace(/\.html$/i, "")));
-    const hiCanon = canonicalFor(pairs.hindi, "", false, peopleBySlug.get(pairs.hindi.replace(/^hi\//, "").replace(/\.html$/i, "")));
+  // RICHLIST is English-only. Remove legacy Hindi alternate URLs from every canonical page.
+  html = html.replace(/<link\b(?=[^>]*\bhreflang=.hi-IN)[^>]*>\s*/gi, "");
+  html = html.replace(/<link\b(?=[^>]*\bhreflang=.x-default)[^>]*>\s*/gi, "");
 
-
-
-
-    html = upsertLink(html, { rel: "alternate", hreflang: "en-IN" }, { href: enCanon });
-    html = upsertLink(html, { rel: "alternate", hreflang: "hi-IN" }, { href: hiCanon });
-    html = upsertLink(html, { rel: "alternate", hreflang: "x-default" }, { href: enCanon });
-  }
 
   fs.writeFileSync(file, html);
 
@@ -515,7 +507,7 @@ for (const file of htmlFiles) {
   }).filter(item => item.src);
 
   manifest[relative] = {
-    language: isHindi ? "hi" : "en",
+    language: "en",
     title: finalTitle,
     description: descriptionValue,
     canonical: canonical || null,

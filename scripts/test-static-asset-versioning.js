@@ -70,7 +70,7 @@ try {
 
   const rewritten = versionHtmlAssetUrls(
     '<script src="../assets/directory-tools.js"></script>',
-    "https://richlist.pages.dev/hi/profile.html",
+    "https://richlist.pages.dev/profile.html",
     pathname => pathname === "/assets/directory-tools.js" ? "0123456789abcdef" : null
   );
   assert.ok(rewritten.html.includes('/assets/directory-tools.js?v=0123456789abcdef'),

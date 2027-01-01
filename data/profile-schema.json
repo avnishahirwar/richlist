@@ -493,18 +493,6 @@
       ],
       "description": "Person profile or clearly labelled family-linked fortune profile."
     },
-    "name_hi": {
-      "type": "string"
-    },
-    "summary_hi": {
-      "type": "string"
-    },
-    "position_hi": {
-      "type": "string"
-    },
-    "industry_hi": {
-      "type": "string"
-    },
     "city": {
       "type": "string"
     },
