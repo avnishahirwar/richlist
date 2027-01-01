@@ -286,12 +286,12 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
-  ["india-top-100.html", 100, "Age"],
+  ["global-top-100.html", 50, "Age"],
+  ["india-top-100.html", 50, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"],
-  ["hi/global-top-100.html", 54, "आयु"],
-  ["hi/india-top-100.html", 100, "आयु"],
+  ["hi/global-top-100.html", 50, "आयु"],
+  ["hi/india-top-100.html", 50, "आयु"],
   ["hi/madhya-pradesh-top-100.html", 12, "आयु"],
   ["hi/bhopal-top-100.html", 6, "आयु"]
 ];
@@ -306,8 +306,8 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
   const statValues = [...html.matchAll(/<div class="ranking-stat"><strong>(.*?)<\/strong>/g)]
     .map(match => match[1]);
   assert.equal(statValues[0], String(expectedRows), path + " verified profile count must match listed profile rows.");
-  assert.equal(statValues[1], "100", path + " must preserve the intended Top 100 list capacity.");
-  assert.equal(statValues[2], expectedRows + "/100", path + " coverage badge must match actual list rows.");
+  assert.equal(statValues[1], "50", path + " must preserve the intended Top 50 list capacity.");
+  assert.equal(statValues[2], expectedRows + "/50", path + " coverage badge must match actual list rows and the 50-profile target.");
   const visibleCountText = path.startsWith("hi/") ? expectedRows + " प्रोफ़ाइलें" : expectedRows + " profiles";
   assert.ok(html.includes('id="ranking-result-count">' + visibleCountText),
     path + " visible result count must match the static profile rows.");
@@ -512,6 +512,7 @@ assert.ok(profileRankingScript.includes("renderProfileRankingSummary(profile);")
 
 
 const homepageDirectoryRenderer = fs.readFileSync(new URL("../app.js", import.meta.url), "utf8");
+assert.ok(homepageDirectoryRenderer.includes("visible = visible.slice(0, 50);"), "The Home directory must cap every geographic scope at 50 entries.");
 assert.ok(homepageDirectoryRenderer.includes("profile.rank_india_personal_2026") &&
   homepageDirectoryRenderer.includes("profile.rank_global_personal_2026"),
   "The homepage rank selector must use person-level ranks rather than source-list ranks.");
