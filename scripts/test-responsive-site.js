@@ -81,6 +81,19 @@ assert.doesNotMatch(shellJs, /min-width:\\s*1201px/,
   "Desktop resizing must not disable the persistent Menu interaction.");
 assert.match(shellCss, /nav:not\(\.open\)/,
   "The collapsed navigation must stay hidden until the user opens it.");
+
+assert.ok(shellCss.includes('header.site-header[data-site-shell="header"] > nav.open') && shellCss.includes('pointer-events: auto;'),
+  "The shared Menu must explicitly render its open state.");
+assert.ok(shellJs.includes('nav.setAttribute("aria-hidden", String(!open))'),
+  "The Menu must expose its expanded/collapsed state to assistive technology.");
+const mobileFooterStart = shellCss.indexOf("/* Mobile footer: stack the brand");
+const mobileFooterCss = mobileFooterStart >= 0 ? shellCss.slice(mobileFooterStart) : "";
+assert.match(mobileFooterCss, /@media \(max-width: 720px\)[\s\S]*?grid-template-columns: minmax\(0, 1fr\)/,
+  "The mobile footer must stack the brand and destination links.");
+assert.ok(mobileFooterCss.includes("grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));"),
+  "Mobile footer links must use a responsive grid instead of a narrow flex column.");
+assert.ok(mobileFooterCss.includes("min-height: 44px;") && mobileFooterCss.includes("overflow-wrap: normal;") && mobileFooterCss.includes("word-break: normal;"),
+  "Mobile footer labels must remain readable and retain touch-sized links.");
 assert.match(shellCss, /min-height:\s*44px/,
   "Collapsed navigation controls must have comfortable touch targets.");
 assert.match(shellCss, /safe-area-inset-(?:left|right)/,

@@ -109,6 +109,7 @@ assert.ok(english.header.includes('data-site-shell="header"'));
 assert.ok(english.header.includes("data-site-shell-managed"));
 assert.ok(english.header.includes('aria-controls="primary-nav"'));
 assert.ok(english.header.includes('id="primary-nav"'));
+assert.ok(english.header.includes('aria-hidden="true"'), "The collapsed Menu must start hidden from assistive technology.");
 assert.ok(english.header.includes('class="site-header-actions"'));
 assert.ok(!english.header.includes("data-site-language-select"));
 assert.ok(!english.header.includes("data-language-en") && !english.header.includes("data-language-hi") && !english.header.includes("हिन्दी"));

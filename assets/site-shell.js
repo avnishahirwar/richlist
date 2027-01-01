@@ -12,6 +12,7 @@
       menu.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       menu.textContent = open ? "×" : "☰";
       nav.classList.toggle("open", open);
+      nav.setAttribute("aria-hidden", String(!open));
       if (open && options.focusFirst) {
         nav.querySelector("a[href]")?.focus({ preventScroll: true });
       }
