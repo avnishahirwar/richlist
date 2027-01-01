@@ -113,7 +113,9 @@
     const fullLabel = rankScopeLabels[scope];
     const cell = document.createElement("td");
     cell.className = "market-rank-stack-cell";
-    cell.setAttribute("aria-label", fullLabel);
+    cell.setAttribute("aria-label", sourceRanking
+      ? (hindi ? "स्रोत रैंक" : "Source rank") + " · " + sourceRanking.publisher + " · " + sourceRanking.list_name
+      : fullLabel);
     const stack = document.createElement("div");
     stack.className = "market-rank-stack";
     const entry = document.createElement("span");
@@ -259,7 +261,7 @@
     scroll.append(table);
     const note = document.createElement("p");
     note.className = "market-table-note";
-    const selectedAdani = profiles.find(profile => profile.slug === "gautam-adani");
+    const selectedAdani = visible.find(profile => profile.slug === "gautam-adani");
     const adaniSourceRank = selectedAdani && selectedAdani.source_rankings && selectedAdani.source_rankings[selectedRankScope];
     const sourceRankNote = selectedAdani && adaniSourceRank
       ? selectedRankScope === "india"
