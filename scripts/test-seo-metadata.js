@@ -43,7 +43,6 @@ for(const file of files){
  const descriptionTag=html.match(/<meta\b[^>]*name=(["'])description\1[^>]*>/i);
  const description=descriptionTag?.[0].match(/\bcontent=(["'])([\s\S]*?)\1/i)?.[2];
  assert.ok(description&&description.trim().length>=50,relative+" needs a useful meta description.");
- assert.ok(description&&description.trim().length>=50,relative+" needs a useful meta description.");
  if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html))continue;
  const canonical=html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
  assert.ok(canonical&&canonical[1].startsWith(ORIGIN+"/"),relative+" needs a canonical RICHLIST URL.");
