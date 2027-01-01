@@ -47,11 +47,97 @@
       tab.classList.toggle("active", tab.dataset.panel === panelId);
     });
     if (panelId === "overview-panel") loadOverview();
+    if (panelId === "coverage-panel") loadRankingCoverage();
     if (panelId === "events-panel") loadEvents();
     if (panelId === "drafts-panel") loadDrafts();
     if (panelId === "assets-panel") loadAssets();
     if (panelId === "audit-panel") loadAudit();
     if (panelId === "metrics-panel") loadMetrics();
+  }
+
+  async function loadRankingCoverage() {
+    const summary = byId("coverage-summary");
+    const grid = byId("coverage-grid");
+    summary.textContent = "Loading ranking coverage…";
+    grid.replaceChildren();
+    try {
+      const result = await api("/api/admin/ranking-coverage?target=50");
+      summary.textContent = "Active release " + result.releaseId + " · " +
+        result.publishedPeopleReviewed + " published person profiles reviewed · target " + result.target + " per scope.";
+      const labels = {
+        bhopal: "Bhopal",
+        "madhya-pradesh": "Madhya Pradesh",
+        india: "India",
+        world: "World"
+      };
+      (result.scopes || []).forEach(scope => {
+        const card = document.createElement("article");
+        card.className = "admin-coverage-card";
+        const head = document.createElement("div");
+        head.className = "admin-coverage-card-heading";
+        const title = document.createElement("h3");
+        title.textContent = labels[scope.key] || scope.label;
+        const count = document.createElement("strong");
+        count.className = "admin-coverage-count";
+        count.textContent = scope.rankedCount + " / " + scope.target;
+        head.append(title, count);
+
+        const progress = document.createElement("progress");
+        progress.className = "admin-coverage-progress";
+        progress.max = scope.target;
+        progress.value = Math.min(scope.target, scope.rankedCount);
+        progress.setAttribute("aria-label", (labels[scope.key] || scope.label) + " ranking coverage");
+
+        const remaining = document.createElement("p");
+        remaining.className = "admin-coverage-remaining";
+        remaining.textContent = scope.remaining > 0
+          ? scope.remaining + " more ranked entries needed"
+          : "Target reached";
+        const family = document.createElement("p");
+        family.className = "admin-coverage-meta";
+        family.textContent = scope.familyLinkedEntries + " family/group-linked ranked entries · shown separately";
+
+        const candidateHeading = document.createElement("h4");
+        candidateHeading.textContent = "Unranked research leads (" + (scope.candidates || []).length + ")";
+        const candidateList = document.createElement("ul");
+        candidateList.className = "admin-candidate-list";
+        (scope.candidates || []).slice(0, 8).forEach(candidate => {
+          const item = document.createElement("li");
+          const name = document.createElement("strong");
+          name.textContent = candidate.name;
+          const detail = document.createElement("small");
+          const notes = [candidate.location, candidate.sourceCount + " HTTPS sources",
+            candidate.hasWealthEstimate ? "dated estimate recorded" : "personal wealth estimate not established",
+            candidate.familyLinked ? "family/group-linked" : ""].filter(Boolean);
+          detail.textContent = notes.join(" · ");
+          item.append(name, detail);
+          candidateList.append(item);
+        });
+        if (!(scope.candidates || []).length) {
+          const empty = document.createElement("li");
+          empty.className = "admin-muted";
+          empty.textContent = "No unranked research leads in the current published release.";
+          candidateList.append(empty);
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-outline";
+        button.textContent = "Open person records";
+        button.addEventListener("click", () => {
+          setSection("records-panel");
+          setRecordType("person");
+        });
+        card.append(head, progress, remaining, family, candidateHeading, candidateList, button);
+        grid.append(card);
+      });
+      const note = document.createElement("p");
+      note.className = "admin-coverage-policy";
+      note.textContent = result.policy || "Candidates do not count toward a ranking until evidence review, rank verification and a reviewed repository release are complete.";
+      grid.append(note);
+    } catch (error) {
+      summary.textContent = error.message;
+      setStatus(error.message, true);
+    }
   }
 
   function setRecordType(type) {
@@ -676,6 +762,7 @@
     button.addEventListener("click", () => setSection(button.dataset.openPanel));
   });
   byId("overview-refresh").addEventListener("click", loadOverview);
+  byId("coverage-refresh").addEventListener("click", loadRankingCoverage);
   byId("events-refresh").addEventListener("click", loadEvents);
   byId("event-form").addEventListener("submit", saveEvent);
   byId("event-new").addEventListener("click", resetEventForm);
