@@ -1,7 +1,6 @@
 const EN_LINKS = [
   ["/", "Home"],
   ["/today.html", "Today"],
-  ["/countries.html", "195 Countries"],
   ["/locations.html", "Indian States"],
   ["/madhya-pradesh-districts.html", "MP Districts"],
   ["/global-top-100.html", "World Top 100"],
@@ -17,7 +16,6 @@ const EN_LINKS = [
 const HI_LINKS = [
   ["/hi/", "होम"],
   ["/hi/today.html", "आज"],
-  ["/hi/countries.html", "195 देश"],
   ["/hi/locations.html", "भारतीय राज्य"],
   ["/hi/madhya-pradesh-districts.html", "मध्य प्रदेश जिले"],
   ["/hi/global-top-100.html", "दुनिया"],
@@ -76,7 +74,7 @@ const ENGLISH_ONLY_ROUTES = new Set([
 ]);
 
 const BILINGUAL_CORE_ROUTES = new Set([
-  "/", "/today.html", "/countries.html", "/locations.html",
+  "/", "/today.html", "/locations.html",
   "/madhya-pradesh-districts.html", "/global-top-100.html",
   "/india-top-100.html", "/madhya-pradesh-top-100.html",
   "/bhopal-top-100.html", "/compare.html", "/technical-analysis.html"

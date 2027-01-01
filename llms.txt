@@ -1,6 +1,6 @@
 # RICHLIST
 
-> RICHLIST is a public billionaire and wealth-intelligence directory. It helps readers explore published wealth rankings, billionaire profiles, countries, locations and company ownership using dated estimates and cited sources.
+> RICHLIST is a public billionaire and wealth-intelligence directory. It helps readers explore published wealth rankings, billionaire profiles, regional locations and company ownership using dated estimates and cited sources.
 
 Use methodology and individual profile source notes when interpreting wealth estimates. Estimates are time-sensitive approximations, not audited net worth figures. The site publishes English and Hindi directory views. Only publicly published pages are intended for search and AI discovery.
 
@@ -13,7 +13,6 @@ Use methodology and individual profile source notes when interpreting wealth est
 
 ## Directory and editorial
 
-- [Countries](https://richlist.pages.dev/countries.html)
 - [Locations](https://richlist.pages.dev/locations.html)
 - [Today Dashboard](https://richlist.pages.dev/today.html)
 - [Methodology](https://richlist.pages.dev/methodology.html)

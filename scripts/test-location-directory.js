@@ -4,7 +4,6 @@ const en=readFileSync("locations.html","utf8"),hi=readFileSync("hi/locations.htm
 const de=readFileSync("madhya-pradesh-districts.html","utf8"),dh=readFileSync("hi/madhya-pradesh-districts.html","utf8");
 const data=JSON.parse(readFileSync("data/regional-richest.json","utf8"));
 const sitemap=readFileSync("sitemap.xml","utf8"),home=readFileSync("index.html","utf8"),hiHome=readFileSync("hi/index.html","utf8");
-const countries=readFileSync("countries.html","utf8"),hiCountries=readFileSync("hi/countries.html","utf8");
 const script=readFileSync("assets/locations.js","utf8"),css=readFileSync("assets/locations.css","utf8");
 assert.equal(data.states.length,28,"Exactly 28 states are included; union territories are excluded");
 assert.equal(data.districts.length,55,"All 55 Madhya Pradesh districts are included");
@@ -65,7 +64,8 @@ assert.match(home,/href="\.\/locations\.html">Richest by Indian State/);
 assert.match(home,/href="\.\/madhya-pradesh-districts\.html"/);
 assert.match(hiHome,/href="\.\/locations\.html">भारतीय राज्य/);
 assert.match(hiHome,/href="\.\/madhya-pradesh-districts\.html"/);
-assert.match(countries,/href="\.\/locations\.html">Richest by Indian State/);
-assert.match(hiCountries,/href="\.\/locations\.html">भारतीय राज्य/);
+for (const [label, html] of [["English home",home],["Hindi home",hiHome],["English state directory",en],["Hindi state directory",hi],["English district directory",de],["Hindi district directory",dh]]) {
+ assert.doesNotMatch(html, /href=["'][^"']*countries\.html["']/, label + " must not link to the removed 195-country webpage.");
+}
 assert.match(script,/location-search/);assert.match(css,/regional-person-name/);
 console.log("RICHLIST one-person-per-region: 28 Indian states; 55 MP districts; one or zero people per card, status/evidence labels, no individual profile links, bilingual routes and sitemap pass.");
