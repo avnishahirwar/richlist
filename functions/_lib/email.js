@@ -7,8 +7,8 @@ export function isSmtpConfigured(env) {
   const password = String(env?.SMTP_PASSWORD || "");
   const from = String(env?.SMTP_FROM || username).trim();
   const port = Number(env?.SMTP_PORT || 465);
-  const allowedZohoHost = /^smtp(?:pro)?\.zoho\.(?:com|in|eu|jp|sa|com\.au|com\.cn)$/i.test(host);
-  return allowedZohoHost &&
+  const allowedSmtpHost = /^(?:smtp\.gmail\.com|smtp(?:pro)?\.zoho\.(?:com|in|eu|jp|sa|com\.au|com\.cn))$/i.test(host);
+  return allowedSmtpHost &&
     EMAIL_RE.test(username) &&
     EMAIL_RE.test(from) &&
     Boolean(password) &&
@@ -106,7 +106,7 @@ export async function sendSmtpEmail(env, { to, subject, text }) {
     throw new Error("Email message is invalid.");
   }
 
-  // Zoho's implicit-TLS submission endpoint uses port 465. Credentials never enter a URL or log.
+  // Approved Gmail and Zoho submission endpoints use implicit TLS on port 465. Credentials never enter a URL or log.
   const { connect } = await import("cloudflare:sockets");
   const socket = connect({ hostname: host, port }, { secureTransport: "on" });
   let reader;

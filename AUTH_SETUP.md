@@ -13,24 +13,23 @@ It is deliberately **not active in production yet**. The first-party email flow 
 - Email/password sign-in verifies the PBKDF2-HMAC-SHA-256 credential. Forgot Password uses a random single-use recovery token that expires after 30 minutes; a successful reset revokes existing sessions.
 - OTP and recovery credentials are not logged or stored in plaintext. OTPs are stored as HMACs derived with a server-side secret; password-reset tokens are stored as SHA-256 hashes.
 
-### Private Zoho SMTP configuration
+### Private Gmail SMTP configuration (selected mailbox)
 
-The sender settings below belong only to the RICHLIST Cloudflare Pages project. Do not change the shared Supabase SMTP settings and do not put the mailbox password/App Password in chat, GitHub or Notion.
+RICHLIST can send OTP and password-reset emails using the Gmail mailbox you selected: **avnishahirwar415@gmail.com**. This uses Google's SMTP submission service; it does not make the Gmail address a RICHLIST account automatically, and it does not enable Google one-click sign-in.
 
-1. In Zoho Mail, open **Settings → Mail Accounts → Server Configurations Details** (the exact menu label can vary). Use the SMTP hostname shown for this mailbox and its data centre. Do not guess the data centre from the email suffix.
-2. For implicit TLS, use port **465**. This implementation intentionally uses port 465 with TLS from connection start. The authenticated username and From address must be the same Zoho mailbox or an allowed alias.
-3. In Cloudflare Dashboard → Workers & Pages → **richlist** → Settings → Variables and Secrets → Production, add:
-   - `SMTP_HOST` — exact Zoho SMTP host shown inside this mailbox's account.
-   - `SMTP_PORT` — `465`.
-   - `SMTP_USERNAME` — `avnishahirwar@zohomail.in`.
-   - `SMTP_FROM` — `avnishahirwar@zohomail.in`.
-   - `SMTP_PASSWORD` — choose **Secret** / encrypted secret, and enter the Zoho App Password (or the mailbox password if Zoho explicitly permits it). Never add this value as plain text.
-4. Keep all three launch switches OFF until the mail connection and legal launch gates are ready. After testing, the switches are:
-   - `EMAIL_OTP_ENABLED=true` — email verification codes.
-   - `LOCAL_EMAIL_AUTH_ENABLED=true` — password account creation/sign-in and password recovery.
-   - `PASSWORD_RESET_ENABLED=true` — Forgot Password email and recovery form.
+1. Sign in to the selected Google Account and turn on **2-Step Verification**.
+2. Open Google's [App Passwords page](https://myaccount.google.com/apppasswords). Create a new app password named **RICHLIST Cloudflare**. Google only offers app passwords when account and security-policy requirements are met; some account types or Advanced Protection settings may not show this option. Do not use your normal Google password.
+3. In Cloudflare Dashboard → Workers & Pages → **richlist** → Settings → Variables and Secrets → **Production**, add:
+   - **SMTP_HOST** — **smtp.gmail.com**
+   - **SMTP_PORT** — **465**
+   - **SMTP_USERNAME** — **avnishahirwar415@gmail.com**
+   - **SMTP_FROM** — **avnishahirwar415@gmail.com**
+   - **SMTP_PASSWORD** — choose **Secret** / encrypted secret and enter the new Google App Password. Never add this value as a plain-text variable.
+4. Save the settings. Keep all authentication launch switches OFF until a real email-delivery and end-to-end test succeeds and the legal launch review is complete.
 
-Zoho may require an Application-specific Password when 2-factor authentication is enabled. The exact host, authentication username, sender and security mode are account/data-centre specific. See [Zoho's official SMTP configuration instructions](https://www.zoho.com/mail/help/zoho-smtp.html).
+Google documents **smtp.gmail.com** with port **465** for implicit SSL/TLS. This RICHLIST sender uses implicit TLS from connection start, and therefore intentionally accepts port 465 only. The authenticated username and From address are set to the same Gmail mailbox. Google's App Passwords are a compatibility credential for apps that cannot use Sign in with Google; protect it as a secret and revoke it when no longer needed. See [Google's SMTP settings](https://developers.google.com/workspace/gmail/imap/imap-smtp) and [Google's App Password instructions](https://support.google.com/mail/answer/185833).
+
+The previous setup attempt used a Zoho App Password that must be treated as exposed. Revoke that old Zoho credential in Zoho Mail; do not reuse it. The code still accepts supported Zoho SMTP hosts for future use, but the selected setup in this guide is Gmail.
 
 ### First-party email tests before enabling
 
