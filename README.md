@@ -6,7 +6,7 @@ Global wealth intelligence platform covering public profiles, wealth origins, co
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
 - Production host: Cloudflare Pages at https://richlist.pages.dev.
 - Server-side API and membership/follow database: Cloudflare Pages Functions and a separate Cloudflare D1 database, binding `RICHDB`.
-- Premium: one plan only, ₹999 INR/month through Razorpay Subscriptions. Checkout remains disabled. No payment is currently collected; do not activate payment or incur new service costs without explicit approval and complete legal/business disclosures.
+- Premium: one plan only, ₹28 INR/month through Razorpay Subscriptions. Checkout remains disabled. No payment is currently collected; do not activate payment or incur new service costs without explicit approval and complete legal/business disclosures.
 
 ## Authentication
 RICHLIST includes a first-party email/password implementation in its own D1 database. It uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a random per-user salt; passwords are not stored in plaintext. Session tokens are hashed in storage and delivered in HttpOnly/Secure/SameSite cookies. Authentication attempts are rate-limited using one-way hashed keys.
@@ -23,10 +23,10 @@ Google sign-in uses the first-party Google Identity Services flow and still requ
 Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers covering 17 of 167 published profiles and 18 company records. The production D1 database has the required membership, session, follow, password and watchlist tables. Live checks on 30 December 2026 found zero registered users, subscriptions, watchlists and watchlist items. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
 
 ## One paid membership
-- Single plan only: ₹999 INR/month.
+- Single plan only: ₹28 INR/month.
 - Razorpay recurring subscription, cancellation requested at the end of the paid cycle.
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
-- Checkout remains OFF. The displayed ₹999/month is a planned customer price only; no subscription is currently available. Legal/business disclosures and payment configuration have not been completed.
+- Checkout remains OFF. The displayed ₹28/month is a planned customer price only; no subscription is currently available. Account records are created only after a signed Razorpay webhook confirms a captured ₹28 subscription charge. Legal/business disclosures and payment configuration have not been completed.
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
