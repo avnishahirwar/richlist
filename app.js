@@ -360,97 +360,83 @@
     render();
   });
 
-  function mergeProfileAssetsAndSocialFromLocal(apiRecords, localRecords) {
-    if (!Array.isArray(apiRecords) || !Array.isArray(localRecords)) return apiRecords;
-    const localBySlug = new Map(localRecords
-      .filter(record => record && record.status === "published" && record.slug)
-      .map(record => [record.slug, record]));
-    return apiRecords.map(apiRecord => {
-      const local = apiRecord && localBySlug.get(apiRecord.slug);
-      if (!local || apiRecord.__richlist_live_override === true) return apiRecord;
-      const next = { ...apiRecord };
-      if (local.image?.url && local.image.license && local.image.license_url && local.image.source_url) {
-        next.image = local.image;
-      }
-      const localSocial = Array.isArray(local.social_profiles) ? local.social_profiles : [];
-      if (localSocial.length) {
-        const platforms = new Set(localSocial.map(item => item && item.platform).filter(Boolean));
-        const existing = Array.isArray(apiRecord.public_reference_sources) ? apiRecord.public_reference_sources : [];
-        const reviewed = Array.isArray(local.public_reference_sources) ? local.public_reference_sources : [];
-        next.social_profiles = localSocial;
-        next.public_reference_sources = [
-          ...existing.filter(reference => !platforms.has(reference && reference.platform)),
-          ...reviewed.filter(reference => platforms.has(reference && reference.platform))
-        ];
-      }
-      return next;
-    });
+  function installProfiles(data) {
+    profiles = Array.isArray(data) ? data.filter(profile =>
+      profile && profile.status === "published" && profile.name
+    ) : [];
+    fill(country,unique("country"),hindi ? "सभी देश" : "All countries");
+    fill(industry,unique("industry"),hindi ? "सभी उद्योग" : "All industries");
+    const genderOptions = unique("gender");
+    genderOptions.push("Not publicly disclosed");
+    fill(gender,[...new Set(genderOptions)],hindi ? "सभी जेंडर" : "All genders");
+    render();
   }
 
-  async function loadPublishedProfiles() {
-    const [apiResult, localResult] = await Promise.allSettled([
-      fetch("/api/intelligence/people?limit=500", { cache: "no-store" }).then(async response => {
-        if (!response.ok) throw new Error("First-party profile API unavailable");
-        const payload = await response.json();
-        if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-        return { records: payload.data, deletedRecordKeys: payload.deleted_record_keys || [] };
-      }),
-      fetch("/data/billionaires.json", { cache: "no-store" }).then(async response => {
-        if (!response.ok) throw new Error("Static profile dataset unavailable");
-        const records = await response.json();
-        if (!Array.isArray(records)) throw new Error("Invalid static profile dataset");
-        return records;
-      })
-    ]);
+  async function loadStaticPublishedProfiles() {
+    const response = await fetch("/data/billionaires.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("Static profile dataset unavailable");
+    const records = await response.json();
+    if (!Array.isArray(records)) throw new Error("Invalid static profile dataset");
+    return records;
+  }
 
-    const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
-    if (apiResult.status === "fulfilled") {
-      const apiRecords = apiResult.value.records;
-      const deletedSlugs = new Set(apiResult.value.deletedRecordKeys);
-      if (!localRecords) return apiRecords;
-      const safeLocalRecords = localRecords.filter(profile => profile && !deletedSlugs.has(profile.slug));
-      try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=672da2423318b9b5");
-        const ranked = mergeProfileRankingFieldsFromLocal(apiRecords, safeLocalRecords);
-        return mergeProfileAssetsAndSocialFromLocal(ranked, safeLocalRecords);
-      } catch {
-        // Keep the directory resilient while respecting live soft-deletions.
-        const merged = [...apiRecords];
-        const knownSlugs = new Set(merged.map(profile => profile && profile.slug).filter(Boolean));
-        for (const profile of safeLocalRecords) {
-          if (profile && profile.status === "published" && profile.slug && !knownSlugs.has(profile.slug)) {
-            merged.push(profile);
-            knownSlugs.add(profile.slug);
-          }
-        }
-        return mergeProfileAssetsAndSocialFromLocal(merged, safeLocalRecords);
-      }
+  async function fetchLiveDirectory() {
+    const response = await fetch("/api/intelligence/people?limit=500", { cache: "no-store" });
+    if (!response.ok) throw new Error("First-party profile API unavailable");
+    const payload = await response.json();
+    if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
+    return {
+      records: payload.data,
+      deletedRecordKeys: Array.isArray(payload.deleted_record_keys) ? payload.deleted_record_keys : []
+    };
+  }
+
+  async function refreshLivePublishedProfiles() {
+    try {
+      const liveDirectory = await fetchLiveDirectory();
+      const { applyLiveProfileOverlays } = await import("/assets/profile-live-overlays.js?v=live-overlay-20270101");
+      const nextProfiles = applyLiveProfileOverlays(
+        profiles,
+        liveDirectory.records,
+        liveDirectory.deletedRecordKeys
+      );
+
+      // The immutable static directory remains the source of truth unless the
+      // API contains a real Admin edit, a new live record, or a soft-deletion.
+      // In the usual case, do not replace the table a second time.
+      if (nextProfiles !== profiles) installProfiles(nextProfiles);
+    } catch (error) {
+      // The public directory is already visible from static data. A failed
+      // background refresh must never blank it or replace it with a loader.
+      console.warn("RICHLIST live directory refresh skipped:", error);
     }
-    if (localRecords) return localRecords;
-    throw new Error("Directory data unavailable");
   }
 
-  loadPublishedProfiles()
-    .then(data=>{
-      profiles = Array.isArray(data) ? data.filter(profile=>
-        profile && profile.status === "published" && profile.name
-      ) : [];
-      fill(country,unique("country"),hindi ? "सभी देश" : "All countries");
-      fill(industry,unique("industry"),hindi ? "सभी उद्योग" : "All industries");
-      const genderOptions = unique("gender");
-      genderOptions.push("Not publicly disclosed");
-      fill(gender,[...new Set(genderOptions)],hindi ? "सभी जेंडर" : "All genders");
-      render();
+  loadStaticPublishedProfiles()
+    .then(data => {
+      installProfiles(data);
+      // Start the optional live Admin overlay only after the directory is visible.
+      void refreshLivePublishedProfiles();
     })
-    .catch(()=>{
-      count.textContent = hindi ? "निर्देशिका उपलब्ध नहीं है" : "Directory unavailable";
-      grid.replaceChildren();
-      grid.setAttribute("aria-busy", "false");
-      const error = document.createElement("div");
-      error.className = "empty-state market-empty";
-      error.textContent = hindi
-        ? "निर्देशिका लोड नहीं हो सकी। कृपया पेज रीफ़्रेश करके दोबारा प्रयास करें।"
-        : "The directory could not be loaded. Please refresh and try again.";
-      grid.append(error);
+    .catch(async staticError => {
+      // Keep the old API-only fallback when the static asset cannot be reached.
+      try {
+        const liveDirectory = await fetchLiveDirectory();
+        const deletedSlugs = new Set(liveDirectory.deletedRecordKeys);
+        installProfiles(liveDirectory.records.filter(profile =>
+          profile && profile.status === "published" && profile.name && !deletedSlugs.has(profile.slug)
+        ));
+      } catch (apiError) {
+        count.textContent = hindi ? "निर्देशिका उपलब्ध नहीं है" : "Directory unavailable";
+        grid.replaceChildren();
+        grid.setAttribute("aria-busy", "false");
+        const error = document.createElement("div");
+        error.className = "empty-state market-empty";
+        error.textContent = hindi
+          ? "निर्देशिका लोड नहीं हो सकी। कृपया पेज रीफ़्रेश करके दोबारा प्रयास करें।"
+          : "The directory could not be loaded. Please refresh and try again.";
+        grid.append(error);
+        console.error("RICHLIST directory could not load:", staticError, apiError);
+      }
     });
 })();
