@@ -91,9 +91,13 @@ for (const [file, lang] of [["today.html", "en-IN"], ["hi/today.html", "hi-IN"]]
   assert.ok(html.includes("assets/today.js"));
   for (const id of [
     "world-gains","world-losses","india-gains","india-losses",
-    "madhya-pradesh-gains","madhya-pradesh-losses","bhopal-gains","bhopal-losses",
-    "leader-world","leader-india","leader-madhya-pradesh","leader-bhopal"
+    "madhya-pradesh-gains","madhya-pradesh-losses","bhopal-gains","bhopal-losses"
   ]) assert.ok(html.includes('id="' + id + '"'), file + " must include " + id + ".");
+  assert.ok(!html.includes('today-leaders-section'), file + " must not render the Rich Person per-region section.");
+  assert.ok(!html.includes('today-leader-card'), file + " must not render regional leader cards.");
+  assert.ok(html.includes('class="menu-toggle"'), file + " must keep the visible Menu control.");
+  assert.ok(html.includes('aria-controls="today-nav"'), file + " Menu must control the primary navigation.");
+  assert.ok(html.includes('<nav id="today-nav"'), file + " must keep the primary navigation.");
 }
 assert.ok(read("index.html").includes("./today.html"));
 assert.ok(read("hi/index.html").includes("./today.html"));
@@ -144,4 +148,4 @@ assert.ok(moverSnapshot.regions.world.metric_label.includes("Daily net-worth cha
 assert.ok(moverSnapshot.regions.india.losers.every(item => item.source_links.length >= 2));
 assert.ok(moverSnapshot.regions.world.losers.every(item => item.display_value.startsWith("-$")));
 
-console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, regional leaders, English/Hindi routes and safeguards passed.");
+console.log("Today dashboard: sourced World daily movers, listed-shareholding estimates, English/Hindi routes and persistent navigation safeguards passed.");
