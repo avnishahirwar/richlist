@@ -247,7 +247,7 @@ for (const directory of [...directories, ...hindiDirectories]) {
   assert.deepEqual(itemList.itemListElement.map(item => item.position), actual.map((_, index) => index + 1),
     "Structured ItemList positions must follow visible row order in " + directory.file);
 
-  const coverageMatch = html.match(/(\d+)\s*\/\s*100/);
+  const coverageMatch = html.match(/(\d+)\s*\/\s*50/);
   assert.ok(coverageMatch, "Directory does not visibly disclose source-reviewed coverage: " + directory.file);
   assert.equal(Number(coverageMatch[1]), actual.length, "Visible coverage counter is stale in " + directory.file);
   coverage[directory.label] = actual.length + "/100";
