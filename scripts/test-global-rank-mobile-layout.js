@@ -17,9 +17,17 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   assert.ok(html.includes('class="ranking-table ranking-table-global"'),path+" must use the global table style.");
   assert.ok(html.includes('class="rank-stack-mobile-heading"'),path+" must include the mobile Rank heading.");
   const rows=[...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/g)].map(match=>match[0]);
-  assert.equal(rows.length,50,path+" must retain exactly 50 public World ranking rows.");
+  assert.equal(rows.length,37,path+" must retain the 37 eligible, individually ranked World profiles.");
+  const people=JSON.parse(fs.readFileSync("data/billionaires.json","utf8"));
+  const bySlug=new Map(people.map(profile=>[profile.slug,profile]));
   for(let i=0;i<rows.length;i++){
     const row=rows[i];
+    const slug=row.match(/class="person-link" href="[^"]*?([^/.?#]+)(?:\\.html)?"/)?.[1];
+    const person=bySlug.get(slug);
+    assert.ok(person && Number.isInteger(person.rank_global_personal_2026) && person.rank_global_personal_2026>0 &&
+      person.compare_eligible!==false && !/family|group|joint|combined/i.test(String(person.wealth_scope||"")) &&
+      String(person.estimated_net_worth||"").trim() && String(person.as_of_date||"").trim(),
+      path+" must display only a dated individual World personal-wealth record: "+slug);
     const desktop=[...row.matchAll(/<td class="rank-cell[^"]*" data-rank-key="([^"]+)"/g)].map(m=>m[1]);
     assert.deepEqual(desktop,keys,path+" row "+(i+1)+" must preserve the four desktop geographic rank cells.");
     const mobileCell=row.match(/<td class="rank-cell rank-stack rank-stack-mobile"[\s\S]*?<\/td>/);
@@ -31,7 +39,7 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   }
 }
 
-console.log("RICHLIST Global Top 100 mobile rank checks passed: EN + HI, 50 rows each, four geographic ranks per mobile card.");
+console.log("RICHLIST Global Top 100 mobile rank checks passed: EN + HI, 37 rows each, four geographic ranks per mobile card.");
 
 const generator = fs.readFileSync("scripts/sync-published-global-profiles.js", "utf8");
 assert.ok(generator.includes("const topFiftyRows = deduped.slice(0, 50);"),
