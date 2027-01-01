@@ -49,11 +49,10 @@ for (const route of [
   "/elon-musk.html", "/hi/elon-musk.html"
 ]) assertRouteExists(route);
 
-for (const page of [englishHomeHtml, hindiHomeHtml]) {
-  for (const route of ["global-top-100.html", "india-top-100.html", "madhya-pradesh-top-100.html", "bhopal-top-100.html"]) {
-    assert.ok(page.includes('href="./' + route + '"'), "Homepage shortcuts must continue to expose " + route + ".");
-  }
-}
+assert.ok(!englishHomeHtml.includes('class="ranking-shortcuts"'), "English homepage shortcut tiles must be removed.");
+assert.ok(!hindiHomeHtml.includes('class="ranking-shortcuts"'), "Hindi homepage shortcut tiles must be removed.");
+assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
+assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
 
 const english = buildSiteShell("/");
 const hindi = buildSiteShell("/hi/global-top-100.html");
