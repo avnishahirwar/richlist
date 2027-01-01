@@ -474,6 +474,72 @@
     container.append(section);
   }
 
+  function premiumMembershipUrl() {
+    const next = window.location.pathname + window.location.search;
+    return rootPrefix + "membership.html?next=" + encodeURIComponent(next);
+  }
+
+  function goToPremium() {
+    window.location.href = premiumMembershipUrl();
+  }
+
+  function addProfilePdfButton() {
+    const actions = document.querySelector(".profile-hero .profile-action-row");
+    if (!actions || byId("profile-pdf-button")) return;
+
+    const button = make("button", "button button-outline",
+      locale === "hi" ? "PDF डाउनलोड करें" : "Download PDF");
+    button.id = "profile-pdf-button";
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      const reportWindow = window.open("about:blank", "_blank");
+      if (!reportWindow) {
+        status.textContent = locale === "hi"
+          ? "PDF खोलने के लिए pop-ups की अनुमति दें।"
+          : "Allow pop-ups to prepare your PDF.";
+        return;
+      }
+
+      reportWindow.document.open();
+      reportWindow.document.write("<!doctype html><title>RICHLIST PDF</title><p>Preparing your profile PDF…</p>");
+      reportWindow.document.close();
+
+      try {
+        const response = await fetch(
+          rootPrefix + "api/premium/profile-pdf?slug=" + encodeURIComponent(slug),
+          { credentials: "same-origin", cache: "no-store", headers: { accept: "text/html" } }
+        );
+        if (!response.ok) {
+          const result = await response.json().catch(() => ({}));
+          reportWindow.close();
+          status.textContent = result.error || (locale === "hi"
+            ? "PDF डाउनलोड करने के लिए Premium सदस्यता आवश्यक है।"
+            : "An active Premium subscription is required for PDF downloads.");
+          goToPremium();
+          return;
+        }
+
+        const html = await response.text();
+        reportWindow.document.open();
+        reportWindow.document.write(html);
+        reportWindow.document.close();
+        reportWindow.focus();
+        window.setTimeout(() => {
+          try { reportWindow.print(); } catch { /* The user can print from the opened report. */ }
+        }, 600);
+      } catch {
+        reportWindow.close();
+        status.textContent = locale === "hi"
+          ? "PDF तैयार नहीं हो सका। दोबारा कोशिश करें।"
+          : "The PDF could not be prepared. Please try again.";
+      }
+    });
+
+    const shareButton = byId("share-button");
+    if (shareButton) actions.insertBefore(button, shareButton);
+    else actions.append(button);
+  }
+
   async function loadFollowState() {
     const followButton = byId("follow-button");
     if (!followButton) return;
@@ -490,12 +556,9 @@
         countNode.textContent = Number(countData.followerCount || 0).toLocaleString() + " followers";
       }
 
-      if (mineResponse.status === 401) {
-        followButton.textContent = "Sign in to follow";
-        followButton.addEventListener("click", () => {
-          const next = window.location.pathname + window.location.search;
-          window.location.href = "./account.html?next=" + encodeURIComponent(next);
-        });
+      if ([401, 402, 503].includes(mineResponse.status)) {
+        followButton.textContent = locale === "hi" ? "सब्सक्राइब करके Follow करें" : "Subscribe to Follow";
+        followButton.addEventListener("click", goToPremium);
         return;
       }
 
@@ -911,11 +974,7 @@
             : "A reliable public estimate of this person's individual net worth is not available; a personal wealth comparison or report card is therefore unavailable.")
           : tr("notComparable")));
     }
-    const techLink = make("a","button button-outline",tr("technical"));
-    techLink.href = "./technical-analysis.html?profile=" + encodeURIComponent(profile.slug);
-    actions.append(techLink);
     section.append(actions);
-    section.append(make("p","profile-meta",tr("technicalCopy")));
     const overview = document.querySelector(".profile-overview");
     if (overview) overview.insertAdjacentElement("afterend",section);
   }
@@ -1665,7 +1724,6 @@
     renderEducation(profile);
     renderHistoricalTimeline(profile);
     await renderMediaMentions(profile);
-    renderInvestigationReportAccess(profile);
     await Promise.all([
       renderVehicleCollection(profile),
       renderPersonalAssets(profile)
@@ -1803,6 +1861,7 @@
     addSocialProfiles(document.querySelector(".profile-photo-frame"), profile);
     renderPublicReferenceSources(profile);
     setupShare(displayName);
+    addProfilePdfButton();
     loadFollowState();
     import("/assets/person-updates.js?v=f63fde08cb2cfd12")
       .then(({ mountPersonUpdates }) => mountPersonUpdates({
