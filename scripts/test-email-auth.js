@@ -13,7 +13,18 @@ const base = {
   SMTP_PASSWORD: "test-only-placeholder-secret"
 };
 
+const gmail = {
+  SMTP_HOST: "smtp.gmail.com",
+  SMTP_PORT: "465",
+  SMTP_USERNAME: "avnishahirwar415@gmail.com",
+  SMTP_FROM: "avnishahirwar415@gmail.com",
+  SMTP_PASSWORD: "test-only-gmail-app-password"
+};
+
 assert.equal(isSmtpConfigured(base), true);
+assert.equal(isSmtpConfigured(gmail), true);
+assert.equal(isSmtpConfigured({ ...gmail, SMTP_PORT: "587" }), false);
+assert.equal(isSmtpConfigured({ ...gmail, SMTP_HOST: "smtp.googlemail.com" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_PASSWORD: "" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_PORT: "587" }), false);
 assert.equal(isSmtpConfigured({ ...base, SMTP_HOST: "smtp.zoho.in:465" }), false);
