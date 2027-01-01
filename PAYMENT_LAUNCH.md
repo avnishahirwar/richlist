@@ -22,9 +22,10 @@ In Razorpay Dashboard, switch to Test Mode, open Subscriptions / Plans, and crea
 | Billing period | Monthly |
 | Interval | 1 |
 | Upfront amount / add-on | None |
+| Separate plan tax | None; if tax-inclusive, ₹28 must remain the final total |
 | Future start date / trial | None |
 
-Copy the resulting Test Mode Plan ID. RICHLIST checks the provider's actual plan before starting checkout and rejects any plan that is not monthly, INR and exactly 2,800 paise.
+Copy the resulting Test Mode Plan ID. RICHLIST checks the provider's actual plan before starting checkout and rejects any plan that is not monthly, INR and exactly 2,800 paise. It also rejects separately added plan taxes or fees; a tax-inclusive plan is accepted only when the final amount is still ₹28.
 
 The current server creates subscriptions with `total_count: 360`. That is a finite 360-billing-cycle term; do not describe it as literally unlimited. Confirm the duration is acceptable in the merchant Dashboard before public launch.
 
