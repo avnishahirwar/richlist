@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { buildSiteHeader } from "../functions/_lib/site-shell.js";
 const root=new URL("../",import.meta.url);
 const read=path=>fs.readFileSync(new URL(path,root),"utf8");
 const data=JSON.parse(read("data/countries-195.json"));
@@ -38,22 +39,15 @@ assert.equal(data.countries.find(c=>c.name==="Malawi").record.people[0].reported
 assert.equal(data.countries.find(c=>c.name==="Slovenia").record.gender_as_reported,"joint");
 assert.equal(data.countries.find(c=>c.name==="Sri Lanka").record.people[0].net_worth_display,"Approx. $1.6B");
 assert.ok(data.coverage_note.toLowerCase().includes("not a claim that no wealthy individual lives there"));
-for(const path of ["countries.html","hi/countries.html"]){
- const html=read(path);
- assert.ok(html.includes("assets/countries.js"));
- assert.ok(html.includes("id=\"country-grid\""));
- assert.ok(html.includes("id=\"country-age\""));
- assert.ok(html.includes("id=\"country-source-type\""));
- assert.ok(html.includes("id=\"country-gender\""));
- assert.equal(html.split('class="country-card ').length-1,198,path+" must server-render all 195 countries and three separate areas.");
- assert.ok(html.includes('data-coverage="listed"'));
- assert.ok(html.includes('data-coverage="unverified"'));
- assert.equal(html.split('class="country-card has-country-record is-national-record"').length-1,14,path+" must server-render 14 national rich-list cards.");
- assert.ok(html.includes('numberOfItems\":195'));
+for (const path of ["countries.html", "hi/countries.html"]) {
+ assert.equal(fs.existsSync(new URL(path, root)), false, path + " must no longer be published as a webpage.");
 }
-assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/countries"));
-assert.ok(read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries"));
-console.log("195-country wealth directory data, source coverage, age filters, territory separation, and bilingual page checks passed.");
+assert.ok(!read("sitemap.xml").includes("https://richlist.pages.dev/countries"), "Removed English country directory must be absent from sitemap.");
+assert.ok(!read("sitemap.xml").includes("https://richlist.pages.dev/hi/countries"), "Removed Hindi country directory must be absent from sitemap.");
+assert.ok(!buildSiteHeader("/").includes("/countries.html"), "The English shared Menu must not link to the removed country directory.");
+assert.ok(!buildSiteHeader("/hi/").includes("/hi/countries.html"), "The Hindi shared Menu must not link to the removed country directory.");
+
+console.log("195-country source data integrity passed; public directory routes and Menu links remain removed.");
 
 assert.equal(data.countries.find(c=>c.name==="Namibia").record.people[0].age_as_of_source_date,89);
 assert.equal(data.countries.find(c=>c.name==="Kenya").record.people[0].net_worth_usd_billion,0.42);
