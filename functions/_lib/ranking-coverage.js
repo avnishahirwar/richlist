@@ -14,8 +14,13 @@ function positiveRank(value) {
 }
 
 function isFamilyLinked(person) {
+  // An explicit editorial eligibility decision takes precedence over descriptive
+  // references to a family-owned company. An individually attributed stake in
+  // such a company is not automatically a joint/family fortune.
+  if (person.compare_eligible === true) return false;
+  if (person.compare_eligible === false) return true;
   const scope = String(person.wealth_scope || "").toLowerCase();
-  return /family|group|joint|combined/.test(scope) || person.compare_eligible === false;
+  return /family|group|joint|combined/.test(scope);
 }
 
 function sourceCount(person) {
