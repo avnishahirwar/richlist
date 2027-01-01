@@ -44,6 +44,12 @@ assert.ok(!createSubscription.includes("getSessionUser"));
 assert.ok(createSubscription.includes("APPROVED_AMOUNT_PAISE = 2800"));
 assert.ok(createSubscription.includes('plan.period !== "monthly"'));
 assert.ok(createSubscription.includes('currency !== "INR"'));
+assert.ok(createSubscription.includes("tax_inclusive"));
+assert.ok(createSubscription.includes("tax_rate"));
+assert.ok(createSubscription.includes("tax_id"));
+assert.ok(createSubscription.includes("tax_group_id"));
+assert.ok(createSubscription.includes("hasSeparateTax"),
+  "Separate taxes must not make the final monthly debit exceed ₹28.");
 assert.ok(createSubscription.includes("pending_subscriptions"));
 assert.ok(createSubscription.includes("fullName"));
 assert.ok(createSubscription.includes("email"));
