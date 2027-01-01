@@ -49,5 +49,30 @@ assert.ok(validateForPublic("company","example-company",{
   name:"Example Company",
   sources:[{url:"http://example.com/company"}]
 }).some(item => item.includes("HTTPS")));
+const rankedPerson = {
+  ...validPerson,
+  estimated_net_worth: "₹500 crore",
+  currency: "INR",
+  as_of_date: "2026-09-24",
+  wealth_scope: "individual",
+  regional_rankings: { bhopal_2026: 1 },
+  compare_eligible: true
+};
+assert.deepEqual(validateForPublic("person","example-person",rankedPerson),[]);
+assert.ok(validateForPublic("person","example-person",{
+  ...rankedPerson,
+  wealth_scope:"family-shared wealth"
+}).some(item=>item.includes("family/group-linked")));
+assert.ok(validateForPublic("person","example-person",{
+  ...rankedPerson,
+  sources:[{url:"https://example.com/source"}],
+  as_of_date:"2026-02-31"
+}).some(item=>item.includes("ISO valuation date")));
+assert.ok(validateForPublic("person","example-person",{
+  ...validPerson,
+  rank_global_personal_2026: 1,
+  estimated_net_worth: null
+}).some(item=>item.includes("Personal ranks require")));
+
 
 console.log("RICHLIST live Admin overlay and publishing validation checks passed.");
