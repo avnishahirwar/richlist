@@ -47,14 +47,33 @@ jobs:
           node --check scripts/optimize-seo-metadata.js
           node --check scripts/test-seo-metadata.js
           node scripts/test-seo-metadata.js
-      - name: Commit SEO metadata
+      - name: Commit SEO metadata with safe concurrent-update retries
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add '*.html' sitemap.xml data/seo-page-metadata.json data/billionaires.json assets/seo assets/favicon.svg
-          if git diff --cached --quiet; then
-            echo "No SEO metadata changes required." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git commit -m "Add page-specific SEO and image metadata"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for attempt in 1 2 3; do
+            # Refresh the branch before every attempt. Another generator may
+            # have committed the same shared HTML/SEO outputs in the meantime.
+            if ! git fetch origin "${GITHUB_REF_NAME}"; then
+              sleep "$((attempt * 2))"
+              continue
+            fi
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            node scripts/create-seo-social-card.js
+            node scripts/optimize-seo-metadata.js
+            node --check scripts/optimize-seo-metadata.js
+            node --check scripts/test-seo-metadata.js
+            node scripts/test-seo-metadata.js
+            git add '*.html' sitemap.xml data/seo-page-metadata.json data/billionaires.json assets/seo assets/favicon.svg
+            if git diff --cached --quiet; then
+              echo "SEO metadata is already current on the latest branch tip." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            git commit -m "Add page-specific SEO and image metadata"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo "SEO metadata update could not be published after three safe refresh attempts." >&2
+          exit 1
