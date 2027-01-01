@@ -2,9 +2,7 @@ const EN_LINKS = [
   ["/", "Home"],
   ["/today.html", "Today"],
   ["/locations.html", "Indian States"],
-  ["/madhya-pradesh-districts.html", "MP Districts"],
   ["/compare.html", "Compare"],
-  ["/about.html", "About"],
   ["/membership.html", "Premium"],
   ["/account.html", "Account"]
 ];
@@ -13,9 +11,7 @@ const HI_LINKS = [
   ["/hi/", "होम"],
   ["/hi/today.html", "आज"],
   ["/hi/locations.html", "भारतीय राज्य"],
-  ["/hi/madhya-pradesh-districts.html", "मध्य प्रदेश जिले"],
   ["/hi/compare.html", "तुलना"],
-  ["/about.html", "परिचय"],
   ["/membership.html", "Premium"],
   ["/account.html", "खाता"]
 ];

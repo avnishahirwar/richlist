@@ -98,6 +98,15 @@ assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
 assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
 assert.ok(hindi.header.includes('<option value="hi" selected>हिन्दी</option>'));
 const hindiNav = hindi.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+
+for (const href of ["/madhya-pradesh-districts.html", "/about.html"]) {
+  assert.ok(!englishNav.includes('href="' + href + '"'), "English Menu must not show " + href + ".");
+}
+for (const href of ["/hi/madhya-pradesh-districts.html", "/about.html"]) {
+  assert.ok(!hindiNav.includes('href="' + href + '"'), "Hindi Menu must not show " + href + ".");
+}
+assert.ok(english.footer.includes('href="/about.html"'), "About must remain available in the English footer.");
+assert.ok(hindi.footer.includes('href="/about.html"'), "About must remain available in the Hindi footer.");
 assert.ok(!hindiNav.includes(">English</a>"), "English switching must not be inside the collapsible menu.");
 assert.ok(english.footer.includes('data-site-shell="footer"'));
 assert.ok(hindi.footer.includes('data-site-shell="footer"'));
