@@ -2,11 +2,23 @@
   const header = document.querySelector('header.site-header[data-site-shell="header"]');
   const menu = header?.querySelector("[data-site-shell-toggle]");
   const nav = header?.querySelector("#primary-nav");
+  const languageSelect = header?.querySelector("[data-site-language-select]");
   const year = document.getElementById("year");
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi") ||
     window.location.pathname === "/hi" || window.location.pathname.startsWith("/hi/");
 
   if (year) year.textContent = String(new Date().getFullYear());
+
+  if (languageSelect) {
+    languageSelect.addEventListener("change", () => {
+      const target = languageSelect.value === "hi"
+        ? languageSelect.dataset.languageHi
+        : languageSelect.dataset.languageEn;
+      if (typeof target === "string" && target.startsWith("/") && !target.startsWith("//")) {
+        window.location.assign(target);
+      }
+    });
+  }
 
   if (menu && nav) {
     const setMenuOpen = (open, options = {}) => {
