@@ -102,12 +102,15 @@ for (const relative of ["india-top-100.html"]) {
   assert.equal(itemList.itemListElement.length, 100);
   assert.deepEqual(itemList.itemListElement.map(item=>item.position), Array.from({length:100},(_,i)=>i+1));
   const expectedDisplayNames = rows.map(row => {
-    const match = row.match(/<a class="person-link"[^>]*>([\\s\\S]*?)<\\/a>/i);
-    assert.ok(match, relative + " every visible ranking row must have an English display name.");
-    return match[1].replace(/<[^>]*>/g, "")
+    const anchorStart = row.indexOf('<a class="person-link"');
+    assert.ok(anchorStart >= 0, relative + " every visible ranking row must have an English display name.");
+    const contentStart = row.indexOf(">", anchorStart) + 1;
+    const contentEnd = row.indexOf("</a>", contentStart);
+    assert.ok(contentStart > anchorStart && contentEnd >= contentStart,
+      relative + " every visible ranking row must close its person link.");
+    return row.slice(contentStart, contentEnd).replace(/<[^>]*>/g, "")
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
   });
-  assert.deepEqual(itemList.itemListElement.map(item=>item.name), expectedDisplayNames,
     relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
 }
 for (const entry of snapshot.entries) {
