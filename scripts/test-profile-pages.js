@@ -116,6 +116,16 @@ for (const profile of published) {
     assert.doesNotMatch(html, /Loading source-reviewed profile|स्रोत-समीक्षित प्रोफ़ाइल लोड हो रही है/u,
       localePath + " must not expose a stale loading banner over a fully prerendered profile.");
 
+    assert.ok(html.includes('class="membership-teaser profile-premium-teaser"'),
+      localePath + " must keep the Premium offer on each profile.");
+    assert.ok(html.includes("₹28") && !html.includes("₹999"),
+      localePath + " must show the current ₹28 Premium price, not the superseded price.");
+    assert.ok(!html.includes("ADVANCED RESEARCH"),
+      localePath + " must not advertise the old Advanced Research package.");
+    assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
+      ? "प्रोफ़ाइल PDF में डाउनलोड करें"
+      : "download their profile information as a PDF"),
+      localePath + " must describe the Follow and profile PDF benefits.");
     const decodedProfileHtml = html.replace(/&amp;/g, "&");
     assert.ok((profile.sources || []).every(source => decodedProfileHtml.includes(source.url)),
       localePath + " must expose every researched source link in static HTML.");
