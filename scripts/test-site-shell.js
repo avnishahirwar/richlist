@@ -51,6 +51,10 @@ for (const route of [
 
 assert.ok(!englishHomeHtml.includes('class="ranking-shortcuts"'), "English homepage shortcut tiles must be removed.");
 assert.ok(!hindiHomeHtml.includes('class="ranking-shortcuts"'), "Hindi homepage shortcut tiles must be removed.");
+assert.ok(!englishHomeHtml.includes('class="hero"'), "English homepage hero must be removed.");
+assert.ok(!hindiHomeHtml.includes('class="hero"'), "Hindi homepage hero must be removed.");
+assert.ok(!englishHomeHtml.includes('class="principles"'), "English homepage principles cards must be removed.");
+assert.ok(!hindiHomeHtml.includes('class="principles"'), "Hindi homepage principles cards must be removed.");
 assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
 assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
 
