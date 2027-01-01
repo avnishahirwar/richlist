@@ -139,8 +139,6 @@ const specialKeywords = {
   "hi/madhya-pradesh-top-100.html": ["मध्य प्रदेश के सबसे अमीर लोग", "मध्य प्रदेश के उद्योगपति", "MP कारोबारी सूची", "मध्य प्रदेश धन-संपत्ति"],
   "bhopal-top-100.html": ["richest people in Bhopal", "Bhopal business leaders", "Bhopal wealth rankings", "Bhopal industrialists"],
   "hi/bhopal-top-100.html": ["भोपाल के सबसे अमीर लोग", "भोपाल के उद्योगपति", "भोपाल कारोबारी सूची", "भोपाल धन-संपत्ति"],
-  "countries.html": ["richest person in each country", "richest people by country", "195 country wealth directory", "country billionaire profiles"],
-  "hi/countries.html": ["195 देशों में सबसे अमीर व्यक्ति", "देशवार अमीर लोगों की सूची", "दुनिया की धन-संपत्ति निर्देशिका", "देशवार अरबपति"],
   "today.html": ["daily billionaire wealth changes", "billionaire wealth gains and losses", "source-linked daily wealth estimates", "daily wealth dashboard"],
   "hi/today.html": ["दैनिक धन-संपत्ति बदलाव", "धन-संपत्ति के दैनिक लाभ और नुकसान", "स्रोत-आधारित दैनिक संपत्ति अनुमान", "आज का धन-संपत्ति डैशबोर्ड"],
   "compare.html": ["net worth comparison", "personal wealth comparison report", "compare net worth with billionaires", "wealth comparison tool"],
@@ -297,7 +295,7 @@ function escapeXml(value) {
 function addWebPageSchema(html, title, description, canonical, language, image, relative) {
   const type = relative === "about.html" ? "AboutPage" :
     relative === "contact.html" ? "ContactPage" :
-    (relative.includes("top-100") || relative.includes("countries.html") ? "CollectionPage" : "WebPage");
+    (relative.includes("top-100") ? "CollectionPage" : "WebPage");
   const schemaPattern = /<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
   let updated = false;
   const reconciled = html.replace(schemaPattern, (whole, json) => {
