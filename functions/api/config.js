@@ -98,7 +98,8 @@ export async function onRequestGet({ env }) {
     googleClientId: env.GOOGLE_CLIENT_ID || "",
     authProviders,
     emailEnabled,
-    signupEnabled,
+    // New RICHLIST accounts are provisioned only by the verified paid-subscription webhook.
+    signupEnabled: false,
     localEmailAuthEnabled,
     emailOtpEnabled,
     passwordResetEnabled,
@@ -108,7 +109,7 @@ export async function onRequestGet({ env }) {
       premiumReady &&
       checkoutConfigured,
     premiumFeaturesLive: premiumReady,
-    pricePaise: 99900,
+    pricePaise: 2800,
     currency: "INR",
     interval: "monthly"
   });
