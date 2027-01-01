@@ -76,14 +76,15 @@ assert.ok(english.header.indexOf('class="site-header-actions"') < english.header
   "The language selector must be positioned in the top header row.");
 assert.ok(english.header.includes('href="/today.html"'));
 assert.ok(!english.header.includes('href="/countries.html"'), "The shared Menu must not link to the removed country directory.");
-assert.ok(english.header.includes('href="/global-top-100.html"'));
-assert.ok(english.header.includes('href="/india-top-100.html"'));
+for (const href of ["/global-top-100.html", "/india-top-100.html", "/madhya-pradesh-top-100.html", "/bhopal-top-100.html"]) {
+  assert.ok(!english.header.includes('href="' + href + '"'), "The shared Menu must not show " + href + ".");
+  assert.ok(!hindi.header.includes('href="/hi' + href + '"'), "Hindi Menu must not show /hi" + href + ".");
+}
 assert.ok(english.header.includes('href="/compare.html"'));
 assert.ok(english.header.includes('href="/account.html"'));
 assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(hindi.header.includes('href="/hi/today.html"'));
 assert.ok(!hindi.header.includes('href="/hi/countries.html"'), "Hindi shared Menu must not link to the removed country directory.");
-assert.ok(hindi.header.includes('href="/hi/global-top-100.html" aria-current="page"'));
 assert.ok(hindi.header.includes('href="/hi/compare.html"'));
 assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
 assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
