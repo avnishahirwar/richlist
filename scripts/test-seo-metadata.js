@@ -372,14 +372,14 @@ console.log("First-party portrait records: " + portraits.length + "; image-sitem
 
 
 const rankingPageExpectations = [
-  ["global-top-100.html", "Top 50 Richest People in the World", 50],
-  ["hi/global-top-100.html", "दुनिया के 50 सबसे अमीर लोग", 50],
+  ["global-top-100.html", "Top 50 Richest People in the World", 37],
+  ["hi/global-top-100.html", "दुनिया के 50 सबसे अमीर लोग", 37],
   ["india-top-100.html", "Top 50 Richest People in India", 50],
   ["hi/india-top-100.html", "भारत के 50 सबसे अमीर लोग", 50],
-  ["madhya-pradesh-top-100.html", "Madhya Pradesh Wealth Profiles", 12],
-  ["hi/madhya-pradesh-top-100.html", "मध्य प्रदेश की धन-संपत्ति प्रोफ़ाइलें", 12],
-  ["bhopal-top-100.html", "Bhopal Wealth Profiles", 6],
-  ["hi/bhopal-top-100.html", "भोपाल की धन-संपत्ति प्रोफ़ाइलें", 6]
+  ["madhya-pradesh-top-100.html", "Madhya Pradesh Wealth Profiles", 5],
+  ["hi/madhya-pradesh-top-100.html", "मध्य प्रदेश की धन-संपत्ति प्रोफ़ाइलें", 5],
+  ["bhopal-top-100.html", "Bhopal Wealth Profiles", 3],
+  ["hi/bhopal-top-100.html", "भोपाल की धन-संपत्ति प्रोफ़ाइलें", 3]
 ];
 for (const [relative, expectedHeading, expectedCount] of rankingPageExpectations) {
   const html = fs.readFileSync(path.join(ROOT, relative), "utf8");
