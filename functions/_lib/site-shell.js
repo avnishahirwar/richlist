@@ -3,8 +3,7 @@ const EN_LINKS = [
   ["/today.html", "Today"],
   ["/locations.html", "Indian States"],
   ["/compare.html", "Compare"],
-  ["/membership.html", "Premium"],
-  ["/account.html", "Account"]
+  ["/membership.html", "Premium & Account"]
 ];
 
 const HI_LINKS = [
@@ -12,16 +11,14 @@ const HI_LINKS = [
   ["/hi/today.html", "आज"],
   ["/hi/locations.html", "भारतीय राज्य"],
   ["/hi/compare.html", "तुलना"],
-  ["/membership.html", "Premium"],
-  ["/account.html", "खाता"]
+  ["/membership.html", "Premium / खाता"]
 ];
 
 const FOOTER_LINKS = [
   ["/methodology.html", "Methodology"],
   ["/editorial-policy.html", "Editorial policy"],
   ["/about.html", "About"],
-  ["/membership.html", "Premium"],
-  ["/account.html", "Account"],
+  ["/membership.html", "Premium & Account"],
   ["/privacy.html", "Privacy"],
   ["/terms.html", "Terms"],
   ["/refund-cancellation.html", "Refunds"],
@@ -34,8 +31,7 @@ const HI_FOOTER_LINKS = [
   ["/methodology.html", "कार्यप्रणाली"],
   ["/editorial-policy.html", "संपादकीय नीति"],
   ["/about.html", "परिचय"],
-  ["/membership.html", "Premium"],
-  ["/account.html", "खाता"],
+  ["/membership.html", "Premium / खाता"],
   ["/privacy.html", "गोपनीयता"],
   ["/terms.html", "नियम"],
   ["/refund-cancellation.html", "रिफंड"],

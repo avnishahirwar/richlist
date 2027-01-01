@@ -29,6 +29,12 @@ export async function onRequestPost({ request, env }) {
   if (!isOtpRecipientAllowed(env, email)) {
     return json({ error: "Email verification is temporarily limited to the configured test mailbox." }, 403);
   }
+  const account = await env.RICHDB.prepare(
+    "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+  ).bind(email).first();
+  if (!account) {
+    return json({ error: "Complete the ₹28/month Premium subscription first. A RICHLIST Account is created only after the first payment is verified." }, 402);
+  }
 
   const now = Math.floor(Date.now() / 1000);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";

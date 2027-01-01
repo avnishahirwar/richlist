@@ -26,8 +26,6 @@ const SOCIAL_PROVIDERS = [
 export async function onRequestGet({ env }) {
   const premiumReady = env.PREMIUM_FEATURES_LIVE === "true";
   const checkoutConfigured = Boolean(
-    env.SUPABASE_URL &&
-    env.SUPABASE_PUBLISHABLE_KEY &&
     env.RAZORPAY_KEY_ID &&
     env.RAZORPAY_KEY_SECRET &&
     env.RAZORPAY_PLAN_ID &&
@@ -98,7 +96,8 @@ export async function onRequestGet({ env }) {
     googleClientId: env.GOOGLE_CLIENT_ID || "",
     authProviders,
     emailEnabled,
-    signupEnabled,
+    // New RICHLIST accounts are provisioned only by the verified paid-subscription webhook.
+    signupEnabled: false,
     localEmailAuthEnabled,
     emailOtpEnabled,
     passwordResetEnabled,
@@ -108,7 +107,7 @@ export async function onRequestGet({ env }) {
       premiumReady &&
       checkoutConfigured,
     premiumFeaturesLive: premiumReady,
-    pricePaise: 99900,
+    pricePaise: 2800,
     currency: "INR",
     interval: "monthly"
   });

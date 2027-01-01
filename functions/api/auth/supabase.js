@@ -80,11 +80,9 @@ export async function onRequestPost({ request, env }) {
         "UPDATE users SET google_sub = ?, email = ?, full_name = ?, avatar_url = ?, auth_provider = ? WHERE id = ?"
       ).bind(identityKey, email, fullName, avatarUrl, provider, user.id).run();
     } else {
-      const id = crypto.randomUUID();
-      await env.RICHDB.prepare(
-        "INSERT INTO users (id, google_sub, email, full_name, avatar_url, created_at, auth_provider) VALUES (?, ?, ?, ?, ?, ?, ?)"
-      ).bind(id, identityKey, email, fullName, avatarUrl, now, provider).run();
-      user = { id };
+      return json({
+        error: "Complete the ₹28/month Premium subscription first. A RICHLIST Account is created only after the first payment is verified."
+      }, 402);
     }
 
     const session = await createSession(env.RICHDB, user.id);

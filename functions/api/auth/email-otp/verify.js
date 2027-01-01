@@ -50,6 +50,13 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "The code is incorrect. Check the code or request a new one." }, 401);
   }
 
+  const user = await env.RICHDB.prepare(
+    "SELECT id, email, full_name, avatar_url, auth_provider FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+  ).bind(email).first();
+  if (!user) {
+    return json({ error: "No paid RICHLIST Account exists for this email yet. Complete the ₹28/month subscription and wait for payment verification." }, 402);
+  }
+
   const used = await env.RICHDB.prepare(
     "UPDATE auth_email_tokens SET used_at = ? WHERE id = ? AND used_at IS NULL AND expires_at > ?"
   ).bind(now, token.id, now).run();
@@ -57,25 +64,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "This code has already been used. Request a new code." }, 409);
   }
 
-  let user = await env.RICHDB.prepare(
-    "SELECT id, email, full_name, avatar_url, auth_provider FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
-  ).bind(email).first();
-
   try {
-    if (!user) {
-      const id = crypto.randomUUID();
-      const provider = requestedPassword ? "email_password" : "email_otp";
-      await env.RICHDB.prepare(
-        "INSERT INTO users (id, google_sub, email, full_name, avatar_url, created_at, auth_provider) VALUES (?, ?, ?, ?, '', ?, ?)"
-      ).bind(id, "email_otp:" + id, email, fullName, now, provider).run();
-      if (requestedPassword) {
-        const credential = await createPasswordCredential(requestedPassword);
-        await env.RICHDB.prepare(
-          "INSERT INTO password_credentials (user_id, password_salt, password_hash, password_iterations, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
-        ).bind(id, credential.passwordSalt, credential.passwordHash, credential.passwordIterations, now, now).run();
-      }
-      user = { id, email, full_name: fullName, avatar_url: "", auth_provider: provider };
-    } else if (requestedPassword && user.auth_provider === "email_otp") {
+    if (requestedPassword && user.auth_provider === "email_otp") {
       const existingCredential = await env.RICHDB.prepare(
         "SELECT user_id FROM password_credentials WHERE user_id = ? LIMIT 1"
       ).bind(user.id).first();
@@ -100,6 +90,6 @@ export async function onRequestPost({ request, env }) {
       user: { email: user.email, name: user.full_name, provider: user.auth_provider || "email_otp" }
     }, 200, { "set-cookie": session.cookie });
   } catch {
-    return json({ error: "Your account could not be created or signed in. Please try again." }, 500);
+    return json({ error: "Your paid account could not be signed in. Please try again." }, 500);
   }
 }

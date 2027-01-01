@@ -6,14 +6,14 @@ Global wealth intelligence platform covering public profiles, wealth origins, co
 - Source of truth: this GitHub repository, `avnishahirwar/richlist`.
 - Production host: Cloudflare Pages at https://richlist.pages.dev.
 - Server-side API and membership/follow database: Cloudflare Pages Functions and a separate Cloudflare D1 database, binding `RICHDB`.
-- Premium: one plan only, ₹999 INR/month through Razorpay Subscriptions. Checkout remains disabled. No payment is currently collected; do not activate payment or incur new service costs without explicit approval and complete legal/business disclosures.
+- Premium: one plan only, ₹28 INR/month through Razorpay Subscriptions. Checkout remains disabled. No payment is currently collected; do not activate payment or incur new service costs without explicit approval and complete legal/business disclosures.
 
 ## Authentication
 RICHLIST includes a first-party email/password implementation in its own D1 database. It uses PBKDF2-HMAC-SHA-256 with 600,000 iterations and a random per-user salt; passwords are not stored in plaintext. Session tokens are hashed in storage and delivered in HttpOnly/Secure/SameSite cookies. Authentication attempts are rate-limited using one-way hashed keys.
 
-**Production email authentication remains OFF.** The first-party D1 flow now includes single-use 8-digit email OTP verification, optional password setup after a verified OTP, password sign-in and one-time password-recovery links. Passwords use PBKDF2-HMAC-SHA-256 (600,000 iterations with a random per-user salt); session tokens are stored as hashes and delivered in HttpOnly/Secure/SameSite cookies. OTP tokens are HMAC-protected and expire after 10 minutes; password-reset tokens are stored as SHA-256 hashes, expire after 30 minutes and revoke existing sessions after a successful reset.
+**Production email authentication remains OFF.** A new RICHLIST user row is created only by a valid signed Razorpay `subscription.charged` webhook that includes a captured ₹28 INR payment on the configured monthly plan. Email OTP is for verifying/signing in to an existing paid account; Google and Supabase sign-in may link an existing paid account but cannot create one. The first-party D1 flow includes single-use 8-digit email OTP verification, optional password setup after a verified OTP, password sign-in and one-time password-recovery links. Passwords use PBKDF2-HMAC-SHA-256 (600,000 iterations with a random per-user salt); session tokens are stored as hashes and delivered in HttpOnly/Secure/SameSite cookies. OTP tokens are HMAC-protected and expire after 10 minutes; password-reset tokens are stored as SHA-256 hashes, expire after 30 minutes and revoke existing sessions after a successful reset.
 
-Email delivery uses a RICHLIST-only SMTP sender configured through encrypted Cloudflare Pages secrets. It does not use or modify the shared Supabase SMTP configuration. The launch switches `EMAIL_OTP_ENABLED`, `LOCAL_EMAIL_AUTH_ENABLED` and `PASSWORD_RESET_ENABLED` remain OFF until a real mailbox delivery test, account-security checks and legal launch review have passed. The email-auth D1 migration must be applied to the dedicated `RICHDB` database before the flow can be used.
+Email delivery uses a RICHLIST-only SMTP sender configured through encrypted Cloudflare Pages secrets. It does not use or modify the shared Supabase SMTP configuration. The launch switches `EMAIL_OTP_ENABLED`, `LOCAL_EMAIL_AUTH_ENABLED` and `PASSWORD_RESET_ENABLED` remain OFF until a real mailbox delivery test, account-security checks and legal launch review have passed. The email-auth D1 migrations and `migrations/0011_subscription_first_accounts.sql` must be applied to the dedicated `RICHDB` database before the flow can be used. Migration 0011's pending-checkout table has been added to the production `richlist-memberships` D1 database; it stores pre-payment contact details separately from account rows.
 
 Social OAuth providers are read from the connected Supabase Auth settings and only genuinely enabled providers become active buttons. Each provider needs its own developer application and credentials. The connected Supabase project is shared with other existing websites, so its global Auth settings have not been changed.
 
@@ -23,10 +23,11 @@ Google sign-in uses the first-party Google Identity Services flow and still requ
 Premium dossier, company-ownership, downloadable-report and private-watchlist code and data are merged to `main` and deployed to Cloudflare Pages. They remain gated behind server-side entitlement and release flags; they are not enabled for customers. The current datasets contain 17 individual dossiers covering 17 of 167 published profiles and 18 company records. The production D1 database has the required membership, session, follow, password and watchlist tables. Live checks on 30 December 2026 found zero registered users, subscriptions, watchlists and watchlist items. Do not enable Premium flags until account security, business disclosures, lawful data permissions and legal review are complete.
 
 ## One paid membership
-- Single plan only: ₹999 INR/month.
+- Single plan only: ₹28 INR/month.
 - Razorpay recurring subscription, cancellation requested at the end of the paid cycle.
+- New account rows are created only after the signed `subscription.charged` webhook verifies a captured payment of exactly 2800 paise (₹28) in INR for the configured monthly plan. Authentication endpoints cannot create unpaid accounts.
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
-- Checkout remains OFF. The displayed ₹999/month is a planned customer price only; no subscription is currently available. Legal/business disclosures and payment configuration have not been completed.
+- Checkout remains OFF. The displayed ₹28/month is a planned customer price only; no subscription is currently available. Account records are created only after a signed Razorpay webhook confirms a captured ₹28 subscription charge. Legal/business disclosures and payment configuration have not been completed.
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.

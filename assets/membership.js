@@ -308,7 +308,7 @@
       setText("[data-personal-type]", "Individual member");
 
       const statusLabels = {
-        free: "Free member",
+        free: "No active subscription",
         created: "Checkout created",
         authenticated: "Authorisation submitted",
         pending: "Payment pending",
@@ -318,7 +318,7 @@
         completed: "Completed"
       };
       const paymentLabels = {
-        free: "No payment collected",
+        free: "No active subscription payment",
         created: "Checkout not completed",
         authenticated: "Awaiting verified payment",
         pending: "Awaiting verified payment",
@@ -331,7 +331,7 @@
         ? "Premium active" + (membership.currentEnd
           ? " · paid through " + new Date(membership.currentEnd * 1000).toLocaleDateString()
           : "")
-        : (statusLabels[String(membership.status || "free").toLowerCase()] || "Free member");
+        : (statusLabels[String(membership.status || "free").toLowerCase()] || "No active subscription");
       const paymentStatus = membership.active
         ? "Paid access active"
         : (paymentLabels[String(membership.status || "free").toLowerCase()] || "No payment collected");
@@ -339,8 +339,8 @@
       setText("[data-personal-membership]", membershipStatus);
       setText("[data-personal-payment]", paymentStatus);
       setText("[data-personal-plan]", membership.active
-        ? "RICHLIST Premium · ₹999/month"
-        : "RICHLIST Premium · ₹999/month (planned)");
+        ? "RICHLIST Premium · ₹28/month"
+        : "RICHLIST Premium · ₹28/month");
     });
   }
 
@@ -370,7 +370,7 @@
             : "";
           status.textContent = "Premium active" + expiry;
         } else {
-          status.textContent = "Free account · no active Premium subscription";
+          status.textContent = "No active Premium subscription is attached to this account.";
         }
       }
 
@@ -390,7 +390,7 @@
           const link = document.createElement("a");
           link.className = "button button-outline";
           link.href = "./membership.html";
-          link.textContent = "View ₹999/month Premium";
+          link.textContent = "View ₹28/month Premium";
           actions.append(link);
         }
 
@@ -485,9 +485,9 @@
 
   async function emailSignUp() {
     const password = byId("auth-password")?.value || "";
-    if (!config?.emailOtpEnabled || !config?.localEmailAuthEnabled) return say("Email/password account creation is not enabled yet.", true);
+    if (!config?.emailOtpEnabled || !config?.localEmailAuthEnabled) return say("Email sign-in is not enabled yet.", true);
     if (!password || password.length < 12) {
-      return say("Enter a password with at least 12 characters, then create your account and verify the email code.", true);
+      return say("Enter a password with at least 12 characters to secure your paid RICHLIST account, then verify your email code.", true);
     }
     await requestEmailOtp();
   }
@@ -590,7 +590,7 @@
   }
 
   async function subscribe() {
-    if (!currentUser) return say("Create a free RICHLIST account or sign in before subscribing.", true);
+    if (!currentUser) return say("Complete the ₹28/month subscription first. Your RICHLIST account is created only after the first payment is verified.", true);
     if (!config?.subscriptionEnabled) {
       return say("Premium checkout is not live yet. No payment has been taken.", true);
     }
@@ -608,7 +608,7 @@
         key: created.keyId,
         subscription_id: created.subscriptionId,
         name: "RICHLIST",
-        description: "RICHLIST Premium — individual wealth research membership · ₹999 per month",
+        description: "RICHLIST Premium — individual wealth research membership · ₹28 per month",
         prefill: {
           email: currentUser.email,
           name: currentUser.name || ""
@@ -728,14 +728,14 @@
         if (config.localEmailAuthEnabled || config.emailOtpEnabled) {
           say("Use Email OTP to verify your address. You can also create a password for future sign-ins.");
         } else if (config.authProviders?.length) {
-          say("Choose a configured social sign-in method to create your free RICHLIST account.");
+          say("Use the sign-in method linked to the same email address you used for your paid RICHLIST subscription.");
         } else {
           say("Account access is being prepared. You can continue exploring RICHLIST without an account.");
         }
       } else if (membership.active) {
         say("Your RICHLIST Premium membership is active.");
       } else {
-        say("You are signed in with a free RICHLIST account.");
+        say("You are signed in, but no active Premium subscription is attached to this account.");
       }
 
       const localEmailEnabled = config.localEmailAuthEnabled === true;
