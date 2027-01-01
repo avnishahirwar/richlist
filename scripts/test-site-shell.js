@@ -35,6 +35,12 @@ assert.ok(!shellJs.includes("data-site-language-select"));
 assert.ok(!shellCss.includes("site-language-control"));
 assert.ok(middleware.includes('url.pathname.startsWith("/hi/")'));
 assert.ok(middleware.includes("status: 301"));
+assert.ok(
+  middleware.includes('href.includes("/hi/")') &&
+  middleware.includes('href.startsWith("./hi/")') &&
+  middleware.includes("element.remove();"),
+  "Delivered HTML must remove stale Hindi anchors after legacy routes are redirected."
+);
 for (const route of ["/","/today.html","/locations.html","/global-top-100.html","/india-top-100.html","/madhya-pradesh-top-100.html","/bhopal-top-100.html","/compare.html","/about.html","/membership.html","/account.html","/methodology.html","/editorial-policy.html","/privacy.html","/terms.html","/refund-cancellation.html","/contact.html","/embed.html","/elon-musk.html"]) {
   const relative = route === "/" ? "index.html" : route.slice(1);
   const target = path.join(root, relative);
