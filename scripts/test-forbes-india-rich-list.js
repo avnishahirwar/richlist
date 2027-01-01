@@ -120,7 +120,6 @@ for (const relative of ["india-top-100.html"]) {
     return row.slice(contentStart, contentEnd).replace(/<[^>]*>/g, "")
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
   });
-  assert.deepEqual(itemList.itemListElement.map(item=>item.name), expectedDisplayNames,
   assert.deepEqual(itemList.itemListElement.map(item => item.name), expectedDisplayNames,
     relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
     relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
