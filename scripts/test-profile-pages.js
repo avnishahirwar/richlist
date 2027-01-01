@@ -250,7 +250,7 @@ for (const directory of [...directories, ...hindiDirectories]) {
   const coverageMatch = html.match(/(\d+)\s*\/\s*50/);
   assert.ok(coverageMatch, "Directory does not visibly disclose source-reviewed coverage: " + directory.file);
   assert.equal(Number(coverageMatch[1]), actual.length, "Visible coverage counter is stale in " + directory.file);
-  coverage[directory.label] = actual.length + "/100";
+  coverage[directory.label] = actual.length + "/50";
 }
 
 
