@@ -60,11 +60,66 @@
     card.className = "admin-coverage-card";
     try {
       const response = await fetch("/data/regional-research-leads.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Historical source queue is unavailable.");
+      if (!response.ok) throw new Error("Regional source queue is unavailable.");
       const result = await response.json();
+
+      const benchmark = result.current_regional_benchmark;
+      if (benchmark && Array.isArray(benchmark.entries)) {
+        const current = document.createElement("article");
+        current.className = "admin-coverage-card";
+        const head = document.createElement("div");
+        head.className = "admin-coverage-card-heading";
+        const title = document.createElement("h3");
+        title.textContent = "2026 Madhya Pradesh source-list benchmark";
+        const count = document.createElement("strong");
+        count.className = "admin-coverage-count";
+        count.textContent = benchmark.economic_entities_count + " wealth entities · " + benchmark.named_people_count + " named people";
+        head.append(title, count);
+
+        const note = document.createElement("p");
+        note.className = "admin-coverage-policy";
+        note.textContent = benchmark.source_policy || "Source-list national positions are evidence leads only, not RICHLIST regional personal ranks.";
+
+        const list = document.createElement("ul");
+        list.className = "admin-candidate-list";
+        benchmark.entries.forEach(entry => {
+          const item = document.createElement("li");
+          const name = document.createElement("strong");
+          name.textContent = (entry.people || []).join(" + ");
+          const detail = document.createElement("small");
+          detail.textContent = [
+            entry.company,
+            [entry.city, entry.state].filter(Boolean).join(", "),
+            "2026 source national rank #" + entry.source_national_rank,
+            entry.scope_note
+          ].filter(Boolean).join(" · ");
+          item.append(name, detail);
+          list.append(item);
+        });
+
+        const sources = document.createElement("div");
+        sources.className = "admin-inline-actions";
+        (benchmark.sources || []).forEach(entry => {
+          try {
+            const url = new URL(entry.url);
+            if (url.protocol !== "https:") return;
+            const link = document.createElement("a");
+            link.className = "text-link";
+            link.href = url.href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer nofollow";
+            link.textContent = entry.publisher + " · " + entry.published_date;
+            sources.append(link);
+          } catch {}
+        });
+        current.append(head, note, list, sources);
+        grid.append(current);
+      }
+
       const candidates = Array.isArray(result.candidates) ? result.candidates : [];
       if (!candidates.length) return;
-
+      const historical = document.createElement("article");
+      historical.className = "admin-coverage-card";
       const head = document.createElement("div");
       head.className = "admin-coverage-card-heading";
       const title = document.createElement("h3");
@@ -118,17 +173,18 @@
         source.target = "_blank";
         source.rel = "noopener noreferrer nofollow";
         source.textContent = "Open historical source article";
-        card.append(head, intro, list, source);
+        historical.append(head, intro, list, source);
       } else {
-        card.append(head, intro, list);
+        historical.append(head, intro, list);
       }
+      grid.append(historical);
     } catch {
       const message = document.createElement("p");
       message.className = "admin-muted";
-      message.textContent = "Historical source research queue could not be loaded.";
+      message.textContent = "Regional source research queue could not be loaded.";
       card.append(message);
+      grid.append(card);
     }
-    grid.append(card);
   }
 
   async function loadRankingCoverage() {
