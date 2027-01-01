@@ -241,14 +241,16 @@ for (const directory of [...directories, ...hindiDirectories]) {
 
 
 const membershipHtml = fs.readFileSync(path.join(ROOT, "membership.html"), "utf8");
-assert.ok(membershipHtml.includes("CURRENT PUBLISHED PROFILE COVERAGE · " + published.length + " UNIQUE PROFILES"),
-  "Premium page must report the current published profile total.");
-for (const label of ["World", "India", "Madhya Pradesh", "Bhopal"]) {
-  assert.ok(membershipHtml.includes("<strong>" + label + ":</strong> " + coverage[label]),
-    "Premium page coverage for " + label + " must match the reviewed ranking directory.");
-}
-assert.ok(membershipHtml.includes("Regional directory counts overlap"),
-  "Premium page must explain that geographic directory coverage overlaps.");
+assert.ok(membershipHtml.includes("₹28") && membershipHtml.includes("Subscribe for ₹28/month"),
+  "Premium page must show the approved ₹28 monthly plan.");
+assert.ok(membershipHtml.includes("Follow rich people") && membershipHtml.includes("personal following list"),
+  "Premium page must explain the paid Follow benefit.");
+assert.ok(membershipHtml.includes("Download each person's profile information as a PDF"),
+  "Premium page must explain the paid PDF benefit.");
+assert.ok(!/214 UNIQUE PROFILES|TECHNICAL ANALYSIS|ownership research|dossiers|watchlists/i.test(membershipHtml),
+  "Premium page must stay focused on Follow and profile PDF downloads.");
+assert.ok(membershipHtml.includes("Secure checkout is not active yet. No payment will be taken."),
+  "Premium page must disclose that checkout is not active.");
 
 
 const unrankedLocalLeaders = published.filter(profile => profile.directory_classification === "public_business_leader");
@@ -287,24 +289,6 @@ assert.ok(companyRecords.every(company => company && company.name &&
   Array.isArray(company.connections) && company.connections.length > 0 &&
   Array.isArray(company.sources) && company.sources.length > 0),
   "Every Premium company record must include at least one profile connection and source.");
-assert.ok(membershipHtml.includes("Company and ownership intelligence — implemented for " +
-  companyRecords.length + " source-linked company records; member release is gated"),
-  "Premium company-intelligence coverage must match the source-linked company dataset.");
-assert.ok(membershipHtml.includes("17 individual dossiers and " + companyRecords.length +
-  " source-linked company records."),
-  "Premium prepared-content summary must match company dataset coverage.");
-
-assert.ok(membershipHtml.includes("Historical CSV technical analysis remains locked until secure registration and paid member access are enabled."),
-  "Historical CSV analysis must be gated by account and Premium access, not a live-data licence.");
-assert.ok(membershipHtml.includes("Member-supplied historical data is processed locally in the browser; RICHLIST does not provide a live market-data feed."),
-  "Premium copy must distinguish member-supplied CSV analysis from a live market-data service.");
-assert.ok(membershipHtml.includes("Once checkout launches, Razorpay will show the authorisation and recurring payment terms before confirmation."),
-  "Billing terms must be clearly labelled as future launch behaviour.");
-assert.ok(membershipHtml.includes("After account and subscription launch, cancellation will be available through account settings."),
-  "Cancellation must not be described as available while accounts are disabled.");
-assert.ok(!membershipHtml.includes("lawful market-data licence"),
-  "Premium page must not incorrectly imply the user-supplied CSV feature requires a live market-data licence.");
-
 const indiaProfilesWithBilingualShell = [
   "radhakishan-damani-family",
   "bajaj-family",
