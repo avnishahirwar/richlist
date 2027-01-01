@@ -28,6 +28,7 @@ Premium dossier, company-ownership, downloadable-report and private-watchlist co
 - New account rows are created only after the signed `subscription.charged` webhook verifies a captured payment of exactly 2800 paise (₹28) in INR for the configured monthly plan. Authentication endpoints cannot create unpaid accounts.
 - Access requires a server-verified Razorpay webhook and active, unexpired subscription.
 - Checkout remains OFF. The displayed ₹28/month is a planned customer price only; no subscription is currently available. Account records are created only after a signed Razorpay webhook confirms a captured ₹28 subscription charge. Legal/business disclosures and payment configuration have not been completed.
+- Owner setup and the mandatory Preview isolation / test checklist are documented in [PAYMENT_LAUNCH.md](./PAYMENT_LAUNCH.md).
 
 ## Regional rankings and free comparison
 - Separate World, India, Madhya Pradesh and Bhopal directory pages are source-linked and include a gender filter.
