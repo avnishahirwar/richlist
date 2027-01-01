@@ -1,29 +1,51 @@
 # RICHLIST regional rankings and market charts
 
-**Research status date:** 29 December 2026  
+**Research status date:** 1 January 2027  
 **Repository:** `avnishahirwar/richlist`  
 **Production site:** https://richlist.pages.dev
 
-## Verified list coverage
+## 50-person target — individual wealth-rank coverage
 
-These are the current published, source-reviewed profile counts in `data/billionaires.json`. The four regions overlap; the same person can appear in more than one list.
+The Admin Ranking Coverage panel uses a target of 50 source-reviewed personal/geographic wealth ranks in each scope. The counts below come from the positive integer ranking fields in the canonical `data/billionaires.json` dataset; they are not the same as the number of published directory profiles.
 
-| Ranking | Verified published profiles | Target |
-| --- | ---: | ---: |
-| World | 54 | 100 |
-| India | 34 | 100 |
-| Madhya Pradesh | 12 | 100 |
-| Bhopal | 6 | 100 |
+| Ranking | Individual/geographic ranks | Target | Remaining |
+| --- | ---: | ---: | ---: |
+| World | 41 | 50 | 9 |
+| India | 60 | 50 | 0 — target met |
+| Madhya Pradesh | 8 | 50 | 42 |
+| Bhopal | 3 | 50 | 47 |
 
-A page labelled “Top 100” is a 100-slot research target, not evidence that all 100 people have been verified. Do not fill remaining slots with guessed names, private wealth estimates, company valuations attributed to individuals, or unverified social profiles. Keep the current count and the remaining research gap visible.
+India has more than 50 eligible rank records, so the requested Top 50 can be selected from its existing individual-rank data. The other three scopes do not yet have 50 independently ranked entries.
+
+## Published directory profiles — separate coverage measure
+
+The existing Top 100 directory pages have these published profile counts:
+
+| Directory | Published profiles |
+| --- | ---: |
+| World | 54 |
+| India | 100 |
+| Madhya Pradesh | 12 |
+| Bhopal | 6 |
+
+Directory profiles can include unranked business leaders and family-linked records. They must not be counted as individually ranked fortunes. The same person can appear in more than one geographic scope. Existing public page layout, navigation, filters, ranking columns and English/Hindi page format remain unchanged.
+
+## Historical Madhya Pradesh research queue
+
+The Admin Coverage panel includes five additional Indore discovery leads from an NDTV MPCG article published on 2 October 2025, which reports on the Hurun India Rich List 2024: Shyamsunder Mundhra (Ujaas Energy), Sunil Patidar (Shakti Pumps), Vinod Kumar Jain (Shantinath Detergent), Vinod Kumar Agarwal (GR Infraprojects) and Gaurav Anand (Anand Jewellers).
+
+These are historical research leads only. The article is not treated as a current 2027 ranking or as RICHLIST's own valuation source. No publisher rank or wealth amount is copied into RICHLIST's candidate records. Each lead still requires identity confirmation, primary-source business/residence evidence and a defensible, individually attributable wealth assessment before any public profile or rank is considered. The GR Infraprojects name is explicitly flagged as a possible collision with the existing RICHLIST Vinod Kumar Agarwal profile associated with Agarwal Coal; do not merge them without identity resolution.
+
+Source: [NDTV MPCG — Top 13 Richest Businessmen in Madhya Pradesh 2025 (article dated 2 October 2025)](https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274).
 
 ## RICHLIST-owned data policy
 
-- Do not embed, mirror or link to another publisher's rich-person ranking or billionaire-list page as a listing on RICHLIST.
-- Maintain each person's biography, identity, age evidence, disclosed ownership, personal-asset facts and any RICHLIST estimate in the first-party dataset.
-- Use official company reports, regulatory filings, government and court records, exchange disclosures, institutional biographies and other primary evidence to verify facts. Source references document the research basis; they are not imported ranking feeds.
-- A personal net-worth estimate is published only when RICHLIST can calculate a defensible, dated figure from attributable assets and liabilities or disclosed ownership. Never substitute a company's market capitalisation, revenue, share price, an external rich-list value or a joint-family fortune for one person's net worth.
-- Where a person's attributable wealth cannot be measured, display **Not independently published** and leave the person unranked until evidence supports an RICHLIST estimate.
+- Do not embed, mirror or link to another publisher's rich-person ranking as a RICHLIST ranking.
+- Maintain each person's identity, business/residence basis, age evidence, disclosed ownership, personal-asset facts and any RICHLIST estimate in the first-party dataset.
+- Use official company reports, regulatory filings, government and court records, exchange disclosures, institutional biographies and other primary evidence to verify material facts. Secondary reporting can identify leads, but source availability is not fact verification.
+- Publish a personal net-worth estimate only when RICHLIST can calculate a defensible, dated amount from attributable assets, liabilities or disclosed ownership. Do not substitute a company's market capitalisation, revenue, share price, an external rich-list number or a joint-family fortune for one person's net worth.
+- Where attributable personal wealth cannot be measured, show **Not independently published** and leave the person unranked. An unranked candidate, business leader or family-linked estimate does not count toward the personal-rank target.
+- Preserve publication date, valuation date, currency/unit, personal-versus-family scope, evidence links and review date separately.
 
 ## Person-level charts only
 
@@ -34,8 +56,8 @@ A page labelled “Top 100” is a 100-slot research target, not evidence that a
 
 ## Remaining work
 
-- Continue source-by-source research for the 46 missing World entries, 66 missing India entries, 88 missing Madhya Pradesh entries and 94 missing Bhopal entries. Counts are target gaps, not a claim that all candidates are known.
-- For every new person, require identity evidence, region qualification, a dated wealth estimate where published, currency/unit, wealth scope, and source links. Where individual wealth is not public, show “Not independently published” and do not rank by guessed money values.
-- Add a net-worth time series only when the source publishes repeat comparable observations. Do not generate a synthetic daily series by copying a stale annual estimate.
-- Test the external chart in a real browser on desktop and mobile, including blocked-script fallback. Automated repository tests check configuration and disclosures, not successful third-party rendering.
-- Never enable paid reports, subscription checkout or payment flags as part of this ranking/chart work.
+- Continue primary-source research for the 9 missing World, 42 missing Madhya Pradesh and 47 missing Bhopal personal ranks. India already meets the target of 50.
+- Verify candidates one by one. Confirm that the record is the correct person, that the regional basis is appropriate, and that any personal wealth figure is individually attributable and dated. Do not fill remaining slots with guesses or copy stale third-party values.
+- Keep the public Top 100 pages and their current format unchanged while their verified source-backed coverage grows.
+- Add a net-worth time series only when at least two comparable, source-backed RICHLIST valuations exist. Do not generate a synthetic daily series from a stale annual estimate.
+- Never enable paid reports, subscription checkout or payment flags as part of this ranking work.
