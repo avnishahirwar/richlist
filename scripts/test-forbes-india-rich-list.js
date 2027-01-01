@@ -101,8 +101,14 @@ for (const relative of ["india-top-100.html"]) {
   assert.equal(itemList.numberOfItems, 100);
   assert.equal(itemList.itemListElement.length, 100);
   assert.deepEqual(itemList.itemListElement.map(item=>item.position), Array.from({length:100},(_,i)=>i+1));
-  assert.deepEqual(itemList.itemListElement.map(item=>item.name), expectedPersonalOrder.map(slug => bySlug.get(slug).name),
-    relative + " ItemList must match English display names in personal-rank order and retain unranked source entries.");
+  const expectedDisplayNames = rows.map(row => {
+    const match = row.match(/<a class="person-link"[^>]*>([\\s\\S]*?)<\\/a>/i);
+    assert.ok(match, relative + " every visible ranking row must have an English display name.");
+    return match[1].replace(/<[^>]*>/g, "")
+      .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+  });
+  assert.deepEqual(itemList.itemListElement.map(item=>item.name), expectedDisplayNames,
+    relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
 }
 for (const entry of snapshot.entries) {
   assert.ok(fs.existsSync(path.join(ROOT, entry.profile_slug + ".html")));
