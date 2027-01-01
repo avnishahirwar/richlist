@@ -40,7 +40,7 @@ export async function onRequestPost({ request, env }) {
         Number(payment.amount) === APPROVED_AMOUNT_PAISE &&
         String(payment.currency || "").toUpperCase() === "INR" &&
         (!payment.subscription_id || payment.subscription_id === entity.id) &&
-        (entity.plan_id || pending.plan_id) === pending.plan_id &&
+        entity.plan_id === pending.plan_id &&
         pending.plan_id === env.RAZORPAY_PLAN_ID;
 
       if (capturedFirstCharge) {
