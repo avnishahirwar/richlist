@@ -72,6 +72,16 @@ assert.ok(homepageRenderer.includes('grid.replaceChildren();') && homepageRender
   "A failed directory load must replace the loading state with one explicit error state.");
 assert.ok(siteCss.includes(".directory-loading-state") && siteCss.includes("@keyframes richlist-directory-spin"),
   "Homepage must provide one compact loading treatment instead of stale profile-card content.");
+const internalHomeLinks = [...englishHomeHtml.matchAll(/<a\b[^>]*>/gi)]
+  .map(match => match[0])
+  .filter(tag => {
+    const href = tag.match(/\bhref=["']([^"']+)["']/i)?.[1] || "";
+    return href.startsWith("./") || href.startsWith("/");
+  });
+assert.ok(internalHomeLinks.every(tag => !/\btarget=["']_blank["']/i.test(tag)),
+  "Internal homepage links must stay in the current tab.");
+assert.ok(!homepageRenderer.includes('link.target = "_blank"'),
+  "Generated homepage profile links must stay in the current tab.");
 
 const english = buildSiteShell("/");
 const hindi = buildSiteShell("/hi/global-top-100.html");
