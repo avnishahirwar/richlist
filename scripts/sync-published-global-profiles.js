@@ -66,9 +66,15 @@ function syncPersonalRankCell(row, profile, hindi) {
   const ageText = age === ""
     ? (hindi ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed")
     : age + (hindi ? " वर्ष" : " years");
-  const ageTitle = hindi
-    ? "1 मार्च 2026 वार्षिक स्रोत में रिपोर्टेड आयु; जन्मतिथि नहीं।"
-    : "Age reported in the 1 March 2026 annual source; not a verified birth date.";
+  const ageTitle = ageSource === "date_of_birth"
+    ? (hindi
+      ? "सत्यापित सार्वजनिक जन्मतिथि से " + valuationDate + " के अनुसार गणना की गई आयु।"
+      : "Age calculated from a verified public date of birth as of " + valuationDate + ".")
+    : ageSource === "reported_age"
+      ? (hindi
+        ? "स्रोत में " + profile.reported_age_as_of + " तक रिपोर्ट की गई आयु; जन्मतिथि से गणना नहीं।"
+        : "Age reported by the source as of " + profile.reported_age_as_of + "; not calculated from a date of birth.")
+      : (hindi ? "आयु सार्वजनिक रूप से उपलब्ध नहीं है।" : "Age is not publicly disclosed.");
   row = row.replace(/<td class="ranking-age"[^>]*>[\s\S]*?<\/td>/i,
     '<td class="ranking-age" title="' + escapeHtml(ageTitle) + '">' + escapeHtml(ageText) + '</td>');
   const labels = {
@@ -178,7 +184,7 @@ function ensureProfileShells(people) {
 
 function ageAtDate(profile, asOfDate) {
   const parseDate = value => {
-    const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ""));
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
     if (!match) return null;
     const year = Number(match[1]);
     const month = Number(match[2]);
@@ -190,7 +196,8 @@ function ageAtDate(profile, asOfDate) {
     return { year, month, day };
   };
 
-  const birth = parseDate(profile && profile.date_of_birth);
+  const birth = profile && profile.date_of_birth_status === "verified"
+    ? parseDate(profile.date_of_birth) : null;
   const reference = parseDate(asOfDate);
   if (birth && reference) {
     let age = reference.year - birth.year;
@@ -200,7 +207,9 @@ function ageAtDate(profile, asOfDate) {
   }
 
   const reported = profile && profile.reported_age;
-  if (Number.isInteger(reported) && reported >= 0 && reported < 125) {
+  const reportedAsOf = parseDate(profile && profile.reported_age_as_of);
+  if (profile && profile.date_of_birth_status === "age_reported_only" &&
+      reportedAsOf && Number.isInteger(reported) && reported >= 0 && reported < 125) {
     return { value: reported, source: "reported_age" };
   }
   return { value: "", source: null };
