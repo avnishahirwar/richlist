@@ -264,7 +264,7 @@ async function sync() {
   }
   const data = readSourceDatasets();
   const snapshot = buildSnapshot(data);
-  for (const migrationName of ["0005_intelligence_store.sql", "0006_editor_assets_metrics.sql"]) {
+  for (const migrationName of ["0005_intelligence_store.sql", "0006_editor_assets_metrics.sql", "0012_live_record_overrides.sql"]) {
     const migration = fs.readFileSync(path.join(ROOT, "migrations", migrationName), "utf8");
     await cfQuery(config, { sql: migration });
     console.log("Applied additive schema migration: " + migrationName);
