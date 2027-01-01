@@ -52,7 +52,7 @@ export async function onRequestPost({ request, env }) {
     const pending = await env.RICHDB.prepare(
       "SELECT razorpay_subscription_id, plan_id, status, created_at FROM pending_subscriptions " +
       "WHERE email = ? COLLATE NOCASE AND payment_verified_at IS NULL " +
-      "AND status IN ('created','authenticated','pending','active') " +
+      "AND status IN ('created','authenticated','pending','active','payment_review_required') " +
       "AND created_at > ? ORDER BY created_at DESC LIMIT 1"
     ).bind(email, now - 30 * 24 * 60 * 60).first();
 
@@ -86,20 +86,33 @@ export async function onRequestPost({ request, env }) {
     });
 
     const createdAt = Math.floor(Date.now() / 1000);
-    await env.RICHDB.prepare(
-      "INSERT INTO pending_subscriptions (razorpay_subscription_id, email, full_name, plan_id, status, created_at, updated_at) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?) " +
-      "ON CONFLICT(razorpay_subscription_id) DO UPDATE SET email=excluded.email, full_name=excluded.full_name, " +
-      "plan_id=excluded.plan_id, status=excluded.status, updated_at=excluded.updated_at"
-    ).bind(
-      subscription.id,
-      email,
-      fullName,
-      subscription.plan_id || env.RAZORPAY_PLAN_ID,
-      subscription.status || "created",
-      createdAt,
-      createdAt
-    ).run();
+    try {
+      await env.RICHDB.prepare(
+        "INSERT INTO pending_subscriptions (razorpay_subscription_id, email, full_name, plan_id, status, created_at, updated_at) " +
+        "VALUES (?, ?, ?, ?, ?, ?, ?) " +
+        "ON CONFLICT(razorpay_subscription_id) DO UPDATE SET email=excluded.email, full_name=excluded.full_name, " +
+        "plan_id=excluded.plan_id, status=excluded.status, updated_at=excluded.updated_at"
+      ).bind(
+        subscription.id,
+        email,
+        fullName,
+        subscription.plan_id || env.RAZORPAY_PLAN_ID,
+        subscription.status || "created",
+        createdAt,
+        createdAt
+      ).run();
+    } catch {
+      // Never hand a checkout reference to the browser if its matching pending record was not saved.
+      try {
+        await razorpayRequest(
+          env,
+          "/subscriptions/" + encodeURIComponent(subscription.id) + "/cancel",
+          "POST",
+          { cancel_at_cycle_end: false }
+        );
+      } catch {}
+      return json({ error: "The subscription could not be safely recorded. No RICHLIST account was created; please contact support before retrying." }, 503);
+    }
 
     return json({
       subscriptionId: subscription.id,
