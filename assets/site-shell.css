@@ -122,6 +122,12 @@ html.site-shell-ready header.site-header[data-site-shell="header"] > nav:not(.op
   display: none;
 }
 
+header.site-header[data-site-shell="header"] > nav.open {
+  display: grid;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 header.site-header[data-site-shell="header"] > .brand,
 footer.site-footer[data-site-shell="footer"] > .brand {
   display: inline-flex;
@@ -379,4 +385,33 @@ footer.site-footer[data-site-shell="footer"] .footer-links>a{overflow-wrap:anywh
 @media(forced-colors:active){
   header.site-header[data-site-shell="header"]>nav>a,
   header.site-header[data-site-shell="header"]>.site-header-actions>.menu-toggle{border:1px solid ButtonText}
+}
+
+
+/* Mobile footer: stack the brand and give each destination a usable tap target. */
+@media (max-width: 720px) {
+  footer.site-footer[data-site-shell="footer"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+  }
+
+  footer.site-footer[data-site-shell="footer"] .footer-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+    justify-content: stretch;
+    align-items: stretch;
+    gap: 6px 14px;
+  }
+
+  footer.site-footer[data-site-shell="footer"] .footer-links > a {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 0;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
