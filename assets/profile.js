@@ -1858,7 +1858,7 @@
       const localBySlug = new Map(safeLocalRecords.filter(item => item && item.slug).map(item => [item.slug, item]));
       mergedRecords = mergedRecords.map(record => {
         const local = localBySlug.get(record && record.slug);
-        if (!local) return record;
+        if (!local || record.__richlist_live_override === true) return record;
         const mergedSources = [
           ...(Array.isArray(record.sources) ? record.sources : []),
           ...(Array.isArray(local.sources) ? local.sources : [])
