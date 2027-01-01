@@ -26,11 +26,12 @@ for(const file of files){
  for(const anchor of html.matchAll(/<a\b[^>]*>/gi)){
   const href=anchor[0].match(/\bhref\s*=\s*(["'])([\s\S]*?)\1/i)?.[2];
   if(!href)continue;
+  let target;
   try{
-   const target=new URL(href,new URL(relative,ORIGIN+"/"));
-   assert.ok(!(target.origin===ORIGIN&&(target.pathname==="/hi"||target.pathname.startsWith("/hi/"))),
-    relative+" must not link to a retired Hindi route.");
-  }catch{}
+   target=new URL(href,new URL(relative,ORIGIN+"/"));
+  }catch{continue;}
+  assert.ok(!(target.origin===ORIGIN&&(target.pathname==="/hi"||target.pathname.startsWith("/hi/"))),
+   relative+" must not link to a retired Hindi route.");
  }
  if(relative==="404.html")continue;
  assert.match(html,/<html\b[^>]*lang=["']en(?:-IN)?["']/i,relative+" must declare English page language.");
