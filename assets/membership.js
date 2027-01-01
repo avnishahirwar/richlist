@@ -339,8 +339,8 @@
       setText("[data-personal-membership]", membershipStatus);
       setText("[data-personal-payment]", paymentStatus);
       setText("[data-personal-plan]", membership.active
-        ? "RICHLIST Premium · ₹999/month"
-        : "RICHLIST Premium · ₹999/month (planned)");
+        ? "RICHLIST Premium · ₹28/month"
+        : "RICHLIST Premium · ₹28/month (planned)");
     });
   }
 
@@ -390,7 +390,7 @@
           const link = document.createElement("a");
           link.className = "button button-outline";
           link.href = "./membership.html";
-          link.textContent = "View ₹999/month Premium";
+          link.textContent = "View ₹28/month Premium";
           actions.append(link);
         }
 
@@ -590,7 +590,7 @@
   }
 
   async function subscribe() {
-    if (!currentUser) return say("Create a free RICHLIST account or sign in before subscribing.", true);
+    if (!currentUser) return say("Complete the ₹28/month subscription first. Your RICHLIST account is created only after the first payment is verified.", true);
     if (!config?.subscriptionEnabled) {
       return say("Premium checkout is not live yet. No payment has been taken.", true);
     }
@@ -608,7 +608,7 @@
         key: created.keyId,
         subscription_id: created.subscriptionId,
         name: "RICHLIST",
-        description: "RICHLIST Premium — individual wealth research membership · ₹999 per month",
+        description: "RICHLIST Premium — individual wealth research membership · ₹28 per month",
         prefill: {
           email: currentUser.email,
           name: currentUser.name || ""
