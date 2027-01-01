@@ -133,12 +133,10 @@ for (const relativePath of ["global-top-100.html"]) {
     assert.ok(person, relativePath + " annual table must link only to a published profile: " + match[1]);
     assert.equal(Number(match[2]), person.forbes_annual_rank_2026,
       relativePath + " annual source rank must match the profile record: " + person.slug);
-    const profileLink = new RegExp('href=["\\']\\.\\/' + person.slug.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\    assert.ok(
-      annualTable[1].includes('href="./' + person.slug + '"`) ||
-      annualTable[1].includes('href="./' + person.slug + '.html"'),
-      relativePath + " annual table must use a first-party clean profile route: " + person.slug);") + '(?:\\.html)?["\\']');
-    assert.match(annualTable[1], profileLink,
-      relativePath + " annual table must use a first-party profile URL: " + person.slug);
+    const cleanProfileHref = 'href="./' + person.slug + '"';
+    const htmlProfileHref = 'href="./' + person.slug + '.html"';
+    assert.ok(annualTable[1].includes(cleanProfileHref) || annualTable[1].includes(htmlProfileHref),
+      relativePath + " annual table must use a first-party clean profile route: " + person.slug);
     assert.ok(fs.existsSync(path.join(root, person.slug + ".html")),
       relativePath + " annual candidate must have a published English profile page: " + person.slug);
   }
