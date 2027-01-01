@@ -782,6 +782,31 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
   return { html: html.replace(overview[0], overview[0] + section), added: true };
 }
 
+function syncPremiumProfileTeaser(html, hindi) {
+  const pattern = /<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-premium-teaser\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/i;
+  const heading = hindi ? "Follow करें और PDF डाउनलोड करें।" : "Follow &amp; download.";
+  const description = hindi
+    ? "Premium सदस्यता लेकर इस व्यक्ति को Follow करें और प्रोफ़ाइल PDF में डाउनलोड करें।"
+    : "Subscribe to follow this person and download their profile information as a PDF.";
+  const button = hindi ? "Premium लें ↗" : "Get Premium ↗";
+  const freeNote = hindi ? "सार्वजनिक प्रोफ़ाइल मुफ़्त रहेंगी।" : "Public profiles stay free.";
+  const markup = '<section class="membership-teaser profile-premium-teaser">' +
+    '<div><div class="eyebrow">RICHLIST PREMIUM</div><h2>' + heading + '</h2><p>' + description + '</p></div>' +
+    '<div class="teaser-price"><strong>₹28</strong><span>/ month</span>' +
+    '<a class="button button-gold" href="' + (hindi ? "../membership.html" : "./membership.html") + '">' + button + '</a><small>' + freeNote + '</small></div></section>';
+
+  if (pattern.test(html)) return html.replace(pattern, markup);
+
+  // Some older bilingual profile pages were published without a Premium teaser.
+  // Add the same canonical offer immediately before their editorial disclaimer.
+  const disclaimerPattern = /<p\b(?=[^>]*\bclass=["'][^"']*\bprofile-disclaimer\b[^"']*["'])[^>]*>/i;
+  if (disclaimerPattern.test(html)) return html.replace(disclaimerPattern, markup + "$&");
+
+  const footerIndex = html.indexOf('<footer class="site-footer"');
+  if (footerIndex >= 0) return html.slice(0, footerIndex) + markup + html.slice(footerIndex);
+  return html.replace("</main>", markup + "</main>");
+}
+
 function insertComparisonLink(html, profile, hindi) {
   const actionRowPattern = /(<div\b[^>]*class=["'][^"']*\bprofile-action-row\b[^"']*["'][^>]*>)([\s\S]*?)(<\/div>)/i;
   const row = html.match(actionRowPattern);
@@ -853,7 +878,8 @@ function main() {
       const wealthResult = syncProfileNetWorth(cleanedSourceHtml, profile, hindi);
       const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
       const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
-      const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);
+      const premiumResult = syncPremiumProfileTeaser(socialResult.html, hindi);
+      const comparisonResult = insertComparisonLink(premiumResult, profile, hindi);
       sourceLinksAdded += sourceResult.added;
       if (socialResult.added) socialBlocksAdded++;
       if (comparisonResult.added) comparisonLinksAdded++;

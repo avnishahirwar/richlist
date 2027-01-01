@@ -1,4 +1,5 @@
-import { json, sameOrigin, getSessionUser } from "../../_lib/auth.js";
+import { json, sameOrigin } from "../../_lib/auth.js";
+import { requirePremium } from "../../_lib/premium_access.js";
 
 function validSlug(value) {
   return typeof value === "string" &&
@@ -8,29 +9,25 @@ function validSlug(value) {
 }
 
 export async function onRequestGet({ request, env }) {
-  const user = await getSessionUser(request, env);
-  if (!user) {
-    return json({ error: "Sign in with a free RICHLIST account to view followed profiles." }, 401);
-  }
+  const access = await requirePremium(request, env, "PREMIUM_FOLLOWS_LIVE");
+  if (access.response) return access.response;
 
   const rows = await env.RICHDB.prepare(
     "SELECT billionaire_slug, created_at FROM follows WHERE user_id = ? ORDER BY created_at DESC"
-  ).bind(user.id).all();
+  ).bind(access.user.id).all();
 
   return json({
     follows: (rows.results || []).map(row => ({
       slug: row.billionaire_slug,
       followedAt: row.created_at
     }))
-  });
+  }, 200, { "cache-control": "private, no-store" });
 }
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);
-  const user = await getSessionUser(request, env);
-  if (!user) {
-    return json({ error: "Sign in with a free RICHLIST account to follow profiles." }, 401);
-  }
+  const access = await requirePremium(request, env, "PREMIUM_FOLLOWS_LIVE");
+  if (access.response) return access.response;
 
   let body;
   try { body = await request.json(); } catch {
@@ -46,11 +43,11 @@ export async function onRequestPost({ request, env }) {
   if (action === "follow") {
     await env.RICHDB.prepare(
       "INSERT INTO follows (user_id, billionaire_slug, created_at) VALUES (?, ?, ?) ON CONFLICT(user_id, billionaire_slug) DO NOTHING"
-    ).bind(user.id, slug, Math.floor(Date.now() / 1000)).run();
+    ).bind(access.user.id, slug, Math.floor(Date.now() / 1000)).run();
   } else {
     await env.RICHDB.prepare(
       "DELETE FROM follows WHERE user_id = ? AND billionaire_slug = ?"
-    ).bind(user.id, slug).run();
+    ).bind(access.user.id, slug).run();
   }
 
   const count = await env.RICHDB.prepare(

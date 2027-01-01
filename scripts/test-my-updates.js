@@ -11,7 +11,8 @@ const profile = fs.readFileSync(path.join(root, "profile.html"), "utf8");
 const profileLoader = fs.readFileSync(path.join(root, "assets/profile.js"), "utf8");
 const pushUi = fs.readFileSync(path.join(root, "assets/my-updates.js"), "utf8");
 
-assert.ok(api.includes("getSessionUser"), "The aggregate feed must require an authenticated account.");
+assert.ok(api.includes("requirePremium"), "The aggregate feed must require Premium access.");
+assert.ok(api.includes("PREMIUM_FOLLOWS_LIVE"), "The aggregate feed must have a separate Follow release gate.");
 assert.ok(api.includes("WHERE f.user_id=?"), "The aggregate feed must be restricted to the signed-in user's follows.");
 assert.ok(api.includes("person_news_cache"), "The aggregate feed must read the saved person-news cache.");
 assert.ok(api.includes("person_events"), "The aggregate feed must read published person events.");

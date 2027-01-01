@@ -1,17 +1,18 @@
-import { json, sameOrigin, getSessionUser } from "../../_lib/auth.js";
+import { json, sameOrigin } from "../../_lib/auth.js";
+import { requirePremium } from "../../_lib/premium_access.js";
 
 function validSlug(value) {
   return typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
 }
 
 async function getFollowedUser(request, env, slug) {
-  const user = await getSessionUser(request, env);
-  if (!user) return { response: json({ error: "Sign in to manage alerts for followed people." }, 401) };
+  const access = await requirePremium(request, env, "PREMIUM_FOLLOWS_LIVE");
+  if (access.response) return { response: access.response };
   const followed = await env.RICHDB.prepare(
     "SELECT 1 AS followed FROM follows WHERE user_id=? AND billionaire_slug=? LIMIT 1"
-  ).bind(user.id, slug).first();
+  ).bind(access.user.id, slug).first();
   if (!followed) return { response: json({ error: "Follow this person before changing alert preferences." }, 403) };
-  return { user };
+  return { user: access.user };
 }
 
 function shape(row) {
@@ -39,25 +40,22 @@ export async function onRequestGet({ request, env }) {
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ error: "Request origin is not allowed." }, 403);
-  const user = await getSessionUser(request, env);
-  if (!user) return json({ error: "Sign in to manage alerts for followed people." }, 401);
-
   let body;
   try { body = await request.json(); }
   catch { return json({ error: "A valid JSON request body is required." }, 400); }
 
   const slug = body?.slug;
+  if (!validSlug(slug)) return json({ error: "A valid person slug is required." }, 400);
+  const access = await getFollowedUser(request, env, slug);
+  if (access.response) return access.response;
+  const user = access.user;
   const values = [body?.newsEnabled, body?.eventsEnabled, body?.browserEnabled];
   const pushEnabled = typeof body?.pushEnabled === "boolean" ? body.pushEnabled : null;
-  if (!validSlug(slug) || values.some(value => typeof value !== "boolean")) {
+  if (values.some(value => typeof value !== "boolean")) {
     return json({ error: "A valid person slug and three boolean alert preferences are required." }, 400);
   }
 
-  const followed = await env.RICHDB.prepare(
-    "SELECT 1 AS followed FROM follows WHERE user_id=? AND billionaire_slug=? LIMIT 1"
-  ).bind(user.id, slug).first();
-  if (!followed) return json({ error: "Follow this person before changing alert preferences." }, 403);
-
+  // The Premium gate above verifies active paid membership and the follow feature release.
   // Older clients omit pushEnabled; preserve the stored choice during rollout.
   const previous = await env.RICHDB.prepare(
     "SELECT push_enabled FROM follow_alert_preferences WHERE user_id=? AND billionaire_slug=? LIMIT 1"

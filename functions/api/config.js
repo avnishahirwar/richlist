@@ -107,6 +107,8 @@ export async function onRequestGet({ env }) {
       premiumReady &&
       checkoutConfigured,
     premiumFeaturesLive: premiumReady,
+    premiumFollowsLive: premiumReady && env.PREMIUM_FOLLOWS_LIVE === "true",
+    premiumReportsLive: premiumReady && env.PREMIUM_REPORTS_LIVE === "true",
     pricePaise: 2800,
     currency: "INR",
     interval: "monthly"

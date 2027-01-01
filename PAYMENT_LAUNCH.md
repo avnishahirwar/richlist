@@ -43,6 +43,8 @@ After Preview isolation is verified, configure the following in Cloudflare Pages
 - Secret: `RAZORPAY_WEBHOOK_SECRET` (a new webhook signing secret)
 - Plain-text: `MEMBERSHIP_LAUNCH_ENABLED=true`
 - Plain-text: `PREMIUM_FEATURES_LIVE=true`
+- Plain-text: `PREMIUM_FOLLOWS_LIVE=true`
+- Plain-text: `PREMIUM_REPORTS_LIVE=true`
 
 Do not configure these test credentials in Production.
 
@@ -103,6 +105,8 @@ Then, only after the Preview acceptance tests, owner approval, merchant setup an
 
 - `MEMBERSHIP_LAUNCH_ENABLED=true`
 - `PREMIUM_FEATURES_LIVE=true`
+- `PREMIUM_FOLLOWS_LIVE=true`
+- `PREMIUM_REPORTS_LIVE=true`
 - `EMAIL_OTP_ENABLED=true`
 - `LOCAL_EMAIL_AUTH_ENABLED=true`
 

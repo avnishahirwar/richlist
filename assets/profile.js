@@ -474,6 +474,72 @@
     container.append(section);
   }
 
+  function premiumMembershipUrl() {
+    const next = window.location.pathname + window.location.search;
+    return rootPrefix + "membership.html?next=" + encodeURIComponent(next);
+  }
+
+  function goToPremium() {
+    window.location.href = premiumMembershipUrl();
+  }
+
+  function addProfilePdfButton() {
+    const actions = document.querySelector(".profile-hero .profile-action-row");
+    if (!actions || byId("profile-pdf-button")) return;
+
+    const button = make("button", "button button-outline",
+      locale === "hi" ? "PDF डाउनलोड करें" : "Download PDF");
+    button.id = "profile-pdf-button";
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      const reportWindow = window.open("about:blank", "_blank");
+      if (!reportWindow) {
+        status.textContent = locale === "hi"
+          ? "PDF खोलने के लिए pop-ups की अनुमति दें।"
+          : "Allow pop-ups to prepare your PDF.";
+        return;
+      }
+
+      reportWindow.document.open();
+      reportWindow.document.write("<!doctype html><title>RICHLIST PDF</title><p>Preparing your profile PDF…</p>");
+      reportWindow.document.close();
+
+      try {
+        const response = await fetch(
+          rootPrefix + "api/premium/profile-pdf?slug=" + encodeURIComponent(slug),
+          { credentials: "same-origin", cache: "no-store", headers: { accept: "text/html" } }
+        );
+        if (!response.ok) {
+          const result = await response.json().catch(() => ({}));
+          reportWindow.close();
+          status.textContent = result.error || (locale === "hi"
+            ? "PDF तैयार नहीं हो सका।"
+            : "The PDF could not be prepared.");
+          if ([401, 402, 503].includes(response.status)) goToPremium();
+          return;
+        }
+
+        const html = await response.text();
+        reportWindow.document.open();
+        reportWindow.document.write(html);
+        reportWindow.document.close();
+        reportWindow.focus();
+        window.setTimeout(() => {
+          try { reportWindow.print(); } catch { /* The user can print from the opened report. */ }
+        }, 600);
+      } catch {
+        reportWindow.close();
+        status.textContent = locale === "hi"
+          ? "PDF तैयार नहीं हो सका। दोबारा कोशिश करें।"
+          : "The PDF could not be prepared. Please try again.";
+      }
+    });
+
+    const shareButton = byId("share-button");
+    if (shareButton) actions.insertBefore(button, shareButton);
+    else actions.append(button);
+  }
+
   async function loadFollowState() {
     const followButton = byId("follow-button");
     if (!followButton) return;
@@ -490,12 +556,9 @@
         countNode.textContent = Number(countData.followerCount || 0).toLocaleString() + " followers";
       }
 
-      if (mineResponse.status === 401) {
-        followButton.textContent = "Sign in to follow";
-        followButton.addEventListener("click", () => {
-          const next = window.location.pathname + window.location.search;
-          window.location.href = "./account.html?next=" + encodeURIComponent(next);
-        });
+      if ([401, 402, 503].includes(mineResponse.status)) {
+        followButton.textContent = locale === "hi" ? "सब्सक्राइब करके Follow करें" : "Subscribe to Follow";
+        followButton.addEventListener("click", goToPremium);
         return;
       }
 
@@ -911,11 +974,7 @@
             : "A reliable public estimate of this person's individual net worth is not available; a personal wealth comparison or report card is therefore unavailable.")
           : tr("notComparable")));
     }
-    const techLink = make("a","button button-outline",tr("technical"));
-    techLink.href = "./technical-analysis.html?profile=" + encodeURIComponent(profile.slug);
-    actions.append(techLink);
     section.append(actions);
-    section.append(make("p","profile-meta",tr("technicalCopy")));
     const overview = document.querySelector(".profile-overview");
     if (overview) overview.insertAdjacentElement("afterend",section);
   }
@@ -1505,35 +1564,6 @@
     host.append(list);
   }
 
-  function renderInvestigationReportAccess(profile) {
-    const timeline = byId("profile-achievements");
-    if (!timeline || timeline.dataset.investigationSection === "mounted") return;
-    const section = make("section", "profile-detail-section investigation-report-section");
-    section.dataset.investigationSection = "mounted";
-    section.append(make("h2", "detail-heading",
-      locale === "hi" ? "जाँच एवं विस्तृत रिसर्च रिपोर्ट" : "Investigation & Research Dossier"));
-    section.append(make("p", "profile-meta",
-      locale === "hi"
-        ? "विस्तृत डोज़ियर में सार्वजनिक नियामकीय फाइलिंग, न्यायालयी रिकॉर्ड, कंपनी खुलासे, स्वामित्व संबंध और प्रतिष्ठित रिपोर्टिंग शामिल हो सकती है। आरोप, जाँच, समझौते, खारिज मामले और अंतिम निष्कर्ष अलग-अलग स्पष्ट किए जाएँगे।"
-        : "Where published, the extended dossier draws on public regulatory filings, court records, company disclosures, ownership evidence and reputable reporting. Allegations, investigations, settlements, dismissals and final findings are clearly distinguished."));
-    const teaser = make("div", "membership-teaser profile-premium-teaser");
-    const copy = make("div", "");
-    copy.append(make("div", "eyebrow", "PREMIUM RESEARCH"));
-    copy.append(make("h3", "", locale === "hi" ? "विस्तृत व्यक्ति-विशेष डोज़ियर" : "Extended person-specific dossier"));
-    copy.append(make("p", "profile-meta",
-      locale === "hi"
-        ? "विस्तृत रिसर्च डोज़ियर और डाउनलोड योग्य रिपोर्ट Premium workspace के लिए निर्धारित हैं। Premium checkout और access अभी जारी नहीं हैं।"
-        : "Extended research dossiers and downloadable reports are reserved for the Premium workspace. Premium checkout and access are not yet released."));
-    const price = make("div", "teaser-price");
-    const link = make("a", "button button-outline",
-      locale === "hi" ? "रिसर्च वर्कस्पेस देखें ↗" : "View research workspace ↗");
-    link.href = rootPrefix + "premium.html#dossier-section";
-    price.append(link);
-    teaser.append(copy, price);
-    section.append(teaser);
-    timeline.insertAdjacentElement("afterend", section);
-  }
-
   function renderProfileBiodataHeading() {
     const facts = byId("profile-facts");
     const heading = facts?.closest(".profile-detail-section")?.querySelector(".detail-heading");
@@ -1665,7 +1695,6 @@
     renderEducation(profile);
     renderHistoricalTimeline(profile);
     await renderMediaMentions(profile);
-    renderInvestigationReportAccess(profile);
     await Promise.all([
       renderVehicleCollection(profile),
       renderPersonalAssets(profile)
@@ -1803,6 +1832,7 @@
     addSocialProfiles(document.querySelector(".profile-photo-frame"), profile);
     renderPublicReferenceSources(profile);
     setupShare(displayName);
+    addProfilePdfButton();
     loadFollowState();
     import("/assets/person-updates.js?v=f63fde08cb2cfd12")
       .then(({ mountPersonUpdates }) => mountPersonUpdates({

@@ -1,4 +1,5 @@
-import { json, getSessionUser } from "../../_lib/auth.js";
+import { json } from "../../_lib/auth.js";
+import { requirePremium } from "../../_lib/premium_access.js";
 
 function safeHttpsUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
@@ -41,10 +42,9 @@ function readCachedArticles(row) {
 }
 
 export async function onRequestGet({ request, env }) {
-  const user = await getSessionUser(request, env);
-  if (!user) {
-    return json({ error: "Sign in with your free RICHLIST account to view your updates." }, 401);
-  }
+  const access = await requirePremium(request, env, "PREMIUM_FOLLOWS_LIVE");
+  if (access.response) return access.response;
+  const user = access.user;
   if (!env.RICHDB) {
     return json({ error: "The RICHLIST updates database is not configured." }, 503);
   }
