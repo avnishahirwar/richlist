@@ -66,11 +66,19 @@ export async function onRequestPost({ request, env }) {
     }
 
     const plan = await razorpayRequest(env, "/plans/" + encodeURIComponent(env.RAZORPAY_PLAN_ID));
-    const amount = Number(plan.item && plan.item.amount);
-    const currency = String(plan.item && plan.item.currency || "").toUpperCase();
+    const item = plan.item || {};
+    const amount = Number(item.amount);
+    const currency = String(item.currency || "").toUpperCase();
+    const hasSeparateTax = item.tax_inclusive !== true && (
+      Number(item.tax_rate || 0) > 0 ||
+      Boolean(item.tax_id) ||
+      Boolean(item.tax_group_id)
+    );
     if (plan.period !== "monthly" || Number(plan.interval) !== 1 ||
-        amount !== APPROVED_AMOUNT_PAISE || currency !== "INR") {
-      return json({ error: "The Razorpay plan must be exactly ₹28 INR per month. No subscription was created." }, 409);
+        amount !== APPROVED_AMOUNT_PAISE || currency !== "INR" || hasSeparateTax) {
+      return json({
+        error: "The Razorpay plan must have a final ₹28 INR monthly amount. Separate taxes or additional charges are not accepted."
+      }, 409);
     }
 
     const subscription = await razorpayRequest(env, "/subscriptions", "POST", {
