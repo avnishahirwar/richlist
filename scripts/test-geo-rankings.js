@@ -403,13 +403,34 @@ const strictWorldAgeProfiles = published
   .sort((a,b) => a.rank_global_personal_2026 - b.rank_global_personal_2026)
   .slice(0,50);
 assert.equal(strictWorldAgeProfiles.length,37);
+function expectedAgeAtValuation(profile) {
+  const parseDate = value => {
+    const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ""));
+    if (!match) return null;
+    const year = Number(match[1]), month = Number(match[2]), day = Number(match[3]);
+    const check = new Date(Date.UTC(year, month - 1, day));
+    if (check.getUTCFullYear() !== year || check.getUTCMonth() + 1 !== month || check.getUTCDate() !== day) return null;
+    return { year, month, day };
+  };
+  const valuation = parseDate(profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01");
+  const birth = profile.date_of_birth_status === "verified" ? parseDate(profile.date_of_birth) : null;
+  if (valuation && birth) {
+    let age = valuation.year - birth.year;
+    if (valuation.month < birth.month || (valuation.month === birth.month && valuation.day < birth.day)) age--;
+    return age >= 0 && age < 125 ? age : null;
+  }
+  if (profile.date_of_birth_status === "age_reported_only" &&
+      Number.isInteger(profile.reported_age) && profile.reported_age >= 0 && profile.reported_age < 125 &&
+      parseDate(profile.reported_age_as_of)) return profile.reported_age;
+  return null;
+}
 for (const profile of strictWorldAgeProfiles) {
-  if (!Number.isInteger(profile.reported_age)) continue;
-  const age = profile.reported_age;
+  const age = expectedAgeAtValuation(profile);
+  if (age === null) continue;
   assert.ok(globalHtml.includes('data-age="' + age + '"') && globalHtml.includes(age + " years"),
-    "English World directory must show the source-reported age for " + profile.slug + ".");
+    "English World directory must show the valuation-date age for " + profile.slug + ".");
   assert.ok(worldHtmlHiBatchThree.includes('data-age="' + age + '"') && worldHtmlHiBatchThree.includes(age + " वर्ष"),
-    "Hindi World directory must show the source-reported age for " + profile.slug + ".");
+    "Hindi World directory must show the valuation-date age for " + profile.slug + ".");
 }
 
 const personalRankFieldCounts = {
