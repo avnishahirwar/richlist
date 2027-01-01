@@ -8,14 +8,14 @@
 
 The Admin Ranking Coverage panel uses a target of 50 source-reviewed personal/geographic wealth ranks in each scope. The counts below come from the positive integer ranking fields in the canonical `data/billionaires.json` dataset; they are not the same as the number of published directory profiles.
 
-| Ranking | Individual/geographic ranks | Target | Remaining |
-| --- | ---: | ---: | ---: |
-| World | 41 | 50 | 9 |
-| India | 60 | 50 | 0 — target met |
-| Madhya Pradesh | 8 | 50 | 42 |
-| Bhopal | 3 | 50 | 47 |
+| Ranking | Eligible personal ranks | Raw positive rank fields | Target | Remaining |
+| --- | ---: | ---: | ---: | ---: |
+| World | 37 | 41 | 50 | 13 |
+| India | 58 | 60 | 50 | 0 — target met |
+| Madhya Pradesh | 5 | 12 | 50 | 45 |
+| Bhopal | 3 | 6 | 50 | 47 |
 
-India has more than 50 eligible rank records, so the requested Top 50 can be selected from its existing individual-rank data. The other three scopes do not yet have 50 independently ranked entries.
+A rank field alone does not qualify. To count toward the 50-person target, a published profile must also have a dated net-worth estimate and at least one HTTPS source, and the figure must not be family/group-linked or marked as not individually comparable. Positive rank fields that fail these checks remain visible as excluded research leads in Admin Coverage. India has more than 50 eligible personal ranks; the other three scopes still need independently supported entries.
 
 ## Production data-sync boundary
 
@@ -60,7 +60,7 @@ Source: [NDTV MPCG — Top 13 Richest Businessmen in Madhya Pradesh 2025 (articl
 
 ## Remaining work
 
-- Continue primary-source research for the 9 missing World, 42 missing Madhya Pradesh and 47 missing Bhopal personal ranks. India already meets the target of 50.
+- Continue primary-source research for the 13 missing World, 45 missing Madhya Pradesh and 47 missing Bhopal personal ranks. India already meets the target of 50.
 - Verify candidates one by one. Confirm that the record is the correct person, that the regional basis is appropriate, and that any personal wealth figure is individually attributable and dated. Do not fill remaining slots with guesses or copy stale third-party values.
 - Keep the public Top 100 pages and their current format unchanged while their verified source-backed coverage grows.
 - Add a net-worth time series only when at least two comparable, source-backed RICHLIST valuations exist. Do not generate a synthetic daily series from a stale annual estimate.

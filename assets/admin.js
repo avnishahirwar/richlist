@@ -157,7 +157,7 @@
           : "Target reached";
         const family = document.createElement("p");
         family.className = "admin-coverage-meta";
-        family.textContent = scope.familyLinkedEntries + " family/group-linked ranked entries · shown separately";
+        family.textContent = (scope.excludedRankEntries || 0) + " recorded rank fields excluded · family/group-linked or missing dated personal wealth";
 
         const candidateHeading = document.createElement("h4");
         candidateHeading.textContent = "Unranked research leads (" + (scope.candidates || []).length + ")";
@@ -169,7 +169,7 @@
           name.textContent = candidate.name;
           const detail = document.createElement("small");
           const notes = [candidate.location, candidate.sourceCount + " HTTPS sources",
-            candidate.hasWealthEstimate ? "dated estimate recorded" : "personal wealth estimate not established",
+            candidate.excludedRankReason || (candidate.hasWealthEstimate ? "dated estimate recorded" : "personal wealth estimate not established"),
             candidate.familyLinked ? "family/group-linked" : ""].filter(Boolean);
           detail.textContent = notes.join(" · ");
           item.append(name, detail);
