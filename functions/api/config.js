@@ -76,9 +76,9 @@ export async function onRequestGet({ env }) {
   // First-party D1 email auth uses its own SMTP sender. Never change the shared Supabase SMTP settings.
   const smtpReady = isSmtpConfigured(env);
   const smtpDiagnostics = {
-    hostAllowed: /^(?:smtp\\.gmail\\.com|smtp(?:pro)?\\.zoho\\.(?:com|in|eu|jp|sa|com\\.au|com\\.cn))$/i.test(String(env.SMTP_HOST || "").trim()),
-    usernameValid: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(String(env.SMTP_USERNAME || "").trim()),
-    fromValid: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(String(env.SMTP_FROM || env.SMTP_USERNAME || "").trim()),
+    hostAllowed: /^(?:smtp\.gmail\.com|smtp(?:pro)?\.zoho\.(?:com|in|eu|jp|sa|com\.au|com\.cn))$/i.test(String(env.SMTP_HOST || "").trim()),
+    usernameValid: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(env.SMTP_USERNAME || "").trim()),
+    fromValid: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(env.SMTP_FROM || env.SMTP_USERNAME || "").trim()),
     portAllowed: Number(env.SMTP_PORT || 465) === 465,
     passwordPresent: typeof env.SMTP_PASSWORD === "string" && env.SMTP_PASSWORD.length > 0
   };
