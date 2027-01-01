@@ -382,13 +382,25 @@ for (const [slug,[rank,wealth,isFamily]] of Object.entries(worldBatchThree)) {
   assert.ok(isFamily?html.includes("Individual comparison unavailable")||html.includes("व्यक्तिगत तुलना उपलब्ध नहीं"):html.includes("Individual wealth comparison")||html.includes("व्यक्तिगत संपत्ति तुलना"),relative+" must disclose comparison eligibility.");
  }
 }
-const newWorldAges=[[87,"87 years"],[91,"91 years"],[40,"40 years"],[34,"34 years"],[44,"44 years"],[55,"55 years"]];
 const worldHtmlHiBatchThree=fs.readFileSync(new URL("../hi/global-top-100.html",import.meta.url),"utf8");
-for(const [age,label] of newWorldAges){
- assert.ok(globalHtml.includes('data-age="'+age+'"'),"English World directory must expose age "+age+".");
- assert.ok(globalHtml.includes(label),"English World directory must display "+label+".");
- assert.ok(worldHtmlHiBatchThree.includes('data-age="'+age+'"'),"Hindi World directory must expose age "+age+".");
- assert.ok(worldHtmlHiBatchThree.includes(age+" वर्ष"),"Hindi World directory must display "+age+" वर्ष.");
+const strictWorldAgeProfiles = published
+  .filter(profile => Number.isInteger(profile.rank_global_personal_2026) &&
+    profile.rank_global_personal_2026 > 0 &&
+    String(profile.estimated_net_worth || "").trim() &&
+    String(profile.as_of_date || "").trim() &&
+    profile.compare_eligible !== false &&
+    !/family|group|joint|combined/i.test(String(profile.wealth_scope || "")) &&
+    profile.sources?.some(source => String(source.url || "").startsWith("https://")))
+  .sort((a,b) => a.rank_global_personal_2026 - b.rank_global_personal_2026)
+  .slice(0,50);
+assert.equal(strictWorldAgeProfiles.length,37);
+for (const profile of strictWorldAgeProfiles) {
+  if (!Number.isInteger(profile.reported_age)) continue;
+  const age = profile.reported_age;
+  assert.ok(globalHtml.includes('data-age="' + age + '"') && globalHtml.includes(age + " years"),
+    "English World directory must show the source-reported age for " + profile.slug + ".");
+  assert.ok(worldHtmlHiBatchThree.includes('data-age="' + age + '"') && worldHtmlHiBatchThree.includes(age + " वर्ष"),
+    "Hindi World directory must show the source-reported age for " + profile.slug + ".");
 }
 
 const personalRankFieldCounts = {
