@@ -42,6 +42,7 @@ assert.ok(!membership.includes("Create a free RICHLIST account"));
 const config = read("functions/api/config.js");
 assert.match(config, /signupEnabled:\s*false/);
 assert.match(config, /pricePaise:\s*2800/);
+assert.ok(config.includes("PREMIUM_FOLLOWS_LIVE"), "Premium Follow must have a separate release gate.");
 assert.ok(!config.includes("pricePaise: 99900"));
 
 const createSubscription = read("functions/api/billing/create-subscription.js");
@@ -96,6 +97,10 @@ assert.ok(!google.includes("INSERT INTO users"));
 assert.ok(google.includes("}, 402)"));
 assert.ok(!supabase.includes("INSERT INTO users"));
 assert.ok(supabase.includes("}, 402)"));
+
+const profileTemplate = read("profile.html");
+assert.ok(profileTemplate.includes("₹28"));
+assert.ok(!profileTemplate.includes("₹999"));
 
 const account = read("account.html");
 assert.ok(account.includes("₹28"));
