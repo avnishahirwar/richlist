@@ -215,7 +215,6 @@ export async function onRequest(context) {
   }
 
   const started = Date.now();
-  const method = context.request.method.toUpperCase();
   const route = routeGroup(url.pathname);
   let response;
   try {
