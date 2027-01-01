@@ -26,8 +26,6 @@ const SOCIAL_PROVIDERS = [
 export async function onRequestGet({ env }) {
   const premiumReady = env.PREMIUM_FEATURES_LIVE === "true";
   const checkoutConfigured = Boolean(
-    env.SUPABASE_URL &&
-    env.SUPABASE_PUBLISHABLE_KEY &&
     env.RAZORPAY_KEY_ID &&
     env.RAZORPAY_KEY_SECRET &&
     env.RAZORPAY_PLAN_ID &&
