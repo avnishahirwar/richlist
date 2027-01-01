@@ -117,7 +117,9 @@
       const card = make("article", "profile-ranking-card");
       const sourceRank = sourceRanked ? item.sourceRank : null;
       const labelText = sourceRank
-        ? item.plainLabel + (hindi ? " · स्रोत रैंक" : " · SOURCE RANK") + " · " + sourceRank.publisher
+        ? (item.key === "india"
+          ? (hindi ? "भारत स्रोत रैंक" : "INDIA SOURCE RANK")
+          : (hindi ? "विश्व स्रोत रैंक" : "WORLD SOURCE RANK")) + " · " + sourceRank.publisher
         : item.plainLabel + " · 2026";
       card.append(make("div", "profile-ranking-label", labelText));
       card.append(make("strong", "profile-ranking-value", numeric === null ? "—" : "#" + numeric));
