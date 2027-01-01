@@ -1421,3 +1421,19 @@ input,select,textarea{font-family:inherit}
   .auth-email-actions .button{min-height:50px;font-size:11px}
   .google-signin-host{justify-content:center;min-height:44px;margin:0}
 }
+
+/* Keep the account status message out of the unavailable state and prevent a first-paint flash. */
+#membership-message.hidden{display:none!important}
+#auth-unavailable .auth-unavailable-mark{
+  display:grid!important;
+  place-items:center!important;
+  width:58px!important;
+  height:58px!important;
+  margin:0 auto 18px!important;
+  border:1px solid rgba(242,216,158,.72)!important;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 28%,rgba(242,216,158,.2),rgba(217,182,110,.055) 68%,rgba(7,12,20,.3))!important;
+  color:#f2d89e!important;
+  font:30px Georgia,"Times New Roman",serif!important;
+  box-shadow:0 0 0 5px rgba(217,182,110,.045),0 8px 28px rgba(0,0,0,.2)!important;
+}
