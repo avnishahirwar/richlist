@@ -95,7 +95,7 @@
           : "Target reached";
         const family = document.createElement("p");
         family.className = "admin-coverage-meta";
-        family.textContent = scope.familyLinkedEntries + " family/group-linked ranked entries · shown separately";
+        family.textContent = scope.nonPersonalRankedEntries + " family/group-linked or non-individual ranked entries excluded from the 50-person count";
 
         const candidateHeading = document.createElement("h4");
         candidateHeading.textContent = "Unranked research leads (" + (scope.candidates || []).length + ")";
