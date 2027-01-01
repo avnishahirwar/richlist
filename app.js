@@ -326,6 +326,9 @@
       );
     }
 
+    // Every geographic scope shows at most 50 entries; smaller regional lists stay at their verified size.
+    visible = visible.slice(0, 50);
+
     const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
     count.textContent = hindi
       ? visible.length + " प्रोफ़ाइल · " + rankViewLabel
