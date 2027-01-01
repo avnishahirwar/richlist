@@ -513,9 +513,9 @@
           const result = await response.json().catch(() => ({}));
           reportWindow.close();
           status.textContent = result.error || (locale === "hi"
-            ? "PDF डाउनलोड करने के लिए Premium सदस्यता आवश्यक है।"
-            : "An active Premium subscription is required for PDF downloads.");
-          goToPremium();
+            ? "PDF तैयार नहीं हो सका।"
+            : "The PDF could not be prepared.");
+          if ([401, 402, 503].includes(response.status)) goToPremium();
           return;
         }
 
