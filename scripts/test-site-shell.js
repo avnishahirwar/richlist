@@ -54,7 +54,7 @@ assert.ok(english.header.includes('href="/global-top-100.html"'));
 assert.ok(english.header.includes('href="/india-top-100.html"'));
 assert.ok(english.header.includes('href="/compare.html"'));
 assert.ok(english.header.includes('href="/account.html"'));
-assert.ok(english.header.includes('href="/hi/"'));
+assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(hindi.header.includes('href="/hi/today.html"'));
 assert.ok(hindi.header.includes('href="/hi/global-top-100.html" aria-current="page"'));
 assert.ok(hindi.header.includes('href="/hi/compare.html"'));
@@ -77,8 +77,8 @@ for (const path of [
 
 assert.ok(english.footer.includes("dated public-source estimates"));
 assert.ok(hindi.footer.includes("सार्वजनिक शोध"));
-assert.ok(buildSiteHeader("/elon-musk.html").includes('href="/hi/elon-musk.html"'));
-assert.ok(buildSiteHeader("/hi/elon-musk.html").includes('href="/elon-musk.html"'));
+assert.ok(buildSiteHeader("/elon-musk.html").includes('data-language-hi="/hi/elon-musk.html"'));
+assert.ok(buildSiteHeader("/hi/elon-musk.html").includes('data-language-en="/elon-musk.html"'));
 assert.ok(buildSiteHeader("/about.html").includes('data-language-hi="/hi/"'));
 assert.ok(buildSiteHeader("/elon-musk.html").includes('data-language-hi="/hi/elon-musk.html"'));
 assert.ok(buildSiteHeader("/hi/elon-musk.html").includes('data-language-en="/elon-musk.html"'));
