@@ -9,15 +9,18 @@ const KEY_PATTERN = /^[a-z0-9][a-z0-9:_-]{0,159}$/i;
 
 function hasHttpsEvidence(payload) {
   const urls = [];
-  if (typeof payload.source_url === "string") urls.push(payload.source_url);
-  if (Array.isArray(payload.sources)) {
-    for (const item of payload.sources) {
-      if (item && typeof item === "object") {
-        if (typeof item.url === "string") urls.push(item.url);
-        if (typeof item.source_url === "string") urls.push(item.source_url);
-      }
+  const walk = node => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach(walk);
+      return;
     }
-  }
+    for (const [key, value] of Object.entries(node)) {
+      if (typeof value === "string" && (key === "url" || key.endsWith("_url"))) urls.push(value);
+      else if (value && typeof value === "object") walk(value);
+    }
+  };
+  walk(payload);
   return urls.some(value => {
     try { return new URL(value).protocol === "https:"; } catch { return false; }
   });
@@ -123,7 +126,7 @@ export async function onRequestPost({ request, env }) {
         access.db.prepare(
           "INSERT INTO intel_live_record_overrides (record_type,record_key,status,operation,payload_json,base_release_id,revision_number,actor_email,change_reason,created_at,updated_at) " +
           "VALUES (?,?,'deleted','deleted',?,?,?,?,?,?,?) ON CONFLICT(record_type,record_key) DO UPDATE SET status='deleted',operation='deleted',payload_json=excluded.payload_json,base_release_id=excluded.base_release_id,revision_number=excluded.revision_number,actor_email=excluded.actor_email,change_reason=excluded.change_reason,updated_at=excluded.updated_at"
-        ).bind(recordType, recordKey, payloadJson, release.release_id, revision, access.user.email, reason, existingOverride ? now : now, now),
+        ).bind(recordType, recordKey, payloadJson, release.release_id, revision, access.user.email, reason, now, now),
         access.db.prepare(
           "INSERT INTO intel_admin_audit (audit_id,actor_email,action,entity_type,entity_key,before_json,after_json,reason,created_at) VALUES (?,?,?,?,?,?,?,?,?)"
         ).bind(crypto.randomUUID(), access.user.email, "published_delete", recordType, recordKey, payloadJson, null, reason, now)
@@ -166,7 +169,7 @@ export async function onRequestPost({ request, env }) {
     await access.db.batch([
       access.db.prepare(
         "INSERT INTO intel_live_record_overrides (record_type,record_key,status,operation,payload_json,base_release_id,revision_number,actor_email,change_reason,created_at,updated_at) " +
-        "VALUES (?,?,'published',?,?,?,?,?,?,?,?,?) ON CONFLICT(record_type,record_key) DO UPDATE SET status='published',operation=excluded.operation,payload_json=excluded.payload_json,base_release_id=excluded.base_release_id,revision_number=excluded.revision_number,actor_email=excluded.actor_email,change_reason=excluded.change_reason,updated_at=excluded.updated_at"
+        "VALUES (?,?,'published',?,?,?,?,?,?,?,?) ON CONFLICT(record_type,record_key) DO UPDATE SET status='published',operation=excluded.operation,payload_json=excluded.payload_json,base_release_id=excluded.base_release_id,revision_number=excluded.revision_number,actor_email=excluded.actor_email,change_reason=excluded.change_reason,updated_at=excluded.updated_at"
       ).bind(recordType, recordKey, action, payloadJson, release.release_id, revision, access.user.email, reason, now, now),
       access.db.prepare(
         "INSERT INTO intel_admin_audit (audit_id,actor_email,action,entity_type,entity_key,before_json,after_json,reason,created_at) VALUES (?,?,?,?,?,?,?,?,?)"
