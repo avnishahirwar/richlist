@@ -64,3 +64,10 @@ Status: feature-branch implementation. This document describes the new admin wor
 - Family/group-linked entries are separately counted and labelled. A shared family estimate is not presented as separate personal wealth.
 - Profiles move through private editorial draft, source review, GitHub PR/CI and first-party data sync. The Admin panel does not publish directly.
 - Interactive admin use remains gated on a verified owner sign-in session and the private RICHLIST_ADMIN_EMAILS allowlist. This UI change does not enable a sign-in provider, email OTP, password auth or any production access setting.
+
+
+### Individual ranking count policy — 1 January 2027
+
+- The 50-person coverage target excludes records where `compare_eligible=false`, including shared/joint family fortunes and records explicitly marked as not individually attributable.
+- Excluded rank entries remain visible in the Admin coverage panel as a separate non-individual count; they do not inflate the individual 50-person target.
+- Profiles with no supported personal wealth estimate remain research leads or unranked records and must not be promoted using company turnover, family holdings or name-only Google snippets.
