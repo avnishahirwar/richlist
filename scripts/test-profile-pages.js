@@ -123,6 +123,10 @@ for (const profile of published) {
     assert.ok(!html.includes("ADVANCED RESEARCH"),
       localePath + " must not advertise the old Advanced Research package.");
     assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
+      ? 'href="../membership.html"'
+      : 'href="./membership.html"'),
+      localePath + " must link to the root Premium Account page.");
+    assert.ok(html.includes(localePath.startsWith("hi" + path.sep)
       ? "प्रोफ़ाइल PDF में डाउनलोड करें"
       : "download their profile information as a PDF"),
       localePath + " must describe the Follow and profile PDF benefits.");
