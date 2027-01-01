@@ -394,7 +394,7 @@
   async function refreshLivePublishedProfiles() {
     try {
       const liveDirectory = await fetchLiveDirectory();
-      const { applyLiveProfileOverlays } = await import("/assets/profile-live-overlays.js?v=live-overlay-20270101");
+      const { applyLiveProfileOverlays } = await import("/assets/profile-live-overlays.js?v=21ed7effa3486942");
       const nextProfiles = applyLiveProfileOverlays(
         profiles,
         liveDirectory.records,
