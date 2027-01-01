@@ -143,7 +143,7 @@ for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
   assert.equal(currentRows.length, 37,
     relativePath + " must show only the 37 currently eligible, individually ranked World profiles.");
   for (const match of currentRows) {
-    const slug = match[0].match(/class="person-link" href="[^"]*?([^/.?#]+)(?:\\.html)?"/)?.[1];
+    const slug = match[0].match(/class="person-link" href="[^"]*?([^/.?#]+)(?:\.html)?"/)?.[1];
     const profile = people.find(item => item.slug === slug);
     assert.ok(profile, relativePath + " must link a published person: " + slug);
     const scope = String(profile.wealth_scope || "").toLowerCase();
