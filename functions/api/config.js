@@ -75,15 +75,20 @@ export async function onRequestGet({ env }) {
 
   // First-party D1 email auth uses its own SMTP sender. Never change the shared Supabase SMTP settings.
   const smtpReady = isSmtpConfigured(env);
+  const smtpDiagnostics = {
+    hostAllowed: /^(?:smtp\\.gmail\\.com|smtp(?:pro)?\\.zoho\\.(?:com|in|eu|jp|sa|com\\.au|com\\.cn))$/i.test(String(env.SMTP_HOST || "").trim()),
+    usernameValid: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(String(env.SMTP_USERNAME || "").trim()),
+    fromValid: /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(String(env.SMTP_FROM || env.SMTP_USERNAME || "").trim()),
+    portAllowed: Number(env.SMTP_PORT || 465) === 465,
+    passwordPresent: typeof env.SMTP_PASSWORD === "string" && env.SMTP_PASSWORD.length > 0
+  };
   const localEmailAuthEnabled = env.LOCAL_EMAIL_AUTH_ENABLED === "true" && smtpReady;
   const emailOtpEnabled = env.EMAIL_OTP_ENABLED === "true" && smtpReady;
   const passwordResetEnabled = env.PASSWORD_RESET_ENABLED === "true" &&
     env.LOCAL_EMAIL_AUTH_ENABLED === "true" &&
     smtpReady;
   // Kept for older Supabase-auth UI integrations; the RICHLIST local OTP flow does not depend on it.
-  const emailOtpDelivery = env.PUBLIC_EMAIL_AUTH_ENABLED === "true"
-    ? "custom_smtp_configured"
-    : "not_configured";
+  const emailOtpDelivery = smtpReady ? "smtp_configured" : "not_configured";
 
   return json({
     supabaseConfigured: Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY),
@@ -98,6 +103,7 @@ export async function onRequestGet({ env }) {
     emailOtpEnabled,
     passwordResetEnabled,
     emailOtpDelivery,
+    ...(env.AUTH_DIAGNOSTICS_ENABLED === "true" ? { smtpDiagnostics } : {}),
     subscriptionEnabled: env.MEMBERSHIP_LAUNCH_ENABLED === "true" &&
       premiumReady &&
       checkoutConfigured,
