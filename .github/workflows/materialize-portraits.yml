@@ -58,7 +58,7 @@ jobs:
 
       - name: Download, optimize and cache-version licensed portraits
         run: node scripts/materialize-portraits.js
-      - name: Regenerate bilingual static profiles and image metadata
+      - name: Regenerate English static profiles and image metadata
         run: |
           node scripts/sync-profile-static-content.js
           node scripts/optimize-seo-metadata.js
