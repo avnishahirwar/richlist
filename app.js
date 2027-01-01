@@ -67,6 +67,10 @@
     const value = Number(rankValueForScope[scope]?.(profile));
     return Number.isInteger(value) && value > 0 ? value : null;
   };
+
+  // Keep Gautam Adani discoverable in every homepage view without assigning
+  // an unsupported personal rank where the source records a joint fortune.
+  const homepageAlwaysVisibleProfileSlugs = new Set(["gautam-adani"]);
   const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
   let selectedRankScope = document.getElementById("home-rank-scope-filter") ? "bhopal" : "world";
   const setRankScopeButtonState = () => {
@@ -244,8 +248,8 @@
     const note = document.createElement("p");
     note.className = "market-table-note";
     note.textContent = hindi
-      ? "यहाँ केवल " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal) + " दिखाई जाती है।"
-      : "Only the " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal).toLowerCase() + " is shown.";
+      ? "केवल चुने हुए क्षेत्र की व्यक्तिगत रैंक दिखाई जाती है। बिना सत्यापित व्यक्तिगत रैंक वाली विशेष प्रोफाइल में — दिखेगा।"
+      : "Only the selected region's personal rank is shown. Featured profiles without a reviewed personal rank display —.";
     grid.append(scroll,note);
   }
 
@@ -255,7 +259,9 @@
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
-    const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null);
+    const rankedProfiles = profiles.filter(profile =>
+      getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)
+    );
 
     let visible = rankedProfiles.filter(profile => {
       const searchable = [
@@ -286,7 +292,13 @@
         return direction * (ageA - ageB);
       });
     } else {
-      visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope));
+      visible.sort((a,b)=>{
+        const rankA = getRankValue(a, selectedRankScope);
+        const rankB = getRankValue(b, selectedRankScope);
+        if (rankA === null) return rankB === null ? 0 : 1;
+        if (rankB === null) return -1;
+        return rankA - rankB;
+      });
     }
 
     const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
