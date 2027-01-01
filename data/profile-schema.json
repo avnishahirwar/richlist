@@ -1376,6 +1376,97 @@
       "minimum": 1,
       "maximum": 100,
       "description": "Separate Forbes World's Billionaires 2026 annual-list source rank, valued 1 March 2026. Do not copy into rank_global_2026 or rank_global_personal_2026, which represent RICHLIST's separate current/global rank model."
+    },
+    "source_rankings": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Publisher-specific rankings kept separate from RICHLIST person-level rankings; use only in the scope and with the exact source/methodology stated.",
+      "properties": {
+        "world": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "rank": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "publisher": {
+              "type": "string"
+            },
+            "list_name": {
+              "type": "string"
+            },
+            "valuation_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "estimate_usd_billion": {
+              "type": "number",
+              "minimum": 0
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "wealth_scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rank",
+            "publisher",
+            "list_name",
+            "valuation_date",
+            "source_url",
+            "wealth_scope"
+          ]
+        },
+        "india": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "rank": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "publisher": {
+              "type": "string"
+            },
+            "list_name": {
+              "type": "string"
+            },
+            "valuation_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "estimate_usd_billion": {
+              "type": "number",
+              "minimum": 0
+            },
+            "source_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "wealth_scope": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rank",
+            "publisher",
+            "list_name",
+            "valuation_date",
+            "source_url",
+            "wealth_scope"
+          ]
+        }
+      }
     }
   }
 }
