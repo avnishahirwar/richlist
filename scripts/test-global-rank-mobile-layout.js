@@ -22,7 +22,7 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   const bySlug=new Map(people.map(profile=>[profile.slug,profile]));
   for(let i=0;i<rows.length;i++){
     const row=rows[i];
-    const slug=row.match(/class="person-link" href="[^"]*?([^/.?#]+)(?:\\.html)?"/)?.[1];
+    const slug=row.match(/class="person-link" href="[^"]*?([^/.?#]+)(?:\.html)?"/)?.[1];
     const person=bySlug.get(slug);
     assert.ok(person && Number.isInteger(person.rank_global_personal_2026) && person.rank_global_personal_2026>0 &&
       person.compare_eligible!==false && !/family|group|joint|combined/i.test(String(person.wealth_scope||"")) &&
