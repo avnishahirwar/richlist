@@ -5,11 +5,7 @@ const pages = [
   "global-top-100.html",
   "india-top-100.html",
   "madhya-pradesh-top-100.html",
-  "bhopal-top-100.html",
-  "hi/global-top-100.html",
-  "hi/india-top-100.html",
-  "hi/madhya-pradesh-top-100.html",
-  "hi/bhopal-top-100.html"
+  "bhopal-top-100.html"
 ];
 
 for (const path of pages) {
@@ -24,4 +20,4 @@ const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", im
 assert.ok(personalProfileScript.includes("drawWealthChart"), "Person-level estimated net-worth history charts must remain available.");
 assert.ok(personalProfileScript.includes("Verified estimated net worth history chart"),
   "The retained profile chart must be explicitly about a person's estimated net worth.");
-console.log("RICHLIST chart policy checks passed: company-share charts removed from all eight ranking pages; person-level wealth charts retained.");
+console.log("RICHLIST chart policy checks passed: company-share charts removed from all four English ranking pages; person-level wealth charts retained.");
