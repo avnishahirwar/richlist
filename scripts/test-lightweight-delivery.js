@@ -52,7 +52,7 @@ assert.ok(hasScriptTag(home, "./assets/age.js"), "Homepage age helper must remai
 assert.ok(hasScriptTag(home, "./app.js"), "Homepage application must remain deferred.");
 
 const guestMembershipScripts = scripts(read("membership.html"));
-assert.ok(hasScriptTag(guestMembershipScripts, "/assets/subscription.js"),
+assert.ok(hasScriptTag(guestMembershipScripts, "./assets/subscription.js"),
   "The guest Premium checkout application must be deferred.");
 assert.ok(!hasScriptTag(guestMembershipScripts, "./assets/membership.js"),
   "The guest checkout page must not load the pre-existing-account sign-in application.");
