@@ -338,15 +338,24 @@ function listPublicHtmlFiles(directory, output = []) {
 
 function removeRetiredHindiLinks(html) {
   let removed = 0;
-  const updated = html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a\\s*>/gi, anchor => {
-    const match = anchor.match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i);
+  const updated = html.replace(/<a\b[^>]*>[\s\S]*?<\/a\s*>/gi, anchor => {
+    const match = anchor.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
     if (!match) return anchor;
     const href = match[2].trim();
-    const pathname = href.split(/[?#]/, 1)[0].toLowerCase();
-    const relativePath = pathname.replace(/^(?:\\.\\.\\/|\\.\\/)+/, "");
-    const isRetiredHindiRoute = pathname === "/hi" || pathname.startsWith("/hi/") ||
-      relativePath === "hi" || relativePath.startsWith("hi/");
-    if (!isRetiredHindiRoute) return anchor;
+    let pathname = href.split(/[?#]/, 1)[0];
+    if (/^https?:\/\//i.test(href)) {
+      try {
+        const url = new URL(href);
+        if (url.origin !== "https://richlist.pages.dev") return anchor;
+        pathname = url.pathname;
+      } catch {
+        return anchor;
+      }
+    }
+    const segments = pathname.replace(/\\/g, "/")
+      .split("/")
+      .filter(segment => segment && segment !== "." && segment !== "..");
+    if (!segments.length || segments[0].toLowerCase() !== "hi") return anchor;
     removed++;
     return "";
   });
