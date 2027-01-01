@@ -3,7 +3,7 @@ import fs from "node:fs";
 
 const styles=fs.readFileSync("styles.css","utf8");
 assert.match(styles,/\.ranking-table-global \.rank-stack-grid[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/,
-  "Global Top 100 mobile ranks must use a two-column grid.");
+  "Global Top 50 mobile ranks must use a two-column grid.");
 assert.match(styles,/@media\s*\(max-width:\s*760px\)[\s\S]*?\.ranking-table-global tbody \.ranking-row/,
   "The stacked rank cards must activate at the phone breakpoint.");
 assert.match(styles,/\.ranking-table-global \.rank-entry\{[\s\S]*?min-height:58px/,
@@ -17,7 +17,7 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   assert.ok(html.includes('class="ranking-table ranking-table-global"'),path+" must use the global table style.");
   assert.ok(html.includes('class="rank-stack-mobile-heading"'),path+" must include the mobile Rank heading.");
   const rows=[...html.matchAll(/<tr class="ranking-row"[\s\S]*?<\/tr>/g)].map(match=>match[0]);
-  assert.equal(rows.length,54,path+" must retain all 54 current ranking rows.");
+  assert.equal(rows.length,50,path+" must retain exactly 50 public World ranking rows.");
   for(let i=0;i<rows.length;i++){
     const row=rows[i];
     const desktop=[...row.matchAll(/<td class="rank-cell[^"]*" data-rank-key="([^"]+)"/g)].map(m=>m[1]);
@@ -31,4 +31,15 @@ for(const path of ["global-top-100.html","hi/global-top-100.html"]){
   }
 }
 
-console.log("RICHLIST Global Top 100 mobile rank checks passed: EN + HI, 54 rows each, four geographic ranks per mobile card.");
+console.log("RICHLIST Global Top 100 mobile rank checks passed: EN + HI, 50 rows each, four geographic ranks per mobile card.");
+
+const generator = fs.readFileSync("scripts/sync-published-global-profiles.js", "utf8");
+assert.ok(generator.includes("const topFiftyRows = deduped.slice(0, 50);"),
+  "The source sync must cap the generated public World list at 50 rows.");
+assert.ok(generator.includes("annualSourceProfilesRetainedInResearch"),
+  "Annual-source profiles must remain in research data rather than append to the public Top 50.");
+for (const path of ["global-top-100.html","hi/global-top-100.html"]) {
+  const html = fs.readFileSync(path,"utf8");
+  assert.ok(!html.includes('id="annual-global-snapshot"'),
+    path + " must not append a second annual-source list beneath the public Top 50.");
+}
