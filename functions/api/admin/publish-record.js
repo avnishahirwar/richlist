@@ -5,6 +5,19 @@ import { getEffectiveRecords } from "../../_lib/live_overrides.js";
 
 const RECORD_TYPES = new Set(["person", "company", "country", "ownership"]);
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+const PERSONAL_RANK_PATHS = [
+  ["rank_global_personal_2026"],
+  ["rank_india_personal_2026"],
+  ["regional_rankings","madhya_pradesh_2026"],
+  ["regional_rankings","bhopal_2026"]
+];
+function readRank(payload,path) {
+  return path.reduce((value,key)=>value && typeof value==="object" ? value[key] : undefined,payload);
+}
+function isFamilyLinked(payload) {
+  return /family|group|joint|combined/i.test(String(payload.wealth_scope || "")) ||
+    payload.compare_eligible === false;
+}
 const KEY_PATTERN = /^[a-z0-9][a-z0-9:_-]{0,159}$/i;
 
 function hasHttpsEvidence(payload) {
@@ -34,11 +47,24 @@ export function validateForPublic(recordType, recordKey, payload) {
   }
   if (recordType === "person") {
     if (payload.status !== "published") errors.push("A person can be published only when status is set to published.");
-    if (payload.estimated_net_worth !== undefined && payload.estimated_net_worth !== null &&
-        String(payload.estimated_net_worth).trim()) {
-      if (!DATE_ONLY.test(String(payload.as_of_date || ""))) errors.push("A published wealth estimate requires an ISO valuation date (YYYY-MM-DD).");
+    const hasEstimate = payload.estimated_net_worth !== undefined && payload.estimated_net_worth !== null &&
+      String(payload.estimated_net_worth).trim();
+    if (hasEstimate) {
+      const date = String(payload.as_of_date || "");
+      const parsed = DATE_ONLY.test(date) ? new Date(date + "T00:00:00.000Z") : null;
+      if (!parsed || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0,10) !== date) {
+        errors.push("A published wealth estimate requires a valid ISO valuation date (YYYY-MM-DD).");
+      }
       if (!String(payload.currency || "").trim()) errors.push("A published wealth estimate requires its currency.");
       if (!String(payload.wealth_scope || "").trim()) errors.push("A published wealth estimate requires an explicit wealth scope.");
+    }
+    const hasPersonalRank = PERSONAL_RANK_PATHS.some(path => {
+      const value = readRank(payload,path);
+      return Number.isInteger(value) && value > 0;
+    });
+    if (hasPersonalRank && (!hasEstimate || !DATE_ONLY.test(String(payload.as_of_date || "")) ||
+        !hasHttpsEvidence(payload) || isFamilyLinked(payload))) {
+      errors.push("Personal ranks require a dated, individually attributable personal-wealth estimate and an HTTPS source; family/group-linked estimates cannot be ranked.");
     }
   }
   if (recordType === "country") {
