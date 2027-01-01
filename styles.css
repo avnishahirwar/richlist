@@ -1393,7 +1393,7 @@ input,select,textarea{font-family:inherit}
 .auth-heading p{margin-bottom:4px}
 .auth-provider-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .auth-provider-grid[hidden],.google-signin-host[hidden]{display:none!important}
-.provider-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 14px;border:1px solid #354357;border-radius:10px;background:rgba(255,255,255,.035);color:#f0ece4;font:600 12px inherit}
+.provider-button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 14px;border:1px solid #354357;border-radius:10px;background:rgba(255,255,255,.035);color:#f0ece4;font-family:inherit;font-size:12px;font-weight:600}
 .provider-button:hover{border-color:rgba(217,182,110,.65);background:rgba(217,182,110,.07)}
 .provider-mark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(217,182,110,.12);color:var(--gold2);font-size:10px}
 .auth-separator{display:flex;align-items:center;gap:12px;color:#8390a0;font-size:9px;letter-spacing:.18em}
@@ -1401,7 +1401,7 @@ input,select,textarea{font-family:inherit}
 .auth-email-panel{display:grid;gap:4px}
 .auth-field{display:grid;gap:8px;margin:8px 0 12px}
 .auth-label{color:#d9c9a8;font-size:11px;font-weight:600;letter-spacing:.035em}
-.auth-input{display:block;width:100%;min-height:50px;padding:13px 15px;border:1px solid #354357;border-radius:10px;background:#090f18;color:#f7f3eb;font:400 16px/1.4 inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+.auth-input{display:block;width:100%;min-height:50px;padding:13px 15px;border:1px solid #354357;border-radius:10px;background:#090f18;color:#f7f3eb;font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;outline:none;transition:border-color .18s,box-shadow .18s}
 .auth-input::placeholder{color:#667386}
 .auth-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,182,110,.12)}
 .auth-input:disabled{opacity:.55;cursor:not-allowed}
