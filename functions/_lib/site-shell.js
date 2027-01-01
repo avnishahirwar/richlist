@@ -1,14 +1,10 @@
 const EN_LINKS = [
   ["/", "Home"],
-  ["/today.html", "Today"],
-  ["/compare.html", "Compare"],
-  ["/membership.html", "Premium & Account"]
+  ["/membership.html", "Premium Account"]
 ];
 
 const HI_LINKS = [
   ["/hi/", "होम"],
-  ["/hi/today.html", "आज"],
-  ["/hi/compare.html", "तुलना"],
   ["/membership.html", "Premium / खाता"]
 ];
 
