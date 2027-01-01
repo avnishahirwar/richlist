@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildSiteHeader } from "../functions/_lib/site-shell.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const excluded = new Set([".git", "node_modules", ".wrangler", ".vercel", "dist", "build", "coverage"]);
@@ -44,6 +45,28 @@ const routes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8
 
 assert.ok(routes.include.includes("/*") && routes.exclude.length === 0,
   "The shared shell must run on every public HTML route.");
+
+function publicRouteForHtmlFile(file) {
+  const relative = path.relative(root, file).split(path.sep).join("/");
+  if (relative === "index.html") return "/";
+  if (relative.endsWith("/index.html")) return "/" + relative.slice(0, -"index.html".length);
+  return "/" + relative;
+}
+
+for (const file of htmlFiles) {
+  const route = publicRouteForHtmlFile(file);
+  const header = buildSiteHeader(route);
+  const navStart = header.indexOf('<nav id="primary-nav"');
+  const navEnd = header.indexOf("</nav>", navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? header.slice(navStart, navEnd + 6) : "";
+  const menuHrefs = (nav.match(/href="[^"]+"/g) || []).map(value => value.slice(6, -1));
+  assert.ok(header.includes('data-site-shell-toggle'),
+    route + " must keep the shared Menu button.");
+  assert.deepEqual(menuHrefs, route.startsWith("/hi/")
+    ? ["/hi/", "/membership.html"]
+    : ["/", "/membership.html"],
+    route + " must show only Home and Premium Account in the Menu.");
+}
 assert.ok(middleware.includes("buildSiteShell") &&
   middleware.includes("/assets/site-shell.css") &&
   middleware.includes("/assets/site-shell.js"),
