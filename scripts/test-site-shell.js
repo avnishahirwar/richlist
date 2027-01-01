@@ -12,6 +12,8 @@ const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8
 const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
 const currencyJs = fs.readFileSync(path.join(root, "assets/currency-display.js"), "utf8");
 const middleware = fs.readFileSync(path.join(root, "functions/_middleware.js"), "utf8");
+const homepageRenderer = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const siteCss = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 assert.match(shellCss, /header\.site-header\[data-site-shell="header"\] > \.site-header-actions > \.menu-toggle\s*\{\s*display:\s*inline-grid;/,
   "The Menu button must be visible on desktop as well as mobile.");
 assert.ok(shellCss.includes("nav:not(.open)"), "The primary navigation must start collapsed until Menu is opened.");
@@ -57,6 +59,19 @@ assert.ok(!englishHomeHtml.includes('class="principles"'), "English homepage pri
 assert.ok(!hindiHomeHtml.includes('class="principles"'), "Hindi homepage principles cards must be removed.");
 assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
 assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
+assert.match(englishHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
+  "English homepage must show one explicit loading state before the directory table arrives.");
+assert.match(hindiHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
+  "Hindi homepage must show one explicit loading state before the directory table arrives.");
+assert.ok(!englishHomeHtml.includes('class="profile-card directory-card"'),
+  "English homepage must not flash the old featured-profile cards while the directory is loading.");
+assert.ok(homepageRenderer.includes('grid.setAttribute("aria-busy", "true")') &&
+  homepageRenderer.includes('grid.setAttribute("aria-busy", "false")'),
+  "Homepage directory must expose loading and ready states for assistive technology.");
+assert.ok(homepageRenderer.includes('grid.replaceChildren();') && homepageRenderer.includes('const error = document.createElement("div")'),
+  "A failed directory load must replace the loading state with one explicit error state.");
+assert.ok(siteCss.includes(".directory-loading-state") && siteCss.includes("@keyframes richlist-directory-spin"),
+  "Homepage must provide one compact loading treatment instead of stale profile-card content.");
 
 const english = buildSiteShell("/");
 const hindi = buildSiteShell("/hi/global-top-100.html");
