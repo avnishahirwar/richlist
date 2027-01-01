@@ -161,7 +161,7 @@
         return;
       }
       if (!config.subscriptionEnabled) {
-        say("Pre-launch: secure payment setup and required launch checks are not complete. No payment will be taken and no account will be created.", true);
+        say("Secure checkout is not live yet. No payment will be taken.", true);
         return;
       }
       if (button) button.disabled = false;
