@@ -8,7 +8,10 @@
     events: [],
     activeDraftId: "",
     selectedAssetId: "",
-    activeEventId: ""
+    activeEventId: "",
+    activeRecordKey: "",
+    recordMode: "create",
+    activeReleaseId: ""
   };
 
   async function api(path, options = {}) {
@@ -217,42 +220,115 @@
     }
   }
 
+  function recordTemplate(type) {
+    if (type === "person") return {
+      slug: "",
+      name: "",
+      status: "published",
+      country: "",
+      state: "",
+      city: "",
+      industry: "",
+      position: "",
+      organization: "",
+      estimated_net_worth: null,
+      currency: "",
+      as_of_date: "",
+      wealth_scope: "individual",
+      sources: []
+    };
+    if (type === "company") return {
+      slug: "",
+      name: "",
+      industry: "",
+      country: "",
+      description: "",
+      sources: []
+    };
+    if (type === "country") return { name: "", iso3: "", sources: [] };
+    return {
+      person_slug: "",
+      person_name: "",
+      company_slug: "",
+      relationship: "",
+      reported_position: "",
+      as_of_date: "",
+      basis: "",
+      interpretation: "",
+      source_url: ""
+    };
+  }
+
   function setRecordType(type) {
     state.recordType = type;
     state.activeDraftId = "";
     document.querySelectorAll("[data-record-type]").forEach(button => {
       button.classList.toggle("active", button.dataset.recordType === type);
     });
-    byId("editor-title").textContent = "New " + type + " draft";
+    loadRecords();
+    startNewRecord();
+  }
+
+  function startNewRecord() {
+    state.activeDraftId = "";
+    state.activeRecordKey = "";
+    state.recordMode = "create";
+    byId("editor-title").textContent = "Add new " + state.recordType;
     byId("record-key").value = "";
     byId("record-key").disabled = false;
-    byId("record-json").value = "{}";
+    byId("record-json").value = JSON.stringify(recordTemplate(state.recordType), null, 2);
     byId("record-reason").value = "";
-    byId("record-save-status").textContent = "";
-    loadRecords();
+    byId("record-save-status").textContent = state.recordType === "country"
+      ? "The canonical 195-country list is protected; use Edit on an existing country."
+      : "New record. Add source-backed public facts, then Save & Publish Live.";
+    byId("save-draft").disabled = state.recordType === "country";
+    document.querySelectorAll(".admin-record-item").forEach(item => item.classList.remove("active"));
+  }
+
+  function selectRecord(row, itemButton) {
+    document.querySelectorAll(".admin-record-item").forEach(item => item.classList.remove("active"));
+    itemButton?.classList.add("active");
+    state.activeDraftId = "";
+    state.activeRecordKey = row.recordKey;
+    state.recordMode = "edit";
+    byId("editor-title").textContent = "Edit " + (row.name || row.recordKey);
+    byId("record-key").value = row.recordKey;
+    byId("record-key").disabled = true;
+    byId("record-json").value = JSON.stringify(row.payload || {}, null, 2);
+    byId("record-reason").value = "";
+    byId("record-save-status").textContent = row.isLiveOverride
+      ? "Live override · revision " + row.revisionNumber + " · updated " + (row.updatedAt || "just now")
+      : "Loaded from immutable release " + (state.activeReleaseId || "");
+    byId("save-draft").disabled = false;
   }
 
   function appendRecordItem(row) {
+    const entry = document.createElement("div");
+    entry.className = "admin-record-entry";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "admin-record-item";
-    button.addEventListener("click", () => {
-      document.querySelectorAll(".admin-record-item").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
-      state.activeDraftId = "";
-      byId("editor-title").textContent = row.name || row.recordKey;
-      byId("record-key").value = row.recordKey;
-      byId("record-key").disabled = false;
-      byId("record-json").value = JSON.stringify(row.payload || {}, null, 2);
-      byId("record-reason").value = "";
-      byId("record-save-status").textContent = "Loaded from published release " + (row.releaseId || "");
-    });
+    button.addEventListener("click", () => selectRecord(row,button));
     const title = document.createElement("strong");
     title.textContent = row.name || row.recordKey;
     const meta = document.createElement("small");
-    meta.textContent = [row.recordKey, row.country || row.company || "", row.industry || row.relationship || ""].filter(Boolean).join(" · ");
-    button.append(title, meta);
-    return button;
+    meta.textContent = [
+      row.recordKey,row.country || row.company || "",
+      row.industry || row.relationship || "",
+      row.isLiveOverride ? "Live override" : "Base release"
+    ].filter(Boolean).join(" · ");
+    button.append(title,meta);
+    entry.append(button);
+    if (state.recordType !== "country") {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button-outline admin-record-delete";
+      remove.textContent = "Delete";
+      remove.setAttribute("aria-label","Delete " + (row.name || row.recordKey));
+      remove.addEventListener("click",() => deletePublishedRecord(row));
+      entry.append(remove);
+    }
+    return entry;
   }
 
   async function loadRecords() {
@@ -266,11 +342,12 @@
       if (q) params.set("q", q);
       const result = await api("/api/admin/records?" + params.toString());
       state.records = result.data || [];
-      count.textContent = state.records.length + " of " + result.total + " records in release " + result.releaseId;
+      state.activeReleaseId = result.releaseId || state.activeReleaseId;
+      count.textContent = state.records.length + " of " + result.total + " live records · release " + result.releaseId;
       if (!state.records.length) {
         const empty = document.createElement("p");
         empty.className = "admin-muted";
-        empty.textContent = "No matching records. Use New draft to prepare a new record.";
+        empty.textContent = "No matching records. Use Add new to create a live record.";
         list.append(empty);
       }
       state.records.forEach(row => list.append(appendRecordItem(row)));
@@ -280,32 +357,76 @@
     }
   }
 
-  async function saveDraft(event) {
+  async function savePublishedRecord(event) {
     event.preventDefault();
     const key = byId("record-key").value.trim();
     let payload;
     try { payload = JSON.parse(byId("record-json").value); }
     catch { byId("record-save-status").textContent = "Record JSON is not valid."; return; }
+    if (state.recordType === "person" && !payload.status) payload.status = "published";
     const body = {
       recordType: state.recordType,
       recordKey: key,
       payload,
+      operation: "upsert",
+      baseReleaseId: state.activeReleaseId,
       changeReason: byId("record-reason").value.trim()
     };
-    if (state.activeDraftId) body.draftId = state.activeDraftId;
+    if (!key) {
+      byId("record-save-status").textContent = "Enter a stable record key first.";
+      return;
+    }
     byId("save-draft").disabled = true;
-    byId("record-save-status").textContent = "Saving private draft…";
+    byId("record-save-status").textContent = "Publishing live record…";
     try {
-      const result = await api("/api/admin/drafts", { method: "POST", body: JSON.stringify(body) });
-      state.activeDraftId = result.draftId;
-      byId("record-save-status").textContent = "Saved draft " + result.draftId + ". Public data unchanged.";
-      setStatus("Editorial draft saved. It is not published.");
-      loadDrafts();
+      const result = await api("/api/admin/publish-record", { method: "POST", body: JSON.stringify(body) });
+      state.activeRecordKey = result.recordKey;
+      state.recordMode = "edit";
+      byId("record-key").disabled = true;
+      byId("editor-title").textContent = "Live · " + (payload.name || result.recordKey);
+      byId("record-save-status").replaceChildren();
+      const message = document.createElement("span");
+      message.textContent = "Saved live · " + result.operation + " · revision " + result.revisionNumber + " ";
+      byId("record-save-status").append(message);
+      if (result.publicUrl) {
+        const link = document.createElement("a");
+        link.href = result.publicUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Open public profile";
+        byId("record-save-status").append(link);
+      }
+      setStatus("Record published to the live website data layer.");
+      await Promise.all([loadRecords(),loadOverview()]);
     } catch (error) {
       byId("record-save-status").textContent = error.message;
       setStatus(error.message, true);
     } finally {
       byId("save-draft").disabled = false;
+    }
+  }
+
+  async function deletePublishedRecord(row) {
+    const label = row.name || row.recordKey;
+    if (!window.confirm("Remove " + label + " from the public website? The record will be soft-deleted and retained in the audit trail.")) return;
+    const reason = window.prompt("Reason for removing this public record (minimum 8 characters):");
+    if (!reason || reason.trim().length < 8) return;
+    try {
+      const result = await api("/api/admin/publish-record", {
+        method: "POST",
+        body: JSON.stringify({
+          recordType: state.recordType,
+          recordKey: row.recordKey,
+          operation: "delete",
+          baseReleaseId: state.activeReleaseId,
+          changeReason: reason.trim()
+        })
+      });
+      setStatus("Record removed from public API lists. Audit history retained.");
+      if (state.activeRecordKey === row.recordKey) startNewRecord();
+      await Promise.all([loadRecords(),loadOverview()]);
+    } catch (error) {
+      setStatus(error.message, true);
     }
   }
 
@@ -363,6 +484,9 @@
     setSection("records-panel");
     state.recordType = draft.record_type;
     state.activeDraftId = draft.draft_id;
+    state.activeRecordKey = draft.record_key;
+    state.recordMode = "edit";
+    state.activeReleaseId = draft.base_release_id || state.activeReleaseId;
     document.querySelectorAll("[data-record-type]").forEach(button => {
       button.classList.toggle("active", button.dataset.recordType === state.recordType);
     });
@@ -847,20 +971,13 @@
   document.querySelectorAll("[data-record-type]").forEach(button => {
     button.addEventListener("click", () => setRecordType(button.dataset.recordType));
   });
-  byId("record-form").addEventListener("submit", saveDraft);
+  byId("record-form").addEventListener("submit", savePublishedRecord);
   byId("record-search").addEventListener("input", () => {
     clearTimeout(window.__richlistAdminSearch);
     window.__richlistAdminSearch = setTimeout(loadRecords, 220);
   });
   byId("records-refresh").addEventListener("click", loadRecords);
-  byId("new-record").addEventListener("click", () => {
-    state.activeDraftId = "";
-    byId("editor-title").textContent = "New " + state.recordType + " draft";
-    byId("record-key").value = "";
-    byId("record-json").value = "{}";
-    byId("record-reason").value = "";
-    byId("record-save-status").textContent = "New draft. Choose a stable key and provide the full record JSON.";
-  });
+  byId("new-record").addEventListener("click", startNewRecord);
   byId("drafts-refresh").addEventListener("click", loadDrafts);
   byId("drafts-export").addEventListener("click", exportDrafts);
   byId("asset-form").addEventListener("submit", saveAsset);
@@ -872,7 +989,7 @@
   (async () => {
     try {
       await api("/api/admin/records?type=person&limit=1");
-      setStatus("Admin session verified. Published records are read-only; edits are private, versioned drafts.");
+      setStatus("Admin session verified. You can add, edit and soft-delete public records; each change is audited.");
       await Promise.all([loadOverview(), loadRecords(), loadDrafts()]);
     } catch (error) {
       setStatus(error.message + " If you need to sign in, use the Account / sign in link above; the signed-in email must be on the private admin allowlist.", true);
