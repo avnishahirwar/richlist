@@ -252,7 +252,13 @@
     const merged = new Map(local);
     for (const record of apiRecords || []) {
       if (!record || !record.slug || deleted.has(record.slug)) continue;
-      merged.set(record.slug, { ...(local.get(record.slug) || {}), ...record });
+      const localRecord = local.get(record.slug) || {};
+      const combined = { ...localRecord, ...record };
+      if (record.__richlist_live_override === true) {
+        merged.set(record.slug,record);
+      } else {
+        merged.set(record.slug,combined);
+      }
     }
     return [...merged.values()].filter(item => item && item.status === "published" && item.slug);
   }
