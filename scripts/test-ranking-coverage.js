@@ -24,18 +24,24 @@ const coverage = buildRankingCoverage(rows, 50);
 const byKey = Object.fromEntries(coverage.scopes.map(scope => [scope.key, scope]));
 assert.equal(coverage.target, 50);
 assert.equal(coverage.publishedPeopleReviewed, 6);
-assert.equal(byKey.bhopal.rankedCount, 2);
-assert.equal(byKey.bhopal.remaining, 48);
-assert.equal(byKey.bhopal.familyLinkedEntries, 1);
-assert.equal(byKey["madhya-pradesh"].rankedCount, 3);
+assert.equal(byKey.bhopal.rankedCount, 1);
+assert.equal(byKey.bhopal.fieldRankedCount, 2);
+assert.equal(byKey.bhopal.excludedRankEntries, 1);
+assert.equal(byKey.bhopal.remaining, 49);
+assert.equal(byKey["madhya-pradesh"].rankedCount, 1);
+assert.equal(byKey["madhya-pradesh"].fieldRankedCount, 3);
+assert.equal(byKey["madhya-pradesh"].excludedRankEntries, 2);
 assert.equal(byKey.india.rankedCount, 1);
 assert.equal(byKey.world.rankedCount, 1);
 assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "draft-local"));
 assert.ok(byKey.bhopal.candidates.some(person => person.slug === "fake-rank"));
+assert.ok(byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"));
 assert.equal(byKey.bhopal.ranked[0].rank, 1);
 assert.ok(byKey.bhopal.ranked.every(person => Number.isInteger(person.rank) && person.rank > 0));
 assert.equal(byKey.bhopal.candidates.find(person => person.slug === "fake-rank").hasWealthEstimate, false);
-assert.ok(byKey.bhopal.ranked.find(person => person.slug === "bhopal-two").familyLinked);
+assert.ok(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").familyLinked);
+assert.match(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").excludedRankReason, /Family\/group-linked/);
+assert.equal(byKey.bhopal.ranked[0].slug, "bhopal-one");
 assert.equal(buildRankingCoverage(rows, 500).target, 50);
 const regionalResearchQueue = JSON.parse(
   fs.readFileSync(new URL("../data/regional-research-leads.json", import.meta.url), "utf8")
@@ -73,4 +79,6 @@ assert.ok(adminScript.includes("Historical Indore research leads"),
   "Admin coverage must label the historical lead section clearly.");
 assert.ok(adminScript.includes("not current RICHLIST wealth ranks"),
   "Admin coverage must distinguish historical leads from current ranks.");
+assert.match(coverage.policy, /dated net-worth estimate/);
+assert.match(coverage.policy, /family\/group-linked/);
 console.log("RICHLIST four-scope ranking coverage and historical lead tests passed.");
