@@ -156,7 +156,7 @@ for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
       (profile.sources || []).some(source => String(source.url || "").startsWith("https://")),
       relativePath + " must show only personally attributable dated wealth ranks: " + slug);
   }
-  const lists = [...html.matchAll(/<script[^>]*type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const lists = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
     .map(match => JSON.parse(match[1]))
     .filter(schema => schema && schema["@type"] === "ItemList");
   assert.equal(lists.length, 1);
