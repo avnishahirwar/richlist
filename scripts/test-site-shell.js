@@ -33,12 +33,12 @@ function assertRouteExists(route) {
 }
 
 for (const route of [
-  "/", "/today.html", "/countries.html", "/locations.html",
+  "/", "/today.html", "/locations.html",
   "/madhya-pradesh-districts.html", "/global-top-100.html",
   "/india-top-100.html", "/madhya-pradesh-top-100.html",
   "/bhopal-top-100.html", "/compare.html", "/about.html",
   "/membership.html", "/account.html", "/hi/",
-  "/hi/today.html", "/hi/countries.html", "/hi/locations.html",
+  "/hi/today.html", "/hi/locations.html",
   "/hi/madhya-pradesh-districts.html", "/hi/global-top-100.html",
   "/hi/india-top-100.html", "/hi/madhya-pradesh-top-100.html",
   "/hi/bhopal-top-100.html", "/hi/compare.html", "/methodology.html",
@@ -75,13 +75,14 @@ assert.ok(!englishNav.includes('href="/hi/"'), "Language switching must not be i
 assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'),
   "The language selector must be positioned in the top header row.");
 assert.ok(english.header.includes('href="/today.html"'));
-assert.ok(english.header.includes('href="/countries.html"'));
+assert.ok(!english.header.includes('href="/countries.html"'), "The shared Menu must not link to the removed country directory.");
 assert.ok(english.header.includes('href="/global-top-100.html"'));
 assert.ok(english.header.includes('href="/india-top-100.html"'));
 assert.ok(english.header.includes('href="/compare.html"'));
 assert.ok(english.header.includes('href="/account.html"'));
 assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(hindi.header.includes('href="/hi/today.html"'));
+assert.ok(!hindi.header.includes('href="/hi/countries.html"'), "Hindi shared Menu must not link to the removed country directory.");
 assert.ok(hindi.header.includes('href="/hi/global-top-100.html" aria-current="page"'));
 assert.ok(hindi.header.includes('href="/hi/compare.html"'));
 assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
