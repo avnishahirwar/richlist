@@ -63,9 +63,9 @@ assert.match(englishHomeHtml, /<div id="profile-grid" class="market-table-contai
   "English homepage must show one explicit loading state before the directory table arrives.");
 assert.match(hindiHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
   "Hindi homepage must show one explicit loading state before the directory table arrives.");
-const englishNoScriptBlocks = [...englishHomeHtml.matchAll(/<noscript>[\\s\\S]*?<\\/noscript>/gi)].map(match => match[0]);
+const englishNoScriptBlocks = [...englishHomeHtml.matchAll(/<noscript>[\s\S]*?<\/noscript>/gi)].map(match => match[0]);
 const englishDirectoryFallback = englishNoScriptBlocks.find(block => block.includes('class="profile-card directory-card"')) || "";
-const englishScriptedMarkup = englishHomeHtml.replace(/<noscript>[\\s\\S]*?<\\/noscript>/gi, "");
+const englishScriptedMarkup = englishHomeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, "");
 assert.ok(englishDirectoryFallback,
   "English homepage must keep its photo directory as a no-JavaScript fallback.");
 assert.ok(!englishScriptedMarkup.includes('class="profile-card directory-card"'),
