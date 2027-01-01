@@ -2312,11 +2312,10 @@
         "source_type": "date_of_birth"
       },
       {
-        "title": "Forbes Real-Time Billionaires — global rank and live net-worth profile, accessed 27 December 2026",
+        "title": "Forbes Real-Time Billionaires — World rank #27 and estimated net worth USD 72.8B as of 31 December 2026",
         "publisher": "Forbes",
         "url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
-        "published_date": "2026-12-27",
-        "accessed_date": "2026-12-27",
+        "accessed_date": "2027-01-01",
         "source_type": "global_rank_and_real_time_net_worth"
       },
       {
@@ -2385,12 +2384,12 @@
     "reported_age_as_of": null,
     "reported_age_source": null,
     "rank_global_2026": 27,
-    "rank_global_as_of_date": "2026-12-27",
-    "global_estimated_net_worth": "74 billion",
+    "rank_global_as_of_date": "2026-12-31",
+    "global_estimated_net_worth": "72.8 billion",
     "global_net_worth_currency": "USD",
-    "global_net_worth_as_of_date": "2026-12-27",
+    "global_net_worth_as_of_date": "2026-12-31",
     "global_net_worth_source_url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
-    "global_wealth_scope_note": "Forbes Real-Time Billionaires profile estimate; third-party estimate, not an audited personal balance sheet or liquid cash.",
+    "global_wealth_scope_note": "Forbes Real-Time Billionaires page showed USD 72.8 billion and World rank #27 as of 31 December 2026. This dated publisher estimate is separate from Forbes India's September 2026 family-shared list valuation.",
     "public_reference_sources": [
       {
         "platform": "wikipedia",
@@ -2610,7 +2609,27 @@
         "wealth_scope": "individual estimate",
         "note": "Annual third-party estimate; separate publisher methodology and valuation date. Do not merge with a different publisher's later real-time snapshot."
       }
-    ]
+    ],
+    "source_rankings": {
+      "india": {
+        "rank": 1,
+        "publisher": "Forbes India",
+        "list_name": "India's 100 Richest 2026",
+        "valuation_date": "2026-09-11",
+        "estimate_usd_billion": 112.7,
+        "source_url": "https://tollbit.forbes.com/sites/forbespr/2026/09/30/gautam-adani-returns-to-the-no-1-spot-on-forbes-list-of-indias-100-richest/",
+        "wealth_scope": "Gautam Adani & family; family-shared fortune, not an individually attributable personal net-worth figure."
+      },
+      "world": {
+        "rank": 27,
+        "publisher": "Forbes",
+        "list_name": "Real-Time Billionaires",
+        "valuation_date": "2026-12-31",
+        "estimate_usd_billion": 72.8,
+        "source_url": "https://tollbit.forbes.com/profile/gautam-adani-1/?list=billionaires",
+        "wealth_scope": "Forbes Real-Time individual billionaire estimate; dated snapshot, not a live RICHLIST feed."
+      }
+    }
   },
   {
     "slug": "mukesh-ambani",
