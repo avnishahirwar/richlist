@@ -15,6 +15,10 @@ const rows = [
     wealth_scope:"Individual", as_of_date:"2026-09-11", estimated_net_worth:"₹1,000 crore", sources:[{url:"https://example.org/wealth"}] },
   { slug:"world-one", name:"World One", status:"published", country:"United States", rank_global_personal_2026:1,
     rank_scope:"Global", estimated_net_worth:"USD 100 billion", as_of_date:"2026-12-30", sources:[{url:"https://example.org/wealth"}] },
+  { slug:"mars-individual", name:"Mars Individual", status:"published", country:"United States", rank_global_personal_2026:2,
+    rank_scope:"Global", estimated_net_worth:"USD 50 billion", as_of_date:"2026-12-27",
+    wealth_scope:"Forbes Real-Time individual estimate; the reported fortune is associated with an individual stake in a family-owned business.",
+    compare_eligible:true, sources:[{url:"https://example.org/mars-wealth"}] },
   { slug:"draft-local", name:"Draft Local", status:"draft", country:"India", state:"Madhya Pradesh", city:"Bhopal",
     regional_rankings:{bhopal_2026:3,madhya_pradesh_2026:4}, sources:[{url:"https://example.org/source"}] },
   { slug:"fake-rank", name:"Fake Rank", status:"published", country:"India", state:"Madhya Pradesh", city:"Bhopal",
@@ -23,7 +27,7 @@ const rows = [
 const coverage = buildRankingCoverage(rows, 50);
 const byKey = Object.fromEntries(coverage.scopes.map(scope => [scope.key, scope]));
 assert.equal(coverage.target, 50);
-assert.equal(coverage.publishedPeopleReviewed, 6);
+assert.equal(coverage.publishedPeopleReviewed, 7);
 assert.equal(byKey.bhopal.rankedCount, 1);
 assert.equal(byKey.bhopal.fieldRankedCount, 2);
 assert.equal(byKey.bhopal.excludedRankEntries, 1);
@@ -32,7 +36,9 @@ assert.equal(byKey["madhya-pradesh"].rankedCount, 1);
 assert.equal(byKey["madhya-pradesh"].fieldRankedCount, 3);
 assert.equal(byKey["madhya-pradesh"].excludedRankEntries, 2);
 assert.equal(byKey.india.rankedCount, 1);
-assert.equal(byKey.world.rankedCount, 1);
+assert.equal(byKey.world.rankedCount, 2);
+assert.equal(byKey.world.ranked[1].slug, "mars-individual");
+assert.ok(!byKey.world.candidates.some(person => person.slug === "mars-individual"));
 assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "draft-local"));
 assert.ok(byKey.bhopal.candidates.some(person => person.slug === "fake-rank"));
 assert.ok(byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"));
