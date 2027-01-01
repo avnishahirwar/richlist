@@ -12,6 +12,7 @@ for (const person of people) {
   assert.ok(allowedGenders.has(person.gender),
     person.slug + " must have a verified gender value or explicitly use Not publicly disclosed.");
 }
+assert.ok(!fs.existsSync(path.join(root, "hi")), "Hindi ranking pages must be removed from the published site.");
 const pages = [
   "global-top-100.html",
   "india-top-100.html",
