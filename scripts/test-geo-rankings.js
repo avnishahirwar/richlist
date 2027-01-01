@@ -535,9 +535,10 @@ assert.ok(homepageDirectoryRenderer.includes("function makeGeographicRankStack(p
   "Homepage must render only one rank: the rank matching the selected geographic scope.");
 assert.ok(homepageDirectoryRenderer.includes("const selectedRankColumnLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal"),
   "The Rank column heading must identify the currently selected geographic scope.");
-assert.ok(homepageDirectoryRenderer.includes('Only the " + (rankScopeNames[selectedRankScope] || rankScopeNames.bhopal).toLowerCase() + " is shown.') &&
-  homepageDirectoryRenderer.includes("यहाँ केवल "),
-  "The explanatory note must state that only the selected region's rank is shown.");
+assert.ok(homepageDirectoryRenderer.includes("Only the selected region's personal rank is shown.") &&
+  homepageDirectoryRenderer.includes("Featured profiles without a reviewed personal rank display —.") &&
+  homepageDirectoryRenderer.includes("बिना सत्यापित व्यक्तिगत रैंक वाली विशेष प्रोफाइल में — दिखेगा।"),
+  "The note must explain that only the selected personal rank is shown and featured unranked profiles use a dash.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(value) && value > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
@@ -553,13 +554,26 @@ assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById
 assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
-assert.ok(rankViewRenderer.includes('const rankedProfiles = profiles.filter(profile => getRankValue(profile, selectedRankScope) !== null)'),
-  "The homepage must show only profiles with a reviewed rank in the selected region.");
+assert.ok(rankViewRenderer.includes('const homepageAlwaysVisibleProfileSlugs = new Set(["gautam-adani"])') &&
+  rankViewRenderer.includes('getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)'),
+  "Gautam Adani must remain discoverable in every homepage scope without inventing an unverified regional rank.");
+const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
+assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
+assert.equal(gautamAdani.rank_india_2026, 1, "The source-list rank remains separately recorded.");
+assert.equal(gautamAdani.rank_global_2026, 27, "The dated World source rank remains separately recorded.");
+for (const field of ["rank_global_personal_2026","rank_india_personal_2026","rank_madhya_pradesh_personal_2026","rank_bhopal_personal_2026"]) {
+  assert.ok(!Number.isInteger(gautamAdani[field]) || gautamAdani[field] <= 0,
+    "Gautam Adani must not receive a fabricated personal rank for " + field + ".");
+}
+assert.deepEqual(gautamAdani.regional_rankings, {},
+  "No unsupported Madhya Pradesh or Bhopal ranking may be inferred for Gautam Adani.");
 assert.ok(!rankViewRenderer.includes('selectedRankScope === "all"') &&
   !rankViewRenderer.includes("rankScopeNames.all"),
   "The homepage rank selector must not contain an All-ranks state.");
-assert.ok(rankViewRenderer.includes('visible.sort((a,b)=>getRankValue(a, selectedRankScope) - getRankValue(b, selectedRankScope))'),
-  "The homepage directory must sort regional views by the selected personal rank.");
+assert.ok(rankViewRenderer.includes("if (rankA === null) return rankB === null ? 0 : 1;") &&
+  rankViewRenderer.includes("if (rankB === null) return -1;") &&
+  rankViewRenderer.includes("return rankA - rankB;"),
+  "The homepage must sort ranked profiles first and keep unranked featured profiles after them.");
 assert.ok(rankViewRenderer.includes('selectedRankScope = button.dataset.homeRankScope || "bhopal"') &&
   rankViewRenderer.includes("setRankScopeButtonState()"),
   "Changing a rank filter button must refresh the visible profiles and active state.");
