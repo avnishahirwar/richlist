@@ -501,10 +501,10 @@ for (const file of htmlFiles) {
 
 
   // Strip links to retired Hindi routes so English pages never point to deleted pages.
-  html = html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a>/gi, tag => {
+  html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, tag => {
     const href = getAttr(tag, "href") || "";
-    const relativeHref = href.replace(/^https?:\\/\\/[^/]+/i, "");
-    return /^(?:\\/|\\.\\/|\\.\\.\\/)?hi(?:\\/|$)/i.test(relativeHref) ? "" : tag;
+    const relativeHref = href.replace(/^https?:\/\/[^/]+/i, "");
+    return /^(?:\/|\.\/|\.\.\/)?hi(?:\/|$)/i.test(relativeHref) ? "" : tag;
   });
 
   fs.writeFileSync(file, html);
