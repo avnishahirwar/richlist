@@ -167,7 +167,8 @@
     host.replaceChildren();
 
     const enabled = new Set((config?.authProviders || []).map(item => item.id));
-    providers.filter(([id]) => enabled.has(id)).forEach(([id, label, mark]) => {
+    const configured = providers.filter(([id]) => enabled.has(id));
+    configured.forEach(([id, label, mark]) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "provider-button";
@@ -184,7 +185,7 @@
       button.addEventListener("click", () => socialSignIn(id));
       host.append(button);
     });
-    host.hidden = enabled.size === 0;
+    host.hidden = configured.length === 0;
   }
 
   function loadGoogleIdentityScript() {
