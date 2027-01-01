@@ -37,10 +37,6 @@ assert.ok(byKey.bhopal.ranked.every(person => Number.isInteger(person.rank) && p
 assert.equal(byKey.bhopal.candidates.find(person => person.slug === "fake-rank").hasWealthEstimate, false);
 assert.ok(byKey.bhopal.ranked.find(person => person.slug === "bhopal-two").familyLinked);
 assert.equal(buildRankingCoverage(rows, 500).target, 50);
-console.log("RICHLIST four-scope ranking coverage tests passed.");
-
-import fs from "node:fs";
-
 const regionalResearchQueue = JSON.parse(
   fs.readFileSync(new URL("../data/regional-research-leads.json", import.meta.url), "utf8")
 );
@@ -69,3 +65,12 @@ const ambiguousLead = regionalResearchQueue.candidates.find(candidate =>
 assert.equal(ambiguousLead?.identity_status, "ambiguous_name_collision");
 assert.match(ambiguousLead.review_note, /do not merge/i);
 
+
+const adminScript = fs.readFileSync(new URL("../assets/admin.js", import.meta.url), "utf8");
+assert.ok(adminScript.includes("/data/regional-research-leads.json"),
+  "Admin coverage must load the separate historical research queue.");
+assert.ok(adminScript.includes("Historical Indore research leads"),
+  "Admin coverage must label the historical lead section clearly.");
+assert.ok(adminScript.includes("not current RICHLIST wealth ranks"),
+  "Admin coverage must distinguish historical leads from current ranks.");
+console.log("RICHLIST four-scope ranking coverage and historical lead tests passed.");
