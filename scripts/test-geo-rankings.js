@@ -555,7 +555,8 @@ assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
 assert.ok(rankViewRenderer.includes('const homepageAlwaysVisibleProfileSlugs = new Set(["gautam-adani"])') &&
-  rankViewRenderer.includes('getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)'),
+  rankViewRenderer.includes('getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)') &&
+  rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>"),
   "Gautam Adani must remain discoverable in every homepage scope without inventing an unverified regional rank.");
 const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
@@ -567,6 +568,11 @@ for (const field of ["rank_global_personal_2026","rank_india_personal_2026","ran
 }
 assert.deepEqual(gautamAdani.regional_rankings, {},
   "No unsupported Madhya Pradesh or Bhopal ranking may be inferred for Gautam Adani.");
+assert.equal(gautamAdani.compare_eligible, false,
+  "The family-linked wealth estimate must not be treated as an individual personal-wealth comparison.");
+assert.ok(fs.existsSync(new URL("../gautam-adani.html", import.meta.url)) &&
+  fs.existsSync(new URL("../hi/gautam-adani.html", import.meta.url)),
+  "Gautam Adani's English and Hindi profile pages must remain reachable.");
 assert.ok(!rankViewRenderer.includes('selectedRankScope === "all"') &&
   !rankViewRenderer.includes("rankScopeNames.all"),
   "The homepage rank selector must not contain an All-ranks state.");
