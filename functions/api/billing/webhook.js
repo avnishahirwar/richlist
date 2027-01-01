@@ -33,6 +33,7 @@ export async function onRequestPost({ request, env }) {
 
     let userId = existing?.user_id || null;
     let paymentVerified = false;
+    let statementsToCreateUser = null;
 
     if (pending && !pending.payment_verified_at && eventType === "subscription.charged") {
       const capturedFirstCharge = payment &&
@@ -44,23 +45,20 @@ export async function onRequestPost({ request, env }) {
         pending.plan_id === env.RAZORPAY_PLAN_ID;
 
       if (capturedFirstCharge) {
-        let user = await env.RICHDB.prepare(
+        const user = await env.RICHDB.prepare(
           "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
         ).bind(pending.email).first();
 
-        if (!user) {
-          const id = crypto.randomUUID();
-          await env.RICHDB.prepare(
+        if (user?.id) {
+          userId = user.id;
+        } else {
+          // Keep account insertion in the same atomic D1 batch as its paid subscription entitlement.
+          userId = crypto.randomUUID();
+          statementsToCreateUser = env.RICHDB.prepare(
             "INSERT OR IGNORE INTO users (id, google_sub, email, full_name, avatar_url, created_at, auth_provider) " +
             "VALUES (?, ?, ?, ?, '', ?, 'email_otp')"
-          ).bind(id, "paid_subscription:" + entity.id, pending.email, pending.full_name || "", now).run();
-          user = await env.RICHDB.prepare(
-            "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
-          ).bind(pending.email).first();
+          ).bind(userId, "paid_subscription:" + entity.id, pending.email, pending.full_name || "", now);
         }
-
-        if (!user?.id) throw new Error("A paid RICHLIST account could not be provisioned.");
-        userId = user.id;
         paymentVerified = true;
       } else {
         await env.RICHDB.prepare(
@@ -77,7 +75,9 @@ export async function onRequestPost({ request, env }) {
     }
 
     if (userId) {
-      const statements = [
+      const statements = [];
+      if (statementsToCreateUser) statements.push(statementsToCreateUser);
+      statements.push(
         env.RICHDB.prepare(
           "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) " +
           "ON CONFLICT(event_id) DO NOTHING"
@@ -104,7 +104,7 @@ export async function onRequestPost({ request, env }) {
           now,
           eventCreated
         )
-      ];
+      );
       if (paymentVerified) {
         statements.push(env.RICHDB.prepare(
           "UPDATE pending_subscriptions SET payment_verified_at = ?, status = 'active', updated_at = ? " +
