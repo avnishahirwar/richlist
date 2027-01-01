@@ -1,6 +1,6 @@
 # RICHLIST editorial administration, asset rights and operational controls
 
-Status: feature-branch implementation. This document describes the new admin workflow. It is not proof that the feature is already deployed or enabled in production.
+Status: the editorial Admin UI and APIs, including the four-scope 50-profile coverage panel, are implemented in the RICHLIST production codebase. Interactive Admin access is still gated: no approved sign-in provider/session or private RICHLIST_ADMIN_EMAILS allowlist is currently configured. Do not describe the editor as interactively ready until those owner-controlled access prerequisites are completed and tested.
 
 ## Admin access and safe account handling
 
@@ -10,6 +10,16 @@ Status: feature-branch implementation. This document describes the new admin wor
 - The production account database was read-only checked before implementation: it contained zero user rows, zero password credential rows, zero active sessions, zero follows, zero subscriptions and zero watchlists at that check. There was therefore no existing account cohort to migrate in this snapshot. This is a dated baseline, not a permanent assumption.
 - Local email/password auth must stay OFF until email verification, secure password recovery, account deletion, legal entity, support and grievance processes are implemented and reviewed. Do not enable it just to access the editor.
 - Do not change shared Supabase Auth settings or Razorpay configuration. Checkout and Premium gates remain unchanged.
+
+## Four-scope ranking target and evidence policy
+
+- The editorial target is up to 50 source-reviewed profiles in each scope: Bhopal, Madhya Pradesh, India and World. The Admin Ranking coverage panel reports strict eligible counts, field-rank counts, excluded family/group entries, unranked candidate leads and remaining coverage.
+- Strict ranking eligibility requires a positive integer rank for the exact scope, a dated net-worth estimate, at least one HTTPS source, an attributable individual wealth basis and no family/group/joint/combined wealth flag. These rules deliberately exclude source ranks that belong to a family wealth entity, a group estimate or an undated/unattributed amount.
+- Snapshot checked on 1 January 2027 from the active first-party release: strict eligible counts were Bhopal 3/50, Madhya Pradesh 5/50, India 58/50 and World 37/50. Rank fields existed for 6 Bhopal, 12 Madhya Pradesh, 60 India and 41 World records before the stricter personal-wealth exclusions. These are a dated QA snapshot and must be recomputed from the active release before future reporting.
+- Public World and India list pages are capped at 50 entries. Madhya Pradesh and Bhopal display their current verified counts (12 and 6 at this snapshot) with a 50-entry capacity; the UI must not create placeholder people or invent local ranks merely to fill the remaining slots. Family/group source-list entries may appear as clearly labelled source entities on their dedicated page/benchmark but do not count as individually ranked personal fortunes in the Admin coverage.
+- A 2026 Hurun India regional source report published 23 September 2026 identifies 11 MP wealth entities across Indore and Bhopal, comprising 12 named people because the Anil/Sunil Bansal entry is a joint family entity. The source-list positions are national list positions, not Bhopal/MP regional personal ranks. The Admin coverage panel retains this source benchmark separately from RICHLIST ranks, with publisher links and notes. Sources: [Dainik Jagran, 23 September 2026](https://www.jagran.com/madhya-pradesh/indore-vinod-agarwal-tops-mp-richest-in-hurun-list-2026-wealth-up-700-cr-40383093.html) and [NewsTak, 25 September 2026](https://www.newstak.in/madhya-pradesh/story/hurun-india-rich-list-2026-vinod-agarwal-richest-man-in-madhya-pradesh-indore-bhopal-bussinessmen-news-mpytgc-3287721-2026-09-25). Do not copy its family/group valuations into personal wealth fields.
+- For web discovery, Google Search and open sources are candidate-discovery mechanisms only. Verify the identity and current geographic business/residence basis, dated personal wealth estimate, source scope and corroboration before assigning a RICHLIST personal rank. Company turnover, market capitalization, list-source national position, inheritance headlines or family wealth must not be presented as one person's personal net worth.
+- India and World page capacities are a presentation cap, not a claim that all 50 eligible personal records are independently established. On 1 January 2027, the strict Admin counts were 58 India and 37 World; the public pages show at most 50 rows. The Admin count remains the authoritative gap tracker for strict personal-rank eligibility.
 
 ## Record editing workflow
 
