@@ -153,7 +153,9 @@
     personCell.className = "market-person-cell";
     const link = document.createElement("a");
     link.className = "market-person-link";
-    link.href = "./" + encodeURIComponent(profile.slug);
+    link.href = profile.__richlist_live_override
+      ? "./profile.html?slug=" + encodeURIComponent(profile.slug)
+      : "./" + encodeURIComponent(profile.slug);
     const photo = document.createElement("span");
     photo.className = "market-avatar";
     const portraitInitials=String(profile.name||"R").split(/\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase();
@@ -391,7 +393,7 @@
         if (!response.ok) throw new Error("First-party profile API unavailable");
         const payload = await response.json();
         if (!Array.isArray(payload.data)) throw new Error("Invalid first-party profile response");
-        return payload.data;
+        return { records: payload.data, deletedRecordKeys: payload.deleted_record_keys || [] };
       }),
       fetch("/data/billionaires.json", { cache: "no-store" }).then(async response => {
         if (!response.ok) throw new Error("Static profile dataset unavailable");
@@ -403,22 +405,25 @@
 
     const localRecords = localResult.status === "fulfilled" ? localResult.value : null;
     if (apiResult.status === "fulfilled") {
-      if (!localRecords) return apiResult.value;
+      const apiRecords = apiResult.value.records;
+      const deletedSlugs = new Set(apiResult.value.deletedRecordKeys);
+      if (!localRecords) return apiRecords;
+      const safeLocalRecords = localRecords.filter(profile => profile && !deletedSlugs.has(profile.slug));
       try {
         const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=60b13e585b0c923a");
-        const ranked = mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
-        return mergeProfileAssetsAndSocialFromLocal(ranked, localRecords);
+        const ranked = mergeProfileRankingFieldsFromLocal(apiRecords, safeLocalRecords);
+        return mergeProfileAssetsAndSocialFromLocal(ranked, safeLocalRecords);
       } catch {
-        // Keep the directory resilient: preserve API records and append only new, reviewed profiles.
-        const merged = [...apiResult.value];
+        // Keep the directory resilient while respecting live soft-deletions.
+        const merged = [...apiRecords];
         const knownSlugs = new Set(merged.map(profile => profile && profile.slug).filter(Boolean));
-        for (const profile of localRecords) {
+        for (const profile of safeLocalRecords) {
           if (profile && profile.status === "published" && profile.slug && !knownSlugs.has(profile.slug)) {
             merged.push(profile);
             knownSlugs.add(profile.slug);
           }
         }
-        return mergeProfileAssetsAndSocialFromLocal(merged, localRecords);
+        return mergeProfileAssetsAndSocialFromLocal(merged, safeLocalRecords);
       }
     }
     if (localRecords) return localRecords;
