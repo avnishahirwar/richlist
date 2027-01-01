@@ -18,9 +18,14 @@ export async function getEffectiveRecords(db, releaseId, recordType) {
   const base = recordType === "ownership"
     ? await db.prepare(baseSql).bind(releaseId).all()
     : await db.prepare(baseSql).bind(releaseId, definition.recordType).all();
-  const overrides = await db.prepare(
-    "SELECT record_key,status,payload_json,revision_number,updated_at FROM intel_live_record_overrides WHERE record_type=?"
-  ).bind(recordType).all();
+  let overrides = { results: [] };
+  try {
+    overrides = await db.prepare(
+      "SELECT record_key,status,payload_json,revision_number,updated_at FROM intel_live_record_overrides WHERE record_type=?"
+    ).bind(recordType).all();
+  } catch {
+    // Keep legacy releases readable while the additive migration is being applied.
+  }
 
   const records = new Map();
   for (const row of (base.results || [])) {
