@@ -98,10 +98,12 @@
     const localEmailEnabled = config?.localEmailAuthEnabled === true;
     const emailOtpEnabled = config?.emailOtpEnabled === true;
     const emailInputEnabled = localEmailEnabled || emailOtpEnabled;
-    ["auth-name", "auth-email", "auth-password"].forEach(id => {
-      const control = byId(id);
-      if (control) control.disabled = disabled || !emailInputEnabled;
-    });
+    const nameInput = byId("auth-name");
+    if (nameInput) nameInput.disabled = disabled || !localEmailEnabled || !emailOtpEnabled;
+    const emailInput = byId("auth-email");
+    if (emailInput) emailInput.disabled = disabled || !emailInputEnabled;
+    const passwordInput = byId("auth-password");
+    if (passwordInput) passwordInput.disabled = disabled || !localEmailEnabled;
     const passwordSignIn = byId("email-password-signin");
     if (passwordSignIn) passwordSignIn.disabled = disabled || !localEmailEnabled;
     const signup = byId("email-signup");
@@ -116,33 +118,73 @@
     renderGoogleButton();
   }
 
+  function renderAuthAvailability() {
+    const localEmailEnabled = config?.localEmailAuthEnabled === true;
+    const emailOtpEnabled = config?.emailOtpEnabled === true;
+    const passwordResetEnabled = config?.passwordResetEnabled === true;
+    const enabledProviders = (config?.authProviders || []).filter(item =>
+      providers.some(provider => provider[0] === item.id)
+    );
+    const googleEnabled = Boolean(config?.googleClientId);
+    const socialEnabled = googleEnabled || enabledProviders.length > 0;
+    const emailEnabled = localEmailEnabled || emailOtpEnabled;
+    const hasSignInMethod = socialEnabled || emailEnabled;
+    const toggle = (id, visible) => {
+      const element = byId(id);
+      if (element) element.classList.toggle("hidden", !visible);
+    };
+
+    toggle("auth-unavailable", !hasSignInMethod);
+    toggle("auth-active", hasSignInMethod);
+    toggle("membership-message", hasSignInMethod);
+    toggle("google-signin-button", googleEnabled);
+    toggle("auth-provider-buttons", enabledProviders.length > 0);
+    toggle("auth-email-divider", emailEnabled && socialEnabled);
+    toggle("auth-email-panel", emailEnabled);
+    toggle("auth-name-field", localEmailEnabled && emailOtpEnabled);
+    toggle("auth-email-field", emailEnabled);
+    toggle("auth-password-field", localEmailEnabled);
+    toggle("auth-password-actions", localEmailEnabled);
+    toggle("email-password-signin", localEmailEnabled);
+    toggle("email-signup", localEmailEnabled && emailOtpEnabled);
+    toggle("auth-otp-panel", emailOtpEnabled);
+    toggle("forgot-password", localEmailEnabled && passwordResetEnabled);
+    toggle("email-delivery-note", emailOtpEnabled);
+
+    const note = byId("email-delivery-note");
+    if (note && emailOtpEnabled) {
+      note.textContent = "Your 8-digit sign-in code expires in 10 minutes and can only be used once. Never share it with anyone.";
+    }
+    if (!hasSignInMethod) {
+      say("Account access is being prepared. You can continue exploring RICHLIST without an account.");
+    }
+    return { localEmailEnabled, emailOtpEnabled, passwordResetEnabled, socialEnabled, emailEnabled };
+  }
+
   function renderProviderButtons() {
     const host = byId("auth-provider-buttons");
     if (!host) return;
     host.replaceChildren();
 
     const enabled = new Set((config?.authProviders || []).map(item => item.id));
-    providers.forEach(([id, label, mark]) => {
+    providers.filter(([id]) => enabled.has(id)).forEach(([id, label, mark]) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "provider-button" + (enabled.has(id) ? "" : " provider-disabled");
-      button.disabled = !enabled.has(id) || !authClient || authBusy;
-      button.setAttribute("aria-label", enabled.has(id) ? "Continue with " + label : label + " sign-in requires setup");
+      button.className = "provider-button";
+      button.disabled = !authClient || authBusy;
+      button.setAttribute("aria-label", "Continue with " + label);
 
       const icon = document.createElement("span");
       icon.className = "provider-mark";
       icon.textContent = mark;
       const text = document.createElement("span");
-      text.textContent = label + (enabled.has(id) ? "" : " · setup required");
+      text.textContent = label;
 
       button.append(icon, text);
-      if (enabled.has(id)) {
-        button.addEventListener("click", () => socialSignIn(id));
-      } else {
-        button.title = "Enable this provider in Supabase Authentication > Sign In / Providers and add its OAuth application credentials.";
-      }
+      button.addEventListener("click", () => socialSignIn(id));
       host.append(button);
     });
+    host.hidden = enabled.size === 0;
   }
 
   function loadGoogleIdentityScript() {
@@ -167,12 +209,10 @@
     host.replaceChildren();
 
     if (!config?.googleClientId) {
-      const note = document.createElement("p");
-      note.className = "auth-footnote";
-      note.textContent = "Google sign-in setup is pending. No account or payment action is available yet.";
-      host.append(note);
+      host.hidden = true;
       return;
     }
+    host.hidden = false;
     if (authBusy) return;
     if (!googleIdentityReady || !window.google?.accounts?.id) {
       const note = document.createElement("p");
@@ -648,6 +688,8 @@
 
     try {
       config = await api("/api/config");
+      renderAuthAvailability();
+      renderProviderButtons();
       await setupGoogleSignIn();
 
       if (config.supabaseConfigured && window.supabase?.createClient) {
@@ -687,7 +729,7 @@
         } else if (config.authProviders?.length) {
           say("Choose a configured social sign-in method to create your free RICHLIST account.");
         } else {
-          say("Free account registration is being prepared. No payment is needed for a basic RICHLIST account.");
+          say("Account access is being prepared. You can continue exploring RICHLIST without an account.");
         }
       } else if (membership.active) {
         say("Your RICHLIST Premium membership is active.");
@@ -698,10 +740,12 @@
       const localEmailEnabled = config.localEmailAuthEnabled === true;
       const emailOtpEnabled = config.emailOtpEnabled === true;
       const emailInputEnabled = localEmailEnabled || emailOtpEnabled;
-      ["auth-name", "auth-email", "auth-password"].forEach(id => {
-        const control = byId(id);
-        if (control) control.disabled = !emailInputEnabled;
-      });
+      const nameInput = byId("auth-name");
+      if (nameInput) nameInput.disabled = !localEmailEnabled || !emailOtpEnabled;
+      const emailInput = byId("auth-email");
+      if (emailInput) emailInput.disabled = !emailInputEnabled;
+      const passwordInput = byId("auth-password");
+      if (passwordInput) passwordInput.disabled = !localEmailEnabled;
       const passwordSignin = byId("email-password-signin");
       if (passwordSignin) passwordSignin.disabled = !localEmailEnabled;
       const signup = byId("email-signup");
@@ -712,12 +756,7 @@
       });
       const resetPassword = byId("forgot-password");
       if (resetPassword) resetPassword.disabled = config.passwordResetEnabled !== true;
-      const emailNote = byId("email-delivery-note");
-      if (emailNote) {
-        emailNote.textContent = emailOtpEnabled
-          ? "Secure OTP and recovery email delivery are enabled. Enter an email, request a code, then verify it. Password accounts can use the Forgot Password link."
-          : "Email OTP, email/password registration and Forgot Password are not active until the RICHLIST email sender and launch settings are configured.";
-      }
+      renderAuthAvailability();
 
       if (subscribeButton) {
         subscribeButton.disabled = !config.subscriptionEnabled || !currentUser || membership.active;
