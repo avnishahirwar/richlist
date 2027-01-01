@@ -393,7 +393,7 @@ function syncOneWorldPage(relativePath, people, hindi) {
 
   const note = hindi
     ? '<p class="ranking-note" data-annual-snapshot-note="true">यह सार्वजनिक विश्व सूची अधिकतम 50 प्रोफ़ाइल दिखाती है। अलग वार्षिक स्रोत-सूची वाले अन्य शोध रिकॉर्ड उनकी व्यक्तिगत प्रोफ़ाइल और Admin research में उपलब्ध रहते हैं; उन्हें वर्तमान व्यक्तिगत संपत्ति रैंक में नहीं मिलाया जाता। परिवार/समूह की संयुक्त संपत्ति को व्यक्तिगत संपत्ति नहीं माना जाता।</p>'
-    : '<p class="ranking-note" data-annual-snapshot-note="true">This public World list shows at most 50 profiles. Other annual-source research records remain on their individual profiles and in Admin research; they are not mixed into current personal wealth ranks. Combined family/group wealth is not presented as an individual's personal fortune.</p>';
+    : '<p class="ranking-note" data-annual-snapshot-note="true">This public World list shows at most 50 profiles. Other annual-source research records remain on their individual profiles and in Admin research; they are not mixed into current personal wealth ranks. Combined family/group wealth is not presented as an individual personal fortune.</p>';
   const notePattern = /<p\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\s\S]*?<\/p>/i;
   if (notePattern.test(html)) html = html.replace(notePattern, note);
   else html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
