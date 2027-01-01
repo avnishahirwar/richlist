@@ -72,7 +72,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3; do
             # Generated HTML/SEO files are shared with the SEO workflow. Start
-            # each attempt from the latest main and regenerate on top of it;
+            # each attempt from the latest branch tip and regenerate on top of it;
             # do not rebase stale generated HTML over concurrent updates.
             if ! git fetch origin "${GITHUB_REF_NAME}"; then
               sleep "$((attempt * 2))"
