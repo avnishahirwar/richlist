@@ -139,7 +139,7 @@ for (const relativePath of ["global-top-100.html", "hi/global-top-100.html"]) {
   assert.ok(!html.includes('id="annual-global-snapshot"') &&
     !html.includes('id="forbes-annual-profile-table"'),
     relativePath + " must not append annual-source candidates beneath the public World Top 50.");
-  const currentRows = [...html.matchAll(/<tr\\b[^>]*class="[^"]*\\branking-row\\b[^"]*"[^>]*>[\\s\\S]*?<\\/tr>/gi)];
+  const currentRows = [...html.matchAll(/<tr\b[^>]*class="[^"]*\branking-row\b[^"]*"[^>]*>[\s\S]*?<\/tr>/gi)];
   assert.equal(currentRows.length, 37,
     relativePath + " must show only the 37 currently eligible, individually ranked World profiles.");
   for (const match of currentRows) {
