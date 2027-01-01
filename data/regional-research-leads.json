@@ -2,7 +2,7 @@
   "schema_version": 1,
   "reviewed_at": "2027-01-01",
   "list_basis": "Hurun India Rich List 2024, as reported by NDTV MPCG on 2 October 2025",
-  "editorial_notice": "Historical source-discovery leads only. These records are not current wealth rankings, do not establish present residence, and contain no independently attributable personal net-worth estimate. Keep them out of published ranking rows until identity, regional eligibility and personal wealth are independently reviewed.",
+  "editorial_notice": "Historical source-discovery and archival records only. These records are not current wealth rankings and contain no RICHLIST personal net-worth estimates. Identity, business association and regional evidence are labelled separately. Keep all records out of published ranking rows until current regional eligibility and individually attributable personal wealth are independently established.",
   "source": {
     "publisher": "NDTV MPCG",
     "title": "Top 13 Richest Businessmen in Madhya Pradesh 2025 — report on Hurun India Rich List 2024",
@@ -16,9 +16,27 @@
       "company": "Ujaas Energy",
       "city": "Indore",
       "state": "Madhya Pradesh",
-      "status": "historical_research_candidate",
-      "identity_status": "needs_primary_source",
-      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+      "status": "archival_deceased_record",
+      "identity_status": "deceased_primary_source_confirmed",
+      "review_note": "Ujaas Energy's exchange filing dated 2 February 2026 confirms that Shyamsunder Mundra died on 1 February 2026. Retain only as an archival historical reference; exclude from all current living-person wealth rankings. The older Hurun-linked amount was family-level and is not copied into RICHLIST.",
+      "current_rank_eligibility": "excluded_deceased",
+      "historical_event_date": "2026-02-01",
+      "evidence_sources": [
+        {
+          "publisher": "Ujaas Energy Limited / NSE",
+          "title": "Regulation 30 intimation — demise of Chairman & Managing Director",
+          "url": "https://nsearchives.nseindia.com/corporate/UEL_02022026173657_ExchangeIntimationRegulation30.pdf",
+          "published_date": "2026-02-02",
+          "source_type": "primary_death_disclosure"
+        },
+        {
+          "publisher": "NDTV MPCG",
+          "title": "Historical MP rich-list report — Hurun India Rich List 2024",
+          "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+          "published_date": "2025-10-02",
+          "source_type": "historical_secondary_list"
+        }
+      ]
     },
     {
       "candidate_id": "sunil-patidar-shakti-pumps",
@@ -27,8 +45,33 @@
       "city": "Indore",
       "state": "Madhya Pradesh",
       "status": "historical_research_candidate",
-      "identity_status": "needs_primary_source",
-      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+      "identity_status": "primary_source_confirmed",
+      "review_note": "Shakti Pumps' official Board of Directors page confirms Sunil Patidar as a Whole Time Director. Regional list coverage is secondary-source evidence only. Older reporting refers to a family-linked estimate, not an independently attributable personal net worth; do not use it as his personal estimate or rank.",
+      "regional_evidence_status": "secondary_source_only",
+      "wealth_evidence_status": "no_individually_attributable_estimate",
+      "current_rank_eligibility": "not_eligible_pending_wealth_evidence",
+      "evidence_sources": [
+        {
+          "publisher": "Shakti Pumps (India) Limited",
+          "title": "Board of Directors — Sunil Patidar, Whole Time Director",
+          "url": "https://shaktipumps.com/general-informations/",
+          "source_type": "official_company_leadership"
+        },
+        {
+          "publisher": "NDTV MPCG",
+          "title": "Historical MP rich-list report — Hurun India Rich List 2024",
+          "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+          "published_date": "2025-10-02",
+          "source_type": "historical_secondary_regional_list"
+        },
+        {
+          "publisher": "The Times of India",
+          "title": "Nine Indore industrialists & families in Hurun India Rich List",
+          "url": "https://timesofindia.indiatimes.com/city/indore/nine-indore-industrialists-families-in-hurun-india-rich-list/articleshow/112908652.cms",
+          "published_date": "2024-08-30",
+          "source_type": "historical_family_list_only"
+        }
+      ]
     },
     {
       "candidate_id": "vinod-kumar-jain-shantinath-detergent",
@@ -37,8 +80,32 @@
       "city": "Indore",
       "state": "Madhya Pradesh",
       "status": "historical_research_candidate",
-      "identity_status": "needs_primary_source",
-      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+      "identity_status": "primary_source_confirmed",
+      "review_note": "Shantinath Detergents' official website confirms Vinod Kumar Jain as its founder. The official company biography does not establish a current Indore/MP regional basis; that location currently comes from the historical secondary listing only. No individually attributable personal net-worth figure was verified.",
+      "regional_evidence_status": "secondary_source_only",
+      "wealth_evidence_status": "no_individually_attributable_estimate",
+      "current_rank_eligibility": "not_eligible_pending_regional_and_wealth_evidence",
+      "evidence_sources": [
+        {
+          "publisher": "Shantinath Detergents Pvt. Ltd.",
+          "title": "Our Leadership — Vinod Kumar Jain, Founder",
+          "url": "https://shantinathdetergents.com/our-leadership/",
+          "source_type": "official_company_founder_biography"
+        },
+        {
+          "publisher": "Shantinath Detergents Pvt. Ltd.",
+          "title": "About Us — company history under Vinod Kumar Jain",
+          "url": "https://shantinathdetergents.com/about-us/",
+          "source_type": "official_company_history"
+        },
+        {
+          "publisher": "NDTV MPCG",
+          "title": "Historical MP rich-list report — Hurun India Rich List 2024",
+          "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+          "published_date": "2025-10-02",
+          "source_type": "historical_secondary_regional_list"
+        }
+      ]
     },
     {
       "candidate_id": "vinod-kumar-agarwal-gr-infra",
@@ -48,7 +115,23 @@
       "state": "Madhya Pradesh",
       "status": "historical_research_candidate",
       "identity_status": "ambiguous_name_collision",
-      "review_note": "Do not merge with the existing RICHLIST Vinod Kumar Agarwal profile associated with Agarwal Coal. The historical NDTV item names GR Infra; confirm that these are distinct, correctly identified people before any profile work."
+      "review_note": "Two historical secondary sources name a Vinod Kumar Agrawal associated with GR Infra Projects. That is not primary identity proof. Do not merge with the existing RICHLIST Vinod Kumar Agarwal profile associated with Agarwal Coal; obtain company filings or an official biography that unambiguously distinguishes the two people before any profile or ranking work.",
+      "evidence_sources": [
+        {
+          "publisher": "NDTV MPCG",
+          "title": "Historical MP rich-list report — Hurun India Rich List 2024",
+          "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+          "published_date": "2025-10-02",
+          "source_type": "historical_secondary_name_discovery"
+        },
+        {
+          "publisher": "Free Press Journal",
+          "title": "Hurun India Releases India’s Rich List, 2024; 9 Businessmen From The City Featured In The List",
+          "url": "https://www.freepressjournal.in/amp/indore/hurun-india-releases-indias-rich-list-2024-9-businessmen-from-the-city-featured-in-the-list",
+          "published_date": "2024-08-30",
+          "source_type": "historical_secondary_name_collision_discovery"
+        }
+      ]
     },
     {
       "candidate_id": "gaurav-anand-anand-jewellers",
@@ -57,8 +140,86 @@
       "city": "Indore",
       "state": "Madhya Pradesh",
       "status": "historical_research_candidate",
-      "identity_status": "needs_primary_source",
-      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+      "identity_status": "secondary_source_confirmed",
+      "review_note": "Retail Jeweller India identifies Gaurav Anand as Managing Director of Anand Jewels and records the brand's Indore business presence. This strengthens business/identity discovery, not personal wealth verification. The older rich-list reporting is family-level; no individually attributable personal net-worth estimate was verified.",
+      "regional_evidence_status": "trade_publication_indore_business_evidence",
+      "wealth_evidence_status": "family_estimate_only_no_personal_attribution",
+      "current_rank_eligibility": "not_eligible_pending_personal_wealth_evidence",
+      "evidence_sources": [
+        {
+          "publisher": "Retail Jeweller India",
+          "title": "Excellence in Leadership 2023 — Gaurav Anand, MD, Anand Jewels; Indore showroom",
+          "url": "https://fliphtml5.com/jpydc/vqpq/TRJ_Magazine_Jan-Feb_2023/",
+          "source_type": "trade_publication_identity_and_indore_business"
+        },
+        {
+          "publisher": "Retail Jeweller India",
+          "title": "Special Interview — Gaurav Anand and Ishika Anand; EISH by Anand Jewels in Indore",
+          "url": "https://retailjewellerindia.com/luxury-on-a-budget/",
+          "source_type": "trade_publication_indore_business"
+        },
+        {
+          "publisher": "The Times of India",
+          "title": "Nine Indore industrialists & families in Hurun India Rich List",
+          "url": "https://timesofindia.indiatimes.com/city/indore/nine-indore-industrialists-families-in-hurun-india-rich-list/articleshow/112908652.cms",
+          "published_date": "2024-08-30",
+          "source_type": "historical_family_list_only"
+        },
+        {
+          "publisher": "NDTV MPCG",
+          "title": "Historical MP rich-list report — Hurun India Rich List 2024",
+          "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+          "published_date": "2025-10-02",
+          "source_type": "historical_secondary_regional_list"
+        }
+      ]
+    }
+  ],
+  "additional_sources": [
+    {
+      "publisher": "Ujaas Energy Limited / NSE",
+      "title": "Regulation 30 intimation — demise of Chairman & Managing Director Shyamsunder Mundra",
+      "url": "https://nsearchives.nseindia.com/corporate/UEL_02022026173657_ExchangeIntimationRegulation30.pdf",
+      "published_date": "2026-02-02",
+      "source_type": "primary_death_disclosure"
+    },
+    {
+      "publisher": "Shakti Pumps (India) Limited",
+      "title": "Board of Directors — Sunil Patidar, Whole Time Director",
+      "url": "https://shaktipumps.com/general-informations/",
+      "source_type": "official_company_leadership"
+    },
+    {
+      "publisher": "Shantinath Detergents Pvt. Ltd.",
+      "title": "Our Leadership — Vinod Kumar Jain, Founder",
+      "url": "https://shantinathdetergents.com/our-leadership/",
+      "source_type": "official_company_founder_biography"
+    },
+    {
+      "publisher": "Retail Jeweller India",
+      "title": "Excellence in Leadership 2023 — Gaurav Anand, Managing Director, Anand Jewels",
+      "url": "https://fliphtml5.com/jpydc/vqpq/TRJ_Magazine_Jan-Feb_2023/",
+      "source_type": "trade_publication_identity_and_business"
+    },
+    {
+      "publisher": "Retail Jeweller India",
+      "title": "Special Interview — Gaurav Anand and Ishika Anand; EISH by Anand Jewels in Indore",
+      "url": "https://retailjewellerindia.com/luxury-on-a-budget/",
+      "source_type": "trade_publication_indore_business"
+    },
+    {
+      "publisher": "The Times of India",
+      "title": "Nine Indore industrialists & families in Hurun India Rich List",
+      "url": "https://timesofindia.indiatimes.com/city/indore/nine-indore-industrialists-families-in-hurun-india-rich-list/articleshow/112908652.cms",
+      "published_date": "2024-08-30",
+      "source_type": "historical_family_list_discovery_only"
+    },
+    {
+      "publisher": "Free Press Journal",
+      "title": "Hurun India Releases India’s Rich List, 2024; 9 Businessmen From The City Featured In The List",
+      "url": "https://www.freepressjournal.in/amp/indore/hurun-india-releases-indias-rich-list-2024-9-businessmen-from-the-city-featured-in-the-list",
+      "published_date": "2024-08-30",
+      "source_type": "historical_secondary_name_collision_discovery"
     }
   ]
 }

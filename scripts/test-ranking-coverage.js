@@ -58,13 +58,30 @@ for (const candidate of regionalResearchQueue.candidates) {
   assert.ok(candidate.name && candidate.company, "Every historical lead needs a name and business disambiguator.");
   assert.equal(candidate.city, "Indore");
   assert.equal(candidate.state, "Madhya Pradesh");
-  assert.equal(candidate.status, "historical_research_candidate");
-  assert.ok(["needs_primary_source", "ambiguous_name_collision"].includes(candidate.identity_status));
-  assert.ok(!("estimated_net_worth" in candidate), "Historical leads must not receive an invented wealth estimate.");
-  assert.ok(!("wealth_estimate_value" in candidate), "Historical leads must not receive a numeric wealth value.");
+  assert.ok(["historical_research_candidate", "archival_deceased_record"].includes(candidate.status));
+  assert.ok([
+    "needs_primary_source",
+    "ambiguous_name_collision",
+    "primary_source_confirmed",
+    "secondary_source_confirmed",
+    "deceased_primary_source_confirmed"
+  ].includes(candidate.identity_status));
+  assert.ok(Array.isArray(candidate.evidence_sources) && candidate.evidence_sources.length > 0);
+  assert.ok(candidate.evidence_sources.every(source => source.url.startsWith("https://")));
+  assert.ok(!("estimated_net_worth" in candidate), "Research leads must not receive a copied wealth estimate.");
+  assert.ok(!("wealth_estimate_value" in candidate), "Research leads must not receive a numeric wealth value.");
   assert.ok(!("rank" in candidate) && !("regional_rankings" in candidate),
-    "Historical leads must not be assigned a current wealth rank.");
+    "Research leads must not be assigned a current wealth rank.");
 }
+const deceasedLead = regionalResearchQueue.candidates.find(candidate =>
+  candidate.candidate_id === "shyamsunder-mundhra-ujjas-energy"
+);
+assert.equal(deceasedLead?.status, "archival_deceased_record");
+assert.equal(deceasedLead?.identity_status, "deceased_primary_source_confirmed");
+assert.equal(deceasedLead?.historical_event_date, "2026-02-01");
+assert.equal(deceasedLead?.current_rank_eligibility, "excluded_deceased");
+assert.ok(deceasedLead.evidence_sources.some(source => source.source_type === "primary_death_disclosure"));
+
 const ambiguousLead = regionalResearchQueue.candidates.find(candidate =>
   candidate.candidate_id === "vinod-kumar-agarwal-gr-infra"
 );
@@ -77,8 +94,8 @@ assert.ok(adminScript.includes("/data/regional-research-leads.json"),
   "Admin coverage must load the separate historical research queue.");
 assert.ok(adminScript.includes("Historical Indore research leads"),
   "Admin coverage must label the historical lead section clearly.");
-assert.ok(adminScript.includes("not current RICHLIST wealth ranks"),
-  "Admin coverage must distinguish historical leads from current ranks.");
+assert.ok(adminScript.includes("individually attributable personal wealth is not established"),
+  "Admin coverage must distinguish historical research records from eligible current ranks.");
 assert.match(coverage.policy, /dated net-worth estimate/);
 assert.match(coverage.policy, /family\/group-linked/i);
 console.log("RICHLIST four-scope ranking coverage and historical lead tests passed.");
