@@ -49,7 +49,10 @@ function syncPersonalRankCell(row, profile, hindi) {
   const personalRank = Number.isInteger(profile.rank_global_personal_2026) &&
     profile.rank_global_personal_2026 > 0 ? profile.rank_global_personal_2026 : null;
   const date = profile.global_net_worth_as_of_date || profile.as_of_date || "";
-  const age = Number.isInteger(profile.reported_age) ? profile.reported_age : "";
+  const valuationDate = profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01";
+  const ageResult = ageAtDate(profile, valuationDate);
+  const age = ageResult.value;
+  const ageSource = ageResult.source;
   row = row.replace(/^<tr\b([^>]*)>/i, (full, attributes) => {
     attributes = attributes
       .replace(/\sdata-source-rank=["'][^"']*["']/i, "")
@@ -173,6 +176,36 @@ function ensureProfileShells(people) {
   return created;
 }
 
+function ageAtDate(profile, asOfDate) {
+  const parseDate = value => {
+    const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(String(value || ""));
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year ||
+        date.getUTCMonth() + 1 !== month ||
+        date.getUTCDate() !== day) return null;
+    return { year, month, day };
+  };
+
+  const birth = parseDate(profile && profile.date_of_birth);
+  const reference = parseDate(asOfDate);
+  if (birth && reference) {
+    let age = reference.year - birth.year;
+    if (reference.month < birth.month ||
+        (reference.month === birth.month && reference.day < birth.day)) age -= 1;
+    return { value: age >= 0 && age < 125 ? age : "", source: "date_of_birth" };
+  }
+
+  const reported = profile && profile.reported_age;
+  if (Number.isInteger(reported) && reported >= 0 && reported < 125) {
+    return { value: reported, source: "reported_age" };
+  }
+  return { value: "", source: null };
+}
+
 function buildRow(profile, hindi) {
   const sourceRank = Number(profile.rank_global_2026);
   const personalRank = Number.isInteger(profile.rank_global_personal_2026) ? profile.rank_global_personal_2026 : null;
@@ -205,7 +238,6 @@ function buildRow(profile, hindi) {
   const formatted = Number.isFinite(amount)
     ? amount.toLocaleString("en-US", { maximumFractionDigits: 2 })
     : String(profile.estimated_net_worth || "").replace(/\s*billion\s*/i, "");
-  const valuationDate = profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01";
   const valuationLabel = hindi
     ? "मूल्यांकन: " + valuationDate + " · Forbes वार्षिक सूची"
     : "Valuation: " + valuationDate + " · Forbes annual list";
@@ -215,9 +247,15 @@ function buildRow(profile, hindi) {
   const ageText = age === ""
     ? (hindi ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed")
     : age + (hindi ? " वर्ष" : " years");
-  const ageTitle = family
-    ? (hindi ? "Forbes द्वारा रिपोर्टेड आयु; यह केवल प्रोफ़ाइल में नामित प्रमुख व्यक्ति की आयु है।" : "Forbes-reported age of the principal person named in this family profile; not every family member.")
-    : (hindi ? "Forbes की 1 मार्च 2026 वार्षिक सूची में रिपोर्टेड आयु; जन्मतिथि नहीं।" : "Age reported by Forbes in its 1 March 2026 annual list; this is not a verified date of birth.");
+  const ageTitle = ageSource === "date_of_birth"
+    ? (family
+      ? (hindi ? "इस संयुक्त पारिवारिक प्रोफ़ाइल के नामित प्रमुख व्यक्ति की सार्वजनिक जन्मतिथि से " + valuationDate + " के अनुसार गणना की गई आयु; यह परिवार के सभी सदस्यों की आयु नहीं है।" : "Age calculated from the published date of birth of the principal person named in this family profile as of " + valuationDate + "; it does not describe every family member.")
+      : (hindi ? "सार्वजनिक जन्मतिथि से " + valuationDate + " के अनुसार गणना की गई आयु।" : "Age calculated from the published date of birth as of " + valuationDate + "."))
+    : ageSource === "reported_age"
+      ? (family
+        ? (hindi ? "Forbes द्वारा रिपोर्टेड आयु; यह केवल प्रोफ़ाइल में नामित प्रमुख व्यक्ति की आयु है।" : "Forbes-reported age of the principal person named in this family profile; not every family member.")
+        : (hindi ? "Forbes की 1 मार्च 2026 वार्षिक सूची में रिपोर्टेड आयु; जन्मतिथि नहीं।" : "Age reported by Forbes in its 1 March 2026 annual list; this is not a verified date of birth."))
+      : (hindi ? "आयु सार्वजनिक रूप से उपलब्ध नहीं है।" : "Age is not publicly disclosed.");
   const nameSearch = clean([profile.name, profile.name_hi, position, organisation, industry].filter(Boolean).join(" ")).toLowerCase();
   const worthText = "USD " + formatted + " billion";
   const rankTitle = family
