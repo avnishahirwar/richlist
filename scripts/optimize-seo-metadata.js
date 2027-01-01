@@ -487,6 +487,17 @@ for (const file of htmlFiles) {
   // RICHLIST is English-only. Remove legacy Hindi alternate URLs from every canonical page.
   html = html.replace(/<link\b(?=[^>]*\bhreflang=.hi-IN)[^>]*>\s*/gi, "");
   html = html.replace(/<link\b(?=[^>]*\bhreflang=.x-default)[^>]*>\s*/gi, "");
+  // Remove visible legacy language-switch links as well as hreflang metadata.
+  // This keeps deleted /hi routes out of static HTML and prevents broken internal links.
+  html = html.replace(/<a\\b[^>]*\\bhref=(["'])([^"']+)\\1[^>]*>[\\s\\S]*?<\\/a>/gi,
+    (anchor, quote, href) => {
+      try {
+        const target = new URL(href, ORIGIN);
+        return target.origin === ORIGIN && /^\\/hi(?:\\/|$)/i.test(target.pathname) ? "" : anchor;
+      } catch {
+        return anchor;
+      }
+    });
 
 
   // Strip links to retired Hindi routes so English pages never point to deleted pages.
