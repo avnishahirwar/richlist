@@ -55,6 +55,68 @@
     if (panelId === "metrics-panel") loadMetrics();
   }
 
+  async function appendHistoricalRegionalLeads(grid) {
+    const card = document.createElement("article");
+    card.className = "admin-coverage-card";
+    try {
+      const response = await fetch("/data/regional-research-leads.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Historical source queue is unavailable.");
+      const result = await response.json();
+      const candidates = Array.isArray(result.candidates) ? result.candidates : [];
+      if (!candidates.length) return;
+
+      const head = document.createElement("div");
+      head.className = "admin-coverage-card-heading";
+      const title = document.createElement("h3");
+      title.textContent = "Historical Indore research leads";
+      const count = document.createElement("strong");
+      count.className = "admin-coverage-count";
+      count.textContent = candidates.length + " leads";
+      head.append(title, count);
+
+      const intro = document.createElement("p");
+      intro.className = "admin-coverage-policy";
+      intro.textContent = "NDTV MPCG · published 2 October 2025 · reports on Hurun India Rich List 2024. Historical discovery evidence only; these names are not current RICHLIST wealth ranks and have no RICHLIST net-worth estimate.";
+
+      const list = document.createElement("ul");
+      list.className = "admin-candidate-list";
+      candidates.forEach(candidate => {
+        const item = document.createElement("li");
+        const name = document.createElement("strong");
+        name.textContent = candidate.name || "Unnamed research lead";
+        const detail = document.createElement("small");
+        const notes = [
+          candidate.company,
+          [candidate.city, candidate.state].filter(Boolean).join(", "),
+          candidate.identity_status === "ambiguous_name_collision" ? "Identity collision — do not merge" : "Primary-source identity review pending",
+          candidate.review_note
+        ].filter(Boolean);
+        detail.textContent = notes.join(" · ");
+        item.append(name, detail);
+        list.append(item);
+      });
+
+      const sourceUrl = new URL(String(result.source?.url || ""));
+      if (sourceUrl.protocol === "https:") {
+        const source = document.createElement("a");
+        source.className = "text-link";
+        source.href = sourceUrl.href;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer nofollow";
+        source.textContent = "Open historical source article";
+        card.append(head, intro, list, source);
+      } else {
+        card.append(head, intro, list);
+      }
+    } catch {
+      const message = document.createElement("p");
+      message.className = "admin-muted";
+      message.textContent = "Historical source research queue could not be loaded.";
+      card.append(message);
+    }
+    grid.append(card);
+  }
+
   async function loadRankingCoverage() {
     const summary = byId("coverage-summary");
     const grid = byId("coverage-grid");
@@ -134,6 +196,7 @@
       note.className = "admin-coverage-policy";
       note.textContent = result.policy || "Candidates do not count toward a ranking until evidence review, rank verification and a reviewed repository release are complete.";
       grid.append(note);
+      await appendHistoricalRegionalLeads(grid);
     } catch (error) {
       summary.textContent = error.message;
       setStatus(error.message, true);

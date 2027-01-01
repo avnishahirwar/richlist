@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2027-01-01",
+  "list_basis": "Hurun India Rich List 2024, as reported by NDTV MPCG on 2 October 2025",
+  "editorial_notice": "Historical source-discovery leads only. These records are not current wealth rankings, do not establish present residence, and contain no independently attributable personal net-worth estimate. Keep them out of published ranking rows until identity, regional eligibility and personal wealth are independently reviewed.",
+  "source": {
+    "publisher": "NDTV MPCG",
+    "title": "Top 13 Richest Businessmen in Madhya Pradesh 2025 — report on Hurun India Rich List 2024",
+    "url": "https://mpcg.ndtv.in/madhya-pradesh-news/top-13-richest-businessmen-in-madhya-pradesh-2025-hurun-india-list-9384274",
+    "published_date": "2025-10-02"
+  },
+  "candidates": [
+    {
+      "candidate_id": "shyamsunder-mundhra-ujjas-energy",
+      "name": "Shyamsunder Mundhra",
+      "company": "Ujaas Energy",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "status": "historical_research_candidate",
+      "identity_status": "needs_primary_source",
+      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+    },
+    {
+      "candidate_id": "sunil-patidar-shakti-pumps",
+      "name": "Sunil Patidar",
+      "company": "Shakti Pumps",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "status": "historical_research_candidate",
+      "identity_status": "needs_primary_source",
+      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+    },
+    {
+      "candidate_id": "vinod-kumar-jain-shantinath-detergent",
+      "name": "Vinod Kumar Jain",
+      "company": "Shantinath Detergent",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "status": "historical_research_candidate",
+      "identity_status": "needs_primary_source",
+      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+    },
+    {
+      "candidate_id": "vinod-kumar-agarwal-gr-infra",
+      "name": "Vinod Kumar Agarwal",
+      "company": "GR Infraprojects",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "status": "historical_research_candidate",
+      "identity_status": "ambiguous_name_collision",
+      "review_note": "Do not merge with the existing RICHLIST Vinod Kumar Agarwal profile associated with Agarwal Coal. The historical NDTV item names GR Infra; confirm that these are distinct, correctly identified people before any profile work."
+    },
+    {
+      "candidate_id": "gaurav-anand-anand-jewellers",
+      "name": "Gaurav Anand",
+      "company": "Anand Jewellers",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "status": "historical_research_candidate",
+      "identity_status": "needs_primary_source",
+      "review_note": "The NDTV article names this person in its Indore section. Confirm identity, current regional connection and attributable personal wealth against primary evidence."
+    }
+  ]
+}
