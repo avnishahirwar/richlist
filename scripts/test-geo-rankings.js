@@ -186,8 +186,11 @@ assert.equal(sudhirAgarwal.date_of_birth, "1967-07-20");
 assert.equal(sudhirAgarwal.date_of_birth_source.publisher, "D.B. Corp Ltd.");
 for (const path of ["sudhir-agarwal.html","hi/sudhir-agarwal.html"]) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
-  assert.ok(html.includes('data-age="59" data-age-band="50-59"'), path + " must show the officially disclosed age on the person's profile.");
-  assert.ok(html.includes("59 " + (path.startsWith("hi/") ? "वर्ष" : "years")), path + " must render the correct age label.");
+  assert.ok(html.includes('"birthDate":"1967-07-20"'), path + " must retain the source-verified birth date in Person structured data.");
+  assert.ok(html.includes("AGM Notice FY 2025-26"), path + " must retain the company's public DOB source.");
+  assert.ok(html.includes("No independently attributable personal net-worth estimate") ||
+    html.includes("व्यक्तिगत नेट-वर्थ का सत्यापित अनुमान उपलब्ध नहीं"),
+    path + " must disclose that a personal wealth estimate is not verified.");
 }
 for (const path of ["madhya-pradesh-top-100.html","bhopal-top-100.html","hi/madhya-pradesh-top-100.html","hi/bhopal-top-100.html"]) {
   const html = fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
