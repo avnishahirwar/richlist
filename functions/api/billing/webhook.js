@@ -62,10 +62,6 @@ export async function onRequestPost({ request, env }) {
         if (!user?.id) throw new Error("A paid RICHLIST account could not be provisioned.");
         userId = user.id;
         paymentVerified = true;
-        await env.RICHDB.prepare(
-          "UPDATE pending_subscriptions SET payment_verified_at = ?, status = 'active', updated_at = ? " +
-          "WHERE razorpay_subscription_id = ? AND payment_verified_at IS NULL"
-        ).bind(now, now, entity.id).run();
       } else {
         await env.RICHDB.prepare(
           "UPDATE pending_subscriptions SET status = 'payment_review_required', updated_at = ? " +
@@ -81,7 +77,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     if (userId) {
-      await env.RICHDB.batch([
+      const statements = [
         env.RICHDB.prepare(
           "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) " +
           "ON CONFLICT(event_id) DO NOTHING"
@@ -108,7 +104,14 @@ export async function onRequestPost({ request, env }) {
           now,
           eventCreated
         )
-      ]);
+      ];
+      if (paymentVerified) {
+        statements.push(env.RICHDB.prepare(
+          "UPDATE pending_subscriptions SET payment_verified_at = ?, status = 'active', updated_at = ? " +
+          "WHERE razorpay_subscription_id = ? AND payment_verified_at IS NULL"
+        ).bind(now, now, entity.id));
+      }
+      await env.RICHDB.batch(statements);
     } else {
       await env.RICHDB.prepare(
         "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) " +
