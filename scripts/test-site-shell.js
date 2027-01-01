@@ -63,8 +63,12 @@ assert.match(englishHomeHtml, /<div id="profile-grid" class="market-table-contai
   "English homepage must show one explicit loading state before the directory table arrives.");
 assert.match(hindiHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
   "Hindi homepage must show one explicit loading state before the directory table arrives.");
-assert.ok(!englishHomeHtml.includes('class="profile-card directory-card"'),
-  "English homepage must not flash the old featured-profile cards while the directory is loading.");
+const englishNoScript = englishHomeHtml.match(/<noscript>[\\s\\S]*?<\\/noscript>/i)?.[0] || "";
+const englishScriptedMarkup = englishHomeHtml.replace(englishNoScript, "");
+assert.ok(englishNoScript.includes('class="profile-card directory-card"'),
+  "English homepage must keep its photo directory as a no-JavaScript fallback.");
+assert.ok(!englishScriptedMarkup.includes('class="profile-card directory-card"'),
+  "Featured profile cards must not flash alongside the loading state when JavaScript is active.");
 assert.ok(homepageRenderer.includes('grid.setAttribute("aria-busy", "true")') &&
   homepageRenderer.includes('grid.setAttribute("aria-busy", "false")'),
   "Homepage directory must expose loading and ready states for assistive technology.");
