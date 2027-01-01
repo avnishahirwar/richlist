@@ -783,7 +783,7 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
 }
 
 function syncPremiumProfileTeaser(html, hindi) {
-  const pattern = /<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-premium-teaser\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/section>/i;
+  const pattern = /<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-premium-teaser\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/i;
   if (!pattern.test(html)) return html;
   const heading = hindi ? "Follow करें और PDF डाउनलोड करें।" : "Follow &amp; download.";
   const description = hindi
