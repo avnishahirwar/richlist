@@ -1851,7 +1851,7 @@
         // Missing verified enrichment must not break the first-party profile API.
       }
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=60b13e585b0c923a");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=672da2423318b9b5");
         mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, safeLocalRecords);
       } catch {
         // Rank metadata is supplemental; a temporary module failure must not break profiles.

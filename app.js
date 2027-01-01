@@ -410,7 +410,7 @@
       if (!localRecords) return apiRecords;
       const safeLocalRecords = localRecords.filter(profile => profile && !deletedSlugs.has(profile.slug));
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=60b13e585b0c923a");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=672da2423318b9b5");
         const ranked = mergeProfileRankingFieldsFromLocal(apiRecords, safeLocalRecords);
         return mergeProfileAssetsAndSocialFromLocal(ranked, safeLocalRecords);
       } catch {
