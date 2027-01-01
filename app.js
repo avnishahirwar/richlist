@@ -82,8 +82,15 @@
   };
   const getHomepageRankRecord = (profile, scope) => {
     const personalValue = getRankValue(profile, scope);
-    return personalValue !== null && hasDatedIndividualWealth(profile)
-      ? { value: personalValue, sourceRanking: null }
+    if (personalValue !== null && hasDatedIndividualWealth(profile)) {
+      return { value: personalValue, sourceRanking: null };
+    }
+    // Keep a publisher's rank scoped to its own geography and label it as a source rank.
+    // This does not convert family-shared or publisher rankings into personal wealth ranks.
+    const sourceRanking = profile.source_rankings && profile.source_rankings[scope];
+    const sourceValue = Number(sourceRanking && sourceRanking.rank);
+    return Number.isInteger(sourceValue) && sourceValue > 0
+      ? { value: sourceValue, sourceRanking }
       : { value: null, sourceRanking: null };
   };
   const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
