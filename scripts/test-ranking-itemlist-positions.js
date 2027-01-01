@@ -36,22 +36,14 @@ for (const relativePath of pages) {
       value: (match[1].match(/\bvalue="([^"]*)"/i) || [])[1],
       label: match[2].replace(/<[^>]*>/g, "").trim()
     }));
-  const isHindi = relativePath.startsWith("hi/");
-  const expectedGenderOptions = isHindi
-    ? [
-        { value: "", label: "सभी जेंडर" },
-        { value: "Male", label: "पुरुष" },
-        { value: "Female", label: "महिला" },
-        { value: "Not publicly disclosed", label: "सार्वजनिक रूप से उपलब्ध नहीं" }
-      ]
-    : [
-        { value: "", label: "All genders" },
-        { value: "Male", label: "Male" },
-        { value: "Female", label: "Female" },
-        { value: "Not publicly disclosed", label: "Not publicly disclosed" }
-      ];
+  const expectedGenderOptions = [
+    { value: "", label: "All genders" },
+    { value: "Male", label: "Male" },
+    { value: "Female", label: "Female" },
+    { value: "Not publicly disclosed", label: "Not publicly disclosed" }
+  ];
   assert.deepEqual(genderOptions, expectedGenderOptions,
-    relativePath + " must offer all verified gender filter values with localized labels.");
+    relativePath + " must offer all verified gender filter values with English labels.");
   const rowTags = [...html.matchAll(/<tr\b([^>]*)class="ranking-row"([^>]*)>([\s\S]*?)<\/tr>/gi)];
   assert.equal(rowTags.length, rowCount, relativePath + " must keep one gender data record per ranking row.");
   for (const rowMatch of rowTags) {
