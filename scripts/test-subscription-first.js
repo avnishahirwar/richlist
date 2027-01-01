@@ -10,8 +10,11 @@ const menuEn = buildSiteHeader("/");
 const menuHi = buildSiteHeader("/hi/");
 
 assert.equal(menuEn.split('href="/membership.html"').length - 1, 1,
-  "English navigation must have one Premium & Account entry.");
-assert.ok(menuEn.includes("Premium & Account"));
+  "English navigation must have one Premium Account entry.");
+assert.ok(menuEn.includes("Premium Account"));
+assert.ok(menuEn.includes('href="/"' ));
+assert.ok(!menuEn.includes('href="/today.html"'));
+assert.ok(!menuEn.includes('href="/compare.html"'));
 assert.ok(!menuEn.includes('href="/account.html"'));
 assert.equal(menuHi.split('href="/membership.html"').length - 1, 1,
   "Hindi navigation must have one Premium/Account entry.");
@@ -19,7 +22,8 @@ assert.ok(menuHi.includes("Premium / खाता"));
 assert.ok(!menuHi.includes('href="/account.html"'));
 
 const shell = read("functions/_lib/site-shell.js");
-assert.ok(shell.includes('["/membership.html", "Premium & Account"]'));
+assert.ok(shell.includes('["/membership.html", "Premium Account"]'));
+assert.ok(shell.includes('["/", "Home"]'));
 assert.ok(shell.includes('["/membership.html", "Premium / खाता"]'));
 
 const membership = read("membership.html");
