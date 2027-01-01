@@ -6,6 +6,22 @@ import { buildSiteHeader, buildSiteFooter, buildSiteShell } from "../functions/_
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const functionRoutes = JSON.parse(fs.readFileSync(path.join(root, "_routes.json"), "utf8"));
+const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8");
+const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
+const currencyJs = fs.readFileSync(path.join(root, "assets/currency-display.js"), "utf8");
+const middleware = fs.readFileSync(path.join(root, "functions/_middleware.js"), "utf8");
+assert.match(shellCss, /site-header-actions[^}]*menu-toggle\s*\{[^}]*display:\s*inline-grid/s,
+  "The Menu button must be visible on desktop as well as mobile.");
+assert.ok(shellCss.includes("nav:not(.open)"), "The primary navigation must start collapsed until Menu is opened.");
+assert.ok(shellJs.includes("menu.addEventListener(\"click\""), "The Menu button must open and close the navigation.");
+assert.ok(!shellJs.includes("matchMedia(\"(min-width: 1201px)\")"),
+  "Desktop resizing must not disable the Menu interaction.");
+assert.ok(currencyJs.includes('header.querySelector(".richlist-currency-control")'),
+  "Currency script must initialize the shared header control.");
+assert.ok(currencyJs.includes('actions.insertBefore(control, menu)'),
+  "The currency fallback must be inserted inside the header actions, not before a nested child.");
+assert.ok(middleware.includes("currency-display.js") && middleware.includes("element.prepend(shell.header"),
+  "Every HTML response must receive both the shared header and the Currency controller.");
 assert.ok(functionRoutes.include.includes("/*"),
   "Cloudflare Pages middleware must run on every HTML route so the shared shell is injected.");
 assert.deepEqual(functionRoutes.exclude, [],
@@ -40,6 +56,16 @@ assert.ok(english.header.includes('aria-controls="primary-nav"'));
 assert.ok(english.header.includes('id="primary-nav"'));
 assert.ok(english.header.includes('class="site-header-actions"'));
 assert.ok(english.header.includes('data-site-language-select'));
+assert.ok(english.header.includes('class="richlist-currency-control"'));
+assert.ok(english.header.includes('data-site-currency-select'));
+assert.ok(english.header.includes('id="richlist-display-currency"'));
+assert.ok(english.header.includes('INR — Indian Rupee'));
+const englishActions = english.header.match(/<div class="site-header-actions">([\s\S]*?)<\/div>/)?.[1] || "";
+assert.ok(englishActions.indexOf("data-site-language-select") < englishActions.indexOf("data-site-currency-select"));
+assert.ok(englishActions.indexOf("data-site-currency-select") < englishActions.indexOf("data-site-shell-toggle"));
+const hindiActions = hindi.header.match(/<div class="site-header-actions">([\s\S]*?)<\/div>/)?.[1] || "";
+assert.ok(hindiActions.includes("मुद्रा"));
+assert.ok(hindiActions.includes("Currency") === false);
 assert.ok(english.header.includes('data-language-en="/"'));
 assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(english.header.includes('<option value="en" selected>English</option>'));
