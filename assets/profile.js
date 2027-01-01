@@ -94,10 +94,10 @@
 
     const hindi = locale === "hi";
     const items = [
-      { key: "world", label: hindi ? "विश्व व्यक्तिगत रैंक · 2026" : "WORLD PERSONAL RANK · 2026", value: profile.rank_global_personal_2026 },
-      { key: "india", label: hindi ? "भारत व्यक्तिगत रैंक · 2026" : "INDIA PERSONAL RANK · 2026", value: profile.rank_india_personal_2026 },
-      { key: "madhya-pradesh", label: hindi ? "मध्य प्रदेश व्यक्तिगत रैंक · 2026" : "MADHYA PRADESH PERSONAL RANK · 2026", value: profile.rank_madhya_pradesh_personal_2026 },
-      { key: "bhopal", label: hindi ? "भोपाल व्यक्तिगत रैंक · 2026" : "BHOPAL PERSONAL RANK · 2026", value: profile.rank_bhopal_personal_2026 }
+      { key: "world", personalValue: profile.rank_global_personal_2026, sourceRank: profile.source_rankings?.world, plainLabel: hindi ? "विश्व व्यक्तिगत रैंक" : "WORLD PERSONAL RANK" },
+      { key: "india", personalValue: profile.rank_india_personal_2026, sourceRank: profile.source_rankings?.india, plainLabel: hindi ? "भारत व्यक्तिगत रैंक" : "INDIA PERSONAL RANK" },
+      { key: "madhya-pradesh", personalValue: profile.rank_madhya_pradesh_personal_2026, sourceRank: null, plainLabel: hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "MADHYA PRADESH PERSONAL RANK" },
+      { key: "bhopal", personalValue: profile.rank_bhopal_personal_2026, sourceRank: null, plainLabel: hindi ? "भोपाल व्यक्तिगत रैंक" : "BHOPAL PERSONAL RANK" }
     ];
 
     const panel = make("section", "profile-detail-section profile-ranking-panel");
@@ -109,15 +109,37 @@
 
     const grid = make("div", "profile-ranking-grid");
     for (const item of items) {
-      const numeric = Number(item.value);
-      const ranked = Number.isInteger(numeric) && numeric > 0;
+      const personalNumeric = Number(item.personalValue);
+      const personalRanked = Number.isInteger(personalNumeric) && personalNumeric > 0;
+      const sourceNumeric = Number(item.sourceRank && item.sourceRank.rank);
+      const sourceRanked = !personalRanked && Number.isInteger(sourceNumeric) && sourceNumeric > 0;
+      const numeric = personalRanked ? personalNumeric : sourceRanked ? sourceNumeric : null;
       const card = make("article", "profile-ranking-card");
-      card.append(make("div", "profile-ranking-label", item.label));
-      card.append(make("strong", "profile-ranking-value", ranked ? "#" + numeric : "—"));
-      card.append(make("p", "profile-ranking-note",
-        ranked
-          ? (hindi ? "स्रोत-सहित प्रकाशित रैंक" : "Source-linked published rank")
-          : (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")));
+      const sourceRank = sourceRanked ? item.sourceRank : null;
+      const labelText = sourceRank
+        ? item.plainLabel + (hindi ? " · स्रोत रैंक" : " · SOURCE RANK") + " · " + sourceRank.publisher
+        : item.plainLabel + " · 2026";
+      card.append(make("div", "profile-ranking-label", labelText));
+      card.append(make("strong", "profile-ranking-value", numeric === null ? "—" : "#" + numeric));
+      let noteText = numeric === null
+        ? (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")
+        : personalRanked
+          ? (hindi ? "व्यक्तिगत संपत्ति की स्रोत-सहित रैंक" : "Source-linked personal-wealth rank")
+          : sourceRank.key === "india"
+            ? (hindi
+              ? "Forbes India 2026 · परिवार-साझा संपत्ति · मूल्यांकन " + sourceRank.valuation_date + " · व्यक्तिगत संपत्ति रैंक नहीं"
+              : "Forbes India 2026 · family-shared wealth · valuation " + sourceRank.valuation_date + " · not an individual personal-wealth rank")
+            : (hindi
+              ? "Forbes Real-Time · अनुमान USD 72.8B · मूल्यांकन " + sourceRank.valuation_date
+              : "Forbes Real-Time · estimate USD 72.8B · valuation " + sourceRank.valuation_date);
+      card.append(make("p", "profile-ranking-note", noteText));
+      if (sourceRank && sourceRank.source_url) {
+        const link = make("a", "profile-ranking-note", hindi ? "स्रोत देखें ↗" : "View source ↗");
+        link.href = sourceRank.source_url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+        card.append(link);
+      }
       grid.append(card);
     }
     panel.append(grid);
@@ -1823,7 +1845,7 @@
         // Missing verified enrichment must not break the first-party profile API.
       }
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=3618399fc2d177ed");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=source-ranks-20270101");
         mergedRecords = mergeProfileRankingFieldsFromLocal(mergedRecords, localRecords);
       } catch {
         // Rank metadata is supplemental; a temporary module failure must not break profiles.
