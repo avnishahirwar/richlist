@@ -100,9 +100,31 @@ async function recordMetric(env, minuteStart, route, method, status, duration) {
   ).bind(minuteStart,route,method,status,duration,duration).run();
 }
 
+async function removedProfileResponse(pathname, env) {
+  if (!env.INTELDB) return null;
+  const match = String(pathname || "").match(/^\/(?:hi\/)?([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.html)?\/?$/i);
+  if (!match) return null;
+  const slug = match[1].toLowerCase();
+  try {
+    const record = await env.INTELDB.prepare(
+      "SELECT status FROM intel_live_record_overrides WHERE record_type='person' AND record_key=? LIMIT 1"
+    ).bind(slug).first();
+    if (record?.status !== "deleted") return null;
+    return new Response(
+      "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"><title>Profile unavailable — RICHLIST</title><body><main><h1>Profile unavailable</h1><p>This profile is no longer published on RICHLIST.</p><a href=\"/\">Return to RICHLIST</a></main></body></html>",
+      { status:410, headers:{ "content-type":"text/html; charset=utf-8", "cache-control":"no-store", "x-robots-tag":"noindex, nofollow" } }
+    );
+  } catch {
+    // If the additive migration is unavailable, keep the existing static route intact.
+    return null;
+  }
+}
+
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   if (!url.pathname.startsWith("/api/")) {
+    const removedProfile = await removedProfileResponse(url.pathname,context.env);
+    if (removedProfile) return removedProfile;
     const method = context.request.method.toUpperCase();
     const response = await context.next();
     if (method !== "GET" ||
