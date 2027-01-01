@@ -51,13 +51,17 @@ const home = scripts(read("index.html"));
 assert.ok(hasScriptTag(home, "./assets/age.js"), "Homepage age helper must remain deferred.");
 assert.ok(hasScriptTag(home, "./app.js"), "Homepage application must remain deferred.");
 
-for (const page of ["membership.html", "account.html"]) {
-  const pageScripts = scripts(read(page));
-  assert.ok(hasScriptTag(pageScripts, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"),
-    page + ": required auth SDK must be deferred rather than render-blocking.");
-  assert.ok(hasScriptTag(pageScripts, "./assets/membership.js"),
-    page + ": membership application must remain deferred and execute after the SDK.");
-}
+const guestMembershipScripts = scripts(read("membership.html"));
+assert.ok(hasScriptTag(guestMembershipScripts, "/assets/subscription.js"),
+  "The guest Premium checkout application must be deferred.");
+assert.ok(!hasScriptTag(guestMembershipScripts, "./assets/membership.js"),
+  "The guest checkout page must not load the pre-existing-account sign-in application.");
+
+const accountScripts = scripts(read("account.html"));
+assert.ok(hasScriptTag(accountScripts, "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"),
+  "The account page auth SDK must be deferred rather than render-blocking.");
+assert.ok(hasScriptTag(accountScripts, "./assets/membership.js"),
+  "The account sign-in application must remain deferred and execute after the SDK.");
 
 
 const homeHtml = read("index.html");
@@ -93,4 +97,4 @@ assert.equal(blockingStylesheet, undefined,
   "Homepage must not leave a render-blocking stylesheet link outside noscript.");
 
 console.log("RICHLIST lightweight-delivery checks passed.");
-console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts and membership SDK order.");
+console.log("Verified 8 ranking pages, shared deferred ranking code, homepage scripts, guest checkout and account SDK order.");
