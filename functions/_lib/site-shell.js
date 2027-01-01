@@ -95,6 +95,12 @@ function languageSwitchHref(pathname, isHindi) {
   return "/hi/";
 }
 
+function languageTargetHref(pathname, targetHindi) {
+  const currentHindi = isHindiPath(pathname);
+  if (currentHindi === targetHindi) return normalizePath(pathname);
+  return languageSwitchHref(pathname, currentHindi);
+}
+
 function renderLinks(links, currentPath) {
   return links.map(([href, label]) => {
     const current = normalizePath(href) === normalizePath(currentPath);
@@ -108,15 +114,21 @@ export function buildSiteHeader(pathname = "/") {
   const currentPath = normalizePath(pathname);
   const brandHome = isHindi ? "/hi/" : "/";
   const menuLabel = isHindi ? "नेविगेशन खोलें" : "Open navigation";
-  const languageHref = languageSwitchHref(pathname, isHindi);
-  const languageLabel = isHindi ? "English" : "हिन्दी";
+  const languageLabel = isHindi ? "भाषा" : "Language";
+  const englishHref = languageTargetHref(pathname, false);
+  const hindiHref = languageTargetHref(pathname, true);
+  const languageControl =
+    '<label class="site-language-control"><span class="site-language-label">' + languageLabel + '</span>' +
+    '<select data-site-language-select aria-label="' + languageLabel + '" data-language-en="' + englishHref + '" data-language-hi="' + hindiHref + '">' +
+    '<option value="en"' + (isHindi ? "" : " selected") + '>English</option>' +
+    '<option value="hi"' + (isHindi ? " selected" : "") + '>हिन्दी</option></select></label>';
   return '<header class="site-header" data-site-shell="header">' +
     '<a class="brand" href="' + brandHome + '" aria-label="RICHLIST home">' +
     '<span class="brand-mark">R</span><span>RICH<span class="gold">LIST</span><small>WEALTH INTELLIGENCE</small></span></a>' +
-    '<button class="menu-toggle" type="button" data-site-shell-managed data-site-shell-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="' + menuLabel + '">☰</button>' +
+    '<div class="site-header-actions">' + languageControl +
+    '<button class="menu-toggle" type="button" data-site-shell-managed data-site-shell-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="' + menuLabel + '">☰</button></div>' +
     '<nav id="primary-nav" aria-label="' + (isHindi ? "मुख्य नेविगेशन" : "Primary navigation") + '">' +
-    renderLinks(links, currentPath) +
-    '<a href="' + languageHref + '">' + languageLabel + "</a></nav></header>";
+    renderLinks(links, currentPath) + "</nav></header>";
 }
 
 export function buildSiteFooter(pathname = "/") {
