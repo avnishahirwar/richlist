@@ -185,11 +185,23 @@ for (const profile of published) {
   assert.ok(sitemap.includes("<loc>" + BASE_URL + "/hi/" + profile.slug + "</loc>"), "Hindi profile missing from sitemap: " + profile.slug);
 }
 
+const hasDatedIndividualWealth = profile => {
+  if (!profile || profile.compare_eligible === false) return false;
+  const scope = String(profile.wealth_scope || "").toLowerCase();
+  if (/family|group|joint|combined/.test(scope)) return false;
+  if (!String(profile.estimated_net_worth || "").trim() ||
+      !/^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.as_of_date || ""))) return false;
+  return Array.isArray(profile.sources) && profile.sources.some(source => {
+    try { return new URL(source?.url || "").protocol === "https:"; }
+    catch { return false; }
+  });
+};
+
 const directories = [
-  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_2026 },
-  { file: "india-top-100.html", label: "India", rank: profile => profile.rank_scope === "India" ? profile.rank_india_2026 : null },
-  { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
-  { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
+  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_personal_2026 },
+  { file: "india-top-100.html", label: "India", rank: profile => profile.rank_india_personal_2026 },
+  { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.rank_madhya_pradesh_personal_2026 },
+  { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.rank_bhopal_personal_2026 }
 ];
 const hindiDirectories = directories.map(directory => ({ ...directory, file: "hi/" + directory.file }));
 
@@ -209,8 +221,11 @@ for (const directory of [...directories, ...hindiDirectories]) {
   assert.equal(new Set(actual).size, actual.length, "Duplicate person/profile rows in " + directory.label + " directory.");
 
   const expected = published
-    .filter(profile => Number.isInteger(directory.rank(profile)) && directory.rank(profile) >= 1 && directory.rank(profile) <= 100)
+    .filter(profile => Number.isInteger(directory.rank(profile)) &&
+      directory.rank(profile) >= 1 && directory.rank(profile) <= 100 &&
+      hasDatedIndividualWealth(profile))
     .sort((a, b) => directory.rank(a) - directory.rank(b))
+    .slice(0, 50)
     .map(profile => profile.slug);
   assert.equal(actual.length, expected.length, directory.label + " directory row count does not match reviewed Top 100 data.");
   assert.deepEqual([...actual].sort(), [...expected].sort(), directory.label + " directory does not match the reviewed Top 100 profile set.");
