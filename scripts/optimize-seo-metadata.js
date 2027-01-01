@@ -503,13 +503,6 @@ for (const file of htmlFiles) {
   // RICHLIST is English-only. Remove legacy Hindi alternate URLs from every canonical page.
   html = html.replace(/<link\b(?=[^>]*\bhreflang=.hi-IN)[^>]*>\s*/gi, "");
   html = html.replace(/<link\b(?=[^>]*\bhreflang=.x-default)[^>]*>\s*/gi, "");
-  // Strip links to retired Hindi routes so English pages never point to deleted pages.
-  html = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, tag => {
-    const href = getAttr(tag, "href") || "";
-    const relativeHref = href.replace(/^https?:\/\/[^/]+/i, "");
-    return /^(?:\/|\.\/|\.\.\/)?hi(?:\/|$)/i.test(relativeHref) ? "" : tag;
-  });
-
   html = removeRetiredHindiLinks(html, relative);
   fs.writeFileSync(file, html);
 
