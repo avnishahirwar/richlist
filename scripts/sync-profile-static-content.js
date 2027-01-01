@@ -336,6 +336,23 @@ function listPublicHtmlFiles(directory, output = []) {
   return output;
 }
 
+function removeRetiredHindiLinks(html) {
+  let removed = 0;
+  const updated = html.replace(/<a\\b[^>]*>[\\s\\S]*?<\\/a\\s*>/gi, anchor => {
+    const match = anchor.match(/\\bhref\\s*=\\s*(["'])(.*?)\\1/i);
+    if (!match) return anchor;
+    const href = match[2].trim();
+    const pathname = href.split(/[?#]/, 1)[0].toLowerCase();
+    const relativePath = pathname.replace(/^(?:\\.\\.\\/|\\.\\/)+/, "");
+    const isRetiredHindiRoute = pathname === "/hi" || pathname.startsWith("/hi/") ||
+      relativePath === "hi" || relativePath.startsWith("hi/");
+    if (!isRetiredHindiRoute) return anchor;
+    removed++;
+    return "";
+  });
+  return { html: updated, removed };
+}
+
 function syncInlinePersonPortraits(profiles) {
   // Include every published person so unpictured profiles receive an explicit initials fallback.
   const profilesBySlug = new Map(profiles
@@ -344,12 +361,15 @@ function syncInlinePersonPortraits(profiles) {
   let filesChanged = 0;
   let added = 0;
   let placeholdersAdded = 0;
+  let legacyHindiLinksRemoved = 0;
   const files = listPublicHtmlFiles(ROOT);
   let directoryCardsUpdated = 0;
   for (const file of files) {
     const before = fs.readFileSync(file, "utf8");
-    const cardResult = updateDirectoryCardPortraits(before, profilesBySlug);
+    const languageResult = removeRetiredHindiLinks(before);
+    const cardResult = updateDirectoryCardPortraits(languageResult.html, profilesBySlug);
     const result = insertInlinePersonPortraits(cardResult.html, profilesBySlug);
+    legacyHindiLinksRemoved += languageResult.removed;
     directoryCardsUpdated += cardResult.updated;
     if (result.html !== before) {
       fs.writeFileSync(file, result.html);
@@ -358,7 +378,7 @@ function syncInlinePersonPortraits(profiles) {
       placeholdersAdded += result.placeholdersAdded;
     }
   }
-  return { filesChecked: files.length, filesChanged, portraitsAdded: added, placeholdersAdded, directoryCardsUpdated };
+  return { filesChecked: files.length, filesChanged, portraitsAdded: added, placeholdersAdded, directoryCardsUpdated, legacyHindiLinksRemoved };
 }
 
 function buildSocialMarkup(profile, hindi) {
@@ -898,7 +918,7 @@ function main() {
     " profile comparison links added/updated.");
   console.log("RICHLIST all-page inline portraits: " + inline.filesChecked +
     " HTML pages scanned; " + inline.portraitsAdded + " person-name links decorated across " +
-    inline.filesChanged + " pages.");
+    inline.filesChanged + " pages; " + inline.legacyHindiLinksRemoved + " retired Hindi language links removed.");
   console.log("RICHLIST 320px homepage/directory portrait cards updated: " + inline.directoryCardsUpdated + ".");
   console.log("RICHLIST CSS/JS content-hash URLs: " + cacheVersioning.assetReferencesVersioned +
     " HTML references versioned across " + cacheVersioning.filesChanged + " updated HTML pages.");
