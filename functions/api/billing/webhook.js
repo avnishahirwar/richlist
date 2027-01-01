@@ -1,5 +1,7 @@
 import { json, verifyRazorpayWebhook, sha256Hex } from "../../_lib/auth.js";
 
+const APPROVED_AMOUNT_PAISE = 2800;
+
 export async function onRequestPost({ request, env }) {
   if (!env.RAZORPAY_WEBHOOK_SECRET || !env.RICHDB) return json({ error: "Webhook is not configured." }, 503);
   const rawBody = await request.text();
@@ -12,52 +14,118 @@ export async function onRequestPost({ request, env }) {
   const entity = event && event.payload && event.payload.subscription && event.payload.subscription.entity;
   if (!entity || !entity.id) return json({ ok: true, ignored: true });
 
-  let userId = entity.notes && entity.notes.richlist_user_id;
-  if (!userId) {
-    const existing = await env.RICHDB.prepare(
-      "SELECT user_id FROM subscriptions WHERE razorpay_subscription_id = ? LIMIT 1"
-    ).bind(entity.id).first();
-    userId = existing && existing.user_id;
-  }
-  if (!userId) return json({ ok: true, ignored: true });
-
+  const payment = event?.payload?.payment?.entity || null;
   const eventId = request.headers.get("x-razorpay-event-id") || await sha256Hex(rawBody);
   const eventType = String(event.event || "unknown").slice(0, 120);
   const status = statusFromEvent(eventType, entity.status);
-  const planId = entity.plan_id || env.RAZORPAY_PLAN_ID || "";
   const now = Math.floor(Date.now() / 1000);
   const eventCreated = Number(event.created || now);
   const payloadHash = await sha256Hex(rawBody);
 
   try {
-    await env.RICHDB.batch([
-      env.RICHDB.prepare(
-        "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) ON CONFLICT(event_id) DO NOTHING"
-      ).bind(eventId, eventType, payloadHash, now),
-      env.RICHDB.prepare(
-        "INSERT INTO subscriptions (id, user_id, razorpay_subscription_id, plan_id, status, current_start, current_end, charge_at, cancel_at_cycle_end, updated_at, last_event_created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(razorpay_subscription_id) DO UPDATE SET status = excluded.status, plan_id = excluded.plan_id, current_start = COALESCE(excluded.current_start, subscriptions.current_start), current_end = COALESCE(excluded.current_end, subscriptions.current_end), charge_at = COALESCE(excluded.charge_at, subscriptions.charge_at), cancel_at_cycle_end = excluded.cancel_at_cycle_end, updated_at = excluded.updated_at, last_event_created = excluded.last_event_created WHERE excluded.last_event_created > subscriptions.last_event_created"
-      ).bind(
-        entity.id,
-        userId,
-        entity.id,
-        planId,
-        status,
-        entity.current_start || null,
-        entity.current_end || null,
-        entity.charge_at || null,
-        entity.cancel_at_cycle_end ? 1 : 0,
-        now,
-        eventCreated
-      )
-    ]);
-    return json({ ok: true });
+    const pending = await env.RICHDB.prepare(
+      "SELECT razorpay_subscription_id, email, full_name, plan_id, payment_verified_at " +
+      "FROM pending_subscriptions WHERE razorpay_subscription_id = ? LIMIT 1"
+    ).bind(entity.id).first();
+    const existing = await env.RICHDB.prepare(
+      "SELECT user_id FROM subscriptions WHERE razorpay_subscription_id = ? LIMIT 1"
+    ).bind(entity.id).first();
+
+    let userId = existing?.user_id || null;
+    let paymentVerified = false;
+
+    if (pending && !pending.payment_verified_at && eventType === "subscription.charged") {
+      const capturedFirstCharge = payment &&
+        payment.status === "captured" &&
+        Number(payment.amount) === APPROVED_AMOUNT_PAISE &&
+        String(payment.currency || "").toUpperCase() === "INR" &&
+        (!payment.subscription_id || payment.subscription_id === entity.id) &&
+        (entity.plan_id || pending.plan_id) === pending.plan_id &&
+        pending.plan_id === env.RAZORPAY_PLAN_ID;
+
+      if (capturedFirstCharge) {
+        let user = await env.RICHDB.prepare(
+          "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+        ).bind(pending.email).first();
+
+        if (!user) {
+          const id = crypto.randomUUID();
+          await env.RICHDB.prepare(
+            "INSERT OR IGNORE INTO users (id, google_sub, email, full_name, avatar_url, created_at, auth_provider) " +
+            "VALUES (?, ?, ?, ?, '', ?, 'email_otp')"
+          ).bind(id, "paid_subscription:" + entity.id, pending.email, pending.full_name || "", now).run();
+          user = await env.RICHDB.prepare(
+            "SELECT id FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+          ).bind(pending.email).first();
+        }
+
+        if (!user?.id) throw new Error("A paid RICHLIST account could not be provisioned.");
+        userId = user.id;
+        paymentVerified = true;
+        await env.RICHDB.prepare(
+          "UPDATE pending_subscriptions SET payment_verified_at = ?, status = 'active', updated_at = ? " +
+          "WHERE razorpay_subscription_id = ? AND payment_verified_at IS NULL"
+        ).bind(now, now, entity.id).run();
+      } else {
+        await env.RICHDB.prepare(
+          "UPDATE pending_subscriptions SET status = 'payment_review_required', updated_at = ? " +
+          "WHERE razorpay_subscription_id = ? AND payment_verified_at IS NULL"
+        ).bind(now, entity.id).run();
+      }
+    } else if (pending && !pending.payment_verified_at) {
+      // Authorisation/activation alone does not create a user or grant an account.
+      await env.RICHDB.prepare(
+        "UPDATE pending_subscriptions SET status = ?, updated_at = ? " +
+        "WHERE razorpay_subscription_id = ? AND payment_verified_at IS NULL"
+      ).bind(status, now, entity.id).run();
+    }
+
+    if (userId) {
+      await env.RICHDB.batch([
+        env.RICHDB.prepare(
+          "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) " +
+          "ON CONFLICT(event_id) DO NOTHING"
+        ).bind(eventId, eventType, payloadHash, now),
+        env.RICHDB.prepare(
+          "INSERT INTO subscriptions (id, user_id, razorpay_subscription_id, plan_id, status, current_start, current_end, charge_at, cancel_at_cycle_end, updated_at, last_event_created) " +
+          "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+          "ON CONFLICT(razorpay_subscription_id) DO UPDATE SET plan_id = excluded.plan_id, status = excluded.status, " +
+          "current_start = COALESCE(excluded.current_start, subscriptions.current_start), " +
+          "current_end = COALESCE(excluded.current_end, subscriptions.current_end), " +
+          "charge_at = COALESCE(excluded.charge_at, subscriptions.charge_at), " +
+          "cancel_at_cycle_end = excluded.cancel_at_cycle_end, updated_at = excluded.updated_at, " +
+          "last_event_created = excluded.last_event_created WHERE excluded.last_event_created > subscriptions.last_event_created"
+        ).bind(
+          entity.id,
+          userId,
+          entity.id,
+          entity.plan_id || pending?.plan_id || env.RAZORPAY_PLAN_ID || "",
+          status,
+          entity.current_start || null,
+          entity.current_end || null,
+          entity.charge_at || null,
+          entity.cancel_at_cycle_end ? 1 : 0,
+          now,
+          eventCreated
+        )
+      ]);
+    } else {
+      await env.RICHDB.prepare(
+        "INSERT INTO webhook_events (event_id, event_type, payload_sha256, processed_at) VALUES (?, ?, ?, ?) " +
+        "ON CONFLICT(event_id) DO NOTHING"
+      ).bind(eventId, eventType, payloadHash, now).run();
+    }
+
+    return json({ ok: true, accountProvisioned: Boolean(userId), paymentVerified });
   } catch {
-    return json({ error: "Webhook could not be recorded. Razorpay may retry the event." }, 500);
+    // Return 500 so Razorpay retries after a transient database error; never grant access on a partial failure.
+    return json({ error: "Webhook could not be fully recorded. Razorpay may retry the event." }, 500);
   }
 }
 
 function statusFromEvent(type, currentStatus) {
   const map = {
+    "subscription.authenticated": "authenticated",
     "subscription.activated": "active",
     "subscription.charged": "active",
     "subscription.halted": "halted",
