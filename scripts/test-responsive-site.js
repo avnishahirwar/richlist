@@ -86,9 +86,9 @@ assert.ok(shellCss.includes('header.site-header[data-site-shell="header"] > nav.
   "The shared Menu must explicitly render its open state.");
 assert.ok(shellJs.includes('nav.setAttribute("aria-hidden", String(!open))'),
   "The Menu must expose its expanded/collapsed state to assistive technology.");
-assert.doesNotMatch(shellJs, /window\\.addEventListener\\(["']scroll["'][\\s\\S]*?setMenuOpen\\(false\\)/,
+assert.doesNotMatch(shellJs, /window\.addEventListener\(["']scroll["'][\s\S]*?setMenuOpen\(false\)/,
   "Scrolling to the bottom or elsewhere must not disable or automatically close the Menu.");
-assert.match(shellJs, /menu\\.addEventListener\\(["']click["']/,
+assert.match(shellJs, /menu\.addEventListener\(["']click["']/,
   "The Menu must remain clickable after the page has been scrolled.");
 const mobileFooterStart = shellCss.indexOf("/* Mobile footer: stack the brand");
 const mobileFooterCss = mobileFooterStart >= 0 ? shellCss.slice(mobileFooterStart) : "";
