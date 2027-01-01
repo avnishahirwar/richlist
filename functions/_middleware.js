@@ -15,7 +15,7 @@ function routeGroup(pathname) {
 
 // Bump this token whenever a public static JS/CSS asset changes. HTML responses
 // automatically receive URLs carrying this value, so only immutable URLs get a one-year TTL.
-export const STATIC_ASSET_CACHE_VERSION = "20270101-1";
+export const STATIC_ASSET_CACHE_VERSION = "20270101-2";
 
 export function versionStaticAssetUrl(assetUrl, baseUrl) {
   const value = String(assetUrl || "").trim();
