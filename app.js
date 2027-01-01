@@ -68,9 +68,15 @@
     return Number.isInteger(value) && value > 0 ? value : null;
   };
 
-  // Keep Gautam Adani discoverable in every homepage view without assigning
-  // an unsupported personal rank where the source records a joint fortune.
-  const homepageAlwaysVisibleProfileSlugs = new Set(["gautam-adani"]);
+  const getHomepageRankRecord = (profile, scope) => {
+    const personalValue = getRankValue(profile, scope);
+    if (personalValue !== null) return { value: personalValue, sourceRanking: null };
+    const sourceRanking = profile.source_rankings && profile.source_rankings[scope];
+    const sourceValue = Number(sourceRanking && sourceRanking.rank);
+    return Number.isInteger(sourceValue) && sourceValue > 0
+      ? { value: sourceValue, sourceRanking }
+      : { value: null, sourceRanking: null };
+  };
   const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
   let selectedRankScope = document.getElementById("home-rank-scope-filter") ? "bhopal" : "world";
   const setRankScopeButtonState = () => {
@@ -100,8 +106,10 @@
 
   function makeGeographicRankStack(profile) {
     const scope = selectedRankScope;
-    const value = getRankValue(profile, scope);
-    const labelText = rankShortLabels[scope];
+    const rankRecord = getHomepageRankRecord(profile, scope);
+    const value = rankRecord.value;
+    const sourceRanking = rankRecord.sourceRanking;
+    const labelText = rankShortLabels[scope] + (sourceRanking && /family/i.test(sourceRanking.wealth_scope || "") ? "*" : "");
     const fullLabel = rankScopeLabels[scope];
     const cell = document.createElement("td");
     cell.className = "market-rank-stack-cell";
@@ -114,7 +122,9 @@
     entry.dataset.rankValue = value === null ? "" : String(value);
     entry.title = value === null
       ? fullLabel + (hindi ? ": रैंक उपलब्ध नहीं" : ": not available")
-      : fullLabel + " · #" + value;
+      : sourceRanking
+        ? fullLabel + " · #" + value + " · " + sourceRanking.publisher + " · " + sourceRanking.list_name + " · " + sourceRanking.valuation_date + " · " + (sourceRanking.wealth_scope || "")
+        : fullLabel + " · #" + value;
     const label = document.createElement("span");
     label.className = "market-rank-label";
     label.textContent = labelText;
@@ -123,7 +133,9 @@
     number.textContent = value === null ? "—" : "#" + value;
     entry.setAttribute("aria-label", value === null
       ? fullLabel + (hindi ? ": उपलब्ध नहीं" : ": not available")
-      : fullLabel + " #" + value);
+      : sourceRanking
+        ? (hindi ? "स्रोत रैंक " : "Source rank ") + "#" + value + " · " + sourceRanking.publisher + " · " + sourceRanking.list_name
+        : fullLabel + " #" + value);
     entry.append(label,number);
     stack.append(entry);
     cell.append(stack);
@@ -247,9 +259,22 @@
     scroll.append(table);
     const note = document.createElement("p");
     note.className = "market-table-note";
-    note.textContent = hindi
-      ? "केवल चुने हुए क्षेत्र की व्यक्तिगत रैंक दिखाई जाती है। बिना सत्यापित व्यक्तिगत रैंक वाली विशेष प्रोफाइल में — दिखेगा।"
-      : "Only the selected region's personal rank is shown. Featured profiles without a reviewed personal rank display —.";
+    const selectedAdani = profiles.find(profile => profile.slug === "gautam-adani");
+    const adaniSourceRank = selectedAdani && selectedAdani.source_rankings && selectedAdani.source_rankings[selectedRankScope];
+    const sourceRankNote = selectedAdani && adaniSourceRank
+      ? selectedRankScope === "india"
+        ? (hindi
+          ? "गौतम अडानी का भारत #1, Forbes India 2026 की गौतम अडानी एवं परिवार की संयुक्त संपत्ति वाली सूची है; मूल्यांकन 11 सितम्बर 2026, इसे व्यक्तिगत संपत्ति रैंक न समझें।"
+          : "Gautam Adani's India #1 is Forbes India's 2026 list rank for Gautam Adani & family; valuation 11 September 2026, not an individual personal-wealth rank.")
+        : selectedRankScope === "world"
+          ? (hindi
+            ? "गौतम अडानी का World #27, Forbes Real-Time snapshot 31 दिसम्बर 2026 का है; अनुमानित संपत्ति USD 72.8B."
+            : "Gautam Adani's World #27 is the Forbes Real-Time snapshot for 31 December 2026; estimated wealth USD 72.8B.")
+          : "";
+    note.textContent = [
+      hindi ? "केवल चुने हुए क्षेत्र की स्रोत-सहित रैंक दिखाई जाती है।" : "Only source-backed ranks for the selected scope are shown.",
+      sourceRankNote
+    ].filter(Boolean).join(" ");
     grid.append(scroll,note);
   }
 
@@ -260,7 +285,7 @@
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
     const homepageProfiles = profiles.filter(profile =>
-      getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)
+      getHomepageRankRecord(profile, selectedRankScope).value !== null
     );
 
     let visible = homepageProfiles.filter(profile => {
@@ -292,13 +317,9 @@
         return direction * (ageA - ageB);
       });
     } else {
-      visible.sort((a,b)=>{
-        const rankA = getRankValue(a, selectedRankScope);
-        const rankB = getRankValue(b, selectedRankScope);
-        if (rankA === null) return rankB === null ? 0 : 1;
-        if (rankB === null) return -1;
-        return rankA - rankB;
-      });
+      visible.sort((a,b)=>
+        getHomepageRankRecord(a, selectedRankScope).value - getHomepageRankRecord(b, selectedRankScope).value
+      );
     }
 
     const rankViewLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal;
@@ -380,7 +401,7 @@
     if (apiResult.status === "fulfilled") {
       if (!localRecords) return apiResult.value;
       try {
-        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=3618399fc2d177ed");
+        const { mergeProfileRankingFieldsFromLocal } = await import("/assets/profile-ranking-data.js?v=source-ranks-20270101");
         const ranked = mergeProfileRankingFieldsFromLocal(apiResult.value, localRecords);
         return mergeProfileAssetsAndSocialFromLocal(ranked, localRecords);
       } catch {
