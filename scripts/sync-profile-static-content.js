@@ -784,7 +784,6 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
 
 function syncPremiumProfileTeaser(html, hindi) {
   const pattern = /<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-premium-teaser\b[^"']*["'])[^>]*>[\s\S]*?<\/section>/i;
-  if (!pattern.test(html)) return html;
   const heading = hindi ? "Follow करें और PDF डाउनलोड करें।" : "Follow &amp; download.";
   const description = hindi
     ? "Premium सदस्यता लेकर इस व्यक्ति को Follow करें और प्रोफ़ाइल PDF में डाउनलोड करें।"
@@ -795,7 +794,17 @@ function syncPremiumProfileTeaser(html, hindi) {
     '<div><div class="eyebrow">RICHLIST PREMIUM</div><h2>' + heading + '</h2><p>' + description + '</p></div>' +
     '<div class="teaser-price"><strong>₹28</strong><span>/ month</span>' +
     '<a class="button button-gold" href="' + (hindi ? "../membership.html" : "./membership.html") + '">' + button + '</a><small>' + freeNote + '</small></div></section>';
-  return html.replace(pattern, markup);
+
+  if (pattern.test(html)) return html.replace(pattern, markup);
+
+  // Some older bilingual profile pages were published without a Premium teaser.
+  // Add the same canonical offer immediately before their editorial disclaimer.
+  const disclaimerPattern = /<p\b(?=[^>]*\bclass=["'][^"']*\bprofile-disclaimer\b[^"']*["'])[^>]*>/i;
+  if (disclaimerPattern.test(html)) return html.replace(disclaimerPattern, markup + "$&");
+
+  const footerIndex = html.indexOf('<footer class="site-footer"');
+  if (footerIndex >= 0) return html.slice(0, footerIndex) + markup + html.slice(footerIndex);
+  return html.replace("</main>", markup + "</main>");
 }
 
 function insertComparisonLink(html, profile, hindi) {
