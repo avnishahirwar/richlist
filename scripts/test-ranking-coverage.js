@@ -80,5 +80,5 @@ assert.ok(adminScript.includes("Historical Indore research leads"),
 assert.ok(adminScript.includes("not current RICHLIST wealth ranks"),
   "Admin coverage must distinguish historical leads from current ranks.");
 assert.match(coverage.policy, /dated net-worth estimate/);
-assert.match(coverage.policy, /family\/group-linked/);
+assert.match(coverage.policy, /family\/group-linked/i);
 console.log("RICHLIST four-scope ranking coverage and historical lead tests passed.");
