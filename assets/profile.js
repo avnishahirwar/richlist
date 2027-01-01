@@ -1564,35 +1564,6 @@
     host.append(list);
   }
 
-  function renderInvestigationReportAccess(profile) {
-    const timeline = byId("profile-achievements");
-    if (!timeline || timeline.dataset.investigationSection === "mounted") return;
-    const section = make("section", "profile-detail-section investigation-report-section");
-    section.dataset.investigationSection = "mounted";
-    section.append(make("h2", "detail-heading",
-      locale === "hi" ? "जाँच एवं विस्तृत रिसर्च रिपोर्ट" : "Investigation & Research Dossier"));
-    section.append(make("p", "profile-meta",
-      locale === "hi"
-        ? "विस्तृत डोज़ियर में सार्वजनिक नियामकीय फाइलिंग, न्यायालयी रिकॉर्ड, कंपनी खुलासे, स्वामित्व संबंध और प्रतिष्ठित रिपोर्टिंग शामिल हो सकती है। आरोप, जाँच, समझौते, खारिज मामले और अंतिम निष्कर्ष अलग-अलग स्पष्ट किए जाएँगे।"
-        : "Where published, the extended dossier draws on public regulatory filings, court records, company disclosures, ownership evidence and reputable reporting. Allegations, investigations, settlements, dismissals and final findings are clearly distinguished."));
-    const teaser = make("div", "membership-teaser profile-premium-teaser");
-    const copy = make("div", "");
-    copy.append(make("div", "eyebrow", "PREMIUM RESEARCH"));
-    copy.append(make("h3", "", locale === "hi" ? "विस्तृत व्यक्ति-विशेष डोज़ियर" : "Extended person-specific dossier"));
-    copy.append(make("p", "profile-meta",
-      locale === "hi"
-        ? "विस्तृत रिसर्च डोज़ियर और डाउनलोड योग्य रिपोर्ट Premium workspace के लिए निर्धारित हैं। Premium checkout और access अभी जारी नहीं हैं।"
-        : "Extended research dossiers and downloadable reports are reserved for the Premium workspace. Premium checkout and access are not yet released."));
-    const price = make("div", "teaser-price");
-    const link = make("a", "button button-outline",
-      locale === "hi" ? "रिसर्च वर्कस्पेस देखें ↗" : "View research workspace ↗");
-    link.href = rootPrefix + "premium.html#dossier-section";
-    price.append(link);
-    teaser.append(copy, price);
-    section.append(teaser);
-    timeline.insertAdjacentElement("afterend", section);
-  }
-
   function renderProfileBiodataHeading() {
     const facts = byId("profile-facts");
     const heading = facts?.closest(".profile-detail-section")?.querySelector(".detail-heading");
