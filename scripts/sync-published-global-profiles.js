@@ -235,20 +235,25 @@ function buildRow(profile, hindi) {
         '"><span class="rank-label">' + escapeHtml(label) + '</span><strong class="rank-value' +
         (value === null ? "" : " rank-number") + '">' + (value === null ? "—" : "#" + value) + '</strong></span>';
     }).join("") + '</div></td>';
+  const desktopRankCells = ["world","india","madhya-pradesh","bhopal"].map(key => {
+    const value = mobileRanks[key];
+    const label = key === "world" ? rankLabel : mobileLabels[key] +
+      (hindi ? " व्यक्तिगत रैंक" : " Personal Rank");
+    const title = value === null
+      ? (hindi ? "सत्यापित व्यक्तिगत रैंक उपलब्ध नहीं" : "No verified personal rank")
+      : (hindi ? label + " · 2026" : "Reviewed " + label + " · 2026");
+    return '<td class="rank-cell' + (value === null ? "" : " rank-number") +
+      '" data-rank-key="' + key + '" data-rank-value="' + (value === null ? "" : value) +
+      '" title="' + escapeHtml(title) + '" aria-label="' + escapeHtml(label + (value === null ? ": —" : ": #" + value)) +
+      '">' + (value === null ? "—" : "#" + value) + '</td>';
+  }).join("");
   return [
-    mobileCell,
     '<tr class="ranking-row" data-age="' + escapeHtml(age) + '" data-age-band="' + ageBand(age === "" ? null : age) +
       '" data-name="' + escapeHtml(nameSearch) + '" data-gender="' + escapeHtml(gender) +
       '" data-city="" data-country-key="' + escapeHtml(profile.country) +
       '" data-industry-key="' + escapeHtml(profile.industry) + '" data-currency="USD" data-source-date="' + escapeHtml(valuationDate) + '">',
-    (personalRank !== null
-      ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + personalRank +
-        '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(rankLabel + ": #" + personalRank) + '">#' + personalRank + '</td>'
-      : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="' + escapeHtml(rankTitle) +
-        '" aria-label="' + escapeHtml(rankLabel + ": not available") + '">—</td>'),
-    '<td class="rank-cell" data-rank-key="india" data-rank-value="" title="No verified India personal rank" aria-label="India personal rank: not available">—</td>',
-    '<td class="rank-cell" data-rank-key="madhya-pradesh" data-rank-value="" title="No verified Madhya Pradesh personal rank" aria-label="Madhya Pradesh personal rank: not available">—</td>',
-    '<td class="rank-cell" data-rank-key="bhopal" data-rank-value="" title="No verified Bhopal personal rank" aria-label="Bhopal personal rank: not available">—</td>',
+    mobileCell,
+    desktopRankCells,
     '<td><a class="person-link" href="./' + escapeHtml(profile.slug) + (hindi ? '.html' : '') + '">' + escapeHtml(displayName) + '</a>' +
       '<span class="person-sub">' + escapeHtml(roleLine) + '</span></td>',
     '<td>' + escapeHtml(worthText) + (familyLabel ? '<div class="profile-meta">' + escapeHtml(familyLabel) + '</div>' : "") +
