@@ -43,7 +43,7 @@
       }
     });
 
-    window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
+    // Keep the Menu open while the page scrolls; expanding it can itself adjust scroll at the document bottom.
   }
 
   document.documentElement.classList.add("site-shell-ready");
