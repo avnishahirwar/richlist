@@ -37,6 +37,7 @@
   if (!grid) return;
   grid.classList.remove("profile-grid");
   grid.classList.add("market-table-container");
+  grid.setAttribute("aria-busy", "true");
 
   const hindi = (document.documentElement.lang || "").toLowerCase().startsWith("hi");
   const rankScopeLabels = {
@@ -222,6 +223,7 @@
 
   function renderTable(visible) {
     grid.replaceChildren();
+    grid.setAttribute("aria-busy", "false");
     if (!visible.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state market-empty";
@@ -436,7 +438,14 @@
       render();
     })
     .catch(()=>{
-      count.textContent = "Directory unavailable";
-      grid.textContent = "The directory could not be loaded. Please refresh and try again.";
+      count.textContent = hindi ? "निर्देशिका उपलब्ध नहीं है" : "Directory unavailable";
+      grid.replaceChildren();
+      grid.setAttribute("aria-busy", "false");
+      const error = document.createElement("div");
+      error.className = "empty-state market-empty";
+      error.textContent = hindi
+        ? "निर्देशिका लोड नहीं हो सकी। कृपया पेज रीफ़्रेश करके दोबारा प्रयास करें।"
+        : "The directory could not be loaded. Please refresh and try again.";
+      grid.append(error);
     });
 })();
