@@ -119,7 +119,7 @@ assert.ok(rankingScript.includes("data/forbes-india-rich-list-2026.json"),
   "India age filters must read the dated Forbes source snapshot.");
 assert.ok(rankingScript.includes(".ranking-gender") && rankingScript.includes(".ranking-industry") &&
   rankingScript.includes(".ranking-location"),
-  "Hindi localization must use explicit table cell classes.");
+  "The India directory must expose stable gender/location/industry table cell classes.");
 
 const rankingScriptForAge = fs.readFileSync(path.join(ROOT, "assets", "ranking-directory.js"), "utf8");
 assert.ok(rankingScriptForAge.includes("const reportedAge=forbesEntry.age_filter_value;"),
