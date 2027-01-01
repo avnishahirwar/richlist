@@ -263,16 +263,16 @@
     note.className = "market-table-note";
     const selectedAdani = visible.find(profile => profile.slug === "gautam-adani");
     const adaniSourceRank = selectedAdani && selectedAdani.source_rankings && selectedAdani.source_rankings[selectedRankScope];
-    const sourceRankNote = selectedAdani && adaniSourceRank
-      ? selectedRankScope === "india"
-        ? (hindi
-          ? "गौतम अडानी का भारत #1, Forbes India 2026 की गौतम अडानी एवं परिवार की संयुक्त संपत्ति वाली सूची है; मूल्यांकन 11 सितम्बर 2026, इसे व्यक्तिगत संपत्ति रैंक न समझें।"
-          : "Gautam Adani's India #1 is Forbes India's 2026 list rank for Gautam Adani & family; valuation 11 September 2026, not an individual personal-wealth rank.")
-        : selectedRankScope === "world"
-          ? (hindi
-            ? "गौतम अडानी का World #27, Forbes Real-Time snapshot 31 दिसम्बर 2026 का है; अनुमानित संपत्ति USD 72.8B."
-            : "Gautam Adani's World #27 is the Forbes Real-Time snapshot for 31 December 2026; estimated wealth USD 72.8B.")
-          : "";
+    let sourceRankNote = "";
+    if (selectedAdani && adaniSourceRank && selectedRankScope === "india") {
+      sourceRankNote = hindi
+        ? "गौतम अडानी का भारत #1, Forbes India 2026 की गौतम अडानी एवं परिवार की संयुक्त संपत्ति वाली सूची है; मूल्यांकन 11 सितम्बर 2026, इसे व्यक्तिगत संपत्ति रैंक न समझें।"
+        : "Gautam Adani's India #1 is Forbes India's 2026 list rank for Gautam Adani & family; valuation 11 September 2026, not an individual personal-wealth rank.";
+    } else if (selectedAdani && adaniSourceRank && selectedRankScope === "world") {
+      sourceRankNote = hindi
+        ? "गौतम अडानी का World #27, Forbes Real-Time snapshot 31 दिसम्बर 2026 का है; अनुमानित संपत्ति USD 72.8B."
+        : "Gautam Adani's World #27 is the Forbes Real-Time snapshot for 31 December 2026; estimated wealth USD 72.8B.";
+    }
     note.textContent = [
       hindi ? "केवल चुने हुए क्षेत्र की स्रोत-सहित रैंक दिखाई जाती है।" : "Only source-backed ranks for the selected scope are shown.",
       sourceRankNote
