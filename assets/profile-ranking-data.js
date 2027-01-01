@@ -19,7 +19,8 @@ const RANKING_FIELDS = [
   "global_net_worth_as_of_date",
   "global_net_worth_source_url",
   "global_wealth_scope_note",
-  "global_realtime_snapshot"
+  "global_realtime_snapshot",
+  "source_rankings"
 ];
 
 const REGIONAL_RANK_FIELDS = ["madhya_pradesh_2026", "bhopal_2026"];
