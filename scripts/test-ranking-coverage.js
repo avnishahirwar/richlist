@@ -35,12 +35,18 @@ assert.equal(byKey.india.rankedCount, 1);
 assert.equal(byKey.world.rankedCount, 1);
 assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "draft-local"));
 assert.ok(byKey.bhopal.candidates.some(person => person.slug === "fake-rank"));
-assert.ok(byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"));
+assert.ok(!byKey.bhopal.candidates.some(person => person.slug === "bhopal-two"),
+  "A record with an existing positive rank must not reappear as an unranked research lead.");
+assert.equal(byKey.bhopal.excludedRanked.length, 1);
+assert.equal(byKey.bhopal.excludedRanked[0].slug, "bhopal-two");
+assert.equal(byKey.bhopal.excludedRanked[0].rank, 2);
+assert.match(byKey.bhopal.excludedRanked[0].reason, /Family\/group-linked/);
+assert.equal(byKey["madhya-pradesh"].excludedRanked.length, 2);
+assert.ok(byKey["madhya-pradesh"].excludedRanked.some(person => person.slug === "mp-indore"),
+  "A previously ranked profile without a dated wealth estimate belongs in the excluded-ranked audit, not the candidate queue.");
 assert.equal(byKey.bhopal.ranked[0].rank, 1);
 assert.ok(byKey.bhopal.ranked.every(person => Number.isInteger(person.rank) && person.rank > 0));
 assert.equal(byKey.bhopal.candidates.find(person => person.slug === "fake-rank").hasWealthEstimate, false);
-assert.ok(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").familyLinked);
-assert.match(byKey.bhopal.candidates.find(person => person.slug === "bhopal-two").excludedRankReason, /Family\/group-linked/);
 assert.equal(byKey.bhopal.ranked[0].slug, "bhopal-one");
 assert.equal(buildRankingCoverage(rows, 500).target, 50);
 const regionalResearchQueue = JSON.parse(
