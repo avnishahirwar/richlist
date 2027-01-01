@@ -220,8 +220,9 @@ for (const [slug, expectedRank] of Object.entries(globalProfileRanks)) {
   const profile = published.find(item => item.slug === slug);
   assert.ok(profile, slug + " profile is required for the World Top 100.");
   assert.equal(profile.rank_global_2026, expectedRank);
-  assert.equal(profile.rank_global_as_of_date, "2026-12-27");
-  assert.equal(profile.global_net_worth_as_of_date, "2026-12-27");
+  const globalSnapshotDate = slug === "gautam-adani" ? "2026-12-31" : "2026-12-27";
+  assert.equal(profile.rank_global_as_of_date, globalSnapshotDate);
+  assert.equal(profile.global_net_worth_as_of_date, globalSnapshotDate);
   assert.ok(profile.global_estimated_net_worth, slug + " needs a dated real-time estimate.");
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url),
     slug + " needs a Forbes source for the real-time global rank and estimate.");
@@ -529,16 +530,19 @@ for (const [scope, label, field] of homepageRankBindings) {
 }
 assert.ok(homepageDirectoryRenderer.includes("function makeGeographicRankStack(profile)") &&
   homepageDirectoryRenderer.includes("const scope = selectedRankScope;") &&
-  homepageDirectoryRenderer.includes("const value = getRankValue(profile, scope);") &&
+  homepageDirectoryRenderer.includes("const rankRecord = getHomepageRankRecord(profile, scope);") &&
+  homepageDirectoryRenderer.includes("const value = rankRecord.value;") &&
   homepageDirectoryRenderer.includes("entry.dataset.rankKey = scope;") &&
   !homepageDirectoryRenderer.includes("rankScopes.forEach(scope =>"),
-  "Homepage must render only one rank: the rank matching the selected geographic scope.");
+  "Homepage must render only one rank: the rank matching the selected geographic scope, with publisher source ranks kept distinct.");
 assert.ok(homepageDirectoryRenderer.includes("const selectedRankColumnLabel = rankScopeNames[selectedRankScope] || rankScopeNames.bhopal"),
   "The Rank column heading must identify the currently selected geographic scope.");
-assert.ok(homepageDirectoryRenderer.includes("Only the selected region's personal rank is shown.") &&
-  homepageDirectoryRenderer.includes("Featured profiles without a reviewed personal rank display —.") &&
-  homepageDirectoryRenderer.includes("बिना सत्यापित व्यक्तिगत रैंक वाली विशेष प्रोफाइल में — दिखेगा।"),
-  "The note must explain that only the selected personal rank is shown and featured unranked profiles use a dash.");
+assert.ok(homepageDirectoryRenderer.includes("Only source-backed ranks for the selected scope are shown.") &&
+  homepageDirectoryRenderer.includes("Forbes India's 2026 list rank for Gautam Adani & family") &&
+  homepageDirectoryRenderer.includes("Forbes Real-Time snapshot for 31 December 2026") &&
+  homepageDirectoryRenderer.includes("गौतम अडानी का भारत #1") &&
+  homepageDirectoryRenderer.includes("गौतम अडानी का World #27"),
+  "Homepage notes must attribute Gautam Adani's India and World source ranks with their distinct valuation dates and scopes.");
 assert.ok(homepageDirectoryRenderer.includes("Number.isInteger(value) && value > 0") &&
   homepageDirectoryRenderer.includes('"—"'),
   "Homepage directory must display unavailable ranks as a dash, never as zero.");
@@ -554,14 +558,31 @@ assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById
 assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
-assert.ok(rankViewRenderer.includes('const homepageAlwaysVisibleProfileSlugs = new Set(["gautam-adani"])') &&
-  rankViewRenderer.includes('getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)') &&
+assert.ok(rankViewRenderer.includes("const getHomepageRankRecord = (profile, scope) =>") &&
+  rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]") &&
+  rankViewRenderer.includes("getHomepageRankRecord(profile, selectedRankScope).value !== null") &&
   rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>"),
-  "Gautam Adani must remain discoverable in every homepage scope without inventing an unverified regional rank.");
+  "Homepage visibility must be driven by a personal rank or a publisher rank for the selected scope, never a global featured override.");
 const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
-assert.equal(gautamAdani.rank_india_2026, 1, "The source-list rank remains separately recorded.");
-assert.equal(gautamAdani.rank_global_2026, 27, "The dated World source rank remains separately recorded.");
+assert.equal(gautamAdani.rank_india_2026, 1, "The Forbes India family-list rank remains separately recorded.");
+assert.equal(gautamAdani.rank_global_2026, 27, "The dated Forbes Real-Time World rank remains separately recorded.");
+assert.equal(gautamAdani.global_estimated_net_worth, "72.8 billion");
+assert.equal(gautamAdani.global_net_worth_as_of_date, "2026-12-31");
+assert.equal(gautamAdani.source_rankings.india.rank, 1);
+assert.equal(gautamAdani.source_rankings.india.valuation_date, "2026-09-11");
+assert.match(gautamAdani.source_rankings.india.wealth_scope, /family-shared/i);
+assert.equal(gautamAdani.source_rankings.world.rank, 27);
+assert.equal(gautamAdani.source_rankings.world.valuation_date, "2026-12-31");
+assert.equal(gautamAdani.source_rankings.world.estimate_usd_billion, 72.8);
+const adaniHomepageRank = scope => {
+  const source = gautamAdani.source_rankings?.[scope];
+  return source?.rank ?? null;
+};
+assert.equal(adaniHomepageRank("india"), 1, "India view must place Gautam Adani at source rank #1.");
+assert.equal(adaniHomepageRank("world"), 27, "World view must place Gautam Adani at source rank #27.");
+assert.equal(adaniHomepageRank("madhya-pradesh"), null, "Gautam Adani must not be included in Madhya Pradesh.");
+assert.equal(adaniHomepageRank("bhopal"), null, "Gautam Adani must not be included in Bhopal.");
 for (const field of ["rank_global_personal_2026","rank_india_personal_2026","rank_madhya_pradesh_personal_2026","rank_bhopal_personal_2026"]) {
   assert.ok(!Number.isInteger(gautamAdani[field]) || gautamAdani[field] <= 0,
     "Gautam Adani must not receive a fabricated personal rank for " + field + ".");
@@ -576,10 +597,8 @@ assert.ok(fs.existsSync(new URL("../gautam-adani.html", import.meta.url)) &&
 assert.ok(!rankViewRenderer.includes('selectedRankScope === "all"') &&
   !rankViewRenderer.includes("rankScopeNames.all"),
   "The homepage rank selector must not contain an All-ranks state.");
-assert.ok(rankViewRenderer.includes("if (rankA === null) return rankB === null ? 0 : 1;") &&
-  rankViewRenderer.includes("if (rankB === null) return -1;") &&
-  rankViewRenderer.includes("return rankA - rankB;"),
-  "The homepage must sort ranked profiles first and keep unranked featured profiles after them.");
+assert.ok(rankViewRenderer.includes("getHomepageRankRecord(a, selectedRankScope).value - getHomepageRankRecord(b, selectedRankScope).value"),
+  "The homepage must sort by the selected scope rank, including an explicitly attributed source rank.");
 assert.ok(rankViewRenderer.includes('selectedRankScope = button.dataset.homeRankScope || "bhopal"') &&
   rankViewRenderer.includes("setRankScopeButtonState()"),
   "Changing a rank filter button must refresh the visible profiles and active state.");

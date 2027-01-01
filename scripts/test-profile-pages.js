@@ -390,6 +390,10 @@ assert.ok(personalProfileScript.includes("profile.rank_global_personal_2026"), "
 assert.ok(personalProfileScript.includes("profile.rank_india_personal_2026"), "Profile pages must use the personal India rank.");
 assert.ok(personalProfileScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Profile pages must use the personal MP rank.");
 assert.ok(personalProfileScript.includes("profile.rank_bhopal_personal_2026"), "Profile pages must use the personal Bhopal rank.");
+assert.ok(personalProfileScript.includes("profile.source_rankings?.world") &&
+  personalProfileScript.includes("profile.source_rankings?.india") &&
+  personalProfileScript.includes("SOURCE RANK"),
+  "Profile pages must show publisher-specific source ranks separately from personal wealth ranks.");
 assert.ok(personalProfileScript.includes("not the company's share-price return"), "Profile wealth movement must be person-level, not a company share-price change.");
 
 const bloombergProfileSources = {
@@ -546,6 +550,15 @@ assert.ok(joyProfile?.historical_events?.some(event =>
   /Group charitable allocation, not a personal net-worth figure/i.test(event.description || "") &&
   (event.sources || []).some(source => /302937521/.test(source.url || ""))),
   "Joy Alukkas's dated Joyalukkas Group philanthropy announcement must remain a dated, sourced event.");
+const gautamRecordForProfile = published.find(profile => profile.slug === "gautam-adani");
+assert.equal(gautamRecordForProfile.source_rankings.india.rank, 1);
+assert.equal(gautamRecordForProfile.source_rankings.world.rank, 27);
+assert.equal(gautamRecordForProfile.compare_eligible, false);
+for (const localePath of ["gautam-adani.html","hi/gautam-adani.html"]) {
+  const html = fs.readFileSync(path.join(ROOT, localePath), "utf8");
+  assert.ok(html.includes("RANK #1*") || html.includes("रैंक #1*"), localePath + " must label the India family-list source rank.");
+  assert.ok(html.includes("RANK #27") || html.includes("रैंक #27"), localePath + " must include the distinct World source rank.");
+}
 for (const [slug,expectedName,expectedWealth,expectedRank] of [
   ["mangal-prabhat-lodha","Mangal Prabhat Lodha","USD 6.5 billion","INDIA RANK #39"],
   ["anil-agarwal","Anil Agarwal","USD 6.4 billion","INDIA RANK #41"]

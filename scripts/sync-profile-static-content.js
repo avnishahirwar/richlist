@@ -695,11 +695,18 @@ function syncProfileStaticFields(html, profile, hindi) {
 
   const rank = profile?.rank_scope === "Global" ? profile?.rank_global_2026 : profile?.rank_india_2026;
   const scopeLabel = profile?.rank_scope === "Global" ? (hindi ? "वैश्विक रैंक" : "GLOBAL RANK") : (hindi ? "भारत रैंक" : "INDIA RANK");
+  const publishedSourceRanks = profile?.source_rankings || {};
+  const indiaSourceRank = publishedSourceRanks.india;
+  const worldSourceRank = publishedSourceRanks.world;
   const rankEyebrow = profile?.directory_classification === "public_business_leader"
     ? (hindi ? "सार्वजनिक कारोबारी प्रोफ़ाइल · रैंक नहीं" : "PUBLIC BUSINESS PROFILE · UNRANKED")
-    : Number.isInteger(Number(rank)) && Number(rank) > 0
-      ? scopeLabel + " #" + Number(rank) + (profile.as_of_date ? " · " + (hindi ? "मूल्यांकन " : "VALUATION AS OF ") + profile.as_of_date : "")
-      : (hindi ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
+    : Number(indiaSourceRank?.rank) > 0 && Number(worldSourceRank?.rank) > 0
+      ? (hindi
+        ? "भारत स्रोत रैंक #" + Number(indiaSourceRank.rank) + "* · विश्व स्रोत रैंक #" + Number(worldSourceRank.rank)
+        : "INDIA SOURCE RANK #" + Number(indiaSourceRank.rank) + "* · WORLD SOURCE RANK #" + Number(worldSourceRank.rank))
+      : Number.isInteger(Number(rank)) && Number(rank) > 0
+        ? scopeLabel + " #" + Number(rank) + (profile.as_of_date ? " · " + (hindi ? "मूल्यांकन " : "VALUATION AS OF ") + profile.as_of_date : "")
+        : (hindi ? "सार्वजनिक संपत्ति प्रोफ़ाइल" : "PUBLIC WEALTH PROFILE");
   const heroPattern = /(<section\b(?=[^>]*\bclass=["'][^"']*\bprofile-hero\b[^"']*["'])[^>]*>[\s\S]*?<div\b(?=[^>]*\bclass=["'][^"']*\beyebrow\b[^"']*["'])[^>]*>)[\s\S]*?(<\/div>)/i;
   html = html.replace(heroPattern,"$1"+escapeHtml(rankEyebrow)+"$2");
   return html;
