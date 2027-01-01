@@ -71,12 +71,14 @@
       title.textContent = "Historical Indore research leads";
       const count = document.createElement("strong");
       count.className = "admin-coverage-count";
-      count.textContent = candidates.length + " leads";
+      const activeLeadCount = candidates.filter(candidate => candidate.status !== "archival_deceased_record").length;
+      const archivalCount = candidates.length - activeLeadCount;
+      count.textContent = activeLeadCount + " research leads · " + archivalCount + " archival";
       head.append(title, count);
 
       const intro = document.createElement("p");
       intro.className = "admin-coverage-policy";
-      intro.textContent = "NDTV MPCG · published 2 October 2025 · reports on Hurun India Rich List 2024. Historical discovery evidence only; these names are not current RICHLIST wealth ranks and have no RICHLIST net-worth estimate.";
+      intro.textContent = "Historical NDTV MPCG / Hurun India Rich List 2024 discovery trail with follow-up company and trade sources. One deceased record is archival only; all other entries remain unranked because individually attributable personal wealth is not established.";
 
       const list = document.createElement("ul");
       list.className = "admin-candidate-list";
@@ -85,10 +87,22 @@
         const name = document.createElement("strong");
         name.textContent = candidate.name || "Unnamed research lead";
         const detail = document.createElement("small");
+        const identityLabels = {
+          deceased_primary_source_confirmed: "Deceased — archival only; exclude from current ranks",
+          primary_source_confirmed: "Identity/business role confirmed by company source",
+          secondary_source_confirmed: "Identity supported by trade publication",
+          ambiguous_name_collision: "Identity collision — do not merge",
+          needs_primary_source: "Primary-source identity review pending"
+        };
         const notes = [
           candidate.company,
           [candidate.city, candidate.state].filter(Boolean).join(", "),
-          candidate.identity_status === "ambiguous_name_collision" ? "Identity collision — do not merge" : "Primary-source identity review pending",
+          identityLabels[candidate.identity_status] || "Identity review pending",
+          candidate.regional_evidence_status === "secondary_source_only" ? "Regional link: secondary source only" : "",
+          candidate.regional_evidence_status === "trade_publication_indore_business_evidence" ? "Indore business link: trade publication" : "",
+          candidate.wealth_evidence_status === "no_individually_attributable_estimate" ? "No individual wealth estimate verified" : "",
+          candidate.wealth_evidence_status === "family_estimate_only_no_personal_attribution" ? "Family-level estimate only; no personal allocation" : "",
+          candidate.current_rank_eligibility === "excluded_deceased" ? "Current ranking: excluded (deceased)" : "",
           candidate.review_note
         ].filter(Boolean);
         detail.textContent = notes.join(" · ");
