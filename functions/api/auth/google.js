@@ -36,15 +36,19 @@ export async function onRequestPost({ request, env }) {
       ).bind(identity.email, identity.fullName, identity.avatarUrl, "google", identity.googleSub).run();
       user = await env.RICHDB.prepare("SELECT id, email FROM users WHERE google_sub = ? LIMIT 1").bind(identity.googleSub).first();
     } else {
-      const id = crypto.randomUUID();
+      user = await env.RICHDB.prepare(
+        "SELECT id, email FROM users WHERE email = ? COLLATE NOCASE LIMIT 1"
+      ).bind(identity.email).first();
+      if (!user) {
+        return json({ error: "Complete the ₹28/month Premium subscription first. A RICHLIST Account is created only after the first payment is verified." }, 402);
+      }
       try {
         await env.RICHDB.prepare(
-          "INSERT INTO users (id, google_sub, email, full_name, avatar_url, created_at, auth_provider) VALUES (?, ?, ?, ?, ?, ?, ?)"
-        ).bind(id, identity.googleSub, identity.email, identity.fullName, identity.avatarUrl, now, "google").run();
+          "UPDATE users SET google_sub = ?, email = ?, full_name = ?, avatar_url = ?, auth_provider = ? WHERE id = ?"
+        ).bind(identity.googleSub, identity.email, identity.fullName, identity.avatarUrl, "google", user.id).run();
       } catch {
-        return json({ error: "This email is already linked to another sign-in. Please contact support." }, 409);
+        return json({ error: "This email or Google identity is already linked to another account." }, 409);
       }
-      user = { id, email: identity.email };
     }
 
     const session = await createSession(env.RICHDB, user.id);
