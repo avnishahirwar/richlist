@@ -367,7 +367,7 @@
       .map(record => [record.slug, record]));
     return apiRecords.map(apiRecord => {
       const local = apiRecord && localBySlug.get(apiRecord.slug);
-      if (!local) return apiRecord;
+      if (!local || apiRecord.__richlist_live_override === true) return apiRecord;
       const next = { ...apiRecord };
       if (local.image?.url && local.image.license && local.image.license_url && local.image.source_url) {
         next.image = local.image;
