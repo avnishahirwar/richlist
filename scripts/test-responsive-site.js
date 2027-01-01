@@ -142,6 +142,8 @@ assert.match(shellJs, /options\.focusFirst/,
   "Opening the mobile menu must move keyboard focus into the navigation.");
 assert.match(shellJs, /options\.restoreFocus/,
   "Escape must return keyboard focus to the menu button.");
+assert.doesNotMatch(shellJs, /window\.addEventListener\("scroll",\s*\(\)\s*=>\s*setMenuOpen\(false\)/,
+  "Page scroll or bottom-of-document layout shifts must not immediately close the Menu after a tap.");
 
 console.log(
   "RICHLIST responsive checks passed: " + htmlFiles.length +
