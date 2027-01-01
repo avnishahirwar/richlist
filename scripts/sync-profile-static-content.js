@@ -782,6 +782,22 @@ function syncProfileIndependentEstimates(html, profile, hindi) {
   return { html: html.replace(overview[0], overview[0] + section), added: true };
 }
 
+function syncPremiumProfileTeaser(html, hindi) {
+  const pattern = /<section\\b(?=[^>]*\\bclass=["'][^"']*\\bprofile-premium-teaser\\b[^"']*["'])[^>]*>[\\s\\S]*?<\\/section>/i;
+  if (!pattern.test(html)) return html;
+  const heading = hindi ? "Follow करें और PDF डाउनलोड करें।" : "Follow &amp; download.";
+  const description = hindi
+    ? "Premium सदस्यता लेकर इस व्यक्ति को Follow करें और प्रोफ़ाइल PDF में डाउनलोड करें।"
+    : "Subscribe to follow this person and download their profile information as a PDF.";
+  const button = hindi ? "Premium लें ↗" : "Get Premium ↗";
+  const freeNote = hindi ? "सार्वजनिक प्रोफ़ाइल मुफ़्त रहेंगी।" : "Public profiles stay free.";
+  const markup = '<section class="membership-teaser profile-premium-teaser">' +
+    '<div><div class="eyebrow">RICHLIST PREMIUM</div><h2>' + heading + '</h2><p>' + description + '</p></div>' +
+    '<div class="teaser-price"><strong>₹28</strong><span>/ month</span>' +
+    '<a class="button button-gold" href="./membership.html">' + button + '</a><small>' + freeNote + '</small></div></section>';
+  return html.replace(pattern, markup);
+}
+
 function insertComparisonLink(html, profile, hindi) {
   const actionRowPattern = /(<div\b[^>]*class=["'][^"']*\bprofile-action-row\b[^"']*["'][^>]*>)([\s\S]*?)(<\/div>)/i;
   const row = html.match(actionRowPattern);
@@ -853,7 +869,8 @@ function main() {
       const wealthResult = syncProfileNetWorth(cleanedSourceHtml, profile, hindi);
       const independentResult = syncProfileIndependentEstimates(wealthResult.html, profile, hindi);
       const socialResult = insertSocialIcons(independentResult.html, profile, hindi);
-      const comparisonResult = insertComparisonLink(socialResult.html, profile, hindi);
+      const premiumResult = syncPremiumProfileTeaser(socialResult.html, hindi);
+      const comparisonResult = insertComparisonLink(premiumResult, profile, hindi);
       sourceLinksAdded += sourceResult.added;
       if (socialResult.added) socialBlocksAdded++;
       if (comparisonResult.added) comparisonLinksAdded++;
