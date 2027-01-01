@@ -67,14 +67,17 @@ export function buildRankingCoverage(rows, target = 50) {
     .filter(person => person && person.status === "published" && person.name && person.slug);
 
   const scopes = SCOPES.map(scope => {
-    const ranked = people
+    const allRanked = people
       .map(person => ({ person, rank: positiveRank(readPath(person, scope.rankPath)) }))
       .filter(item => item.rank !== null)
       .sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name));
 
-    const rankedSlugs = new Set(ranked.map(item => item.person.slug));
+    // A jointly reported family/group fortune is not an individual person's net-worth rank.
+    const ranked = allRanked.filter(item => item.person.compare_eligible !== false);
+    const nonPersonalRanked = allRanked.filter(item => item.person.compare_eligible === false);
+    const allRankedSlugs = new Set(allRanked.map(item => item.person.slug));
     const candidates = people
-      .filter(person => !rankedSlugs.has(person.slug) && isCandidateForScope(person, scope.key))
+      .filter(person => !allRankedSlugs.has(person.slug) && isCandidateForScope(person, scope.key))
       .map(person => ({
         slug: person.slug,
         name: person.name,
@@ -96,7 +99,15 @@ export function buildRankingCoverage(rows, target = 50) {
       rankedCount: ranked.length,
       remaining: Math.max(0, limit - ranked.length),
       atOrAboveTarget: ranked.length >= limit,
-      familyLinkedEntries: ranked.filter(item => isFamilyLinked(item.person)).length,
+      familyLinkedEntries: nonPersonalRanked.filter(item => isFamilyLinked(item.person)).length,
+      nonPersonalRankedEntries: nonPersonalRanked.length,
+      excludedRanked: nonPersonalRanked.slice(0, limit).map(item => ({
+        slug: item.person.slug,
+        name: item.person.name,
+        rank: item.rank,
+        location: locationText(item.person),
+        wealthScope: item.person.wealth_scope || "Not individually attributable"
+      })),
       ranked: ranked.slice(0, limit).map(item => ({
         slug: item.person.slug,
         name: item.person.name,
@@ -114,6 +125,6 @@ export function buildRankingCoverage(rows, target = 50) {
     target: limit,
     publishedPeopleReviewed: people.length,
     scopes,
-    policy: "Only published profiles with a positive integer personal/geographic rank count toward the target. Unranked candidates are research leads only. Family-linked estimates remain labelled and are not treated as separate personal fortunes."
+    policy: "Only published profiles with a positive integer scope-specific rank and compare_eligible not set to false count toward the 50-person target. Joint family/group fortunes explicitly marked ineligible are shown separately and are never counted as an individual."
   };
 }
