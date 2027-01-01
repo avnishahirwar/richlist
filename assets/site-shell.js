@@ -43,7 +43,6 @@
       }
     });
 
-    window.addEventListener("scroll", () => setMenuOpen(false), { passive: true });
   }
 
   document.documentElement.classList.add("site-shell-ready");
