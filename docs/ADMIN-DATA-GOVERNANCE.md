@@ -54,3 +54,13 @@ Status: feature-branch implementation. This document describes the new admin wor
 - The migration is applied by the first-party intelligence sync workflow after it is updated to include migration 0006. Do not apply an alternate schema manually.
 - Deployment order: merge after CI passes; run the first-party intelligence sync to apply migrations and refresh the active release; explicitly configure and verify one approved sign-in provider (currently none are enabled); establish the owner account/session through that provider; configure `RICHLIST_ADMIN_EMAILS` as a private Cloudflare Pages variable; test read-only admin access; then set `API_METRICS_ENABLED=true` only when the telemetry table is ready and D1 free-tier usage has been reviewed.
 - No production database migration, admin allowlist configuration, authentication toggle, R2 activation, paid service or billing change is part of the feature-branch work.
+
+
+## 1 January 2027 — Ranking coverage dashboard
+
+- The private Admin UI includes a read-only Ranking Coverage panel with a 50-entry target for Bhopal, Madhya Pradesh, India and World.
+- Counts are calculated from the active published first-party release and positive integer personal/geographic rank fields only. An unranked candidate, an award recipient, a business leader or a company turnover figure never counts toward a target.
+- The panel lists current unranked research leads with their public location, HTTPS source count and whether a dated wealth estimate is present. These are research leads, not claims that the person is rich or eligible for a wealth ranking.
+- Family/group-linked entries are separately counted and labelled. A shared family estimate is not presented as separate personal wealth.
+- Profiles move through private editorial draft, source review, GitHub PR/CI and first-party data sync. The Admin panel does not publish directly.
+- Interactive admin use remains gated on a verified owner sign-in session and the private RICHLIST_ADMIN_EMAILS allowlist. This UI change does not enable a sign-in provider, email OTP, password auth or any production access setting.
