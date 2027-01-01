@@ -125,10 +125,10 @@
         ? (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")
         : personalRanked
           ? (hindi ? "व्यक्तिगत संपत्ति की स्रोत-सहित रैंक" : "Source-linked personal-wealth rank")
-          : sourceRank.key === "india"
+          : item.key === "india"
             ? (hindi
-              ? "Forbes India 2026 · परिवार-साझा संपत्ति · मूल्यांकन " + sourceRank.valuation_date + " · व्यक्तिगत संपत्ति रैंक नहीं"
-              : "Forbes India 2026 · family-shared wealth · valuation " + sourceRank.valuation_date + " · not an individual personal-wealth rank")
+              ? "Forbes India 2026 · परिवार-साझा संपत्ति · USD 112.7B · मूल्यांकन " + sourceRank.valuation_date + " · व्यक्तिगत संपत्ति रैंक नहीं"
+              : "Forbes India 2026 · family-shared wealth · USD 112.7B · valuation " + sourceRank.valuation_date + " · not an individual personal-wealth rank")
             : (hindi
               ? "Forbes Real-Time · अनुमान USD 72.8B · मूल्यांकन " + sourceRank.valuation_date
               : "Forbes Real-Time · estimate USD 72.8B · valuation " + sourceRank.valuation_date);
