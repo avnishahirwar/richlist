@@ -259,11 +259,11 @@
     const selectedIndustry = industry?.value || "";
     const selectedGender = gender?.value || "";
     const selectedAge = ageFilter?.value || "";
-    const rankedProfiles = profiles.filter(profile =>
+    const homepageProfiles = profiles.filter(profile =>
       getRankValue(profile, selectedRankScope) !== null || homepageAlwaysVisibleProfileSlugs.has(profile.slug)
     );
 
-    let visible = rankedProfiles.filter(profile => {
+    let visible = homepageProfiles.filter(profile => {
       const searchable = [
         profile.name,profile.name_hi,profile.country,profile.industry,profile.industry_hi,profile.source_of_wealth,
         profile.organization,profile.position,profile.position_hi,...(profile.companies || [])
