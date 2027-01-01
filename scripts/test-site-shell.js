@@ -141,32 +141,44 @@ assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(english.header.includes('<option value="en" selected>English</option>'));
 assert.ok(english.header.includes('<option value="hi">हिन्दी</option>'));
 const englishNav = english.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+const englishMenuLinks = [...englishNav.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)]
+  .map(match => ({ href: match[1], label: match[2] }));
+assert.deepEqual(englishMenuLinks, [
+  { href: "/", label: "Home" },
+  { href: "/membership.html", label: "Premium Account" }
+], "English Menu must contain only Home and Premium Account.");
 assert.ok(!englishNav.includes('href="/locations.html"'), "English Menu must not show Indian States.");
 assert.ok(!englishNav.includes('href="/hi/"'), "Language switching must not be inside the collapsible menu.");
 assert.ok(english.header.indexOf('class="site-header-actions"') < english.header.indexOf('<nav id="primary-nav"'),
   "The language selector must be positioned in the top header row.");
-assert.ok(english.header.includes('href="/today.html"'));
+assert.ok(!englishNav.includes('href="/today.html"'), "Today must not appear in the English Menu.");
 assert.ok(!english.header.includes('href="/countries.html"'), "The shared Menu must not link to the removed country directory.");
 for (const href of ["/global-top-100.html", "/india-top-100.html", "/madhya-pradesh-top-100.html", "/bhopal-top-100.html"]) {
   assert.ok(!english.header.includes('href="' + href + '"'), "The shared Menu must not show " + href + ".");
   assert.ok(!hindi.header.includes('href="/hi' + href + '"'), "Hindi Menu must not show /hi" + href + ".");
 }
-assert.ok(english.header.includes('href="/compare.html"'));
+assert.ok(!englishNav.includes('href="/compare.html"'), "Compare must not appear in the English Menu.");
 assert.ok(english.header.includes('href="/membership.html"'));
-assert.ok(english.header.includes("Premium & Account"));
+assert.ok(englishNav.includes("Premium Account"));
 assert.equal(englishNav.split('href="/membership.html"').length - 1, 1);
 assert.ok(!englishNav.includes('href="/account.html"'), "Premium and Account must share one Menu entry.");
 assert.ok(hindi.header.includes('href="/membership.html"'));
 assert.ok(hindi.header.includes("Premium / खाता"));
 assert.ok(!hindi.header.includes('href="/account.html"'), "Hindi Menu must have one combined Premium/Account entry.");
 assert.ok(english.header.includes('data-language-hi="/hi/"'));
-assert.ok(hindi.header.includes('href="/hi/today.html"'));
+assert.ok(!hindiNav.includes('href="/hi/today.html"'), "Today must not appear in the Hindi Menu.");
 assert.ok(!hindi.header.includes('href="/hi/countries.html"'), "Hindi shared Menu must not link to the removed country directory.");
-assert.ok(hindi.header.includes('href="/hi/compare.html"'));
+assert.ok(!hindiNav.includes('href="/hi/compare.html"'), "Compare must not appear in the Hindi Menu.");
 assert.ok(hindi.header.includes('data-language-en="/global-top-100.html"'));
 assert.ok(hindi.header.includes('data-language-hi="/hi/global-top-100.html"'));
 assert.ok(hindi.header.includes('<option value="hi" selected>हिन्दी</option>'));
 const hindiNav = hindi.header.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+const hindiMenuLinks = [...hindiNav.matchAll(/<a\\b[^>]*href="([^"]+)"[^>]*>([\\s\\S]*?)<\\/a>/g)]
+  .map(match => ({ href: match[1], label: match[2] }));
+assert.deepEqual(hindiMenuLinks, [
+  { href: "/hi/", label: "होम" },
+  { href: "/membership.html", label: "Premium / खाता" }
+], "Hindi Menu must contain only Home and Premium Account.");
 assert.ok(!hindiNav.includes('href="/hi/locations.html"'), "Hindi Menu must not show भारतीय राज्य.");
 
 for (const href of ["/madhya-pradesh-districts.html", "/about.html"]) {
