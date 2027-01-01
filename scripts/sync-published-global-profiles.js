@@ -351,6 +351,5 @@ function syncOneWorldPage(relativePath, people, hindi) {
 export function syncPublishedProfilePagesAndWorldDirectory(people) {
   const createdProfilePages = ensureProfileShells(people);
   const english = syncOneWorldPage("global-top-100.html", people, false);
-  const hindi = syncOneWorldPage("hi/global-top-100.html", people, true);
-  return { createdProfilePages, worldPages: [english, hindi] };
+  return { createdProfilePages, worldPages: [english] };
 }
