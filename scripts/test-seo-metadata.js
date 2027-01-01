@@ -40,7 +40,7 @@ for(const file of files){
  assert.doesNotMatch(html, /<a\b[^>]*href=["'][^"']*\/hi(?:\/|["'?#])[^"']*["'][^>]*>/i, relative + " must not link to retired Hindi routes.");
  const title=html.match(/<title>([^<]+)<\/title>/i);
  assert.ok(title&&title[1].trim().length>10,relative+" needs a descriptive title.");
- const description=html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
+ const descriptionTag=html.match(/<meta\\b[^>]*name=["']description["'][^>]*>/i);\n const description=descriptionTag?.[0].match(/\\bcontent=(["'])([\\s\\S]*?)\\1/i)?.[2];
  assert.ok(description&&description[1].trim().length>=50,relative+" needs a useful meta description.");
  if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html))continue;
  const canonical=html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
