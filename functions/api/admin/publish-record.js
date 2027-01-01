@@ -26,7 +26,7 @@ function hasHttpsEvidence(payload) {
   });
 }
 
-function validateForPublic(recordType, recordKey, payload) {
+export function validateForPublic(recordType, recordKey, payload) {
   const errors = validateDraftPayload(recordType, recordKey, payload);
   if (recordType === "person" || recordType === "company") {
     if (!hasHttpsEvidence(payload)) errors.push("Add at least one HTTPS public source before publishing.");
@@ -118,7 +118,18 @@ export async function onRequestPost({ request, env }) {
     const currentlyExists = Boolean(beforePayload);
 
     if (operation === "delete") {
-      if (!currentlyExists) return adminResponse({ error: "This record is already deleted or does not exist." }, 404);
+      if (!currentlyExists || existingOverride?.status === "deleted") {
+        return adminResponse({ error: "This record is already deleted or does not exist." }, 404);
+      }
+      if (recordType === "person" || recordType === "company") {
+        const activeOwnerships = await getEffectiveRecords(access.db, release.release_id, "ownership");
+        const linked = activeOwnerships.records.some(item =>
+          item.payload?.person_slug === recordKey || item.payload?.company_slug === recordKey
+        );
+        if (linked) return adminResponse({
+          error: "This record is still referenced by published ownership evidence. Remove or revise those ownership links first."
+        }, 409);
+      }
       const now = new Date().toISOString();
       const revision = Number(existingOverride?.revision_number || 0) + 1;
       const payloadJson = JSON.stringify(beforePayload);
