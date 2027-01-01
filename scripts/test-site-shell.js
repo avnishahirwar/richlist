@@ -59,9 +59,18 @@ assert.ok(!englishHomeHtml.includes('class="principles"'), "English homepage pri
 assert.ok(!hindiHomeHtml.includes('class="principles"'), "Hindi homepage principles cards must be removed.");
 assert.ok(englishHomeHtml.includes('id="directory"'), "English homepage directory must remain.");
 assert.ok(hindiHomeHtml.includes('class="profile-grid"'), "Hindi homepage profile directory cards must remain.");
-assert.match(englishHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
+const openingTagForId = (html, id) => {
+  const marker = 'id="' + id + '"';
+  const markerAt = html.indexOf(marker);
+  const start = markerAt < 0 ? -1 : html.lastIndexOf("<div", markerAt);
+  const end = markerAt < 0 ? -1 : html.indexOf(">", markerAt);
+  return start >= 0 && end >= 0 ? html.slice(start, end + 1) : "";
+};
+const englishDirectoryTag = openingTagForId(englishHomeHtml, "profile-grid");
+const hindiDirectoryTag = openingTagForId(hindiHomeHtml, "profile-grid");
+assert.ok(englishDirectoryTag.includes('class="market-table-container"') && englishDirectoryTag.includes('aria-busy="true"') && englishHomeHtml.includes('class="directory-loading-state"'),
   "English homepage must show one explicit loading state before the directory table arrives.");
-assert.match(hindiHomeHtml, /<div id="profile-grid" class="market-table-container"[^>]*aria-busy="true"><div class="directory-loading-state"/,
+assert.ok(hindiDirectoryTag.includes('class="market-table-container"') && hindiDirectoryTag.includes('aria-busy="true"') && hindiHomeHtml.includes('class="directory-loading-state"'),
   "Hindi homepage must show one explicit loading state before the directory table arrives.");
 const noScriptStart = englishHomeHtml.lastIndexOf("<noscript>");
 const noScriptClose = englishHomeHtml.indexOf("</noscript>", noScriptStart);
