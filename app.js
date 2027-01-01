@@ -82,13 +82,8 @@
   };
   const getHomepageRankRecord = (profile, scope) => {
     const personalValue = getRankValue(profile, scope);
-    if (personalValue !== null && hasDatedIndividualWealth(profile)) {
-      return { value: personalValue, sourceRanking: null };
-    }
-    const sourceRanking = profile.source_rankings && profile.source_rankings[scope];
-    const sourceValue = Number(sourceRanking && sourceRanking.rank);
-    return Number.isInteger(sourceValue) && sourceValue > 0
-      ? { value: sourceValue, sourceRanking }
+    return personalValue !== null && hasDatedIndividualWealth(profile)
+      ? { value: personalValue, sourceRanking: null }
       : { value: null, sourceRanking: null };
   };
   const rankScopeButtons = [...document.querySelectorAll("[data-home-rank-scope]")];
