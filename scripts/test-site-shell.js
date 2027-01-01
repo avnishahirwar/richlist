@@ -89,7 +89,13 @@ for (const href of ["/global-top-100.html", "/india-top-100.html", "/madhya-prad
   assert.ok(!hindi.header.includes('href="/hi' + href + '"'), "Hindi Menu must not show /hi" + href + ".");
 }
 assert.ok(english.header.includes('href="/compare.html"'));
-assert.ok(english.header.includes('href="/account.html"'));
+assert.ok(english.header.includes('href="/membership.html"'));
+assert.ok(english.header.includes("Premium & Account"));
+assert.equal((englishNav.match(/href="\\/membership\\.html"/g) || []).length, 1);
+assert.ok(!englishNav.includes('href="/account.html"'), "Premium and Account must share one Menu entry.");
+assert.ok(hindi.header.includes('href="/membership.html"'));
+assert.ok(hindi.header.includes("Premium / खाता"));
+assert.ok(!hindi.header.includes('href="/account.html"'), "Hindi Menu must have one combined Premium/Account entry.");
 assert.ok(english.header.includes('data-language-hi="/hi/"'));
 assert.ok(hindi.header.includes('href="/hi/today.html"'));
 assert.ok(!hindi.header.includes('href="/hi/countries.html"'), "Hindi shared Menu must not link to the removed country directory.");
@@ -113,7 +119,7 @@ assert.ok(hindi.footer.includes('data-site-shell="footer"'));
 
 for (const path of [
   "/methodology.html", "/editorial-policy.html", "/about.html",
-  "/membership.html", "/account.html", "/privacy.html", "/terms.html",
+  "/membership.html", "/privacy.html", "/terms.html",
   "/refund-cancellation.html", "/contact.html", "/feed.xml", "/embed.html"
 ]) {
   assert.ok(english.footer.includes('href="' + path + '"'), "English footer missing " + path);
