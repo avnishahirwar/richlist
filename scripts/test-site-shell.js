@@ -10,7 +10,7 @@ const shellCss = fs.readFileSync(path.join(root, "assets/site-shell.css"), "utf8
 const shellJs = fs.readFileSync(path.join(root, "assets/site-shell.js"), "utf8");
 const currencyJs = fs.readFileSync(path.join(root, "assets/currency-display.js"), "utf8");
 const middleware = fs.readFileSync(path.join(root, "functions/_middleware.js"), "utf8");
-assert.match(shellCss, /site-header-actions[^}]*menu-toggle\s*\{[^}]*display:\s*inline-grid/s,
+assert.match(shellCss, /header\.site-header\[data-site-shell="header"\] > \.site-header-actions > \.menu-toggle\s*\{\s*display:\s*inline-grid;/,
   "The Menu button must be visible on desktop as well as mobile.");
 assert.ok(shellCss.includes("nav:not(.open)"), "The primary navigation must start collapsed until Menu is opened.");
 assert.ok(shellJs.includes("menu.addEventListener(\"click\""), "The Menu button must open and close the navigation.");
