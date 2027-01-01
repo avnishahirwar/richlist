@@ -58,7 +58,7 @@ jobs:
 
       - name: Download, optimize and cache-version licensed portraits
         run: node scripts/materialize-portraits.js
-      - name: Regenerate bilingual static profiles and image metadata
+      - name: Regenerate English static profiles and image metadata
         run: |
           node scripts/sync-profile-static-content.js
           node scripts/optimize-seo-metadata.js
@@ -85,7 +85,7 @@ jobs:
             node scripts/test-profile-pages.js
             node scripts/test-person-portraits.js
             node scripts/test-seo-metadata.js
-            git add data/billionaires.json assets/library/people '*.html' 'hi/*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
+            git add data/billionaires.json assets/library/people '*.html' sitemap.xml data/seo-page-metadata.json assets/seo assets/favicon.svg
             # Static generation also cache-versions tracked JavaScript imports.
             git add -u
             if git diff --cached --quiet; then
@@ -100,11 +100,4 @@ jobs:
           done
           echo "Portrait asset update could not be published after three safe refresh attempts." >&2
           exit 1
-            fi
-            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              exit 0
-            fi
-            sleep "$((attempt * 2))"
-          done
-          echo "Portrait asset push was rejected after three safe retries." >&2
-          exit 1
+            f
