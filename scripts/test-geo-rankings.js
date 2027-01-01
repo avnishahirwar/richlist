@@ -558,7 +558,7 @@ assert.ok(rankViewRenderer.includes('selectedRankScope = document.getElementById
 assert.ok(rankViewRenderer.includes('data-home-rank-scope') &&
   rankViewRenderer.includes('button.dataset.homeRankScope'),
   "The homepage must use accessible scope filter buttons.");
-assert.ok(rankViewRenderer.includes("function getHomepageRankRecord(profile, scope)") &&
+assert.ok(rankViewRenderer.includes("const getHomepageRankRecord = (profile, scope) =>") &&
   rankViewRenderer.includes("profile.source_rankings && profile.source_rankings[scope]") &&
   rankViewRenderer.includes("getHomepageRankRecord(profile, selectedRankScope).value !== null") &&
   rankViewRenderer.includes("const homepageProfiles = profiles.filter(profile =>"),
