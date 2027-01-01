@@ -218,7 +218,10 @@ function ageAtDate(profile, asOfDate) {
 function buildRow(profile, hindi) {
   const sourceRank = Number(profile.rank_global_2026);
   const personalRank = Number.isInteger(profile.rank_global_personal_2026) ? profile.rank_global_personal_2026 : null;
-  const age = Number.isInteger(profile.reported_age) ? profile.reported_age : "";
+  const valuationDate = profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01";
+  const ageResult = ageAtDate(profile, valuationDate);
+  const age = ageResult.value;
+  const ageSource = ageResult.source;
   const rankLabel = hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank";
   const gender = profile.gender || "Not publicly disclosed";
   const genderLabel = hindi
