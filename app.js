@@ -154,7 +154,7 @@
     const link = document.createElement("a");
     link.className = "market-person-link";
     link.href = profile.__richlist_live_override
-      ? (hindi ? "../profile.html?slug=" : "./profile.html?slug=") + encodeURIComponent(profile.slug)
+      ? (hindi ? "../profile.html?lang=hi&slug=" : "./profile.html?slug=") + encodeURIComponent(profile.slug)
       : "./" + encodeURIComponent(profile.slug);
     const photo = document.createElement("span");
     photo.className = "market-avatar";
