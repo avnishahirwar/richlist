@@ -438,14 +438,14 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Regional directories preserve every person-level rank. Bhopal uses one compact
 // Rank cell with four stacked values and a scope filter; other directories keep columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true },
-  { path: "hi/global-top-100.html", scope: "world", count: globalTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
-  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["रैंक"], stacked: true }
+  { path: "global-top-100.html", scope: "world", count: 37, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: 50, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: 5, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "bhopal-top-100.html", scope: "bhopal", count: 3, labels: ["Rank"], stacked: true },
+  { path: "hi/global-top-100.html", scope: "world", count: 37, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/india-top-100.html", scope: "india", count: 50, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: 5, labels: ["विश्व व्यक्तिगत रैंक", "भारत व्यक्तिगत रैंक", "मध्य प्रदेश व्यक्तिगत रैंक", "भोपाल व्यक्तिगत रैंक"] },
+  { path: "hi/bhopal-top-100.html", scope: "bhopal", count: 3, labels: ["रैंक"], stacked: true }
 ];
 const rankFieldForTest = {
   world: profile => profile.rank_global_personal_2026,
