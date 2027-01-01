@@ -112,7 +112,9 @@
     const byCountry=new Map(),byIndustry=new Map();
     rows.forEach(row=>{
       const link=row.querySelector(".person-link");
-      const slug=decodeURIComponent((link?.getAttribute("href")||"").split("/").pop().replace(/\.html?$/i,""));
+      const href = link?.getAttribute("href") || "";
+      const querySlug = (() => { try { return new URL(href,window.location.href).searchParams.get("slug"); } catch { return null; } })();
+      const slug = row.dataset.liveProfileSlug || querySlug || decodeURIComponent(href.split("/").pop().replace(/\.html?$/i,""));
       const profile=records.find(item=>item.slug===slug);
       if(!profile)return;
       row.dataset.countryKey=profile.country||"";
