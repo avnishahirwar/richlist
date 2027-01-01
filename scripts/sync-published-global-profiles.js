@@ -74,7 +74,7 @@ function ensureProfileShells(people) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(profile.slug || "")) {
       throw new Error("Invalid published profile slug: " + String(profile.slug));
     }
-    for (const hindi of [false, true]) {
+    for (const hindi of [false]) {
       const relative = (hindi ? "hi/" : "") + profile.slug + ".html";
       const target = path.join(ROOT, relative);
       if (fs.existsSync(target)) continue;
