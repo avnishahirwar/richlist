@@ -1,7 +1,6 @@
 const EN_LINKS = [
   ["/", "Home"],
   ["/today.html", "Today"],
-  ["/locations.html", "Indian States"],
   ["/compare.html", "Compare"],
   ["/membership.html", "Premium & Account"]
 ];
@@ -9,7 +8,6 @@ const EN_LINKS = [
 const HI_LINKS = [
   ["/hi/", "होम"],
   ["/hi/today.html", "आज"],
-  ["/hi/locations.html", "भारतीय राज्य"],
   ["/hi/compare.html", "तुलना"],
   ["/membership.html", "Premium / खाता"]
 ];
