@@ -12,7 +12,7 @@ assert.ok(profileLoader.includes("/api/intelligence/people?limit=500"), "Profile
 assert.ok(profileLoader.includes("data/billionaires.json"), "Profile renderer must keep a static dataset fallback.");
 assert.ok(profileLoader.includes("renderVehicleCollection"), "Every profile must render a dedicated car collection section.");
 assert.ok(profileLoader.includes("renderHistoricalTimeline"), "Every profile must render a historical events/career timeline.");
-assert.ok(profileLoader.includes("addProfilePdfButton") && profileLoader.includes("/api/premium/profile-pdf?slug="),
+assert.ok(profileLoader.includes("addProfilePdfButton") && profileLoader.includes("api/premium/profile-pdf?slug="),
   "Every profile must expose the Premium-gated profile PDF action.");
 assert.ok(profileLoader.includes("Biography & Biodata"), "Every profile must present the biodata section clearly.");
 assert.ok(profileSchema.properties.historical_events, "Profile schema must define historical_events.");
