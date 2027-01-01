@@ -5,30 +5,56 @@
 <div class="account-card">
 <div id="membership-message" class="membership-message" role="status">Checking your account…</div>
 <div id="auth-methods" class="auth-methods">
-  <div class="auth-title">Create a free account or sign in</div>
-  <div id="google-signin-button" class="google-signin-host" aria-label="Sign in with Google"></div>
-  <div id="auth-provider-buttons" class="auth-provider-grid"></div>
-  <div class="auth-separator"><span>OR USE EMAIL</span></div>
-  <label class="auth-label" for="auth-name">Name (optional)</label>
-  <input id="auth-name" class="auth-input" type="text" autocomplete="name" maxlength="120" placeholder="Your name">
-  <label class="auth-label" for="auth-email">Email address (login ID)</label>
-  <input id="auth-email" class="auth-input" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com">
-  <label class="auth-label" for="auth-password">Password</label>
-  <input id="auth-password" class="auth-input" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="At least 12 characters">
-  <div class="auth-email-actions">
-    <button id="email-password-signin" class="button button-outline" type="button">Sign in</button>
-    <button id="email-signup" class="button button-outline" type="button">Create account</button>
+  <div id="auth-unavailable" class="auth-unavailable">
+    <div class="auth-unavailable-mark" aria-hidden="true">R</div>
+    <div class="eyebrow">MEMBER ACCESS</div>
+    <h2>Account access is being prepared</h2>
+    <p>We’re finishing the secure sign-in setup. You can continue exploring RICHLIST’s wealth intelligence without creating an account.</p>
+    <a class="button button-outline" href="./">Explore RICHLIST</a>
   </div>
-  <label class="auth-label" for="email-otp-code">8-digit email verification code</label>
-  <input id="email-otp-code" class="auth-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="Enter the code from your email" disabled>
-  <div class="auth-email-actions">
-    <button id="email-magic-link" class="button button-gold" type="button" disabled>Send Email OTP</button>
-    <button id="email-otp-verify" class="button button-outline" type="button" disabled>Verify code</button>
+
+  <div id="auth-active" class="auth-active hidden">
+    <div class="auth-heading">
+      <div class="eyebrow">WELCOME TO RICHLIST</div>
+      <h2>Sign in to your account</h2>
+      <p>Use one of the secure sign-in methods currently available.</p>
+    </div>
+    <div id="google-signin-button" class="google-signin-host" aria-label="Sign in with Google" hidden></div>
+    <div id="auth-provider-buttons" class="auth-provider-grid" hidden></div>
+    <div id="auth-email-divider" class="auth-separator" hidden><span>OR CONTINUE WITH EMAIL</span></div>
+
+    <div id="auth-email-panel" class="auth-email-panel hidden">
+      <div id="auth-name-field" class="auth-field hidden">
+        <label class="auth-label" for="auth-name">Your name</label>
+        <input id="auth-name" class="auth-input" type="text" autocomplete="name" maxlength="120" placeholder="Enter your name">
+      </div>
+      <div id="auth-email-field" class="auth-field hidden">
+        <label class="auth-label" for="auth-email">Email address</label>
+        <input id="auth-email" class="auth-input" type="email" autocomplete="username" maxlength="254" placeholder="you@example.com">
+      </div>
+      <div id="auth-password-field" class="auth-field hidden">
+        <label class="auth-label" for="auth-password">Password</label>
+        <input id="auth-password" class="auth-input" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="At least 12 characters">
+      </div>
+      <div id="auth-password-actions" class="auth-email-actions hidden">
+        <button id="email-password-signin" class="button button-outline" type="button">Sign in</button>
+        <button id="email-signup" class="button button-outline hidden" type="button">Create account</button>
+      </div>
+      <div id="auth-otp-panel" class="auth-otp-panel hidden">
+        <div class="auth-field">
+          <label class="auth-label" for="email-otp-code">Email verification code</label>
+          <input id="email-otp-code" class="auth-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" placeholder="Enter your 8-digit code" disabled>
+        </div>
+        <div class="auth-email-actions">
+          <button id="email-magic-link" class="button button-gold" type="button" disabled>Send email code</button>
+          <button id="email-otp-verify" class="button button-outline" type="button" disabled>Verify code</button>
+        </div>
+      </div>
+      <button id="forgot-password" class="button button-outline full-button hidden" type="button" disabled>Forgot password?</button>
+      <p id="email-delivery-note" class="auth-footnote hidden">Your sign-in code expires in 10 minutes and can only be used once. Never share it with anyone.</p>
+    </div>
   </div>
-  <button id="forgot-password" class="button button-outline full-button" type="button" disabled>Forgot password?</button>
-  <p id="email-delivery-note" class="auth-footnote">Email OTP and password recovery are prepared but remain disabled until a verified SMTP sender and launch settings are configured.</p>
-  <p class="auth-footnote">For a new account, enter your name and (optionally) a password before requesting the code, then verify the code. A password must be at least 12 characters. If you sign in using OTP without a password, you can add a password in a later verified session. Forgot Password sends a single-use recovery link to the account email.</p>
-  <p class="auth-footnote">Never share your one-time code or password with anyone. SMS login is not enabled because SMS delivery may have per-message charges.</p></div>
+</div>
 <div id="account-details" class="account-details hidden">
 <section class="personal-billing-profile" data-personal-billing-profile aria-label="Personal recharge profile">
   <div class="personal-billing-guest" data-personal-billing-guest>
