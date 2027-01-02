@@ -267,10 +267,34 @@
     const deleted = new Set(deletedKeys || []);
     const local = new Map((localRecords || []).filter(item => item && item.slug && !deleted.has(item.slug)).map(item => [item.slug,item]));
     const merged = new Map(local);
+    const rankingFields = [
+      "rank_global_2026", "rank_global_2027", "rank_global_personal_2026",
+      "rank_global_personal_2027", "rank_india_2026", "rank_india_personal_2026",
+      "rank_madhya_pradesh_personal_2026", "rank_bhopal_personal_2026",
+      "global_rank_display_name_2027", "global_personal_rank_basis",
+      "global_personal_rank_as_of", "personal_rank_basis", "personal_rank_as_of",
+      "rank_global_as_of_date", "global_estimated_net_worth",
+      "global_net_worth_currency", "global_net_worth_as_of_date",
+      "global_net_worth_source_url", "global_wealth_scope_note",
+      "global_realtime_snapshot", "source_rankings"
+    ];
     for (const record of apiRecords || []) {
       if (!record || !record.slug || deleted.has(record.slug)) continue;
       const localRecord = local.get(record.slug) || {};
       const combined = { ...localRecord, ...record };
+      if (record.__richlist_live_override !== true) {
+        for (const key of rankingFields) {
+          if (Object.prototype.hasOwnProperty.call(localRecord, key)) {
+            combined[key] = localRecord[key];
+          }
+        }
+        if (localRecord.regional_rankings && typeof localRecord.regional_rankings === "object") {
+          combined.regional_rankings = {
+            ...(record.regional_rankings || {}),
+            ...localRecord.regional_rankings
+          };
+        }
+      }
       if (record.__richlist_live_override === true) {
         merged.set(record.slug,record);
       } else {
