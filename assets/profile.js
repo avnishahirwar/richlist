@@ -142,7 +142,8 @@
       card.append(make("strong", "profile-ranking-value", numeric === null ? "—" : "#" + numeric));
       const snapshot = profile.global_realtime_snapshot || {};
       const wealth = Number(snapshot.net_worth_usd_billion);
-      const familyGroup = profile.profile_type === "family_wealth_group";
+      const familyGroup = profile.profile_type === "family_wealth_group" || profile.compare_eligible === false ||
+        /& family/i.test(profile.global_rank_display_name_2027 || profile.name || "");
       let noteText = numeric === null
         ? (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")
         : personalRanked
