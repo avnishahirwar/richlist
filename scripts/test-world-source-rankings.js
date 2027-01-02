@@ -34,6 +34,8 @@ assert.match(client, /cell\.classList\.remove\("rank-number"\)/,
   "India page default sorting must remain driven by the India ranking.");
 assert.match(rankingDirectory, /richlist:ranking-rows-updated/,
   "Directory filters must refresh after the World Top 100 replaces its initial rows.");
+assert.match(rankingDirectory, /!row\.dataset\.sourceRank/,
+  "Profile refreshes must preserve rows supplied by the latest World source snapshot.");
 
 assert.match(worldPage, /world-source-rankings\.js/);
 assert.match(worldPage, /World Source Rank/);
