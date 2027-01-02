@@ -284,7 +284,8 @@
       if (labels.has(selected)) select.value = selected;
     }
   }
-\n  async function run() {
+
+  async function run() {
     const [snapshotResponse, profilesResponse] = await Promise.all([
       fetch("/api/rankings/world", { cache: "no-store" }),
       fetch(root + "data/billionaires.json", { cache: "force-cache" })
