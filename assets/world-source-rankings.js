@@ -337,7 +337,7 @@
   run().catch(() => {
     const sourceStatus = document.getElementById("world-source-status");
     if (sourceStatus) {
-      sourceStatus.textContent = "Latest external World snapshot is unavailable. Existing source-reviewed data remains visible.";
+      sourceStatus.textContent = "Latest external World or India snapshot is unavailable. Existing dated fallback data remains visible.";
     }
   });
 })();
