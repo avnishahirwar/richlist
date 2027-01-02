@@ -292,14 +292,14 @@ function updateItemList(html, slugs, peopleBySlug, hindi) {
 function syncIndiaWorldSourceRanks(relativePath, people) {
   const file = path.join(ROOT, relativePath);
   let html = fs.readFileSync(file, "utf8");
-  const bodyPattern = /<tbody\\b[^>]*id=["']ranking-table-body["'][^>]*>([\\s\\S]*?)<\\/tbody>/i;
+  const bodyPattern = /<tbody\b[^>]*id=["']ranking-table-body["'][^>]*>([\s\S]*?)<\/tbody>/i;
   const body = html.match(bodyPattern);
   if (!body) throw new Error(relativePath + " is missing ranking-table-body.");
   const peopleBySlug = new Map(people.map(profile => [profile.slug, profile]));
   let matchedRows = 0;
   let rankedIndiaRows = 0;
   let rankedWorldRows = 0;
-  let rows = [...body[1].matchAll(/<tr\\b[^>]*class=["'][^"']*\\branking-row\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/tr>/gi)]
+  let rows = [...body[1].matchAll(/<tr\b[^>]*class=["'][^"']*\branking-row\b[^"']*["'][^>]*>[\s\S]*?<\/tr>/gi)]
     .map(match => {
       let row = match[0];
       const profile = peopleBySlug.get(slugFromRow(row));
@@ -316,7 +316,7 @@ function syncIndiaWorldSourceRanks(relativePath, people) {
         ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + worldRank +
           '" title="' + escapeHtml(worldTitle) + '" aria-label="World Source Rank: #' + worldRank + '">#' + worldRank + '</td>'
         : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="No current Forbes Real-Time source rank" aria-label="World Source Rank: not available">—</td>';
-      row = row.replace(/<td\\b[^>]*data-rank-key=["']world["'][^>]*>[\\s\\S]*?<\\/td>/i, worldCell);
+      row = row.replace(/<td\b[^>]*data-rank-key=["']world["'][^>]*>[\s\S]*?<\/td>/i, worldCell);
       if (worldRank !== "") rankedWorldRows += 1;
 
       const indiaRank = Number.isInteger(profile.rank_india_2026) &&
@@ -327,7 +327,7 @@ function syncIndiaWorldSourceRanks(relativePath, people) {
         ? '<td class="rank-cell rank-number" data-rank-key="india" data-rank-value="' + indiaRank +
           '" title="' + escapeHtml(indiaTitle) + '" aria-label="India Source Rank: #' + indiaRank + '">#' + indiaRank + '</td>'
         : '<td class="rank-cell" data-rank-key="india" data-rank-value="" title="No Forbes India 2026 source rank" aria-label="India Source Rank: not available">—</td>';
-      row = row.replace(/<td\\b[^>]*data-rank-key=["']india["'][^>]*>[\\s\\S]*?<\\/td>/i, indiaCell);
+      row = row.replace(/<td\b[^>]*data-rank-key=["']india["'][^>]*>[\s\S]*?<\/td>/i, indiaCell);
       if (indiaRank !== "") rankedIndiaRows += 1;
       return row;
     });
@@ -343,7 +343,7 @@ function syncIndiaWorldSourceRanks(relativePath, people) {
       matchedRows + ", ranked " + rankedIndiaRows + ".");
   }
   const orderedSlugs = rows.map(slugFromRow);
-  const nextBody = '<tbody id="ranking-table-body">\\n' + rows.join("\\n") + '\\n</tbody>';
+  const nextBody = '<tbody id="ranking-table-body">\n' + rows.join("\n") + '\n</tbody>';
   html = html.replace(bodyPattern, nextBody);
   html = updateItemList(html, orderedSlugs, peopleBySlug, false);
   fs.writeFileSync(file, html);
