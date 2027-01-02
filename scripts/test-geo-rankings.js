@@ -264,7 +264,8 @@ for (const [slug, [rank, wealth, age]] of Object.entries(additionalVerifiedGloba
   assert.ok(profile, slug + " profile must be published.");
   assert.equal(profile.rank_global_2026, rank);
   assert.equal(profile.rank_global_as_of_date, "2026-12-27");
-  assert.equal(profile.global_net_worth_as_of_date, "2026-12-27");
+  assert.equal(profile.global_net_worth_as_of_date, "2027-01-01",
+    "The Forbes Real-Time estimate must carry the new 1 January 2027 valuation date.");
   assert.equal(profile.wealth_estimate_value, wealth);
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
   assert.equal(profile.gender, "Male");
