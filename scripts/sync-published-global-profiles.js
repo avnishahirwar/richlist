@@ -392,7 +392,7 @@ function syncOneWorldPage(relativePath, people, hindi) {
 
   const note = hindi
     ? '<p class="ranking-note" data-annual-snapshot-note="true">यह World सूची Forbes Real-Time का 1 जनवरी 2027, 23:52 का स्रोत-स्नैपशॉट है (स्रोत पेज समय-क्षेत्र नहीं बताता)। Forbes के अनुसार उसकी Top 100 सूची हर 15 मिनट में अपडेट होती है; RICHLIST यहाँ आयात किया गया snapshot दिखाता है, live streaming feed नहीं। परिवार/समूह की संपत्ति को व्यक्तिगत संपत्ति नहीं माना गया है। नीचे 1 मार्च 2026 की Forbes वार्षिक सूची अलग ऐतिहासिक स्रोत-स्नैपशॉट के रूप में रखी गई है।</p>'
-    : '<p class="ranking-note" data-annual-snapshot-note="true">This World Top 100 uses a Forbes Real-Time source snapshot dated 1 January 2027. Estimates can change with public markets; Forbes updates public-market values regularly while markets are open. Family/group fortunes are not represented as individual personal wealth. The 1 March 2026 Forbes annual list remains a separate historical source snapshot below.</p>';
+    : '<p class="ranking-note" data-annual-snapshot-note="true">This World Top 100 uses a Forbes Real-Time snapshot last updated 1 January 2027 at 23:52 (the source page does not state its time zone). Forbes says its Top 100 refreshes every 15 minutes; RICHLIST displays this imported snapshot, not a streaming feed. Family/group fortunes are identified separately and are not individual personal wealth. The 1 March 2026 Forbes annual list remains a separate historical snapshot below.</p>';
   const notePattern = /<p\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\s\S]*?<\/p>/i;
   if (notePattern.test(html)) html = html.replace(notePattern, note);
   else html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
