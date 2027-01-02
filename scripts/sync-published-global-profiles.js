@@ -292,32 +292,62 @@ function updateItemList(html, slugs, peopleBySlug, hindi) {
 function syncIndiaWorldSourceRanks(relativePath, people) {
   const file = path.join(ROOT, relativePath);
   let html = fs.readFileSync(file, "utf8");
-  const bodyPattern = /<tbody\b[^>]*id=["']ranking-table-body["'][^>]*>([\s\S]*?)<\/tbody>/i;
+  const bodyPattern = /<tbody\\b[^>]*id=["']ranking-table-body["'][^>]*>([\\s\\S]*?)<\\/tbody>/i;
   const body = html.match(bodyPattern);
   if (!body) throw new Error(relativePath + " is missing ranking-table-body.");
   const peopleBySlug = new Map(people.map(profile => [profile.slug, profile]));
   let matchedRows = 0;
-  let rankedRows = 0;
-  const nextBody = body[1].replace(/<tr\b[^>]*class=["'][^"]*\branking-row\b[^"]*["'][^>]*>[\s\S]*?<\/tr>/gi, row => {
-    const profile = peopleBySlug.get(slugFromRow(row));
-    if (!profile) return row;
-    matchedRows += 1;
-    const rank = Number.isInteger(profile.rank_global_2027) &&
-      profile.rank_global_2027 >= 1 && profile.rank_global_2027 <= 100
-      ? profile.rank_global_2027 : "";
-    const date = profile.global_realtime_snapshot?.as_of_date ||
-      profile.global_net_worth_as_of_date || "";
-    const title = "Forbes Real-Time publisher source rank · valuation " + date;
-    const cell = rank !== ""
-      ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + rank +
-        '" title="' + escapeHtml(title) + '" aria-label="World Source Rank: #' + rank + '">#' + rank + '</td>'
-      : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="No current Forbes Real-Time source rank" aria-label="World Source Rank: not available">—</td>';
-    if (rank !== "") rankedRows += 1;
-    return row.replace(/<td\b[^>]*data-rank-key=["']world["'][^>]*>[\s\S]*?<\/td>/i, cell);
+  let rankedIndiaRows = 0;
+  let rankedWorldRows = 0;
+  let rows = [...body[1].matchAll(/<tr\\b[^>]*class=["'][^"']*\\branking-row\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/tr>/gi)]
+    .map(match => {
+      let row = match[0];
+      const profile = peopleBySlug.get(slugFromRow(row));
+      if (!profile) return row;
+      matchedRows += 1;
+
+      const worldRank = Number.isInteger(profile.rank_global_2027) &&
+        profile.rank_global_2027 >= 1 && profile.rank_global_2027 <= 100
+        ? profile.rank_global_2027 : "";
+      const worldDate = profile.global_realtime_snapshot?.as_of_date ||
+        profile.global_net_worth_as_of_date || "";
+      const worldTitle = "Forbes Real-Time publisher source rank · valuation " + worldDate;
+      const worldCell = worldRank !== ""
+        ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + worldRank +
+          '" title="' + escapeHtml(worldTitle) + '" aria-label="World Source Rank: #' + worldRank + '">#' + worldRank + '</td>'
+        : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="No current Forbes Real-Time source rank" aria-label="World Source Rank: not available">—</td>';
+      row = row.replace(/<td\\b[^>]*data-rank-key=["']world["'][^>]*>[\\s\\S]*?<\\/td>/i, worldCell);
+      if (worldRank !== "") rankedWorldRows += 1;
+
+      const indiaRank = Number.isInteger(profile.rank_india_2026) &&
+        profile.rank_india_2026 >= 1 && profile.rank_india_2026 <= 100
+        ? profile.rank_india_2026 : "";
+      const indiaTitle = "Forbes India Rich List 2026 source rank · valuation 11 September 2026";
+      const indiaCell = indiaRank !== ""
+        ? '<td class="rank-cell rank-number" data-rank-key="india" data-rank-value="' + indiaRank +
+          '" title="' + escapeHtml(indiaTitle) + '" aria-label="India Source Rank: #' + indiaRank + '">#' + indiaRank + '</td>'
+        : '<td class="rank-cell" data-rank-key="india" data-rank-value="" title="No Forbes India 2026 source rank" aria-label="India Source Rank: not available">—</td>';
+      row = row.replace(/<td\\b[^>]*data-rank-key=["']india["'][^>]*>[\\s\\S]*?<\\/td>/i, indiaCell);
+      if (indiaRank !== "") rankedIndiaRows += 1;
+      return row;
+    });
+  rows.sort((left, right) => {
+    const leftProfile = peopleBySlug.get(slugFromRow(left));
+    const rightProfile = peopleBySlug.get(slugFromRow(right));
+    const leftRank = Number.isInteger(leftProfile?.rank_india_2026) ? leftProfile.rank_india_2026 : Number.POSITIVE_INFINITY;
+    const rightRank = Number.isInteger(rightProfile?.rank_india_2026) ? rightProfile.rank_india_2026 : Number.POSITIVE_INFINITY;
+    return leftRank - rightRank || slugFromRow(left).localeCompare(slugFromRow(right));
   });
-  html = html.replace(bodyPattern, '<tbody id="ranking-table-body">' + nextBody + '</tbody>');
+  if (matchedRows !== 100 || rankedIndiaRows !== 100) {
+    throw new Error(relativePath + " must contain exactly 100 matched Forbes India source-ranked rows; matched " +
+      matchedRows + ", ranked " + rankedIndiaRows + ".");
+  }
+  const orderedSlugs = rows.map(slugFromRow);
+  const nextBody = '<tbody id="ranking-table-body">\\n' + rows.join("\\n") + '\\n</tbody>';
+  html = html.replace(bodyPattern, nextBody);
+  html = updateItemList(html, orderedSlugs, peopleBySlug, false);
   fs.writeFileSync(file, html);
-  return { file: relativePath, matchedRows, rankedRows };
+  return { file: relativePath, matchedRows, rankedIndiaRows, rankedWorldRows };
 }
 
 function syncOneWorldPage(relativePath, people, hindi) {
