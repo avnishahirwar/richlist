@@ -36,6 +36,8 @@ assert.match(rankingDirectory, /richlist:ranking-rows-updated/,
   "Directory filters must refresh after the World Top 100 replaces its initial rows.");
 assert.match(rankingDirectory, /!row\.dataset\.sourceRank/,
   "Profile refreshes must preserve rows supplied by the latest World source snapshot.");
+assert.match(rankingDirectory, /pageScope === "world" && rows\.some\(row => row\.dataset\.sourceRank\)/,
+  "Older profile refreshes must not replace filters on the newer World source rows.");
 
 assert.match(worldPage, /world-source-rankings\.js/);
 assert.match(worldPage, /World Source Rank/);
