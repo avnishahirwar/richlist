@@ -42,7 +42,9 @@ assert.match(rankingDirectory, /pageScope === "world" && rows\.some\(row => row\
   "Older profile refreshes must not replace filters on the newer World source rows.");
 
 assert.match(worldPage, /world-source-rankings\.js/);
-assert.match(worldPage, /World Source Rank/);
+assert.match(worldPage, /World Personal Rank/);
+assert.match(client, /World Source Rank/,
+  "The live World page must relabel the header after its source snapshot loads.");
 assert.doesNotMatch(worldPage, /<th scope="col"><th scope="col">India Personal Rank/,
   "World ranking table headers must remain structurally valid.");
 assert.match(worldPage, /id="world-source-status"/);
@@ -50,7 +52,9 @@ assert.equal((worldPage.match(/class="ranking-row"/g) || []).length, 54,
   "The original 54 source-reviewed rows remain as a fallback when the free API is unavailable.");
 
 assert.match(indiaPage, /world-source-rankings\.js/);
-assert.match(indiaPage, /data-rank-key="world">World Source Rank/);
+assert.match(indiaPage, /data-rank-key="world">World Personal Rank/);
+assert.match(client, /heading\.textContent = "World Source Rank"/,
+  "India's World column must become a source-rank label after the free snapshot loads.");
 assert.match(indiaPage, /data-world-source-note/);
 assert.equal(indiaSnapshot.entries.length, 100);
 assert.equal(indiaSnapshot.valuation_as_of_date, "2026-09-11");
