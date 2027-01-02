@@ -301,7 +301,7 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
+  ["global-top-100.html", 100, "Age"],
   ["india-top-100.html", 100, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"]
