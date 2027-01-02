@@ -55,9 +55,11 @@
       : "Not publicly disclosed";
   };
   const displayAge = (item, profile) => {
-    const sourceAge = Number(item.age);
+    const hasSourceAge = item.age !== null && item.age !== undefined && item.age !== "";
+    const sourceAge = hasSourceAge ? Number(item.age) : NaN;
     if (Number.isInteger(sourceAge) && sourceAge >= 0 && sourceAge < 125) return sourceAge;
-    const reported = Number(profile?.reported_age);
+    const hasReportedAge = profile?.reported_age !== null && profile?.reported_age !== undefined && profile?.reported_age !== "";
+    const reported = hasReportedAge ? Number(profile.reported_age) : NaN;
     if (Number.isInteger(reported) && reported >= 0 && reported < 125) return reported;
     const calculated = window.RICHLIST_AGE?.getAge?.(profile);
     return Number.isInteger(calculated) ? calculated : null;
@@ -116,6 +118,7 @@
 
     const cells = [...row.cells];
     const stack = cells[0]?.querySelectorAll(".rank-entry[data-rank-key]") || [];
+    if (cells[0]) cells[0].setAttribute("aria-label", "World source rank and separate India, Madhya Pradesh and Bhopal personal ranks");
     const ranks = {
       world: item.rank,
       india: profile?.rank_india_personal_2026,
