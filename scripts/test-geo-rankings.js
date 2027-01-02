@@ -329,10 +329,12 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
 }
 
 const globalHtml = fs.readFileSync(new URL("../global-top-100.html", import.meta.url), "utf8");
-for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,"53 years"]]) {
+for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"]]) {
   assert.ok(globalHtml.includes('data-age="' + age + '"'), "Global list must include source-derived age " + age + ".");
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
 }
+assert.ok(globalHtml.includes('data-age=""') && globalHtml.includes("Not publicly disclosed"),
+  "Global list must show an explicit undisclosed state instead of inventing ages.");
 
 
 const directoryRouteChecks = [
