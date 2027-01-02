@@ -336,7 +336,9 @@
           change !== 0 && percent !== 0 && Math.sign(change) === Math.sign(percent);
         return eligible && (!latest || snapshot.as_of_date > latest) ? snapshot.as_of_date : latest;
       }, null);
-      populateWorldFilters(records, latestMovementDate);
+      if (!(pageScope === "world" && rows.some(row => row.dataset.sourceRank))) {
+        populateWorldFilters(records, latestMovementDate);
+      }
       let forbesBySlug=new Map();
       if(forbesResponse && forbesResponse.ok) {
         const snapshot=await forbesResponse.json();
