@@ -144,6 +144,7 @@
       link.href = profile
         ? root + encodeURIComponent(profile.slug)
         : "https://www.forbes.com/profile/" + encodeURIComponent(item.uri) + "/";
+      link.title = profile ? "Open RICHLIST profile" : "Open Forbes source profile";
       if (!profile) {
         link.target = "_blank";
         link.rel = "noopener noreferrer nofollow";
@@ -210,6 +211,7 @@
       const cell = row.querySelector('.rank-cell[data-rank-key="world"]');
       if (!cell) continue;
       setCell(cell, "world", source?.rank, snapshot.as_of_date);
+      cell.classList.remove("rank-number");
       if (profile) {
         row.dataset.sourceDate = snapshot.as_of_date;
         row.dataset.sourceRank = source ? String(source.rank) : "";
