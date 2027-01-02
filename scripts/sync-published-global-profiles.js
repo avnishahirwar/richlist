@@ -32,13 +32,13 @@ function syncPersonalRankCell(row, profile, hindi) {
   const sourceRank = Number.isInteger(profile.rank_global_2027) ? profile.rank_global_2027 : "";
   const snapshot = profile.global_realtime_snapshot || {};
   const date = snapshot.as_of_date || profile.global_net_worth_as_of_date || "";
-  row = row.replace(/^<tr\\b([^>]*)>/i, (full, attributes) => {
-    attributes = attributes.replace(/\\sdata-source-rank=["'][^"']*["']/i, "")
-      .replace(/\\sdata-source-date=["'][^"']*["']/i, "");
+  row = row.replace(/^<tr\b([^>]*)>/i, (full, attributes) => {
+    attributes = attributes.replace(/\sdata-source-rank=["'][^"']*["']/i, "")
+      .replace(/\sdata-source-date=["'][^"']*["']/i, "");
     return '<tr' + attributes + ' data-source-rank="' + sourceRank +
       '" data-source-date="' + escapeHtml(date) + '">';
   });
-  const cellPattern = /<td\\b[^>]*data-rank-key=["']world["'][^>]*>[\\s\\S]*?<\\/td>/i;
+  const cellPattern = /<td\b[^>]*data-rank-key=["']world["'][^>]*>[\s\S]*?<\/td>/i;
   const rankTitle = "Forbes Real-Time publisher source rank · valuation " + date;
   const label = hindi ? "विश्व स्रोत रैंक" : "World Source Rank";
   const cell = sourceRank !== ""
@@ -125,7 +125,7 @@ function buildRow(profile, hindi) {
         "South Korea": "दक्षिण कोरिया", "Czech Republic": "चेक गणराज्य",
         Switzerland: "स्विट्ज़रलैंड", Netherlands: "नीदरलैंड", Indonesia: "इंडोनेशिया",
         Vietnam: "वियतनाम", Greece: "ग्रीस", Russia: "रूस", Israel: "इज़राइल",
-        Chile: "चिली", Canada: "कनाडा", "United Kingdom": "यूनाइटED KINGDOM",
+        Chile: "चिली", Canada: "कनाडा", "United Kingdom": "यूनाइटेड किंगडम",
         Estonia: "एस्टोनिया"
       }[profile.country] || profile.country)
     : profile.country;
@@ -142,7 +142,7 @@ function buildRow(profile, hindi) {
   const amount = Number(snapshot.net_worth_usd_billion);
   const formatted = Number.isFinite(amount)
     ? amount.toLocaleString("en-US", { maximumFractionDigits: 1 })
-    : String(profile.global_estimated_net_worth || profile.estimated_net_worth || "").replace(/\\s*billion\\s*/i, "");
+    : String(profile.global_estimated_net_worth || profile.estimated_net_worth || "").replace(/\s*billion\s*/i, "");
   const valuationDate = snapshot.as_of_date || profile.global_net_worth_as_of_date || "2027-01-01";
   const valuationLabel = hindi
     ? "मूल्यांकन: " + valuationDate + " · Forbes Real-Time"
@@ -292,10 +292,10 @@ function updateItemList(html, slugs, peopleBySlug, hindi) {
 function syncOneWorldPage(relativePath, people, hindi) {
   const file = path.join(ROOT, relativePath);
   let html = fs.readFileSync(file, "utf8");
-  const bodyPattern = /<tbody\\b[^>]*id=["']ranking-table-body["'][^>]*>([\\s\\S]*?)<\\/tbody>/i;
+  const bodyPattern = /<tbody\b[^>]*id=["']ranking-table-body["'][^>]*>([\s\S]*?)<\/tbody>/i;
   const body = html.match(bodyPattern);
   if (!body) throw new Error(relativePath + " is missing ranking-table-body.");
-  const existingRows = [...body[1].matchAll(/<tr\\b[^>]*class=["'][^"']*\\branking-row\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/tr>/gi)]
+  const existingRows = [...body[1].matchAll(/<tr\b[^>]*class=["'][^"']*\branking-row\b[^"']*["'][^>]*>[\s\S]*?<\/tr>/gi)]
     .map(match => match[0]);
   const oldSlugs = new Set(existingRows.map(slugFromRow).filter(Boolean));
   const peopleBySlug = new Map(people.map(profile => [profile.slug, profile]));
@@ -326,23 +326,23 @@ function syncOneWorldPage(relativePath, people, hindi) {
   if (deduped.length !== 100) {
     throw new Error(relativePath + " must contain exactly 100 current Forbes Real-Time rows; found " + deduped.length);
   }
-  const nextBody = '<tbody id="ranking-table-body">\\n' + deduped.join("\\n") + '\\n</tbody>';
+  const nextBody = '<tbody id="ranking-table-body">\n' + deduped.join("\n") + '\n</tbody>';
   html = html.replace(bodyPattern, nextBody);
 
   const note = hindi
     ? '<p class="ranking-note" data-annual-snapshot-note="true">यह World सूची Forbes Real-Time का 1 जनवरी 2027 स्रोत-स्नैपशॉट है। सार्वजनिक बाजारों के अनुसार अनुमान बदलते हैं; Forbes बाजार खुलने पर डेटा नियमित रूप से अपडेट करता है। परिवार/समूह की संपत्ति को व्यक्तिगत संपत्ति नहीं माना गया है। नीचे 1 मार्च 2026 की Forbes वार्षिक सूची अलग ऐतिहासिक स्रोत-स्नैपशॉट के रूप में रखी गई है।</p>'
     : '<p class="ranking-note" data-annual-snapshot-note="true">This World Top 100 uses a Forbes Real-Time source snapshot dated 1 January 2027. Estimates can change with public markets; Forbes updates public-market values regularly while markets are open. Family/group fortunes are not represented as individual personal wealth. The 1 March 2026 Forbes annual list remains a separate historical source snapshot below.</p>';
-  const notePattern = /<p\\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\\s\\S]*?<\\/p>/i;
+  const notePattern = /<p\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\s\S]*?<\/p>/i;
   if (notePattern.test(html)) html = html.replace(notePattern, note);
   else html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
 
   const statValues = [String(deduped.length), "100", deduped.length + "/100"];
   let statIndex = 0;
-  html = html.replace(/(<div class="ranking-stat"><strong>)([\\s\\S]*?)(<\\/strong>)/g,
+  html = html.replace(/(<div class="ranking-stat"><strong>)([\s\S]*?)(<\/strong>)/g,
     (full, open, oldValue, close) => statIndex < 3
       ? open + statValues[statIndex++] + close
       : full);
-  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\\s\\S]*?(<\\/span>)/,
+  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\s\S]*?(<\/span>)/,
     "$1" + deduped.length + (hindi ? " प्रोफ़ाइलें" : " profiles") + "$2");
   const orderedSlugs = deduped.map(slugFromRow);
   html = updateItemList(html, orderedSlugs, peopleBySlug, hindi);
