@@ -45,7 +45,7 @@ function getValue(profile, region) {
 }
 
 function getRegionalRank(profile, region) {
-  if (region === "world") return Number(profile.rank_global_personal_2026) || null;
+  if (region === "world") return Number(profile.rank_global_personal_2027) || null;
   if (region === "india") return Number(profile.rank_india_personal_2026) || null;
   return region === "madhya-pradesh"
     ? Number(profile.rank_madhya_pradesh_personal_2026) || null

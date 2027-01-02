@@ -201,7 +201,7 @@ for (const profile of published) {
 }
 
 const directories = [
-  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_2026 },
+  { file: "global-top-100.html", label: "World", rank: profile => profile.rank_global_2027 },
   { file: "india-top-100.html", label: "India", rank: profile => profile.rank_scope === "India" ? profile.rank_india_2026 : null },
   { file: "madhya-pradesh-top-100.html", label: "Madhya Pradesh", rank: profile => profile.regional_rankings?.madhya_pradesh_2026 },
   { file: "bhopal-top-100.html", label: "Bhopal", rank: profile => profile.regional_rankings?.bhopal_2026 }
@@ -316,8 +316,8 @@ console.log(JSON.stringify({ publishedProfiles: published.length, language: "Eng
 
 
 const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
-assert.ok(personalProfileScript.includes("profile.rank_global_personal_2026"), "Profile pages must use the personal World rank.");
-assert.ok(personalProfileScript.includes("profile.rank_india_personal_2026"), "Profile pages must use the personal India rank.");
+assert.ok(personalProfileScript.includes("profile.rank_global_personal_2027"), "Profile pages must use the current 2027 personal World rank.");
+assert.ok(personalProfileScript.includes("profile.rank_india_2026"), "Profile pages must show the Forbes India 2026 publisher source rank.");
 assert.ok(personalProfileScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Profile pages must use the personal MP rank.");
 assert.ok(personalProfileScript.includes("profile.rank_bhopal_personal_2026"), "Profile pages must use the personal Bhopal rank.");
 assert.ok(personalProfileScript.includes("profile.source_rankings?.world") &&
@@ -360,16 +360,17 @@ assert.ok(profileLoader.includes("profile.third_party_wealth_estimates"),
 assert.ok(profileLoader.includes("profile-independent-estimates"),
   "Independent estimates must have a distinct comparison section.");
 const currentForbesSnapshots = data.filter(person =>
-  person.global_realtime_snapshot?.as_of_date === "2026-12-30" &&
-  person.global_realtime_snapshot?.as_of_time === "00:50 EST");
-assert.equal(currentForbesSnapshots.length, 20,
-  "The 20 displayed Forbes Real-Time profiles must use the dated 30 December snapshot.");
+  person.global_realtime_snapshot?.as_of_date === "2027-01-01" &&
+  person.global_realtime_snapshot?.as_of_time === "23:52 (publisher timezone not specified)" &&
+  person.global_realtime_snapshot?.source_url === "https://forbes.it/real-time-billionaires/");
+assert.equal(currentForbesSnapshots.length, 100,
+  "The current World Top 100 must use the dated 1 January Forbes Real-Time snapshot.");
 assert.ok(currentForbesSnapshots.every(person =>
-  person.global_realtime_snapshot.as_of_time_ist === "11:20 IST" &&
-  person.sources?.some(source => source.publisher === "Forbes" &&
-    source.published_date === "2026-12-30" &&
-    source.url === "https://tollbit.forbes.com/real-time-billionaires")),
-  "Each current Forbes snapshot must include its matching source URL and IST time.");
+  person.global_realtime_snapshot.currency === "USD" &&
+  person.sources?.some(source => source.publisher === "Forbes Italia (data from Forbes)" &&
+    source.published_date === "2027-01-01" &&
+    source.url === "https://forbes.it/real-time-billionaires/")),
+  "Each current World snapshot must include its matching Forbes source URL, USD currency and valuation date.");
 const hurunEstimates = {
   "elon-musk": 792,
   "jeff-bezos": 300,

@@ -134,8 +134,8 @@
   }
   function getPersonRank(profile, scope) {
     const values = {
-      world: profile.rank_global_personal_2026,
-      india: profile.rank_india_personal_2026,
+      world: profile.rank_global_2027,
+      india: profile.rank_india_2026,
       "madhya-pradesh": profile.rank_madhya_pradesh_personal_2026,
       bhopal: profile.rank_bhopal_personal_2026
     };
@@ -156,9 +156,13 @@
     cell.dataset.rankValue = rank === null ? "" : String(rank);
     cell.textContent = rank === null ? "—" : "#" + rank;
     cell.classList.toggle("rank-number", rank !== null && scope === pageScope);
-    cell.title = rank === null ? "No verified personal rank" : "Reviewed individual personal wealth rank · 2026";
-    cell.setAttribute("aria-label", (scope === "world" ? "World" : scope === "india" ? "India" : scope === "madhya-pradesh" ? "Madhya Pradesh" : "Bhopal") +
-      " Personal Rank: " + (rank === null ? "not available" : "#" + rank));
+    const label = scope === "world" ? "World source rank" : scope === "india" ? "India source rank" :
+      scope === "madhya-pradesh" ? "Madhya Pradesh personal rank" : "Bhopal personal rank";
+    const rankTitle = scope === "world" ? "Forbes Real-Time source rank · valuation 1 January 2027" :
+      scope === "india" ? "Forbes India Rich List 2026 source rank · valuation 11 September 2026" :
+      "Reviewed individual personal wealth rank · 2026";
+    cell.title = rank === null ? "No verified published rank" : rankTitle;
+    cell.setAttribute("aria-label", label + ": " + (rank === null ? "not available" : "#" + rank));
   }
   function updateRankStack(cell, profile) {
     if (!cell) return;
@@ -171,14 +175,26 @@
         value.textContent = rank === null ? "—" : "#" + rank;
         value.classList.toggle("rank-number", rank !== null && scope === pageScope);
       }
-      entry.title = rank === null ? "No verified personal rank" : "Reviewed individual personal wealth rank · 2026";
-      entry.setAttribute("aria-label", (scope === "world" ? "World" : scope === "india" ? "India" : scope === "madhya-pradesh" ? "Madhya Pradesh" : "Bhopal") +
-        " Personal Rank: " + (rank === null ? "not available" : "#" + rank));
+      const label = scope === "world" ? "World source rank" : scope === "india" ? "India source rank" :
+        scope === "madhya-pradesh" ? "Madhya Pradesh personal rank" : "Bhopal personal rank";
+      const rankTitle = scope === "world" ? "Forbes Real-Time source rank · valuation 1 January 2027" :
+        scope === "india" ? "Forbes India Rich List 2026 source rank · valuation 11 September 2026" :
+        "Reviewed individual personal wealth rank · 2026";
+      entry.title = rank === null ? "No verified published rank" : rankTitle;
+      entry.setAttribute("aria-label", label + ": " + (rank === null ? "not available" : "#" + rank));
     });
     const selected = cell.querySelector('.rank-entry[data-rank-key="' + pageScope + '"] .rank-value');
     if (selected) selected.classList.add("rank-number");
   }
-  function formatPublicWorth(profile) {
+  function formatPublicWorth(profile, scope = pageScope) {
+    if (scope === "world") {
+      const snapshot = profile.global_realtime_snapshot || {};
+      const amount = Number(snapshot.net_worth_usd_billion);
+      if (Number.isFinite(amount) && amount > 0) {
+        return "USD " + amount.toLocaleString("en-US", { maximumFractionDigits: 1 }) + " billion";
+      }
+      if (profile.global_estimated_net_worth) return "USD " + profile.global_estimated_net_worth;
+    }
     const value = String(profile.estimated_net_worth || "").trim();
     if (!value) return undisclosed;
     const currency = String(profile.currency || "").trim();
@@ -204,7 +220,8 @@
       personCell.prepend(link);
     }
     link.classList.remove("person-link-with-portrait");
-    link.replaceChildren(document.createTextNode(hindi ? (profile.name_hi || profile.name || "") : (profile.name || "")));
+    const displayName = pageScope === "world" ? (profile.global_rank_display_name_2027 || profile.name) : profile.name;
+    link.replaceChildren(document.createTextNode(hindi ? (profile.name_hi || displayName || "") : (displayName || "")));
     link.href = profile.__richlist_live_override
       ? root + "profile.html?" + (hindi ? "lang=hi&" : "") + "slug=" + encodeURIComponent(profile.slug)
       : root + encodeURIComponent(profile.slug);
@@ -222,7 +239,7 @@
     row.dataset.countryKey = profile.country || "";
     row.dataset.industryKey = profile.industry || "";
     row.dataset.currency = profile.currency || "";
-    if (cells[personIndex+1]) cells[personIndex+1].textContent = formatPublicWorth(profile);
+    if (cells[personIndex+1]) cells[personIndex+1].textContent = formatPublicWorth(profile, pageScope);
     const genderCell = cells[personIndex+2];
     if (genderCell) genderCell.textContent = profile.gender ? (hindi ? (genderLabels[profile.gender] || profile.gender) : profile.gender) : undisclosed;
     const locationCell = cells[personIndex+4];
@@ -250,10 +267,34 @@
     const deleted = new Set(deletedKeys || []);
     const local = new Map((localRecords || []).filter(item => item && item.slug && !deleted.has(item.slug)).map(item => [item.slug,item]));
     const merged = new Map(local);
+    const rankingFields = [
+      "rank_global_2026", "rank_global_2027", "rank_global_personal_2026",
+      "rank_global_personal_2027", "rank_india_2026", "rank_india_personal_2026",
+      "rank_madhya_pradesh_personal_2026", "rank_bhopal_personal_2026",
+      "global_rank_display_name_2027", "global_personal_rank_basis",
+      "global_personal_rank_as_of", "personal_rank_basis", "personal_rank_as_of",
+      "rank_global_as_of_date", "global_estimated_net_worth",
+      "global_net_worth_currency", "global_net_worth_as_of_date",
+      "global_net_worth_source_url", "global_wealth_scope_note",
+      "global_realtime_snapshot", "source_rankings"
+    ];
     for (const record of apiRecords || []) {
       if (!record || !record.slug || deleted.has(record.slug)) continue;
       const localRecord = local.get(record.slug) || {};
       const combined = { ...localRecord, ...record };
+      if (record.__richlist_live_override !== true) {
+        for (const key of rankingFields) {
+          if (Object.prototype.hasOwnProperty.call(localRecord, key)) {
+            combined[key] = localRecord[key];
+          }
+        }
+        if (localRecord.regional_rankings && typeof localRecord.regional_rankings === "object") {
+          combined.regional_rankings = {
+            ...(record.regional_rankings || {}),
+            ...localRecord.regional_rankings
+          };
+        }
+      }
       if (record.__richlist_live_override === true) {
         merged.set(record.slug,record);
       } else {

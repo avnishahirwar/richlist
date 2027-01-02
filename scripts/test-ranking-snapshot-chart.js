@@ -16,19 +16,22 @@ const mp = getComparableSnapshotRows(profiles, "madhya-pradesh", 100);
 const bhopal = getComparableSnapshotRows(profiles, "bhopal", 100);
 
 assert.ok(world.length >= 8, "World chart should show source-backed USD snapshots.");
-const liveTopTwenty = profiles.filter(profile => profile.global_realtime_snapshot);
-assert.equal(liveTopTwenty.length, 20, "Forbes snapshot should be present for the top twenty profiles.");
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.net_worth_usd_billion, 962.0);
-assert.equal(liveTopTwenty.find(profile => profile.slug === "elon-musk").global_realtime_snapshot.as_of_time, "00:50 EST");
+const currentForbesTop100 = profiles.filter(profile => profile.global_realtime_snapshot);
+assert.equal(currentForbesTop100.length, 100, "The imported Forbes Real-Time snapshot should cover the World Top 100.");
+const elonSnapshot = currentForbesTop100.find(profile => profile.slug === "elon-musk").global_realtime_snapshot;
+assert.equal(elonSnapshot.net_worth_usd_billion, 953.2);
+assert.equal(elonSnapshot.as_of_date, "2027-01-01");
+assert.equal(elonSnapshot.as_of_time, "23:52 (publisher timezone not specified)");
+assert.equal(elonSnapshot.source_url, "https://forbes.it/real-time-billionaires/");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].slug, "elon-musk",
   "The world chart must order by the latest available source snapshot.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 962B");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].label, "USD 953.2B");
 assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].rank, 1,
-  "World chart rank must use the personal-wealth rank.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, 475.8,
-  "World snapshots must display estimated individual daily net-worth movement.");
-assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, -0.05,
-  "The daily change percentage must match the individual's Forbes wealth snapshot.");
+  "World chart rank must use the current 2027 individual wealth rank.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangeUsdMillion, null,
+  "Daily movement must remain undisclosed when the current source snapshot does not publish it.");
+assert.equal(getComparableSnapshotRows(profiles, "world", 10)[0].dailyChangePercent, null,
+  "Daily movement percentage must remain undisclosed when the current source snapshot does not publish it.");
 assert.ok(india.length >= 8, "India chart should show source-backed USD personal estimates.");
 assert.equal(india[0].slug, "mukesh-ambani", "India chart must rank individuals by person-level net worth.");
 assert.equal(india[0].rank, 1, "India chart must use the India personal-wealth rank, not the publisher's source-list rank.");
@@ -58,7 +61,7 @@ for (const row of [...world, ...india, ...mp, ...bhopal]) {
   assert.ok(row.slug);
   assert.ok(row.label);
 }
-assert.equal(liveTopTwenty.filter(profile => profile.global_realtime_snapshot.source_url === "https://tollbit.forbes.com/real-time-billionaires").length, 20);
+assert.equal(currentForbesTop100.filter(profile => profile.global_realtime_snapshot.source_url === "https://forbes.it/real-time-billionaires/").length, 100);
 assert.equal(profiles.filter(profile => Array.isArray(profile.net_worth_history) && profile.net_worth_history.length >= 2).length, 0,
   "A historical line series must not be implied when comparable historic snapshots are absent.");
 console.log("RICHLIST charts: source-backed individual personal wealth only; family groups, company valuations and synthetic history excluded.");

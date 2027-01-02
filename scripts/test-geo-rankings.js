@@ -62,6 +62,26 @@ const bhopal = published.filter(profile =>
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
 assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
+const currentWorldTop100 = published.filter(profile =>
+  Number.isInteger(profile.rank_global_2027) && profile.rank_global_2027 >= 1 && profile.rank_global_2027 <= 100
+);
+assert.equal(currentWorldTop100.length, 100, "The current Forbes Real-Time World snapshot must expose 100 ranked entries.");
+assert.ok(currentWorldTop100.every(profile =>
+  profile.global_realtime_snapshot?.as_of_date === "2027-01-01" &&
+  profile.global_realtime_snapshot?.currency === "USD" &&
+  profile.global_realtime_snapshot?.source_url === "https://forbes.it/real-time-billionaires/"
+), "Every current World entry must have a dated USD estimate and the same visible Forbes Real-Time source.");
+assert.ok(currentWorldTop100.every(profile => Number(profile.global_realtime_snapshot.net_worth_usd_billion) > 0),
+  "Every current World entry must have a positive source-reported wealth estimate.");
+assert.ok(currentWorldTop100.filter(profile => profile.profile_type === "family_wealth_group")
+  .every(profile => profile.rank_global_personal_2027 === null && profile.compare_eligible === false),
+  "Family/group fortunes must keep publisher rank while staying excluded from personal-wealth ranking.");
+assert.ok(rankingScript.includes("world: profile.rank_global_2027"),
+  "The World directory must use the current 2027 publisher source rank.");
+assert.ok(rankingScript.includes("india: profile.rank_india_2026"),
+  "The India directory must use the Forbes India 2026 publisher source rank.");
+
+
 const annualForbesProfiles = published.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026));
 assert.equal(annualForbesProfiles.length, 47,
   "The 47 additional global candidate profiles must be separately identified as Forbes annual-source records.");
@@ -216,7 +236,8 @@ for (const [slug, expectedRank] of Object.entries(globalProfileRanks)) {
   assert.equal(profile.rank_global_2026, expectedRank);
   const globalSnapshotDate = slug === "gautam-adani" ? "2026-12-31" : "2026-12-27";
   assert.equal(profile.rank_global_as_of_date, globalSnapshotDate);
-  assert.equal(profile.global_net_worth_as_of_date, globalSnapshotDate);
+  assert.equal(profile.global_net_worth_as_of_date, "2027-01-01",
+    "The current Forbes Real-Time estimate must carry the new 1 January 2027 valuation date.");
   assert.ok(profile.global_estimated_net_worth, slug + " needs a dated real-time estimate.");
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url),
     slug + " needs a Forbes source for the real-time global rank and estimate.");
@@ -243,7 +264,8 @@ for (const [slug, [rank, wealth, age]] of Object.entries(additionalVerifiedGloba
   assert.ok(profile, slug + " profile must be published.");
   assert.equal(profile.rank_global_2026, rank);
   assert.equal(profile.rank_global_as_of_date, "2026-12-27");
-  assert.equal(profile.global_net_worth_as_of_date, "2026-12-27");
+  assert.equal(profile.global_net_worth_as_of_date, "2027-01-01",
+    "The Forbes Real-Time estimate must carry the new 1 January 2027 valuation date.");
   assert.equal(profile.wealth_estimate_value, wealth);
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url));
   assert.equal(profile.gender, "Male");
@@ -279,7 +301,7 @@ const currentProfileScript = fs.readFileSync(new URL("../assets/profile.js", imp
 assert.ok(currentProfileScript.includes("supplementalProfiles"), "Profile pages must supplement stale API releases with newly reviewed static profiles.");
 
 const regionalPages = [
-  ["global-top-100.html", 54, "Age"],
+  ["global-top-100.html", 100, "Age"],
   ["india-top-100.html", 100, "Age"],
   ["madhya-pradesh-top-100.html", 12, "Age"],
   ["bhopal-top-100.html", 6, "Age"]
@@ -307,10 +329,12 @@ for (const [path, expectedRows, ageHeading] of regionalPages) {
 }
 
 const globalHtml = fs.readFileSync(new URL("../global-top-100.html", import.meta.url), "utf8");
-for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"],[53,"53 years"]]) {
+for (const [age, label] of [[55,"55 years"],[62,"62 years"],[42,"42 years"]]) {
   assert.ok(globalHtml.includes('data-age="' + age + '"'), "Global list must include source-derived age " + age + ".");
   assert.ok(globalHtml.includes(label), "Global list must render source-derived age label " + label + ".");
 }
+assert.ok(globalHtml.includes('data-age=""') && globalHtml.includes("Not publicly disclosed"),
+  "Global list must show an explicit undisclosed state instead of inventing ages.");
 
 
 const directoryRouteChecks = [
@@ -417,8 +441,8 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Regional directories preserve every person-level rank. Bhopal uses one compact
 // Rank cell with four stacked values and a scope filter; other directories keep columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "global-top-100.html", scope: "world", count: 100, labels: ["World Source Rank", "India Source Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Source Rank", "India Source Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true }
 ];
@@ -428,8 +452,16 @@ const rankFieldForTest = {
   "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
   bhopal: profile => profile.rank_bhopal_personal_2026
 };
+const sourceRankFieldForTest = {
+  world: profile => profile.rank_global_2027,
+  india: profile => profile.rank_india_2026,
+  "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
+  bhopal: profile => profile.rank_bhopal_personal_2026
+};
 const rankKeysForTest = ["world", "india", "madhya-pradesh", "bhopal"];
 for (const item of fourRankDirectoryCases) {
+  const rankField = item.scope === "world" || item.scope === "india"
+    ? sourceRankFieldForTest : rankFieldForTest;
   const html = fs.readFileSync(new URL("../" + item.path, import.meta.url), "utf8");
   const headers = html.match(/<thead[\s\S]*?<\/thead>/)?.[0] || "";
   for (const label of item.labels) assert.ok(headers.includes(label), item.path + " must show " + label + ".");
@@ -454,7 +486,7 @@ for (const item of fourRankDirectoryCases) {
       for (const key of rankKeysForTest) {
         const entry = byKey.get(key);
         assert.ok(entry, item.path + " must show the " + key + " rank for " + slug + ".");
-        const numeric = Number(rankFieldForTest[key](person));
+        const numeric = Number(rankField[key](person));
         const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
         assert.equal(entry[2], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
         assert.equal(entry[3], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
@@ -466,11 +498,11 @@ for (const item of fourRankDirectoryCases) {
       for (const key of rankKeysForTest) {
         const cell = byKey.get(key);
         assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-        const numeric = Number(rankFieldForTest[key](person));
+        const numeric = Number(rankField[key](person));
         const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
         assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
         assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
-        if (key === item.scope && expected) assert.equal(cell[3], expected, item.path + " must retain the numeric current personal rank as its sort value.");
+        if (key === item.scope && expected) assert.equal(cell[3], expected, item.path + " must retain the numeric current source/personal rank as its sort value.");
       }
     }
   }
@@ -538,14 +570,15 @@ const gautamAdani = published.find(profile => profile.slug === "gautam-adani");
 assert.ok(gautamAdani, "Gautam Adani's reviewed profile record must exist.");
 assert.equal(gautamAdani.rank_india_2026, 1, "The Forbes India family-list rank remains separately recorded.");
 assert.equal(gautamAdani.rank_global_2026, 27, "The dated Forbes Real-Time World rank remains separately recorded.");
-assert.equal(gautamAdani.global_estimated_net_worth, "72.8 billion");
-assert.equal(gautamAdani.global_net_worth_as_of_date, "2026-12-31");
+assert.equal(gautamAdani.global_estimated_net_worth, "72.7 billion");
+assert.equal(gautamAdani.global_net_worth_as_of_date, "2027-01-01");
 assert.equal(gautamAdani.source_rankings.india.rank, 1);
 assert.equal(gautamAdani.source_rankings.india.valuation_date, "2026-09-11");
 assert.match(gautamAdani.source_rankings.india.wealth_scope, /family-shared/i);
 assert.equal(gautamAdani.source_rankings.world.rank, 27);
-assert.equal(gautamAdani.source_rankings.world.valuation_date, "2026-12-31");
-assert.equal(gautamAdani.source_rankings.world.estimate_usd_billion, 72.8);
+assert.equal(gautamAdani.source_rankings.world.valuation_date, "2027-01-01");
+assert.equal(gautamAdani.source_rankings.world.net_worth_usd_billion, 72.7);
+assert.equal(gautamAdani.source_rankings.world.source_url, "https://forbes.it/real-time-billionaires/");
 const adaniHomepageRank = scope => {
   const source = gautamAdani.source_rankings?.[scope];
   return source?.rank ?? null;

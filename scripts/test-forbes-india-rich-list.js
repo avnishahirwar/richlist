@@ -65,22 +65,12 @@ for (const relative of ["india-top-100.html"]) {
     const end = row.indexOf('"', valueStart);
     return row.slice(valueStart, end).replace(/\.html?$/i, "");
   });
-  const expectedPersonalOrder = snapshot.entries
-    .map(entry => entry.profile_slug)
-    .sort((left, right) => {
-      const leftProfile = bySlug.get(left);
-      const rightProfile = bySlug.get(right);
-      const leftRank = Number.isInteger(leftProfile?.rank_india_personal_2026)
-        ? leftProfile.rank_india_personal_2026 : null;
-      const rightRank = Number.isInteger(rightProfile?.rank_india_personal_2026)
-        ? rightProfile.rank_india_personal_2026 : null;
-      if (leftRank !== null && rightRank !== null) return leftRank - rightRank;
-      if (leftRank !== null) return -1;
-      if (rightRank !== null) return 1;
-      return leftProfile.rank_india_2026 - rightProfile.rank_india_2026;
-    });
-  assert.deepEqual(slugs, expectedPersonalOrder,
-    relative + " must sort individually attributable profiles by personal wealth rank, then retain the Forbes source order for unranked family/group entries.");
+  const expectedPublisherOrder = snapshot.entries
+    .slice()
+    .sort((left, right) => left.rank - right.rank)
+    .map(entry => entry.profile_slug);
+  assert.deepEqual(slugs, expectedPublisherOrder,
+    relative + " must display the Forbes India 2026 publisher source order from rank #1 through #100.");
   for (const row of rows) {
     const anchorStart = row.indexOf('<a class="person-link"');
     assert.ok(anchorStart >= 0, relative + " row must link to a first-party English profile.");
@@ -94,12 +84,15 @@ for (const relative of ["india-top-100.html"]) {
     const slug = lastSegment.endsWith(".html") ? lastSegment.slice(0, -5) : lastSegment;
     const profile = bySlug.get(slug);
     assert.ok(profile, relative + " row must retain its source-linked profile.");
-    const personalRank = Number.isInteger(profile.rank_india_personal_2026)
-      ? String(profile.rank_india_personal_2026) : "";
-    assert.ok(row.includes('data-rank-key="india" data-rank-value="' + personalRank + '"'),
-      relative + " must display the individual personal-wealth rank or an empty value for non-attributable estimates: " + slug);
+    const publisherRank = String(profile.rank_india_2026);
+    assert.ok(row.includes('data-rank-key="india" data-rank-value="' + publisherRank + '"'),
+      relative + " must display the Forbes India publisher source rank: " + slug);
     assert.equal(profile.rank_india_2026, snapshot.entries.find(entry => entry.profile_slug === slug)?.rank,
-      "Forbes source-list rank must remain available separately from personal rank: " + slug);
+      "Forbes publisher source rank must match the dated source snapshot: " + slug);
+    if (Number.isInteger(profile.rank_india_personal_2026)) {
+      assert.ok(profile.rank_india_personal_2026 > 0 && profile.rank_india_personal_2026 <= 100,
+        "Individually attributable wealth may retain a separate personal rank: " + slug);
+    }
   }
   assert.equal(new Set(slugs).size, 100);
   assert.ok(rows.every(row => row.includes("ranking-gender") && row.includes("ranking-location") && row.includes("ranking-industry")),
@@ -121,7 +114,7 @@ for (const relative of ["india-top-100.html"]) {
       .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
   });
   assert.deepEqual(itemList.itemListElement.map(item => item.name), expectedDisplayNames,
-    relative + " ItemList names must match visible English display labels in personal-rank order and retain unranked source entries.");
+    relative + " ItemList names must match visible English display labels in Forbes publisher source-rank order.");
 }
 for (const entry of snapshot.entries) {
   assert.ok(fs.existsSync(path.join(ROOT, entry.profile_slug + ".html")));

@@ -1,5 +1,8 @@
 const RANKING_FIELDS = [
   "rank_global_2026",
+  "rank_global_2027",
+  "rank_global_personal_2027",
+  "global_rank_display_name_2027",
   "rank_india_2026",
   "rank_global_personal_2026",
   "rank_india_personal_2026",
