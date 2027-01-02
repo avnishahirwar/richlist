@@ -10,7 +10,7 @@ const indiaPage = read("india-top-100.html");
 const indiaSnapshot = JSON.parse(read("data/forbes-india-rich-list-2026.json"));
 
 assert.match(api, /raw\.githubusercontent\.com\/komed3\/rtb-api\/main\/api/);
-assert.match(api, /list\/rtb\/\s*\+\s*date/);
+assert.match(api, /list\/rtb\/"\s*\+\s*date/);
 assert.match(api, /Number\(item\.rank\)\s*<=\s*100/);
 assert.match(api, /records\.length\s*!==\s*100/);
 assert.match(api, /indiaRecords|indiaRecords/);
