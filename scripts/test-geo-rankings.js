@@ -447,6 +447,12 @@ const fourRankDirectoryCases = [
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true }
 ];
 const rankFieldForTest = {
+  world: profile => profile.rank_global_personal_2026,
+  india: profile => profile.rank_india_personal_2026,
+  "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
+  bhopal: profile => profile.rank_bhopal_personal_2026
+};
+const sourceRankFieldForTest = {
   world: profile => profile.rank_global_2027,
   india: profile => profile.rank_india_2026,
   "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
@@ -454,6 +460,8 @@ const rankFieldForTest = {
 };
 const rankKeysForTest = ["world", "india", "madhya-pradesh", "bhopal"];
 for (const item of fourRankDirectoryCases) {
+  const rankField = item.scope === "world" || item.scope === "india"
+    ? sourceRankFieldForTest : rankFieldForTest;
   const html = fs.readFileSync(new URL("../" + item.path, import.meta.url), "utf8");
   const headers = html.match(/<thead[\s\S]*?<\/thead>/)?.[0] || "";
   for (const label of item.labels) assert.ok(headers.includes(label), item.path + " must show " + label + ".");
@@ -478,7 +486,7 @@ for (const item of fourRankDirectoryCases) {
       for (const key of rankKeysForTest) {
         const entry = byKey.get(key);
         assert.ok(entry, item.path + " must show the " + key + " rank for " + slug + ".");
-        const numeric = Number(rankFieldForTest[key](person));
+        const numeric = Number(rankField[key](person));
         const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
         assert.equal(entry[2], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
         assert.equal(entry[3], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
