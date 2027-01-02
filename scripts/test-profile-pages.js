@@ -316,8 +316,8 @@ console.log(JSON.stringify({ publishedProfiles: published.length, language: "Eng
 
 
 const personalProfileScript = fs.readFileSync(new URL("../assets/profile.js", import.meta.url), "utf8");
-assert.ok(personalProfileScript.includes("profile.rank_global_personal_2026"), "Profile pages must use the personal World rank.");
-assert.ok(personalProfileScript.includes("profile.rank_india_personal_2026"), "Profile pages must use the personal India rank.");
+assert.ok(personalProfileScript.includes("profile.rank_global_personal_2027"), "Profile pages must use the current 2027 personal World rank.");
+assert.ok(personalProfileScript.includes("profile.rank_india_2026"), "Profile pages must show the Forbes India 2026 publisher source rank.");
 assert.ok(personalProfileScript.includes("profile.rank_madhya_pradesh_personal_2026"), "Profile pages must use the personal MP rank.");
 assert.ok(personalProfileScript.includes("profile.rank_bhopal_personal_2026"), "Profile pages must use the personal Bhopal rank.");
 assert.ok(personalProfileScript.includes("profile.source_rankings?.world") &&
