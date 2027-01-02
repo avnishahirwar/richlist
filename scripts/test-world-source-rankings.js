@@ -14,6 +14,7 @@ assert.match(api, /list\/rtb\/"\s*\+\s*date/);
 assert.match(api, /Number\(item\.rank\)\s*<=\s*100/);
 assert.match(api, /records\.length\s*!==\s*100/);
 assert.match(api, /indiaTop100\.length\s*!==\s*100/);
+assert.match(api, /india_top_100_count: indiaTop100\.length/);
 assert.match(api, /india_records: indiaTop100/,
   "The free endpoint must return a separate Indian Top 100 ordered by India source rank.");
 assert.match(client, /renderIndiaSourceRows/,
@@ -66,6 +67,10 @@ assert.match(client, /heading\.textContent = "World Source Rank"/,
 assert.match(indiaPage, /data-world-source-note/);
 assert.equal(indiaSnapshot.entries.length, 100);
 assert.equal(indiaSnapshot.valuation_as_of_date, "2026-09-11");
+assert.match(indiaPage, /Source-listed entries/);
+assert.match(indiaPage, /Historical source reference:/);
+assert.match(client, /India Source Rank/,
+  "The current India list must display its India source rank separately from World source rank.");
 assert.equal((indiaPage.match(/class="ranking-row"/g) || []).length, 100,
   "India must continue to show all 100 Forbes India annual entries.");
 
