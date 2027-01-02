@@ -104,7 +104,7 @@
       : "No verified rank available";
     cell.setAttribute("aria-label",
       (scope === "world" ? "World source rank" :
-        scope === "india" ? "India personal rank" :
+        scope === "india" ? (isIndiaPage ? "India source rank" : "India personal rank") :
           scope === "madhya-pradesh" ? "Madhya Pradesh personal rank" : "Bhopal personal rank") +
       ": " + (valid ? "#" + value : "not available"));
   }
