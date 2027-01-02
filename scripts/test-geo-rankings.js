@@ -441,14 +441,14 @@ for (const [age, label] of batchTwoAgeChecks) {
 // Regional directories preserve every person-level rank. Bhopal uses one compact
 // Rank cell with four stacked values and a scope filter; other directories keep columns.
 const fourRankDirectoryCases = [
-  { path: "global-top-100.html", scope: "world", count: globalTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
-  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "global-top-100.html", scope: "world", count: 100, labels: ["World Source Rank", "India Source Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
+  { path: "india-top-100.html", scope: "india", count: indiaTop100.length, labels: ["World Source Rank", "India Source Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "madhya-pradesh-top-100.html", scope: "madhya-pradesh", count: madhyaPradesh.length, labels: ["World Personal Rank", "India Personal Rank", "Madhya Pradesh Personal Rank", "Bhopal Personal Rank"] },
   { path: "bhopal-top-100.html", scope: "bhopal", count: bhopal.length, labels: ["Rank"], stacked: true }
 ];
 const rankFieldForTest = {
-  world: profile => profile.rank_global_personal_2026,
-  india: profile => profile.rank_india_personal_2026,
+  world: profile => profile.rank_global_2027,
+  india: profile => profile.rank_india_2026,
   "madhya-pradesh": profile => profile.rank_madhya_pradesh_personal_2026,
   bhopal: profile => profile.rank_bhopal_personal_2026
 };
@@ -494,7 +494,7 @@ for (const item of fourRankDirectoryCases) {
         const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
         assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
         assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
-        if (key === item.scope && expected) assert.equal(cell[3], expected, item.path + " must retain the numeric current personal rank as its sort value.");
+        if (key === item.scope && expected) assert.equal(cell[3], expected, item.path + " must retain the numeric current source/personal rank as its sort value.");
       }
     }
   }
