@@ -23,6 +23,8 @@ assert.doesNotMatch(api, /process\.env|API_KEY|apiToken/i,
 assert.match(client, /fetch\("\/api\/rankings\/world"/);
 assert.match(client, /fetch\(root \+ "data\/billionaires\.json"/);
 assert.match(client, /snapshot\.records\.length !== 100/);
+assert.match(client, /row\.dataset\.dailyChange = ""/,
+  "The World source snapshot must not inherit old daily-mover values from the row template.");
 assert.match(client, /profile_type === "family_wealth_group"/,
   "Combined family estimates must not be attached to an individual profile.");
 assert.match(client, /www\.forbes\.com\/profile\//,
@@ -35,6 +37,8 @@ assert.match(rankingDirectory, /richlist:ranking-rows-updated/,
 
 assert.match(worldPage, /world-source-rankings\.js/);
 assert.match(worldPage, /World Source Rank/);
+assert.doesNotMatch(worldPage, /<th scope="col"><th scope="col">India Personal Rank/,
+  "World ranking table headers must remain structurally valid.");
 assert.match(worldPage, /id="world-source-status"/);
 assert.equal((worldPage.match(/class="ranking-row"/g) || []).length, 54,
   "The original 54 source-reviewed rows remain as a fallback when the free API is unavailable.");
