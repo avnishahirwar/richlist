@@ -85,7 +85,7 @@
     entry.title = title;
     entry.setAttribute("aria-label",
       (scope === "world" ? "World source rank" :
-        scope === "india" ? "India personal rank" :
+        scope === "india" ? (isIndiaPage ? "India source rank" : "India personal rank") :
           scope === "madhya-pradesh" ? "Madhya Pradesh personal rank" : "Bhopal personal rank") +
       ": " + (valid ? "#" + value : "not available"));
   }
@@ -295,8 +295,9 @@
     if (!profilesResponse.ok) throw new Error("RICHLIST profile mapping unavailable");
     const snapshot = await snapshotResponse.json();
     const profiles = await profilesResponse.json();
-    if (!snapshot.ok || !Array.isArray(snapshot.records) || snapshot.records.length !== 100) {
-      throw new Error("World source snapshot is incomplete");
+    if (!snapshot.ok || !Array.isArray(snapshot.records) || snapshot.records.length !== 100 ||
+        !Array.isArray(snapshot.india_records) || snapshot.india_records.length !== 100) {
+      throw new Error("World or India source snapshot is incomplete");
     }
 
     const lookup = buildProfileLookup(profiles);
