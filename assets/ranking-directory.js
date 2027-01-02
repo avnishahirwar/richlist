@@ -124,8 +124,8 @@
       const percent=Number(snapshot.daily_change_percent);
       const directionConsistent=Number.isFinite(change)&&Number.isFinite(percent)&&change!==0&&percent!==0&&Math.sign(change)===Math.sign(percent);
       const validSnapshot=snapshot.currency==="USD"&&snapshot.as_of_date===latestMovementDate&&/^\d{4}-\d{2}-\d{2}$/.test(snapshot.as_of_date||"")&&/^https:\/\//i.test(snapshot.source_url||"");
-      row.dataset.dailyChange=directionConsistent&&validSnapshot?String(change):"";
-      row.dataset.dailyPercent=directionConsistent&&validSnapshot?String(percent):"";
+      row.dataset.dailyChange=!row.dataset.sourceRank&&directionConsistent&&validSnapshot?String(change):"";
+      row.dataset.dailyPercent=!row.dataset.sourceRank&&directionConsistent&&validSnapshot?String(percent):"";
       if(profile.country)byCountry.set(profile.country,countryLabels[profile.country]||profile.country);
       if(profile.industry)byIndustry.set(profile.industry,hindi?(profile.industry_hi||profile.industry):profile.industry);
     });
@@ -285,7 +285,7 @@
       if (!profile || !profile.slug) continue;
       const row = existing.get(profile.slug);
       if (row) {
-        updateRankingRow(row,profile);
+        if (!row.dataset.sourceRank) updateRankingRow(row,profile);
         nextBySlug.set(profile.slug,row);
       } else if (pageScope && getPersonRank(profile,pageScope) !== null &&
           getPersonRank(profile,pageScope) <= 100) {
@@ -301,7 +301,7 @@
       rows.forEach(row => {
         const slug = row.dataset.liveProfileSlug || decodeURIComponent((row.querySelector(".person-link")?.getAttribute("href") || "").split("/").pop().split("?")[0].replace(/\.html?$/i,""));
         const profile = records.find(item => item.slug === slug);
-        if (profile && getPersonRank(profile,pageScope) === null) row.remove();
+        if (profile && getPersonRank(profile,pageScope) === null && !row.dataset.sourceRank) row.remove();
       });
       rows = rows.filter(row => row.isConnected);
     }
@@ -336,7 +336,9 @@
           change !== 0 && percent !== 0 && Math.sign(change) === Math.sign(percent);
         return eligible && (!latest || snapshot.as_of_date > latest) ? snapshot.as_of_date : latest;
       }, null);
-      populateWorldFilters(records, latestMovementDate);
+      if (!(pageScope === "world" && rows.some(row => row.dataset.sourceRank))) {
+        populateWorldFilters(records, latestMovementDate);
+      }
       let forbesBySlug=new Map();
       if(forbesResponse && forbesResponse.ok) {
         const snapshot=await forbesResponse.json();
@@ -398,6 +400,7 @@
           if(socialLinks)link.insertAdjacentElement("afterend",socialLinks);
         }
 
+        if(row.dataset.sourceRank) return;
         const forbesEntry=forbesBySlug.get(slug);
         if(forbesEntry) {
           const reportedAge=forbesEntry.age_filter_value;
@@ -433,6 +436,10 @@
     } catch {}
     filter();
   }
+  window.addEventListener("richlist:ranking-rows-updated", () => {
+    rows = [...document.querySelectorAll(".ranking-row")];
+    filter();
+  });
   search.addEventListener("input",filter);
   if(rankScopeButtons.length){
     rankScopeButtons.forEach(button=>button.addEventListener("click",()=>{
