@@ -94,9 +94,25 @@
     oldPanel?.remove();
 
     const hindi = locale === "hi";
+    const worldSourceRank = profile.source_rankings?.world ||
+      (Number.isInteger(profile.rank_global_2027) ? {
+        publisher: "Forbes Real-Time Billionaires",
+        rank: profile.rank_global_2027,
+        valuation_date: profile.global_realtime_snapshot?.as_of_date || "2027-01-01",
+        source_url: profile.global_realtime_snapshot?.source_url || profile.global_net_worth_source_url
+      } : null);
+    const indiaSourceRank = Number.isInteger(profile.rank_india_2026) &&
+      profile.rank_india_2026 >= 1 && profile.rank_india_2026 <= 100
+      ? {
+          publisher: "Forbes India Rich List 2026",
+          rank: profile.rank_india_2026,
+          valuation_date: "2026-09-11",
+          source_url: "https://www.forbes.com/lists/india-billionaires/"
+        }
+      : profile.source_rankings?.india;
     const items = [
-      { key: "world", personalValue: profile.rank_global_personal_2026, sourceRank: profile.source_rankings?.world, plainLabel: hindi ? "विश्व व्यक्तिगत रैंक" : "WORLD PERSONAL RANK" },
-      { key: "india", personalValue: profile.rank_india_personal_2026, sourceRank: profile.source_rankings?.india, plainLabel: hindi ? "भारत व्यक्तिगत रैंक" : "INDIA PERSONAL RANK" },
+      { key: "world", personalValue: profile.rank_global_personal_2027, sourceRank: worldSourceRank, plainLabel: hindi ? "विश्व व्यक्तिगत रैंक" : "WORLD PERSONAL RANK" },
+      { key: "india", personalValue: null, sourceRank: indiaSourceRank, plainLabel: hindi ? "भारत स्रोत रैंक" : "INDIA SOURCE RANK" },
       { key: "madhya-pradesh", personalValue: profile.rank_madhya_pradesh_personal_2026, sourceRank: null, plainLabel: hindi ? "मध्य प्रदेश व्यक्तिगत रैंक" : "MADHYA PRADESH PERSONAL RANK" },
       { key: "bhopal", personalValue: profile.rank_bhopal_personal_2026, sourceRank: null, plainLabel: hindi ? "भोपाल व्यक्तिगत रैंक" : "BHOPAL PERSONAL RANK" }
     ];
@@ -121,20 +137,25 @@
         ? (item.key === "india"
           ? (hindi ? "भारत स्रोत रैंक" : "INDIA SOURCE RANK")
           : (hindi ? "विश्व स्रोत रैंक" : "WORLD SOURCE RANK")) + " · " + sourceRank.publisher
-        : item.plainLabel + " · 2026";
+        : item.plainLabel + (item.key === "world" ? " · 2027" : " · 2026");
       card.append(make("div", "profile-ranking-label", labelText));
       card.append(make("strong", "profile-ranking-value", numeric === null ? "—" : "#" + numeric));
+      const snapshot = profile.global_realtime_snapshot || {};
+      const wealth = Number(snapshot.net_worth_usd_billion);
+      const familyGroup = profile.profile_type === "family_wealth_group";
       let noteText = numeric === null
         ? (hindi ? "सत्यापित रैंक उपलब्ध नहीं" : "No verified published rank")
         : personalRanked
-          ? (hindi ? "व्यक्तिगत संपत्ति की स्रोत-सहित रैंक" : "Source-linked personal-wealth rank")
-          : item.key === "india"
+          ? (hindi ? "व्यक्तिगत संपत्ति की स्रोत-सहित रैंक" : "Source-linked individual wealth rank")
+          : item.key === "world"
             ? (hindi
-              ? "Forbes India 2026 · परिवार-साझा संपत्ति · USD 112.7B · मूल्यांकन " + sourceRank.valuation_date + " · व्यक्तिगत संपत्ति रैंक नहीं"
-              : "Forbes India 2026 · family-shared wealth · USD 112.7B · valuation " + sourceRank.valuation_date + " · not an individual personal-wealth rank")
-            : (hindi
-              ? "Forbes Real-Time · अनुमान USD 72.8B · मूल्यांकन " + sourceRank.valuation_date
-              : "Forbes Real-Time · estimate USD 72.8B · valuation " + sourceRank.valuation_date);
+              ? "Forbes Real-Time · USD " + (Number.isFinite(wealth) ? wealth.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "B" : "अनुमान उपलब्ध") + " · मूल्यांकन " + (snapshot.as_of_date || sourceRank?.valuation_date || "—") + (familyGroup ? " · संयुक्त पारिवारिक संपत्ति, व्यक्तिगत नहीं" : "")
+              : "Forbes Real-Time · USD " + (Number.isFinite(wealth) ? wealth.toLocaleString("en-US", { maximumFractionDigits: 1 }) + "B" : "estimate unavailable") + " · valuation " + (snapshot.as_of_date || sourceRank?.valuation_date || "—") + (familyGroup ? " · family/group estimate, not individual wealth" : ""))
+            : item.key === "india"
+              ? (hindi
+                ? "Forbes India Rich List 2026 · मूल्यांकन " + (sourceRank?.valuation_date || "11 सितंबर 2026") + (familyGroup ? " · संयुक्त पारिवारिक संपत्ति, व्यक्तिगत नहीं" : "")
+                : "Forbes India Rich List 2026 · valuation " + (sourceRank?.valuation_date || "11 September 2026") + (familyGroup ? " · family/group estimate, not individual wealth" : ""))
+              : (hindi ? "स्रोत-समीक्षित व्यक्तिगत रैंक · 2026" : "Source-reviewed individual rank · 2026");
       card.append(make("p", "profile-ranking-note", noteText));
       if (sourceRank && sourceRank.source_url) {
         const link = make("a", "profile-ranking-note", hindi ? "स्रोत देखें ↗" : "View source ↗");
