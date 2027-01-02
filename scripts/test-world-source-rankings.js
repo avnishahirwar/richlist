@@ -13,6 +13,14 @@ assert.match(api, /raw\.githubusercontent\.com\/komed3\/rtb-api\/main\/api/);
 assert.match(api, /list\/rtb\/"\s*\+\s*date/);
 assert.match(api, /Number\(item\.rank\)\s*<=\s*100/);
 assert.match(api, /records\.length\s*!==\s*100/);
+assert.match(api, /indiaTop100\.length\s*!==\s*100/);
+assert.match(api, /india_records: indiaTop100/,
+  "The free endpoint must return a separate Indian Top 100 ordered by India source rank.");
+assert.match(client, /renderIndiaSourceRows/,
+  "The India page must render the latest source-ranked Top 100 instead of retaining stale annual values.");
+assert.match(client, /India Source Rank/,
+  "The India source list must label its India and World source ranks separately.");
+
 assert.match(api, /indiaRecords|indiaRecords/);
 assert.match(api, /"MIT"/);
 assert.match(api, /mostly updated monthly/i);
