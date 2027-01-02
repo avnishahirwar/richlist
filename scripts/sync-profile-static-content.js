@@ -884,8 +884,9 @@ function main() {
   const publicationSync = syncPublishedProfilePagesAndWorldDirectory(people);
   console.log("RICHLIST published profile shell sync: " + publicationSync.createdProfilePages + " English profile pages created.");
   if (publicationSync.indiaWorldRanks) {
-    console.log("RICHLIST India cross-list World source ranks: " + publicationSync.indiaWorldRanks.rankedRows +
-      " of " + publicationSync.indiaWorldRanks.matchedRows + " rows synced.");
+    console.log("RICHLIST India publisher ranks: " + publicationSync.indiaWorldRanks.rankedIndiaRows +
+      " of " + publicationSync.indiaWorldRanks.matchedRows + " rows; World cross-ranks: " +
+      publicationSync.indiaWorldRanks.rankedWorldRows + ".");
   }
   for (const page of publicationSync.worldPages) {
     console.log("RICHLIST world ranking sync: " + page.file + " — " + page.newRows + " real-time rows, " + page.finalRows + " real-time total, " + page.annualRows + " separate annual profiles.");
