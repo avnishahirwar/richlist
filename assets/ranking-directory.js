@@ -433,6 +433,10 @@
     } catch {}
     filter();
   }
+  window.addEventListener("richlist:ranking-rows-updated", () => {
+    rows = [...document.querySelectorAll(".ranking-row")];
+    filter();
+  });
   search.addEventListener("input",filter);
   if(rankScopeButtons.length){
     rankScopeButtons.forEach(button=>button.addEventListener("click",()=>{
