@@ -3530,7 +3530,7 @@
     "social_profiles": [],
     "source_of_wealth": "Publicly attributed to business and family holding interests associated with the O.P. Jindal Group.",
     "estimated_net_worth": "39.8 billion",
-    "wealth_scope": "Published estimate for Savitri Jindal in the 2026 Indian rich-list release; the underlying holdings are linked to a family business group.",
+    "wealth_scope": "Forbes Real-Time family-linked estimate for the named entry; not attributable to one individual. This publisher source rank is not an individual personal-wealth rank.",
     "currency": "USD",
     "as_of_date": "2026-09-11",
     "income_status": "Personal annual income not publicly disclosed in the sources reviewed.",
@@ -3769,7 +3769,7 @@
       }
     ],
     "rank_global_2027": 51,
-    "rank_global_personal_2027": 51,
+    "rank_global_personal_2027": null,
     "global_rank_display_name_2027": "Savitri Jindal & family",
     "global_realtime_snapshot": {
       "rank": 51,
@@ -3788,7 +3788,8 @@
         "net_worth_usd_billion": 39.6,
         "source_url": "https://forbes.it/real-time-billionaires/"
       }
-    }
+    },
+    "compare_eligible": false
   },
   {
     "slug": "lakshmi-mittal",
@@ -41030,7 +41031,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41110,7 +41152,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41190,7 +41273,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41270,7 +41394,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41350,7 +41515,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41430,7 +41636,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41510,7 +41757,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41590,7 +41878,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41670,7 +41999,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41750,7 +42120,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41830,7 +42241,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41910,7 +42362,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -41990,7 +42483,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
@@ -42070,7 +42604,48 @@
     "education": [],
     "achievements": [],
     "social_profiles": [],
-    "public_reference_sources": [],
+    "public_reference_sources": [
+      {
+        "platform": "wikipedia",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "The person-specific Wikipedia page was not independently checked during this ranking update."
+      },
+      {
+        "platform": "facebook",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Facebook account was verified during this ranking update."
+      },
+      {
+        "platform": "instagram",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "No person-specific Instagram account was verified during this ranking update."
+      },
+      {
+        "platform": "google_knowledge_panel",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "A live Google Knowledge Panel was not directly inspected during this ranking update."
+      },
+      {
+        "platform": "official_website",
+        "status": "research_pending",
+        "url": null,
+        "evidence_url": null,
+        "reviewed_at": null,
+        "notes": "An official personal or company biography page was not independently verified in this pass; Forbes profile and ranking sources are listed separately."
+      }
+    ],
     "media_mentions": [],
     "historical_events": [],
     "date_of_birth": null,
