@@ -61,6 +61,13 @@ export async function onRequestGet() {
     const indiaRecords = allRecords
       .filter(item => String(item.citizenship || "").toLowerCase() === "in")
       .sort((a, b) => Number(a.rank) - Number(b.rank));
+    const indiaTop100 = indiaRecords.slice(0, 100).map((item, index) => ({
+      ...item,
+      india_rank: index + 1
+    }));
+    if (indiaTop100.length !== 100) {
+      throw new Error("The upstream snapshot does not contain 100 Indian billionaire entries.");
+    }
 
     return jsonResponse({
       ok: true,
@@ -76,9 +83,10 @@ export async function onRequestGet() {
       source_billionaire_count: Number(snapshot.count) || allRecords.length,
       world_top_100_count: records.length,
       india_source_record_count: indiaRecords.length,
+      india_top_100_count: indiaTop100.length,
       net_worth_unit: "USD million",
       records,
-      india_records: indiaRecords
+      india_records: indiaTop100
     });
   } catch (error) {
     return jsonResponse({
