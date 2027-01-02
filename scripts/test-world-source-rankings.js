@@ -41,8 +41,8 @@ assert.match(client, /profile_type === "family_wealth_group"/,
 assert.match(client, /www\.forbes\.com\/profile\//,
   "Entries without a reviewed first-party profile must link to their publisher profile.");
 assert.match(client, /data-world-source-note/);
-assert.match(client, /cell\.classList\.remove\("rank-number"\)/,
-  "India page default sorting must remain driven by the India ranking.");
+assert.match(client, /scope === \(isIndiaPage \? "india" : "world"\)/,
+  "The World page must default-sort by World Source Rank and the India page by India Source Rank.");
 assert.match(rankingDirectory, /richlist:ranking-rows-updated/,
   "Directory filters must refresh after the World Top 100 replaces its initial rows.");
 assert.match(rankingDirectory, /!row\.dataset\.sourceRank/,
