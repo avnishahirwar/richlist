@@ -142,24 +142,19 @@ for (const relativePath of ["global-top-100.html"]) {
       relativePath + " annual candidate must have a published English profile page: " + person.slug);
   }
   const currentRows = [...html.matchAll(/<tr\b[^>]*class="ranking-row"[^>]*>/gi)];
-  assert.equal(currentRows.length, 54,
-    relativePath + " must preserve the existing 30 December real-time directory separately.");
+  assert.equal(currentRows.length, 100,
+    relativePath + " must show the complete 1 January 2027 Forbes Real-Time Top 100 directory.");
   assert.doesNotMatch(annualTable[1], /forbes\.com|bloomberg\.com/i,
     relativePath + " must not add third-party promotional links to the annual profile table.");
   assert.doesNotMatch(html, /<article class="additional-profile-item">/i,
     relativePath + " must replace the old candidate cards with researched annual profiles.");
 }
 const moverSnapshot = buildWorldMovers(people, 5);
-assert.ok(moverSnapshot.availableCount > 0, "The mover panel must use source-backed daily personal-wealth records.");
-assert.ok(moverSnapshot.asOfDate, "The mover panel must show its snapshot date.");
-assert.ok(moverSnapshot.gainers.every(row => row.changeUsdMillion > 0 && row.changePercent > 0),
-  "Gainers must have positive dollar and percentage movement.");
-assert.ok(moverSnapshot.decliners.every(row => row.changeUsdMillion < 0 && row.changePercent < 0),
-  "Decliners must have negative dollar and percentage movement.");
-assert.ok([...moverSnapshot.gainers, ...moverSnapshot.decliners].every(row => row.asOfDate === moverSnapshot.asOfDate),
-  "Movers must use one comparable snapshot date.");
-assert.equal(new Set([...moverSnapshot.gainers, ...moverSnapshot.decliners].map(row => row.slug)).size,
-  moverSnapshot.gainers.length + moverSnapshot.decliners.length,
-  "The daily movers panel must not duplicate a profile.");
+assert.equal(moverSnapshot.availableCount, 0,
+  "Daily movers must remain empty when the current Forbes Top 100 snapshot does not publish person-level daily movement.");
+assert.deepEqual(moverSnapshot.gainers, [],
+  "No daily gainers may be inferred from a net-worth snapshot without a published daily change.");
+assert.deepEqual(moverSnapshot.decliners, [],
+  "No daily decliners may be inferred from a net-worth snapshot without a published daily change.");
 console.log("RICHLIST regional ItemList and personal wealth mover checks passed for " + pages.length +
   " English ranking pages, " + totalItems + " visible profile rows and " + moverSnapshot.availableCount + " dated movements.");
