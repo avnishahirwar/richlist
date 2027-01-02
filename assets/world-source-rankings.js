@@ -96,9 +96,11 @@
     const valid = Number.isInteger(value) && value > 0;
     cell.dataset.rankValue = valid ? String(value) : "";
     cell.textContent = valid ? "#" + value : "—";
-    cell.classList.toggle("rank-number", valid && scope === "world");
+    cell.classList.toggle("rank-number", valid && scope === (isIndiaPage ? "india" : "world"));
     cell.title = valid
-      ? (scope === "world" ? "World source rank · " + sourceDate : "RICHLIST reviewed personal rank · 2026")
+      ? (scope === "world" ? "World source rank · " + sourceDate
+        : isIndiaPage && scope === "india" ? "India source rank · " + sourceDate
+          : "RICHLIST reviewed personal rank · 2026")
       : "No verified rank available";
     cell.setAttribute("aria-label",
       (scope === "world" ? "World source rank" :
@@ -123,7 +125,7 @@
     if (cells[0]) cells[0].setAttribute("aria-label", "World source rank and separate India, Madhya Pradesh and Bhopal personal ranks");
     const ranks = {
       world: item.rank,
-      india: profile?.rank_india_personal_2026,
+      india: isIndiaPage ? item.india_rank : profile?.rank_india_personal_2026,
       "madhya-pradesh": profile?.rank_madhya_pradesh_personal_2026,
       bhopal: profile?.rank_bhopal_personal_2026
     };
@@ -224,37 +226,36 @@
     }
   }
 
-  function updateIndiaWorldRanks(snapshot, profiles) {
+  function renderIndiaSourceRows(snapshot, profiles) {
+    if (!Array.isArray(snapshot.india_records) || snapshot.india_records.length !== 100) {
+      throw new Error("India source snapshot must contain 100 entries.");
+    }
     const lookup = buildProfileLookup(profiles);
-    const sourceBySlug = new Map();
-    for (const item of snapshot.india_records || []) {
+    const template = body.querySelector(".ranking-row");
+    if (!template) throw new Error("India ranking row template unavailable.");
+    const rows = snapshot.india_records.map((item, index) => {
       const profile = matchProfile(item, lookup);
-      if (profile) sourceBySlug.set(profile.slug, item);
-    }
+      const sourceItem = { ...item, india_rank: index + 1 };
+      return worldRow(template, sourceItem, profile, snapshot.as_of_date);
+    });
+    body.replaceChildren(...rows);
 
-    for (const row of [...body.querySelectorAll(".ranking-row")]) {
-      const link = row.querySelector(".person-link");
-      const href = link?.getAttribute("href") || "";
-      const slug = decodeURIComponent(href.split("/").pop().split(/[?#]/)[0].replace(/\.html?$/i, ""));
-      const profile = lookup.bySlug.get(slug);
-      const source = sourceBySlug.get(slug);
-      const cell = row.querySelector('.rank-cell[data-rank-key="world"]');
-      if (!cell) continue;
-      setCell(cell, "world", source?.rank, snapshot.as_of_date);
-      cell.classList.remove("rank-number");
-      if (profile) {
-        row.dataset.sourceDate = snapshot.as_of_date;
-        row.dataset.sourceRank = source ? String(source.rank) : "";
-      }
-    }
-    const heading = document.querySelector(".ranking-table thead th[data-rank-key='world']");
-    if (heading) heading.textContent = "World Source Rank";
+    const count = document.getElementById("ranking-result-count");
+    if (count) count.textContent = "100 profiles";
+    const worldHeading = document.querySelector('.ranking-table thead th[data-rank-key="world"]');
+    if (worldHeading) worldHeading.textContent = "World Source Rank";
+    const indiaHeading = document.querySelector(".ranking-table thead th:nth-child(2)");
+    if (indiaHeading) indiaHeading.textContent = "India Source Rank";
+
     const note = document.querySelector("[data-world-source-note]");
     if (note) note.textContent =
-      "World ranks for Indian profiles use the latest available Forbes Real-Time data mirror snapshot dated " +
-      snapshot.as_of_date + ". The India list below remains the Forbes India 2026 annual snapshot valued on 11 September 2026.";
-  }
+      "India Top 100 is ranked from the latest available free Forbes Real-Time data mirror snapshot dated " +
+      snapshot.as_of_date + ". It includes " + snapshot.india_source_record_count +
+      " India-citizenship source records. This mirror says it is mostly updated monthly and disclaims accuracy or completeness; it is not a second-by-second feed.";
 
+    updateWorldItemListSchema(snapshot.india_records, lookup);
+    window.dispatchEvent(new CustomEvent("richlist:ranking-rows-updated"));
+  }
 
   function populateWorldFilterOptions(rows) {
     const filters = [
@@ -322,7 +323,7 @@
       updateWorldItemListSchema(snapshot.records, lookup);
       window.dispatchEvent(new CustomEvent("richlist:ranking-rows-updated"));
     } else if (isIndiaPage) {
-      updateIndiaWorldRanks(snapshot, profiles);
+      renderIndiaSourceRows(snapshot, profiles);
     }
 
     const sourceStatus = document.getElementById("world-source-status");
