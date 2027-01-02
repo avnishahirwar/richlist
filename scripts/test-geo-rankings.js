@@ -62,6 +62,26 @@ const bhopal = published.filter(profile =>
 assert.equal(globalTop100.length, 54, "The World Top 100 includes fifty-four profiles with source-reviewed Forbes real-time ranks and estimates.");
 assert.equal(indiaTop100.length, 100, "The India Top 100 must include all 100 Forbes India 2026 profiles.");
 
+const currentWorldTop100 = published.filter(profile =>
+  Number.isInteger(profile.rank_global_2027) && profile.rank_global_2027 >= 1 && profile.rank_global_2027 <= 100
+);
+assert.equal(currentWorldTop100.length, 100, "The current Forbes Real-Time World snapshot must expose 100 ranked entries.");
+assert.ok(currentWorldTop100.every(profile =>
+  profile.global_realtime_snapshot?.as_of_date === "2027-01-01" &&
+  profile.global_realtime_snapshot?.currency === "USD" &&
+  profile.global_realtime_snapshot?.source_url === "https://forbes.it/real-time-billionaires/"
+), "Every current World entry must have a dated USD estimate and the same visible Forbes Real-Time source.");
+assert.ok(currentWorldTop100.every(profile => Number(profile.global_realtime_snapshot.net_worth_usd_billion) > 0),
+  "Every current World entry must have a positive source-reported wealth estimate.");
+assert.ok(currentWorldTop100.filter(profile => profile.profile_type === "family_wealth_group")
+  .every(profile => profile.rank_global_personal_2027 === null && profile.compare_eligible === false),
+  "Family/group fortunes must keep publisher rank while staying excluded from personal-wealth ranking.");
+assert.ok(rankingScript.includes("world: profile.rank_global_2027"),
+  "The World directory must use the current 2027 publisher source rank.");
+assert.ok(rankingScript.includes("india: profile.rank_india_2026"),
+  "The India directory must use the Forbes India 2026 publisher source rank.");
+
+
 const annualForbesProfiles = published.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026));
 assert.equal(annualForbesProfiles.length, 47,
   "The 47 additional global candidate profiles must be separately identified as Forbes annual-source records.");
