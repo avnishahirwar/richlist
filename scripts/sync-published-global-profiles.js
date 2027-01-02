@@ -29,29 +29,25 @@ function rankFromRow(row) {
 }
 
 function syncPersonalRankCell(row, profile, hindi) {
-  const sourceRank = Number.isInteger(profile.rank_global_2026) ? profile.rank_global_2026 : "";
-  const personalRank = Number.isInteger(profile.rank_global_personal_2026) &&
-    profile.rank_global_personal_2026 > 0 ? profile.rank_global_personal_2026 : null;
-  const date = profile.global_net_worth_as_of_date || profile.as_of_date || "";
-  row = row.replace(/^<tr\b([^>]*)>/i, (full, attributes) => {
-    attributes = attributes.replace(/\sdata-source-rank=["'][^"']*["']/i, "")
-      .replace(/\sdata-source-date=["'][^"']*["']/i, "");
+  const sourceRank = Number.isInteger(profile.rank_global_2027) ? profile.rank_global_2027 : "";
+  const snapshot = profile.global_realtime_snapshot || {};
+  const date = snapshot.as_of_date || profile.global_net_worth_as_of_date || "";
+  row = row.replace(/^<tr\\b([^>]*)>/i, (full, attributes) => {
+    attributes = attributes.replace(/\\sdata-source-rank=["'][^"']*["']/i, "")
+      .replace(/\\sdata-source-date=["'][^"']*["']/i, "");
     return '<tr' + attributes + ' data-source-rank="' + sourceRank +
       '" data-source-date="' + escapeHtml(date) + '">';
   });
-  const cellPattern = /<td\b[^>]*data-rank-key=["']world["'][^>]*>[\s\S]*?<\/td>/i;
-  const rankTitle = personalRank === null
-    ? (hindi ? "व्यक्तिगत संपत्ति रैंक उपलब्ध नहीं; स्रोत सूची रैंक अलग है" : "Individual personal wealth rank unavailable; publisher source rank is separate")
-    : (hindi ? "सत्यापित व्यक्तिगत संपत्ति रैंक · 2026" : "Reviewed individual personal wealth rank · 2026");
-  const label = hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank";
-  const cell = personalRank !== null
-    ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + personalRank +
-      '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(label + ": #" + personalRank) + '">#' + personalRank + '</td>'
-    : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="' + escapeHtml(rankTitle) +
-      '" aria-label="' + escapeHtml(label + ": not available") + '">—</td>';
+  const cellPattern = /<td\\b[^>]*data-rank-key=["']world["'][^>]*>[\\s\\S]*?<\\/td>/i;
+  const rankTitle = "Forbes Real-Time publisher source rank · valuation " + date;
+  const label = hindi ? "विश्व स्रोत रैंक" : "World Source Rank";
+  const cell = sourceRank !== ""
+    ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + sourceRank +
+      '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(label + ": #" + sourceRank) + '">#' + sourceRank + '</td>'
+    : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="No current Forbes Real-Time source rank" aria-label="' +
+      escapeHtml(label + ": not available") + '">—</td>';
   return row.replace(cellPattern, cell);
 }
-
 function rowName(row) {
   const match = row.match(/<a\b[^>]*class=["']person-link["'][^>]*>([\s\S]*?)<\/a>/i);
   return match ? match[1].replace(/<[^>]*>/g, "").trim() : "";
@@ -88,8 +84,8 @@ function ensureProfileShells(people) {
         ? displayName + " की RICHLIST प्रोफ़ाइल — "
         : displayName + " — RICHLIST public profile: ";
       const descriptionSuffix = hindi
-        ? " यह 1 मार्च 2026 का अलग वार्षिक स्रोत-स्नैपशॉट है, वर्तमान रियल-टाइम संपत्ति रैंक नहीं।"
-        : " The annual valuation date is 1 March 2026, separate from current real-time wealth ranks.";
+        ? " वैश्विक रैंकिंग का स्रोत-स्नैपशॉट 1 जनवरी 2027 का है; बाजार के अनुसार संपत्ति अनुमान बदल सकते हैं।"
+        : " The World ranking uses a 1 January 2027 Forbes Real-Time snapshot; wealth estimates may change with markets.";
       const rawDescription = clean(descriptionPrefix + summary + descriptionSuffix);
       const description = rawDescription.length > 160
         ? rawDescription.slice(0, 159).replace(/\s+\S*$/, "") + "…"
@@ -115,10 +111,9 @@ function ensureProfileShells(people) {
 }
 
 function buildRow(profile, hindi) {
-  const sourceRank = Number(profile.rank_global_2026);
-  const personalRank = Number.isInteger(profile.rank_global_personal_2026) ? profile.rank_global_personal_2026 : null;
+  const sourceRank = Number(profile.rank_global_2027);
   const age = Number.isInteger(profile.reported_age) ? profile.reported_age : "";
-  const rankLabel = hindi ? "विश्व व्यक्तिगत रैंक" : "World Personal Rank";
+  const rankLabel = hindi ? "विश्व स्रोत रैंक" : "World Source Rank";
   const gender = profile.gender || "Not publicly disclosed";
   const genderLabel = hindi
     ? ({ Male: "पुरुष", Female: "महिला", "Not publicly disclosed": "सार्वजनिक रूप से उपलब्ध नहीं" }[gender] || "सार्वजनिक रूप से उपलब्ध नहीं")
@@ -130,53 +125,59 @@ function buildRow(profile, hindi) {
         "South Korea": "दक्षिण कोरिया", "Czech Republic": "चेक गणराज्य",
         Switzerland: "स्विट्ज़रलैंड", Netherlands: "नीदरलैंड", Indonesia: "इंडोनेशिया",
         Vietnam: "वियतनाम", Greece: "ग्रीस", Russia: "रूस", Israel: "इज़राइल",
-        Chile: "चिली", Canada: "कनाडा", "United Kingdom": "यूनाइटेड किंगडम"
+        Chile: "चिली", Canada: "कनाडा", "United Kingdom": "यूनाइटED KINGDOM",
+        Estonia: "एस्टोनिया"
       }[profile.country] || profile.country)
     : profile.country;
   const industry = hindi ? (profile.industry_hi || profile.industry) : profile.industry;
-  const displayName = hindi ? (profile.name_hi || profile.name) : profile.name;
+  const displayName = hindi ? (profile.name_hi || profile.global_rank_display_name_2027 || profile.name) :
+    (profile.global_rank_display_name_2027 || profile.name);
   const position = hindi ? (profile.position_hi || profile.position) : profile.position;
   const organisation = profile.organization || (profile.companies || []).join("; ");
-  const family = profile.profile_type === "family_wealth_group";
-  const roleLine = family
-    ? (hindi ? "संयुक्त पारिवारिक संपत्ति · Forbes पारिवारिक स्रोत रैंक #" : "Combined family fortune · Forbes family source rank #") +
-      sourceRank + " · " + [position, organisation].filter(Boolean).join(" · ")
-    : [position, organisation].filter(Boolean).join(" · ");
-  const amount = Number(profile.wealth_estimate_value);
+  const family = profile.profile_type === "family_wealth_group" || /& family/i.test(displayName || "");
+  const roleLine = [family
+    ? (hindi ? "संयुक्त पारिवारिक संपत्ति · व्यक्तिगत संपत्ति नहीं" : "Combined family fortune · not individual wealth")
+    : "", position, organisation].filter(Boolean).join(" · ");
+  const snapshot = profile.global_realtime_snapshot || {};
+  const amount = Number(snapshot.net_worth_usd_billion);
   const formatted = Number.isFinite(amount)
-    ? amount.toLocaleString("en-US", { maximumFractionDigits: 2 })
-    : String(profile.estimated_net_worth || "").replace(/\s*billion\s*/i, "");
-  const valuationDate = profile.global_net_worth_as_of_date || profile.as_of_date || "2026-03-01";
+    ? amount.toLocaleString("en-US", { maximumFractionDigits: 1 })
+    : String(profile.global_estimated_net_worth || profile.estimated_net_worth || "").replace(/\\s*billion\\s*/i, "");
+  const valuationDate = snapshot.as_of_date || profile.global_net_worth_as_of_date || "2027-01-01";
   const valuationLabel = hindi
-    ? "मूल्यांकन: " + valuationDate + " · Forbes वार्षिक सूची"
-    : "Valuation: " + valuationDate + " · Forbes annual list";
+    ? "मूल्यांकन: " + valuationDate + " · Forbes Real-Time"
+    : "Valuation: " + valuationDate + " · Forbes Real-Time";
   const familyLabel = family
-    ? (hindi ? "संयुक्त पारिवारिक अनुमान; व्यक्तिगत संपत्ति नहीं" : "Combined family estimate; not individual wealth")
+    ? (hindi ? "परिवार/समूह का संयुक्त अनुमान; व्यक्तिगत संपत्ति नहीं" : "Combined family/group estimate; not individual wealth")
     : "";
   const ageText = age === ""
     ? (hindi ? "सार्वजनिक रूप से उपलब्ध नहीं" : "Not publicly disclosed")
     : age + (hindi ? " वर्ष" : " years");
   const ageTitle = family
-    ? (hindi ? "Forbes द्वारा रिपोर्टेड आयु; यह केवल प्रोफ़ाइल में नामित प्रमुख व्यक्ति की आयु है।" : "Forbes-reported age of the principal person named in this family profile; not every family member.")
-    : (hindi ? "Forbes की 1 मार्च 2026 वार्षिक सूची में रिपोर्टेड आयु; जन्मतिथि नहीं।" : "Age reported by Forbes in its 1 March 2026 annual list; this is not a verified date of birth.");
-  const nameSearch = clean([profile.name, profile.name_hi, position, organisation, industry].filter(Boolean).join(" ")).toLowerCase();
+    ? (hindi ? "यह आयु केवल परिवार प्रोफ़ाइल में नामित प्रमुख व्यक्ति की है।" : "Age refers only to the principal person named in this family profile.")
+    : "Age is shown only when supported by the profile's dated source.";
+  const nameSearch = clean([profile.name, profile.global_rank_display_name_2027, profile.name_hi, position, organisation, industry].filter(Boolean).join(" ")).toLowerCase();
   const worthText = "USD " + formatted + " billion";
-  const rankTitle = family
-    ? (hindi ? "व्यक्तिगत संपत्ति रैंक उपलब्ध नहीं; Forbes संयुक्त पारिवारिक स्रोत रैंक #" : "Individual personal rank unavailable; Forbes combined-family source rank #") + sourceRank
-    : "Forbes World Billionaires 2026 annual personal rank";
+  const rankTitle = "Forbes Real-Time publisher source rank · valuation " + valuationDate;
+  const indiaRank = Number.isInteger(profile.rank_india_2026) ? profile.rank_india_2026 : "";
+  const mpRank = Number.isInteger(profile.rank_madhya_pradesh_personal_2026) ? profile.rank_madhya_pradesh_personal_2026 : "";
+  const bhopalRank = Number.isInteger(profile.rank_bhopal_personal_2026) ? profile.rank_bhopal_personal_2026 : "";
   return [
     '<tr class="ranking-row" data-age="' + escapeHtml(age) + '" data-age-band="' + ageBand(age === "" ? null : age) +
       '" data-name="' + escapeHtml(nameSearch) + '" data-gender="' + escapeHtml(gender) +
       '" data-city="" data-country-key="' + escapeHtml(profile.country) +
       '" data-industry-key="' + escapeHtml(profile.industry) + '" data-currency="USD" data-source-date="' + escapeHtml(valuationDate) + '">',
-    (personalRank !== null
-      ? '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + personalRank +
-        '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(rankLabel + ": #" + personalRank) + '">#' + personalRank + '</td>'
-      : '<td class="rank-cell" data-rank-key="world" data-rank-value="" title="' + escapeHtml(rankTitle) +
-        '" aria-label="' + escapeHtml(rankLabel + ": not available") + '">—</td>'),
-    '<td class="rank-cell" data-rank-key="india" data-rank-value="" title="No verified India personal rank" aria-label="India personal rank: not available">—</td>',
-    '<td class="rank-cell" data-rank-key="madhya-pradesh" data-rank-value="" title="No verified Madhya Pradesh personal rank" aria-label="Madhya Pradesh personal rank: not available">—</td>',
-    '<td class="rank-cell" data-rank-key="bhopal" data-rank-value="" title="No verified Bhopal personal rank" aria-label="Bhopal personal rank: not available">—</td>',
+    '<td class="rank-cell rank-number" data-rank-key="world" data-rank-value="' + sourceRank +
+      '" title="' + escapeHtml(rankTitle) + '" aria-label="' + escapeHtml(rankLabel + ": #" + sourceRank) + '">#' + sourceRank + '</td>',
+    (indiaRank !== ""
+      ? '<td class="rank-cell" data-rank-key="india" data-rank-value="' + indiaRank + '" title="Forbes India 2026 source rank" aria-label="India source rank: #' + indiaRank + '">#' + indiaRank + '</td>'
+      : '<td class="rank-cell" data-rank-key="india" data-rank-value="" title="No India source rank" aria-label="India source rank: not available">—</td>'),
+    (mpRank !== ""
+      ? '<td class="rank-cell" data-rank-key="madhya-pradesh" data-rank-value="' + mpRank + '">#' + mpRank + '</td>'
+      : '<td class="rank-cell" data-rank-key="madhya-pradesh" data-rank-value="">—</td>'),
+    (bhopalRank !== ""
+      ? '<td class="rank-cell" data-rank-key="bhopal" data-rank-value="' + bhopalRank + '">#' + bhopalRank + '</td>'
+      : '<td class="rank-cell" data-rank-key="bhopal" data-rank-value="">—</td>'),
     '<td><a class="person-link" href="./' + escapeHtml(profile.slug) + (hindi ? '.html' : '') + '">' + escapeHtml(displayName) + '</a>' +
       '<span class="person-sub">' + escapeHtml(roleLine) + '</span></td>',
     '<td>' + escapeHtml(worthText) + (familyLabel ? '<div class="profile-meta">' + escapeHtml(familyLabel) + '</div>' : "") +
@@ -273,7 +274,8 @@ function updateItemList(html, slugs, peopleBySlug, hindi) {
         return {
           "@type": "ListItem",
           position: index + 1,
-          name: hindi ? (profile.name_hi || profile.name) : profile.name,
+          name: hindi ? (profile.name_hi || profile.global_rank_display_name_2027 || profile.name) :
+            (profile.global_rank_display_name_2027 || profile.name),
           url: ORIGIN + (hindi ? "/hi/" : "/") + slug + (hindi ? "" : "")
         };
       });
@@ -290,20 +292,20 @@ function updateItemList(html, slugs, peopleBySlug, hindi) {
 function syncOneWorldPage(relativePath, people, hindi) {
   const file = path.join(ROOT, relativePath);
   let html = fs.readFileSync(file, "utf8");
-  const bodyPattern = /<tbody\b[^>]*id=["']ranking-table-body["'][^>]*>([\s\S]*?)<\/tbody>/i;
+  const bodyPattern = /<tbody\\b[^>]*id=["']ranking-table-body["'][^>]*>([\\s\\S]*?)<\\/tbody>/i;
   const body = html.match(bodyPattern);
   if (!body) throw new Error(relativePath + " is missing ranking-table-body.");
-  const existingRows = [...body[1].matchAll(/<tr\b[^>]*class=["'][^"']*\branking-row\b[^"']*["'][^>]*>[\s\S]*?<\/tr>/gi)]
+  const existingRows = [...body[1].matchAll(/<tr\\b[^>]*class=["'][^"']*\\branking-row\\b[^"']*["'][^>]*>[\\s\\S]*?<\\/tr>/gi)]
     .map(match => match[0]);
-  const slugs = new Set(existingRows.map(slugFromRow).filter(Boolean));
+  const oldSlugs = new Set(existingRows.map(slugFromRow).filter(Boolean));
   const peopleBySlug = new Map(people.map(profile => [profile.slug, profile]));
-  const additions = people.filter(profile =>
+  const currentProfiles = people.filter(profile =>
     profile && profile.status === "published" &&
-    Number.isInteger(profile.rank_global_2026) &&
-    profile.rank_global_2026 >= 1 && profile.rank_global_2026 <= 100 &&
-    !slugs.has(profile.slug)
-  );
-  const rows = [...existingRows, ...additions.map(profile => buildRow(profile, hindi))];
+    Number.isInteger(profile.rank_global_2027) &&
+    profile.rank_global_2027 >= 1 && profile.rank_global_2027 <= 100
+  ).sort((a,b) => a.rank_global_2027 - b.rank_global_2027 ||
+    String(a.global_rank_display_name_2027 || a.name || "").localeCompare(String(b.global_rank_display_name_2027 || b.name || "")));
+  const rows = currentProfiles.map(profile => buildRow(profile, hindi));
   const seen = new Set();
   const deduped = rows.filter(row => {
     const slug = slugFromRow(row);
@@ -321,31 +323,37 @@ function syncOneWorldPage(relativePath, people, hindi) {
     if (!Number.isFinite(rankDiff) && Number.isFinite(rankFromRow(b))) return 1;
     return rowName(a).localeCompare(rowName(b), hindi ? "hi" : "en");
   });
-  const nextBody = '<tbody id="ranking-table-body">\n' + deduped.join("\n") + '\n</tbody>';
+  if (deduped.length !== 100) {
+    throw new Error(relativePath + " must contain exactly 100 current Forbes Real-Time rows; found " + deduped.length);
+  }
+  const nextBody = '<tbody id="ranking-table-body">\\n' + deduped.join("\\n") + '\\n</tbody>';
   html = html.replace(bodyPattern, nextBody);
 
-
-
   const note = hindi
-    ? '<p class="ranking-note" data-annual-snapshot-note="true">इस निर्देशिका में प्रकाशक-रैंक और संपत्ति अनुमान अलग-अलग मूल्यांकन तारीखों के हो सकते हैं। नए Forbes वार्षिक प्रोफ़ाइलों का मूल्यांकन आधार 1 मार्च 2026 है; ये 30 दिसंबर 2026 के Forbes Real-Time स्नैपशॉट से अलग हैं। संयुक्त पारिवारिक संपत्ति की पंक्तियों में व्यक्तिगत रैंक उपलब्ध नहीं होगी; उन्हें व्यक्तिगत तुलना से बाहर रखा गया है। रैंक टाई होने पर 100 स्रोत-रैंक स्थानों में 100 से अधिक प्रोफ़ाइल दिख सकती हैं।</p>'
-    : '<p class="ranking-note" data-annual-snapshot-note="true">Publisher ranks and wealth estimates in this directory may use different valuation dates. The newly added Forbes annual profiles are valued as of 1 March 2026 and are separate from the 30 December 2026 Forbes Real-Time snapshot. Family-linked entries do not receive an individual personal rank and are excluded from individual comparisons. Tied publisher ranks can produce more than 100 profile rows within the first 100 rank positions.</p>';
-  if (!html.includes("data-annual-snapshot-note")) {
-    html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
-  }
+    ? '<p class="ranking-note" data-annual-snapshot-note="true">यह World सूची Forbes Real-Time का 1 जनवरी 2027 स्रोत-स्नैपशॉट है। सार्वजनिक बाजारों के अनुसार अनुमान बदलते हैं; Forbes बाजार खुलने पर डेटा नियमित रूप से अपडेट करता है। परिवार/समूह की संपत्ति को व्यक्तिगत संपत्ति नहीं माना गया है। नीचे 1 मार्च 2026 की Forbes वार्षिक सूची अलग ऐतिहासिक स्रोत-स्नैपशॉट के रूप में रखी गई है।</p>'
+    : '<p class="ranking-note" data-annual-snapshot-note="true">This World Top 100 uses a Forbes Real-Time source snapshot dated 1 January 2027. Estimates can change with public markets; Forbes updates public-market values regularly while markets are open. Family/group fortunes are not represented as individual personal wealth. The 1 March 2026 Forbes annual list remains a separate historical source snapshot below.</p>';
+  const notePattern = /<p\\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\\s\\S]*?<\\/p>/i;
+  if (notePattern.test(html)) html = html.replace(notePattern, note);
+  else html = html.replace(/(<table class="ranking-table">)/i, note + "$1");
 
   const statValues = [String(deduped.length), "100", deduped.length + "/100"];
   let statIndex = 0;
-  html = html.replace(/(<div class="ranking-stat"><strong>)([\s\S]*?)(<\/strong>)/g,
+  html = html.replace(/(<div class="ranking-stat"><strong>)([\\s\\S]*?)(<\\/strong>)/g,
     (full, open, oldValue, close) => statIndex < 3
       ? open + statValues[statIndex++] + close
       : full);
-  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\s\S]*?(<\/span>)/,
+  html = html.replace(/(<span class="section-note" id="ranking-result-count">)[\\s\\S]*?(<\\/span>)/,
     "$1" + deduped.length + (hindi ? " प्रोफ़ाइलें" : " profiles") + "$2");
   const orderedSlugs = deduped.map(slugFromRow);
   html = updateItemList(html, orderedSlugs, peopleBySlug, hindi);
   html = replaceCandidateSection(html, people, hindi);
   fs.writeFileSync(file, html);
-  return { file: relativePath, existingRows: existingRows.length, newRows: additions.length, finalRows: deduped.length, annualRows: people.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026)).length };
+  return {
+    file: relativePath, existingRows: existingRows.length, retainedRows: deduped.length,
+    newlyIncludedProfiles: currentProfiles.filter(profile => !oldSlugs.has(profile.slug)).length,
+    finalRows: deduped.length,
+    annualRows: people.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026)).length
+  };
 }
 
 export function syncPublishedProfilePagesAndWorldDirectory(people) {
