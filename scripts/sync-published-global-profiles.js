@@ -330,7 +330,7 @@ function syncOneWorldPage(relativePath, people, hindi) {
   html = html.replace(bodyPattern, nextBody);
 
   const note = hindi
-    ? '<p class="ranking-note" data-annual-snapshot-note="true">यह World सूची Forbes Real-Time का 1 जनवरी 2027 स्रोत-स्नैपशॉट है। सार्वजनिक बाजारों के अनुसार अनुमान बदलते हैं; Forbes बाजार खुलने पर डेटा नियमित रूप से अपडेट करता है। परिवार/समूह की संपत्ति को व्यक्तिगत संपत्ति नहीं माना गया है। नीचे 1 मार्च 2026 की Forbes वार्षिक सूची अलग ऐतिहासिक स्रोत-स्नैपशॉट के रूप में रखी गई है।</p>'
+    ? '<p class="ranking-note" data-annual-snapshot-note="true">यह World सूची Forbes Real-Time का 1 जनवरी 2027, 23:52 का स्रोत-स्नैपशॉट है (स्रोत पेज समय-क्षेत्र नहीं बताता)। Forbes के अनुसार उसकी Top 100 सूची हर 15 मिनट में अपडेट होती है; RICHLIST यहाँ आयात किया गया snapshot दिखाता है, live streaming feed नहीं। परिवार/समूह की संपत्ति को व्यक्तिगत संपत्ति नहीं माना गया है। नीचे 1 मार्च 2026 की Forbes वार्षिक सूची अलग ऐतिहासिक स्रोत-स्नैपशॉट के रूप में रखी गई है।</p>'
     : '<p class="ranking-note" data-annual-snapshot-note="true">This World Top 100 uses a Forbes Real-Time source snapshot dated 1 January 2027. Estimates can change with public markets; Forbes updates public-market values regularly while markets are open. Family/group fortunes are not represented as individual personal wealth. The 1 March 2026 Forbes annual list remains a separate historical source snapshot below.</p>';
   const notePattern = /<p\b[^>]*data-annual-snapshot-note=["']true["'][^>]*>[\s\S]*?<\/p>/i;
   if (notePattern.test(html)) html = html.replace(notePattern, note);
@@ -350,7 +350,7 @@ function syncOneWorldPage(relativePath, people, hindi) {
   fs.writeFileSync(file, html);
   return {
     file: relativePath, existingRows: existingRows.length, retainedRows: deduped.length,
-    newlyIncludedProfiles: currentProfiles.filter(profile => !oldSlugs.has(profile.slug)).length,
+    newRows: currentProfiles.filter(profile => !oldSlugs.has(profile.slug)).length,
     finalRows: deduped.length,
     annualRows: people.filter(profile => Number.isInteger(profile.forbes_annual_rank_2026)).length
   };
