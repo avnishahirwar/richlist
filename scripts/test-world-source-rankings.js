@@ -23,6 +23,8 @@ assert.doesNotMatch(api, /process\.env|API_KEY|apiToken/i,
 assert.match(client, /fetch\("\/api\/rankings\/world"/);
 assert.match(client, /fetch\(root \+ "data\/billionaires\.json"/);
 assert.match(client, /snapshot\.records\.length !== 100/);
+assert.match(client, /updateWorldItemListSchema/,
+  "World structured data must reflect all 100 source entries after the list is refreshed.");
 assert.match(client, /row\.dataset\.dailyChange = ""/,
   "The World source snapshot must not inherit old daily-mover values from the row template.");
 assert.match(client, /profile_type === "family_wealth_group"/,
