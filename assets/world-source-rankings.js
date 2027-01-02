@@ -196,6 +196,34 @@
     return row;
   }
 
+  function updateWorldItemListSchema(records, lookup) {
+    const script = [...document.querySelectorAll('script[type="application/ld+json"]')]
+      .find(node => {
+        try { return JSON.parse(node.textContent)?.["@type"] === "ItemList"; }
+        catch { return false; }
+      });
+    if (!script) return;
+    try {
+      const schema = JSON.parse(script.textContent);
+      schema.numberOfItems = records.length;
+      schema.itemListElement = records.map((item, index) => {
+        const profile = matchProfile(item, lookup);
+        const url = profile
+          ? new URL("/" + encodeURIComponent(profile.slug), window.location.origin).href
+          : "https://www.forbes.com/profile/" + encodeURIComponent(item.uri) + "/";
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: safeText(item.name),
+          url
+        };
+      });
+      script.textContent = JSON.stringify(schema);
+    } catch {
+      // Keep the pre-rendered ItemList if the source schema cannot be updated.
+    }
+  }
+
   function updateIndiaWorldRanks(snapshot, profiles) {
     const lookup = buildProfileLookup(profiles);
     const sourceBySlug = new Map();
@@ -290,6 +318,7 @@
       const heading = document.querySelector(".ranking-table thead th:nth-child(2)");
       if (heading) heading.textContent = "World Source Rank";
       populateWorldFilterOptions(rows);
+      updateWorldItemListSchema(snapshot.records, lookup);
       window.dispatchEvent(new CustomEvent("richlist:ranking-rows-updated"));
     } else if (isIndiaPage) {
       updateIndiaWorldRanks(snapshot, profiles);
