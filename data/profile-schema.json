@@ -1455,6 +1455,28 @@
           ]
         }
       }
+    },
+    "rank_global_2027": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "Forbes Real-Time World source rank from the 1 January 2027 snapshot. This is a publisher ranking and may include family/group fortunes."
+    },
+    "rank_global_personal_2027": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 100,
+      "description": "World personal-wealth rank for entries whose source estimate is attributable to one individual; null for family/group fortunes."
+    },
+    "global_rank_display_name_2027": {
+      "type": "string",
+      "description": "Optional source-list display name for the 2027 World Top 100, including an explicit family/group label where relevant."
     }
   }
 }
