@@ -113,6 +113,8 @@
     row.removeAttribute("id");
     row.dataset.sourceRank = String(item.rank);
     row.dataset.sourceDate = sourceDate;
+    row.dataset.dailyChange = "";
+    row.dataset.dailyPercent = "";
     row.dataset.liveProfileSlug = profile?.slug || "";
     row.querySelectorAll("img").forEach(image => image.remove());
 
