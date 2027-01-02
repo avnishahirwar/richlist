@@ -498,7 +498,7 @@ for (const item of fourRankDirectoryCases) {
       for (const key of rankKeysForTest) {
         const cell = byKey.get(key);
         assert.ok(cell, item.path + " must show the " + key + " rank for " + slug + ".");
-        const numeric = Number(rankFieldForTest[key](person));
+        const numeric = Number(rankField[key](person));
         const expected = Number.isInteger(numeric) && numeric > 0 ? String(numeric) : "";
         assert.equal(cell[3], expected, item.path + " must use the reviewed " + key + " rank for " + slug + ".");
         assert.equal(cell[4], expected ? "#" + expected : "—", item.path + " must render missing ranks as a dash, not zero.");
