@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+
+const read = path => fs.readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const api = read("functions/api/rankings/world.js");
+const client = read("assets/world-source-rankings.js");
+const rankingDirectory = read("assets/ranking-directory.js");
+const worldPage = read("global-top-100.html");
+const indiaPage = read("india-top-100.html");
+const indiaSnapshot = JSON.parse(read("data/forbes-india-rich-list-2026.json"));
+
+assert.match(api, /raw\.githubusercontent\.com\/komed3\/rtb-api\/main\/api/);
+assert.match(api, /list\/rtb\/\s*\+\s*date/);
+assert.match(api, /Number\(item\.rank\)\s*<=\s*100/);
+assert.match(api, /records\.length\s*!==\s*100/);
+assert.match(api, /indiaRecords|indiaRecords/);
+assert.match(api, /"MIT"/);
+assert.match(api, /mostly updated monthly/i);
+assert.match(api, /no claim to accuracy or completeness/i);
+assert.doesNotMatch(api, /process\.env|API_KEY|apiToken/i,
+  "The free source integration must not require a paid provider secret.");
+
+assert.match(client, /fetch\("\/api\/rankings\/world"/);
+assert.match(client, /fetch\(root \+ "data\/billionaires\.json"/);
+assert.match(client, /snapshot\.records\.length !== 100/);
+assert.match(client, /profile_type === "family_wealth_group"/,
+  "Combined family estimates must not be attached to an individual profile.");
+assert.match(client, /www\.forbes\.com\/profile\//,
+  "Entries without a reviewed first-party profile must link to their publisher profile.");
+assert.match(client, /data-world-source-note/);
+assert.match(client, /cell\.classList\.remove\("rank-number"\)/,
+  "India page default sorting must remain driven by the India ranking.");
+assert.match(rankingDirectory, /richlist:ranking-rows-updated/,
+  "Directory filters must refresh after the World Top 100 replaces its initial rows.");
+
+assert.match(worldPage, /world-source-rankings\.js/);
+assert.match(worldPage, /World Source Rank/);
+assert.match(worldPage, /id="world-source-status"/);
+assert.equal((worldPage.match(/class="ranking-row"/g) || []).length, 54,
+  "The original 54 source-reviewed rows remain as a fallback when the free API is unavailable.");
+
+assert.match(indiaPage, /world-source-rankings\.js/);
+assert.match(indiaPage, /data-rank-key="world">World Source Rank/);
+assert.match(indiaPage, /data-world-source-note/);
+assert.equal(indiaSnapshot.entries.length, 100);
+assert.equal(indiaSnapshot.valuation_as_of_date, "2026-09-11");
+assert.equal((indiaPage.match(/class="ranking-row"/g) || []).length, 100,
+  "India must continue to show all 100 Forbes India annual entries.");
+
+console.log("RICHLIST free World source checks passed: 100-row endpoint validation, family-wealth separation, publisher linking, fallback rows and India source-date separation.");
