@@ -236,7 +236,8 @@ for (const [slug, expectedRank] of Object.entries(globalProfileRanks)) {
   assert.equal(profile.rank_global_2026, expectedRank);
   const globalSnapshotDate = slug === "gautam-adani" ? "2026-12-31" : "2026-12-27";
   assert.equal(profile.rank_global_as_of_date, globalSnapshotDate);
-  assert.equal(profile.global_net_worth_as_of_date, globalSnapshotDate);
+  assert.equal(profile.global_net_worth_as_of_date, "2027-01-01",
+    "The current Forbes Real-Time estimate must carry the new 1 January 2027 valuation date.");
   assert.ok(profile.global_estimated_net_worth, slug + " needs a dated real-time estimate.");
   assert.ok(profile.sources.some(source => source.source_type === "global_rank_and_real_time_net_worth" && source.url === profile.global_net_worth_source_url),
     slug + " needs a Forbes source for the real-time global rank and estimate.");
