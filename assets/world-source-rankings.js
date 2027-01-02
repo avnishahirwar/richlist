@@ -17,10 +17,10 @@
   };
   const normalizedName = value => String(value || "")
     .normalize("NFKD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/\\s*&\\s*family\\b/g, "")
-    .replace(/\\bfamily\\b/g, "")
+    .replace(/\s*&\s*family\b/g, "")
+    .replace(/\bfamily\b/g, "")
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
@@ -39,7 +39,7 @@
   }
 
   function matchProfile(item, lookup) {
-    const isFamily = /\\s*&\\s*family\\b/i.test(item.name || "");
+    const isFamily = /\s*&\s*family\b/i.test(item.name || "");
     const exact = lookup.bySlug.get(item.uri);
     if (exact && (exact.profile_type === "family_wealth_group") === isFamily) return exact;
     const matches = lookup.byName.get(normalizedName(item.name)) || [];
@@ -63,7 +63,7 @@
     return Number.isInteger(calculated) ? calculated : null;
   };
   const displayGender = value => value === "m" ? "Male" : value === "f" ? "Female" : "Not publicly disclosed";
-  const safeText = value => String(value || "").replace(/\\s+/g, " ").trim();
+  const safeText = value => String(value || "").replace(/\s+/g, " ").trim();
 
   function setRank(entry, scope, rank, sourceDate) {
     if (!entry) return;
@@ -140,12 +140,16 @@
       link.textContent = safeText(item.name);
       link.href = profile
         ? root + encodeURIComponent(profile.slug)
-        : root + "profile.html?source=world&slug=" + encodeURIComponent(item.uri);
+        : "https://www.forbes.com/profile/" + encodeURIComponent(item.uri) + "/";
+      if (!profile) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer nofollow";
+      }
       link.classList.remove("person-link-with-portrait");
     }
     const subtitle = personCell?.querySelector(".person-sub");
     if (subtitle) {
-      subtitle.textContent = /\\s*&\\s*family\\b/i.test(item.name)
+      subtitle.textContent = /\s*&\s*family\b/i.test(item.name)
         ? "Combined family wealth · source-listed"
         : (Array.isArray(item.source) && item.source.length
           ? item.source.join(", ")
@@ -197,7 +201,7 @@
     for (const row of [...body.querySelectorAll(".ranking-row")]) {
       const link = row.querySelector(".person-link");
       const href = link?.getAttribute("href") || "";
-      const slug = decodeURIComponent(href.split("/").pop().split(/[?#]/)[0].replace(/\\.html?$/i, ""));
+      const slug = decodeURIComponent(href.split("/").pop().split(/[?#]/)[0].replace(/\.html?$/i, ""));
       const profile = lookup.bySlug.get(slug);
       const source = sourceBySlug.get(slug);
       const cell = row.querySelector('.rank-cell[data-rank-key="world"]');
@@ -216,7 +220,36 @@
       snapshot.as_of_date + ". The India list below remains the Forbes India 2026 annual snapshot valued on 11 September 2026.";
   }
 
-  async function run() {
+
+  function populateWorldFilterOptions(rows) {
+    const filters = [
+      { id: "ranking-country", field: "countryKey" },
+      { id: "ranking-industry", field: "industryKey" }
+    ];
+    for (const filter of filters) {
+      const select = document.getElementById(filter.id);
+      if (!select) continue;
+      const selected = select.value;
+      while (select.options.length > 1) select.remove(1);
+      const labels = new Map();
+      rows.forEach(row => {
+        const value = safeText(row.dataset[filter.field]);
+        if (!value) return;
+        const label = filter.field === "countryKey" ? fallbackCountryName(value) || value : value;
+        labels.set(value, label);
+      });
+      [...labels.entries()]
+        .sort((a, b) => a[1].localeCompare(b[1], "en"))
+        .forEach(([value, label]) => {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          select.append(option);
+        });
+      if (labels.has(selected)) select.value = selected;
+    }
+  }
+\n  async function run() {
     const [snapshotResponse, profilesResponse] = await Promise.all([
       fetch("/api/rankings/world", { cache: "no-store" }),
       fetch(root + "data/billionaires.json", { cache: "force-cache" })
@@ -249,6 +282,7 @@
       }
       const heading = document.querySelector(".ranking-table thead th:nth-child(2)");
       if (heading) heading.textContent = "World Source Rank";
+      populateWorldFilterOptions(rows);
       window.dispatchEvent(new CustomEvent("richlist:ranking-rows-updated"));
     } else if (isIndiaPage) {
       updateIndiaWorldRanks(snapshot, profiles);
